@@ -891,6 +891,367 @@ export default function FashionConfessions() {
                       AI Insights
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-black flex items-center">
+                        <Lightbulb className="h-5 w-5 mr-2" />
+                        AI Fashion Psychology Insights
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <Tabs defaultValue="personal" className="space-y-6">
+                      <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+                        <TabsTrigger value="personal" className="text-black data-[state=active]:bg-white">Personal Analysis</TabsTrigger>
+                        <TabsTrigger value="community" className="text-black data-[state=active]:bg-white">Community Trends</TabsTrigger>
+                        <TabsTrigger value="predictions" className="text-black data-[state=active]:bg-white">Predictions</TabsTrigger>
+                        <TabsTrigger value="therapy" className="text-black data-[state=active]:bg-white">Style Therapy</TabsTrigger>
+                        <TabsTrigger value="recommendations" className="text-black data-[state=active]:bg-white">Recommendations</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="personal" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <BarChart3 className="h-5 w-5 mr-2" />
+                                Your Fashion Psychology Profile
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-3">
+                                <div>
+                                  <div className="flex justify-between mb-1">
+                                    <span className="text-black text-sm">Style Confidence</span>
+                                    <span className="text-black text-sm font-medium">78%</span>
+                                  </div>
+                                  <Progress value={78} className="h-2" />
+                                </div>
+                                <div>
+                                  <div className="flex justify-between mb-1">
+                                    <span className="text-black text-sm">Risk Taking</span>
+                                    <span className="text-black text-sm font-medium">45%</span>
+                                  </div>
+                                  <Progress value={45} className="h-2" />
+                                </div>
+                                <div>
+                                  <div className="flex justify-between mb-1">
+                                    <span className="text-black text-sm">Brand Loyalty</span>
+                                    <span className="text-black text-sm font-medium">62%</span>
+                                  </div>
+                                  <Progress value={62} className="h-2" />
+                                </div>
+                                <div>
+                                  <div className="flex justify-between mb-1">
+                                    <span className="text-black text-sm">Trend Sensitivity</span>
+                                    <span className="text-black text-sm font-medium">89%</span>
+                                  </div>
+                                  <Progress value={89} className="h-2" />
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Users className="h-5 w-5 mr-2" />
+                                Confession Patterns
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="grid grid-cols-2 gap-4">
+                                <div className="text-center p-3 bg-gray-50 rounded">
+                                  <div className="text-2xl font-bold text-black">23</div>
+                                  <div className="text-xs text-gray-600">Total Confessions</div>
+                                </div>
+                                <div className="text-center p-3 bg-gray-50 rounded">
+                                  <div className="text-2xl font-bold text-black">4.8</div>
+                                  <div className="text-xs text-gray-600">Avg. Empathy Score</div>
+                                </div>
+                                <div className="text-center p-3 bg-gray-50 rounded">
+                                  <div className="text-2xl font-bold text-black">92%</div>
+                                  <div className="text-xs text-gray-600">Anonymous Rate</div>
+                                </div>
+                                <div className="text-center p-3 bg-gray-50 rounded">
+                                  <div className="text-2xl font-bold text-black">156</div>
+                                  <div className="text-xs text-gray-600">Support Given</div>
+                                </div>
+                              </div>
+                              <div className="pt-3 border-t border-gray-200">
+                                <h4 className="font-medium text-black mb-2">Most Common Themes</h4>
+                                <div className="flex flex-wrap gap-2">
+                                  <Badge className="bg-gray-100 text-gray-800">Shopping Guilt</Badge>
+                                  <Badge className="bg-gray-100 text-gray-800">Body Image</Badge>
+                                  <Badge className="bg-gray-100 text-gray-800">Trend Anxiety</Badge>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Lightbulb className="h-5 w-5 mr-2" />
+                              AI Analysis of Your Fashion Journey
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                              <div className="p-4 bg-blue-50 rounded border border-blue-200">
+                                <h4 className="font-bold text-black mb-2">Style Evolution</h4>
+                                <p className="text-sm text-gray-600">You've shown increased confidence in bold patterns over the past 6 months, moving from safe basics to more experimental pieces.</p>
+                              </div>
+                              <div className="p-4 bg-green-50 rounded border border-green-200">
+                                <h4 className="font-bold text-black mb-2">Emotional Triggers</h4>
+                                <p className="text-sm text-gray-600">Shopping sprees often correlate with stress periods. Consider mindful purchasing during high-pressure times.</p>
+                              </div>
+                              <div className="p-4 bg-purple-50 rounded border border-purple-200">
+                                <h4 className="font-bold text-black mb-2">Growth Opportunities</h4>
+                                <p className="text-sm text-gray-600">Your authentic style emerges most when you ignore social media trends and trust your instincts.</p>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="community" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <TrendingUp className="h-5 w-5 mr-2" />
+                                Community Fashion Trends
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { trend: "Sustainable Fashion Guilt", percentage: 67, change: "+12%" },
+                                { trend: "Fast Fashion Confessions", percentage: 54, change: "+8%" },
+                                { trend: "Vintage Regrets", percentage: 43, change: "-5%" },
+                                { trend: "Designer Splurges", percentage: 38, change: "+15%" },
+                                { trend: "Size Anxiety", percentage: 71, change: "+3%" }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                  <div>
+                                    <p className="font-medium text-black">{item.trend}</p>
+                                    <p className="text-xs text-gray-500">{item.percentage}% of confessions</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <Badge className={`${item.change.startsWith('+') ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                                      {item.change}
+                                    </Badge>
+                                  </div>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Globe className="h-5 w-5 mr-2" />
+                                Global Fashion Psychology
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-3">
+                                <div className="p-3 bg-gray-50 rounded">
+                                  <div className="flex justify-between items-center mb-2">
+                                    <span className="font-medium text-black">Most Supported Category</span>
+                                    <Badge className="bg-blue-100 text-blue-700">Body Positivity</Badge>
+                                  </div>
+                                  <p className="text-xs text-gray-600">82% positive response rate</p>
+                                </div>
+                                <div className="p-3 bg-gray-50 rounded">
+                                  <div className="flex justify-between items-center mb-2">
+                                    <span className="font-medium text-black">Peak Confession Hours</span>
+                                    <Badge className="bg-purple-100 text-purple-700">11PM - 1AM</Badge>
+                                  </div>
+                                  <p className="text-xs text-gray-600">Late night reflection time</p>
+                                </div>
+                                <div className="p-3 bg-gray-50 rounded">
+                                  <div className="flex justify-between items-center mb-2">
+                                    <span className="font-medium text-black">Average Response Time</span>
+                                    <Badge className="bg-green-100 text-green-700">12 minutes</Badge>
+                                  </div>
+                                  <p className="text-xs text-gray-600">Community support speed</p>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="predictions" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Target className="h-5 w-5 mr-2" />
+                              AI Fashion Predictions for You
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Style Evolution Predictions</h4>
+                                {[
+                                  { prediction: "You'll embrace more sustainable brands", confidence: 87, timeframe: "Next 3 months" },
+                                  { prediction: "Shift towards minimalist aesthetic", confidence: 74, timeframe: "Next 6 months" },
+                                  { prediction: "Increased confidence in bold colors", confidence: 92, timeframe: "Next month" }
+                                ].map((item, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <span className="font-medium text-black text-sm">{item.prediction}</span>
+                                      <Badge className="bg-blue-100 text-blue-700">{item.confidence}%</Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">{item.timeframe}</p>
+                                  </div>
+                                ))}
+                              </div>
+                              
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Shopping Behavior Insights</h4>
+                                {[
+                                  { insight: "Likely to reduce impulse purchases", probability: "High", impact: "Positive" },
+                                  { insight: "Increased investment in quality pieces", probability: "Very High", impact: "Positive" },
+                                  { insight: "Growing interest in vintage items", probability: "Medium", impact: "Neutral" }
+                                ].map((item, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <span className="font-medium text-black text-sm">{item.insight}</span>
+                                      <Badge className={`${item.impact === 'Positive' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}`}>
+                                        {item.impact}
+                                      </Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">Probability: {item.probability}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="therapy" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Heart className="h-5 w-5 mr-2" />
+                              AI Style Therapy Session
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Emotional Style Patterns</h4>
+                                <div className="space-y-3">
+                                  <div className="p-3 bg-blue-50 rounded border border-blue-200">
+                                    <h5 className="font-medium text-black mb-1">Comfort Dressing</h5>
+                                    <p className="text-sm text-gray-600">You tend to wear oversized clothes when feeling vulnerable. This is a healthy coping mechanism.</p>
+                                  </div>
+                                  <div className="p-3 bg-yellow-50 rounded border border-yellow-200">
+                                    <h5 className="font-medium text-black mb-1">Power Dressing</h5>
+                                    <p className="text-sm text-gray-600">Structured blazers appear in your wardrobe before important meetings. Your clothes become armor.</p>
+                                  </div>
+                                  <div className="p-3 bg-green-50 rounded border border-green-200">
+                                    <h5 className="font-medium text-black mb-1">Joy Expression</h5>
+                                    <p className="text-sm text-gray-600">Bright colors and playful patterns emerge when you're genuinely happy.</p>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Therapeutic Recommendations</h4>
+                                <div className="space-y-3">
+                                  <div className="p-3 bg-purple-50 rounded border border-purple-200">
+                                    <h5 className="font-medium text-black mb-1">Mindful Dressing</h5>
+                                    <p className="text-sm text-gray-600">Spend 2 minutes each morning asking: "How do I want to feel today?" then dress accordingly.</p>
+                                  </div>
+                                  <div className="p-3 bg-pink-50 rounded border border-pink-200">
+                                    <h5 className="font-medium text-black mb-1">Style Journaling</h5>
+                                    <p className="text-sm text-gray-600">Document the emotional connection between your outfits and your mood.</p>
+                                  </div>
+                                  <div className="p-3 bg-orange-50 rounded border border-orange-200">
+                                    <h5 className="font-medium text-black mb-1">Body Gratitude</h5>
+                                    <p className="text-sm text-gray-600">Weekly appreciation practice: thank your body for carrying you through life's challenges.</p>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="recommendations" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Star className="h-5 w-5 mr-2" />
+                              Personalized AI Recommendations
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Style Challenges</h4>
+                                {[
+                                  { challenge: "Wear one bold accessory daily", difficulty: "Easy", points: 10 },
+                                  { challenge: "Try a new color family", difficulty: "Medium", points: 25 },
+                                  { challenge: "Mix patterns confidently", difficulty: "Hard", points: 50 }
+                                ].map((item, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded border">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <span className="font-medium text-black text-sm">{item.challenge}</span>
+                                      <Badge className="bg-blue-100 text-blue-700">{item.points} pts</Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">Difficulty: {item.difficulty}</p>
+                                    <Button size="sm" className="mt-2 bg-black text-white w-full">Accept Challenge</Button>
+                                  </div>
+                                ))}
+                              </div>
+                              
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Support Actions</h4>
+                                {[
+                                  { action: "Comment on 3 confessions", impact: "Community building", reward: "Empathy badge" },
+                                  { action: "Share personal success story", impact: "Inspiration", reward: "Courage points" },
+                                  { action: "Mentor a new member", impact: "Leadership", reward: "Guide status" }
+                                ].map((item, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded border">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <span className="font-medium text-black text-sm">{item.action}</span>
+                                      <Badge className="bg-green-100 text-green-700">{item.reward}</Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">Impact: {item.impact}</p>
+                                    <Button size="sm" className="mt-2 bg-black text-white w-full">Start Action</Button>
+                                  </div>
+                                ))}
+                              </div>
+                              
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Wellness Goals</h4>
+                                {[
+                                  { goal: "Daily style affirmation", frequency: "Daily", benefit: "Confidence boost" },
+                                  { goal: "Wardrobe gratitude practice", frequency: "Weekly", benefit: "Mindfulness" },
+                                  { goal: "Style mentor session", frequency: "Monthly", benefit: "Growth" }
+                                ].map((item, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded border">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <span className="font-medium text-black text-sm">{item.goal}</span>
+                                      <Badge className="bg-purple-100 text-purple-700">{item.frequency}</Badge>
+                                    </div>
+                                    <p className="text-xs text-gray-500">Benefit: {item.benefit}</p>
+                                    <Button size="sm" className="mt-2 bg-black text-white w-full">Set Goal</Button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+                    </Tabs>
+                  </DialogContent>
                 </Dialog>
 
                 <Dialog open={showStyleTherapy} onOpenChange={setShowStyleTherapy}>
@@ -900,6 +1261,338 @@ export default function FashionConfessions() {
                       Style Therapy
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-black flex items-center">
+                        <Heart className="h-5 w-5 mr-2" />
+                        Professional Style Therapy Sessions
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <Tabs defaultValue="sessions" className="space-y-6">
+                      <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                        <TabsTrigger value="sessions" className="text-black data-[state=active]:bg-white">Live Sessions</TabsTrigger>
+                        <TabsTrigger value="therapists" className="text-black data-[state=active]:bg-white">Therapists</TabsTrigger>
+                        <TabsTrigger value="resources" className="text-black data-[state=active]:bg-white">Resources</TabsTrigger>
+                        <TabsTrigger value="progress" className="text-black data-[state=active]:bg-white">My Progress</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="sessions" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Users className="h-5 w-5 mr-2" />
+                                Live Group Sessions
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { title: "Body Positive Fashion", time: "Starting in 15 min", participants: 12, therapist: "Dr. Sarah Chen" },
+                                { title: "Overcoming Shopping Addiction", time: "Tomorrow 2PM", participants: 8, therapist: "Dr. Maya Patel" },
+                                { title: "Style Confidence Building", time: "Tonight 7PM", participants: 15, therapist: "Dr. Alex Rodriguez" },
+                                { title: "Fashion Anxiety Support", time: "Friday 3PM", participants: 6, therapist: "Dr. Jordan Kim" }
+                              ].map((session, index) => (
+                                <div key={index} className="p-4 bg-gray-50 rounded border border-gray-200">
+                                  <div className="flex justify-between items-start mb-2">
+                                    <h4 className="font-bold text-black">{session.title}</h4>
+                                    <Badge className="bg-green-100 text-green-700">{session.participants} joined</Badge>
+                                  </div>
+                                  <p className="text-sm text-gray-600 mb-2">with {session.therapist}</p>
+                                  <p className="text-sm text-black mb-3">{session.time}</p>
+                                  <Button size="sm" className="bg-black text-white w-full">
+                                    Join Session
+                                  </Button>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Calendar className="h-5 w-5 mr-2" />
+                                1-on-1 Therapy
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { therapist: "Dr. Emma Thompson", specialty: "Fashion Psychology", rating: 4.9, price: "$120/session" },
+                                { therapist: "Dr. Michael Chen", specialty: "Body Dysmorphia", rating: 4.8, price: "$100/session" },
+                                { therapist: "Dr. Sofia Rodriguez", specialty: "Style Confidence", rating: 4.9, price: "$95/session" },
+                                { therapist: "Dr. James Wilson", specialty: "Shopping Addiction", rating: 4.7, price: "$110/session" }
+                              ].map((therapist, index) => (
+                                <div key={index} className="p-4 bg-gray-50 rounded border border-gray-200">
+                                  <div className="flex justify-between items-start mb-2">
+                                    <h4 className="font-bold text-black">{therapist.therapist}</h4>
+                                    <div className="text-right">
+                                      <div className="flex items-center">
+                                        <Star className="h-4 w-4 text-yellow-500 mr-1" />
+                                        <span className="text-sm text-black">{therapist.rating}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <p className="text-sm text-gray-600 mb-2">{therapist.specialty}</p>
+                                  <p className="text-sm font-medium text-black mb-3">{therapist.price}</p>
+                                  <Button size="sm" className="bg-black text-white w-full">
+                                    Book Session
+                                  </Button>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+                        </div>
+
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <MessageCircle className="h-5 w-5 mr-2" />
+                              Crisis Support & Immediate Help
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                              <div className="p-4 bg-red-50 rounded border border-red-200">
+                                <h4 className="font-bold text-black mb-2">Crisis Chat</h4>
+                                <p className="text-sm text-gray-600 mb-3">24/7 immediate support for fashion-related crisis</p>
+                                <Button className="bg-red-600 text-white w-full">
+                                  Start Crisis Chat
+                                </Button>
+                              </div>
+                              <div className="p-4 bg-blue-50 rounded border border-blue-200">
+                                <h4 className="font-bold text-black mb-2">Peer Support</h4>
+                                <p className="text-sm text-gray-600 mb-3">Connect with others who understand your struggles</p>
+                                <Button className="bg-blue-600 text-white w-full">
+                                  Find Peer Support
+                                </Button>
+                              </div>
+                              <div className="p-4 bg-purple-50 rounded border border-purple-200">
+                                <h4 className="font-bold text-black mb-2">Self-Care Tools</h4>
+                                <p className="text-sm text-gray-600 mb-3">Immediate coping strategies and exercises</p>
+                                <Button className="bg-purple-600 text-white w-full">
+                                  Access Tools
+                                </Button>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="therapists" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Users className="h-5 w-5 mr-2" />
+                              Licensed Fashion Therapists
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                              {[
+                                {
+                                  name: "Dr. Sarah Chen",
+                                  credentials: "PhD Fashion Psychology",
+                                  experience: "8 years",
+                                  specialties: ["Body Image", "Style Confidence", "Fashion Anxiety"],
+                                  rating: 4.9,
+                                  sessions: 1247,
+                                  languages: ["English", "Mandarin"],
+                                  price: "$120/session"
+                                },
+                                {
+                                  name: "Dr. Maya Patel",
+                                  credentials: "PhD Clinical Psychology",
+                                  experience: "12 years",
+                                  specialties: ["Shopping Addiction", "Impulse Control", "Financial Therapy"],
+                                  rating: 4.8,
+                                  sessions: 2156,
+                                  languages: ["English", "Hindi"],
+                                  price: "$100/session"
+                                },
+                                {
+                                  name: "Dr. Alex Rodriguez",
+                                  credentials: "PhD Behavioral Psychology",
+                                  experience: "6 years",
+                                  specialties: ["LGBTQ+ Fashion Identity", "Gender Expression", "Teen Style Issues"],
+                                  rating: 4.9,
+                                  sessions: 892,
+                                  languages: ["English", "Spanish"],
+                                  price: "$95/session"
+                                }
+                              ].map((therapist, index) => (
+                                <div key={index} className="p-4 bg-gray-50 rounded border border-gray-200">
+                                  <div className="text-center mb-4">
+                                    <Avatar className="h-16 w-16 mx-auto mb-2">
+                                      <AvatarFallback className="bg-black text-white">
+                                        {therapist.name.split(' ').map(n => n[0]).join('')}
+                                      </AvatarFallback>
+                                    </Avatar>
+                                    <h4 className="font-bold text-black">{therapist.name}</h4>
+                                    <p className="text-sm text-gray-600">{therapist.credentials}</p>
+                                  </div>
+                                  
+                                  <div className="space-y-2 mb-4">
+                                    <div className="flex justify-between">
+                                      <span className="text-sm text-gray-600">Experience:</span>
+                                      <span className="text-sm text-black">{therapist.experience}</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-sm text-gray-600">Rating:</span>
+                                      <div className="flex items-center">
+                                        <Star className="h-4 w-4 text-yellow-500 mr-1" />
+                                        <span className="text-sm text-black">{therapist.rating}</span>
+                                      </div>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-sm text-gray-600">Sessions:</span>
+                                      <span className="text-sm text-black">{therapist.sessions.toLocaleString()}</span>
+                                    </div>
+                                    <div className="flex justify-between">
+                                      <span className="text-sm text-gray-600">Price:</span>
+                                      <span className="text-sm font-medium text-black">{therapist.price}</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="mb-4">
+                                    <h5 className="font-medium text-black mb-2">Specialties:</h5>
+                                    <div className="flex flex-wrap gap-1">
+                                      {therapist.specialties.map((specialty, i) => (
+                                        <Badge key={i} className="bg-gray-100 text-gray-700 text-xs">
+                                          {specialty}
+                                        </Badge>
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  <div className="mb-4">
+                                    <h5 className="font-medium text-black mb-2">Languages:</h5>
+                                    <p className="text-sm text-gray-600">{therapist.languages.join(', ')}</p>
+                                  </div>
+
+                                  <div className="space-y-2">
+                                    <Button className="bg-black text-white w-full">
+                                      Book Session
+                                    </Button>
+                                    <Button variant="outline" className="border-black text-black w-full">
+                                      View Profile
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="resources" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <BookOpen className="h-5 w-5 mr-2" />
+                                Self-Help Resources
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { title: "Body Positive Dressing Guide", type: "PDF", duration: "20 min read" },
+                                { title: "Breaking Shopping Addiction", type: "Video Course", duration: "2 hours" },
+                                { title: "Style Confidence Affirmations", type: "Audio", duration: "15 min" },
+                                { title: "Fashion Anxiety Workbook", type: "Interactive", duration: "Self-paced" },
+                                { title: "Mindful Wardrobe Planning", type: "Worksheet", duration: "30 min" }
+                              ].map((resource, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                  <div>
+                                    <h4 className="font-medium text-black">{resource.title}</h4>
+                                    <p className="text-sm text-gray-600">{resource.type} • {resource.duration}</p>
+                                  </div>
+                                  <Button size="sm" variant="outline" className="border-black text-black">
+                                    Access
+                                  </Button>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Target className="h-5 w-5 mr-2" />
+                                Therapeutic Exercises
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { exercise: "Daily Style Gratitude", frequency: "Daily", benefit: "Self-acceptance" },
+                                { exercise: "Mirror Work Practice", frequency: "3x per week", benefit: "Body positivity" },
+                                { exercise: "Impulse Control Challenge", frequency: "Weekly", benefit: "Mindful shopping" },
+                                { exercise: "Style Identity Exploration", frequency: "Monthly", benefit: "Authentic expression" },
+                                { exercise: "Wardrobe Meditation", frequency: "As needed", benefit: "Stress relief" }
+                              ].map((exercise, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                  <div>
+                                    <h4 className="font-medium text-black">{exercise.exercise}</h4>
+                                    <p className="text-sm text-gray-600">{exercise.frequency} • {exercise.benefit}</p>
+                                  </div>
+                                  <Button size="sm" className="bg-black text-white">
+                                    Try Now
+                                  </Button>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="progress" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <BarChart3 className="h-5 w-5 mr-2" />
+                              Your Therapy Progress
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                              <div className="text-center p-4 bg-blue-50 rounded">
+                                <div className="text-3xl font-bold text-black">12</div>
+                                <div className="text-sm text-gray-600">Sessions Completed</div>
+                              </div>
+                              <div className="text-center p-4 bg-green-50 rounded">
+                                <div className="text-3xl font-bold text-black">78%</div>
+                                <div className="text-sm text-gray-600">Progress Score</div>
+                              </div>
+                              <div className="text-center p-4 bg-purple-50 rounded">
+                                <div className="text-3xl font-bold text-black">45</div>
+                                <div className="text-sm text-gray-600">Days Active</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-4">
+                              <h4 className="font-bold text-black">Progress Areas</h4>
+                              {[
+                                { area: "Style Confidence", current: 78, goal: 85, improvement: "+22%" },
+                                { area: "Body Acceptance", current: 65, goal: 75, improvement: "+15%" },
+                                { area: "Shopping Control", current: 82, goal: 90, improvement: "+28%" },
+                                { area: "Social Anxiety", current: 45, goal: 60, improvement: "+18%" }
+                              ].map((item, index) => (
+                                <div key={index} className="space-y-2">
+                                  <div className="flex justify-between">
+                                    <span className="text-black font-medium">{item.area}</span>
+                                    <span className="text-green-600 font-medium">{item.improvement}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-3">
+                                    <Progress value={item.current} className="flex-1" />
+                                    <span className="text-sm text-black">{item.current}/{item.goal}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+                    </Tabs>
+                  </DialogContent>
                 </Dialog>
 
                 <Dialog open={showVirtualSupportGroup} onOpenChange={setShowVirtualSupportGroup}>
@@ -909,6 +1602,449 @@ export default function FashionConfessions() {
                       Support Groups
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-black flex items-center">
+                        <Users className="h-5 w-5 mr-2" />
+                        Virtual Fashion Support Groups
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <Tabs defaultValue="active" className="space-y-6">
+                      <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                        <TabsTrigger value="active" className="text-black data-[state=active]:bg-white">Active Groups</TabsTrigger>
+                        <TabsTrigger value="my-groups" className="text-black data-[state=active]:bg-white">My Groups</TabsTrigger>
+                        <TabsTrigger value="create" className="text-black data-[state=active]:bg-white">Create Group</TabsTrigger>
+                        <TabsTrigger value="moderation" className="text-black data-[state=active]:bg-white">Moderation</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="active" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                          {[
+                            {
+                              name: "Body Positive Fashion",
+                              description: "Celebrating all bodies and finding styles that make you feel confident",
+                              members: 247,
+                              active: 23,
+                              category: "Body Positivity",
+                              lastActivity: "2 minutes ago",
+                              nextMeeting: "Today 3PM",
+                              moderator: "StyleTherapist_Sarah"
+                            },
+                            {
+                              name: "Shopping Addiction Recovery",
+                              description: "Support for those struggling with compulsive shopping behaviors",
+                              members: 156,
+                              active: 12,
+                              category: "Addiction Support",
+                              lastActivity: "5 minutes ago",
+                              nextMeeting: "Tomorrow 7PM",
+                              moderator: "RecoveryCoach_Maya"
+                            },
+                            {
+                              name: "Teen Style Confidence",
+                              description: "Safe space for teens navigating fashion, identity, and peer pressure",
+                              members: 89,
+                              active: 18,
+                              category: "Teen Support",
+                              lastActivity: "1 minute ago",
+                              nextMeeting: "Tonight 6PM",
+                              moderator: "YouthAdvocate_Alex"
+                            },
+                            {
+                              name: "Plus Size Fashion Love",
+                              description: "Finding beautiful, trendy clothes and building confidence in plus sizes",
+                              members: 198,
+                              active: 31,
+                              category: "Size Inclusivity",
+                              lastActivity: "3 minutes ago",
+                              nextMeeting: "Friday 5PM",
+                              moderator: "CurvyStyleGuru"
+                            },
+                            {
+                              name: "Sustainable Fashion Warriors",
+                              description: "Building eco-friendly wardrobes and dealing with fast fashion guilt",
+                              members: 134,
+                              active: 15,
+                              category: "Sustainability",
+                              lastActivity: "8 minutes ago",
+                              nextMeeting: "Monday 4PM",
+                              moderator: "EcoFashionista"
+                            },
+                            {
+                              name: "Fashion Anxiety Relief",
+                              description: "Support for those who experience anxiety around clothing and appearance",
+                              members: 112,
+                              active: 9,
+                              category: "Anxiety Support",
+                              lastActivity: "12 minutes ago",
+                              nextMeeting: "Wednesday 2PM",
+                              moderator: "CalmStyleCoach"
+                            }
+                          ].map((group, index) => (
+                            <Card key={index} className="bg-white border-gray-200">
+                              <CardHeader>
+                                <div className="flex justify-between items-start">
+                                  <div>
+                                    <CardTitle className="text-black text-lg">{group.name}</CardTitle>
+                                    <Badge className="bg-blue-100 text-blue-700 mt-1">{group.category}</Badge>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="flex items-center text-green-600 text-sm">
+                                      <div className="w-2 h-2 bg-green-500 rounded-full mr-1"></div>
+                                      {group.active} active
+                                    </div>
+                                  </div>
+                                </div>
+                              </CardHeader>
+                              <CardContent className="space-y-4">
+                                <p className="text-sm text-gray-600">{group.description}</p>
+                                
+                                <div className="space-y-2">
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-gray-600">Members:</span>
+                                    <span className="text-black font-medium">{group.members}</span>
+                                  </div>
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-gray-600">Last Activity:</span>
+                                    <span className="text-black">{group.lastActivity}</span>
+                                  </div>
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-gray-600">Next Meeting:</span>
+                                    <span className="text-black font-medium">{group.nextMeeting}</span>
+                                  </div>
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-gray-600">Moderator:</span>
+                                    <span className="text-black">{group.moderator}</span>
+                                  </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                  <Button className="bg-black text-white w-full">
+                                    Join Group
+                                  </Button>
+                                  <Button variant="outline" className="border-black text-black w-full">
+                                    Preview Messages
+                                  </Button>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          ))}
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="my-groups" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Users className="h-5 w-5 mr-2" />
+                              Your Support Groups
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              {[
+                                {
+                                  name: "Body Positive Fashion",
+                                  role: "Member",
+                                  joined: "3 weeks ago",
+                                  posts: 12,
+                                  reputation: 145,
+                                  lastVisit: "2 hours ago",
+                                  unreadMessages: 7
+                                },
+                                {
+                                  name: "Teen Style Confidence",
+                                  role: "Mentor",
+                                  joined: "2 months ago",
+                                  posts: 34,
+                                  reputation: 289,
+                                  lastVisit: "30 minutes ago",
+                                  unreadMessages: 3
+                                },
+                                {
+                                  name: "Sustainable Fashion Warriors",
+                                  role: "Co-moderator",
+                                  joined: "6 months ago",
+                                  posts: 87,
+                                  reputation: 512,
+                                  lastVisit: "1 hour ago",
+                                  unreadMessages: 15
+                                }
+                              ].map((group, index) => (
+                                <div key={index} className="p-4 bg-gray-50 rounded border border-gray-200">
+                                  <div className="flex justify-between items-start mb-3">
+                                    <h4 className="font-bold text-black">{group.name}</h4>
+                                    <Badge className={`${group.role === 'Co-moderator' ? 'bg-purple-100 text-purple-700' : group.role === 'Mentor' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-700'}`}>
+                                      {group.role}
+                                    </Badge>
+                                  </div>
+                                  
+                                  <div className="grid grid-cols-2 gap-3 mb-4 text-sm">
+                                    <div>
+                                      <span className="text-gray-600">Joined:</span>
+                                      <div className="text-black">{group.joined}</div>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-600">Posts:</span>
+                                      <div className="text-black font-medium">{group.posts}</div>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-600">Reputation:</span>
+                                      <div className="text-black font-medium">{group.reputation}</div>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-600">Last Visit:</span>
+                                      <div className="text-black">{group.lastVisit}</div>
+                                    </div>
+                                  </div>
+
+                                  {group.unreadMessages > 0 && (
+                                    <div className="mb-3 p-2 bg-blue-50 rounded border border-blue-200">
+                                      <p className="text-sm text-blue-700">{group.unreadMessages} unread messages</p>
+                                    </div>
+                                  )}
+
+                                  <div className="space-y-2">
+                                    <Button className="bg-black text-white w-full">
+                                      Open Group
+                                    </Button>
+                                    <div className="flex gap-2">
+                                      <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                                        Settings
+                                      </Button>
+                                      <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                                        Leave
+                                      </Button>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Award className="h-5 w-5 mr-2" />
+                              Community Contributions
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                              <div className="text-center p-4 bg-blue-50 rounded">
+                                <div className="text-2xl font-bold text-black">133</div>
+                                <div className="text-sm text-gray-600">Total Posts</div>
+                              </div>
+                              <div className="text-center p-4 bg-green-50 rounded">
+                                <div className="text-2xl font-bold text-black">946</div>
+                                <div className="text-sm text-gray-600">Reputation Points</div>
+                              </div>
+                              <div className="text-center p-4 bg-purple-50 rounded">
+                                <div className="text-2xl font-bold text-black">47</div>
+                                <div className="text-sm text-gray-600">People Helped</div>
+                              </div>
+                              <div className="text-center p-4 bg-orange-50 rounded">
+                                <div className="text-2xl font-bold text-black">12</div>
+                                <div className="text-sm text-gray-600">Badges Earned</div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="create" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <PlusCircle className="h-5 w-5 mr-2" />
+                              Create New Support Group
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              <div className="space-y-4">
+                                <div>
+                                  <Label className="text-black">Group Name</Label>
+                                  <Input 
+                                    placeholder="e.g., Vintage Fashion Lovers"
+                                    className="bg-white border-black text-black placeholder-gray-500"
+                                  />
+                                </div>
+                                
+                                <div>
+                                  <Label className="text-black">Category</Label>
+                                  <Select>
+                                    <SelectTrigger className="bg-white border-black text-black">
+                                      <SelectValue placeholder="Select a category" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="body-positivity">Body Positivity</SelectItem>
+                                      <SelectItem value="addiction-support">Addiction Support</SelectItem>
+                                      <SelectItem value="teen-support">Teen Support</SelectItem>
+                                      <SelectItem value="size-inclusivity">Size Inclusivity</SelectItem>
+                                      <SelectItem value="sustainability">Sustainability</SelectItem>
+                                      <SelectItem value="anxiety-support">Anxiety Support</SelectItem>
+                                      <SelectItem value="lgbtq-fashion">LGBTQ+ Fashion</SelectItem>
+                                      <SelectItem value="professional-style">Professional Style</SelectItem>
+                                      <SelectItem value="budget-fashion">Budget Fashion</SelectItem>
+                                      <SelectItem value="cultural-fashion">Cultural Fashion</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+
+                                <div>
+                                  <Label className="text-black">Group Type</Label>
+                                  <Select>
+                                    <SelectTrigger className="bg-white border-black text-black">
+                                      <SelectValue placeholder="Select group type" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="open">Open (Anyone can join)</SelectItem>
+                                      <SelectItem value="approval">Approval Required</SelectItem>
+                                      <SelectItem value="invite">Invite Only</SelectItem>
+                                      <SelectItem value="private">Private</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+
+                                <div>
+                                  <Label className="text-black">Maximum Members</Label>
+                                  <Select>
+                                    <SelectTrigger className="bg-white border-black text-black">
+                                      <SelectValue placeholder="Select member limit" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="25">25 members</SelectItem>
+                                      <SelectItem value="50">50 members</SelectItem>
+                                      <SelectItem value="100">100 members</SelectItem>
+                                      <SelectItem value="250">250 members</SelectItem>
+                                      <SelectItem value="unlimited">Unlimited</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                </div>
+                              </div>
+
+                              <div className="space-y-4">
+                                <div>
+                                  <Label className="text-black">Description</Label>
+                                  <Textarea 
+                                    placeholder="Describe the purpose and goals of your support group..."
+                                    className="bg-white border-black text-black placeholder-gray-500"
+                                    rows={6}
+                                  />
+                                </div>
+
+                                <div>
+                                  <Label className="text-black">Group Rules</Label>
+                                  <Textarea 
+                                    placeholder="List the community guidelines and rules for your group..."
+                                    className="bg-white border-black text-black placeholder-gray-500"
+                                    rows={4}
+                                  />
+                                </div>
+
+                                <div className="space-y-2">
+                                  <Label className="text-black">Group Features</Label>
+                                  <div className="space-y-2">
+                                    <div className="flex items-center space-x-2">
+                                      <Switch className="data-[state=checked]:bg-black" />
+                                      <Label className="text-black">Enable video meetings</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                      <Switch className="data-[state=checked]:bg-black" />
+                                      <Label className="text-black">Allow file sharing</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                      <Switch className="data-[state=checked]:bg-black" />
+                                      <Label className="text-black">Anonymous posting option</Label>
+                                    </div>
+                                    <div className="flex items-center space-x-2">
+                                      <Switch className="data-[state=checked]:bg-black" />
+                                      <Label className="text-black">Trigger warning system</Label>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="border-t border-gray-200 pt-6">
+                              <div className="flex justify-between items-center">
+                                <div>
+                                  <h4 className="font-bold text-black">Moderation Requirements</h4>
+                                  <p className="text-sm text-gray-600">Creating a group requires moderation commitment</p>
+                                </div>
+                                <div className="flex gap-3">
+                                  <Button variant="outline" className="border-black text-black">
+                                    Save Draft
+                                  </Button>
+                                  <Button className="bg-black text-white">
+                                    Create Group
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="moderation" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Shield className="h-5 w-5 mr-2" />
+                              Moderation Dashboard
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                              <div className="text-center p-4 bg-red-50 rounded">
+                                <div className="text-2xl font-bold text-black">3</div>
+                                <div className="text-sm text-gray-600">Pending Reports</div>
+                              </div>
+                              <div className="text-center p-4 bg-yellow-50 rounded">
+                                <div className="text-2xl font-bold text-black">7</div>
+                                <div className="text-sm text-gray-600">Join Requests</div>
+                              </div>
+                              <div className="text-center p-4 bg-blue-50 rounded">
+                                <div className="text-2xl font-bold text-black">12</div>
+                                <div className="text-sm text-gray-600">Flagged Messages</div>
+                              </div>
+                              <div className="text-center p-4 bg-green-50 rounded">
+                                <div className="text-2xl font-bold text-black">98%</div>
+                                <div className="text-sm text-gray-600">Community Safety</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-4">
+                              <h4 className="font-bold text-black">Recent Actions Required</h4>
+                              {[
+                                { action: "Review reported message", group: "Body Positive Fashion", priority: "High", time: "5 min ago" },
+                                { action: "Approve new member", group: "Teen Style Confidence", priority: "Medium", time: "15 min ago" },
+                                { action: "Handle content flag", group: "Sustainable Fashion Warriors", priority: "Low", time: "1 hour ago" }
+                              ].map((item, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                  <div>
+                                    <p className="font-medium text-black">{item.action}</p>
+                                    <p className="text-sm text-gray-600">{item.group} • {item.time}</p>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <Badge className={`${item.priority === 'High' ? 'bg-red-100 text-red-700' : item.priority === 'Medium' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-700'}`}>
+                                      {item.priority}
+                                    </Badge>
+                                    <Button size="sm" className="bg-black text-white">
+                                      Review
+                                    </Button>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+                    </Tabs>
+                  </DialogContent>
                 </Dialog>
 
                 <Dialog open={showStatsModal} onOpenChange={setShowStatsModal}>
@@ -918,6 +2054,523 @@ export default function FashionConfessions() {
                       Analytics
                     </Button>
                   </DialogTrigger>
+                  <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+                    <DialogHeader>
+                      <DialogTitle className="text-black flex items-center">
+                        <BarChart3 className="h-5 w-5 mr-2" />
+                        Fashion Confessions Analytics Dashboard
+                      </DialogTitle>
+                    </DialogHeader>
+                    
+                    <Tabs defaultValue="overview" className="space-y-6">
+                      <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+                        <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white">Overview</TabsTrigger>
+                        <TabsTrigger value="trends" className="text-black data-[state=active]:bg-white">Trends</TabsTrigger>
+                        <TabsTrigger value="engagement" className="text-black data-[state=active]:bg-white">Engagement</TabsTrigger>
+                        <TabsTrigger value="community" className="text-black data-[state=active]:bg-white">Community</TabsTrigger>
+                        <TabsTrigger value="insights" className="text-black data-[state=active]:bg-white">AI Insights</TabsTrigger>
+                      </TabsList>
+
+                      <TabsContent value="overview" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardContent className="p-6 text-center">
+                              <div className="text-3xl font-bold text-black">2,847</div>
+                              <div className="text-sm text-gray-600">Total Confessions</div>
+                              <div className="text-xs text-green-600 mt-1">+12% this week</div>
+                            </CardContent>
+                          </Card>
+                          <Card className="bg-white border-gray-200">
+                            <CardContent className="p-6 text-center">
+                              <div className="text-3xl font-bold text-black">156K</div>
+                              <div className="text-sm text-gray-600">Community Members</div>
+                              <div className="text-xs text-green-600 mt-1">+8% this month</div>
+                            </CardContent>
+                          </Card>
+                          <Card className="bg-white border-gray-200">
+                            <CardContent className="p-6 text-center">
+                              <div className="text-3xl font-bold text-black">4.8</div>
+                              <div className="text-sm text-gray-600">Avg Support Score</div>
+                              <div className="text-xs text-blue-600 mt-1">+0.3 this month</div>
+                            </CardContent>
+                          </Card>
+                          <Card className="bg-white border-gray-200">
+                            <CardContent className="p-6 text-center">
+                              <div className="text-3xl font-bold text-black">97.2%</div>
+                              <div className="text-sm text-gray-600">Safety Rating</div>
+                              <div className="text-xs text-green-600 mt-1">Excellent</div>
+                            </CardContent>
+                          </Card>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <PieChart className="h-5 w-5 mr-2" />
+                                Popular Confession Categories
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { category: "Shopping Addiction", percentage: 28, count: 798, color: "bg-blue-500" },
+                                { category: "Body Image", percentage: 22, count: 626, color: "bg-green-500" },
+                                { category: "Style Regret", percentage: 18, count: 512, color: "bg-purple-500" },
+                                { category: "Fashion Mistakes", percentage: 16, count: 455, color: "bg-orange-500" },
+                                { category: "Secret Obsessions", percentage: 11, count: 313, color: "bg-pink-500" },
+                                { category: "Other", percentage: 5, count: 143, color: "bg-gray-500" }
+                              ].map((item, index) => (
+                                <div key={index} className="space-y-2">
+                                  <div className="flex justify-between items-center">
+                                    <span className="text-black font-medium">{item.category}</span>
+                                    <span className="text-sm text-gray-600">{item.count} confessions</span>
+                                  </div>
+                                  <div className="flex items-center space-x-3">
+                                    <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                      <div 
+                                        className={`${item.color} h-2 rounded-full`}
+                                        style={{ width: `${item.percentage}%` }}
+                                      ></div>
+                                    </div>
+                                    <span className="text-sm font-medium text-black">{item.percentage}%</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <LineChart className="h-5 w-5 mr-2" />
+                                Activity Timeline
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-3">
+                                {[
+                                  { time: "12 AM - 6 AM", confessions: 89, support: 234, color: "bg-blue-100" },
+                                  { time: "6 AM - 12 PM", confessions: 156, support: 445, color: "bg-green-100" },
+                                  { time: "12 PM - 6 PM", confessions: 298, support: 678, color: "bg-purple-100" },
+                                  { time: "6 PM - 12 AM", confessions: 445, support: 1023, color: "bg-orange-100" }
+                                ].map((period, index) => (
+                                  <div key={index} className={`p-3 rounded ${period.color}`}>
+                                    <div className="flex justify-between items-center mb-2">
+                                      <span className="font-medium text-black">{period.time}</span>
+                                      <span className="text-sm text-gray-600">Peak activity</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4 text-sm">
+                                      <div>
+                                        <span className="text-gray-600">Confessions:</span>
+                                        <div className="font-medium text-black">{period.confessions}</div>
+                                      </div>
+                                      <div>
+                                        <span className="text-gray-600">Support Given:</span>
+                                        <div className="font-medium text-black">{period.support}</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="trends" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <TrendingUp className="h-5 w-5 mr-2" />
+                                Trending Topics This Week
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { topic: "Fast Fashion Guilt", growth: "+156%", mentions: 234, sentiment: "Concerned" },
+                                { topic: "Sustainable Shopping", growth: "+89%", mentions: 189, sentiment: "Positive" },
+                                { topic: "Body Positivity", growth: "+67%", mentions: 456, sentiment: "Uplifting" },
+                                { topic: "Vintage Clothing", growth: "+45%", mentions: 123, sentiment: "Excited" },
+                                { topic: "Budget Fashion", growth: "+23%", mentions: 178, sentiment: "Hopeful" }
+                              ].map((trend, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                                  <div>
+                                    <h4 className="font-medium text-black">{trend.topic}</h4>
+                                    <p className="text-sm text-gray-600">{trend.mentions} mentions • {trend.sentiment}</p>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-700">{trend.growth}</Badge>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Calendar className="h-5 w-5 mr-2" />
+                                Seasonal Fashion Patterns
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { season: "Winter Fashion Anxiety", peak: "December - February", intensity: 85 },
+                                { season: "Spring Wardrobe Refresh", peak: "March - May", intensity: 78 },
+                                { season: "Summer Body Confidence", peak: "June - August", intensity: 92 },
+                                { season: "Fall Style Transition", peak: "September - November", intensity: 67 }
+                              ].map((pattern, index) => (
+                                <div key={index} className="space-y-2">
+                                  <div className="flex justify-between">
+                                    <span className="font-medium text-black">{pattern.season}</span>
+                                    <span className="text-sm text-gray-600">{pattern.peak}</span>
+                                  </div>
+                                  <div className="flex items-center space-x-3">
+                                    <Progress value={pattern.intensity} className="flex-1" />
+                                    <span className="text-sm font-medium text-black">{pattern.intensity}%</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+                        </div>
+
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Hash className="h-5 w-5 mr-2" />
+                              Trending Hashtags & Keywords
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                              {[
+                                { tag: "#sustainability", count: 1234, trend: "+45%" },
+                                { tag: "#bodypositivity", count: 2156, trend: "+23%" },
+                                { tag: "#thriftfind", count: 987, trend: "+67%" },
+                                { tag: "#shopaddiction", count: 1567, trend: "+12%" },
+                                { tag: "#ootdregret", count: 789, trend: "+34%" },
+                                { tag: "#styletips", count: 2345, trend: "+56%" },
+                                { tag: "#fashionfail", count: 1123, trend: "+29%" },
+                                { tag: "#confidence", count: 1890, trend: "+18%" }
+                              ].map((hashtag, index) => (
+                                <div key={index} className="p-3 bg-gray-50 rounded text-center">
+                                  <div className="font-bold text-black">{hashtag.tag}</div>
+                                  <div className="text-sm text-gray-600">{hashtag.count.toLocaleString()}</div>
+                                  <Badge className="bg-green-100 text-green-700 text-xs">{hashtag.trend}</Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+
+                      <TabsContent value="engagement" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Heart className="h-5 w-5 mr-2" />
+                                Support Metrics
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="text-center p-4 bg-pink-50 rounded">
+                                <div className="text-2xl font-bold text-black">89.6%</div>
+                                <div className="text-sm text-gray-600">Confessions Receive Support</div>
+                              </div>
+                              <div className="space-y-3">
+                                <div className="flex justify-between">
+                                  <span className="text-black">Avg Response Time</span>
+                                  <span className="font-medium text-black">12 minutes</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-black">Support Quality Score</span>
+                                  <span className="font-medium text-black">4.7/5.0</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-black">Helpful Comments</span>
+                                  <span className="font-medium text-black">94.2%</span>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <MessageCircle className="h-5 w-5 mr-2" />
+                                Comment Analysis
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="text-center p-4 bg-blue-50 rounded">
+                                <div className="text-2xl font-bold text-black">24.7K</div>
+                                <div className="text-sm text-gray-600">Total Comments This Month</div>
+                              </div>
+                              <div className="space-y-3">
+                                {[
+                                  { type: "Supportive", percentage: 78, color: "bg-green-500" },
+                                  { type: "Advice", percentage: 15, color: "bg-blue-500" },
+                                  { type: "Sharing Experience", percentage: 5, color: "bg-purple-500" },
+                                  { type: "Questions", percentage: 2, color: "bg-orange-500" }
+                                ].map((comment, index) => (
+                                  <div key={index} className="space-y-1">
+                                    <div className="flex justify-between">
+                                      <span className="text-black text-sm">{comment.type}</span>
+                                      <span className="text-black text-sm font-medium">{comment.percentage}%</span>
+                                    </div>
+                                    <div className="w-full bg-gray-200 rounded-full h-2">
+                                      <div className={`${comment.color} h-2 rounded-full`} style={{ width: `${comment.percentage}%` }}></div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Award className="h-5 w-5 mr-2" />
+                                Top Contributors
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              {[
+                                { user: "StyleSupporter_23", contributions: 456, badge: "Helper" },
+                                { user: "FashionMentor_7", contributions: 389, badge: "Guide" },
+                                { user: "ConfidenceCoach_19", contributions: 267, badge: "Mentor" },
+                                { user: "WellnessWarrior_45", contributions: 234, badge: "Supporter" }
+                              ].map((contributor, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                                  <div>
+                                    <div className="font-medium text-black">{contributor.user}</div>
+                                    <div className="text-sm text-gray-600">{contributor.contributions} helpful responses</div>
+                                  </div>
+                                  <Badge className="bg-purple-100 text-purple-700">{contributor.badge}</Badge>
+                                </div>
+                              ))}
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="community" className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Users className="h-5 w-5 mr-2" />
+                                Community Health Metrics
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="grid grid-cols-2 gap-4">
+                                <div className="text-center p-4 bg-green-50 rounded">
+                                  <div className="text-xl font-bold text-black">97.2%</div>
+                                  <div className="text-sm text-gray-600">Safety Score</div>
+                                </div>
+                                <div className="text-center p-4 bg-blue-50 rounded">
+                                  <div className="text-xl font-bold text-black">4.8/5</div>
+                                  <div className="text-sm text-gray-600">Community Rating</div>
+                                </div>
+                                <div className="text-center p-4 bg-purple-50 rounded">
+                                  <div className="text-xl font-bold text-black">0.03%</div>
+                                  <div className="text-sm text-gray-600">Report Rate</div>
+                                </div>
+                                <div className="text-center p-4 bg-orange-50 rounded">
+                                  <div className="text-xl font-bold text-black">8.7s</div>
+                                  <div className="text-sm text-gray-600">Avg Moderation Time</div>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-3">
+                                <h4 className="font-bold text-black">Moderation Statistics</h4>
+                                {[
+                                  { action: "Auto-resolved", count: 1847, percentage: 89 },
+                                  { action: "Human review", count: 156, percentage: 8 },
+                                  { action: "Content removed", count: 23, percentage: 2 },
+                                  { action: "User warnings", count: 12, percentage: 1 }
+                                ].map((stat, index) => (
+                                  <div key={index} className="flex items-center justify-between">
+                                    <span className="text-black">{stat.action}</span>
+                                    <div className="flex items-center space-x-2">
+                                      <span className="text-sm text-gray-600">{stat.count}</span>
+                                      <span className="text-sm font-medium text-black">({stat.percentage}%)</span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </CardContent>
+                          </Card>
+
+                          <Card className="bg-white border-gray-200">
+                            <CardHeader>
+                              <CardTitle className="text-black flex items-center">
+                                <Globe className="h-5 w-5 mr-2" />
+                                Global Participation
+                              </CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                              <div className="space-y-3">
+                                {[
+                                  { region: "North America", users: 45678, percentage: 42 },
+                                  { region: "Europe", users: 34567, percentage: 32 },
+                                  { region: "Asia Pacific", users: 18923, percentage: 17 },
+                                  { region: "Latin America", users: 6789, percentage: 6 },
+                                  { region: "Other", users: 3245, percentage: 3 }
+                                ].map((region, index) => (
+                                  <div key={index} className="space-y-2">
+                                    <div className="flex justify-between">
+                                      <span className="text-black font-medium">{region.region}</span>
+                                      <span className="text-sm text-gray-600">{region.users.toLocaleString()} users</span>
+                                    </div>
+                                    <div className="flex items-center space-x-3">
+                                      <Progress value={region.percentage} className="flex-1" />
+                                      <span className="text-sm font-medium text-black">{region.percentage}%</span>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="pt-4 border-t border-gray-200">
+                                <h4 className="font-bold text-black mb-3">Peak Activity Hours (GMT)</h4>
+                                <div className="grid grid-cols-3 gap-2 text-sm">
+                                  <div className="text-center p-2 bg-gray-50 rounded">
+                                    <div className="font-medium text-black">Morning</div>
+                                    <div className="text-gray-600">6AM - 12PM</div>
+                                  </div>
+                                  <div className="text-center p-2 bg-blue-50 rounded border border-blue-200">
+                                    <div className="font-medium text-black">Evening</div>
+                                    <div className="text-gray-600">6PM - 12AM</div>
+                                    <div className="text-xs text-blue-600">Peak</div>
+                                  </div>
+                                  <div className="text-center p-2 bg-gray-50 rounded">
+                                    <div className="font-medium text-black">Night</div>
+                                    <div className="text-gray-600">12AM - 6AM</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </TabsContent>
+
+                      <TabsContent value="insights" className="space-y-6">
+                        <Card className="bg-white border-gray-200">
+                          <CardHeader>
+                            <CardTitle className="text-black flex items-center">
+                              <Lightbulb className="h-5 w-5 mr-2" />
+                              AI-Generated Platform Insights
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Behavioral Patterns</h4>
+                                {[
+                                  {
+                                    insight: "Evening Vulnerability Window",
+                                    description: "Users are 3x more likely to share sensitive confessions between 9-11 PM",
+                                    confidence: 94,
+                                    actionable: "Increase moderation during these hours"
+                                  },
+                                  {
+                                    insight: "Support Response Correlation",
+                                    description: "Confessions with vulnerability scores >7 receive 40% more supportive responses",
+                                    confidence: 87,
+                                    actionable: "Highlight vulnerable posts for community attention"
+                                  },
+                                  {
+                                    insight: "Recovery Success Indicators",
+                                    description: "Users who engage in support threads show 67% improvement in confidence metrics",
+                                    confidence: 91,
+                                    actionable: "Encourage community engagement features"
+                                  }
+                                ].map((pattern, index) => (
+                                  <div key={index} className="p-4 bg-blue-50 rounded border border-blue-200">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <h5 className="font-bold text-black">{pattern.insight}</h5>
+                                      <Badge className="bg-blue-100 text-blue-700">{pattern.confidence}% confident</Badge>
+                                    </div>
+                                    <p className="text-sm text-gray-600 mb-3">{pattern.description}</p>
+                                    <div className="text-xs text-blue-700 font-medium">💡 {pattern.actionable}</div>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="space-y-4">
+                                <h4 className="font-bold text-black">Predictive Analytics</h4>
+                                {[
+                                  {
+                                    prediction: "Seasonal Fashion Anxiety Peak",
+                                    forecast: "23% increase in body image confessions expected in next 2 weeks",
+                                    probability: 89,
+                                    preparation: "Schedule additional therapy sessions"
+                                  },
+                                  {
+                                    prediction: "Community Growth Trajectory",
+                                    forecast: "Platform will reach 200K users by March 2024",
+                                    probability: 76,
+                                    preparation: "Scale moderation team and infrastructure"
+                                  },
+                                  {
+                                    prediction: "Support Quality Maintenance",
+                                    forecast: "Current support quality sustainable with 15% growth rate",
+                                    probability: 83,
+                                    preparation: "Maintain mentor recruitment pace"
+                                  }
+                                ].map((prediction, index) => (
+                                  <div key={index} className="p-4 bg-green-50 rounded border border-green-200">
+                                    <div className="flex justify-between items-start mb-2">
+                                      <h5 className="font-bold text-black">{prediction.prediction}</h5>
+                                      <Badge className="bg-green-100 text-green-700">{prediction.probability}% likely</Badge>
+                                    </div>
+                                    <p className="text-sm text-gray-600 mb-3">{prediction.forecast}</p>
+                                    <div className="text-xs text-green-700 font-medium">🔮 {prediction.preparation}</div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="pt-6 border-t border-gray-200">
+                              <h4 className="font-bold text-black mb-4">Recommended Actions</h4>
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {[
+                                  { action: "Expand Teen Support", priority: "High", impact: "Medium", timeline: "2 weeks" },
+                                  { action: "Add Crisis Detection", priority: "Critical", impact: "High", timeline: "1 week" },
+                                  { action: "Gamify Support System", priority: "Medium", impact: "High", timeline: "1 month" },
+                                  { action: "Improve Mobile UX", priority: "Medium", impact: "Medium", timeline: "3 weeks" },
+                                  { action: "Launch Therapy Integration", priority: "High", impact: "High", timeline: "6 weeks" },
+                                  { action: "Create Wellness Tracker", priority: "Low", impact: "Medium", timeline: "2 months" }
+                                ].map((action, index) => (
+                                  <div key={index} className="p-3 bg-gray-50 rounded border border-gray-200">
+                                    <h5 className="font-medium text-black mb-2">{action.action}</h5>
+                                    <div className="space-y-1 text-xs">
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Priority:</span>
+                                        <Badge className={`${action.priority === 'Critical' ? 'bg-red-100 text-red-700' : action.priority === 'High' ? 'bg-orange-100 text-orange-700' : action.priority === 'Medium' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-700'}`}>
+                                          {action.priority}
+                                        </Badge>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Impact:</span>
+                                        <span className="text-black">{action.impact}</span>
+                                      </div>
+                                      <div className="flex justify-between">
+                                        <span className="text-gray-600">Timeline:</span>
+                                        <span className="text-black">{action.timeline}</span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </TabsContent>
+                    </Tabs>
+                  </DialogContent>
                 </Dialog>
 
                 <Button 
