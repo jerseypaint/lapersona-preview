@@ -2263,42 +2263,108 @@ export default function CelebrityAuctions() {
               </div>
             </div>
 
-            {/* Live Tab */}
-            <TabsContent value="live" className="space-y-6">
-              <div className="grid lg:grid-cols-4 gap-6">
-                {/* Sidebar */}
+            {/* Live Tab - Redesigned Layout */}
+            <TabsContent value="live" className="space-y-12">
+              {/* Top Section: Search & Filters */}
+              <div className="bg-white border-2 border-black p-8">
                 <div className="space-y-6">
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-2xl font-bold text-black">Live Celebrity Auctions</h3>
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-red-100 text-red-800 border-red-200">
+                        <div className="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                        247 Live Auctions
+                      </Badge>
+                      <Badge className="bg-green-100 text-green-800 border-green-200">
+                        42,847 Active Bidders
+                      </Badge>
+                    </div>
+                  </div>
+
+                  {/* Enhanced Search Bar */}
+                  <div className="flex gap-6">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-gray-400" />
+                      <Input
+                        placeholder="Search by celebrity, designer, or item type..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        className="pl-16 border-2 border-black h-16 text-lg bg-white rounded-lg font-medium"
+                      />
+                    </div>
+                    <Select>
+                      <SelectTrigger className="w-64 border-2 border-black h-16 text-lg rounded-lg">
+                        <SelectValue placeholder="Price Range" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Price Ranges</SelectItem>
+                        <SelectItem value="under-1k">Under $1,000</SelectItem>
+                        <SelectItem value="1k-10k">$1,000 - $10,000</SelectItem>
+                        <SelectItem value="10k-50k">$10,000 - $50,000</SelectItem>
+                        <SelectItem value="over-50k">Over $50,000</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Select>
+                      <SelectTrigger className="w-56 border-2 border-black h-16 text-lg rounded-lg">
+                        <SelectValue placeholder="Celebrity" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Celebrities</SelectItem>
+                        <SelectItem value="bella-hadid">Bella Hadid</SelectItem>
+                        <SelectItem value="rihanna">Rihanna</SelectItem>
+                        <SelectItem value="kim-kardashian">Kim Kardashian</SelectItem>
+                        <SelectItem value="taylor-swift">Taylor Swift</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Premium Filter Tags */}
+                  <div className="flex flex-wrap gap-4">
+                    {['Live Now', 'Ending Today', 'No Reserve', 'Charity Auction', 'Authenticated Items', 'Buy Now Available', 'Featured Auctions', 'VIP Access'].map((filter) => (
+                      <Badge key={filter} variant="outline" className="cursor-pointer border-2 border-black text-black bg-white px-6 py-3 text-base font-medium rounded-lg">
+                        {filter}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Content Grid */}
+              <div className="grid grid-cols-12 gap-12">
+                {/* Left Sidebar - Categories & Stats */}
+                <div className="col-span-3 space-y-8">
+                  {/* Auction Categories */}
                   <Card className="border-2 border-black bg-white">
-                    <CardHeader className="pb-4">
-                      <CardTitle className="text-xl font-bold text-black flex items-center">
-                        <Layers className="h-6 w-6 mr-2" />
+                    <CardHeader className="pb-6">
+                      <CardTitle className="text-2xl font-bold text-black flex items-center">
+                        <Layers className="h-7 w-7 mr-3" />
                         Auction Categories
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-3">
+                    <CardContent className="space-y-4">
                       {categories.map((category) => {
                         const IconComponent = category.icon;
                         return (
                           <button
                             key={category.id}
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`w-full flex items-center justify-between p-4 rounded-lg border-2 ${
+                            className={`w-full flex items-center justify-between p-6 rounded-xl border-2 transition-all duration-200 ${
                               selectedCategory === category.id
                                 ? 'bg-black text-white border-black'
                                 : 'bg-white text-black border-gray-200'
                             }`}
                           >
                             <div className="flex items-center">
-                              <IconComponent className="h-5 w-5 mr-3" />
-                              <span className="font-medium">{category.label}</span>
+                              <IconComponent className="h-6 w-6 mr-4" />
+                              <span className="font-semibold text-lg">{category.label}</span>
                             </div>
-                            <div className="flex flex-col items-end">
-                              <Badge variant="outline" className={`text-sm mb-1 ${
+                            <div className="flex flex-col items-end space-y-1">
+                              <Badge variant="outline" className={`text-base px-3 py-1 ${
                                 selectedCategory === category.id ? 'border-white text-white' : 'border-black text-black'
                               }`}>
                                 {category.count}
                               </Badge>
-                              <span className={`text-sm font-medium ${
+                              <span className={`text-base font-semibold ${
                                 selectedCategory === category.id ? 'text-green-300' : 'text-green-600'
                               }`}>
                                 {category.trend}
@@ -2310,132 +2376,191 @@ export default function CelebrityAuctions() {
                     </CardContent>
                   </Card>
 
-                  {/* Live Auctions Widget */}
+                  {/* Live Auction Streams */}
                   <Card className="border-2 border-black bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center text-black text-xl font-bold">
-                        <Radio className="h-6 w-6 mr-2 text-red-500" />
-                        Live Auction Streams
+                    <CardHeader className="pb-6">
+                      <CardTitle className="flex items-center text-black text-2xl font-bold">
+                        <Radio className="h-7 w-7 mr-3 text-red-500" />
+                        Live Streams
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="space-y-6">
                       {liveAuctions.map((auction) => (
-                        <div key={auction.id} className="p-4 bg-gray-50 rounded-lg border-2 border-gray-200">
-                          <div className="flex items-center space-x-3 mb-3">
-                            <img src={auction.host.avatar} alt="" className="w-10 h-10 rounded-full border-2 border-black" />
+                        <div key={auction.id} className="p-6 bg-gray-50 rounded-xl border-2 border-gray-200">
+                          <div className="flex items-center space-x-4 mb-4">
+                            <img src={auction.host.avatar} alt="" className="w-14 h-14 rounded-full border-2 border-black" />
                             <div className="flex-1">
-                              <p className="font-bold text-black">{auction.host.name}</p>
-                              <div className="flex items-center">
-                                <div className="w-2 h-2 bg-red-500 rounded-full mr-2"></div>
-                                <p className="text-sm text-red-600 font-medium">{auction.viewers.toLocaleString()} watching</p>
+                              <p className="font-bold text-black text-lg">{auction.host.name}</p>
+                              <div className="flex items-center mt-1">
+                                <div className="w-3 h-3 bg-red-500 rounded-full mr-3 animate-pulse"></div>
+                                <p className="text-red-600 font-semibold">{auction.viewers.toLocaleString()} watching</p>
                               </div>
                             </div>
                           </div>
-                          <p className="text-black font-medium mb-3">{auction.title}</p>
+                          <p className="text-black font-semibold mb-4 text-base leading-relaxed">{auction.title}</p>
                           <Button 
                             size="lg" 
-                            className="w-full bg-black text-white py-3"
+                            className="w-full bg-black text-white py-4 text-lg font-semibold rounded-lg"
                             onClick={() => {
                               setSelectedLiveAuction(auction);
                               setShowLiveAuctionModal(true);
                             }}
                           >
-                            <Play className="h-4 w-4 mr-2" />
+                            <Play className="h-5 w-5 mr-3" />
                             Join Live Auction
                           </Button>
                         </div>
                       ))}
                     </CardContent>
                   </Card>
+                </div>
 
-                  {/* Top Bidders */}
+                {/* Main Content Area */}
+                <div className="col-span-6">
+                  {/* Featured Auction Highlight */}
+                  <div className="mb-12">
+                    <Card className="border-2 border-black bg-white overflow-hidden">
+                      <div className="relative bg-gradient-to-r from-gray-50 to-gray-100 p-8">
+                        <div className="absolute top-6 right-6">
+                          <Badge className="bg-red-100 text-red-800 border-red-200 px-4 py-2 text-base">
+                            <Crown className="h-4 w-4 mr-2" />
+                            Featured Auction
+                          </Badge>
+                        </div>
+                        <div className="space-y-4">
+                          <h3 className="text-3xl font-bold text-black">Zendaya's Met Gala Collection</h3>
+                          <p className="text-gray-600 text-lg">Exclusive auction featuring iconic red carpet pieces</p>
+                          <div className="flex items-center space-x-6">
+                            <div className="text-center">
+                              <p className="text-3xl font-bold text-black">$125,400</p>
+                              <p className="text-gray-600">Current Bid</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="text-3xl font-bold text-black">47</p>
+                              <p className="text-gray-600">Total Bids</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="text-3xl font-bold text-black">2h 34m</p>
+                              <p className="text-gray-600">Time Left</p>
+                            </div>
+                          </div>
+                          <Button size="lg" className="bg-black text-white px-8 py-4 text-lg font-semibold rounded-lg">
+                            View Full Details
+                          </Button>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+
+                  {/* Auction Grid */}
+                  <div className="space-y-8">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-2xl font-bold text-black">Active Auctions</h3>
+                      <div className="flex items-center space-x-4">
+                        <span className="text-gray-600">View:</span>
+                        <Button variant="outline" size="sm" className={`border-2 ${viewMode === 'grid' ? 'bg-black text-white' : 'border-black text-black'}`}>
+                          Grid
+                        </Button>
+                        <Button variant="outline" size="sm" className={`border-2 ${viewMode === 'list' ? 'bg-black text-white' : 'border-black text-black'}`}>
+                          List
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className={`grid gap-8 ${viewMode === 'grid' ? 'md:grid-cols-2' : 'grid-cols-1'}`}>
+                      {enhancedAuctionItems.map((item) => (
+                        <EnhancedAuctionCard key={item.id} item={item} />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Sidebar - Top Bidders & Stats */}
+                <div className="col-span-3 space-y-8">
+                  {/* Top Bidders Leaderboard */}
                   <Card className="border-2 border-black bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center text-black text-xl font-bold">
-                        <Trophy className="h-6 w-6 mr-2 text-yellow-500" />
-                        Top Bidders Today
+                    <CardHeader className="pb-6">
+                      <CardTitle className="flex items-center text-black text-2xl font-bold">
+                        <Trophy className="h-7 w-7 mr-3 text-yellow-500" />
+                        Top Bidders
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent className="space-y-6">
                       {enhancedAuctionItems.flatMap(item => item.bidHistory.slice(0, 1)).slice(0, 5).map((bid, index) => (
-                        <div key={bid.id} className="flex items-center space-x-4 p-3 rounded-lg border-2 border-gray-200 bg-gray-50">
-                          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-black text-white text-sm font-bold">
+                        <div key={bid.id} className="flex items-center space-x-4 p-4 rounded-xl border-2 border-gray-200 bg-gray-50">
+                          <div className="flex items-center justify-center w-10 h-10 rounded-full bg-black text-white text-lg font-bold">
                             {index + 1}
                           </div>
-                          <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center border-2 border-black">
-                            <span className="text-sm font-bold text-black">
+                          <div className="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center border-2 border-black">
+                            <span className="text-lg font-bold text-black">
                               {bid.bidder.username.charAt(0).toUpperCase()}
                             </span>
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-bold text-black truncate">{bid.bidder.username}</p>
-                            <p className="text-sm text-gray-600 font-medium">${bid.amount.toLocaleString()}</p>
+                            <p className="font-bold text-black truncate text-base">{bid.bidder.username}</p>
+                            <p className="text-gray-600 font-semibold">${bid.amount.toLocaleString()}</p>
                           </div>
-                          <Badge variant="outline" className="border-black text-black">
+                          <Badge variant="outline" className="border-black text-black px-3 py-1">
                             VIP
                           </Badge>
                         </div>
                       ))}
                     </CardContent>
                   </Card>
-                </div>
 
-                {/* Main Content */}
-                <div className="lg:col-span-3">
-                  {/* Search and Filters */}
-                  <div className="mb-8 space-y-6">
-                    <div className="flex gap-6">
-                      <div className="relative flex-1">
-                        <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                        <Input
-                          placeholder="Search auctions, celebrities, or items..."
-                          value={searchTerm}
-                          onChange={(e) => setSearchTerm(e.target.value)}
-                          className="pl-12 border-2 border-black h-14 text-base bg-white"
-                        />
+                  {/* Market Stats */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader className="pb-6">
+                      <CardTitle className="text-2xl font-bold text-black flex items-center">
+                        <TrendingUp className="h-7 w-7 mr-3" />
+                        Market Stats
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600 text-base">Total Volume (24h)</span>
+                          <span className="font-bold text-black text-lg">$2.4M</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600 text-base">Average Sale Price</span>
+                          <span className="font-bold text-black text-lg">$8,640</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600 text-base">Success Rate</span>
+                          <span className="font-bold text-black text-lg">96.4%</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600 text-base">Active Bidders</span>
+                          <span className="font-bold text-black text-lg">42.3K</span>
+                        </div>
                       </div>
-                      <Select>
-                        <SelectTrigger className="w-52 border-2 border-black h-14 text-base">
-                          <SelectValue placeholder="Price Range" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">All Price Ranges</SelectItem>
-                          <SelectItem value="under-1k">Under $1,000</SelectItem>
-                          <SelectItem value="1k-10k">$1,000 - $10,000</SelectItem>
-                          <SelectItem value="10k-50k">$10,000 - $50,000</SelectItem>
-                          <SelectItem value="over-50k">Over $50,000</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <Select>
-                        <SelectTrigger className="w-48 border-2 border-black h-14 text-base">
-                          <SelectValue placeholder="Celebrity" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="all">All Celebrities</SelectItem>
-                          <SelectItem value="bella-hadid">Bella Hadid</SelectItem>
-                          <SelectItem value="rihanna">Rihanna</SelectItem>
-                          <SelectItem value="kim-kardashian">Kim Kardashian</SelectItem>
-                          <SelectItem value="taylor-swift">Taylor Swift</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                      <Button variant="outline" className="w-full border-2 border-black text-black py-3 text-base font-semibold">
+                        View Full Analytics
+                      </Button>
+                    </CardContent>
+                  </Card>
 
-                    {/* Quick Filters */}
-                    <div className="flex flex-wrap gap-3">
-                      {['Live Now', 'Ending Today', 'No Reserve', 'Charity Auction', 'Authenticated Items', 'Buy Now Available', 'Featured Auctions', 'VIP Access'].map((filter) => (
-                        <Badge key={filter} variant="outline" className="cursor-pointer border-2 border-black text-black bg-white px-4 py-2 text-sm font-medium">
-                          {filter}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Auction Grid */}
-                  <div className={`grid gap-6 ${viewMode === 'grid' ? 'md:grid-cols-2 xl:grid-cols-3' : 'grid-cols-1'}`}>
-                    {enhancedAuctionItems.map((item) => (
-                      <EnhancedAuctionCard key={item.id} item={item} />
-                    ))}
-                  </div>
+                  {/* Quick Actions */}
+                  <Card className="border-2 border-black bg-white">
+                    <CardHeader className="pb-6">
+                      <CardTitle className="text-2xl font-bold text-black">Quick Actions</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button className="w-full bg-black text-white py-4 text-base font-semibold rounded-lg">
+                        <Bell className="h-5 w-5 mr-2" />
+                        Set Price Alerts
+                      </Button>
+                      <Button variant="outline" className="w-full border-2 border-black text-black py-4 text-base font-semibold rounded-lg">
+                        <Heart className="h-5 w-5 mr-2" />
+                        View Watchlist
+                      </Button>
+                      <Button variant="outline" className="w-full border-2 border-black text-black py-4 text-base font-semibold rounded-lg">
+                        <Calendar className="h-5 w-5 mr-2" />
+                        Upcoming Auctions
+                      </Button>
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
             </TabsContent>
