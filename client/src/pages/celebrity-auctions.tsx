@@ -21,8 +21,10 @@ import {
   ShoppingBag,
   Gem,
   Watch,
-  Shirt
+  Shirt,
+  X
 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 
 interface AuctionItem {
   id: string;
@@ -60,7 +62,7 @@ const mockAuctionItems: AuctionItem[] = [
     id: '2',
     title: 'Hermès Birkin Bag',
     celebrity: 'Kim Kardashian',
-    currentBid: 28500,
+    currentBid: 45000,
     reservePrice: 25000,
     timeRemaining: '5h 12m',
     bidCount: 89,
@@ -85,6 +87,51 @@ const mockAuctionItems: AuctionItem[] = [
     description: 'Custom Christian Louboutin heels worn to Met Gala afterparty.',
     isLive: false,
     isAuthenticated: true
+  },
+  {
+    id: '4',
+    title: 'Charity Auction: Gucci Gown',
+    celebrity: 'Emma Stone',
+    currentBid: 12500,
+    reservePrice: 8000,
+    timeRemaining: '6h 45m',
+    bidCount: 34,
+    watchers: 298,
+    imageUrl: '/placeholder.jpg',
+    category: 'Designer Clothing',
+    description: 'Stunning Gucci gown worn to Oscars, proceeds benefit education charity.',
+    isLive: true,
+    isAuthenticated: true
+  },
+  {
+    id: '5',
+    title: 'Vintage Rolex Watch',
+    celebrity: 'Leonardo DiCaprio',
+    currentBid: 35000,
+    reservePrice: 30000,
+    timeRemaining: '3h 22m',
+    bidCount: 67,
+    watchers: 445,
+    imageUrl: '/placeholder.jpg',
+    category: 'Luxury Watches',
+    description: 'Rare vintage Rolex Submariner, worn during film premieres.',
+    isLive: true,
+    isAuthenticated: true
+  },
+  {
+    id: '6',
+    title: 'Cartier Diamond Necklace',
+    celebrity: 'Scarlett Johansson',
+    currentBid: 89000,
+    reservePrice: 75000,
+    timeRemaining: '4h 18m',
+    bidCount: 112,
+    watchers: 789,
+    imageUrl: '/placeholder.jpg',
+    category: 'Fine Jewelry',
+    description: 'Exquisite Cartier diamond necklace worn to Cannes Film Festival.',
+    isLive: true,
+    isAuthenticated: true
   }
 ];
 
@@ -97,7 +144,17 @@ const categories = [
   { id: 'watches', label: 'Luxury Watches', icon: Watch, count: 14 }
 ];
 
-function AuctionCard({ item }: { item: AuctionItem }) {
+function AuctionCard({ 
+  item, 
+  onPlaceBid, 
+  onToggleWatchlist, 
+  isWatched 
+}: { 
+  item: AuctionItem;
+  onPlaceBid: (item: AuctionItem) => void;
+  onToggleWatchlist: (itemId: string) => void;
+  isWatched: boolean;
+}) {
   return (
     <Card className="border border-gray-200 bg-white rounded-lg overflow-hidden">
       <div className="aspect-square bg-gray-100 relative">
@@ -110,6 +167,11 @@ function AuctionCard({ item }: { item: AuctionItem }) {
           {item.isAuthenticated && (
             <Badge className="bg-green-100 text-green-800 border-green-200">
               ✓ Authenticated
+            </Badge>
+          )}
+          {item.currentBid >= item.reservePrice && (
+            <Badge className="bg-blue-100 text-blue-800 border-blue-200">
+              Reserve Met
             </Badge>
           )}
         </div>
@@ -126,6 +188,7 @@ function AuctionCard({ item }: { item: AuctionItem }) {
           <div>
             <h3 className="font-bold text-black text-lg">{item.title}</h3>
             <p className="text-gray-600 text-sm">by {item.celebrity}</p>
+            <p className="text-gray-500 text-xs mt-1 line-clamp-2">{item.description}</p>
           </div>
           
           <div className="space-y-2">
@@ -135,7 +198,9 @@ function AuctionCard({ item }: { item: AuctionItem }) {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm text-gray-600">Reserve</span>
-              <span className="text-sm text-green-600">${item.reservePrice.toLocaleString()}</span>
+              <span className={`text-sm ${item.currentBid >= item.reservePrice ? 'text-green-600' : 'text-orange-600'}`}>
+                ${item.reservePrice.toLocaleString()}
+              </span>
             </div>
           </div>
           
@@ -151,11 +216,21 @@ function AuctionCard({ item }: { item: AuctionItem }) {
           </div>
           
           <div className="flex gap-3 pt-2">
-            <Button size="sm" className="flex-1 bg-black text-white">
-              Place Bid
+            <Button 
+              size="sm" 
+              className="flex-1 bg-black text-white"
+              onClick={() => onPlaceBid(item)}
+              disabled={!item.isLive}
+            >
+              {item.isLive ? 'Place Bid' : 'Bidding Closed'}
             </Button>
-            <Button size="sm" variant="outline" className="border-gray-300 text-black">
-              <Heart className="h-4 w-4" />
+            <Button 
+              size="sm" 
+              variant="outline" 
+              className={`border-gray-300 ${isWatched ? 'text-red-600 border-red-300' : 'text-black'}`}
+              onClick={() => onToggleWatchlist(item.id)}
+            >
+              <Heart className={`h-4 w-4 ${isWatched ? 'fill-current' : ''}`} />
             </Button>
           </div>
         </div>
@@ -169,6 +244,93 @@ export default function CelebrityAuctions() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [watchlist, setWatchlist] = useState<string[]>([]);
+  const [showBidModal, setShowBidModal] = useState(false);
+  const [selectedAuction, setSelectedAuction] = useState<AuctionItem | null>(null);
+
+  // Action handlers
+  const handlePlaceBid = (item: AuctionItem) => {
+    setSelectedAuction(item);
+    setShowBidModal(true);
+  };
+
+  const toggleWatchlist = (itemId: string) => {
+    setWatchlist(prev => 
+      prev.includes(itemId) 
+        ? prev.filter(id => id !== itemId)
+        : [...prev, itemId]
+    );
+  };
+
+  const handlePriceAlert = () => {
+    alert('Price alert feature would be implemented here. You would set up notifications for when auction prices reach certain thresholds.');
+  };
+
+  const handleViewWatchlist = () => {
+    const watchedItems = filteredAuctions.filter(item => watchlist.includes(item.id));
+    if (watchedItems.length === 0) {
+      alert('Your watchlist is empty. Click the heart icon on any auction to add it to your watchlist.');
+    } else {
+      alert(`You have ${watchedItems.length} items in your watchlist:\n${watchedItems.map(item => `• ${item.title} by ${item.celebrity}`).join('\n')}`);
+    }
+  };
+
+  const handleUpcomingAuctions = () => {
+    alert('Upcoming auctions feature would show future scheduled auctions. Currently viewing live auctions only.');
+  };
+
+  // Filter handling functions
+  const toggleFilter = (filter: string) => {
+    setSelectedFilters(prev => 
+      prev.includes(filter) 
+        ? prev.filter(f => f !== filter)
+        : [...prev, filter]
+    );
+  };
+
+  // Filter auction items based on selected filters
+  const getFilteredAuctions = () => {
+    return mockAuctionItems.filter(item => {
+      // Search term filter
+      if (searchTerm && !item.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
+          !item.celebrity.toLowerCase().includes(searchTerm.toLowerCase())) {
+        return false;
+      }
+
+      // Category filter
+      if (selectedCategory !== 'all') {
+        const categoryMap: { [key: string]: string } = {
+          'clothing': 'Designer Clothing',
+          'handbags': 'Handbags', 
+          'shoes': 'Shoes',
+          'jewelry': 'Fine Jewelry',
+          'watches': 'Luxury Watches'
+        };
+        if (item.category !== categoryMap[selectedCategory]) {
+          return false;
+        }
+      }
+
+      // Badge filters
+      if (selectedFilters.length > 0) {
+        const filterChecks = {
+          'Live Now': item.isLive,
+          'Ending Today': item.timeRemaining.includes('h') && !item.timeRemaining.includes('d'),
+          'No Reserve': item.currentBid >= item.reservePrice,
+          'Charity Auction': item.title.toLowerCase().includes('charity'),
+          'Authenticated': item.isAuthenticated,
+          'Buy Now': item.currentBid > item.reservePrice * 1.5
+        };
+
+        return selectedFilters.every(filter => filterChecks[filter as keyof typeof filterChecks]);
+      }
+
+      return true;
+    });
+  };
+
+  const filteredAuctions = getFilteredAuctions();
 
   return (
     <div className="min-h-screen bg-white">
@@ -284,16 +446,64 @@ export default function CelebrityAuctions() {
                 </div>
                 
                 <div className="flex flex-wrap gap-3">
-                  {['Live Now', 'Ending Today', 'No Reserve', 'Charity Auction', 'Authenticated', 'Buy Now'].map((filter) => (
-                    <Badge 
-                      key={filter} 
-                      variant="outline" 
-                      className="cursor-pointer border border-gray-300 text-black px-4 py-2 rounded-lg font-medium"
-                    >
-                      {filter}
-                    </Badge>
-                  ))}
+                  {['Live Now', 'Ending Today', 'No Reserve', 'Charity Auction', 'Authenticated', 'Buy Now'].map((filter) => {
+                    const isSelected = selectedFilters.includes(filter);
+                    const filterDescriptions = {
+                      'Live Now': 'Show only auctions currently accepting bids',
+                      'Ending Today': 'Auctions ending within hours (no days remaining)',
+                      'No Reserve': 'Current bid meets or exceeds reserve price',
+                      'Charity Auction': 'Proceeds benefit charitable causes',
+                      'Authenticated': 'Items verified by professional authenticators',
+                      'Buy Now': 'Items with immediate purchase options (high bids)'
+                    };
+
+                    return (
+                      <Badge 
+                        key={filter} 
+                        variant="outline" 
+                        onClick={() => toggleFilter(filter)}
+                        title={filterDescriptions[filter as keyof typeof filterDescriptions]}
+                        className={`cursor-pointer px-4 py-2 rounded-lg font-medium transition-colors ${
+                          isSelected 
+                            ? 'bg-black text-white border-black' 
+                            : 'border-gray-300 text-black hover:bg-gray-50'
+                        }`}
+                      >
+                        {filter}
+                        {isSelected && ' ✓'}
+                      </Badge>
+                    );
+                  })}
                 </div>
+
+                {/* Show active filters summary */}
+                {selectedFilters.length > 0 && (
+                  <div className="flex items-center gap-3 pt-2 border-t border-gray-200">
+                    <span className="text-sm text-gray-600">Active filters:</span>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedFilters.map((filter) => (
+                        <div 
+                          key={filter}
+                          className="inline-flex items-center gap-1 px-3 py-1 bg-black text-white text-sm rounded-full"
+                        >
+                          {filter}
+                          <button 
+                            onClick={() => toggleFilter(filter)}
+                            className="ml-1 text-white hover:text-gray-300"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+                      <button 
+                        onClick={() => setSelectedFilters([])}
+                        className="text-sm text-red-600 hover:text-red-800 underline"
+                      >
+                        Clear all
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -339,7 +549,14 @@ export default function CelebrityAuctions() {
               <div className="col-span-6">
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-2xl font-bold text-black">Live Auctions</h3>
+                    <div>
+                      <h3 className="text-2xl font-bold text-black">Live Auctions</h3>
+                      <p className="text-gray-600 text-sm mt-1">
+                        {filteredAuctions.length} {filteredAuctions.length === 1 ? 'auction' : 'auctions'} found
+                        {searchTerm && ` matching "${searchTerm}"`}
+                        {selectedFilters.length > 0 && ` with ${selectedFilters.length} active filter${selectedFilters.length !== 1 ? 's' : ''}`}
+                      </p>
+                    </div>
                     <div className="flex items-center space-x-3">
                       <span className="text-gray-600">View:</span>
                       <Button 
@@ -361,11 +578,40 @@ export default function CelebrityAuctions() {
                     </div>
                   </div>
                   
-                  <div className={`grid gap-6 ${viewMode === 'grid' ? 'md:grid-cols-2' : 'grid-cols-1'}`}>
-                    {mockAuctionItems.map((item) => (
-                      <AuctionCard key={item.id} item={item} />
-                    ))}
-                  </div>
+                  {filteredAuctions.length === 0 ? (
+                    <div className="text-center py-12">
+                      <div className="text-gray-400 mb-4">
+                        <Gavel className="h-16 w-16 mx-auto mb-4" />
+                        <h4 className="text-xl font-bold text-black mb-2">No auctions found</h4>
+                        <p className="text-gray-600">Try adjusting your search terms or filters to see more results.</p>
+                      </div>
+                      {(searchTerm || selectedFilters.length > 0) && (
+                        <Button 
+                          onClick={() => {
+                            setSearchTerm('');
+                            setSelectedFilters([]);
+                            setSelectedCategory('all');
+                          }}
+                          variant="outline" 
+                          className="mt-4 border-gray-300 text-black"
+                        >
+                          Clear all filters
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className={`grid gap-6 ${viewMode === 'grid' ? 'md:grid-cols-2' : 'grid-cols-1'}`}>
+                      {filteredAuctions.map((item) => (
+                        <AuctionCard 
+                          key={item.id} 
+                          item={item} 
+                          onPlaceBid={handlePlaceBid}
+                          onToggleWatchlist={toggleWatchlist}
+                          isWatched={watchlist.includes(item.id)}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -409,15 +655,26 @@ export default function CelebrityAuctions() {
                     <CardTitle className="text-xl font-bold text-black">Quick Actions</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <Button className="w-full bg-black text-white py-3 rounded-lg">
+                    <Button 
+                      className="w-full bg-black text-white py-3 rounded-lg"
+                      onClick={handlePriceAlert}
+                    >
                       <Bell className="h-4 w-4 mr-2" />
                       Set Price Alerts
                     </Button>
-                    <Button variant="outline" className="w-full border-gray-300 text-black py-3 rounded-lg">
+                    <Button 
+                      variant="outline" 
+                      className="w-full border-gray-300 text-black py-3 rounded-lg"
+                      onClick={handleViewWatchlist}
+                    >
                       <Heart className="h-4 w-4 mr-2" />
-                      View Watchlist
+                      View Watchlist ({watchlist.length})
                     </Button>
-                    <Button variant="outline" className="w-full border-gray-300 text-black py-3 rounded-lg">
+                    <Button 
+                      variant="outline" 
+                      className="w-full border-gray-300 text-black py-3 rounded-lg"
+                      onClick={handleUpcomingAuctions}
+                    >
                       <Calendar className="h-4 w-4 mr-2" />
                       Upcoming Auctions
                     </Button>
@@ -452,6 +709,72 @@ export default function CelebrityAuctions() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Bid Modal */}
+      <Dialog open={showBidModal} onOpenChange={setShowBidModal}>
+        <DialogContent className="max-w-md bg-white border border-gray-300">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-black flex items-center">
+              <Gavel className="h-5 w-5 mr-2" />
+              Place Bid
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedAuction && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="font-bold text-black text-lg">{selectedAuction.title}</h3>
+                <p className="text-gray-600">by {selectedAuction.celebrity}</p>
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span className="text-sm text-gray-600">Current Bid:</span>
+                  <span className="font-bold text-black">${selectedAuction.currentBid.toLocaleString()}</span>
+                </div>
+                
+                <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                  <span className="text-sm text-gray-600">Minimum Next Bid:</span>
+                  <span className="font-bold text-green-600">${(selectedAuction.currentBid + 100).toLocaleString()}</span>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-black">Your Bid Amount:</label>
+                  <Input
+                    type="number"
+                    placeholder={`${selectedAuction.currentBid + 100}`}
+                    className="text-black border-gray-300"
+                    min={selectedAuction.currentBid + 100}
+                  />
+                </div>
+
+                <div className="text-xs text-gray-500 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                  ⚠️ This is a demo. In a real auction platform, this would process your bid and update the auction in real-time with proper payment verification.
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-gray-300 text-black"
+                  onClick={() => setShowBidModal(false)}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => {
+                    alert(`Bid placed on "${selectedAuction.title}" by ${selectedAuction.celebrity}! In a real system, this would submit your bid and notify you of the result.`);
+                    setShowBidModal(false);
+                  }}
+                >
+                  Place Bid
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
