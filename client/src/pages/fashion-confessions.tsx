@@ -872,21 +872,20 @@ export default function FashionConfessions() {
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-7xl mx-auto">
           
-          {/* Enhanced Header */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h1 className="text-5xl font-bold text-black mb-3 flex items-center gap-4">
-                  <span className="text-4xl">🤫</span>
-                  Anonymous Fashion Confessions
-                </h1>
-                <p className="text-xl text-gray-600 max-w-4xl leading-relaxed">
-                  A safe, supportive space to share your deepest fashion truths, mistakes, and discoveries. 
-                  No judgment, just honest conversations and genuine support from a caring community.
-                </p>
-              </div>
-              
-              <div className="flex items-center space-x-3">
+          {/* Clean Header */}
+          <div className="mb-12">
+            <div className="text-center mb-8">
+              <h1 className="text-4xl font-bold text-black mb-4 flex items-center justify-center gap-3">
+                <span className="text-3xl">🤫</span>
+                Anonymous Fashion Confessions
+              </h1>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                A safe space to share your deepest fashion truths and discoveries.
+              </p>
+            </div>
+            
+            {/* Action Buttons - Cleaner Layout */}
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
                 <Dialog open={showAIInsights} onOpenChange={setShowAIInsights}>
                   <DialogTrigger asChild>
                     <Button variant="outline" className="border-black text-black bg-white">
@@ -2586,83 +2585,29 @@ export default function FashionConfessions() {
               </div>
             </div>
 
-            {/* Daily Wellness Check-in */}
-            <Card className="mb-4 bg-white border-2 border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-3 h-3 bg-black rounded-full"></div>
-                    <h3 className="text-lg font-semibold text-black">Daily Style Wellness Check-in</h3>
-                  </div>
-                  <Button variant="outline" className="border-black text-black bg-white text-xs px-2 py-1">
-                    <Calendar className="h-3 w-3 mr-1" />
-                    Track Progress
-                  </Button>
+            {/* Simplified Stats Bar */}
+            <div className="mb-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
+              <div className="flex items-center justify-center space-x-8 text-sm">
+                <div className="flex items-center">
+                  <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+                  <span className="text-black">{realTimeStats.activeUsers.toLocaleString()} Active</span>
                 </div>
-                <div className="grid grid-cols-4 gap-4">
-                  <div className="text-center">
-                    <div className="text-2xl mb-1">😊</div>
-                    <div className="text-xs text-black">Mood Today</div>
-                    <div className="text-black font-medium">Confident</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl mb-1">✨</div>
-                    <div className="text-xs text-black">Style Confidence</div>
-                    <div className="text-black font-medium">{styleConfidenceLevel}%</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl mb-1">🎯</div>
-                    <div className="text-xs text-black">Daily Goal</div>
-                    <div className="text-black font-medium">Self-Love</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-2xl mb-1">🏆</div>
-                    <div className="text-xs text-black">Streak</div>
-                    <div className="text-black font-medium">7 days</div>
-                  </div>
+                <div className="flex items-center">
+                  <Heart className="h-4 w-4 mr-1 text-black" />
+                  <span className="text-black">{realTimeStats.supportGiven.toLocaleString()} Support Given</span>
                 </div>
-              </CardContent>
-            </Card>
-
-            {/* Real-time Stats Bar */}
-            <Card className="mb-6 bg-white border-2 border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-8">
-                    <div className="flex items-center">
-                      <div className="w-3 h-3 bg-black rounded-full mr-2"></div>
-                      <span className="text-sm font-medium text-black">{realTimeStats.activeUsers.toLocaleString()} Active Supporters</span>
-                    </div>
-                    <div className="flex items-center">
-                      <Heart className="h-4 w-4 mr-1 text-black" />
-                      <span className="text-sm text-black">{realTimeStats.supportGiven.toLocaleString()} Support Given Today</span>
-                    </div>
-                    <div className="flex items-center">
-                      <Shield className="h-4 w-4 mr-1 text-black" />
-                      <span className="text-sm text-black">{realTimeStats.safetyScore.toFixed(1)}% Safety Score</span>
-                    </div>
-                    <div className="flex items-center">
-                      <Star className="h-4 w-4 mr-1 text-black" />
-                      <span className="text-sm text-black">{realTimeStats.averageHelpfulness.toFixed(1)}/10 Helpfulness</span>
-                    </div>
-                    <div className="flex items-center">
-                      <TrendingUp className="h-4 w-4 mr-1 text-black" />
-                      <span className="text-sm text-black">{realTimeStats.todayConfessions} New Today</span>
-                    </div>
-                    <div className="flex items-center">
-                      <Award className="h-4 w-4 mr-1 text-black" />
-                      <span className="text-sm text-black">{realTimeStats.couragePoints.toLocaleString()} Courage Points</span>
-                    </div>
-                  </div>
+                <div className="flex items-center">
+                  <TrendingUp className="h-4 w-4 mr-1 text-black" />
+                  <span className="text-black">{realTimeStats.todayConfessions} New Today</span>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           </div>
 
           {/* Enhanced Navigation */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <div className="flex items-center justify-between">
-              <TabsList className="grid w-full max-w-6xl grid-cols-8 bg-white border-2 border-black">
+              <TabsList className="grid w-full max-w-2xl grid-cols-4 bg-white border border-gray-300">
                 <TabsTrigger value="latest" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Clock className="h-4 w-4 mr-2" />
                   Latest
@@ -2673,42 +2618,15 @@ export default function FashionConfessions() {
                 </TabsTrigger>
                 <TabsTrigger value="support" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Heart className="h-4 w-4 mr-2" />
-                  Need Support
-                </TabsTrigger>
-                <TabsTrigger value="inspiring" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
-                  <Sparkles className="h-4 w-4 mr-2" />
-                  Inspiring
-                </TabsTrigger>
-                <TabsTrigger value="expert" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
-                  <Star className="h-4 w-4 mr-2" />
-                  Expert Advice
-                </TabsTrigger>
-                <TabsTrigger value="wellness" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
-                  <Lightbulb className="h-4 w-4 mr-2" />
-                  Wellness
+                  Support
                 </TabsTrigger>
                 <TabsTrigger value="bookmarked" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                   <Bookmark className="h-4 w-4 mr-2" />
                   Saved
                 </TabsTrigger>
-                <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
-                  <BarChart3 className="h-4 w-4 mr-2" />
-                  Insights
-                </TabsTrigger>
               </TabsList>
               
-              <div className="flex items-center space-x-3">
-                <Select value={viewMode} onValueChange={(value: any) => setViewMode(value)}>
-                  <SelectTrigger className="w-32 border-black text-black bg-white">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border-black">
-                    <SelectItem value="detailed">Detailed</SelectItem>
-                    <SelectItem value="compact">Compact</SelectItem>
-                    <SelectItem value="grid">Grid</SelectItem>
-                  </SelectContent>
-                </Select>
-
+              <div className="flex items-center space-x-2">
                 <Button 
                   variant="outline" 
                   size="sm" 
@@ -2716,16 +2634,6 @@ export default function FashionConfessions() {
                   onClick={() => setShowFilterModal(true)}
                 >
                   <Filter className="h-4 w-4" />
-                </Button>
-                
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="border-black text-black bg-white"
-                  onClick={() => setShowVoiceModal(true)}
-                >
-                  <Mic className="h-4 w-4 mr-1" />
-                  Voice
                 </Button>
                 
                 <Button 
@@ -2816,91 +2724,21 @@ export default function FashionConfessions() {
                     </CardContent>
                   </Card>
 
-                  {/* AI Style Insights */}
-                  <Card className="border-2 border-black bg-white">
+                  {/* Quick Support */}
+                  <Card className="border border-gray-300 bg-white">
                     <CardHeader>
-                      <CardTitle className="flex items-center text-black">
-                        <Lightbulb className="h-5 w-5 mr-2 text-black" />
-                        AI Style Insights
+                      <CardTitle className="flex items-center text-black text-sm">
+                        <Heart className="h-4 w-4 mr-2 text-black" />
+                        Quick Support
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-medium text-black text-sm">Your Style DNA</h4>
-                          <Badge className="bg-black text-white text-xs">87% Match</Badge>
-                        </div>
-                        <p className="text-xs text-gray-600">Minimalist with bold accents</p>
-                      </div>
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-medium text-black text-sm">Confidence Booster</h4>
-                          <Badge className="bg-black text-white text-xs">Recommended</Badge>
-                        </div>
-                        <p className="text-xs text-gray-600">Try structured blazers this week</p>
-                      </div>
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <div className="flex items-center justify-between mb-2">
-                          <h4 className="font-medium text-black text-sm">Trend Alert</h4>
-                          <Badge className="bg-black text-white text-xs">Hot</Badge>
-                        </div>
-                        <p className="text-xs text-gray-600">Vintage denim making comeback</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Virtual Style Therapy */}
-                  <Card className="border-2 border-black bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center text-black">
-                        <Users className="h-5 w-5 mr-2 text-black" />
-                        Virtual Style Therapy
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="space-y-3">
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <h4 className="font-medium text-black text-sm mb-1">Live Support Circle</h4>
-                        <p className="text-xs text-gray-600 mb-2">12 members • Starting in 15min</p>
-                        <Button size="sm" className="bg-black text-white w-full">
-                          Join Session
-                        </Button>
-                      </div>
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <h4 className="font-medium text-black text-sm mb-1">1-on-1 Style Coaching</h4>
-                        <p className="text-xs text-gray-600 mb-2">Expert stylists available</p>
-                        <Button size="sm" className="bg-black text-white w-full">
-                          Book Session
-                        </Button>
-                      </div>
-                      <div className="p-3 border border-black/30 rounded-lg">
-                        <h4 className="font-medium text-black text-sm mb-1">Anonymous Chat</h4>
-                        <p className="text-xs text-gray-600 mb-2">Safe space discussions</p>
-                        <Button size="sm" className="bg-black text-white w-full">
-                          Join Chat
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-
-                  {/* Daily Affirmations */}
-                  <Card className="border-2 border-black bg-white">
-                    <CardHeader>
-                      <CardTitle className="flex items-center text-black">
-                        <Sparkles className="h-5 w-5 mr-2 text-black" />
-                        Daily Affirmation
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="text-center">
-                      <div className="p-4 border border-black/30 rounded-lg">
-                        <div className="text-2xl mb-2">✨</div>
-                        <p className="text-sm text-black italic">
-                          "Your unique style is a reflection of your beautiful soul. Embrace what makes you feel confident and authentic."
-                        </p>
-                        <Button variant="outline" size="sm" className="mt-3 border-black text-black bg-white">
-                          <RefreshCw className="h-3 w-3 mr-1" />
-                          New Affirmation
-                        </Button>
-                      </div>
+                    <CardContent className="space-y-2">
+                      <Button size="sm" className="bg-black text-white w-full text-xs">
+                        Join Live Chat
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black w-full text-xs">
+                        Book 1-on-1 Session
+                      </Button>
                     </CardContent>
                   </Card>
                 </div>
