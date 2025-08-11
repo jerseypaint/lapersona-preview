@@ -297,13 +297,361 @@ export default function ProductGifting() {
             </div>
           </TabsContent>
 
-          {/* Other tabs content can be added here */}
-          <TabsContent value="applications" className="space-y-6">
-            <div className="text-center py-12">
-              <FileText className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">No Applications Yet</h3>
-              <p className="text-gray-600">Apply to campaigns to see your application status here.</p>
+          <TabsContent value="applications" className="space-y-8">
+            {/* Applications Overview Header */}
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-3xl font-bold text-black mb-2">My Applications</h2>
+                <p className="text-gray-600">Track all your product gifting applications and their status</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <Select defaultValue="all">
+                  <SelectTrigger className="w-40 border-black">
+                    <SelectValue placeholder="Filter by status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Applications</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="approved">Approved</SelectItem>
+                    <SelectItem value="rejected">Rejected</SelectItem>
+                    <SelectItem value="shipped">Shipped</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
+
+            {/* Quick Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Card className="border-2 border-black">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-black">47</div>
+                  <div className="text-sm text-gray-600">Total Applied</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-black">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-green-600">23</div>
+                  <div className="text-sm text-gray-600">Approved</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-black">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-blue-600">16</div>
+                  <div className="text-sm text-gray-600">Pending</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-black">
+                <CardContent className="p-4 text-center">
+                  <div className="text-2xl font-bold text-black">$15.2K</div>
+                  <div className="text-sm text-gray-600">Total Value</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Recent Applications */}
+            <div className="space-y-4">
+              <h3 className="text-xl font-semibold text-black">Recent Applications</h3>
+              
+              {/* Application Card - Approved */}
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                        G
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h4 className="font-semibold text-black text-lg">Glossier - Complete Skincare Set</h4>
+                          <Badge className="bg-green-100 text-green-800 border-green-300">
+                            <CheckCircle className="h-3 w-3 mr-1" />
+                            Approved
+                          </Badge>
+                        </div>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              Applied: Feb 8, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <CheckCircle className="h-4 w-4" />
+                              Approved: Feb 9, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="h-4 w-4" />
+                              $150 Value
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Users className="h-4 w-4" />
+                              Instagram: 12.4K followers
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Heart className="h-4 w-4" />
+                              4.8% engagement
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-start gap-2">
+                            <Camera className="h-4 w-4 text-blue-600 mt-0.5" />
+                            <div>
+                              <p className="text-sm font-medium text-blue-900">Content Required</p>
+                              <p className="text-xs text-blue-700">One Instagram Story mentioning @glossier within 7 days</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Button size="sm" className="bg-black text-white">
+                        <Truck className="h-4 w-4 mr-2" />
+                        Track Shipping
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-black text-black">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Application Card - Pending */}
+              <Card className="border-2 border-black">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                        R
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h4 className="font-semibold text-black text-lg">Reformation - Summer Dress Collection</h4>
+                          <Badge className="bg-blue-100 text-blue-800 border-blue-300">
+                            <Clock className="h-3 w-3 mr-1" />
+                            Under Review
+                          </Badge>
+                        </div>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              Applied: Feb 10, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              Est. Response: Feb 12, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="h-4 w-4" />
+                              $298 Value
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Users className="h-4 w-4" />
+                              Instagram: 12.4K followers
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Heart className="h-4 w-4" />
+                              4.8% engagement
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mt-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-start gap-2">
+                            <Gift className="h-4 w-4 text-green-600 mt-0.5" />
+                            <div>
+                              <p className="text-sm font-medium text-green-900">No Content Required</p>
+                              <p className="text-xs text-green-700">This is a no-strings-attached gift campaign</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Button variant="outline" size="sm" className="border-black text-black">
+                        <MessageSquare className="h-4 w-4 mr-2" />
+                        Follow Up
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-black text-black">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Application Progress</span>
+                      <span className="text-blue-600 font-medium">Under Review (2/3)</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{width: '67%'}}></div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Application Card - Rejected */}
+              <Card className="border-2 border-black bg-red-50">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                        A
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h4 className="font-semibold text-black text-lg">Away - Carry-On Travel Set</h4>
+                          <Badge className="bg-red-100 text-red-800 border-red-300">
+                            <X className="h-3 w-3 mr-1" />
+                            Not Selected
+                          </Badge>
+                        </div>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              Applied: Feb 5, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <X className="h-4 w-4" />
+                              Declined: Feb 7, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="h-4 w-4" />
+                              $445 Value
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mt-3 p-3 bg-gray-100 rounded-lg border border-gray-200">
+                          <div className="flex items-start gap-2">
+                            <AlertCircle className="h-4 w-4 text-gray-600 mt-0.5" />
+                            <div>
+                              <p className="text-sm font-medium text-gray-900">Feedback</p>
+                              <p className="text-xs text-gray-700">Great profile! This campaign was highly competitive. We encourage you to apply for future Away campaigns.</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Button variant="outline" size="sm" className="border-black text-black">
+                        <Search className="h-4 w-4 mr-2" />
+                        Similar Campaigns
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Application Card - Shipped */}
+              <Card className="border-2 border-black bg-green-50">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                        S
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-3 mb-2">
+                          <h4 className="font-semibold text-black text-lg">Sephora - Holiday Beauty Box</h4>
+                          <Badge className="bg-green-100 text-green-800 border-green-300">
+                            <Truck className="h-3 w-3 mr-1" />
+                            Shipped
+                          </Badge>
+                        </div>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div className="flex items-center gap-4">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-4 w-4" />
+                              Applied: Jan 28, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <Truck className="h-4 w-4" />
+                              Shipped: Feb 3, 2025
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <DollarSign className="h-4 w-4" />
+                              $185 Value
+                            </span>
+                          </div>
+                        </div>
+                        <div className="mt-3 p-3 bg-blue-100 rounded-lg border border-blue-200">
+                          <div className="flex items-start gap-2">
+                            <Truck className="h-4 w-4 text-blue-600 mt-0.5" />
+                            <div>
+                              <p className="text-sm font-medium text-blue-900">Tracking: #1Z999AA1234567890</p>
+                              <p className="text-xs text-blue-700">Expected delivery: Feb 12, 2025 • Out for delivery</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                      <Button size="sm" className="bg-black text-white">
+                        <Camera className="h-4 w-4 mr-2" />
+                        Upload Content
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-black text-black">
+                        <Truck className="h-4 w-4 mr-2" />
+                        Track Package
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Delivery Progress</span>
+                      <span className="text-green-600 font-medium">Out for Delivery</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{width: '85%'}}></div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Load More / Pagination */}
+            <div className="text-center pt-6">
+              <Button variant="outline" className="border-black text-black">
+                <Plus className="h-4 w-4 mr-2" />
+                Load More Applications
+              </Button>
+              <p className="text-sm text-gray-600 mt-2">Showing 4 of 47 applications</p>
+            </div>
+
+            {/* Quick Actions */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="text-black text-lg flex items-center gap-2">
+                  <Zap className="h-5 w-5" />
+                  Quick Actions
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid md:grid-cols-3 gap-4">
+                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                    <Search className="h-5 w-5" />
+                    <span className="font-medium">Find Similar Campaigns</span>
+                    <span className="text-xs text-gray-600 text-center">Discover campaigns matching your approved applications</span>
+                  </Button>
+                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                    <FileText className="h-5 w-5" />
+                    <span className="font-medium">Export Applications</span>
+                    <span className="text-xs text-gray-600 text-center">Download your application history as CSV</span>
+                  </Button>
+                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                    <Bell className="h-5 w-5" />
+                    <span className="font-medium">Set Alerts</span>
+                    <span className="text-xs text-gray-600 text-center">Get notified when new campaigns match your profile</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           <TabsContent value="analytics" className="space-y-8">
