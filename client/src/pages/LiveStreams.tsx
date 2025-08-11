@@ -1267,6 +1267,127 @@ export default function LiveStreams() {
     }
   };
 
+  // Quick Actions handlers
+  const handleProfileSettings = () => {
+    toast({
+      title: "Profile Settings",
+      description: "Opening your profile settings where you can update your streaming preferences, personal information, and privacy settings."
+    });
+    // In a real app, this would navigate to a profile settings page or modal
+    setTimeout(() => {
+      alert(`Profile Settings Features:
+• Update personal information (name, bio, avatar)
+• Streaming preferences and quality settings
+• Privacy and visibility controls
+• Social media account linking
+• Notification preferences
+• Account security settings
+• Streaming history and analytics access`);
+    }, 500);
+  };
+
+  const handleNotifications = () => {
+    toast({
+      title: "Notifications Center",
+      description: "Managing your notification preferences and viewing recent alerts."
+    });
+    setTimeout(() => {
+      alert(`Notification Features:
+• Stream start alerts from followed creators
+• New follower notifications
+• Comment and interaction alerts
+• Trending content recommendations
+• Live event announcements
+• System updates and maintenance notices
+• Revenue and analytics reports
+• Community activity summaries
+
+Current Settings:
+• Email notifications: Enabled
+• Push notifications: Enabled  
+• SMS alerts: Disabled
+• In-app notifications: Enabled`);
+    }, 500);
+  };
+
+  const handleMyAnalytics = () => {
+    toast({
+      title: "My Analytics Dashboard",
+      description: "Loading your comprehensive streaming analytics and performance metrics."
+    });
+    setTimeout(() => {
+      alert(`Your Analytics Overview:
+• Total watch time: 2,847 hours
+• Streams joined: 156 sessions
+• Average session length: 45 minutes
+• Favorite categories: Fashion Shows (34%), Styling (28%), Tutorials (22%)
+• Peak viewing hours: 7-9 PM EST
+• Most engaged with streamers: @fashionista_pro, @style_guru_live
+• Comments posted: 1,247 messages
+• Likes given: 3,892 reactions
+• Shares generated: 234 social shares
+• Revenue generated: $156 (affiliate commissions)`);
+    }, 500);
+  };
+
+  const handleRewards = () => {
+    toast({
+      title: "Rewards Program",
+      description: "Accessing your rewards, badges, and loyalty program benefits."
+    });
+    setTimeout(() => {
+      alert(`Your Rewards Status:
+• Current tier: Gold Member (2,847 points)
+• Next tier: Platinum (requires 5,000 points)
+• Available rewards to redeem:
+  - 15% off fashion purchases (500 points)
+  - Exclusive stream access pass (750 points)
+  - Custom avatar frames (300 points)
+  - Priority customer support (200 points)
+
+• Badges earned: 12/25
+  - Fashion Expert ✓
+  - Community Helper ✓
+  - Trend Spotter ✓
+  - Stream Supporter ✓
+  - Social Butterfly ✓
+
+• Ways to earn more points:
+  - Watch live streams (+10 per hour)
+  - Engage with content (+5 per comment/like)
+  - Share streams (+20 per share)
+  - Make purchases (+1 per dollar spent)`);
+    }, 500);
+  };
+
+  const handleMyNetwork = () => {
+    toast({
+      title: "My Network",
+      description: "Managing your connections, follows, and social network within the platform."
+    });
+    setTimeout(() => {
+      alert(`Your Fashion Network:
+• Following: 47 creators
+• Followers: 234 users
+• Mutual connections: 18 people
+• Recent activity from network:
+  - @fashionista_pro started a new stream 2h ago
+  - @style_guru_live shared a tutorial 5h ago
+  - @trendsetter_jane posted new content yesterday
+
+• Network recommendations:
+  - @luxury_lifestyle (92% match)
+  - @vintage_vibes (88% match)
+  - @sustainable_style (85% match)
+
+• Network features:
+  - Direct messaging with mutual follows
+  - Collaborative wishlists and collections
+  - Group watch parties and events
+  - Network-exclusive content and deals`);
+    }, 500);
+  };
+
 
 
 
@@ -1716,23 +1837,48 @@ export default function LiveStreams() {
 
                 {/* Quick Actions */}
                 <div className="flex flex-wrap gap-2">
-                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-gray-200 text-black hover:bg-gray-50"
+                    onClick={handleProfileSettings}
+                  >
                     <Settings className="w-3 h-3 mr-2" />
                     Profile Settings
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-gray-200 text-black hover:bg-gray-50"
+                    onClick={handleNotifications}
+                  >
                     <Bell className="w-3 h-3 mr-2" />
                     Notifications
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-gray-200 text-black hover:bg-gray-50"
+                    onClick={handleMyAnalytics}
+                  >
                     <BarChart3 className="w-3 h-3 mr-2" />
                     My Analytics
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-gray-200 text-black hover:bg-gray-50"
+                    onClick={handleRewards}
+                  >
                     <Gift className="w-3 h-3 mr-2" />
                     Rewards
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-200 text-black hover:bg-gray-50">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-gray-200 text-black hover:bg-gray-50"
+                    onClick={handleMyNetwork}
+                  >
                     <Users className="w-3 h-3 mr-2" />
                     My Network
                   </Button>
