@@ -22,8 +22,7 @@ import {
   Globe, Shield, Verified, ThumbsUp, MessageSquare, Bookmark,
   Archive, FileText, Calculator, PieChart, Activity, Layers, Trophy
 } from "lucide-react";
-import { SiInstagram, SiTiktok, SiYoutube } from "react-icons/si";
-import { SiTiktok, SiInstagram, SiYoutube, SiTwitter, SiFacebook, SiSnapchat, SiPinterest } from "react-icons/si";
+import { SiInstagram, SiTiktok, SiYoutube, SiTwitter, SiFacebook, SiSnapchat, SiPinterest } from "react-icons/si";
 
 interface GiftingCampaign {
   id: string;
