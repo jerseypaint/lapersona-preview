@@ -127,6 +127,7 @@ export default function CelebrityRafflesEnhanced() {
   const [verificationFilter, setVerificationFilter] = useState<string>("all");
   const [trendingOnly, setTrendingOnly] = useState(false);
   const [myEntriesOnly, setMyEntriesOnly] = useState(false);
+  const [showGetMoreEntriesModal, setShowGetMoreEntriesModal] = useState(false);
   const { toast } = useToast();
 
   // Real-time updates simulation
@@ -409,6 +410,14 @@ export default function CelebrityRafflesEnhanced() {
     toast({
       title: "Entry Method Completed!",
       description: `You earned ${points} entries for ${method}`,
+    });
+  };
+
+  const handleGetMoreEntries = () => {
+    setShowGetMoreEntriesModal(true);
+    toast({
+      title: "Get More Entries",
+      description: "Discover various ways to earn more raffle entries and boost your winning chances"
     });
   };
 
@@ -935,7 +944,11 @@ export default function CelebrityRafflesEnhanced() {
                 </div>
               </div>
               <div className="text-right">
-                <Button variant="secondary" className="bg-black text-white border border-black mb-2">
+                <Button 
+                  variant="secondary" 
+                  className="bg-black text-white border border-black mb-2"
+                  onClick={handleGetMoreEntries}
+                >
                   <Zap className="h-4 w-4 mr-2" />
                   Get More Entries
                 </Button>
@@ -1731,6 +1744,472 @@ export default function CelebrityRafflesEnhanced() {
               </p>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Get More Entries Modal */}
+      <Dialog open={showGetMoreEntriesModal} onOpenChange={setShowGetMoreEntriesModal}>
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white border border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black flex items-center">
+              <Zap className="h-5 w-5 mr-2" />
+              Get More Entries - Boost Your Winning Chances
+            </DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Discover multiple ways to earn entries and maximize your probability of winning celebrity fashion items
+            </DialogDescription>
+          </DialogHeader>
+          
+          <Tabs defaultValue="daily" className="space-y-6">
+            <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+              <TabsTrigger value="daily" className="text-black data-[state=active]:bg-white">Daily Tasks</TabsTrigger>
+              <TabsTrigger value="social" className="text-black data-[state=active]:bg-white">Social Actions</TabsTrigger>
+              <TabsTrigger value="premium" className="text-black data-[state=active]:bg-white">Premium Methods</TabsTrigger>
+              <TabsTrigger value="referrals" className="text-black data-[state=active]:bg-white">Referrals</TabsTrigger>
+              <TabsTrigger value="achievements" className="text-black data-[state=active]:bg-white">Achievements</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="daily" className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Calendar className="h-5 w-5 mr-2" />
+                      Daily Check-in Bonus
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Login daily to earn entries and streak bonuses
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Daily Login</p>
+                        <p className="text-sm text-gray-500">Complete daily check-in</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-green-100 text-green-700">+5 entries</Badge>
+                        <Button size="sm" className="ml-2 bg-black text-white">
+                          Claim Now
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">7-Day Streak</p>
+                        <p className="text-sm text-gray-500">Maintain login streak</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-blue-100 text-blue-700">+25 entries</Badge>
+                        <p className="text-xs text-gray-500 mt-1">Day 3/7</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Monthly Milestone</p>
+                        <p className="text-sm text-gray-500">30 consecutive days</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-purple-100 text-purple-700">+100 entries</Badge>
+                        <p className="text-xs text-gray-500 mt-1">22 days to go</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Daily Challenges
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Complete tasks to earn bonus entries
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between p-3 bg-green-50 rounded border border-green-200">
+                      <div className="flex items-center">
+                        <CheckCircle className="h-4 w-4 text-green-600 mr-2" />
+                        <div>
+                          <p className="font-medium text-black">View 3 Raffles</p>
+                          <p className="text-sm text-gray-500">Browse active raffles</p>
+                        </div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">+10 entries</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Share a Raffle</p>
+                        <p className="text-sm text-gray-500">Share on social media</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-blue-100 text-blue-700">+15 entries</Badge>
+                        <Button size="sm" variant="outline" className="ml-2 border-black text-black">
+                          Complete
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Rate Experience</p>
+                        <p className="text-sm text-gray-500">Leave platform feedback</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-orange-100 text-orange-700">+20 entries</Badge>
+                        <Button size="sm" variant="outline" className="ml-2 border-black text-black">
+                          Complete
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="social" className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Share2 className="h-5 w-5 mr-2" />
+                      Social Media Actions
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Follow, share, and engage for entries
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { platform: "Instagram", icon: Instagram, handle: "@persona_official", entries: 10, color: "text-pink-500" },
+                      { platform: "TikTok", icon: FaTiktok, handle: "@persona_raffles", entries: 15, color: "text-black" },
+                      { platform: "Twitter", icon: null, handle: "@persona_fashion", entries: 12, color: "text-blue-500" },
+                      { platform: "YouTube", icon: Youtube, handle: "PERSONA Channel", entries: 20, color: "text-red-500" }
+                    ].map((social, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                        <div className="flex items-center">
+                          {social.icon && <social.icon className={`h-5 w-5 mr-3 ${social.color}`} />}
+                          <div>
+                            <p className="font-medium text-black">Follow on {social.platform}</p>
+                            <p className="text-sm text-gray-500">{social.handle}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <Badge className="bg-blue-100 text-blue-700">+{social.entries} entries</Badge>
+                          <Button size="sm" className="ml-2 bg-black text-white">
+                            Follow
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <MessageCircle className="h-5 w-5 mr-2" />
+                      Engagement Actions
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Interact with content to earn entries
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Like Raffle Posts</p>
+                        <p className="text-sm text-gray-500">Like 5 posts today</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-green-100 text-green-700">+8 entries</Badge>
+                        <p className="text-xs text-gray-500 mt-1">3/5 completed</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Comment on Raffles</p>
+                        <p className="text-sm text-gray-500">Leave thoughtful comments</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-purple-100 text-purple-700">+25 entries</Badge>
+                        <Button size="sm" variant="outline" className="ml-2 border-black text-black">
+                          Start
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                      <div>
+                        <p className="font-medium text-black">Share with Friends</p>
+                        <p className="text-sm text-gray-500">Share specific raffles</p>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-orange-100 text-orange-700">+30 entries</Badge>
+                        <Button size="sm" variant="outline" className="ml-2 border-black text-black">
+                          Share
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="premium" className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Crown className="h-5 w-5 mr-2 text-yellow-600" />
+                      VIP Membership Benefits
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Unlock premium entry earning methods
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 bg-white rounded border border-yellow-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-bold text-black">Gold Membership</h4>
+                        <Badge className="bg-yellow-100 text-yellow-700">$19.99/month</Badge>
+                      </div>
+                      <ul className="text-sm text-gray-600 space-y-1 mb-3">
+                        <li>• 2x daily entries bonus</li>
+                        <li>• Exclusive premium raffles access</li>
+                        <li>• Priority customer support</li>
+                        <li>• Early raffle notifications</li>
+                      </ul>
+                      <Button className="w-full bg-yellow-600 text-white">
+                        Upgrade to Gold
+                      </Button>
+                    </div>
+                    
+                    <div className="p-4 bg-white rounded border border-purple-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-bold text-black">Platinum Membership</h4>
+                        <Badge className="bg-purple-100 text-purple-700">$49.99/month</Badge>
+                      </div>
+                      <ul className="text-sm text-gray-600 space-y-1 mb-3">
+                        <li>• 5x daily entries bonus</li>
+                        <li>• VIP-only celebrity events</li>
+                        <li>• Personal stylist consultations</li>
+                        <li>• Guaranteed monthly entries</li>
+                      </ul>
+                      <Button className="w-full bg-purple-600 text-white">
+                        Upgrade to Platinum
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <CreditCard className="h-5 w-5 mr-2" />
+                      Purchase Entry Packages
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Buy entries directly for immediate boost
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { entries: 50, price: "$4.99", bonus: "5 bonus entries", popular: false },
+                      { entries: 150, price: "$12.99", bonus: "25 bonus entries", popular: true },
+                      { entries: 500, price: "$39.99", bonus: "100 bonus entries", popular: false },
+                      { entries: 1000, price: "$69.99", bonus: "250 bonus entries", popular: false }
+                    ].map((package_, index) => (
+                      <div key={index} className={`p-3 rounded border ${package_.popular ? 'border-blue-300 bg-blue-50' : 'border-gray-200 bg-gray-50'}`}>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-bold text-black">{package_.entries} Entries</p>
+                            <p className="text-sm text-gray-500">{package_.bonus}</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-lg font-bold text-black">{package_.price}</div>
+                            <Button size="sm" className={package_.popular ? "bg-blue-600 text-white" : "bg-black text-white"}>
+                              {package_.popular ? "Most Popular" : "Purchase"}
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="referrals" className="space-y-4">
+              <Card className="bg-white border-gray-200">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Users className="h-5 w-5 mr-2" />
+                    Referral Rewards Program
+                  </CardTitle>
+                  <CardDescription className="text-gray-600">
+                    Earn entries by inviting friends to join PERSONA raffles
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-lg border border-blue-200">
+                    <div className="text-center mb-4">
+                      <h3 className="text-xl font-bold text-black mb-2">Your Referral Code</h3>
+                      <div className="flex items-center justify-center gap-2">
+                        <code className="bg-white px-4 py-2 rounded border border-gray-200 text-lg font-mono text-black">
+                          PERSONA-USER-2024
+                        </code>
+                        <Button size="sm" variant="outline" className="border-black text-black">
+                          Copy
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold text-black">12</div>
+                        <div className="text-sm text-gray-600">Friends Referred</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">840</div>
+                        <div className="text-sm text-gray-600">Entries Earned</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">$156</div>
+                        <div className="text-sm text-gray-600">Bonus Value</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-bold text-black mb-3">Referral Rewards</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                          <span className="text-black">Friend signs up</span>
+                          <Badge className="bg-green-100 text-green-700">+25 entries</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                          <span className="text-black">Friend enters first raffle</span>
+                          <Badge className="bg-blue-100 text-blue-700">+50 entries</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded">
+                          <span className="text-black">Friend wins raffle</span>
+                          <Badge className="bg-purple-100 text-purple-700">+200 entries</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-bold text-black mb-3">Share Methods</h4>
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Copy Referral Link
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Share via Text
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                          <Instagram className="h-4 w-4 mr-2" />
+                          Share on Social
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="achievements" className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Trophy className="h-5 w-5 mr-2" />
+                      Completed Achievements
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Unlock rewards for platform milestones
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { name: "First Entry", description: "Enter your first raffle", reward: "+10 entries", completed: true },
+                      { name: "Social Butterfly", description: "Follow 5 celebrities", reward: "+25 entries", completed: true },
+                      { name: "Lucky Week", description: "Enter raffles 7 days straight", reward: "+50 entries", completed: true },
+                      { name: "Fashion Enthusiast", description: "Enter 10 fashion raffles", reward: "+75 entries", completed: false }
+                    ].map((achievement, index) => (
+                      <div key={index} className={`p-3 rounded border ${achievement.completed ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50'}`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center">
+                            {achievement.completed ? (
+                              <CheckCircle className="h-5 w-5 text-green-600 mr-3" />
+                            ) : (
+                              <Trophy className="h-5 w-5 text-gray-400 mr-3" />
+                            )}
+                            <div>
+                              <p className="font-medium text-black">{achievement.name}</p>
+                              <p className="text-sm text-gray-500">{achievement.description}</p>
+                            </div>
+                          </div>
+                          <Badge className={achievement.completed ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-600"}>
+                            {achievement.reward}
+                          </Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Special Challenges
+                    </CardTitle>
+                    <CardDescription className="text-gray-600">
+                      Limited-time events for bonus entries
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded border border-purple-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-bold text-black">Weekend Warrior</h4>
+                        <Badge className="bg-purple-100 text-purple-700">Active</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">Enter 5 raffles this weekend</p>
+                      <div className="flex items-center justify-between">
+                        <div className="text-sm">
+                          <span className="text-black font-medium">Progress: 2/5</span>
+                          <div className="w-32 bg-gray-200 rounded-full h-2 mt-1">
+                            <div className="bg-purple-600 h-2 rounded-full" style={{width: '40%'}}></div>
+                          </div>
+                        </div>
+                        <Badge className="bg-yellow-100 text-yellow-700">+150 entries</Badge>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded border border-blue-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-bold text-black">New Year Boost</h4>
+                        <Badge className="bg-blue-100 text-blue-700">2 days left</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">Refer 3 friends in January</p>
+                      <div className="flex items-center justify-between">
+                        <div className="text-sm">
+                          <span className="text-black font-medium">Progress: 1/3</span>
+                          <div className="w-32 bg-gray-200 rounded-full h-2 mt-1">
+                            <div className="bg-blue-600 h-2 rounded-full" style={{width: '33%'}}></div>
+                          </div>
+                        </div>
+                        <Badge className="bg-yellow-100 text-yellow-700">+300 entries</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
         </DialogContent>
       </Dialog>
     </div>
