@@ -111,11 +111,7 @@ export default function SocialFeed() {
 
   const createPostMutation = useMutation({
     mutationFn: async (postData: any) => {
-      await apiRequest("/api/social-feed", {
-        method: "POST",
-        body: JSON.stringify(postData),
-        headers: { "Content-Type": "application/json" },
-      });
+      return apiRequest("POST", "/api/social-feed", postData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/social-feed"] });
@@ -145,7 +141,7 @@ export default function SocialFeed() {
 
   const likePostMutation = useMutation({
     mutationFn: async (postId: number) => {
-      await apiRequest(`/api/social-feed/${postId}/like`, { method: "POST" });
+      return apiRequest("POST", `/api/social-feed/${postId}/like`);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/social-feed"] });
