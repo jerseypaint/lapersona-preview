@@ -381,7 +381,7 @@ export default function LiveStreams() {
 
 
 
-  const enhancedLiveStreams: EnhancedLiveStream[] = [
+  const [enhancedLiveStreams, setEnhancedLiveStreams] = useState<EnhancedLiveStream[]>([
     {
       id: "stream-1",
       title: "LIVE: Milan Fashion Week 2025 - Exclusive Designer Runway Shows",
@@ -948,7 +948,7 @@ export default function LiveStreams() {
         ar3dModels: true
       }
     }
-  ];
+  ]);
 
   // Enhanced categories
   const categories = [
@@ -1620,8 +1620,6 @@ Current Settings:
             )}
           </div>
         </div>
-
-
       </Card>
     );
   };
@@ -2098,7 +2096,7 @@ Current Settings:
                     <div className="flex items-center justify-center mb-2">
                       <Eye className="h-5 w-5 text-black mr-2" />
                       <span className="text-2xl font-bold text-black">
-                        {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers, 0).toLocaleString()}
+                        {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers.current, 0).toLocaleString()}
                       </span>
                     </div>
                     <div className="text-sm text-gray-600">Total Viewers</div>
@@ -2326,7 +2324,7 @@ Current Settings:
                         <Users className="w-3 h-3 mr-1 text-gray-400" />
                         <span className="text-gray-600">Total Viewers:</span>
                         <span className="text-black font-semibold ml-1">
-                          {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers, 0).toLocaleString()}
+                          {enhancedLiveStreams.filter(s => s.status === 'live').reduce((total, stream) => total + stream.viewers.current, 0).toLocaleString()}
                         </span>
                       </div>
                     </div>
