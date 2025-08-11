@@ -1204,43 +1204,32 @@ export default function CelebrityAuctions() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="container mx-auto px-6 py-8">
-        <div className="max-w-7xl mx-auto">
-          
-          {/* Enhanced Header */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h1 className="text-5xl font-bold text-black mb-3">
-                  Celebrity Fashion Auctions
+      {/* Hero Section with Elegant Header */}
+      <div className="bg-gradient-to-b from-gray-50 to-white border-b-2 border-black">
+        <div className="max-w-7xl mx-auto px-8 py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <div className="space-y-6">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-sm font-medium">
+                  <Radio className="h-4 w-4" />
+                  LIVE AUCTIONS
+                </div>
+                <h1 className="text-6xl lg:text-7xl font-bold text-black leading-tight">
+                  Celebrity Fashion
+                  <span className="block text-gray-600">Auctions</span>
                 </h1>
-                <p className="text-xl text-gray-600 max-w-2xl">Bid on authentic pieces from your favorite celebrities and icons</p>
+                <p className="text-xl text-gray-600 leading-relaxed max-w-lg">
+                  Discover and bid on authentic pieces from your favorite celebrities and fashion icons. 
+                  Every item comes with verified provenance and authentication.
+                </p>
               </div>
               
-              <div className="flex items-center space-x-4">
-                <Dialog open={showAnalyticsModal} onOpenChange={setShowAnalyticsModal}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="border-2 border-black text-black bg-white px-6 py-3">
-                      <BarChart3 className="h-5 w-5 mr-2" />
-                      Market Analytics
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
-
-                <Dialog open={showWatchlistModal} onOpenChange={setShowWatchlistModal}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="border-2 border-black text-black bg-white px-6 py-3">
-                      <Heart className="h-5 w-5 mr-2" />
-                      My Watchlist
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
-
+              <div className="flex flex-col sm:flex-row gap-4">
                 <Dialog open={showLiveStreamModal} onOpenChange={setShowLiveStreamModal}>
                   <DialogTrigger asChild>
-                    <Button className="bg-black text-white px-6 py-3">
-                      <Radio className="h-5 w-5 mr-2" />
-                      Live Auction Stream
+                    <Button size="lg" className="bg-black text-white px-8 py-4 text-lg font-semibold">
+                      <Radio className="h-5 w-5 mr-3" />
+                      Join Live Stream
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-7xl bg-white border-2 border-black">
