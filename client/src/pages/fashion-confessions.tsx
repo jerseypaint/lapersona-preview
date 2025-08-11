@@ -24,7 +24,7 @@ import {
   UserPlus, UserMinus, Upload, Download, Save, Edit, Trash2, Users, Calendar,
   MoreHorizontal, Settings2, Sliders, PlusCircle, MinusCircle, Rss, Mic, MicOff,
   Volume2, VolumeX, Play, Pause, SkipBack, SkipForward, Radio, Cast, Wifi,
-  Bell, Lightbulb, AlertTriangle, Info, HelpCircle, ThumbsUp, ThumbsDown, BookOpen
+  Bell, Lightbulb, AlertTriangle, Info, HelpCircle, ThumbsUp, ThumbsDown, BookOpen, Phone
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated confession platform
@@ -149,6 +149,9 @@ export default function FashionConfessions() {
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [showStatsModal, setShowStatsModal] = useState(false);
   const [showTrendsModal, setShowTrendsModal] = useState(false);
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [showVoiceModal, setShowVoiceModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [selectedConfession, setSelectedConfession] = useState<FashionConfession | null>(null);
   const [showConfessionModal, setShowConfessionModal] = useState(false);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
@@ -2706,16 +2709,31 @@ export default function FashionConfessions() {
                   </SelectContent>
                 </Select>
 
-                <Button variant="outline" size="sm" className="border-black text-black bg-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-black text-black bg-white"
+                  onClick={() => setShowFilterModal(true)}
+                >
                   <Filter className="h-4 w-4" />
                 </Button>
                 
-                <Button variant="outline" size="sm" className="border-black text-black bg-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-black text-black bg-white"
+                  onClick={() => setShowVoiceModal(true)}
+                >
                   <Mic className="h-4 w-4 mr-1" />
                   Voice
                 </Button>
                 
-                <Button variant="outline" size="sm" className="border-black text-black bg-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-black text-black bg-white"
+                  onClick={() => setShowSettingsModal(true)}
+                >
                   <Settings className="h-4 w-4" />
                 </Button>
               </div>
@@ -3305,6 +3323,1430 @@ export default function FashionConfessions() {
                   </div>
                 </div>
               )}
+            </DialogContent>
+          </Dialog>
+
+          {/* Share Confession Modal */}
+          <Dialog open={showCreateModal} onOpenChange={setShowCreateModal}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Plus className="h-5 w-5 mr-2" />
+                  Share Your Fashion Confession
+                </DialogTitle>
+              </DialogHeader>
+              
+              <Tabs defaultValue="compose" className="space-y-6">
+                <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                  <TabsTrigger value="compose" className="text-black data-[state=active]:bg-white">Compose</TabsTrigger>
+                  <TabsTrigger value="category" className="text-black data-[state=active]:bg-white">Category</TabsTrigger>
+                  <TabsTrigger value="privacy" className="text-black data-[state=active]:bg-white">Privacy</TabsTrigger>
+                  <TabsTrigger value="publish" className="text-black data-[state=active]:bg-white">Publish</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="compose" className="space-y-6">
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-black font-medium">Confession Title</Label>
+                      <Input
+                        placeholder="Give your confession a title..."
+                        value={newConfession.title}
+                        onChange={(e) => setNewConfession(prev => ({ ...prev, title: e.target.value }))}
+                        className="bg-white border-gray-300 text-black"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label className="text-black font-medium">Your Fashion Confession</Label>
+                      <Textarea
+                        placeholder="Share your honest fashion story, mistake, or secret..."
+                        value={newConfession.confession}
+                        onChange={(e) => setNewConfession(prev => ({ ...prev, confession: e.target.value }))}
+                        rows={6}
+                        className="bg-white border-gray-300 text-black"
+                      />
+                      <div className="text-xs text-gray-500 mt-1">
+                        {newConfession.confession.length} characters • Estimated reading time: {Math.ceil(newConfession.confession.length / 200)} min
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-medium">Emotional Intensity</Label>
+                        <div className="space-y-2">
+                          <Slider
+                            value={[newConfession.intensity]}
+                            onValueChange={(value) => setNewConfession(prev => ({ ...prev, intensity: value[0] }))}
+                            max={10}
+                            min={1}
+                            step={1}
+                            className="w-full"
+                          />
+                          <div className="flex justify-between text-xs text-gray-500">
+                            <span>Mild (1)</span>
+                            <span>Current: {newConfession.intensity}</span>
+                            <span>Intense (10)</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-medium">Current Mood</Label>
+                        <Select value={newConfession.mood} onValueChange={(value) => setNewConfession(prev => ({ ...prev, mood: value }))}>
+                          <SelectTrigger className="bg-white border-gray-300 text-black">
+                            <SelectValue placeholder="Select your mood" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="embarrassed">😳 Embarrassed</SelectItem>
+                            <SelectItem value="regretful">😔 Regretful</SelectItem>
+                            <SelectItem value="proud">😊 Proud</SelectItem>
+                            <SelectItem value="shameless">😏 Shameless</SelectItem>
+                            <SelectItem value="confused">🤔 Confused</SelectItem>
+                            <SelectItem value="excited">🤩 Excited</SelectItem>
+                            <SelectItem value="guilty">😰 Guilty</SelectItem>
+                            <SelectItem value="hopeful">🥺 Hopeful</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-medium">Tags (separate with commas)</Label>
+                      <Input
+                        placeholder="shopping addiction, designer obsession, fashion fail..."
+                        value={newConfession.tags}
+                        onChange={(e) => setNewConfession(prev => ({ ...prev, tags: e.target.value }))}
+                        className="bg-white border-gray-300 text-black"
+                      />
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="category" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <Label className="text-black font-medium mb-3 block">Confession Category</Label>
+                      <div className="space-y-2">
+                        {[
+                          { id: 'fashion-mistake', label: 'Fashion Mistake', icon: '🤦‍♀️' },
+                          { id: 'shopping-addiction', label: 'Shopping Addiction', icon: '🛍️' },
+                          { id: 'guilty-pleasure', label: 'Guilty Pleasure', icon: '😈' },
+                          { id: 'style-regret', label: 'Style Regret', icon: '😭' },
+                          { id: 'secret-obsession', label: 'Secret Obsession', icon: '🤫' },
+                          { id: 'crush-confession', label: 'Crush Confession', icon: '💕' },
+                          { id: 'brand-experience', label: 'Brand Experience', icon: '🏷️' },
+                          { id: 'fashion-fail', label: 'Fashion Fail', icon: '💀' }
+                        ].map((category) => (
+                          <button
+                            key={category.id}
+                            onClick={() => setNewConfession(prev => ({ ...prev, category: category.id }))}
+                            className={`w-full flex items-center p-3 rounded border text-left ${
+                              newConfession.category === category.id
+                                ? 'bg-black text-white border-black'
+                                : 'bg-white text-black border-gray-300'
+                            }`}
+                          >
+                            <span className="text-lg mr-3">{category.icon}</span>
+                            <span>{category.label}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-black font-medium mb-3 block">Additional Details</Label>
+                      <div className="space-y-4">
+                        <div>
+                          <Label className="text-black text-sm">Age Range</Label>
+                          <Select value={newConfession.ageRange} onValueChange={(value) => setNewConfession(prev => ({ ...prev, ageRange: value }))}>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Select age range" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="16-20">16-20</SelectItem>
+                              <SelectItem value="21-25">21-25</SelectItem>
+                              <SelectItem value="26-30">26-30</SelectItem>
+                              <SelectItem value="31-35">31-35</SelectItem>
+                              <SelectItem value="36-40">36-40</SelectItem>
+                              <SelectItem value="40+">40+</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black text-sm">Budget Range</Label>
+                          <Select value={newConfession.budgetRange} onValueChange={(value) => setNewConfession(prev => ({ ...prev, budgetRange: value }))}>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Monthly fashion budget" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="under-100">Under $100</SelectItem>
+                              <SelectItem value="100-300">$100 - $300</SelectItem>
+                              <SelectItem value="300-500">$300 - $500</SelectItem>
+                              <SelectItem value="500-1000">$500 - $1,000</SelectItem>
+                              <SelectItem value="1000-3000">$1,000 - $3,000</SelectItem>
+                              <SelectItem value="3000+">$3,000+</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black text-sm">Fashion Style (select multiple)</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {['Minimalist', 'Maximalist', 'Vintage', 'Streetwear', 'Luxury', 'Boho', 'Preppy', 'Goth'].map((style) => (
+                              <button
+                                key={style}
+                                onClick={() => {
+                                  const currentStyles = newConfession.fashionStyle;
+                                  const updatedStyles = currentStyles.includes(style)
+                                    ? currentStyles.filter(s => s !== style)
+                                    : [...currentStyles, style];
+                                  setNewConfession(prev => ({ ...prev, fashionStyle: updatedStyles }));
+                                }}
+                                className={`p-2 text-xs rounded border ${
+                                  newConfession.fashionStyle.includes(style)
+                                    ? 'bg-black text-white border-black'
+                                    : 'bg-white text-black border-gray-300'
+                                }`}
+                              >
+                                {style}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="privacy" className="space-y-6">
+                  <div className="space-y-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <Shield className="h-5 w-5 mr-2" />
+                          Privacy & Safety Settings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Post Anonymously</Label>
+                            <p className="text-sm text-gray-600">Hide your identity from other users</p>
+                          </div>
+                          <Switch
+                            checked={newConfession.isAnonymous}
+                            onCheckedChange={(checked) => setNewConfession(prev => ({ ...prev, isAnonymous: checked }))}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Allow Comments</Label>
+                            <p className="text-sm text-gray-600">Let others respond to your confession</p>
+                          </div>
+                          <Switch
+                            checked={newConfession.allowComments}
+                            onCheckedChange={(checked) => setNewConfession(prev => ({ ...prev, allowComments: checked }))}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Allow Sharing</Label>
+                            <p className="text-sm text-gray-600">Enable others to share your story</p>
+                          </div>
+                          <Switch
+                            checked={newConfession.allowSharing}
+                            onCheckedChange={(checked) => setNewConfession(prev => ({ ...prev, allowSharing: checked }))}
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Seeking Advice</Label>
+                            <p className="text-sm text-gray-600">Mark this if you want specific guidance</p>
+                          </div>
+                          <Switch
+                            checked={newConfession.seekAdvice}
+                            onCheckedChange={(checked) => setNewConfession(prev => ({ ...prev, seekAdvice: checked }))}
+                          />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center">
+                          <AlertTriangle className="h-5 w-5 mr-2" />
+                          Content Warnings
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="grid grid-cols-2 gap-2">
+                          {['Financial Distress', 'Body Image Issues', 'Mental Health', 'Addiction', 'Eating Disorders', 'Self-Harm'].map((warning) => (
+                            <button
+                              key={warning}
+                              onClick={() => {
+                                const currentWarnings = newConfession.triggerWarnings;
+                                const updatedWarnings = currentWarnings.includes(warning)
+                                  ? currentWarnings.filter(w => w !== warning)
+                                  : [...currentWarnings, warning];
+                                setNewConfession(prev => ({ ...prev, triggerWarnings: updatedWarnings }));
+                              }}
+                              className={`p-2 text-xs rounded border ${
+                                newConfession.triggerWarnings.includes(warning)
+                                  ? 'bg-red-100 text-red-700 border-red-300'
+                                  : 'bg-white text-black border-gray-300'
+                              }`}
+                            >
+                              {warning}
+                            </button>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="publish" className="space-y-6">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Confession Preview</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="p-4 border border-gray-200 rounded bg-gray-50">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center space-x-2">
+                            <Badge className="bg-gray-600 text-white">{newConfession.category}</Badge>
+                            <Badge className="bg-gray-100 text-gray-700">{newConfession.mood}</Badge>
+                            <Badge className="bg-gray-100 text-gray-700">Intensity: {newConfession.intensity}/10</Badge>
+                            {newConfession.isAnonymous && <Badge className="bg-green-100 text-green-700">Anonymous</Badge>}
+                          </div>
+                        </div>
+                        <h3 className="font-bold text-black mb-2">{newConfession.title || 'Untitled Confession'}</h3>
+                        <p className="text-black text-sm mb-3">{newConfession.confession || 'No content yet...'}</p>
+                        {newConfession.triggerWarnings.length > 0 && (
+                          <div className="flex items-center space-x-2">
+                            <AlertTriangle className="h-4 w-4 text-orange-500" />
+                            <span className="text-xs text-orange-600">
+                              Content warnings: {newConfession.triggerWarnings.join(', ')}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="text-sm text-gray-600">
+                          Your confession will be reviewed for community guidelines before publishing.
+                        </div>
+                        <div className="flex space-x-3">
+                          <Button variant="outline" onClick={() => setShowCreateModal(false)} className="border-black text-black">
+                            Cancel
+                          </Button>
+                          <Button 
+                            className="bg-black text-white"
+                            onClick={() => {
+                              toast({ title: "Confession Shared", description: "Your confession has been posted anonymously." });
+                              setShowCreateModal(false);
+                              setNewConfession({
+                                title: '', confession: '', category: '', mood: '', intensity: 5,
+                                isAnonymous: true, ageRange: '', location: 'Anonymous', genderIdentity: '',
+                                fashionStyle: [], budgetRange: '', tags: '', triggerWarnings: [],
+                                allowComments: true, allowSharing: true, seekAdvice: false, isPrivate: false
+                              });
+                            }}
+                          >
+                            <Send className="h-4 w-4 mr-2" />
+                            Share Confession
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Filter Modal */}
+          <Dialog open={showFilterModal} onOpenChange={setShowFilterModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Filter className="h-5 w-5 mr-2" />
+                  Advanced Confession Filters
+                </DialogTitle>
+              </DialogHeader>
+              
+              <Tabs defaultValue="basic" className="space-y-6">
+                <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                  <TabsTrigger value="basic" className="text-black data-[state=active]:bg-white">Basic Filters</TabsTrigger>
+                  <TabsTrigger value="advanced" className="text-black data-[state=active]:bg-white">Advanced</TabsTrigger>
+                  <TabsTrigger value="emotional" className="text-black data-[state=active]:bg-white">Emotional</TabsTrigger>
+                  <TabsTrigger value="saved" className="text-black data-[state=active]:bg-white">Saved Filters</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="basic" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Category & Type</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Confession Categories</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {[
+                              'Fashion Mistake', 'Shopping Addiction', 'Guilty Pleasure', 'Style Regret',
+                              'Secret Obsession', 'Crush Confession', 'Brand Experience', 'Fashion Fail'
+                            ].map((category) => (
+                              <button
+                                key={category}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300 text-left"
+                              >
+                                {category}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Time Range</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Select time range" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="today">Today</SelectItem>
+                              <SelectItem value="week">This Week</SelectItem>
+                              <SelectItem value="month">This Month</SelectItem>
+                              <SelectItem value="year">This Year</SelectItem>
+                              <SelectItem value="all">All Time</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Sort By</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Sort confessions by" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="newest">Newest First</SelectItem>
+                              <SelectItem value="oldest">Oldest First</SelectItem>
+                              <SelectItem value="popular">Most Popular</SelectItem>
+                              <SelectItem value="controversial">Most Controversial</SelectItem>
+                              <SelectItem value="helpful">Most Helpful</SelectItem>
+                              <SelectItem value="supported">Most Supported</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Engagement Metrics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Minimum Likes</Label>
+                          <Slider
+                            defaultValue={[0]}
+                            max={1000}
+                            min={0}
+                            step={10}
+                            className="w-full"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Comment Count</Label>
+                          <Slider
+                            defaultValue={[0]}
+                            max={500}
+                            min={0}
+                            step={5}
+                            className="w-full"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Support Level</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Support level" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="high">High Support (90%+)</SelectItem>
+                              <SelectItem value="medium">Medium Support (70-89%)</SelectItem>
+                              <SelectItem value="low">Low Support (50-69%)</SelectItem>
+                              <SelectItem value="controversial">Controversial (<50%)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <Switch />
+                          <Label className="text-black text-sm">Has Photos/Videos</Label>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <Switch />
+                          <Label className="text-black text-sm">Expert Responses</Label>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <Switch />
+                          <Label className="text-black text-sm">Success Stories Only</Label>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="advanced" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Demographics & Style</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Age Range</Label>
+                          <div className="grid grid-cols-3 gap-2 mt-2">
+                            {['16-20', '21-25', '26-30', '31-35', '36-40', '40+'].map((age) => (
+                              <button
+                                key={age}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300"
+                              >
+                                {age}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Budget Range</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {['Under $100', '$100-$300', '$300-$500', '$500-$1K', '$1K-$3K', '$3K+'].map((budget) => (
+                              <button
+                                key={budget}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300"
+                              >
+                                {budget}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Fashion Styles</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {['Minimalist', 'Maximalist', 'Vintage', 'Streetwear', 'Luxury', 'Boho'].map((style) => (
+                              <button
+                                key={style}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300"
+                              >
+                                {style}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Analysis</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Content Length</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black">
+                              <SelectValue placeholder="Confession length" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="short">Short (Under 100 words)</SelectItem>
+                              <SelectItem value="medium">Medium (100-300 words)</SelectItem>
+                              <SelectItem value="long">Long (300+ words)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Authenticity Score</Label>
+                          <Slider
+                            defaultValue={[50]}
+                            max={100}
+                            min={0}
+                            step={5}
+                            className="w-full"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Sentiment Analysis</Label>
+                          <div className="grid grid-cols-1 gap-2 mt-2">
+                            {['Positive', 'Negative', 'Neutral', 'Mixed'].map((sentiment) => (
+                              <button
+                                key={sentiment}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300 text-left"
+                              >
+                                {sentiment}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <Switch />
+                          <Label className="text-black text-sm">Trigger Warnings Only</Label>
+                        </div>
+
+                        <div className="flex items-center space-x-2">
+                          <Switch />
+                          <Label className="text-black text-sm">Anonymous Posts Only</Label>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="emotional" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Emotional Filters</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Emotional State</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {[
+                              { mood: 'Embarrassed', emoji: '😳' },
+                              { mood: 'Regretful', emoji: '😔' },
+                              { mood: 'Proud', emoji: '😊' },
+                              { mood: 'Shameless', emoji: '😏' },
+                              { mood: 'Confused', emoji: '🤔' },
+                              { mood: 'Excited', emoji: '🤩' },
+                              { mood: 'Guilty', emoji: '😰' },
+                              { mood: 'Hopeful', emoji: '🥺' }
+                            ].map((item) => (
+                              <button
+                                key={item.mood}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300 text-left"
+                              >
+                                {item.emoji} {item.mood}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Intensity Level</Label>
+                          <Slider
+                            defaultValue={[1, 10]}
+                            max={10}
+                            min={1}
+                            step={1}
+                            className="w-full"
+                          />
+                          <div className="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>Mild (1)</span>
+                            <span>Intense (10)</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Support Type</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Looking For</Label>
+                          <div className="space-y-2 mt-2">
+                            {[
+                              'Emotional Support',
+                              'Practical Advice',
+                              'Similar Experiences',
+                              'Professional Help',
+                              'Community Solidarity',
+                              'Humorous Relief'
+                            ].map((supportType) => (
+                              <div key={supportType} className="flex items-center space-x-2">
+                                <input type="checkbox" className="rounded" />
+                                <Label className="text-black text-sm">{supportType}</Label>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Button variant="outline" onClick={() => setShowFilterModal(false)} className="border-black text-black">
+                      Cancel
+                    </Button>
+                    <div className="flex space-x-3">
+                      <Button variant="outline" className="border-black text-black">
+                        Reset Filters
+                      </Button>
+                      <Button className="bg-black text-white">
+                        Apply Filters
+                      </Button>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="saved" className="space-y-6">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Saved Filter Presets</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      {[
+                        { name: 'My Success Stories', description: 'Positive confessions with high support', count: 234 },
+                        { name: 'Shopping Addiction Support', description: 'Shopping-related confessions seeking help', count: 156 },
+                        { name: 'Body Image Discussions', description: 'Confessions about body confidence and fashion', count: 189 },
+                        { name: 'Luxury Fashion Regrets', description: 'High-budget fashion mistakes and regrets', count: 78 },
+                        { name: 'Style Evolution Stories', description: 'Confessions about fashion growth and change', count: 145 }
+                      ].map((preset, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border">
+                          <div>
+                            <h4 className="font-medium text-black">{preset.name}</h4>
+                            <p className="text-sm text-gray-600">{preset.description}</p>
+                            <p className="text-xs text-gray-500">{preset.count} confessions match</p>
+                          </div>
+                          <div className="flex space-x-2">
+                            <Button size="sm" className="bg-black text-white">Load</Button>
+                            <Button size="sm" variant="outline" className="border-black text-black">Edit</Button>
+                          </div>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Voice Modal */}
+          <Dialog open={showVoiceModal} onOpenChange={setShowVoiceModal}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Mic className="h-5 w-5 mr-2" />
+                  Voice Confession & Support
+                </DialogTitle>
+              </DialogHeader>
+              
+              <Tabs defaultValue="record" className="space-y-6">
+                <TabsList className="grid w-full grid-cols-3 bg-gray-100">
+                  <TabsTrigger value="record" className="text-black data-[state=active]:bg-white">Voice Recording</TabsTrigger>
+                  <TabsTrigger value="live" className="text-black data-[state=active]:bg-white">Live Support</TabsTrigger>
+                  <TabsTrigger value="therapy" className="text-black data-[state=active]:bg-white">Voice Therapy</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="record" className="space-y-6">
+                  <Card className="bg-white border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Record Your Confession</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-6">
+                      <div className="text-center space-y-4">
+                        <div className="w-32 h-32 mx-auto bg-gray-100 rounded-full flex items-center justify-center border-4 border-gray-300">
+                          <Mic className="h-16 w-16 text-gray-500" />
+                        </div>
+                        <p className="text-black">Ready to record your voice confession?</p>
+                        <Button className="bg-red-600 text-white">
+                          <Play className="h-4 w-4 mr-2" />
+                          Start Recording
+                        </Button>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <Label className="text-black font-medium">Recording Settings</Label>
+                          <div className="space-y-3 mt-2">
+                            <div className="flex items-center space-x-2">
+                              <Switch />
+                              <Label className="text-black text-sm">Voice Disguise</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Switch />
+                              <Label className="text-black text-sm">Auto-Transcription</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Switch />
+                              <Label className="text-black text-sm">Background Music</Label>
+                            </div>
+                            <div>
+                              <Label className="text-black text-sm">Maximum Length</Label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black mt-1">
+                                  <SelectValue placeholder="Select duration" />
+                                </SelectTrigger>
+                                <SelectContent className="bg-white border-black">
+                                  <SelectItem value="1min">1 minute</SelectItem>
+                                  <SelectItem value="3min">3 minutes</SelectItem>
+                                  <SelectItem value="5min">5 minutes</SelectItem>
+                                  <SelectItem value="10min">10 minutes</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Privacy Options</Label>
+                          <div className="space-y-3 mt-2">
+                            <div className="flex items-center space-x-2">
+                              <Switch defaultChecked />
+                              <Label className="text-black text-sm">Anonymous Voice</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Switch />
+                              <Label className="text-black text-sm">Download Copy</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <Switch />
+                              <Label className="text-black text-sm">Share with Therapists</Label>
+                            </div>
+                            <div>
+                              <Label className="text-black text-sm">Audience</Label>
+                              <Select>
+                                <SelectTrigger className="bg-white border-gray-300 text-black mt-1">
+                                  <SelectValue placeholder="Who can listen" />
+                                </SelectTrigger>
+                                <SelectContent className="bg-white border-black">
+                                  <SelectItem value="public">Public Community</SelectItem>
+                                  <SelectItem value="supporters">Supporters Only</SelectItem>
+                                  <SelectItem value="therapists">Therapists Only</SelectItem>
+                                  <SelectItem value="private">Private (Me Only)</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="live" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Live Voice Support Rooms</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { room: 'Shopping Addiction Support', participants: 12, status: 'Active', host: 'Dr. Sarah' },
+                          { room: 'Body Positive Fashion Chat', participants: 8, status: 'Starting Soon', host: 'Maya K.' },
+                          { room: 'Style Confidence Circle', participants: 15, status: 'Active', host: 'Alex R.' },
+                          { room: 'Fashion Anxiety Relief', participants: 6, status: 'Active', host: 'Jordan M.' }
+                        ].map((room, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded border">
+                            <div className="flex justify-between items-start mb-2">
+                              <h4 className="font-medium text-black">{room.room}</h4>
+                              <Badge className={`${room.status === 'Active' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
+                                {room.status}
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-600">Hosted by {room.host}</p>
+                            <p className="text-sm text-gray-600">{room.participants} participants</p>
+                            <Button size="sm" className="bg-black text-white mt-2 w-full">
+                              <Mic className="h-4 w-4 mr-2" />
+                              Join Room
+                            </Button>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Voice Chat Guidelines</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="p-3 bg-blue-50 rounded border border-blue-200">
+                            <h4 className="font-medium text-black mb-1">🎤 Speaking Guidelines</h4>
+                            <ul className="text-sm text-gray-600 space-y-1">
+                              <li>• Wait for your turn to speak</li>
+                              <li>• Keep sharing to 2-3 minutes</li>
+                              <li>• Respect others' stories</li>
+                            </ul>
+                          </div>
+                          <div className="p-3 bg-green-50 rounded border border-green-200">
+                            <h4 className="font-medium text-black mb-1">💚 Support Guidelines</h4>
+                            <ul className="text-sm text-gray-600 space-y-1">
+                              <li>• Listen actively and empathetically</li>
+                              <li>• Offer support, not solutions</li>
+                              <li>• Share similar experiences kindly</li>
+                            </ul>
+                          </div>
+                          <div className="p-3 bg-red-50 rounded border border-red-200">
+                            <h4 className="font-medium text-black mb-1">🚫 Safety Rules</h4>
+                            <ul className="text-sm text-gray-600 space-y-1">
+                              <li>• No recording conversations</li>
+                              <li>• Report inappropriate behavior</li>
+                              <li>• Exit if you feel uncomfortable</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="therapy" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Voice Therapy Sessions</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        {[
+                          { therapist: 'Dr. Emma Thompson', specialty: 'Fashion Psychology', available: 'Now', rating: 4.9 },
+                          { therapist: 'Dr. Michael Chen', specialty: 'Body Image Therapy', available: '15 min', rating: 4.8 },
+                          { therapist: 'Dr. Sofia Rodriguez', specialty: 'Style Confidence', available: '30 min', rating: 4.9 },
+                          { therapist: 'Dr. James Wilson', specialty: 'Shopping Addiction', available: 'Tomorrow', rating: 4.7 }
+                        ].map((therapist, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded border">
+                            <div className="flex justify-between items-start mb-2">
+                              <h4 className="font-medium text-black">{therapist.therapist}</h4>
+                              <div className="flex items-center">
+                                <Star className="h-4 w-4 text-yellow-500 mr-1" />
+                                <span className="text-sm text-black">{therapist.rating}</span>
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-600">{therapist.specialty}</p>
+                            <p className="text-sm text-gray-600">Available: {therapist.available}</p>
+                            <Button size="sm" className="bg-black text-white mt-2 w-full">
+                              <Phone className="h-4 w-4 mr-2" />
+                              Book Voice Session
+                            </Button>
+                          </div>
+                        ))}
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Voice Journal</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-sm text-gray-600">
+                          Record daily voice reflections about your fashion journey and emotional growth.
+                        </p>
+
+                        <div className="space-y-3">
+                          {[
+                            { date: 'Today', duration: '3:45', mood: 'Confident', topic: 'Outfit Success' },
+                            { date: 'Yesterday', duration: '2:12', mood: 'Frustrated', topic: 'Shopping Regret' },
+                            { date: '2 days ago', duration: '4:33', mood: 'Hopeful', topic: 'Style Goals' }
+                          ].map((entry, index) => (
+                            <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                              <div>
+                                <p className="text-sm font-medium text-black">{entry.topic}</p>
+                                <p className="text-xs text-gray-600">{entry.date} • {entry.duration} • {entry.mood}</p>
+                              </div>
+                              <Button size="sm" variant="outline" className="border-black text-black">
+                                <Play className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+
+                        <Button className="bg-black text-white w-full">
+                          <Mic className="h-4 w-4 mr-2" />
+                          Record Today's Entry
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </DialogContent>
+          </Dialog>
+
+          {/* Settings Modal */}
+          <Dialog open={showSettingsModal} onOpenChange={setShowSettingsModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white border border-black">
+              <DialogHeader>
+                <DialogTitle className="text-black flex items-center">
+                  <Settings className="h-5 w-5 mr-2" />
+                  Fashion Confessions Settings
+                </DialogTitle>
+              </DialogHeader>
+              
+              <Tabs defaultValue="privacy" className="space-y-6">
+                <TabsList className="grid w-full grid-cols-5 bg-gray-100">
+                  <TabsTrigger value="privacy" className="text-black data-[state=active]:bg-white">Privacy</TabsTrigger>
+                  <TabsTrigger value="notifications" className="text-black data-[state=active]:bg-white">Notifications</TabsTrigger>
+                  <TabsTrigger value="content" className="text-black data-[state=active]:bg-white">Content</TabsTrigger>
+                  <TabsTrigger value="community" className="text-black data-[state=active]:bg-white">Community</TabsTrigger>
+                  <TabsTrigger value="account" className="text-black data-[state=active]:bg-white">Account</TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="privacy" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Profile Privacy</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Default Anonymous Mode</Label>
+                            <p className="text-sm text-gray-600">Post confessions anonymously by default</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Hide Location</Label>
+                            <p className="text-sm text-gray-600">Don't show your city/region</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Hide Demographics</Label>
+                            <p className="text-sm text-gray-600">Keep age and other details private</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Block Direct Messages</Label>
+                            <p className="text-sm text-gray-600">Prevent private messages from users</p>
+                          </div>
+                          <Switch />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Privacy</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Searchable Confessions</Label>
+                            <p className="text-sm text-gray-600">Allow your posts to appear in search</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Archive Old Posts</Label>
+                            <p className="text-sm text-gray-600">Auto-hide posts older than 6 months</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Download My Data</Label>
+                            <p className="text-sm text-gray-600">Export all your confessions and data</p>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-black text-black">
+                            Download
+                          </Button>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Delete Account</Label>
+                            <p className="text-sm text-gray-600">Permanently remove your account</p>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-red-500 text-red-500">
+                            Delete
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="notifications" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Push Notifications</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">New Comments</Label>
+                            <p className="text-sm text-gray-600">When someone comments on your confession</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Support Reactions</Label>
+                            <p className="text-sm text-gray-600">When someone supports your story</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Direct Messages</Label>
+                            <p className="text-sm text-gray-600">Private messages from other users</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Daily Check-ins</Label>
+                            <p className="text-sm text-gray-600">Reminders for wellness check-ins</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Email Notifications</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Weekly Summary</Label>
+                            <p className="text-sm text-gray-600">Summary of community activity</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Therapy Reminders</Label>
+                            <p className="text-sm text-gray-600">Upcoming therapy sessions</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Trending Topics</Label>
+                            <p className="text-sm text-gray-600">Popular confession categories</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Success Stories</Label>
+                            <p className="text-sm text-gray-600">Inspiring recovery stories</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="content" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Content Preferences</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Show Trigger Warnings</Label>
+                            <p className="text-sm text-gray-600">Display content warnings before sensitive posts</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Filter Explicit Content</Label>
+                            <p className="text-sm text-gray-600">Hide posts with mature themes</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Auto-play Media</Label>
+                            <p className="text-sm text-gray-600">Automatically play videos and audio</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Default View Mode</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black mt-2">
+                              <SelectValue placeholder="Select view mode" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="detailed">Detailed View</SelectItem>
+                              <SelectItem value="compact">Compact View</SelectItem>
+                              <SelectItem value="grid">Grid View</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Language & Accessibility</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Language</Label>
+                          <Select>
+                            <SelectTrigger className="bg-white border-gray-300 text-black mt-2">
+                              <SelectValue placeholder="Select language" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-black">
+                              <SelectItem value="en">English</SelectItem>
+                              <SelectItem value="es">Español</SelectItem>
+                              <SelectItem value="fr">Français</SelectItem>
+                              <SelectItem value="de">Deutsch</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">High Contrast Mode</Label>
+                            <p className="text-sm text-gray-600">Improve readability with high contrast</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Large Text</Label>
+                            <p className="text-sm text-gray-600">Increase font size for better readability</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Screen Reader Support</Label>
+                            <p className="text-sm text-gray-600">Enhanced accessibility features</p>
+                          </div>
+                          <Switch />
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="community" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Interaction Settings</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Allow Comments</Label>
+                            <p className="text-sm text-gray-600">Let others comment on your confessions</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Allow Sharing</Label>
+                            <p className="text-sm text-gray-600">Enable sharing of your posts</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Enable Mentorship</Label>
+                            <p className="text-sm text-gray-600">Allow experienced users to mentor you</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Join Support Groups</Label>
+                            <p className="text-sm text-gray-600">Participate in themed support groups</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Moderation Settings</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Auto-Report Harassment</Label>
+                            <p className="text-sm text-gray-600">Automatically report abusive content</p>
+                          </div>
+                          <Switch defaultChecked />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Require Comment Approval</Label>
+                            <p className="text-sm text-gray-600">Review comments before they appear</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Block New Accounts</Label>
+                            <p className="text-sm text-gray-600">Prevent interactions from accounts less than 30 days old</p>
+                          </div>
+                          <Switch />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <Label className="text-black font-medium">Keywords Filter</Label>
+                            <p className="text-sm text-gray-600">Block comments containing specific words</p>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-black text-black">
+                            Manage
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="account" className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Account Information</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <Label className="text-black font-medium">Display Name</Label>
+                          <Input
+                            placeholder="Your display name"
+                            className="bg-white border-gray-300 text-black mt-1"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Bio</Label>
+                          <Textarea
+                            placeholder="Tell the community about yourself..."
+                            className="bg-white border-gray-300 text-black mt-1"
+                            rows={3}
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Location</Label>
+                          <Input
+                            placeholder="City, Country"
+                            className="bg-white border-gray-300 text-black mt-1"
+                          />
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Fashion Style</Label>
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            {['Minimalist', 'Maximalist', 'Vintage', 'Streetwear', 'Luxury', 'Boho'].map((style) => (
+                              <button
+                                key={style}
+                                className="p-2 text-xs rounded border bg-white text-black border-gray-300"
+                              >
+                                {style}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-200">
+                      <CardHeader>
+                        <CardTitle className="text-black">Account Statistics</CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="text-center p-3 bg-gray-50 rounded">
+                            <div className="text-2xl font-bold text-black">23</div>
+                            <div className="text-xs text-gray-600">Confessions Shared</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 rounded">
+                            <div className="text-2xl font-bold text-black">156</div>
+                            <div className="text-xs text-gray-600">Support Given</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 rounded">
+                            <div className="text-2xl font-bold text-black">4.8</div>
+                            <div className="text-xs text-gray-600">Helpfulness Score</div>
+                          </div>
+                          <div className="text-center p-3 bg-gray-50 rounded">
+                            <div className="text-2xl font-bold text-black">67</div>
+                            <div className="text-xs text-gray-600">Days Active</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-black text-sm">Community Level</span>
+                            <span className="text-black font-medium">Supporter</span>
+                          </div>
+                          <Progress value={78} className="h-2" />
+                          <p className="text-xs text-gray-600">78% to next level (Mentor)</p>
+                        </div>
+
+                        <div>
+                          <Label className="text-black font-medium">Badges Earned</Label>
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            <Badge className="bg-blue-100 text-blue-700">First Confession</Badge>
+                            <Badge className="bg-green-100 text-green-700">Supportive Friend</Badge>
+                            <Badge className="bg-purple-100 text-purple-700">Courage Builder</Badge>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Button variant="outline" onClick={() => setShowSettingsModal(false)} className="border-black text-black">
+                      Cancel
+                    </Button>
+                    <Button className="bg-black text-white">
+                      Save Settings
+                    </Button>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </DialogContent>
           </Dialog>
         </div>
