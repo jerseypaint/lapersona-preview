@@ -25,7 +25,7 @@ const AffiliateDashboard = lazy(() => import("@/pages/affiliate-dashboard"));
 const RevenueDashboard = lazy(() => import("@/pages/RevenueDashboard"));
 const VisualSearch = lazy(() => import("@/pages/visual-search"));
 const ThreeDFashionStudio = lazy(() => import("@/pages/3d-fashion-studio"));
-const BlockchainAuth = lazy(() => import("@/pages/blockchain-auth"));
+
 const LiveFashionShows = lazy(() => import("@/pages/live-fashion-shows"));
 const CulturalTrends = lazy(() => import("@/pages/cultural-trends"));
 const FashionAuthorityLive = lazy(() => import("@/pages/fashion-authority-live"));
@@ -143,7 +143,7 @@ function Router() {
           <Route path="/visual-search" component={VisualSearch} />
           <Route path="/categories" component={Categories} />
           {/* <Route path="/smart-fabric-scanner" component={SmartFabricScanner} /> */}
-          {/* <Route path="/blockchain-auth" component={BlockchainAuth} /> */}
+
           {/* <Route path="/ai-stylist" component={AIStylist} /> */}
           {/* <Route path="/visual-item-discovery" component={VisualItemDiscovery} /> */}
           <Route path="/advertising-dashboard" component={AdvertisingDashboard} />
@@ -167,7 +167,6 @@ function Router() {
           <Route path="/ai-styling" component={AIStylingAssistant} />
           <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
           <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
-          <Route path="/blockchain-auth" component={BlockchainAuth} />
           <Route path="/fashion-authority-live" component={FashionAuthorityLive} />
           <Route path="/live-fashion-shows" component={FashionAuthorityLive} />
           <Route path="/fashion-authority" component={FashionAuthorityLive} />
