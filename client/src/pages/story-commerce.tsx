@@ -571,7 +571,7 @@ export default function StoryCommerce() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Button className="h-32 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white flex flex-col items-center justify-center gap-2">
+                  <Button className="h-32 bg-black hover:bg-gray-800 text-white flex flex-col items-center justify-center gap-2">
                     <Camera size={32} />
                     <span>Photo Story</span>
                   </Button>
