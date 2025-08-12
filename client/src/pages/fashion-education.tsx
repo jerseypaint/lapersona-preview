@@ -1353,29 +1353,29 @@ export default function FashionEducation() {
 
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* LAPERSONA Header */}
-      <div className="border-b border-gray-800 bg-gradient-to-r from-purple-900/30 to-pink-900/30">
+      <div className="border-b border-black bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+              <h1 className="text-4xl font-bold text-black">
                 LAPERSONA Fashion Academy
               </h1>
-              <p className="text-gray-400 text-lg mt-2">
+              <p className="text-gray-600 text-lg mt-2">
                 Master fashion design, business, and technology through world-class education
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <Badge className="bg-purple-500/20 text-purple-400 px-4 py-2">
+              <Badge className="bg-white border border-black text-black px-4 py-2">
                 <GraduationCap className="h-4 w-4 mr-2" />
                 Level {userProgress.level}
               </Badge>
-              <Badge className="bg-yellow-500/20 text-yellow-400 px-4 py-2">
+              <Badge className="bg-white border border-black text-black px-4 py-2">
                 <Trophy className="h-4 w-4 mr-2" />
                 {userProgress.skillPoints} XP
               </Badge>
-              <Badge className="bg-green-500/20 text-green-400 px-4 py-2">
+              <Badge className="bg-white border border-black text-black px-4 py-2">
                 <Activity className="h-4 w-4 mr-2" />
                 {userProgress.studyStreak} Day Streak
               </Badge>
@@ -1387,36 +1387,36 @@ export default function FashionEducation() {
       <div className="max-w-7xl mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           {/* Enhanced Navigation */}
-          <TabsList className="grid w-full grid-cols-8 bg-gray-900/50 border border-gray-800 rounded-xl p-2">
-            <TabsTrigger value="academy" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+          <TabsList className="grid w-full grid-cols-8 bg-white border border-black rounded-xl p-2">
+            <TabsTrigger value="academy" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <BookOpen className="h-4 w-4 mr-2" />
               Academy
             </TabsTrigger>
-            <TabsTrigger value="courses" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="courses" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Play className="h-4 w-4 mr-2" />
               Courses
             </TabsTrigger>
-            <TabsTrigger value="paths" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="paths" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Target className="h-4 w-4 mr-2" />
               Learning Paths
             </TabsTrigger>
-            <TabsTrigger value="instructors" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="instructors" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Users className="h-4 w-4 mr-2" />
               Instructors
             </TabsTrigger>
-            <TabsTrigger value="achievements" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="achievements" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Award className="h-4 w-4 mr-2" />
               Achievements
             </TabsTrigger>
-            <TabsTrigger value="progress" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="progress" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <BarChart3 className="h-4 w-4 mr-2" />
               Progress
             </TabsTrigger>
-            <TabsTrigger value="certificates" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="certificates" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Award className="h-4 w-4 mr-2" />
               Certificates
             </TabsTrigger>
-            <TabsTrigger value="settings" className="data-[state=active]:bg-purple-600 data-[state=active]:text-white">
+            <TabsTrigger value="settings" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Settings className="h-4 w-4 mr-2" />
               Settings
             </TabsTrigger>
@@ -1426,91 +1426,91 @@ export default function FashionEducation() {
           <TabsContent value="academy" className="space-y-6">
             {/* Personal Dashboard */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card className="bg-gradient-to-r from-purple-900/50 to-purple-800/50 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-purple-300 text-sm font-medium">Courses Completed</p>
-                      <p className="text-3xl font-bold text-white">{userProgress.completedCourses}</p>
+                      <p className="text-gray-600 text-sm font-medium">Courses Completed</p>
+                      <p className="text-3xl font-bold text-black">{userProgress.completedCourses}</p>
                       <div className="flex items-center mt-2">
-                        <CheckCircle className="h-3 w-3 text-purple-400 mr-1" />
-                        <span className="text-xs text-purple-400">of {userProgress.totalCourses} enrolled</span>
+                        <CheckCircle className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">of {userProgress.totalCourses} enrolled</span>
                       </div>
                     </div>
-                    <BookOpen className="h-10 w-10 text-purple-400" />
+                    <BookOpen className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-pink-900/50 to-pink-800/50 border-pink-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-pink-300 text-sm font-medium">Study Hours</p>
-                      <p className="text-3xl font-bold text-white">{userProgress.totalHours}</p>
+                      <p className="text-gray-600 text-sm font-medium">Study Hours</p>
+                      <p className="text-3xl font-bold text-black">{userProgress.totalHours}</p>
                       <div className="flex items-center mt-2">
-                        <Clock className="h-3 w-3 text-pink-400 mr-1" />
-                        <span className="text-xs text-pink-400">This month</span>
+                        <Clock className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">This month</span>
                       </div>
                     </div>
-                    <Timer className="h-10 w-10 text-pink-400" />
+                    <Timer className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-green-900/50 to-green-800/50 border-green-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-green-300 text-sm font-medium">Certificates</p>
-                      <p className="text-3xl font-bold text-white">{userProgress.certificates}</p>
+                      <p className="text-gray-600 text-sm font-medium">Certificates</p>
+                      <p className="text-3xl font-bold text-black">{userProgress.certificates}</p>
                       <div className="flex items-center mt-2">
-                        <Award className="h-3 w-3 text-green-400 mr-1" />
-                        <span className="text-xs text-green-400">Verified credentials</span>
+                        <Award className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Verified credentials</span>
                       </div>
                     </div>
-                    <GraduationCap className="h-10 w-10 text-green-400" />
+                    <GraduationCap className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-yellow-900/50 to-yellow-800/50 border-yellow-500/30">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-yellow-300 text-sm font-medium">Current Rank</p>
-                      <p className="text-xl font-bold text-white">{userProgress.rank}</p>
+                      <p className="text-gray-600 text-sm font-medium">Current Rank</p>
+                      <p className="text-xl font-bold text-black">{userProgress.rank}</p>
                       <div className="flex items-center mt-2">
-                        <Crown className="h-3 w-3 text-yellow-400 mr-1" />
-                        <span className="text-xs text-yellow-400">Level {userProgress.level}</span>
+                        <Crown className="h-3 w-3 text-black mr-1" />
+                        <span className="text-xs text-gray-600">Level {userProgress.level}</span>
                       </div>
                     </div>
-                    <Trophy className="h-10 w-10 text-yellow-400" />
+                    <Trophy className="h-10 w-10 text-black" />
                   </div>
                 </CardContent>
               </Card>
             </div>
 
             {/* Featured Learning Paths */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Target className="h-6 w-6 mr-2 text-purple-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Target className="h-6 w-6 mr-2 text-black" />
                   Recommended Learning Paths
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {learningPaths.map((path) => (
-                    <Card key={path.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
+                    <Card key={path.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300 cursor-pointer group">
                       <CardContent className="p-6">
                         <div className="flex items-start justify-between mb-4">
                           <div className="flex-1">
-                            <h3 className="text-white font-bold text-lg mb-2 group-hover:text-purple-400 transition-colors">
+                            <h3 className="text-black font-bold text-lg mb-2 group-hover:text-gray-600 transition-colors">
                               {path.title}
                             </h3>
-                            <p className="text-gray-400 text-sm mb-3">{path.description}</p>
-                            <div className="flex items-center gap-4 text-sm text-gray-400 mb-3">
+                            <p className="text-gray-600 text-sm mb-3">{path.description}</p>
+                            <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
                               <div className="flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
                                 <span>{path.totalDuration}h</span>
@@ -1529,34 +1529,34 @@ export default function FashionEducation() {
 
                         <div className="space-y-3">
                           <div>
-                            <p className="text-gray-400 text-xs mb-2">Skills You'll Learn</p>
+                            <p className="text-gray-600 text-xs mb-2">Skills You'll Learn</p>
                             <div className="flex flex-wrap gap-1">
                               {path.skills.slice(0, 4).map((skill, index) => (
-                                <Badge key={index} className="bg-purple-500/20 text-purple-400 text-xs">
+                                <Badge key={index} className="bg-white border border-black text-black text-xs">
                                   {skill}
                                 </Badge>
                               ))}
                             </div>
                           </div>
 
-                          <div className="bg-gray-700/50 rounded-lg p-3">
+                          <div className="bg-gray-100 rounded-lg p-3 border border-gray-300">
                             <div className="grid grid-cols-3 gap-3 text-center">
                               <div>
-                                <p className="text-gray-400 text-xs">Entry Level</p>
-                                <p className="text-green-400 font-bold text-sm">${(path.salary.entry / 1000).toFixed(0)}K</p>
+                                <p className="text-gray-600 text-xs">Entry Level</p>
+                                <p className="text-black font-bold text-sm">${(path.salary.entry / 1000).toFixed(0)}K</p>
                               </div>
                               <div>
-                                <p className="text-gray-400 text-xs">Mid Level</p>
-                                <p className="text-green-400 font-bold text-sm">${(path.salary.mid / 1000).toFixed(0)}K</p>
+                                <p className="text-gray-600 text-xs">Mid Level</p>
+                                <p className="text-black font-bold text-sm">${(path.salary.mid / 1000).toFixed(0)}K</p>
                               </div>
                               <div>
-                                <p className="text-gray-400 text-xs">Senior Level</p>
-                                <p className="text-green-400 font-bold text-sm">${(path.salary.senior / 1000).toFixed(0)}K</p>
+                                <p className="text-gray-600 text-xs">Senior Level</p>
+                                <p className="text-black font-bold text-sm">${(path.salary.senior / 1000).toFixed(0)}K</p>
                               </div>
                             </div>
                           </div>
 
-                          <Button className="w-full bg-purple-600 hover:bg-purple-700">
+                          <Button className="w-full bg-black hover:bg-gray-800 text-white">
                             <ArrowRight className="h-4 w-4 mr-2" />
                             Start Learning Path
                           </Button>
@@ -1569,34 +1569,34 @@ export default function FashionEducation() {
             </Card>
 
             {/* Categories Overview */}
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Brain className="h-6 w-6 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Brain className="h-6 w-6 mr-2 text-black" />
                   Course Categories
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {categories.filter(cat => cat.id !== 'all').map((category) => (
-                    <Card key={category.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
+                    <Card key={category.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300 cursor-pointer group">
                       <CardContent className="p-4">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className={`p-2 rounded-lg ${category.color}`}>
+                          <div className="p-2 rounded-lg bg-black">
                             <category.icon className="h-5 w-5 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-white font-semibold group-hover:text-purple-400 transition-colors">
+                            <h3 className="text-black font-semibold group-hover:text-gray-600 transition-colors">
                               {category.name}
                             </h3>
-                            <p className="text-gray-400 text-xs">{category.description}</p>
+                            <p className="text-gray-600 text-xs">{category.description}</p>
                           </div>
                         </div>
                         <div className="flex items-center justify-between text-sm">
-                          <span className="text-gray-400">{category.courseCount} courses</span>
+                          <span className="text-gray-600">{category.courseCount} courses</span>
                           <div className="flex items-center gap-1">
-                            <Star className="h-3 w-3 text-yellow-400" />
-                            <span className="text-yellow-400">{category.avgRating}</span>
+                            <Star className="h-3 w-3 text-black" />
+                            <span className="text-black">{category.avgRating}</span>
                           </div>
                         </div>
                       </CardContent>
@@ -1611,49 +1611,49 @@ export default function FashionEducation() {
           <TabsContent value="courses" className="space-y-6">
             {/* Special Design Fundamentals Module Section */}
             {(selectedCategory === 'design' && initialCategory === 'design-fundamentals') && (
-              <Card className="bg-gradient-to-r from-blue-900/30 to-cyan-900/30 border-blue-500/30">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <PenTool className="h-6 w-6 mr-2 text-cyan-400" />
+                  <CardTitle className="text-black flex items-center">
+                    <PenTool className="h-6 w-6 mr-2 text-black" />
                     Design Fundamentals Masterclass
-                    <Badge className="ml-3 bg-cyan-500/20 text-cyan-400">
+                    <Badge className="ml-3 bg-white border border-black text-black">
                       Professional Track
                     </Badge>
                   </CardTitle>
-                  <CardDescription className="text-gray-300">
+                  <CardDescription className="text-gray-600">
                     Master the core principles of fashion design through hands-on practice, advanced techniques, and industry-standard tools
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                     {designFundamentalsModules.map((module) => (
-                      <Card key={module.id} className={`border-gray-700 transition-all duration-300 cursor-pointer group ${
-                        module.completed ? 'bg-green-900/20 border-green-500/30' : 
-                        module.locked ? 'bg-gray-800/20 opacity-50' : 'bg-gray-800/50 hover:border-cyan-500/50'
+                      <Card key={module.id} className={`border-black transition-all duration-300 cursor-pointer group ${
+                        module.completed ? 'bg-green-50 border-green-500' : 
+                        module.locked ? 'bg-gray-100 opacity-50' : 'bg-white hover:border-gray-600'
                       }`}>
                         <CardContent className="p-6">
                           <div className="flex items-start justify-between mb-4">
                             <div className={`p-3 rounded-lg ${
                               module.completed ? 'bg-green-600' :
-                              module.locked ? 'bg-gray-600' : 'bg-cyan-600'
+                              module.locked ? 'bg-gray-400' : 'bg-black'
                             }`}>
                               <module.icon className="h-6 w-6 text-white" />
                             </div>
                             <div className="flex flex-col gap-1">
                               {module.completed && (
-                                <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                <Badge className="bg-green-100 border border-green-500 text-green-600 text-xs">
                                   <CheckCircle className="h-3 w-3 mr-1" />
                                   Completed
                                 </Badge>
                               )}
                               {module.locked && (
-                                <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                <Badge className="bg-gray-100 border border-gray-400 text-gray-600 text-xs">
                                   <Lock className="h-3 w-3 mr-1" />
                                   Locked
                                 </Badge>
                               )}
                               {module.certificate && (
-                                <Badge className="bg-yellow-500/20 text-yellow-400 text-xs">
+                                <Badge className="bg-yellow-100 border border-yellow-500 text-yellow-600 text-xs">
                                   <Award className="h-3 w-3 mr-1" />
                                   Certificate
                                 </Badge>
@@ -1661,12 +1661,12 @@ export default function FashionEducation() {
                             </div>
                           </div>
 
-                          <h3 className="text-white font-bold text-lg mb-2 group-hover:text-cyan-400 transition-colors">
+                          <h3 className="text-black font-bold text-lg mb-2 group-hover:text-gray-600 transition-colors">
                             {module.title}
                           </h3>
-                          <p className="text-gray-400 text-sm mb-4 line-clamp-2">{module.description}</p>
+                          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{module.description}</p>
 
-                          <div className="flex items-center gap-4 text-sm text-gray-400 mb-4">
+                          <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
                             <div className="flex items-center gap-1">
                               <Clock className="h-3 w-3" />
                               <span>{module.duration} min</span>
@@ -1676,38 +1676,38 @@ export default function FashionEducation() {
                               <span>{module.difficulty}</span>
                             </div>
                             <div className="flex items-center gap-1">
-                              <Star className="h-3 w-3 text-yellow-400" />
-                              <span className="text-yellow-400">{module.xpReward} XP</span>
+                              <Star className="h-3 w-3 text-black" />
+                              <span className="text-black">{module.xpReward} XP</span>
                             </div>
                           </div>
 
                           <div className="space-y-3 mb-4">
                             <div>
-                              <p className="text-gray-400 text-xs mb-1">Key Features</p>
+                              <p className="text-gray-600 text-xs mb-1">Key Features</p>
                               <div className="space-y-1">
                                 {module.features.slice(0, 3).map((feature, index) => (
                                   <div key={index} className="flex items-center gap-2">
-                                    <div className="w-1 h-1 bg-cyan-400 rounded-full" />
-                                    <span className="text-gray-300 text-xs">{feature}</span>
+                                    <div className="w-1 h-1 bg-black rounded-full" />
+                                    <span className="text-black text-xs">{feature}</span>
                                   </div>
                                 ))}
                                 {module.features.length > 3 && (
-                                  <div className="text-gray-500 text-xs">+{module.features.length - 3} more features</div>
+                                  <div className="text-gray-600 text-xs">+{module.features.length - 3} more features</div>
                                 )}
                               </div>
                             </div>
 
                             <div>
-                              <p className="text-gray-400 text-xs mb-1">Projects</p>
+                              <p className="text-gray-600 text-xs mb-1">Projects</p>
                               <div className="space-y-1">
                                 {module.projects?.slice(0, 2).map((project, index) => (
                                   <div key={index} className="flex items-center gap-2">
-                                    <Lightbulb className="h-3 w-3 text-yellow-400" />
-                                    <span className="text-gray-300 text-xs">{project}</span>
+                                    <Lightbulb className="h-3 w-3 text-black" />
+                                    <span className="text-black text-xs">{project}</span>
                                   </div>
                                 ))}
                                 {module.projects && module.projects.length > 2 && (
-                                  <div className="text-gray-500 text-xs">+{module.projects.length - 2} more projects</div>
+                                  <div className="text-gray-600 text-xs">+{module.projects.length - 2} more projects</div>
                                 )}
                               </div>
                             </div>
@@ -1716,7 +1716,7 @@ export default function FashionEducation() {
                           <div className="flex gap-2">
                             {module.completed ? (
                               <Button 
-                                className="flex-1 bg-green-600 hover:bg-green-700"
+                                className="flex-1 bg-green-600 hover:bg-green-700 text-white"
                                 onClick={() => handleCompleteModule(module.id)}
                               >
                                 <CheckCircle className="h-4 w-4 mr-2" />
@@ -1724,7 +1724,7 @@ export default function FashionEducation() {
                               </Button>
                             ) : module.locked ? (
                               <Button 
-                                className="flex-1 bg-gray-600 cursor-not-allowed" 
+                                className="flex-1 bg-gray-400 cursor-not-allowed text-white" 
                                 disabled
                               >
                                 <Lock className="h-4 w-4 mr-2" />
@@ -1732,7 +1732,7 @@ export default function FashionEducation() {
                               </Button>
                             ) : (
                               <Button 
-                                className="flex-1 bg-cyan-600 hover:bg-cyan-700"
+                                className="flex-1 bg-black hover:bg-gray-800 text-white"
                                 onClick={() => handleStartModule(module.id)}
                               >
                                 <Play className="h-4 w-4 mr-2" />
@@ -1742,7 +1742,7 @@ export default function FashionEducation() {
                             <Button 
                               size="sm" 
                               variant="outline" 
-                              className="border-gray-600"
+                              className="border-black text-black"
                               onClick={() => handleViewDetails(module.id, 'module')}
                             >
                               <Info className="h-4 w-4" />
@@ -1756,32 +1756,32 @@ export default function FashionEducation() {
                   {/* Interactive Design Tools Section */}
                   <div className="mt-8">
                     <div className="flex items-center gap-3 mb-6">
-                      <Monitor className="h-6 w-6 text-blue-400" />
-                      <h3 className="text-xl font-bold text-white">Interactive Design Tools & Simulations</h3>
-                      <Badge className="bg-blue-500/20 text-blue-400">
+                      <Monitor className="h-6 w-6 text-black" />
+                      <h3 className="text-xl font-bold text-black">Interactive Design Tools & Simulations</h3>
+                      <Badge className="bg-white border border-black text-black">
                         Virtual Studio
                       </Badge>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {designToolsSimulations.map((tool) => (
-                        <Card key={tool.id} className="bg-gray-800/50 border-gray-700 hover:border-blue-500/50 transition-all duration-300 cursor-pointer group">
+                        <Card key={tool.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300 cursor-pointer group">
                           <CardContent className="p-4">
                             <div className="flex items-start gap-3 mb-3">
-                              <div className="p-2 bg-blue-600 rounded-lg">
+                              <div className="p-2 bg-black rounded-lg">
                                 <tool.icon className="h-5 w-5 text-white" />
                               </div>
                               <div className="flex-1">
-                                <h4 className="text-white font-semibold text-sm group-hover:text-blue-400 transition-colors">
+                                <h4 className="text-black font-semibold text-sm group-hover:text-gray-600 transition-colors">
                                   {tool.title}
                                 </h4>
-                                <p className="text-gray-400 text-xs">{tool.category}</p>
+                                <p className="text-gray-600 text-xs">{tool.category}</p>
                               </div>
                             </div>
 
-                            <p className="text-gray-300 text-xs mb-3 line-clamp-2">{tool.description}</p>
+                            <p className="text-black text-xs mb-3 line-clamp-2">{tool.description}</p>
 
-                            <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
+                            <div className="flex items-center gap-3 text-xs text-gray-600 mb-3">
                               <div className="flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
                                 <span>{tool.duration}</span>
@@ -1791,20 +1791,20 @@ export default function FashionEducation() {
                                 <span>{tool.participants}</span>
                               </div>
                               <div className="flex items-center gap-1">
-                                <Star className="h-3 w-3 text-yellow-400" />
-                                <span className="text-yellow-400">{tool.xpReward} XP</span>
+                                <Star className="h-3 w-3 text-black" />
+                                <span className="text-black">{tool.xpReward} XP</span>
                               </div>
                             </div>
 
                             <div className="space-y-2 mb-3">
                               <div className="flex flex-wrap gap-1">
                                 {tool.features.slice(0, 2).map((feature, index) => (
-                                  <Badge key={index} className="bg-cyan-500/20 text-cyan-400 text-xs">
+                                  <Badge key={index} className="bg-white border border-black text-black text-xs">
                                     {feature}
                                   </Badge>
                                 ))}
                                 {tool.features.length > 2 && (
-                                  <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                                  <Badge className="bg-gray-100 border border-gray-400 text-gray-600 text-xs">
                                     +{tool.features.length - 2}
                                   </Badge>
                                 )}
@@ -1812,17 +1812,17 @@ export default function FashionEducation() {
                             </div>
 
                             <div className="flex items-center justify-between">
-                              <Badge className={`text-xs ${
-                                tool.difficulty === 'Beginner' ? 'bg-green-500/20 text-green-400' :
-                                tool.difficulty === 'Intermediate' ? 'bg-blue-500/20 text-blue-400' :
-                                tool.difficulty === 'Advanced' ? 'bg-orange-500/20 text-orange-400' :
-                                'bg-red-500/20 text-red-400'
+                              <Badge className={`text-xs border ${
+                                tool.difficulty === 'Beginner' ? 'bg-green-100 border-green-500 text-green-600' :
+                                tool.difficulty === 'Intermediate' ? 'bg-blue-100 border-blue-500 text-blue-600' :
+                                tool.difficulty === 'Advanced' ? 'bg-orange-100 border-orange-500 text-orange-600' :
+                                'bg-red-100 border-red-500 text-red-600'
                               }`}>
                                 {tool.difficulty}
                               </Badge>
                               <Button 
                                 size="sm" 
-                                className="bg-blue-600 hover:bg-blue-700 text-xs h-6"
+                                className="bg-black hover:bg-gray-800 text-white text-xs h-6"
                                 onClick={() => handleLaunchTool(tool.id)}
                               >
                                 <Play className="h-3 w-3 mr-1" />
@@ -1838,9 +1838,9 @@ export default function FashionEducation() {
                   {/* Design Mastery Challenges */}
                   <div className="mt-8">
                     <div className="flex items-center gap-3 mb-6">
-                      <Zap className="h-6 w-6 text-orange-400" />
-                      <h3 className="text-xl font-bold text-white">Design Mastery Challenges</h3>
-                      <Badge className="bg-orange-500/20 text-orange-400">
+                      <Zap className="h-6 w-6 text-black" />
+                      <h3 className="text-xl font-bold text-black">Design Mastery Challenges</h3>
+                      <Badge className="bg-white border border-black text-black">
                         Live Competitions
                       </Badge>
                     </div>
