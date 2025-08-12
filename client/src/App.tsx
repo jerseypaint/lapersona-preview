@@ -42,7 +42,7 @@ import LiveStreams from "@/pages/LiveStreams";
 // Lazy load remaining components
 const DesignerShowcase = lazy(() => import("@/pages/DesignerShowcase"));
 const Guide = lazy(() => import("@/pages/guide"));
-const WishlistManager = lazy(() => import("@/components/wishlist-manager").then(m => ({ default: m.WishlistManager })));
+
 const PriceTracker = lazy(() => import("@/components/price-tracker").then(m => ({ default: m.PriceTracker })));
 const UserProfile = lazy(() => import("@/components/user-profile").then(m => ({ default: m.UserProfile })));
 const AIStylingAssistant = lazy(() => import("@/components/ai-styling-assistant").then(m => ({ default: m.AIStylingAssistant })));
@@ -161,7 +161,7 @@ function Router() {
           <Route path="/live-streams" component={LiveStreams} />
           <Route path="/designer-showcase" component={DesignerShowcase} />
           <Route path="/guide" component={Guide} />
-          <Route path="/wishlist-manager" component={WishlistManager} />
+
           <Route path="/price-tracker" component={PriceTracker} />
           <Route path="/user-profile" component={UserProfile} />
           <Route path="/ai-styling" component={AIStylingAssistant} />
