@@ -95,6 +95,17 @@ export default function FashionPredictionMarket() {
   const [filter, setFilter] = useState('all');
   const [quickFilter, setQuickFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('market');
+  
+  // Create prediction form state
+  const [createForm, setCreateForm] = useState({
+    title: '',
+    category: '',
+    description: '',
+    endDate: '',
+    initialPool: ''
+  });
+  const [isCreating, setIsCreating] = useState(false);
+  const [createSuccess, setCreateSuccess] = useState(false);
 
   // Filter predictions based on selected filters
   const filteredPredictions = mockPredictions.filter(prediction => {
@@ -123,6 +134,89 @@ export default function FashionPredictionMarket() {
     
     return true;
   });
+
+  // Handle form input changes
+  const handleCreateFormChange = (field: string, value: string) => {
+    setCreateForm(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  // Handle form submission
+  const handleCreatePrediction = async () => {
+    // Validate form
+    if (!createForm.title || !createForm.category || !createForm.description || !createForm.endDate || !createForm.initialPool) {
+      alert('Please fill in all fields to create a prediction market.');
+      return;
+    }
+
+    if (parseFloat(createForm.initialPool) < 100) {
+      alert('Initial pool must be at least $100 USDC.');
+      return;
+    }
+
+    const endDate = new Date(createForm.endDate);
+    const now = new Date();
+    if (endDate <= now) {
+      alert('End date must be in the future.');
+      return;
+    }
+
+    setIsCreating(true);
+    
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // Create new prediction object
+      const newPrediction = {
+        id: Date.now(),
+        title: createForm.title,
+        category: createForm.category,
+        description: createForm.description,
+        currentOdds: { yes: 2.0, no: 1.8 },
+        totalPool: parseFloat(createForm.initialPool),
+        myPosition: parseFloat(createForm.initialPool),
+        confidence: 50,
+        timeLeft: Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)) + ' days',
+        volume24h: 0,
+        participants: 1,
+        creator: 'You',
+        status: 'active',
+        tags: ['New', 'Custom'],
+        aiPrediction: 'Pending',
+        expertRating: 0,
+        socialMentions: 0,
+        brandAdoption: 0
+      };
+
+      // Add to predictions (in a real app, this would be an API call)
+      mockPredictions.unshift(newPrediction);
+      
+      setCreateSuccess(true);
+      
+      // Reset form
+      setCreateForm({
+        title: '',
+        category: '',
+        description: '',
+        endDate: '',
+        initialPool: ''
+      });
+      
+      // Show success and switch to market tab
+      setTimeout(() => {
+        setCreateSuccess(false);
+        setActiveTab('market');
+      }, 3000);
+      
+    } catch (error) {
+      alert('Failed to create prediction market. Please try again.');
+    } finally {
+      setIsCreating(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-black p-6">
@@ -928,25 +1022,36 @@ export default function FashionPredictionMarket() {
                   <div className="space-y-4">
                     <div>
                       <label className="text-sm font-medium mb-2 block text-black">Prediction Title</label>
-                      <Input placeholder="Enter prediction title..." className="bg-white border-gray-300 text-black" />
+                      <Input 
+                        placeholder="Enter prediction title..." 
+                        className="bg-white border-gray-300 text-black"
+                        value={createForm.title}
+                        onChange={(e) => handleCreateFormChange('title', e.target.value)}
+                      />
                     </div>
                     <div>
                       <label className="text-sm font-medium mb-2 block text-black">Category</label>
-                      <Select>
+                      <Select value={createForm.category} onValueChange={(value) => handleCreateFormChange('category', value)}>
                         <SelectTrigger className="bg-white border-gray-300 text-black">
                           <SelectValue placeholder="Select category" />
                         </SelectTrigger>
                         <SelectContent className="bg-white border-gray-300">
-                          <SelectItem value="aesthetic">Aesthetic Trends</SelectItem>
-                          <SelectItem value="market">Market Dynamics</SelectItem>
-                          <SelectItem value="social">Social Trends</SelectItem>
-                          <SelectItem value="technology">Technology</SelectItem>
+                          <SelectItem value="Aesthetic Trends">Aesthetic Trends</SelectItem>
+                          <SelectItem value="Market Dynamics">Market Dynamics</SelectItem>
+                          <SelectItem value="Social Trends">Social Trends</SelectItem>
+                          <SelectItem value="Technology">Technology</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
                     <div>
                       <label className="text-sm font-medium mb-2 block text-black">End Date</label>
-                      <Input type="date" className="bg-white border-gray-300 text-black" />
+                      <Input 
+                        type="date" 
+                        className="bg-white border-gray-300 text-black"
+                        value={createForm.endDate}
+                        onChange={(e) => handleCreateFormChange('endDate', e.target.value)}
+                        min={new Date().toISOString().split('T')[0]}
+                      />
                     </div>
                   </div>
                   
@@ -956,18 +1061,71 @@ export default function FashionPredictionMarket() {
                       <textarea 
                         className="w-full h-32 p-3 bg-white border border-gray-300 rounded-lg resize-none text-black placeholder-gray-500"
                         placeholder="Describe your prediction in detail..."
+                        value={createForm.description}
+                        onChange={(e) => handleCreateFormChange('description', e.target.value)}
                       />
                     </div>
                     <div>
                       <label className="text-sm font-medium mb-2 block text-black">Initial Pool (USDC)</label>
-                      <Input placeholder="1000" className="bg-white border-gray-300 text-black" />
+                      <Input 
+                        placeholder="1000" 
+                        className="bg-white border-gray-300 text-black"
+                        type="number"
+                        min="100"
+                        value={createForm.initialPool}
+                        onChange={(e) => handleCreateFormChange('initialPool', e.target.value)}
+                      />
+                      <p className="text-xs text-gray-600 mt-1">Minimum: $100 USDC</p>
                     </div>
                   </div>
                 </div>
                 
-                <Button className="w-full bg-black hover:bg-gray-800 text-white">
-                  Create Prediction Market
-                </Button>
+                {createSuccess ? (
+                  <div className="w-full p-4 bg-green-50 border border-green-200 rounded-lg text-center">
+                    <div className="text-green-600 font-semibold mb-2">Prediction Market Created Successfully!</div>
+                    <div className="text-sm text-gray-600">Your market "{createForm.title || 'Untitled'}" is now live. Redirecting to market view...</div>
+                  </div>
+                ) : (
+                  <Button 
+                    className="w-full bg-black hover:bg-gray-800 text-white disabled:bg-gray-400 disabled:cursor-not-allowed"
+                    onClick={handleCreatePrediction}
+                    disabled={isCreating || !createForm.title || !createForm.category || !createForm.description || !createForm.endDate || !createForm.initialPool}
+                  >
+                    {isCreating ? (
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        Creating Market...
+                      </div>
+                    ) : (
+                      'Create Prediction Market'
+                    )}
+                  </Button>
+                )}
+                
+                {/* Form Validation Summary */}
+                <div className="text-xs text-gray-600 space-y-1">
+                  <div className="font-medium">Requirements:</div>
+                  <div className={`flex items-center gap-2 ${createForm.title ? 'text-green-600' : 'text-gray-400'}`}>
+                    <div className={`w-2 h-2 rounded-full ${createForm.title ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    Prediction title
+                  </div>
+                  <div className={`flex items-center gap-2 ${createForm.category ? 'text-green-600' : 'text-gray-400'}`}>
+                    <div className={`w-2 h-2 rounded-full ${createForm.category ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    Category selection
+                  </div>
+                  <div className={`flex items-center gap-2 ${createForm.description ? 'text-green-600' : 'text-gray-400'}`}>
+                    <div className={`w-2 h-2 rounded-full ${createForm.description ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    Detailed description
+                  </div>
+                  <div className={`flex items-center gap-2 ${createForm.endDate ? 'text-green-600' : 'text-gray-400'}`}>
+                    <div className={`w-2 h-2 rounded-full ${createForm.endDate ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    Future end date
+                  </div>
+                  <div className={`flex items-center gap-2 ${createForm.initialPool && parseFloat(createForm.initialPool) >= 100 ? 'text-green-600' : 'text-gray-400'}`}>
+                    <div className={`w-2 h-2 rounded-full ${createForm.initialPool && parseFloat(createForm.initialPool) >= 100 ? 'bg-green-500' : 'bg-gray-300'}`} />
+                    Initial pool (min $100)
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
