@@ -9,83 +9,400 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Progress } from '@/components/ui/progress';
 import { TrendingUp, TrendingDown, DollarSign, Users, Calendar, Star, Brain, Zap, Target, Trophy, Flame, ArrowUp, ArrowDown, Activity, BarChart3, PieChart, LineChart, Timer, Crown, Sparkles, Banknote, Coins, Wallet, Award, Medal, Shield, Bolt } from 'lucide-react';
 
-// Mock data for fashion trend predictions
+// Enhanced fashion trend predictions with comprehensive data
 const mockPredictions = [
   {
     id: 1,
-    title: "Y2K Revival Will Peak in Q2 2025",
+    title: "Y2K Cyber-Goth Fusion Will Dominate Fall 2025 Runways",
     category: "Aesthetic Trends",
-    description: "Low-rise jeans, metallic fabrics, and cyber-inspired accessories will dominate spring collections",
-    currentOdds: { yes: 1.8, no: 2.1 },
-    totalPool: 245000,
-    myPosition: 5000,
-    confidence: 87,
-    timeLeft: "45 days",
-    volume24h: 12400,
-    participants: 1250,
-    creator: "TrendAnalyst_Pro",
+    description: "Matrix-inspired leather, holographic materials, and gothic platform boots merge with Y2K elements across luxury and streetwear brands",
+    currentOdds: { yes: 1.85, no: 2.05 },
+    totalPool: 485000,
+    myPosition: 12000,
+    confidence: 94,
+    timeLeft: "42 days",
+    volume24h: 28400,
+    participants: 2450,
+    creator: "CyberFashionOracle",
     status: "active",
-    tags: ["Y2K", "Revival", "Spring2025"],
-    aiPrediction: "Bullish",
-    expertRating: 4.2,
-    socialMentions: 15600,
-    brandAdoption: 78
+    tags: ["Y2K", "Cyberpunk", "Gothic", "Fall2025", "Luxury"],
+    aiPrediction: "Strongly Bullish",
+    expertRating: 4.8,
+    socialMentions: 45600,
+    brandAdoption: 89,
+    trendStrength: 96,
+    marketCap: "1.2M",
+    volatility: "High",
+    influencerEndorsements: ["@bellahadid", "@dualipa", "@zendaya"],
+    brandPartners: ["Balenciaga", "Rick Owens", "Chrome Hearts"],
+    difficulty: "Expert"
   },
   {
     id: 2,
-    title: "Sustainable Luxury Will Capture 40% Market Share",
-    category: "Market Dynamics",
-    description: "Eco-conscious luxury brands will significantly outperform traditional luxury in 2025",
-    currentOdds: { yes: 2.3, no: 1.7 },
-    totalPool: 180000,
+    title: "Sustainable Lab-Grown Materials Will Replace 60% of Leather",
+    category: "Technology & Materials",
+    description: "Biofabricated leather alternatives from mushroom mycelium and lab-grown materials will achieve luxury-grade quality and mainstream adoption",
+    currentOdds: { yes: 2.4, no: 1.6 },
+    totalPool: 725000,
     myPosition: 0,
-    confidence: 92,
-    timeLeft: "120 days",
-    volume24h: 8900,
-    participants: 890,
-    creator: "SustainableFashionGuru",
+    confidence: 97,
+    timeLeft: "155 days",
+    volume24h: 34900,
+    participants: 3200,
+    creator: "BioFashionTech",
     status: "active",
-    tags: ["Sustainability", "Luxury", "EcoFashion"],
+    tags: ["Sustainability", "Innovation", "Materials", "Luxury", "Tech"],
     aiPrediction: "Bullish",
-    expertRating: 4.7,
-    socialMentions: 23400,
-    brandAdoption: 65
+    expertRating: 4.9,
+    socialMentions: 67400,
+    brandAdoption: 78,
+    trendStrength: 98,
+    marketCap: "2.1M",
+    volatility: "Medium",
+    influencerEndorsements: ["@emmaroberts", "@vancityreynolds", "@natportman"],
+    brandPartners: ["Stella McCartney", "Kering", "LVMH"],
+    difficulty: "Advanced"
   },
   {
     id: 3,
-    title: "Gender-Neutral Fashion Will Mainstream",
+    title: "AI-Generated Print Patterns Will Capture 25% of Fast Fashion",
+    category: "Technology & Design",
+    description: "Machine learning algorithms will design trending patterns faster than human designers, revolutionizing fast fashion production cycles",
+    currentOdds: { yes: 1.7, no: 2.3 },
+    totalPool: 320000,
+    myPosition: 8500,
+    confidence: 82,
+    timeLeft: "89 days",
+    volume24h: 19600,
+    participants: 1800,
+    creator: "AIFashionFuturist",
+    status: "active",
+    tags: ["AI", "FastFashion", "Patterns", "Automation", "Design"],
+    aiPrediction: "Bullish",
+    expertRating: 4.1,
+    socialMentions: 28900,
+    brandAdoption: 45,
+    trendStrength: 78,
+    marketCap: "890K",
+    volatility: "High",
+    influencerEndorsements: ["@jamescharles", "@nikkietutorials"],
+    brandPartners: ["Zara", "H&M", "Shein"],
+    difficulty: "Intermediate"
+  },
+  {
+    id: 4,
+    title: "Maximalist Jewelry Will Overthrow Minimalism by Summer 2025",
+    category: "Accessories & Jewelry",
+    description: "Statement chains, layered necklaces, and bold gemstone pieces will replace delicate minimalist jewelry as the dominant trend",
+    currentOdds: { yes: 1.95, no: 1.85 },
+    totalPool: 195000,
+    myPosition: 5500,
+    confidence: 76,
+    timeLeft: "127 days",
+    volume24h: 14200,
+    participants: 1350,
+    creator: "JewelryTrendMaster",
+    status: "active",
+    tags: ["Maximalist", "Jewelry", "Accessories", "Summer2025"],
+    aiPrediction: "Neutral",
+    expertRating: 3.8,
+    socialMentions: 18700,
+    brandAdoption: 52,
+    trendStrength: 71,
+    marketCap: "650K",
+    volatility: "Medium",
+    influencerEndorsements: ["@kimkardashian", "@badgalriri"],
+    brandPartners: ["Bottega Veneta", "Jacquemus", "Mejuri"],
+    difficulty: "Beginner"
+  },
+  {
+    id: 5,
+    title: "Virtual Fashion NFTs Will Generate $2B+ Revenue in 2025",
+    category: "Digital Fashion",
+    description: "Digital-only clothing for metaverse platforms and social media will create a massive new revenue stream for fashion brands",
+    currentOdds: { yes: 2.1, no: 1.8 },
+    totalPool: 890000,
+    myPosition: 15000,
+    confidence: 88,
+    timeLeft: "67 days",
+    volume24h: 42300,
+    participants: 4100,
+    creator: "MetaverseFashion_Pro",
+    status: "active",
+    tags: ["NFT", "Digital", "Metaverse", "Virtual", "Revenue"],
+    aiPrediction: "Strongly Bullish",
+    expertRating: 4.6,
+    socialMentions: 78900,
+    brandAdoption: 71,
+    trendStrength: 93,
+    marketCap: "2.8M",
+    volatility: "Very High",
+    influencerEndorsements: ["@justinbieber", "@chancetherapper", "@grimes"],
+    brandPartners: ["Gucci", "Louis Vuitton", "Prada"],
+    difficulty: "Expert"
+  },
+  {
+    id: 6,
+    title: "Gender-Fluid Formal Wear Will Dominate Red Carpet Events",
     category: "Social Trends",
-    description: "Major fashion weeks will feature 50%+ gender-neutral collections by Fall 2025",
-    currentOdds: { yes: 1.9, no: 1.95 },
-    totalPool: 95000,
-    myPosition: 2500,
-    confidence: 74,
-    timeLeft: "180 days",
-    volume24h: 5600,
-    participants: 650,
+    description: "Non-binary and gender-fluid formal wear will be worn by 40%+ of celebrities at major award shows and premieres",
+    currentOdds: { yes: 1.6, no: 2.4 },
+    totalPool: 275000,
+    myPosition: 3200,
+    confidence: 85,
+    timeLeft: "198 days",
+    volume24h: 11800,
+    participants: 1650,
     creator: "InclusiveFashion_Expert",
     status: "active",
-    tags: ["GenderNeutral", "Inclusive", "FashionWeek"],
+    tags: ["GenderFluid", "Formal", "RedCarpet", "Inclusive", "Celebrity"],
+    aiPrediction: "Bullish",
+    expertRating: 4.3,
+    socialMentions: 32100,
+    brandAdoption: 38,
+    trendStrength: 82,
+    marketCap: "920K",
+    volatility: "Medium",
+    influencerEndorsements: ["@harrystyles", "@janellemonae", "@ezramiller"],
+    brandPartners: ["Palomo Spain", "Christopher John Rogers", "Thom Browne"],
+    difficulty: "Intermediate"
+  },
+  {
+    id: 7,
+    title: "Cottagecore Aesthetic Will Experience 80% Decline by Q3 2025",
+    category: "Aesthetic Trends",
+    description: "The pastoral, romantic cottagecore trend will dramatically lose popularity as cyber and urban aesthetics take precedence",
+    currentOdds: { yes: 1.45, no: 2.75 },
+    totalPool: 156000,
+    myPosition: 0,
+    confidence: 79,
+    timeLeft: "156 days",
+    volume24h: 7900,
+    participants: 980,
+    creator: "TrendDeclineAnalyst",
+    status: "active",
+    tags: ["Cottagecore", "Decline", "Aesthetic", "TrendShift"],
+    aiPrediction: "Bearish",
+    expertRating: 3.6,
+    socialMentions: 12400,
+    brandAdoption: 23,
+    trendStrength: 34,
+    marketCap: "420K",
+    volatility: "Low",
+    influencerEndorsements: [],
+    brandPartners: ["Free People", "Anthropologie"],
+    difficulty: "Beginner"
+  },
+  {
+    id: 8,
+    title: "Luxury Sneaker Market Will Exceed $15B Globally",
+    category: "Market Dynamics",
+    description: "High-end collaboration sneakers and luxury athletic wear will dominate the premium footwear market with unprecedented growth",
+    currentOdds: { yes: 1.9, no: 1.9 },
+    totalPool: 540000,
+    myPosition: 18000,
+    confidence: 91,
+    timeLeft: "234 days",
+    volume24h: 31200,
+    participants: 2890,
+    creator: "SneakerMarket_Guru",
+    status: "active",
+    tags: ["Luxury", "Sneakers", "Market", "Collaboration", "Athletic"],
     aiPrediction: "Neutral",
-    expertRating: 3.9,
-    socialMentions: 8900,
-    brandAdoption: 45
+    expertRating: 4.5,
+    socialMentions: 89600,
+    brandAdoption: 94,
+    trendStrength: 96,
+    marketCap: "1.8M",
+    volatility: "Medium",
+    influencerEndorsements: ["@travisscott", "@kanyewest", "@justintimberlake"],
+    brandPartners: ["Nike", "Adidas", "Louis Vuitton", "Dior"],
+    difficulty: "Advanced"
   }
 ];
 
 const mockLeaderboard = [
-  { rank: 1, username: "FashionOracle", profit: 125000, accuracy: 89, trades: 245, badge: "elite" },
-  { rank: 2, username: "TrendMaster_AI", profit: 98500, accuracy: 85, trades: 189, badge: "pro" },
-  { rank: 3, username: "StylePredictor", profit: 87200, accuracy: 82, trades: 167, badge: "pro" },
-  { rank: 4, username: "FashionFuturist", profit: 76800, accuracy: 79, trades: 203, badge: "advanced" },
-  { rank: 5, username: "TrendSpotter_2024", profit: 65400, accuracy: 77, trades: 145, badge: "advanced" }
+  { 
+    rank: 1, 
+    username: "CyberFashionOracle", 
+    profit: 487500, 
+    accuracy: 94, 
+    trades: 487, 
+    badge: "legendary", 
+    winStreak: 23,
+    specialty: "Aesthetic Trends",
+    totalVolume: "2.4M",
+    riskLevel: "High",
+    avgBetSize: 5200,
+    followers: 12400
+  },
+  { 
+    rank: 2, 
+    username: "QuantFashionAI", 
+    profit: 398900, 
+    accuracy: 91, 
+    trades: 324, 
+    badge: "elite", 
+    winStreak: 18,
+    specialty: "Market Dynamics",
+    totalVolume: "1.8M",
+    riskLevel: "Medium",
+    avgBetSize: 4800,
+    followers: 9800
+  },
+  { 
+    rank: 3, 
+    username: "MetaverseMaven", 
+    profit: 345600, 
+    accuracy: 88, 
+    trades: 278, 
+    badge: "elite", 
+    winStreak: 12,
+    specialty: "Digital Fashion",
+    totalVolume: "1.5M",
+    riskLevel: "Very High",
+    avgBetSize: 6200,
+    followers: 8900
+  },
+  { 
+    rank: 4, 
+    username: "SustainabilityGuru", 
+    profit: 287200, 
+    accuracy: 86, 
+    trades: 356, 
+    badge: "pro", 
+    winStreak: 15,
+    specialty: "Sustainability",
+    totalVolume: "1.2M",
+    riskLevel: "Low",
+    avgBetSize: 3400,
+    followers: 11200
+  },
+  { 
+    rank: 5, 
+    username: "LuxuryTrendHunter", 
+    profit: 234800, 
+    accuracy: 83, 
+    trades: 445, 
+    badge: "pro", 
+    winStreak: 8,
+    specialty: "Luxury Markets",
+    totalVolume: "980K",
+    riskLevel: "Medium",
+    avgBetSize: 4100,
+    followers: 7600
+  },
+  { 
+    rank: 6, 
+    username: "StreetStyleAnalyst", 
+    profit: 198500, 
+    accuracy: 81, 
+    trades: 389, 
+    badge: "advanced", 
+    winStreak: 11,
+    specialty: "Streetwear",
+    totalVolume: "820K",
+    riskLevel: "High",
+    avgBetSize: 3800,
+    followers: 6800
+  },
+  { 
+    rank: 7, 
+    username: "InfluencerInsights", 
+    profit: 176400, 
+    accuracy: 79, 
+    trades: 298, 
+    badge: "advanced", 
+    winStreak: 5,
+    specialty: "Influencer Trends",
+    totalVolume: "740K",
+    riskLevel: "Medium",
+    avgBetSize: 4600,
+    followers: 5900
+  },
+  { 
+    rank: 8, 
+    username: "RunwayPredictor", 
+    profit: 154300, 
+    accuracy: 77, 
+    trades: 412, 
+    badge: "advanced", 
+    winStreak: 7,
+    specialty: "Runway Trends",
+    totalVolume: "680K",
+    riskLevel: "Low",
+    avgBetSize: 3200,
+    followers: 8400
+  }
 ];
 
 const mockPortfolio = [
-  { prediction: "Cottagecore Aesthetic Decline", position: "Short", value: 8500, pnl: 1200, status: "winning" },
-  { prediction: "Tech Wear Mainstream Adoption", position: "Long", value: 12000, pnl: -800, status: "losing" },
-  { prediction: "Vintage Band Tees Revival", position: "Long", value: 5500, pnl: 2100, status: "winning" },
-  { prediction: "Minimalist Jewelry Trend", position: "Long", value: 7800, pnl: 950, status: "winning" }
+  { 
+    prediction: "Y2K Cyber-Goth Fusion Will Dominate Fall 2025 Runways", 
+    position: "Long", 
+    value: 12000, 
+    pnl: 3400, 
+    status: "winning",
+    odds: { entry: 1.95, current: 1.85 },
+    timeHeld: "12 days",
+    riskLevel: "High",
+    category: "Aesthetic Trends"
+  },
+  { 
+    prediction: "Virtual Fashion NFTs Will Generate $2B+ Revenue in 2025", 
+    position: "Long", 
+    value: 15000, 
+    pnl: 2800, 
+    status: "winning",
+    odds: { entry: 2.3, current: 2.1 },
+    timeHeld: "18 days",
+    riskLevel: "Very High",
+    category: "Digital Fashion"
+  },
+  { 
+    prediction: "AI-Generated Print Patterns Will Capture 25% of Fast Fashion", 
+    position: "Long", 
+    value: 8500, 
+    pnl: 1200, 
+    status: "winning",
+    odds: { entry: 1.8, current: 1.7 },
+    timeHeld: "8 days",
+    riskLevel: "High",
+    category: "Technology & Design"
+  },
+  { 
+    prediction: "Cottagecore Aesthetic Will Experience 80% Decline by Q3 2025", 
+    position: "Long", 
+    value: 5500, 
+    pnl: 850, 
+    status: "winning",
+    odds: { entry: 1.6, current: 1.45 },
+    timeHeld: "25 days",
+    riskLevel: "Low",
+    category: "Aesthetic Trends"
+  },
+  { 
+    prediction: "Luxury Sneaker Market Will Exceed $15B Globally", 
+    position: "Long", 
+    value: 18000, 
+    pnl: -1200, 
+    status: "losing",
+    odds: { entry: 1.8, current: 1.9 },
+    timeHeld: "32 days",
+    riskLevel: "Medium",
+    category: "Market Dynamics"
+  },
+  { 
+    prediction: "Maximalist Jewelry Will Overthrow Minimalism by Summer 2025", 
+    position: "Long", 
+    value: 7800, 
+    pnl: 450, 
+    status: "winning",
+    odds: { entry: 2.0, current: 1.95 },
+    timeHeld: "15 days",
+    riskLevel: "Medium",
+    category: "Accessories & Jewelry"
+  }
 ];
 
 export default function FashionPredictionMarket() {
@@ -115,14 +432,17 @@ export default function FashionPredictionMarket() {
         'aesthetic': 'Aesthetic Trends',
         'market': 'Market Dynamics',
         'social': 'Social Trends',
-        'technology': 'Technology'
+        'technology': 'Technology & Design',
+        'materials': 'Technology & Materials',
+        'digital': 'Digital Fashion',
+        'accessories': 'Accessories & Jewelry'
       };
       if (prediction.category !== categoryMap[filter]) return false;
     }
     
     // Quick filter
     if (quickFilter === 'hot') {
-      return prediction.volume24h > 10000; // High volume indicates "hot"
+      return prediction.volume24h > 15000; // High volume indicates "hot"
     }
     if (quickFilter === 'ending-soon') {
       const days = parseInt(prediction.timeLeft.split(' ')[0]);
@@ -325,7 +645,10 @@ export default function FashionPredictionMarket() {
                   <SelectItem value="aesthetic">Aesthetic Trends</SelectItem>
                   <SelectItem value="market">Market Dynamics</SelectItem>
                   <SelectItem value="social">Social Trends</SelectItem>
-                  <SelectItem value="technology">Technology</SelectItem>
+                  <SelectItem value="technology">Technology & Design</SelectItem>
+                  <SelectItem value="materials">Technology & Materials</SelectItem>
+                  <SelectItem value="digital">Digital Fashion</SelectItem>
+                  <SelectItem value="accessories">Accessories & Jewelry</SelectItem>
                 </SelectContent>
               </Select>
               <div className="flex gap-2">
@@ -398,24 +721,77 @@ export default function FashionPredictionMarket() {
                         </div>
                         <p className="text-gray-600 mb-4">{prediction.description}</p>
                         
-                        <div className="flex gap-6 mb-4">
-                          <div className="flex items-center gap-2">
-                            <DollarSign className="w-4 h-4 text-black" />
-                            <span className="text-sm text-gray-600">Pool: ${prediction.totalPool.toLocaleString()}</span>
+                        <div className="grid grid-cols-2 gap-4 mb-4">
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <DollarSign className="w-4 h-4 text-black" />
+                              <span className="text-sm text-gray-600">Market Cap: {prediction.marketCap}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Users className="w-4 h-4 text-black" />
+                              <span className="text-sm text-gray-600">{prediction.participants} traders</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Calendar className="w-4 h-4 text-black" />
+                              <span className="text-sm text-gray-600">{prediction.timeLeft} left</span>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-black" />
-                            <span className="text-sm text-gray-600">{prediction.participants} traders</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-black" />
-                            <span className="text-sm text-gray-600">{prediction.timeLeft} left</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <Star className="w-4 h-4 text-black" />
-                            <span className="text-sm text-gray-600">{prediction.expertRating}/5 expert rating</span>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Star className="w-4 h-4 text-black" />
+                              <span className="text-sm text-gray-600">{prediction.expertRating}/5 expert rating</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Badge variant="outline" className={`text-xs ${
+                                prediction.volatility === 'Very High' ? 'border-red-500 text-red-600' :
+                                prediction.volatility === 'High' ? 'border-orange-500 text-orange-600' :
+                                prediction.volatility === 'Medium' ? 'border-yellow-500 text-yellow-600' :
+                                'border-green-500 text-green-600'
+                              }`}>
+                                {prediction.volatility} Risk
+                              </Badge>
+                              <Badge variant="outline" className={`text-xs ${
+                                prediction.difficulty === 'Expert' ? 'border-purple-500 text-purple-600' :
+                                prediction.difficulty === 'Advanced' ? 'border-blue-500 text-blue-600' :
+                                'border-gray-500 text-gray-600'
+                              }`}>
+                                {prediction.difficulty}
+                              </Badge>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Activity className="w-4 h-4 text-black" />
+                              <span className="text-sm text-gray-600">Trend Strength: {prediction.trendStrength}%</span>
+                            </div>
                           </div>
                         </div>
+
+                        {/* Influencer Endorsements */}
+                        {prediction.influencerEndorsements.length > 0 && (
+                          <div className="mb-4">
+                            <p className="text-xs text-gray-500 mb-2">Influencer Endorsements:</p>
+                            <div className="flex gap-2">
+                              {prediction.influencerEndorsements.map((influencer, idx) => (
+                                <Badge key={idx} variant="outline" className="text-xs border-pink-500 text-pink-600">
+                                  {influencer}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Brand Partners */}
+                        {prediction.brandPartners.length > 0 && (
+                          <div className="mb-4">
+                            <p className="text-xs text-gray-500 mb-2">Brand Partners:</p>
+                            <div className="flex gap-2 flex-wrap">
+                              {prediction.brandPartners.map((brand, idx) => (
+                                <Badge key={idx} variant="outline" className="text-xs border-blue-500 text-blue-600">
+                                  {brand}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
 
                         <div className="flex gap-2 mb-4">
                           {prediction.tags.map((tag) => (
@@ -615,22 +991,51 @@ export default function FashionPredictionMarket() {
               <CardContent>
                 <div className="space-y-4">
                   {mockPortfolio.map((position, index) => (
-                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-black">{position.prediction}</h4>
-                        <div className="flex items-center gap-4 mt-2">
-                          <Badge variant={position.position === 'Long' ? 'default' : 'destructive'} className={position.position === 'Long' ? 'bg-black text-white' : 'bg-red-600 text-white'}>
-                            {position.position}
-                          </Badge>
-                          <span className="text-sm text-gray-600">Value: ${position.value.toLocaleString()}</span>
+                    <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex-1">
+                          <h4 className="font-semibold text-black mb-2">{position.prediction}</h4>
+                          <div className="flex items-center gap-4 mb-2">
+                            <Badge variant={position.position === 'Long' ? 'default' : 'destructive'} className={position.position === 'Long' ? 'bg-black text-white' : 'bg-red-600 text-white'}>
+                              {position.position}
+                            </Badge>
+                            <Badge variant="outline" className="text-xs border-gray-500 text-gray-600">
+                              {position.category}
+                            </Badge>
+                            <Badge variant="outline" className={`text-xs ${
+                              position.riskLevel === 'Very High' ? 'border-red-500 text-red-600' :
+                              position.riskLevel === 'High' ? 'border-orange-500 text-orange-600' :
+                              position.riskLevel === 'Medium' ? 'border-yellow-500 text-yellow-600' :
+                              'border-green-500 text-green-600'
+                            }`}>
+                              {position.riskLevel} Risk
+                            </Badge>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+                            <div>Entry Odds: {position.odds.entry}x</div>
+                            <div>Current Odds: {position.odds.current}x</div>
+                            <div>Position Size: ${position.value.toLocaleString()}</div>
+                            <div>Time Held: {position.timeHeld}</div>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className={`text-xl font-bold ${position.status === 'winning' ? 'text-green-600' : 'text-red-600'}`}>
+                            {position.pnl > 0 ? '+' : ''}${position.pnl.toLocaleString()}
+                          </div>
+                          <div className={`text-sm font-medium ${position.status === 'winning' ? 'text-green-600' : 'text-red-600'}`}>
+                            {((position.pnl / position.value) * 100).toFixed(1)}%
+                          </div>
+                          <div className="text-xs text-gray-500 mt-1">
+                            Status: {position.status}
+                          </div>
                         </div>
                       </div>
-                      <div className="text-right">
-                        <div className={`text-lg font-bold ${position.status === 'winning' ? 'text-green-600' : 'text-red-600'}`}>
-                          {position.pnl > 0 ? '+' : ''}${position.pnl}
-                        </div>
-                        <div className="text-sm text-gray-600">
-                          {((position.pnl / position.value) * 100).toFixed(1)}%
+                      <div className="pt-2 border-t border-gray-200">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className={`h-2 rounded-full ${position.status === 'winning' ? 'bg-green-500' : 'bg-red-500'}`}
+                            style={{ width: `${Math.min(Math.abs((position.pnl / position.value) * 100), 100)}%` }}
+                          />
                         </div>
                       </div>
                     </div>
@@ -652,41 +1057,72 @@ export default function FashionPredictionMarket() {
               <CardContent>
                 <div className="space-y-4">
                   {mockLeaderboard.map((trader) => (
-                    <div key={trader.rank} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                          trader.rank === 1 ? 'bg-yellow-500 text-black' :
-                          trader.rank === 2 ? 'bg-gray-400 text-black' :
-                          trader.rank === 3 ? 'bg-orange-500 text-black' :
-                          'bg-gray-600 text-white'
-                        }`}>
-                          {trader.rank}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-semibold text-black">{trader.username}</span>
-                            <Badge variant={
-                              trader.badge === 'elite' ? 'default' :
-                              trader.badge === 'pro' ? 'secondary' :
-                              'outline'
-                            } className={
-                              trader.badge === 'elite' ? 'bg-black text-white' :
-                              trader.badge === 'pro' ? 'bg-black text-white' :
-                              'border-blue-500 text-blue-600'
-                            }>
-                              {trader.badge}
-                            </Badge>
+                    <div key={trader.rank} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-start justify-between mb-3">
+                        <div className="flex items-start gap-4">
+                          <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg ${
+                            trader.rank === 1 ? 'bg-yellow-500 text-black' :
+                            trader.rank === 2 ? 'bg-gray-400 text-black' :
+                            trader.rank === 3 ? 'bg-orange-500 text-black' :
+                            'bg-gray-600 text-white'
+                          }`}>
+                            {trader.rank}
                           </div>
-                          <div className="text-sm text-gray-600">
-                            {trader.trades} trades • {trader.accuracy}% accuracy
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="font-semibold text-black text-lg">{trader.username}</span>
+                              <Badge variant="outline" className={`${
+                                trader.badge === 'legendary' ? 'border-purple-500 text-purple-600 bg-purple-50' :
+                                trader.badge === 'elite' ? 'border-yellow-500 text-yellow-600 bg-yellow-50' :
+                                trader.badge === 'pro' ? 'border-blue-500 text-blue-600 bg-blue-50' :
+                                'border-gray-500 text-gray-600'
+                              }`}>
+                                {trader.badge.toUpperCase()}
+                              </Badge>
+                              {trader.winStreak > 10 && (
+                                <Badge variant="outline" className="border-red-500 text-red-600 bg-red-50">
+                                  🔥 {trader.winStreak} streak
+                                </Badge>
+                              )}
+                            </div>
+                            <div className="text-sm text-gray-600 mb-2">
+                              Specialty: {trader.specialty} | {trader.followers.toLocaleString()} followers
+                            </div>
+                            <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+                              <div>Total Volume: {trader.totalVolume}</div>
+                              <div>Avg Bet: ${trader.avgBetSize.toLocaleString()}</div>
+                              <div>{trader.trades} trades • {trader.accuracy}% accuracy</div>
+                              <div className="flex items-center gap-1">
+                                Risk Level: 
+                                <Badge variant="outline" className={`text-xs ml-1 ${
+                                  trader.riskLevel === 'Very High' ? 'border-red-500 text-red-600' :
+                                  trader.riskLevel === 'High' ? 'border-orange-500 text-orange-600' :
+                                  trader.riskLevel === 'Medium' ? 'border-yellow-500 text-yellow-600' :
+                                  'border-green-500 text-green-600'
+                                }`}>
+                                  {trader.riskLevel}
+                                </Badge>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-lg font-bold text-green-600">
-                          +${trader.profit.toLocaleString()}
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-green-600">
+                            +${trader.profit.toLocaleString()}
+                          </div>
+                          <div className="text-sm text-gray-600">Total Profit</div>
+                          <div className="mt-2">
+                            <div className="w-24 bg-gray-200 rounded-full h-2">
+                              <div 
+                                className="bg-black h-2 rounded-full"
+                                style={{ width: `${trader.accuracy}%` }}
+                              />
+                            </div>
+                            <div className="text-xs text-gray-500 mt-1">
+                              {trader.accuracy}% accuracy
+                            </div>
+                          </div>
                         </div>
-                        <div className="text-sm text-gray-600">Total Profit</div>
                       </div>
                     </div>
                   ))}
@@ -957,8 +1393,8 @@ export default function FashionPredictionMarket() {
 
           {/* AI Insights Tab */}
           <TabsContent value="ai-insights" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="bg-white border-gray-200 shadow-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <Card className="bg-white border-black shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-black">
                     <Brain className="w-5 h-5 text-black" />
@@ -967,45 +1403,164 @@ export default function FashionPredictionMarket() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                    <h4 className="font-semibold mb-2 text-black">Trending Predictions</h4>
-                    <p className="text-sm text-gray-600">
-                      AI identifies 73% probability of cottagecore aesthetic decline based on social sentiment analysis and search trends.
+                    <h4 className="font-semibold mb-2 text-black">🔮 Cyber-Goth Fusion Surge</h4>
+                    <p className="text-sm text-gray-600 mb-2">
+                      AI detects 94% probability of Y2K Cyber-Goth aesthetic dominating Fall 2025 based on:
                     </p>
+                    <ul className="text-xs text-gray-600 space-y-1">
+                      <li>• Social sentiment: +340% mentions (3M+ posts)</li>
+                      <li>• Celebrity endorsements: Bella Hadid, Dua Lipa, Zendaya</li>
+                      <li>• Brand adoption: Balenciaga, Rick Owens leading</li>
+                    </ul>
                   </div>
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                    <h4 className="font-semibold mb-2 text-black">Market Opportunity</h4>
+                    <h4 className="font-semibold mb-2 text-black">💎 Lab-Grown Materials Revolution</h4>
+                    <p className="text-sm text-gray-600 mb-2">
+                      97% confidence in sustainable materials breakthrough:
+                    </p>
+                    <ul className="text-xs text-gray-600 space-y-1">
+                      <li>• LVMH investing $2B in bio-fabrication</li>
+                      <li>• Consumer demand up 78% for eco-luxury</li>
+                      <li>• Production costs dropping 45% annually</li>
+                    </ul>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold mb-2 text-black">🚨 Cottagecore Decline Alert</h4>
                     <p className="text-sm text-gray-600">
-                      Undervalued markets detected in sustainable luxury segment. 15% arbitrage opportunity identified.
+                      79% probability of 80% decline detected through trend analysis, Pinterest searches down 60%, influencer engagement dropping.
                     </p>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white border-gray-200 shadow-sm">
+              <Card className="bg-white border-black shadow-sm">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-black">
                     <Zap className="w-5 h-5 text-black" />
-                    Smart Alerts
+                    Smart AI Alerts
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                    <Shield className="w-5 h-5 text-black" />
+                  <div className="flex items-center gap-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                    <Shield className="w-5 h-5 text-red-600" />
                     <div className="text-sm">
-                      <div className="font-semibold text-black">Risk Alert</div>
-                      <div className="text-gray-600">High volatility detected in Y2K revival market</div>
+                      <div className="font-semibold text-black">🔥 High Volatility</div>
+                      <div className="text-gray-600">Virtual Fashion NFTs showing 89% price swings</div>
+                      <div className="text-xs text-red-600">Risk Level: Very High</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
-                    <Bolt className="w-5 h-5 text-black" />
+                    <Bolt className="w-5 h-5 text-green-600" />
                     <div className="text-sm">
-                      <div className="font-semibold text-black">Opportunity</div>
-                      <div className="text-gray-600">New arbitrage opportunity in sustainable luxury</div>
+                      <div className="font-semibold text-black">💰 Arbitrage Opportunity</div>
+                      <div className="text-gray-600">25% profit potential in sustainable luxury</div>
+                      <div className="text-xs text-green-600">Confidence: 89%</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <Activity className="w-5 h-5 text-blue-600" />
+                    <div className="text-sm">
+                      <div className="font-semibold text-black">📈 Momentum Shift</div>
+                      <div className="text-gray-600">AI patterns show MaxJewelry trend acceleration</div>
+                      <div className="text-xs text-blue-600">Entry window: 48 hours</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                    <Target className="w-5 h-5 text-purple-600" />
+                    <div className="text-sm">
+                      <div className="font-semibold text-black">🎯 Strategic Entry</div>
+                      <div className="text-gray-600">Luxury sneaker market undervalued by 18%</div>
+                      <div className="text-xs text-purple-600">Target: $15B market cap</div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
             </div>
+
+            {/* AI Prediction Engine */}
+            <Card className="bg-white border-black shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-black">
+                  <Sparkles className="w-5 h-5 text-black" />
+                  AI Fashion Trend Engine
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                  <div className="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="text-2xl font-bold text-black">2.4M+</div>
+                    <div className="text-sm text-gray-600">Social Mentions Analyzed</div>
+                    <div className="text-xs text-gray-500">Last 24h</div>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="text-2xl font-bold text-black">847</div>
+                    <div className="text-sm text-gray-600">Celebrity Outfits Scanned</div>
+                    <div className="text-xs text-gray-500">Real-time tracking</div>
+                  </div>
+                  <div className="text-center p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="text-2xl font-bold text-black">94.2%</div>
+                    <div className="text-sm text-gray-600">Prediction Accuracy</div>
+                    <div className="text-xs text-gray-500">30-day average</div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black mb-3">🤖 Real-Time AI Predictions</h4>
+                  {[
+                    {
+                      trend: "Holographic Materials Breakthrough",
+                      probability: 91,
+                      timeline: "Q2 2025",
+                      impact: "Revolutionary",
+                      factors: ["Tech advancement", "Celebrity adoption", "Brand investment"]
+                    },
+                    {
+                      trend: "Gender-Fluid Formal Wear Mainstreaming", 
+                      probability: 85,
+                      timeline: "6 months",
+                      impact: "High",
+                      factors: ["Social acceptance", "Red carpet adoption", "Designer focus"]
+                    },
+                    {
+                      trend: "AI-Generated Print Patterns Dominance",
+                      probability: 82,
+                      timeline: "3 months", 
+                      impact: "Disruptive",
+                      factors: ["Cost efficiency", "Speed advantage", "Quality improvement"]
+                    }
+                  ].map((prediction, index) => (
+                    <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <h5 className="font-semibold text-black">{prediction.trend}</h5>
+                          <div className="flex items-center gap-4 text-sm text-gray-600 mt-1">
+                            <span>Timeline: {prediction.timeline}</span>
+                            <span>Impact: {prediction.impact}</span>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-black">{prediction.probability}%</div>
+                          <div className="text-xs text-gray-600">Confidence</div>
+                        </div>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                        <div 
+                          className="bg-black h-2 rounded-full"
+                          style={{ width: `${prediction.probability}%` }}
+                        />
+                      </div>
+                      <div className="flex gap-2">
+                        {prediction.factors.map((factor, idx) => (
+                          <Badge key={idx} variant="outline" className="text-xs border-gray-400 text-gray-600">
+                            {factor}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Create Prediction Tab */}
