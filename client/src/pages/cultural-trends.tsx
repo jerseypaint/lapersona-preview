@@ -50,7 +50,6 @@ import {
   TrendingDown,
   Upload,
   Save,
-  MessageCircle,
   Bell
 } from "lucide-react";
 
@@ -76,9 +75,6 @@ export default function CulturalTrends() {
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [selectedMetric, setSelectedMetric] = useState("velocity");
   const [analyticsTimeframe, setAnalyticsTimeframe] = useState("24h");
-  const [showChallengeModal, setShowChallengeModal] = useState(false);
-  const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
-  const [joinedChallenges, setJoinedChallenges] = useState<string[]>([]);
   const [showLeaderboardModal, setShowLeaderboardModal] = useState(false);
   const [selectedLeaderboardCategory, setSelectedLeaderboardCategory] = useState("overall");
   const [showCreateChallengeModal, setShowCreateChallengeModal] = useState(false);
@@ -93,9 +89,7 @@ export default function CulturalTrends() {
     requiredItems: [],
     rules: []
   });
-  const [showCommunityModal, setShowCommunityModal] = useState(false);
   const [selectedCommunity, setSelectedCommunity] = useState<any>(null);
-  const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [selectedAnalyticsTab, setSelectedAnalyticsTab] = useState("overview");
 
   // Simulate real-time data updates
