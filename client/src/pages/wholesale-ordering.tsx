@@ -616,14 +616,14 @@ export default function WholesaleOrdering() {
                       <div className="grid grid-cols-2 gap-2">
                         <Button
                           variant={tradeType === 'buy' ? 'default' : 'outline'}
-                          className={`${tradeType === 'buy' ? 'bg-black text-white' : 'border-black text-black'}`}
+                          className={`${tradeType === 'buy' ? 'bg-black text-white hover:bg-gray-800' : 'border-black text-black hover:bg-gray-100'}`}
                           onClick={() => setTradeType('buy')}
                         >
                           Buy
                         </Button>
                         <Button
                           variant={tradeType === 'sell' ? 'default' : 'outline'}
-                          className={`${tradeType === 'sell' ? 'bg-black text-white' : 'border-black text-black'}`}
+                          className={`${tradeType === 'sell' ? 'bg-black text-white hover:bg-gray-800' : 'border-black text-black hover:bg-gray-100'}`}
                           onClick={() => setTradeType('sell')}
                         >
                           Sell
