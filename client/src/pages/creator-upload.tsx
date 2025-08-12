@@ -1019,10 +1019,10 @@ export default function CreatorUpload() {
 
               <TabsContent value="templates" className="space-y-6">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-cyan-300 to-blue-300 bg-clip-text text-transparent mb-2">
+                  <h2 className="text-3xl font-bold text-black mb-2">
                     Fashion Content Templates
                   </h2>
-                  <p className="text-cyan-300">Pre-designed templates optimized for viral fashion content</p>
+                  <p className="text-black">Pre-designed templates optimized for viral fashion content</p>
                 </div>
 
                 {/* Template Categories */}
