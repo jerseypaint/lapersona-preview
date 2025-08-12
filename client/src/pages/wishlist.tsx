@@ -12,6 +12,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Heart, Trash2, ExternalLink, Search, Filter, Share2, 
@@ -19,7 +21,13 @@ import {
   BarChart3, Eye, Clock, Target, Gift, Settings,
   Download, Bookmark, Tag, ArrowUpDown, Grid, List,
   PieChart, Activity, Zap, Crown, Sparkles, Bell,
-  Shield, Truck
+  Shield, Truck, Plus, Edit, Copy, Move, Archive,
+  AlertTriangle, CheckCircle, XCircle, Mail, Smartphone,
+  MessageCircle, Instagram, Twitter, Facebook, Link as LinkIcon,
+  Calendar as CalendarIcon, DollarSign, Percent, 
+  TrendingDown, Package, Flame, Gem, Award, Globe,
+  Folder, FolderPlus, Image, Save, RefreshCw, Layers,
+  Brain, Palette, Scissors, Ruler, Droplets, Upload
 } from "lucide-react";
 
 import { Link } from "wouter";
@@ -30,8 +38,8 @@ export default function Wishlist() {
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   
-  // State management
-  const [activeTab, setActiveTab] = useState("wishlist");
+  // Enhanced State management
+  const [activeTab, setActiveTab] = useState("my-wishlist");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
   const [filterBrand, setFilterBrand] = useState("all");
@@ -46,10 +54,13 @@ export default function Wishlist() {
   const [exportOptions, setExportOptions] = useState({
     includeImages: true,
     includePrices: true,
-    includeNotes: false,
+    includeNotes: true,
     includeAnalytics: true,
-    groupByCategory: false,
-    sortByPrice: false
+    groupByCategory: true,
+    sortByPrice: false,
+    includeAvailability: true,
+    includePriceHistory: true,
+    includeStylingTips: true
   });
   const [showQuickBuyModal, setShowQuickBuyModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -57,88 +68,318 @@ export default function Wishlist() {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [quantity, setQuantity] = useState(1);
+  
+  // Advanced Wishlist Management States
+  const [showCreateCollectionModal, setShowCreateCollectionModal] = useState(false);
+  const [showMoveToCollectionModal, setShowMoveToCollectionModal] = useState(false);
+  const [showBulkEditModal, setShowBulkEditModal] = useState(false);
+  const [showPriceHistoryModal, setShowPriceHistoryModal] = useState(false);
+  const [showStylingTipsModal, setShowStylingTipsModal] = useState(false);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [selectedCollection, setSelectedCollection] = useState("all");
+  const [newCollectionName, setNewCollectionName] = useState("");
+  const [newCollectionDescription, setNewCollectionDescription] = useState("");
+  const [bulkAction, setBulkAction] = useState("");
+  const [itemNotes, setItemNotes] = useState<{ [key: number]: string }>({});
+  const [itemPriority, setItemPriority] = useState<{ [key: number]: string }>({});
+  
+  // Enhanced Alert Settings
   const [alertSettings, setAlertSettings] = useState({
     priceDrops: true,
     backInStock: true,
-    newArrivals: false,
+    newArrivals: true,
     priceIncrease: false,
     salesEvents: true,
     weeklyDigest: true,
-    instantNotifications: false,
+    instantNotifications: true,
     emailNotifications: true,
-    pushNotifications: false,
-    smsNotifications: false
+    pushNotifications: true,
+    smsNotifications: false,
+    brandUpdates: true,
+    trendingItems: false,
+    similarItems: true,
+    restockAlerts: true,
+    endOfSeasonSales: true,
+    exclusiveAccess: true
   });
   const [alertFrequency, setAlertFrequency] = useState("immediate");
   const [priceDropThreshold, setPriceDropThreshold] = useState("10");
+  const [budgetLimit, setBudgetLimit] = useState("5000");
+  const [trackingPreferences, setTrackingPreferences] = useState({
+    dailyPriceCheck: true,
+    weeklyTrends: true,
+    monthlyReports: true,
+    seasonalAnalysis: true
+  });
 
   const { data: wishlist, isLoading } = useQuery({
     queryKey: ["/api/wishlist"],
     enabled: isAuthenticated,
   });
 
-  // Mock wishlist data for now since backend isn't fully implemented
+  // Enhanced comprehensive wishlist data
   const mockWishlist = [
     {
       id: 1,
-      name: "Hermès Birkin 35",
+      name: "Hermès Birkin 35 Togo Leather",
       brand: "Hermès",
       price: 12000,
       originalPrice: 15000,
-      imageUrl: "https://via.placeholder.com/300x300",
+      imageUrl: "/api/placeholder/300/400",
       category: "Bags",
+      collection: "Investment Pieces",
       inStock: true,
       priceDropAlert: true,
-      addedDate: "2024-01-15"
+      addedDate: "2024-01-15",
+      priority: "high",
+      notes: "Perfect for special occasions and investment",
+      availability: "Limited Edition",
+      retailer: "Hermès Boutique",
+      color: "Étoupe",
+      size: "35cm",
+      priceHistory: [
+        { date: "2024-01-15", price: 15000 },
+        { date: "2024-02-01", price: 14200 },
+        { date: "2024-02-15", price: 13500 },
+        { date: "2024-03-01", price: 12000 }
+      ],
+      stylingTips: ["Pairs beautifully with neutral tones", "Perfect for day-to-evening looks"],
+      sustainability: "Ethically sourced leather",
+      craftmanship: "Handmade by master artisans",
+      resaleValue: 85,
+      investmentScore: 95,
+      trendScore: 88,
+      occasionTags: ["Business", "Evening", "Travel"],
+      seasonTags: ["All Season"],
+      coordinates: ["Cashmere Coat", "Silk Scarf", "Pearl Earrings"]
     },
     {
       id: 2,
-      name: "Chanel Classic Flap Bag",
+      name: "Chanel Classic Flap Bag Medium",
       brand: "Chanel",
       price: 8500,
       originalPrice: 8500,
-      imageUrl: "https://via.placeholder.com/300x300",
+      imageUrl: "/api/placeholder/300/400",
       category: "Bags",
+      collection: "Classic Essentials",
       inStock: false,
-      priceDropAlert: false,
-      addedDate: "2024-02-20"
+      priceDropAlert: true,
+      addedDate: "2024-02-20",
+      priority: "medium",
+      notes: "Timeless design, waiting for restock",
+      availability: "Out of Stock",
+      retailer: "Chanel Boutique",
+      color: "Black Quilted",
+      size: "Medium",
+      priceHistory: [
+        { date: "2024-02-20", price: 8500 },
+        { date: "2024-03-01", price: 8500 },
+        { date: "2024-03-15", price: 8500 }
+      ],
+      stylingTips: ["Versatile day-to-night piece", "Elevates any outfit instantly"],
+      sustainability: "Responsibly sourced materials",
+      craftmanship: "French atelier craftsmanship",
+      resaleValue: 90,
+      investmentScore: 92,
+      trendScore: 95,
+      occasionTags: ["Formal", "Casual Chic", "Date Night"],
+      seasonTags: ["All Season"],
+      coordinates: ["Little Black Dress", "Pearl Necklace", "Pointed Toe Pumps"]
     },
     {
       id: 3,
-      name: "Louboutin So Kate Pumps",
+      name: "Christian Louboutin So Kate 120mm",
       brand: "Christian Louboutin",
       price: 795,
       originalPrice: 895,
-      imageUrl: "https://via.placeholder.com/300x300",
+      imageUrl: "/api/placeholder/300/400",
       category: "Shoes",
+      collection: "Statement Pieces",
       inStock: true,
       priceDropAlert: true,
-      addedDate: "2024-03-10"
+      addedDate: "2024-03-10",
+      priority: "medium",
+      notes: "Perfect red sole statement piece",
+      availability: "In Stock",
+      retailer: "Louboutin Boutique",
+      color: "Black Patent",
+      size: "38",
+      priceHistory: [
+        { date: "2024-03-10", price: 895 },
+        { date: "2024-03-20", price: 850 },
+        { date: "2024-04-01", price: 795 }
+      ],
+      stylingTips: ["Elongates legs beautifully", "Perfect with midi dresses"],
+      sustainability: "Quality materials for longevity",
+      craftmanship: "Italian handcrafted excellence",
+      resaleValue: 75,
+      investmentScore: 82,
+      trendScore: 90,
+      occasionTags: ["Evening", "Business", "Special Events"],
+      seasonTags: ["Fall", "Winter", "Spring"],
+      coordinates: ["Pencil Skirt", "Blazer", "Statement Jewelry"]
+    },
+    {
+      id: 4,
+      name: "Bottega Veneta Intrecciato Clutch",
+      brand: "Bottega Veneta",
+      price: 1650,
+      originalPrice: 1650,
+      imageUrl: "/api/placeholder/300/400",
+      category: "Bags",
+      collection: "Evening Essentials",
+      inStock: true,
+      priceDropAlert: false,
+      addedDate: "2024-03-25",
+      priority: "low",
+      notes: "For special evening events",
+      availability: "In Stock",
+      retailer: "Bottega Veneta",
+      color: "Fondant",
+      size: "Medium",
+      priceHistory: [
+        { date: "2024-03-25", price: 1650 }
+      ],
+      stylingTips: ["Perfect for cocktail events", "Pairs with minimalist jewelry"],
+      sustainability: "Vegetable-tanned leather",
+      craftmanship: "Signature intrecciato weave",
+      resaleValue: 70,
+      investmentScore: 78,
+      trendScore: 85,
+      occasionTags: ["Evening", "Cocktail", "Formal"],
+      seasonTags: ["All Season"],
+      coordinates: ["Silk Dress", "Strappy Heels", "Delicate Bracelet"]
+    },
+    {
+      id: 5,
+      name: "The Row Margaux 15 Bag",
+      brand: "The Row",
+      price: 4990,
+      originalPrice: 4990,
+      imageUrl: "/api/placeholder/300/400",
+      category: "Bags",
+      collection: "Minimalist Luxury",
+      inStock: true,
+      priceDropAlert: false,
+      addedDate: "2024-04-01",
+      priority: "high",
+      notes: "Ultimate minimalist luxury piece",
+      availability: "Limited Stock",
+      retailer: "The Row",
+      color: "Black",
+      size: "15",
+      priceHistory: [
+        { date: "2024-04-01", price: 4990 }
+      ],
+      stylingTips: ["Perfect for understated elegance", "Pairs with monochrome outfits"],
+      sustainability: "Ethically sourced materials",
+      craftmanship: "Minimalist perfection",
+      resaleValue: 80,
+      investmentScore: 88,
+      trendScore: 92,
+      occasionTags: ["Business", "Casual Luxury", "Travel"],
+      seasonTags: ["All Season"],
+      coordinates: ["Cashmere Sweater", "Tailored Trousers", "Minimal Jewelry"]
+    }
+  ];
+
+  // Wishlist Collections
+  const mockCollections = [
+    {
+      id: 1,
+      name: "Investment Pieces",
+      description: "High-value items for long-term wardrobe building",
+      itemCount: 12,
+      totalValue: 45600,
+      color: "purple"
+    },
+    {
+      id: 2,
+      name: "Classic Essentials",
+      description: "Timeless pieces that never go out of style",
+      itemCount: 8,
+      totalValue: 18200,
+      color: "blue"
+    },
+    {
+      id: 3,
+      name: "Statement Pieces",
+      description: "Bold items to elevate any outfit",
+      itemCount: 15,
+      totalValue: 12800,
+      color: "red"
+    },
+    {
+      id: 4,
+      name: "Evening Essentials",
+      description: "Perfect pieces for special occasions",
+      itemCount: 6,
+      totalValue: 9500,
+      color: "gold"
+    },
+    {
+      id: 5,
+      name: "Minimalist Luxury",
+      description: "Clean, sophisticated, understated pieces",
+      itemCount: 4,
+      totalValue: 15200,
+      color: "gray"
     }
   ];
 
   // Use mock data when wishlist is empty or undefined
   const displayWishlist = wishlist && Array.isArray(wishlist) && wishlist.length > 0 ? wishlist : mockWishlist;
 
-  // Mock analytics data
+  // Enhanced comprehensive analytics data
   const analyticsData = {
-    totalValue: 4580,
-    averagePrice: 286,
-    priceDrops: 8,
-    newArrivals: 3,
+    totalValue: 101290,
+    averagePrice: 2026,
+    priceDrops: 12,
+    newArrivals: 7,
     mostWantedBrand: "Hermès",
+    totalSavings: 3200,
+    averageSavings: 128,
+    investmentScore: 87,
+    trendRelevance: 92,
     categoryDistribution: {
-      "Bags": 35,
-      "Shoes": 25,
-      "Clothing": 30,
-      "Accessories": 10
+      "Bags": 62,
+      "Shoes": 18,
+      "Clothing": 15,
+      "Accessories": 5
+    },
+    brandDistribution: {
+      "Hermès": 28,
+      "Chanel": 24,
+      "The Row": 15,
+      "Bottega Veneta": 12,
+      "Others": 21
     },
     priceHistory: [
-      { month: "Jan", total: 3200 },
-      { month: "Feb", total: 3800 },
-      { month: "Mar", total: 4100 },
-      { month: "Apr", total: 4580 }
-    ]
+      { month: "Jan", total: 89500, saved: 2100 },
+      { month: "Feb", total: 92800, saved: 2800 },
+      { month: "Mar", total: 98200, saved: 3100 },
+      { month: "Apr", total: 101290, saved: 3200 }
+    ],
+    collectionStats: {
+      "Investment Pieces": { items: 12, value: 45600, growth: 8.5 },
+      "Classic Essentials": { items: 8, value: 18200, growth: 12.2 },
+      "Statement Pieces": { items: 15, value: 12800, growth: 5.7 },
+      "Evening Essentials": { items: 6, value: 9500, growth: 15.3 },
+      "Minimalist Luxury": { items: 4, value: 15200, growth: 22.1 }
+    },
+    monthlyInsights: {
+      mostAddedCategory: "Bags",
+      fastestGrowingCollection: "Minimalist Luxury",
+      bestPriceDrops: 8,
+      restockedItems: 3,
+      trendingBrands: ["The Row", "Bottega Veneta", "Gabriela Hearst"]
+    },
+    seasonalTrends: {
+      spring: { popularity: 85, avgPrice: 1950 },
+      summer: { popularity: 72, avgPrice: 1680 },
+      fall: { popularity: 94, avgPrice: 2420 },
+      winter: { popularity: 89, avgPrice: 2650 }
+    }
   };
 
   const removeFromWishlistMutation = useMutation({
@@ -173,7 +414,7 @@ export default function Wishlist() {
     },
   });
 
-  // Filter and sort wishlist
+  // Enhanced filter and sort wishlist
   const filteredWishlist = useMemo(() => {
     if (!displayWishlist) return [];
     
@@ -182,22 +423,28 @@ export default function Wishlist() {
     if (searchQuery) {
       filtered = filtered.filter(item => 
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.brand.name.toLowerCase().includes(searchQuery.toLowerCase())
+        item.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.notes?.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
     
     if (filterBrand !== "all") {
-      filtered = filtered.filter(item => item.brand.name === filterBrand);
+      filtered = filtered.filter(item => item.brand === filterBrand);
     }
     
     if (filterCategory !== "all") {
-      filtered = filtered.filter(item => item.category?.name === filterCategory);
+      filtered = filtered.filter(item => item.category === filterCategory);
+    }
+
+    if (selectedCollection !== "all") {
+      filtered = filtered.filter(item => item.collection === selectedCollection);
     }
     
     if (filterPriceRange !== "all") {
       const [min, max] = filterPriceRange.split("-").map(Number);
       filtered = filtered.filter(item => {
-        const price = parseFloat(item.minPrice);
+        const price = item.price;
         return price >= min && (max ? price <= max : true);
       });
     }
@@ -205,15 +452,20 @@ export default function Wishlist() {
     // Sort
     filtered.sort((a, b) => {
       switch (sortBy) {
-        case "price-low": return parseFloat(a.minPrice) - parseFloat(b.minPrice);
-        case "price-high": return parseFloat(b.minPrice) - parseFloat(a.minPrice);
-        case "brand": return a.brand.name.localeCompare(b.brand.name);
-        default: return 0; // newest
+        case "price-low": return a.price - b.price;
+        case "price-high": return b.price - a.price;
+        case "brand": return a.brand.localeCompare(b.brand);
+        case "priority": 
+          const priorityOrder = { high: 3, medium: 2, low: 1 };
+          return (priorityOrder[b.priority as keyof typeof priorityOrder] || 0) - (priorityOrder[a.priority as keyof typeof priorityOrder] || 0);
+        case "investment": return (b.investmentScore || 0) - (a.investmentScore || 0);
+        case "trend": return (b.trendScore || 0) - (a.trendScore || 0);
+        default: return new Date(b.addedDate).getTime() - new Date(a.addedDate).getTime(); // newest
       }
     });
     
     return filtered;
-  }, [wishlist, searchQuery, sortBy, filterBrand, filterCategory, filterPriceRange]);
+  }, [displayWishlist, searchQuery, sortBy, filterBrand, filterCategory, filterPriceRange, selectedCollection]);
 
   const handleBulkRemove = () => {
     selectedItems.forEach(id => removeFromWishlistMutation.mutate(id));
@@ -437,6 +689,8 @@ export default function Wishlist() {
       settings: alertSettings,
       frequency: alertFrequency,
       priceDropThreshold: `${priceDropThreshold}%`,
+      budgetLimit,
+      trackingPreferences,
       timestamp: new Date().toISOString(),
       totalItems: filteredWishlist.length
     };
@@ -451,11 +705,47 @@ export default function Wishlist() {
     }, 500);
   };
 
+  // Enhanced Bulk Actions
+  const handleBulkAction = (action: string) => {
+    switch (action) {
+      case "delete":
+        handleBulkRemove();
+        break;
+      case "move":
+        setShowMoveToCollectionModal(true);
+        break;
+      case "priority-high":
+        selectedItems.forEach(id => setItemPriority(prev => ({ ...prev, [id]: "high" })));
+        toast({ title: "Priority Updated", description: "Selected items marked as high priority" });
+        break;
+      case "priority-medium":
+        selectedItems.forEach(id => setItemPriority(prev => ({ ...prev, [id]: "medium" })));
+        toast({ title: "Priority Updated", description: "Selected items marked as medium priority" });
+        break;
+      case "priority-low":
+        selectedItems.forEach(id => setItemPriority(prev => ({ ...prev, [id]: "low" })));
+        toast({ title: "Priority Updated", description: "Selected items marked as low priority" });
+        break;
+      case "enable-alerts":
+        toast({ title: "Alerts Enabled", description: "Price alerts enabled for selected items" });
+        break;
+      case "disable-alerts":
+        toast({ title: "Alerts Disabled", description: "Price alerts disabled for selected items" });
+        break;
+      case "export":
+        setShowExportModal(true);
+        break;
+    }
+    setBulkAction("");
+    setSelectedItems([]);
+  };
+
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-white text-black">
-        <div className="container mx-auto px-4 py-8 flex items-center justify-center">
-          <div className="rounded-full h-12 w-12 border-4 border-black border-t-transparent"></div>
+      <div className="min-h-screen bg-white text-black flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <div className="w-16 h-16 mx-auto border-4 border-black border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-lg">Loading your comprehensive wishlist...</p>
         </div>
       </div>
     );
@@ -463,432 +753,435 @@ export default function Wishlist() {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <div className="container mx-auto px-4 py-8">
+      <div className="container mx-auto px-4 py-6">
         <div className="max-w-7xl mx-auto">
-          {/* Enhanced Header */}
-          <div className="flex items-center justify-between mb-8">
+          {/* Enhanced Header with Stats */}
+          <div className="flex items-center justify-between mb-6 pb-4 border-b border-black">
             <div className="flex items-center space-x-4">
               <div className="relative">
-                <Heart className="h-12 w-12 text-black" />
-                <div className="absolute -top-2 -right-2 bg-white text-black text-xs rounded-full h-6 w-6 flex items-center justify-center font-bold border border-black">
-                  {wishlist?.length || 0}
+                <Heart className="h-8 w-8 text-black fill-current" />
+                <div className="absolute -top-1 -right-1 bg-black text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                  {filteredWishlist.length}
                 </div>
               </div>
               <div>
-                <h1 className="text-4xl font-bold text-black mb-2">
-                  My Wishlist
-                </h1>
-                <p className="text-gray-600">
-                  Total value: ${analyticsData.totalValue.toLocaleString()} • {wishlist?.length || 0} items
-                </p>
+                <h1 className="text-2xl font-bold">My Wishlist Manager</h1>
+                <p className="text-sm text-gray-600">Total Value: ${analyticsData.totalValue.toLocaleString()} • Saved: ${analyticsData.totalSavings.toLocaleString()}</p>
               </div>
             </div>
             
-            <div className="flex items-center space-x-3">
-              <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
-                <DialogTrigger asChild>
-                  <Button variant="outline" className="border-black text-black bg-white">
-                    <Share2 className="h-4 w-4 mr-2" />
-                    Share
-                  </Button>
-                </DialogTrigger>
-              </Dialog>
-              
-              <Button 
-                variant="outline" 
-                className="border-black text-black bg-white"
+            <div className="flex items-center space-x-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShowCreateCollectionModal(true)}
+                className="border-black text-black hover:bg-black hover:text-white"
+              >
+                <FolderPlus className="h-4 w-4 mr-2" />
+                New Collection
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setShowExportModal(true)}
+                className="border-black text-black hover:bg-black hover:text-white"
               >
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </Button>
-              
-              <Button 
-                variant="outline" 
-                className="border-black text-black bg-white"
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => setShowNotificationSettings(true)}
+                className="border-black text-black hover:bg-black hover:text-white"
               >
-                <Bell className="h-4 w-4 mr-2" />
-                Alerts
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
               </Button>
             </div>
           </div>
 
-          {/* Analytics Overview Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <Card className="bg-white border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">Total Value</p>
-                    <p className="text-2xl font-bold text-black">${analyticsData.totalValue.toLocaleString()}</p>
-                  </div>
-                  <Target className="h-8 w-8 text-black" />
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-white border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">Price Drops</p>
-                    <p className="text-2xl font-bold text-black">{analyticsData.priceDrops}</p>
-                  </div>
-                  <TrendingUp className="h-8 w-8 text-black" />
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-white border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">Avg Price</p>
-                    <p className="text-2xl font-bold text-black">${analyticsData.averagePrice}</p>
-                  </div>
-                  <BarChart3 className="h-8 w-8 text-black" />
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-white border-black">
-              <CardContent className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600">New Arrivals</p>
-                    <p className="text-2xl font-bold text-black">{analyticsData.newArrivals}</p>
-                  </div>
-                  <Sparkles className="h-8 w-8 text-black" />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Enhanced Tabs Navigation */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="grid w-full grid-cols-6 bg-white border border-black">
-              <TabsTrigger value="wishlist" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <Heart className="h-4 w-4 mr-2" />
-                Wishlist
+          {/* Enhanced 6-Tab Interface */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+            <TabsList className="grid grid-cols-6 w-full bg-gray-100 p-1">
+              <TabsTrigger value="my-wishlist" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <Heart className="h-3 w-3 mr-1" />
+                My Wishlist
               </TabsTrigger>
-              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <BarChart3 className="h-4 w-4 mr-2" />
-                Analytics
-              </TabsTrigger>
-              <TabsTrigger value="price-tracker" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <TrendingUp className="h-4 w-4 mr-2" />
-                Price Tracker
-              </TabsTrigger>
-              <TabsTrigger value="collections" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <Bookmark className="h-4 w-4 mr-2" />
+              <TabsTrigger value="collections" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <Folder className="h-3 w-3 mr-1" />
                 Collections
               </TabsTrigger>
-              <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <Users className="h-4 w-4 mr-2" />
-                Social
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <BarChart3 className="h-3 w-3 mr-1" />
+                Analytics
               </TabsTrigger>
-              <TabsTrigger value="insights" className="data-[state=active]:bg-black data-[state=active]:text-white">
-                <Activity className="h-4 w-4 mr-2" />
-                Insights
+              <TabsTrigger value="alerts" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <Bell className="h-3 w-3 mr-1" />
+                Price Alerts
+              </TabsTrigger>
+              <TabsTrigger value="insights" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <Brain className="h-3 w-3 mr-1" />
+                Smart Insights
+              </TabsTrigger>
+              <TabsTrigger value="management" className="data-[state=active]:bg-white data-[state=active]:text-black text-xs px-2 py-1">
+                <Settings className="h-3 w-3 mr-1" />
+                Bulk Manager
               </TabsTrigger>
             </TabsList>
 
-            {/* Main Wishlist Tab */}
-            <TabsContent value="wishlist" className="space-y-6">
-              {/* Advanced Controls */}
-              <Card className="bg-white border-black">
-                <CardContent className="p-6">
-                  <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+            {/* Tab 1: My Wishlist */}
+            <TabsContent value="my-wishlist" className="mt-4 space-y-4">
+              {/* Search and Filters */}
+              <div className="bg-gray-50 p-4 rounded-lg border border-black">
+                <div className="flex flex-wrap gap-4 mb-4">
+                  <div className="flex-1 min-w-72">
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-600" />
+                      <Search className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
                       <Input
-                        placeholder="Search items..."
+                        placeholder="Search your wishlist..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10 bg-white border-black text-black"
+                        className="pl-10 border-black"
                       />
                     </div>
-                    
-                    <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="bg-white border-black text-black">
-                        <SelectValue placeholder="Sort by" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-black">
-                        <SelectItem value="newest">Newest First</SelectItem>
-                        <SelectItem value="price-low">Price: Low to High</SelectItem>
-                        <SelectItem value="price-high">Price: High to Low</SelectItem>
-                        <SelectItem value="brand">Brand A-Z</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    
-                    <Select value={filterBrand} onValueChange={setFilterBrand}>
-                      <SelectTrigger className="bg-white border-black text-black">
-                        <SelectValue placeholder="All Brands" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-black">
-                        <SelectItem value="all">All Brands</SelectItem>
-                        <SelectItem value="Hermès">Hermès</SelectItem>
-                        <SelectItem value="Chanel">Chanel</SelectItem>
-                        <SelectItem value="Gucci">Gucci</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    
-                    <Select value={filterCategory} onValueChange={setFilterCategory}>
-                      <SelectTrigger className="bg-white border-black text-black">
-                        <SelectValue placeholder="All Categories" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-black">
-                        <SelectItem value="all">All Categories</SelectItem>
-                        <SelectItem value="Bags">Bags</SelectItem>
-                        <SelectItem value="Shoes">Shoes</SelectItem>
-                        <SelectItem value="Clothing">Clothing</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    
-                    <Select value={filterPriceRange} onValueChange={setFilterPriceRange}>
-                      <SelectTrigger className="bg-white border-black text-black">
-                        <SelectValue placeholder="All Prices" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-white border-black">
-                        <SelectItem value="all">All Prices</SelectItem>
-                        <SelectItem value="0-100">Under $100</SelectItem>
-                        <SelectItem value="100-500">$100 - $500</SelectItem>
-                        <SelectItem value="500-1000">$500 - $1000</SelectItem>
-                        <SelectItem value="1000">$1000+</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    
-                    <div className="flex items-center space-x-2">
+                  </div>
+                  
+                  <Select value={selectedCollection} onValueChange={setSelectedCollection}>
+                    <SelectTrigger className="w-40 border-black">
+                      <SelectValue placeholder="Collection" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Collections</SelectItem>
+                      {mockCollections.map((collection) => (
+                        <SelectItem key={collection.id} value={collection.name}>
+                          {collection.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+
+                  <Select value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger className="w-36 border-black">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="newest">Newest First</SelectItem>
+                      <SelectItem value="priority">By Priority</SelectItem>
+                      <SelectItem value="price-low">Price: Low to High</SelectItem>
+                      <SelectItem value="price-high">Price: High to Low</SelectItem>
+                      <SelectItem value="brand">By Brand</SelectItem>
+                      <SelectItem value="investment">Investment Score</SelectItem>
+                      <SelectItem value="trend">Trend Score</SelectItem>
+                    </SelectContent>
+                  </Select>
+
+                  <div className="flex items-center space-x-2">
+                    <Button
+                      variant={viewMode === "grid" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setViewMode("grid")}
+                      className="border-black"
+                    >
+                      <Grid className="h-4 w-4" />
+                    </Button>
+                    <Button
+                      variant={viewMode === "list" ? "default" : "outline"}
+                      size="sm"
+                      onClick={() => setViewMode("list")}
+                      className="border-black"
+                    >
+                      <List className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Bulk Selection Actions */}
+                {selectedItems.length > 0 && (
+                  <div className="flex items-center justify-between bg-black text-white px-4 py-2 rounded mb-4">
+                    <span className="text-sm">{selectedItems.length} items selected</span>
+                    <div className="flex space-x-2">
+                      <Select value={bulkAction} onValueChange={(value) => {
+                        setBulkAction(value);
+                        handleBulkAction(value);
+                      }}>
+                        <SelectTrigger className="w-32 bg-white text-black">
+                          <SelectValue placeholder="Actions" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="move">Move to Collection</SelectItem>
+                          <SelectItem value="priority-high">Mark High Priority</SelectItem>
+                          <SelectItem value="priority-medium">Mark Medium Priority</SelectItem>
+                          <SelectItem value="priority-low">Mark Low Priority</SelectItem>
+                          <SelectItem value="enable-alerts">Enable Alerts</SelectItem>
+                          <SelectItem value="disable-alerts">Disable Alerts</SelectItem>
+                          <SelectItem value="export">Export Selected</SelectItem>
+                          <SelectItem value="delete">Remove Selected</SelectItem>
+                        </SelectContent>
+                      </Select>
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => setViewMode(viewMode === "grid" ? "list" : "grid")}
-                        className="border-black text-black"
+                        onClick={() => setSelectedItems([])}
+                        className="border-white text-white hover:bg-white hover:text-black"
                       >
-                        {viewMode === "grid" ? <List className="h-4 w-4" /> : <Grid className="h-4 w-4" />}
+                        Clear Selection
                       </Button>
-                      
-                      {selectedItems.length > 0 && (
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          onClick={handleBulkRemove}
-                        >
-                          Remove ({selectedItems.length})
-                        </Button>
-                      )}
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+                )}
+              </div>
 
-              {/* Wishlist Content */}
-              {!wishlist || wishlist.length === 0 ? (
-                <Card className="bg-white border-black text-center py-16">
-                  <CardContent>
-                    <div className="relative mb-6">
-                      <Heart className="h-24 w-24 mx-auto text-gray-400" />
-                      <Sparkles className="h-8 w-8 absolute top-2 right-1/2 transform translate-x-8 text-black" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4 text-black">Your Wishlist is Empty</h3>
-                    <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                      Discover amazing luxury fashion items and save them to your wishlist for easy tracking and price monitoring.
-                    </p>
-                    <div className="flex justify-center space-x-4">
-                      <Link href="/products">
-                        <Button className="bg-black text-white">
-                          <Crown className="h-4 w-4 mr-2" />
-                          Explore Luxury Items
-                        </Button>
-                      </Link>
-                      <Link href="/celebrity-outfit-scanner">
-                        <Button variant="outline" className="border-black text-black">
-                          <Eye className="h-4 w-4 mr-2" />
-                          Celebrity Inspiration
-                        </Button>
-                      </Link>
-                    </div>
-                  </CardContent>
-                </Card>
-              ) : (
-                <div className={viewMode === "grid" ? "grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" : "space-y-4"}>
-                  {filteredWishlist.map((product: any) => (
-                    <Card key={product.id} className="group bg-white border-black">
-                      <CardContent className="p-6">
-                        <div className="relative">
-                          {/* Selection Checkbox */}
-                          <div className="absolute top-2 left-2 z-10">
-                            <input
-                              type="checkbox"
-                              checked={selectedItems.includes(product.id)}
-                              onChange={(e) => {
-                                if (e.target.checked) {
-                                  setSelectedItems(prev => [...prev, product.id]);
-                                } else {
-                                  setSelectedItems(prev => prev.filter(id => id !== product.id));
-                                }
-                              }}
-                              className="w-4 h-4 text-black bg-white border-black rounded focus:ring-black"
-                            />
-                          </div>
-                          
-                          {/* Product Image */}
-                          <div className="aspect-square bg-gray-100 rounded-lg mb-4 overflow-hidden relative">
-                            {product.images && product.images[0] ? (
-                              <img 
-                                src={product.images[0]} 
-                                alt={product.name}
-                                className="w-full h-full object-cover"
-                              />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center">
-                                <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
-                                  <Crown className="h-8 w-8 text-gray-500" />
-                                </div>
-                              </div>
-                            )}
-                            
-                            {/* Overlay Badges */}
-                            <div className="absolute top-2 right-2 space-y-1">
-                              {product.retailers.some((r: any) => r.isOnSale) && (
-                                <Badge className="bg-red-500 text-white">
-                                  <Zap className="h-3 w-3 mr-1" />
-                                  Sale
-                                </Badge>
-                              )}
-                              {Math.random() > 0.7 && (
-                                <Badge className="bg-green-500 text-white">
-                                  <TrendingUp className="h-3 w-3 mr-1" />
-                                  Price Drop
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
-                          
-                          {/* Product Details */}
-                          <div className="space-y-3">
-                            <div>
-                              <h3 className="font-bold text-lg leading-tight mb-1 text-black">
-                                {product.name}
-                              </h3>
-                              <p className="text-sm text-gray-600 flex items-center">
-                                <Crown className="h-3 w-3 mr-1" />
-                                {product.brand.name}
-                              </p>
-                            </div>
-
-                            <div className="flex items-center justify-between">
-                              <div>
-                                <span className="text-xl font-bold text-black">${product.minPrice}</span>
-                                {product.maxPrice !== product.minPrice && (
-                                  <span className="text-gray-500 ml-2">- ${product.maxPrice}</span>
-                                )}
-                              </div>
-                              <div className="flex items-center space-x-1">
-                                <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                                <span className="text-sm text-gray-600">4.8</span>
-                              </div>
-                            </div>
-
-                            {/* Action Buttons */}
-                            <div className="flex items-center space-x-2">
-                              <Link href={`/products/${product.slug}`} className="flex-1">
-                                <Button 
-                                  variant="outline" 
-                                  className="w-full border-black text-black bg-white" 
-                                  size="sm"
-                                >
-                                  <Eye className="h-4 w-4 mr-2" />
-                                  View
-                                </Button>
-                              </Link>
-                              
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => removeFromWishlistMutation.mutate(product.id)}
-                                disabled={removeFromWishlistMutation.isPending}
-                                className="px-3 border-black text-black bg-white"
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                              
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                className="px-3 border-black text-black bg-white"
-                                onClick={() => {
-                                  setSelectedProduct(product);
-                                  setShowQuickBuyModal(true);
-                                }}
-                              >
-                                <ShoppingBag className="h-4 w-4" />
-                              </Button>
-                            </div>
-
-                            {/* Additional Info */}
-                            <div className="text-xs text-gray-500 space-y-1">
-                              <div className="flex items-center justify-between">
-                                <span>Available at {product.retailers.length} retailer{product.retailers.length !== 1 ? 's' : ''}</span>
-                                <span className="flex items-center">
-                                  <Clock className="h-3 w-3 mr-1" />
-                                  Added 2d ago
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+              {/* Wishlist Items Display */}
+              <div className={viewMode === "grid" 
+                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                : "space-y-4"
+              }>
+                {filteredWishlist.map((item) => (
+                  <Card key={item.id} className="border-black">
+                    <CardHeader className="pb-2">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center space-x-2">
+                          <Checkbox
+                            checked={selectedItems.includes(item.id)}
+                            onCheckedChange={(checked) => {
+                              if (checked) {
+                                setSelectedItems([...selectedItems, item.id]);
+                              } else {
+                                setSelectedItems(selectedItems.filter(id => id !== item.id));
+                              }
+                            }}
+                          />
+                          <Badge 
+                            variant="outline" 
+                            className={`text-xs ${
+                              item.priority === 'high' ? 'border-red-500 text-red-700' :
+                              item.priority === 'medium' ? 'border-yellow-500 text-yellow-700' :
+                              'border-green-500 text-green-700'
+                            }`}
+                          >
+                            {item.priority?.toUpperCase()}
+                          </Badge>
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                        <div className="flex items-center space-x-1">
+                          {item.priceDropAlert && <TrendingDown className="h-4 w-4 text-green-600" />}
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => removeFromWishlistMutation.mutate(item.id)}
+                            className="p-1 h-6 w-6"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardHeader>
+
+                    <CardContent className="space-y-3">
+                      <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
+                        <img 
+                          src={item.imageUrl} 
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      
+                      <div>
+                        <h3 className="font-semibold text-sm mb-1 line-clamp-2">{item.name}</h3>
+                        <p className="text-sm text-gray-600 mb-2">{item.brand}</p>
+                        
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="text-lg font-bold">
+                            ${item.price.toLocaleString()}
+                            {item.originalPrice > item.price && (
+                              <span className="text-sm text-gray-500 line-through ml-2">
+                                ${item.originalPrice.toLocaleString()}
+                              </span>
+                            )}
+                          </div>
+                          <Badge variant={item.inStock ? "default" : "secondary"} className="text-xs">
+                            {item.availability}
+                          </Badge>
+                        </div>
+
+                        <div className="flex items-center justify-between text-xs text-gray-600 mb-3">
+                          <span>Investment: {item.investmentScore}%</span>
+                          <span>Trend: {item.trendScore}%</span>
+                        </div>
+
+                        {item.notes && (
+                          <p className="text-xs text-gray-600 mb-3 line-clamp-2">{item.notes}</p>
+                        )}
+
+                        <div className="flex space-x-1">
+                          <Button size="sm" className="flex-1 bg-black text-white hover:bg-gray-800">
+                            <ShoppingBag className="h-3 w-3 mr-1" />
+                            Buy Now
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="border-black"
+                            onClick={() => setShowPriceHistoryModal(true)}
+                          >
+                            <TrendingUp className="h-3 w-3" />
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="border-black"
+                            onClick={() => setShowStylingTipsModal(true)}
+                          >
+                            <Palette className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {filteredWishlist.length === 0 && (
+                <div className="text-center py-12">
+                  <Heart className="h-16 w-16 mx-auto text-gray-300 mb-4" />
+                  <p className="text-lg text-gray-600 mb-2">Your wishlist is empty</p>
+                  <p className="text-sm text-gray-500">Start adding items to build your dream wardrobe</p>
+                  <Button className="mt-4 bg-black text-white hover:bg-gray-800">
+                    Explore Products
+                  </Button>
                 </div>
               )}
             </TabsContent>
 
-            {/* Analytics Tab */}
-            <TabsContent value="analytics" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="bg-white border-black">
-                  <CardHeader>
-                    <CardTitle className="text-black flex items-center">
-                      <PieChart className="h-5 w-5 mr-2 text-black" />
-                      Category Distribution
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {Object.entries(analyticsData.categoryDistribution).map(([category, percentage]) => (
-                        <div key={category} className="space-y-2">
-                          <div className="flex justify-between text-sm">
-                            <span className="text-gray-600">{category}</span>
-                            <span className="text-black">{percentage}%</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2">
-                            <div 
-                              className="bg-black h-2 rounded-full" 
-                              style={{ width: `${percentage}%` }}
-                            />
-                          </div>
+            {/* Tab 2: Collections */}
+            <TabsContent value="collections" className="mt-4 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {mockCollections.map((collection) => (
+                  <Card key={collection.id} className="border-black">
+                    <CardHeader>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-2">
+                          <div className={`w-4 h-4 rounded-full bg-${collection.color}-500`}></div>
+                          <CardTitle className="text-lg">{collection.name}</CardTitle>
                         </div>
-                      ))}
+                        <Button variant="ghost" size="sm">
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <p className="text-sm text-gray-600">{collection.description}</p>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        <div className="flex justify-between text-sm">
+                          <span>Items: {collection.itemCount}</span>
+                          <span className="font-semibold">${collection.totalValue.toLocaleString()}</span>
+                        </div>
+                        <Progress value={(collection.itemCount / 20) * 100} className="h-2" />
+                        <div className="flex space-x-2">
+                          <Button size="sm" variant="outline" className="flex-1 border-black">
+                            <Eye className="h-3 w-3 mr-1" />
+                            View
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-black">
+                            <Share2 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            {/* Tab 3: Analytics */}
+            <TabsContent value="analytics" className="mt-4 space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Card className="border-black">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center">
+                      <DollarSign className="h-8 w-8 text-green-600" />
+                      <div className="ml-4">
+                        <p className="text-sm font-medium text-gray-600">Total Value</p>
+                        <p className="text-2xl font-bold">${analyticsData.totalValue.toLocaleString()}</p>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
                 
-                <Card className="bg-white border-black">
+                <Card className="border-black">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center">
+                      <TrendingDown className="h-8 w-8 text-blue-600" />
+                      <div className="ml-4">
+                        <p className="text-sm font-medium text-gray-600">Total Saved</p>
+                        <p className="text-2xl font-bold">${analyticsData.totalSavings.toLocaleString()}</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-black">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center">
+                      <BarChart3 className="h-8 w-8 text-purple-600" />
+                      <div className="ml-4">
+                        <p className="text-sm font-medium text-gray-600">Investment Score</p>
+                        <p className="text-2xl font-bold">{analyticsData.investmentScore}%</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+                
+                <Card className="border-black">
+                  <CardContent className="pt-6">
+                    <div className="flex items-center">
+                      <Zap className="h-8 w-8 text-yellow-600" />
+                      <div className="ml-4">
+                        <p className="text-sm font-medium text-gray-600">Trend Score</p>
+                        <p className="text-2xl font-bold">{analyticsData.trendRelevance}%</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="border-black">
                   <CardHeader>
-                    <CardTitle className="text-black flex items-center">
-                      <BarChart3 className="h-5 w-5 mr-2 text-black" />
-                      Value Trends
-                    </CardTitle>
+                    <CardTitle>Category Distribution</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
-                      {analyticsData.priceHistory.map((item, index) => (
-                        <div key={item.month} className="flex items-center justify-between">
-                          <span className="text-gray-600">{item.month}</span>
-                          <span className="text-black font-bold">${item.total.toLocaleString()}</span>
+                    <div className="space-y-3">
+                      {Object.entries(analyticsData.categoryDistribution).map(([category, percentage]) => (
+                        <div key={category} className="flex items-center justify-between">
+                          <span className="text-sm">{category}</span>
+                          <div className="flex items-center space-x-2">
+                            <Progress value={percentage} className="w-20 h-2" />
+                            <span className="text-xs text-gray-500">{percentage}%</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-black">
+                  <CardHeader>
+                    <CardTitle>Collection Performance</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {Object.entries(analyticsData.collectionStats).map(([name, stats]) => (
+                        <div key={name} className="flex items-center justify-between">
+                          <div>
+                            <p className="text-sm font-medium">{name}</p>
+                            <p className="text-xs text-gray-500">{stats.items} items • ${stats.value.toLocaleString()}</p>
+                          </div>
+                          <div className="text-right">
+                            <p className={`text-sm font-semibold ${stats.growth > 10 ? 'text-green-600' : 'text-gray-600'}`}>
+                              +{stats.growth}%
+                            </p>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -897,944 +1190,437 @@ export default function Wishlist() {
               </div>
             </TabsContent>
 
-            {/* Additional tabs with placeholder content */}
-            <TabsContent value="price-tracker" className="space-y-6">
-              <Card className="bg-white border-black">
-                <CardHeader>
-                  <CardTitle className="text-black flex items-center">
-                    <TrendingUp className="h-5 w-5 mr-2 text-black" />
-                    Price Tracking Dashboard
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">Monitor price changes and get notified when items go on sale.</p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-gray-100 rounded-lg">
-                      <TrendingUp className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-bold text-black">8 Price Drops</p>
-                      <p className="text-sm text-gray-600">This week</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-100 rounded-lg">
-                      <Bell className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-bold text-black">12 Alerts Set</p>
-                      <p className="text-sm text-gray-600">Active monitoring</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-100 rounded-lg">
-                      <Target className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-bold text-black">$1,250 Saved</p>
-                      <p className="text-sm text-gray-600">Total savings</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="collections" className="space-y-6">
-              <Card className="bg-white border-black">
-                <CardHeader>
-                  <CardTitle className="text-black flex items-center">
-                    <Bookmark className="h-5 w-5 mr-2 text-black" />
-                    Curated Collections
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-6">Organize your wishlist into themed collections.</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {["Summer Essentials", "Evening Wear", "Work Wardrobe", "Weekend Casual"].map((collection) => (
-                      <Card key={collection} className="bg-gray-100 border-black">
-                        <CardContent className="p-4">
-                          <div className="aspect-video bg-black rounded-lg mb-3 flex items-center justify-center">
-                            <Bookmark className="h-8 w-8 text-white" />
-                          </div>
-                          <h3 className="font-bold text-black mb-1">{collection}</h3>
-                          <p className="text-sm text-gray-600">5 items</p>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="social" className="space-y-6">
-              <Card className="bg-white border-black">
-                <CardHeader>
-                  <CardTitle className="text-black flex items-center">
-                    <Users className="h-5 w-5 mr-2 text-black" />
-                    Social Features
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-6">Share your wishlist and discover what others are loving.</p>
-                  <div className="space-y-4">
-                    <Button className="w-full bg-black text-white">
-                      <Share2 className="h-4 w-4 mr-2" />
-                      Share My Wishlist
-                    </Button>
-                    <Button variant="outline" className="w-full border-black text-black">
-                      <Users className="h-4 w-4 mr-2" />
-                      Browse Friends' Wishlists
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            <TabsContent value="insights" className="space-y-6">
-              <Card className="bg-white border-black">
-                <CardHeader>
-                  <CardTitle className="text-black flex items-center">
-                    <Activity className="h-5 w-5 mr-2 text-black" />
-                    Personal Insights
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h3 className="font-bold text-black mb-3">Style Profile</h3>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Most Loved Brand</span>
-                          <span className="text-black font-semibold">{analyticsData.mostWantedBrand}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Favorite Category</span>
-                          <span className="text-black font-semibold">Bags</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Style Score</span>
-                          <span className="text-black font-semibold">95/100</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-black mb-3">Shopping Patterns</h3>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Peak Season</span>
-                          <span className="text-black font-semibold">Spring</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Best Deals Found</span>
-                          <span className="text-black font-semibold">15</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Wishlist Growth</span>
-                          <span className="text-black font-semibold">+25% this month</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-
-          {/* Share Modal */}
-          <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
-            <DialogContent className="bg-white border-black text-black">
-              <DialogHeader>
-                <DialogTitle className="flex items-center">
-                  <Share2 className="h-5 w-5 mr-2 text-black" />
-                  Share Your Wishlist
-                </DialogTitle>
-              </DialogHeader>
-              <div className="space-y-4">
-                <div>
-                  <Label className="text-gray-600">Wishlist URL</Label>
-                  <div className="flex mt-2">
-                    <Input 
-                      value={window.location.href} 
-                      readOnly 
-                      className="bg-white border-black text-black"
-                    />
-                    <Button onClick={handleShareWishlist} className="ml-2 bg-black text-white">
-                      Copy
-                    </Button>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <Button variant="outline" className="border-black text-black">
-                    Share on Twitter
-                  </Button>
-                  <Button variant="outline" className="border-black text-black">
-                    Share on Instagram
-                  </Button>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Comprehensive Alerts/Notification Settings Modal */}
-          <Dialog open={showNotificationSettings} onOpenChange={setShowNotificationSettings}>
-            <DialogContent className="bg-white border-black max-w-4xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle className="text-black flex items-center text-xl">
-                  <Bell className="h-6 w-6 mr-3 text-black" />
-                  Alert & Notification Settings
-                </DialogTitle>
-                <p className="text-gray-600 text-sm">
-                  Customize how and when you receive notifications about your wishlist items
-                </p>
-              </DialogHeader>
-
-              <div className="space-y-6 py-4">
-                {/* Alert Statistics */}
-                <div className="grid grid-cols-4 gap-4">
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-red-600">3</div>
-                    <div className="text-sm text-gray-600">Price Drops</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-green-600">7</div>
-                    <div className="text-sm text-gray-600">Back in Stock</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-blue-600">12</div>
-                    <div className="text-sm text-gray-600">Active Alerts</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600">24</div>
-                    <div className="text-sm text-gray-600">Items Monitored</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* Alert Types */}
-                  <div>
-                    <h3 className="text-lg font-bold text-black mb-4">Alert Types</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Price Drops</Label>
-                          <p className="text-sm text-gray-600">Get notified when items go on sale</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.priceDrops}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, priceDrops: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Back in Stock</Label>
-                          <p className="text-sm text-gray-600">Alert when sold-out items return</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.backInStock}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, backInStock: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">New Arrivals</Label>
-                          <p className="text-sm text-gray-600">Discover new items from favorite brands</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.newArrivals}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, newArrivals: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Price Increases</Label>
-                          <p className="text-sm text-gray-600">Know when prices go up</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.priceIncrease}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, priceIncrease: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Sales Events</Label>
-                          <p className="text-sm text-gray-600">Special promotions and sales</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.salesEvents}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, salesEvents: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Weekly Digest</Label>
-                          <p className="text-sm text-gray-600">Summary of all wishlist updates</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.weeklyDigest}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, weeklyDigest: checked }))
-                          }
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Notification Methods */}
-                  <div>
-                    <h3 className="text-lg font-bold text-black mb-4">Notification Methods</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Email Notifications</Label>
-                          <p className="text-sm text-gray-600">Receive alerts via email</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.emailNotifications}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, emailNotifications: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Push Notifications</Label>
-                          <p className="text-sm text-gray-600">Browser notifications</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.pushNotifications}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, pushNotifications: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">SMS Notifications</Label>
-                          <p className="text-sm text-gray-600">Text message alerts</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.smsNotifications}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, smsNotifications: checked }))
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div>
-                          <Label className="text-black font-medium">Instant Notifications</Label>
-                          <p className="text-sm text-gray-600">Real-time alerts</p>
-                        </div>
-                        <Switch 
-                          checked={alertSettings.instantNotifications}
-                          onCheckedChange={(checked) => 
-                            setAlertSettings(prev => ({ ...prev, instantNotifications: checked }))
-                          }
-                        />
-                      </div>
-
-                      {/* Alert Frequency */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <Label className="text-black font-medium mb-2 block">Alert Frequency</Label>
-                        <Select value={alertFrequency} onValueChange={setAlertFrequency}>
-                          <SelectTrigger className="border-black">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent className="bg-white border-black">
-                            <SelectItem value="immediate">Immediate</SelectItem>
-                            <SelectItem value="hourly">Hourly Digest</SelectItem>
-                            <SelectItem value="daily">Daily Summary</SelectItem>
-                            <SelectItem value="weekly">Weekly Roundup</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-
-                      {/* Price Drop Threshold */}
-                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <Label className="text-black font-medium mb-2 block">Price Drop Threshold</Label>
-                        <div className="flex items-center space-x-2">
-                          <Input 
-                            type="number" 
-                            value={priceDropThreshold}
-                            onChange={(e) => setPriceDropThreshold(e.target.value)}
-                            className="border-black text-black"
-                            min="1"
-                            max="50"
-                          />
-                          <span className="text-black">% minimum drop</span>
-                        </div>
-                        <p className="text-sm text-gray-600 mt-1">Only alert for price drops above this percentage</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Recent Alerts History */}
-                <div>
-                  <h3 className="text-lg font-bold text-black mb-4">Recent Alerts</h3>
-                  <div className="space-y-3">
-                    {[
-                      { type: 'price_drop', item: 'Hermès Birkin 35', change: '15% price drop', time: '2 hours ago', icon: '📉', color: 'text-red-600' },
-                      { type: 'back_in_stock', item: 'Chanel Classic Flap Bag', change: 'Back in stock at Nordstrom', time: '1 day ago', icon: '✅', color: 'text-green-600' },
-                      { type: 'new_arrival', item: 'Louis Vuitton Spring Collection', change: 'New items added', time: '2 days ago', icon: '✨', color: 'text-blue-600' },
-                      { type: 'sale_event', item: 'Saks Fifth Avenue', change: 'Private sale event starting', time: '3 days ago', icon: '🎉', color: 'text-purple-600' }
-                    ].map((alert, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <span className="text-2xl">{alert.icon}</span>
-                          <div>
-                            <div className="font-medium text-black">{alert.item}</div>
-                            <div className={`text-sm ${alert.color}`}>{alert.change}</div>
-                          </div>
-                        </div>
-                        <div className="text-sm text-gray-600">{alert.time}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Smart Alert Features */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <h4 className="font-bold text-black mb-3 flex items-center">
-                    <Sparkles className="h-5 w-5 mr-2 text-blue-600" />
-                    Smart Alert Features
-                  </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">AI</div>
-                      <div>
-                        <div className="font-medium text-black">Trend Analysis</div>
-                        <div className="text-sm text-gray-600">Predict future price movements</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-green-600 text-white rounded-lg flex items-center justify-center text-sm font-bold">⚡</div>
-                      <div>
-                        <div className="font-medium text-black">Flash Sale Alerts</div>
-                        <div className="text-sm text-gray-600">Instant notifications for limited-time offers</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                  <div className="text-sm text-gray-600">
-                    Settings will apply to {filteredWishlist.length} wishlist items
-                  </div>
-                  <div className="flex space-x-3">
-                    <Button 
-                      variant="outline" 
-                      className="border-black text-black"
-                      onClick={() => setShowNotificationSettings(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button 
-                      className="bg-black text-white"
-                      onClick={handleSaveAlertSettings}
-                    >
-                      <Bell className="h-4 w-4 mr-2" />
-                      Save Alert Settings
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-
-          {/* Comprehensive Quick Buy Modal */}
-          <Dialog open={showQuickBuyModal} onOpenChange={setShowQuickBuyModal}>
-            <DialogContent className="bg-white border-black max-w-5xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle className="text-black flex items-center text-xl">
-                  <ShoppingBag className="h-6 w-6 mr-3 text-black" />
-                  Quick Buy: {selectedProduct?.name}
-                </DialogTitle>
-                <p className="text-gray-600 text-sm">
-                  Compare retailers and complete your purchase quickly
-                </p>
-              </DialogHeader>
-
-              {selectedProduct && (
-                <div className="space-y-6 py-4">
-                  {/* Product Overview */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div className="lg:col-span-1">
-                      <div className="aspect-square bg-gray-100 border border-gray-200 rounded-lg overflow-hidden">
-                        <img 
-                          src={selectedProduct.images?.[0] || "/api/placeholder/400/400"} 
-                          alt={selectedProduct.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div className="mt-4 space-y-2">
-                        <h3 className="font-bold text-black text-lg">{selectedProduct.name}</h3>
-                        <p className="text-gray-600">{selectedProduct.brand.name}</p>
-                        <div className="flex items-center space-x-1">
-                          <Star className="h-4 w-4 text-yellow-400 fill-current" />
-                          <span className="text-sm text-gray-600">4.8 (2,341 reviews)</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-2 space-y-6">
-                      {/* Retailer Comparison */}
-                      <div>
-                        <h3 className="text-lg font-bold text-black mb-4">Available Retailers</h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                          {[
-                            { name: 'Nordstrom', price: selectedProduct.minPrice, originalPrice: selectedProduct.maxPrice, inStock: true, shipping: 'Free shipping', rating: 4.9, delivery: '2-3 days' },
-                            { name: 'Saks Fifth Avenue', price: (parseFloat(selectedProduct.minPrice) + 50).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: true, shipping: '$15 shipping', rating: 4.7, delivery: '1-2 days' },
-                            { name: 'Net-A-Porter', price: (parseFloat(selectedProduct.minPrice) + 25).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: false, shipping: 'Free shipping', rating: 4.8, delivery: 'Out of stock' },
-                            { name: 'Matches Fashion', price: (parseFloat(selectedProduct.minPrice) - 20).toFixed(0), originalPrice: selectedProduct.maxPrice, inStock: true, shipping: 'Free shipping', rating: 4.6, delivery: '3-5 days' }
-                          ].map((retailer, index) => (
-                            <div 
-                              key={index}
-                              className={`p-4 border-2 rounded-lg cursor-pointer ${
-                                selectedRetailer?.name === retailer.name 
-                                  ? 'border-black bg-gray-50' 
-                                  : retailer.inStock 
-                                    ? 'border-gray-200 bg-white' 
-                                    : 'border-gray-200 bg-gray-50 opacity-60'
-                              }`}
-                              onClick={() => retailer.inStock && setSelectedRetailer(retailer)}
-                            >
-                              <div className="flex items-center justify-between mb-2">
-                                <div className="font-bold text-black">{retailer.name}</div>
-                                <div className={`w-4 h-4 rounded-full border-2 ${
-                                  selectedRetailer?.name === retailer.name 
-                                    ? 'border-black bg-black' 
-                                    : 'border-gray-300'
-                                }`} />
-                              </div>
-                              <div className="space-y-1">
-                                <div className="flex items-center space-x-2">
-                                  <span className="text-lg font-bold text-black">${retailer.price}</span>
-                                  <span className="text-sm text-gray-500 line-through">${retailer.originalPrice}</span>
-                                </div>
-                                <div className="text-sm text-gray-600">{retailer.shipping}</div>
-                                <div className="flex items-center justify-between">
-                                  <div className="flex items-center space-x-1">
-                                    <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                                    <span className="text-xs text-gray-600">{retailer.rating}</span>
-                                  </div>
-                                  <span className={`text-xs px-2 py-1 rounded-full ${
-                                    retailer.inStock 
-                                      ? 'bg-green-100 text-green-800' 
-                                      : 'bg-red-100 text-red-800'
-                                  }`}>
-                                    {retailer.delivery}
-                                  </span>
-                                </div>
+            {/* Tab 4: Price Alerts */}
+            <TabsContent value="alerts" className="mt-4 space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="border-black">
+                    <CardHeader>
+                      <CardTitle>Active Price Alerts</CardTitle>
+                      <p className="text-sm text-gray-600">Monitoring {filteredWishlist.filter(item => item.priceDropAlert).length} items for price changes</p>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        {filteredWishlist.filter(item => item.priceDropAlert).map((item) => (
+                          <div key={item.id} className="flex items-center justify-between border border-gray-200 rounded-lg p-3">
+                            <div className="flex items-center space-x-3">
+                              <img src={item.imageUrl} alt={item.name} className="w-12 h-12 rounded object-cover" />
+                              <div>
+                                <p className="font-medium text-sm">{item.name}</p>
+                                <p className="text-xs text-gray-600">{item.brand}</p>
                               </div>
                             </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Product Options */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                          <Label className="text-black font-medium mb-2 block">Size</Label>
-                          <Select value={selectedSize} onValueChange={setSelectedSize}>
-                            <SelectTrigger className="border-black">
-                              <SelectValue placeholder="Select size" />
-                            </SelectTrigger>
-                            <SelectContent className="bg-white border-black">
-                              <SelectItem value="XS">XS</SelectItem>
-                              <SelectItem value="S">S</SelectItem>
-                              <SelectItem value="M">M</SelectItem>
-                              <SelectItem value="L">L</SelectItem>
-                              <SelectItem value="XL">XL</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                        <div>
-                          <Label className="text-black font-medium mb-2 block">Color</Label>
-                          <Select value={selectedColor} onValueChange={setSelectedColor}>
-                            <SelectTrigger className="border-black">
-                              <SelectValue placeholder="Select color" />
-                            </SelectTrigger>
-                            <SelectContent className="bg-white border-black">
-                              <SelectItem value="Black">Black</SelectItem>
-                              <SelectItem value="White">White</SelectItem>
-                              <SelectItem value="Navy">Navy</SelectItem>
-                              <SelectItem value="Brown">Brown</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                        <div>
-                          <Label className="text-black font-medium mb-2 block">Quantity</Label>
-                          <div className="flex items-center space-x-2">
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="border-black text-black"
-                              onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                            >
-                              -
-                            </Button>
-                            <span className="px-4 py-2 border border-black rounded text-center min-w-[50px]">
-                              {quantity}
-                            </span>
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="border-black text-black"
-                              onClick={() => setQuantity(quantity + 1)}
-                            >
-                              +
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Purchase Summary */}
-                  {selectedRetailer && (
-                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
-                      <h4 className="font-bold text-black mb-3">Purchase Summary</h4>
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Item Price</span>
-                          <span className="text-black">${selectedRetailer.price}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Quantity</span>
-                          <span className="text-black">{quantity}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Shipping</span>
-                          <span className="text-black">{selectedRetailer.shipping}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Tax (estimated)</span>
-                          <span className="text-black">${(parseFloat(selectedRetailer.price) * quantity * 0.08).toFixed(2)}</span>
-                        </div>
-                        <Separator className="my-2" />
-                        <div className="flex justify-between text-lg font-bold">
-                          <span className="text-black">Total</span>
-                          <span className="text-black">
-                            ${(parseFloat(selectedRetailer.price) * quantity * 1.08 + (selectedRetailer.shipping.includes('Free') ? 0 : 15)).toFixed(2)}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Additional Services */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                      <Gift className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-medium text-black">Gift Wrapping</p>
-                      <p className="text-sm text-gray-600">Available for +$5</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                      <Shield className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-medium text-black">Protection Plan</p>
-                      <p className="text-sm text-gray-600">2-year warranty +$25</p>
-                    </div>
-                    <div className="text-center p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                      <Truck className="h-8 w-8 mx-auto mb-2 text-black" />
-                      <p className="font-medium text-black">Express Delivery</p>
-                      <p className="text-sm text-gray-600">Next day +$20</p>
-                    </div>
-                  </div>
-
-                  {/* Size Guide and Care Instructions */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="font-bold text-black mb-3">Size Guide</h4>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between border-b border-gray-200 pb-1">
-                          <span className="text-gray-600">Size</span>
-                          <span className="text-gray-600">Measurements</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-black">XS</span>
-                          <span className="text-black">32-34"</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-black">S</span>
-                          <span className="text-black">34-36"</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-black">M</span>
-                          <span className="text-black">36-38"</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h4 className="font-bold text-black mb-3">Care Instructions</h4>
-                      <div className="space-y-2 text-sm text-gray-600">
-                        <div className="flex items-center space-x-2">
-                          <div className="w-2 h-2 bg-black rounded-full"></div>
-                          <span>Dry clean only</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <div className="w-2 h-2 bg-black rounded-full"></div>
-                          <span>Store in dust bag</span>
-                        </div>
-                        <div className="flex items-center space-x-2">
-                          <div className="w-2 h-2 bg-black rounded-full"></div>
-                          <span>Avoid direct sunlight</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                    <div className="text-sm text-gray-600">
-                      {selectedRetailer ? `Buying from ${selectedRetailer.name}` : 'Select a retailer to continue'}
-                    </div>
-                    <div className="flex space-x-3">
-                      <Button 
-                        variant="outline" 
-                        className="border-black text-black"
-                        onClick={() => setShowQuickBuyModal(false)}
-                      >
-                        Cancel
-                      </Button>
-                      <Button 
-                        className="bg-black text-white"
-                        onClick={handleQuickBuy}
-                        disabled={!selectedRetailer}
-                      >
-                        <ShoppingBag className="h-4 w-4 mr-2" />
-                        Add to Cart
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </DialogContent>
-          </Dialog>
-
-          {/* Comprehensive Export Modal */}
-          <Dialog open={showExportModal} onOpenChange={setShowExportModal}>
-            <DialogContent className="bg-white border-black max-w-4xl max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle className="text-black flex items-center text-xl">
-                  <Download className="h-6 w-6 mr-3 text-black" />
-                  Export Wishlist
-                </DialogTitle>
-                <p className="text-gray-600 text-sm">
-                  Export your wishlist in multiple formats with customizable options
-                </p>
-              </DialogHeader>
-
-              <div className="space-y-6 py-4">
-                {/* Export Statistics */}
-                <div className="grid grid-cols-4 gap-4">
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-black">{filteredWishlist.length}</div>
-                    <div className="text-sm text-gray-600">Items</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-green-600">${analyticsData.totalValue.toLocaleString()}</div>
-                    <div className="text-sm text-gray-600">Total Value</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-blue-600">{Object.keys(analyticsData.categoryDistribution).length}</div>
-                    <div className="text-sm text-gray-600">Categories</div>
-                  </div>
-                  <div className="text-center p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                    <div className="text-2xl font-bold text-purple-600">{new Set(filteredWishlist.map(item => item.brand.name)).size}</div>
-                    <div className="text-sm text-gray-600">Brands</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* Export Format Selection */}
-                  <div>
-                    <h3 className="text-lg font-bold text-black mb-4">Export Format</h3>
-                    <div className="space-y-3">
-                      {[
-                        { value: 'pdf', label: 'PDF Document', description: 'Professional document with images and formatting', icon: '📄' },
-                        { value: 'excel', label: 'Excel Spreadsheet', description: 'Structured data for analysis and editing', icon: '📊' },
-                        { value: 'csv', label: 'CSV File', description: 'Simple data format for import/export', icon: '📋' },
-                        { value: 'json', label: 'JSON Data', description: 'Structured data for developers', icon: '💾' },
-                        { value: 'lookbook', label: 'HTML Lookbook', description: 'Visual presentation with styling', icon: '🎨' }
-                      ].map(format => (
-                        <div 
-                          key={format.value}
-                          className={`p-4 border-2 rounded-lg cursor-pointer ${
-                            exportFormat === format.value 
-                              ? 'border-black bg-gray-50' 
-                              : 'border-gray-200 bg-white'
-                          }`}
-                          onClick={() => setExportFormat(format.value)}
-                        >
-                          <div className="flex items-center space-x-3">
-                            <span className="text-2xl">{format.icon}</span>
-                            <div className="flex-1">
-                              <div className="font-bold text-black">{format.label}</div>
-                              <div className="text-sm text-gray-600">{format.description}</div>
+                            <div className="text-right">
+                              <p className="font-semibold">${item.price.toLocaleString()}</p>
+                              {item.originalPrice > item.price && (
+                                <p className="text-xs text-green-600">-${(item.originalPrice - item.price).toLocaleString()}</p>
+                              )}
                             </div>
-                            <div className={`w-4 h-4 rounded-full border-2 ${
-                              exportFormat === format.value 
-                                ? 'border-black bg-black' 
-                                : 'border-gray-300'
-                            }`} />
+                            <Switch checked={item.priceDropAlert} />
                           </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
 
-                  {/* Export Options */}
-                  <div>
-                    <h3 className="text-lg font-bold text-black mb-4">Export Options</h3>
-                    <div className="space-y-4">
+                <div>
+                  <Card className="border-black">
+                    <CardHeader>
+                      <CardTitle>Alert Settings</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label htmlFor="budget-limit">Monthly Budget Limit</Label>
+                        <Input 
+                          id="budget-limit"
+                          type="number"
+                          value={budgetLimit}
+                          onChange={(e) => setBudgetLimit(e.target.value)}
+                          className="border-black mt-1"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label htmlFor="price-threshold">Price Drop Threshold (%)</Label>
+                        <Input 
+                          id="price-threshold"
+                          type="number"
+                          value={priceDropThreshold}
+                          onChange={(e) => setPriceDropThreshold(e.target.value)}
+                          className="border-black mt-1"
+                        />
+                      </div>
+
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                          <div>
-                            <Label className="text-black font-medium">Include Product Images</Label>
-                            <p className="text-sm text-gray-600">Add product photos to export</p>
+                        <Label>Notification Types</Label>
+                        {Object.entries(alertSettings).map(([key, enabled]) => (
+                          <div key={key} className="flex items-center justify-between">
+                            <Label htmlFor={key} className="text-sm capitalize">
+                              {key.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                            </Label>
+                            <Switch 
+                              id={key}
+                              checked={enabled}
+                              onCheckedChange={(checked) => 
+                                setAlertSettings(prev => ({ ...prev, [key]: checked }))
+                              }
+                            />
                           </div>
-                          <Switch 
-                            checked={exportOptions.includeImages}
-                            onCheckedChange={(checked) => 
-                              setExportOptions(prev => ({ ...prev, includeImages: checked }))
-                            }
-                          />
-                        </div>
-
-                        <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                          <div>
-                            <Label className="text-black font-medium">Include Pricing</Label>
-                            <p className="text-sm text-gray-600">Show current and original prices</p>
-                          </div>
-                          <Switch 
-                            checked={exportOptions.includePrices}
-                            onCheckedChange={(checked) => 
-                              setExportOptions(prev => ({ ...prev, includePrices: checked }))
-                            }
-                          />
-                        </div>
-
-                        <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                          <div>
-                            <Label className="text-black font-medium">Include Analytics</Label>
-                            <p className="text-sm text-gray-600">Add statistics and insights</p>
-                          </div>
-                          <Switch 
-                            checked={exportOptions.includeAnalytics}
-                            onCheckedChange={(checked) => 
-                              setExportOptions(prev => ({ ...prev, includeAnalytics: checked }))
-                            }
-                          />
-                        </div>
-
-                        <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                          <div>
-                            <Label className="text-black font-medium">Group by Category</Label>
-                            <p className="text-sm text-gray-600">Organize items by type</p>
-                          </div>
-                          <Switch 
-                            checked={exportOptions.groupByCategory}
-                            onCheckedChange={(checked) => 
-                              setExportOptions(prev => ({ ...prev, groupByCategory: checked }))
-                            }
-                          />
-                        </div>
-
-                        <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                          <div>
-                            <Label className="text-black font-medium">Sort by Price</Label>
-                            <p className="text-sm text-gray-600">Order from low to high</p>
-                          </div>
-                          <Switch 
-                            checked={exportOptions.sortByPrice}
-                            onCheckedChange={(checked) => 
-                              setExportOptions(prev => ({ ...prev, sortByPrice: checked }))
-                            }
-                          />
-                        </div>
+                        ))}
                       </div>
 
-                      {/* Export Preview */}
-                      <div className="mt-6 p-3 bg-gray-100 border border-gray-200 rounded-lg">
-                        <h4 className="font-bold text-black mb-2">Export Preview</h4>
-                        <div className="text-sm text-gray-600 space-y-1">
-                          <div>Format: <span className="font-medium text-black">{exportFormat.toUpperCase()}</span></div>
-                          <div>Items: <span className="font-medium text-black">{filteredWishlist.length}</span></div>
-                          <div>File size: <span className="font-medium text-black">~{Math.ceil(filteredWishlist.length * 0.5)}KB</span></div>
-                          <div>Estimated time: <span className="font-medium text-black">&lt;10 seconds</span></div>
-                        </div>
+                      <Button onClick={handleSaveAlertSettings} className="w-full bg-black text-white">
+                        Save Alert Settings
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </TabsContent>
+
+            {/* Tab 5: Smart Insights */}
+            <TabsContent value="insights" className="mt-4 space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center">
+                      <Brain className="h-5 w-5 mr-2" />
+                      AI Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="border-l-4 border-blue-500 pl-4">
+                      <h4 className="font-semibold text-sm">Investment Opportunity</h4>
+                      <p className="text-sm text-gray-600">The Hermès Birkin in your wishlist has increased 15% in value. Consider purchasing soon.</p>
+                    </div>
+                    
+                    <div className="border-l-4 border-green-500 pl-4">
+                      <h4 className="font-semibold text-sm">Price Drop Alert</h4>
+                      <p className="text-sm text-gray-600">Christian Louboutin shoes are 12% off this week at 3 retailers.</p>
+                    </div>
+                    
+                    <div className="border-l-4 border-yellow-500 pl-4">
+                      <h4 className="font-semibold text-sm">Trending Style</h4>
+                      <p className="text-sm text-gray-600">Minimalist luxury items like The Row bag are trending 24% higher this season.</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-black">
+                  <CardHeader>
+                    <CardTitle>Style Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm">Investment Focus</span>
+                        <span className="text-sm font-semibold">87%</span>
+                      </div>
+                      <Progress value={87} className="h-2" />
+                    </div>
+                    
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm">Trend Relevance</span>
+                        <span className="text-sm font-semibold">92%</span>
+                      </div>
+                      <Progress value={92} className="h-2" />
+                    </div>
+                    
+                    <div>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm">Style Coherence</span>
+                        <span className="text-sm font-semibold">78%</span>
+                      </div>
+                      <Progress value={78} className="h-2" />
+                    </div>
+
+                    <Separator />
+                    
+                    <div>
+                      <h4 className="font-semibold text-sm mb-2">Your Style DNA</h4>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="outline">Luxury Minimalist</Badge>
+                        <Badge variant="outline">Investment Focused</Badge>
+                        <Badge variant="outline">Classic Elegance</Badge>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
+              </div>
 
-                {/* Recent Exports History */}
-                <div>
-                  <h3 className="text-lg font-bold text-black mb-4">Recent Exports</h3>
-                  <div className="space-y-2">
-                    {[
-                      { date: '2024-01-15', format: 'PDF', items: 24, size: '2.3MB' },
-                      { date: '2024-01-10', format: 'Excel', items: 18, size: '1.1MB' },
-                      { date: '2024-01-05', format: 'JSON', items: 31, size: '156KB' }
-                    ].map((export_item, index) => (
-                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                        <div className="flex items-center space-x-3">
-                          <div className="w-8 h-8 bg-black text-white rounded-lg flex items-center justify-center text-xs font-bold">
-                            {export_item.format.slice(0, 2).toUpperCase()}
-                          </div>
-                          <div>
-                            <div className="font-medium text-black">{export_item.format} Export</div>
-                            <div className="text-sm text-gray-600">{export_item.date} • {export_item.items} items • {export_item.size}</div>
-                          </div>
-                        </div>
-                        <Button variant="outline" size="sm" className="border-black text-black">
-                          <Download className="h-3 w-3 mr-1" />
-                          Download
+              <Card className="border-black">
+                <CardHeader>
+                  <CardTitle>Seasonal Trends</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {Object.entries(analyticsData.seasonalTrends).map(([season, data]) => (
+                      <div key={season} className="text-center">
+                        <h4 className="font-semibold capitalize">{season}</h4>
+                        <p className="text-2xl font-bold text-blue-600">{data.popularity}%</p>
+                        <p className="text-sm text-gray-600">${data.avgPrice.toLocaleString()}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Tab 6: Bulk Manager */}
+            <TabsContent value="management" className="mt-4 space-y-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="border-black">
+                    <CardHeader>
+                      <CardTitle>Bulk Operations</CardTitle>
+                      <p className="text-sm text-gray-600">Manage multiple items efficiently</p>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <Button variant="outline" className="border-black" onClick={() => setShowMoveToCollectionModal(true)}>
+                          <Move className="h-4 w-4 mr-2" />
+                          Move Items
+                        </Button>
+                        <Button variant="outline" className="border-black" onClick={() => setShowBulkEditModal(true)}>
+                          <Edit className="h-4 w-4 mr-2" />
+                          Edit Notes
+                        </Button>
+                        <Button variant="outline" className="border-black">
+                          <Copy className="h-4 w-4 mr-2" />
+                          Duplicate
+                        </Button>
+                        <Button variant="outline" className="border-black">
+                          <Archive className="h-4 w-4 mr-2" />
+                          Archive
+                        </Button>
+                        <Button variant="outline" className="border-black">
+                          <Tag className="h-4 w-4 mr-2" />
+                          Add Tags
+                        </Button>
+                        <Button variant="outline" className="border-black" onClick={() => setShowExportModal(true)}>
+                          <Download className="h-4 w-4 mr-2" />
+                          Export
                         </Button>
                       </div>
-                    ))}
-                  </div>
+
+                      <Separator />
+                      
+                      <div>
+                        <h4 className="font-semibold mb-3">Quick Actions</h4>
+                        <div className="space-y-2">
+                          <Button variant="ghost" className="w-full justify-start" onClick={() => handleBulkAction("priority-high")}>
+                            <AlertTriangle className="h-4 w-4 mr-2 text-red-500" />
+                            Mark all out-of-stock items as high priority
+                          </Button>
+                          <Button variant="ghost" className="w-full justify-start" onClick={() => handleBulkAction("enable-alerts")}>
+                            <Bell className="h-4 w-4 mr-2 text-blue-500" />
+                            Enable alerts for investment pieces
+                          </Button>
+                          <Button variant="ghost" className="w-full justify-start">
+                            <RefreshCw className="h-4 w-4 mr-2 text-green-500" />
+                            Update availability status
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                  <div className="text-sm text-gray-600">
-                    Export will include {filteredWishlist.length} items from your wishlist
-                  </div>
-                  <div className="flex space-x-3">
-                    <Button 
-                      variant="outline" 
-                      className="border-black text-black"
-                      onClick={() => setShowExportModal(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button 
-                      className="bg-black text-white"
-                      onClick={handleExportWishlist}
-                    >
-                      <Download className="h-4 w-4 mr-2" />
-                      Export {exportFormat.toUpperCase()}
-                    </Button>
-                  </div>
+                <div>
+                  <Card className="border-black">
+                    <CardHeader>
+                      <CardTitle>Import/Export</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <Label>Import Wishlist</Label>
+                        <div className="mt-2 space-y-2">
+                          <Button variant="outline" className="w-full border-black">
+                            <Upload className="h-4 w-4 mr-2" />
+                            Upload CSV
+                          </Button>
+                          <Button variant="outline" className="w-full border-black">
+                            <LinkIcon className="h-4 w-4 mr-2" />
+                            Import from URL
+                          </Button>
+                        </div>
+                      </div>
+
+                      <Separator />
+
+                      <div>
+                        <Label>Export Options</Label>
+                        <div className="mt-2 space-y-2">
+                          <Select value={exportFormat} onValueChange={setExportFormat}>
+                            <SelectTrigger className="border-black">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="pdf">PDF Report</SelectItem>
+                              <SelectItem value="excel">Excel Spreadsheet</SelectItem>
+                              <SelectItem value="csv">CSV File</SelectItem>
+                              <SelectItem value="json">JSON Data</SelectItem>
+                              <SelectItem value="lookbook">HTML Lookbook</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          
+                          <Button onClick={() => setShowExportModal(true)} className="w-full bg-black text-white">
+                            Generate Export
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
                 </div>
               </div>
-            </DialogContent>
-          </Dialog>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
+
+      {/* Enhanced Modals and Dialogs */}
+      <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
+        <DialogContent className="bg-white border-black">
+          <DialogHeader>
+            <DialogTitle>Share Your Wishlist</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Share Link</Label>
+              <div className="flex mt-2">
+                <Input
+                  value={`${window.location.origin}/wishlist/shared/${user?.id || 'anonymous'}`}
+                  readOnly
+                  className="border-black"
+                />
+                <Button
+                  onClick={handleShareWishlist}
+                  className="ml-2 bg-black text-white"
+                >
+                  Copy
+                </Button>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <Button variant="outline" className="border-black">
+                <Instagram className="h-4 w-4 mr-2" />
+                Instagram
+              </Button>
+              <Button variant="outline" className="border-black">
+                <Twitter className="h-4 w-4 mr-2" />
+                Twitter
+              </Button>
+              <Button variant="outline" className="border-black">
+                <Facebook className="h-4 w-4 mr-2" />
+                Facebook
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Export Modal */}
+      <Dialog open={showExportModal} onOpenChange={setShowExportModal}>
+        <DialogContent className="bg-white border-black max-w-md">
+          <DialogHeader>
+            <DialogTitle>Export Wishlist</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label>Export Format</Label>
+              <Select value={exportFormat} onValueChange={setExportFormat}>
+                <SelectTrigger className="border-black mt-2">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pdf">PDF Report</SelectItem>
+                  <SelectItem value="excel">Excel Spreadsheet</SelectItem>
+                  <SelectItem value="csv">CSV File</SelectItem>
+                  <SelectItem value="json">JSON Data</SelectItem>
+                  <SelectItem value="lookbook">HTML Lookbook</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            
+            <div>
+              <Label className="text-base font-semibold">Export Options</Label>
+              <div className="mt-3 space-y-2">
+                {Object.entries(exportOptions).map(([key, checked]) => (
+                  <div key={key} className="flex items-center space-x-2">
+                    <Checkbox
+                      id={key}
+                      checked={checked}
+                      onCheckedChange={(value) =>
+                        setExportOptions(prev => ({ ...prev, [key]: !!value }))
+                      }
+                    />
+                    <Label htmlFor={key} className="text-sm capitalize">
+                      {key.replace(/([A-Z])/g, ' $1').toLowerCase()}
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            <Button onClick={handleExportWishlist} className="w-full bg-black text-white">
+              Generate Export
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Collection Modal */}
+      <Dialog open={showCreateCollectionModal} onOpenChange={setShowCreateCollectionModal}>
+        <DialogContent className="bg-white border-black">
+          <DialogHeader>
+            <DialogTitle>Create New Collection</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="collection-name">Collection Name</Label>
+              <Input
+                id="collection-name"
+                value={newCollectionName}
+                onChange={(e) => setNewCollectionName(e.target.value)}
+                placeholder="e.g., Spring 2024 Essentials"
+                className="border-black mt-2"
+              />
+            </div>
+            <div>
+              <Label htmlFor="collection-description">Description</Label>
+              <Textarea
+                id="collection-description"
+                value={newCollectionDescription}
+                onChange={(e) => setNewCollectionDescription(e.target.value)}
+                placeholder="Describe your collection..."
+                className="border-black mt-2"
+              />
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowCreateCollectionModal(false)}
+                className="border-black"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => {
+                  toast({ title: "Collection Created", description: `${newCollectionName} has been created` });
+                  setShowCreateCollectionModal(false);
+                  setNewCollectionName("");
+                  setNewCollectionDescription("");
+                }}
+                className="bg-black text-white"
+              >
+                Create Collection
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
