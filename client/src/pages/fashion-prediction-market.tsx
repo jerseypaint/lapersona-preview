@@ -294,21 +294,21 @@ export default function FashionPredictionMarket() {
                               Place Bet
                             </Button>
                           </DialogTrigger>
-                          <DialogContent className="bg-black border-white max-w-2xl">
+                          <DialogContent className="bg-white border-black max-w-2xl">
                             <DialogHeader>
-                              <DialogTitle className="text-xl text-white">{prediction.title}</DialogTitle>
+                              <DialogTitle className="text-xl text-black">{prediction.title}</DialogTitle>
                             </DialogHeader>
                             
                             <div className="space-y-6">
                               {/* Betting Interface */}
                               <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-3">
-                                  <label className="text-sm font-medium text-white">Position</label>
+                                  <label className="text-sm font-medium text-black">Position</label>
                                   <Select value={betSide} onValueChange={setBetSide}>
-                                    <SelectTrigger className="bg-black border-white text-white">
+                                    <SelectTrigger className="bg-white border-black text-black">
                                       <SelectValue />
                                     </SelectTrigger>
-                                    <SelectContent className="bg-black border-white text-white">
+                                    <SelectContent className="bg-white border-black text-black">
                                       <SelectItem value="yes">
                                         <div className="flex items-center gap-2">
                                           <ArrowUp className="w-4 h-4 text-green-400" />
@@ -326,27 +326,27 @@ export default function FashionPredictionMarket() {
                                 </div>
                                 
                                 <div className="space-y-3">
-                                  <label className="text-sm font-medium text-white">Bet Amount ($)</label>
+                                  <label className="text-sm font-medium text-black">Bet Amount ($)</label>
                                   <Input
                                     type="number"
                                     placeholder="100"
                                     value={betAmount}
                                     onChange={(e) => setBetAmount(e.target.value)}
-                                    className="bg-black border-white text-white placeholder-gray-400"
+                                    className="bg-white border-black text-black placeholder-gray-500"
                                   />
                                 </div>
                               </div>
 
                               {/* Potential Returns */}
                               {betAmount && (
-                                <div className="bg-black border border-white p-4 rounded-lg">
+                                <div className="bg-white border border-black p-4 rounded-lg">
                                   <div className="flex justify-between items-center">
-                                    <span className="text-white">Potential Return:</span>
-                                    <span className="text-xl font-bold text-green-400">
+                                    <span className="text-black">Potential Return:</span>
+                                    <span className="text-xl font-bold text-green-600">
                                       ${(parseFloat(betAmount) * (betSide === 'yes' ? prediction.currentOdds.yes : prediction.currentOdds.no)).toFixed(2)}
                                     </span>
                                   </div>
-                                  <div className="flex justify-between items-center text-sm text-gray-400">
+                                  <div className="flex justify-between items-center text-sm text-gray-600">
                                     <span>Profit:</span>
                                     <span>
                                       ${((parseFloat(betAmount) * (betSide === 'yes' ? prediction.currentOdds.yes : prediction.currentOdds.no)) - parseFloat(betAmount)).toFixed(2)}
@@ -357,22 +357,22 @@ export default function FashionPredictionMarket() {
 
                               {/* Market Insights */}
                               <div className="grid grid-cols-3 gap-4">
-                                <div className="bg-gray-800 p-3 rounded-lg text-center">
-                                  <div className="text-sm text-gray-400">AI Confidence</div>
-                                  <div className="text-lg font-bold">{prediction.confidence}%</div>
+                                <div className="bg-white border border-black p-3 rounded-lg text-center">
+                                  <div className="text-sm text-gray-600">AI Confidence</div>
+                                  <div className="text-lg font-bold text-black">{prediction.confidence}%</div>
                                 </div>
-                                <div className="bg-gray-800 p-3 rounded-lg text-center">
-                                  <div className="text-sm text-gray-400">Social Buzz</div>
-                                  <div className="text-lg font-bold">{prediction.socialMentions.toLocaleString()}</div>
+                                <div className="bg-white border border-black p-3 rounded-lg text-center">
+                                  <div className="text-sm text-gray-600">Social Buzz</div>
+                                  <div className="text-lg font-bold text-black">{prediction.socialMentions.toLocaleString()}</div>
                                 </div>
-                                <div className="bg-gray-800 p-3 rounded-lg text-center">
-                                  <div className="text-sm text-gray-400">Brand Adoption</div>
-                                  <div className="text-lg font-bold">{prediction.brandAdoption}%</div>
+                                <div className="bg-white border border-black p-3 rounded-lg text-center">
+                                  <div className="text-sm text-gray-600">Brand Adoption</div>
+                                  <div className="text-lg font-bold text-black">{prediction.brandAdoption}%</div>
                                 </div>
                               </div>
 
                               <Button 
-                                className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+                                className="w-full bg-black text-white hover:bg-gray-800"
                                 disabled={!betAmount}
                               >
                                 Confirm Bet - ${betAmount}
