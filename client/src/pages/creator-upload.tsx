@@ -1028,13 +1028,13 @@ export default function CreatorUpload() {
                 {/* Template Categories */}
                 <div className="flex flex-wrap justify-center gap-3 mb-8">
                   {[
-                    { name: 'Luxury', count: '12', color: 'from-yellow-500 to-orange-500' },
-                    { name: 'Street Style', count: '18', color: 'from-blue-500 to-purple-500' },
-                    { name: 'Sustainable', count: '8', color: 'from-green-500 to-emerald-500' },
-                    { name: 'Runway', count: '15', color: 'from-pink-500 to-rose-500' },
-                    { name: 'OOTD', count: '25', color: 'from-purple-500 to-violet-500' }
+                    { name: 'Luxury', count: '12' },
+                    { name: 'Street Style', count: '18' },
+                    { name: 'Sustainable', count: '8' },
+                    { name: 'Runway', count: '15' },
+                    { name: 'OOTD', count: '25' }
                   ].map((category) => (
-                    <Badge key={category.name} className={`bg-gradient-to-r ${category.color} text-white px-4 py-2 text-sm font-bold`}>
+                    <Badge key={category.name} className="bg-black text-white px-4 py-2 text-sm font-bold">
                       {category.name} ({category.count})
                     </Badge>
                   ))}
