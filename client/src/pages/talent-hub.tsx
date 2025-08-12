@@ -550,37 +550,37 @@ export default function TalentHub() {
                   </div>
 
                   {/* Content Section */}
-                  <CardContent className="p-6 space-y-4">
+                  <CardContent className="p-5 space-y-3">
                     {/* Creator Info */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-start gap-3">
                       <img 
                         src={showcase.creator.avatar} 
                         alt={showcase.creator.name}
-                        className="w-12 h-12 rounded-full object-cover border-2 border-gray-100"
+                        className="w-10 h-10 rounded-full object-cover border-2 border-gray-100 flex-shrink-0"
                       />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-semibold text-black truncate">
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h4 className="font-semibold text-black text-sm truncate">
                             {showcase.creator.name}
                           </h4>
                           {showcase.creator.verified && (
-                            <CheckCircle className="h-4 w-4 text-blue-600" />
+                            <CheckCircle className="h-3 w-3 text-blue-600 flex-shrink-0" />
                           )}
-                          <Badge 
-                            variant="outline" 
-                            className={`text-xs ${
-                              showcase.creator.availability === 'Available' 
-                                ? 'border-green-500 text-green-700' 
-                                : 'border-orange-500 text-orange-700'
-                            }`}
-                          >
-                            {showcase.creator.availability}
-                          </Badge>
                         </div>
-                        <div className="text-sm text-gray-600">
+                        <Badge 
+                          variant="outline" 
+                          className={`text-xs w-fit ${
+                            showcase.creator.availability === 'Available' 
+                              ? 'border-green-500 text-green-700' 
+                              : 'border-orange-500 text-orange-700'
+                          }`}
+                        >
+                          {showcase.creator.availability}
+                        </Badge>
+                        <div className="text-xs text-gray-600 truncate">
                           {showcase.creator.specialty} • {showcase.creator.location}
                         </div>
-                        <div className="flex items-center gap-3 text-xs text-gray-500">
+                        <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
                           <span className="flex items-center gap-1">
                             <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                             {showcase.creator.rating}
@@ -592,57 +592,57 @@ export default function TalentHub() {
                     </div>
 
                     {/* Showcase Content */}
-                    <div className="space-y-3">
-                      <h3 className="text-lg font-semibold text-black line-clamp-2">
+                    <div className="space-y-2">
+                      <h3 className="text-base font-semibold text-black line-clamp-2 leading-tight">
                         {showcase.title}
                       </h3>
-                      <p className="text-gray-600 text-sm line-clamp-3">
+                      <p className="text-gray-600 text-sm line-clamp-2 leading-relaxed">
                         {showcase.description}
                       </p>
                     </div>
 
                     {/* Tags */}
-                    <div className="flex flex-wrap gap-2">
-                      {showcase.tags.slice(0, 3).map((tag) => (
-                        <Badge key={tag} variant="outline" className="text-xs border-gray-300 text-gray-600">
+                    <div className="flex flex-wrap gap-1">
+                      {showcase.tags.slice(0, 2).map((tag) => (
+                        <Badge key={tag} variant="outline" className="text-xs border-gray-300 text-gray-600 px-2 py-0.5">
                           #{tag}
                         </Badge>
                       ))}
-                      {showcase.tags.length > 3 && (
-                        <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
-                          +{showcase.tags.length - 3} more
+                      {showcase.tags.length > 2 && (
+                        <Badge variant="outline" className="text-xs border-gray-300 text-gray-600 px-2 py-0.5">
+                          +{showcase.tags.length - 2}
                         </Badge>
                       )}
                     </div>
 
                     {/* Engagement & Actions */}
-                    <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-                      <div className="flex items-center gap-4 text-sm text-gray-500">
-                        <button className="flex items-center gap-1 hover:text-red-500 transition-colors">
-                          <Heart className="h-4 w-4" />
-                          {showcase.likes.toLocaleString()}
-                        </button>
-                        <button className="flex items-center gap-1 hover:text-blue-500 transition-colors">
-                          <MessageCircle className="h-4 w-4" />
-                          Comment
-                        </button>
-                        <button className="flex items-center gap-1 hover:text-green-500 transition-colors">
-                          <Share2 className="h-4 w-4" />
-                          Share
-                        </button>
+                    <div className="space-y-3 pt-2 border-t border-gray-100">
+                      <div className="flex items-center justify-between text-sm text-gray-500">
+                        <div className="flex items-center gap-3">
+                          <button className="flex items-center gap-1 hover:text-red-500 transition-colors">
+                            <Heart className="h-3 w-3" />
+                            <span className="text-xs">{showcase.likes.toLocaleString()}</span>
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-blue-500 transition-colors">
+                            <MessageCircle className="h-3 w-3" />
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-green-500 transition-colors">
+                            <Share2 className="h-3 w-3" />
+                          </button>
+                        </div>
                       </div>
                       <div className="flex items-center gap-2">
                         <Button 
                           variant="outline" 
                           size="sm"
-                          className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                          className="flex-1 text-xs border-gray-300 text-gray-700 hover:border-black hover:text-black h-8"
                         >
                           <Eye className="h-3 w-3 mr-1" />
                           View
                         </Button>
                         <Button 
                           size="sm" 
-                          className="bg-black text-white hover:bg-gray-800"
+                          className="flex-1 text-xs bg-black text-white hover:bg-gray-800 h-8"
                           onClick={() => handleFollowCreator(showcase.creator.id)}
                         >
                           Follow
