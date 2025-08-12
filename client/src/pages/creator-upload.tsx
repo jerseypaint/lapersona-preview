@@ -1090,12 +1090,12 @@ export default function CreatorUpload() {
                 {/* Tool Categories */}
                 <div className="flex flex-wrap justify-center gap-3 mb-8">
                   {[
-                    { name: 'AI Analysis', count: '6', color: 'from-cyan-500 to-blue-500' },
-                    { name: 'Content Creation', count: '8', color: 'from-purple-500 to-pink-500' },
-                    { name: 'Trend Prediction', count: '4', color: 'from-green-500 to-emerald-500' },
-                    { name: 'Monetization', count: '5', color: 'from-yellow-500 to-orange-500' }
+                    { name: 'AI Analysis', count: '6' },
+                    { name: 'Content Creation', count: '8' },
+                    { name: 'Trend Prediction', count: '4' },
+                    { name: 'Monetization', count: '5' }
                   ].map((category) => (
-                    <Badge key={category.name} className={`bg-gradient-to-r ${category.color} text-white px-4 py-2 text-sm font-bold`}>
+                    <Badge key={category.name} className="bg-black text-white px-4 py-2 text-sm font-bold">
                       {category.name} ({category.count})
                     </Badge>
                   ))}
