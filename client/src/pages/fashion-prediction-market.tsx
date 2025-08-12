@@ -93,7 +93,36 @@ export default function FashionPredictionMarket() {
   const [betAmount, setBetAmount] = useState('');
   const [betSide, setBetSide] = useState('yes');
   const [filter, setFilter] = useState('all');
+  const [quickFilter, setQuickFilter] = useState('all');
   const [activeTab, setActiveTab] = useState('market');
+
+  // Filter predictions based on selected filters
+  const filteredPredictions = mockPredictions.filter(prediction => {
+    // Category filter
+    if (filter !== 'all') {
+      const categoryMap = {
+        'aesthetic': 'Aesthetic Trends',
+        'market': 'Market Dynamics',
+        'social': 'Social Trends',
+        'technology': 'Technology'
+      };
+      if (prediction.category !== categoryMap[filter]) return false;
+    }
+    
+    // Quick filter
+    if (quickFilter === 'hot') {
+      return prediction.volume24h > 10000; // High volume indicates "hot"
+    }
+    if (quickFilter === 'ending-soon') {
+      const days = parseInt(prediction.timeLeft.split(' ')[0]);
+      return days <= 60; // Ending within 60 days
+    }
+    if (quickFilter === 'high-volume') {
+      return prediction.totalPool > 200000; // High total pool
+    }
+    
+    return true;
+  });
 
   return (
     <div className="min-h-screen bg-black text-white p-6">
@@ -206,15 +235,30 @@ export default function FashionPredictionMarket() {
                 </SelectContent>
               </Select>
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="border-white text-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className={`border-white text-white ${quickFilter === 'hot' ? 'bg-white text-black' : ''}`}
+                  onClick={() => setQuickFilter(quickFilter === 'hot' ? 'all' : 'hot')}
+                >
                   <TrendingUp className="w-4 h-4 mr-2" />
                   Hot
                 </Button>
-                <Button variant="outline" size="sm" className="border-white text-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className={`border-white text-white ${quickFilter === 'ending-soon' ? 'bg-white text-black' : ''}`}
+                  onClick={() => setQuickFilter(quickFilter === 'ending-soon' ? 'all' : 'ending-soon')}
+                >
                   <Timer className="w-4 h-4 mr-2" />
                   Ending Soon
                 </Button>
-                <Button variant="outline" size="sm" className="border-white text-white">
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className={`border-white text-white ${quickFilter === 'high-volume' ? 'bg-white text-black' : ''}`}
+                  onClick={() => setQuickFilter(quickFilter === 'high-volume' ? 'all' : 'high-volume')}
+                >
                   <Bolt className="w-4 h-4 mr-2" />
                   High Volume
                 </Button>
@@ -223,7 +267,24 @@ export default function FashionPredictionMarket() {
 
             {/* Prediction Cards */}
             <div className="grid gap-6">
-              {mockPredictions.map((prediction) => (
+              {filteredPredictions.length === 0 ? (
+                <Card className="bg-black border-white shadow-sm">
+                  <CardContent className="p-6 text-center">
+                    <p className="text-gray-300 text-lg">No predictions match your current filters</p>
+                    <Button 
+                      variant="outline" 
+                      className="mt-4 border-white text-white"
+                      onClick={() => {
+                        setFilter('all');
+                        setQuickFilter('all');
+                      }}
+                    >
+                      Clear Filters
+                    </Button>
+                  </CardContent>
+                </Card>
+              ) : (
+                filteredPredictions.map((prediction) => (
                 <Card key={prediction.id} className="bg-black border-white shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
@@ -402,7 +463,8 @@ export default function FashionPredictionMarket() {
                     </div>
                   </CardContent>
                 </Card>
-              ))}
+                ))
+              )}
             </div>
           </TabsContent>
 
