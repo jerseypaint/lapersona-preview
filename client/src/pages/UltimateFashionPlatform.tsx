@@ -72,6 +72,14 @@ export default function UltimateFashionPlatform() {
     engagement: 'all',
     location: 'all'
   });
+  const [showShoppableDashboard, setShowShoppableDashboard] = useState(false);
+  const [shoppableFilter, setShoppableFilter] = useState({
+    postType: 'all',
+    priceRange: 'all',
+    engagement: 'all',
+    brand: 'all',
+    dateRange: 'all'
+  });
   const [creatorForm, setCreatorForm] = useState({
     fullName: "",
     email: "",
@@ -205,6 +213,136 @@ export default function UltimateFashionPlatform() {
       topBrands: ['Rare Beauty', 'Coach', 'Puma'],
       recentPosts: 445,
       growthRate: '+2.7%'
+    }
+  ];
+
+  // Shoppable Posts Data
+  const shoppablePosts = [
+    {
+      id: 'post_1',
+      influencer: 'Kim Kardashian',
+      handle: '@kimkardashian',
+      postType: 'instagram',
+      datePosted: '2024-01-12',
+      imageUrl: 'https://picsum.photos/400/600?random=1',
+      caption: 'Obsessed with this new @balenciaga look! 🖤 Shop my exact outfit below',
+      likes: 2847392,
+      comments: 84739,
+      shares: 12847,
+      products: [
+        { name: 'Balenciaga Hourglass Bag', price: 2890, clicks: 8473, conversions: 234 },
+        { name: 'Balenciaga Triple S Sneakers', price: 895, clicks: 6284, conversions: 189 },
+        { name: 'Balenciaga Logo Hoodie', price: 650, clicks: 4738, conversions: 156 }
+      ],
+      totalRevenue: 284750,
+      clickThroughRate: '18.4%',
+      conversionRate: '12.7%',
+      engagementRate: '22.1%'
+    },
+    {
+      id: 'post_2',
+      influencer: 'Kylie Jenner',
+      handle: '@kyliejenner',
+      postType: 'tiktok',
+      datePosted: '2024-01-11',
+      imageUrl: 'https://picsum.photos/400/600?random=2',
+      caption: 'GRWM with my favorite @hermesofficial pieces ✨',
+      likes: 3928475,
+      comments: 129384,
+      shares: 28473,
+      products: [
+        { name: 'Hermès Birkin 25 Swift', price: 12500, clicks: 4738, conversions: 89 },
+        { name: 'Hermès Oran Sandals', price: 760, clicks: 8374, conversions: 312 },
+        { name: 'Hermès Twilly Silk Scarf', price: 395, clicks: 5629, conversions: 234 }
+      ],
+      totalRevenue: 456890,
+      clickThroughRate: '16.2%',
+      conversionRate: '14.2%',
+      engagementRate: '19.8%'
+    },
+    {
+      id: 'post_3',
+      influencer: 'Zendaya',
+      handle: '@zendaya',
+      postType: 'instagram',
+      datePosted: '2024-01-10',
+      imageUrl: 'https://picsum.photos/400/600?random=3',
+      caption: 'Red carpet ready in @valentino ❤️ Feeling absolutely stunning!',
+      likes: 1847392,
+      comments: 73829,
+      shares: 18473,
+      products: [
+        { name: 'Valentino Rockstud Pumps', price: 1095, clicks: 6284, conversions: 178 },
+        { name: 'Valentino Roman Stud Bag', price: 2890, clicks: 3847, conversions: 94 },
+        { name: 'Valentino Silk Gown', price: 4500, clicks: 2847, conversions: 56 }
+      ],
+      totalRevenue: 389470,
+      clickThroughRate: '22.1%',
+      conversionRate: '9.8%',
+      engagementRate: '24.7%'
+    },
+    {
+      id: 'post_4',
+      influencer: 'Emma Stone',
+      handle: '@emmastone',
+      postType: 'instagram',
+      datePosted: '2024-01-09',
+      imageUrl: 'https://picsum.photos/400/600?random=4',
+      caption: 'Casual Sunday vibes with @louisvuitton 💫 Links in bio!',
+      likes: 947392,
+      comments: 34829,
+      shares: 8473,
+      products: [
+        { name: 'Louis Vuitton Neverfull MM', price: 1690, clicks: 4738, conversions: 123 },
+        { name: 'Louis Vuitton Archlight Sneakers', price: 1290, clicks: 3847, conversions: 89 },
+        { name: 'Louis Vuitton Multi Pochette', price: 2240, clicks: 2947, conversions: 67 }
+      ],
+      totalRevenue: 234567,
+      clickThroughRate: '19.7%',
+      conversionRate: '11.3%',
+      engagementRate: '18.4%'
+    },
+    {
+      id: 'post_5',
+      influencer: 'Ariana Grande',
+      handle: '@arianagrande',
+      postType: 'youtube',
+      datePosted: '2024-01-08',
+      imageUrl: 'https://picsum.photos/400/600?random=5',
+      caption: 'Get ready with me using @givenchy beauty and fashion! 🤍',
+      likes: 2384751,
+      comments: 94738,
+      shares: 19847,
+      products: [
+        { name: 'Givenchy Antigona Bag', price: 2490, clicks: 5847, conversions: 145 },
+        { name: 'Givenchy Urban Street Sneakers', price: 595, clicks: 7384, conversions: 289 },
+        { name: 'Givenchy Le Rouge Lipstick', price: 42, clicks: 12847, conversions: 1247 }
+      ],
+      totalRevenue: 298456,
+      clickThroughRate: '15.8%',
+      conversionRate: '13.5%',
+      engagementRate: '17.2%'
+    },
+    {
+      id: 'post_6',
+      influencer: 'Selena Gomez',
+      handle: '@selenagomez',
+      postType: 'instagram',
+      datePosted: '2024-01-07',
+      imageUrl: 'https://picsum.photos/400/600?random=6',
+      caption: 'New @coach campaign shoot! So grateful for this partnership 🤎',
+      likes: 3847392,
+      comments: 184739,
+      shares: 34827,
+      products: [
+        { name: 'Coach Tabby Shoulder Bag', price: 395, clicks: 9847, conversions: 456 },
+        { name: 'Coach Rexy Sweater', price: 295, clicks: 6384, conversions: 234 },
+        { name: 'Coach Citysole Sneakers', price: 225, clicks: 8473, conversions: 389 }
+      ],
+      totalRevenue: 345678,
+      clickThroughRate: '17.3%',
+      conversionRate: '15.1%',
+      engagementRate: '20.4%'
     }
   ];
 
@@ -359,7 +497,12 @@ export default function UltimateFashionPlatform() {
               </Button>
               <Button 
                 className={`${shoppableMode ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'} hover:bg-gray-800 rounded-full px-6`}
-                onClick={() => setShoppableMode(!shoppableMode)}
+                onClick={() => {
+                  setShoppableMode(!shoppableMode);
+                  if (!shoppableMode) {
+                    setShowShoppableDashboard(true);
+                  }
+                }}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
                 Shoppable Posts
@@ -707,6 +850,314 @@ export default function UltimateFashionPlatform() {
                         <div className={`text-xs ${brand.trend === 'up' ? 'text-green-600' : 'text-gray-600'}`}>
                           {brand.trend === 'up' ? '↗ Trending' : '→ Stable'}
                         </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Advanced Shoppable Posts Dashboard - Shows when Shoppable Mode is active */}
+      {shoppableMode && (
+        <div className="bg-white py-12 border-t border-black">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Dashboard Header */}
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h3 className="text-3xl font-bold text-black mb-2 flex items-center gap-3">
+                  <ShoppingBag className="h-8 w-8 text-black" />
+                  Shoppable Posts Intelligence Hub
+                </h3>
+                <p className="text-gray-600">Advanced analytics and performance tracking for shoppable content</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <Badge className="bg-black text-white px-4 py-2 rounded-full">
+                  1,247 Active Posts
+                </Badge>
+                <Button className="bg-black text-white rounded-lg px-6 py-2">
+                  <Download className="w-4 h-4 mr-2" />
+                  Export Report
+                </Button>
+              </div>
+            </div>
+
+            {/* Shoppable Posts Filter Controls */}
+            <div className="bg-gray-50 p-6 rounded-lg mb-8">
+              <div className="grid grid-cols-5 gap-4">
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Post Type</Label>
+                  <Select value={shoppableFilter.postType} onValueChange={(value) => setShoppableFilter({...shoppableFilter, postType: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Types" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Types</SelectItem>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="twitter">Twitter</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Price Range</Label>
+                  <Select value={shoppableFilter.priceRange} onValueChange={(value) => setShoppableFilter({...shoppableFilter, priceRange: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Prices" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Prices</SelectItem>
+                      <SelectItem value="0-100">Under $100</SelectItem>
+                      <SelectItem value="100-500">$100-$500</SelectItem>
+                      <SelectItem value="500-1000">$500-$1K</SelectItem>
+                      <SelectItem value="1000+">$1K+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Engagement</Label>
+                  <Select value={shoppableFilter.engagement} onValueChange={(value) => setShoppableFilter({...shoppableFilter, engagement: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Engagement" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Engagement</SelectItem>
+                      <SelectItem value="high">High (20%+)</SelectItem>
+                      <SelectItem value="medium">Medium (10-20%)</SelectItem>
+                      <SelectItem value="low">Low (0-10%)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Brand</Label>
+                  <Select value={shoppableFilter.brand} onValueChange={(value) => setShoppableFilter({...shoppableFilter, brand: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Brands" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Brands</SelectItem>
+                      <SelectItem value="balenciaga">Balenciaga</SelectItem>
+                      <SelectItem value="hermes">Hermès</SelectItem>
+                      <SelectItem value="louisvuitton">Louis Vuitton</SelectItem>
+                      <SelectItem value="chanel">Chanel</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Date Range</Label>
+                  <Select value={shoppableFilter.dateRange} onValueChange={(value) => setShoppableFilter({...shoppableFilter, dateRange: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Time" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Time</SelectItem>
+                      <SelectItem value="today">Today</SelectItem>
+                      <SelectItem value="week">This Week</SelectItem>
+                      <SelectItem value="month">This Month</SelectItem>
+                      <SelectItem value="quarter">This Quarter</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </div>
+
+            {/* Key Metrics Overview */}
+            <div className="grid grid-cols-4 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <DollarSign className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+18.7%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">$2.4M</h4>
+                <p className="text-gray-600 text-sm">Total Shoppable Revenue</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Eye className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+14.2%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">847K</h4>
+                <p className="text-gray-600 text-sm">Total Product Clicks</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <TrendingUp className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+9.3%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">13.8%</h4>
+                <p className="text-gray-600 text-sm">Avg Conversion Rate</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Heart className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+21.5%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">18.9%</h4>
+                <p className="text-gray-600 text-sm">Avg Engagement Rate</p>
+              </div>
+            </div>
+
+            {/* Top Performing Shoppable Posts Grid */}
+            <div className="mb-8">
+              <h4 className="text-xl font-bold text-black mb-6">Top Performing Shoppable Posts</h4>
+              <div className="grid grid-cols-3 gap-6">
+                {shoppablePosts.map((post, index) => (
+                  <div key={post.id} className="bg-white rounded-lg border border-black overflow-hidden">
+                    {/* Post Image */}
+                    <div className="relative h-64 bg-gray-200">
+                      <img 
+                        src={post.imageUrl}
+                        alt={`${post.influencer} post`}
+                        className="w-full h-full object-cover"
+                      />
+                      
+                      {/* Platform Badge */}
+                      <div className="absolute top-3 left-3">
+                        <Badge className="bg-black text-white px-2 py-1 text-xs rounded">
+                          {post.postType.toUpperCase()}
+                        </Badge>
+                      </div>
+                      
+                      {/* Revenue Badge */}
+                      <div className="absolute top-3 right-3">
+                        <Badge className="bg-white border border-black text-black px-2 py-1 text-xs rounded font-bold">
+                          ${(post.totalRevenue / 1000).toFixed(0)}K
+                        </Badge>
+                      </div>
+                      
+                      {/* Engagement Overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 bg-black/80 text-white p-3">
+                        <div className="flex items-center justify-between text-xs">
+                          <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-1">
+                              <Heart className="w-3 h-3" />
+                              <span>{(post.likes / 1000).toFixed(0)}K</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <MessageCircle className="w-3 h-3" />
+                              <span>{(post.comments / 1000).toFixed(0)}K</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Share className="w-3 h-3" />
+                              <span>{(post.shares / 1000).toFixed(0)}K</span>
+                            </div>
+                          </div>
+                          <Badge className="bg-white text-black px-2 py-1 text-xs">
+                            {post.engagementRate}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Post Content */}
+                    <div className="p-4">
+                      {/* Influencer Info */}
+                      <div className="flex items-center mb-3">
+                        <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center mr-3">
+                          <span className="text-white font-bold text-xs">
+                            {post.influencer.split(' ').map(n => n[0]).join('')}
+                          </span>
+                        </div>
+                        <div>
+                          <div className="text-sm font-medium text-black">{post.influencer}</div>
+                          <div className="text-xs text-gray-500">{post.handle}</div>
+                        </div>
+                      </div>
+                      
+                      {/* Caption */}
+                      <p className="text-sm text-gray-700 mb-3 line-clamp-2">{post.caption}</p>
+                      
+                      {/* Performance Metrics */}
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Click-Through Rate</span>
+                          <span className="font-bold text-black">{post.clickThroughRate}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Conversion Rate</span>
+                          <span className="font-bold text-black">{post.conversionRate}</span>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Products Featured</span>
+                          <span className="font-bold text-black">{post.products.length} items</span>
+                        </div>
+                      </div>
+                      
+                      {/* Action Buttons */}
+                      <div className="flex items-center gap-2 mt-4">
+                        <Button className="bg-black text-white rounded px-3 py-1 text-xs flex-1">
+                          View Details
+                        </Button>
+                        <Button className="bg-white text-black border border-black rounded px-3 py-1 text-xs">
+                          <Share className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Platform Performance Comparison */}
+            <div className="grid grid-cols-2 gap-8">
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Platform Performance</h4>
+                <div className="space-y-4">
+                  {[
+                    { platform: 'Instagram', posts: 847, revenue: '$1.2M', engagement: '18.7%', ctr: '14.2%' },
+                    { platform: 'TikTok', posts: 623, revenue: '$689K', engagement: '24.1%', ctr: '19.8%' },
+                    { platform: 'YouTube', posts: 334, revenue: '$467K', engagement: '16.3%', ctr: '11.7%' },
+                    { platform: 'Twitter', posts: 189, revenue: '$234K', engagement: '12.4%', ctr: '8.9%' }
+                  ].map((platform, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">{platform.platform}</div>
+                        <div className="text-sm text-gray-600">{platform.posts} posts</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-black">{platform.revenue}</div>
+                        <div className="text-xs text-gray-600">{platform.engagement} engagement</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Top Product Categories</h4>
+                <div className="space-y-4">
+                  {[
+                    { category: 'Luxury Bags', revenue: '$847K', posts: 234, avgPrice: '$2,890' },
+                    { category: 'Designer Shoes', revenue: '$623K', posts: 189, avgPrice: '$1,245' },
+                    { category: 'Fashion Apparel', revenue: '$456K', posts: 334, avgPrice: '$780' },
+                    { category: 'Beauty Products', revenue: '$289K', posts: 445, avgPrice: '$156' }
+                  ].map((category, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">{category.category}</div>
+                        <div className="text-sm text-gray-600">{category.posts} posts</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-black">{category.revenue}</div>
+                        <div className="text-xs text-gray-600">{category.avgPrice} avg</div>
                       </div>
                     </div>
                   ))}
