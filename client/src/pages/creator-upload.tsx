@@ -725,24 +725,24 @@ export default function CreatorUpload() {
   );
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-black">
       {/* Ultra Header with Profile Integration */}
-      <div className="border-b border-white/10 bg-black/95 backdrop-blur-sm sticky top-0 z-40">
+      <div className="border-b border-black bg-white sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6">
               {/* Profile Integration */}
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-0.5">
-                  <div className="w-full h-full rounded-full bg-black flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">U</span>
+                <div className="w-12 h-12 rounded-full border border-black p-0.5">
+                  <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+                    <span className="text-black font-bold text-lg">U</span>
                   </div>
                 </div>
                 <div>
-                  <h1 className="text-2xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent">
+                  <h1 className="text-2xl font-bold text-black">
                     Ultra Creator Studio
                   </h1>
-                  <p className="text-purple-300 text-sm">@fashioncreator • 45.2K followers</p>
+                  <p className="text-gray-600 text-sm">@fashioncreator • 45.2K followers</p>
                 </div>
               </div>
               
@@ -761,8 +761,8 @@ export default function CreatorUpload() {
                     onClick={() => setActiveTab(tab)}
                     className={`transition-all duration-200 ${
                       activeTab === tab 
-                        ? 'bg-white text-black shadow-lg' 
-                        : 'text-white hover:bg-white/10 hover:text-purple-300'
+                        ? 'bg-black text-white shadow-lg' 
+                        : 'text-black hover:bg-gray-100 hover:text-gray-600'
                     }`}
                   >
                     <Icon className="h-4 w-4 mr-2" />
@@ -775,7 +775,7 @@ export default function CreatorUpload() {
             <div className="flex items-center gap-3">
               <Button
                 onClick={() => setShowCreateModal(true)}
-                className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 shadow-lg"
+                className="bg-black text-white hover:bg-gray-800 shadow-lg"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Create Fashion Content
@@ -783,7 +783,7 @@ export default function CreatorUpload() {
               
               <Button
                 variant="outline"
-                className="border-white/20 text-white hover:bg-white/10"
+                className="border-black text-black hover:bg-gray-100"
               >
                 <Settings className="h-4 w-4" />
               </Button>
@@ -799,33 +799,31 @@ export default function CreatorUpload() {
           <div>
             {/* Studio Sub-tabs */}
             <Tabs defaultValue="upload" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-4 bg-gray-900">
-                <TabsTrigger value="upload" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Upload</TabsTrigger>
-                <TabsTrigger value="trending" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Trending</TabsTrigger>
-                <TabsTrigger value="templates" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">Templates</TabsTrigger>
-                <TabsTrigger value="tools" className="data-[state=active]:bg-black text-white data-[state=active]:text-white">AI Tools</TabsTrigger>
+              <TabsList className="grid w-full grid-cols-4 bg-gray-100">
+                <TabsTrigger value="upload" className="data-[state=active]:bg-white text-black data-[state=active]:text-black border data-[state=active]:border-black">Upload</TabsTrigger>
+                <TabsTrigger value="trending" className="data-[state=active]:bg-white text-black data-[state=active]:text-black border data-[state=active]:border-black">Trending</TabsTrigger>
+                <TabsTrigger value="templates" className="data-[state=active]:bg-white text-black data-[state=active]:text-black border data-[state=active]:border-black">Templates</TabsTrigger>
+                <TabsTrigger value="tools" className="data-[state=active]:bg-white text-black data-[state=active]:text-black border data-[state=active]:border-black">AI Tools</TabsTrigger>
               </TabsList>
 
               <TabsContent value="upload" className="space-y-6">
                 {/* Collage-Style Stats Dashboard */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
                   {[
-                    { icon: Eye, label: 'Views', value: '2.4M', change: '+12%', gradient: 'from-blue-500 to-cyan-500' },
-                    { icon: Heart, label: 'Likes', value: '186K', change: '+8%', gradient: 'from-pink-500 to-rose-500' },
-                    { icon: Users, label: 'Followers', value: '45.2K', change: '+15%', gradient: 'from-green-500 to-emerald-500' },
-                    { icon: DollarSign, label: 'Revenue', value: '$8,247', change: '+34%', gradient: 'from-yellow-500 to-orange-500' },
-                    { icon: TrendingUp, label: 'Engagement', value: '12.7%', change: '+5%', gradient: 'from-purple-500 to-violet-500' },
-                    { icon: Crown, label: 'Creator Rank', value: '#47', change: '+23', gradient: 'from-orange-500 to-red-500' }
-                  ].map(({ icon: Icon, label, value, change, gradient }) => (
-                    <Card key={label} className={`bg-gradient-to-br ${gradient} p-0.5 transform hover:scale-105 transition-all duration-200`}>
-                      <div className="bg-black rounded-lg p-4 h-full">
-                        <div className="flex items-center justify-between mb-2">
-                          <Icon className="h-5 w-5 text-white" />
-                          <span className="text-green-400 text-xs font-bold">{change}</span>
-                        </div>
-                        <div className="text-xl font-bold text-white">{value}</div>
-                        <div className="text-xs text-gray-300 font-medium">{label}</div>
+                    { icon: Eye, label: 'Views', value: '2.4M', change: '+12%' },
+                    { icon: Heart, label: 'Likes', value: '186K', change: '+8%' },
+                    { icon: Users, label: 'Followers', value: '45.2K', change: '+15%' },
+                    { icon: DollarSign, label: 'Revenue', value: '$8,247', change: '+34%' },
+                    { icon: TrendingUp, label: 'Engagement', value: '12.7%', change: '+5%' },
+                    { icon: Crown, label: 'Creator Rank', value: '#47', change: '+23' }
+                  ].map(({ icon: Icon, label, value, change }) => (
+                    <Card key={label} className="bg-white border border-black p-4 h-full transform hover:scale-105 transition-all duration-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <Icon className="h-5 w-5 text-black" />
+                        <span className="text-green-600 text-xs font-bold">{change}</span>
                       </div>
+                      <div className="text-xl font-bold text-black">{value}</div>
+                      <div className="text-xs text-gray-600 font-medium">{label}</div>
                     </Card>
                   ))}
                 </div>
@@ -850,7 +848,7 @@ export default function CreatorUpload() {
                             className="hidden"
                           />
                           <div className="mb-6">
-                            <Upload className="h-20 w-20 text-purple-500 mx-auto mb-4" />
+                            <Upload className="h-20 w-20 text-black mx-auto mb-4" />
                             <h3 className="text-2xl font-bold text-black mb-3">Upload Fashion Content</h3>
                             <p className="text-gray-600 text-lg mb-6">
                               Drop your fashion photos, videos, or content here
@@ -860,22 +858,22 @@ export default function CreatorUpload() {
                           <div className="space-y-4">
                             <Button 
                               onClick={() => fileInputRef.current?.click()}
-                              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 px-8 py-3 text-lg"
+                              className="bg-black text-white hover:bg-gray-800 px-8 py-3 text-lg"
                             >
                               <Upload className="h-5 w-5 mr-3" />
                               Choose Fashion Files
                             </Button>
                             
                             <div className="grid grid-cols-3 gap-3 mt-6">
-                              <Button variant="outline" className="border-purple-400 text-purple-600 hover:bg-purple-50">
+                              <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                                 <Video className="h-4 w-4 mr-2" />
                                 Video
                               </Button>
-                              <Button variant="outline" className="border-pink-400 text-pink-600 hover:bg-pink-50">
+                              <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                                 <ImageIcon className="h-4 w-4 mr-2" />
                                 Photos
                               </Button>
-                              <Button variant="outline" className="border-cyan-400 text-cyan-600 hover:bg-cyan-50">
+                              <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                                 <Sparkles className="h-4 w-4 mr-2" />
                                 AI Create
                               </Button>
@@ -889,53 +887,53 @@ export default function CreatorUpload() {
                   {/* Side Panel - Spans 4 columns */}
                   <div className="lg:col-span-4 space-y-4">
                     {/* AI Features Card */}
-                    <Card className="bg-gradient-to-br from-cyan-500 to-blue-500 p-0.5">
-                      <div className="bg-black rounded-lg p-6">
+                    <Card className="bg-white border border-black">
+                      <div className="p-6">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="p-2 bg-cyan-500/20 rounded-lg">
-                            <Brain className="h-6 w-6 text-cyan-400" />
+                          <div className="p-2 bg-black rounded-lg">
+                            <Brain className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="text-lg font-bold text-white">AI Fashion Analysis</h3>
-                            <p className="text-cyan-300 text-sm">Instant fashion insights</p>
+                            <h3 className="text-lg font-bold text-black">AI Fashion Analysis</h3>
+                            <p className="text-gray-600 text-sm">Instant fashion insights</p>
                           </div>
                         </div>
                         <div className="space-y-3">
                           <div className="flex justify-between items-center">
-                            <span className="text-white text-sm">Fashion Score</span>
-                            <span className="text-cyan-400 font-bold">94/100</span>
+                            <span className="text-black text-sm">Fashion Score</span>
+                            <span className="text-black font-bold">94/100</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-white text-sm">Trend Rating</span>
-                            <span className="text-pink-400 font-bold">89/100</span>
+                            <span className="text-black text-sm">Trend Rating</span>
+                            <span className="text-black font-bold">89/100</span>
                           </div>
                           <div className="flex justify-between items-center">
-                            <span className="text-white text-sm">Monetization</span>
-                            <span className="text-green-400 font-bold">ULTRA</span>
+                            <span className="text-black text-sm">Monetization</span>
+                            <span className="text-black font-bold">ULTRA</span>
                           </div>
                         </div>
                       </div>
                     </Card>
 
                     {/* Recent Fashion Content */}
-                    <Card className="bg-gradient-to-br from-gray-900/90 to-gray-800/90 border-white/10">
+                    <Card className="bg-white border border-black">
                       <CardContent className="p-6">
-                        <h3 className="text-white font-bold mb-4 flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-purple-400" />
+                        <h3 className="text-black font-bold mb-4 flex items-center gap-2">
+                          <Clock className="h-4 w-4 text-black" />
                           Recent Fashion Content
                         </h3>
                         <div className="space-y-3">
                           {contentFeed.slice(0, 3).map((content) => (
-                            <div key={content.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
+                            <div key={content.id} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-100 transition-colors">
                               <div 
-                                className="w-12 h-12 rounded-lg bg-cover bg-center border border-white/20"
+                                className="w-12 h-12 rounded-lg bg-cover bg-center border border-black"
                                 style={{ backgroundImage: `url(${content.thumbnail})` }}
                               ></div>
                               <div className="flex-1">
-                                <div className="text-white text-sm font-medium truncate">{content.title}</div>
-                                <div className="text-purple-300 text-xs">{content.views} views • {content.timeAgo}</div>
+                                <div className="text-black text-sm font-medium truncate">{content.title}</div>
+                                <div className="text-gray-600 text-xs">{content.views} views • {content.timeAgo}</div>
                               </div>
-                              <Badge className="bg-purple-600/20 text-purple-300 border-purple-500/30">
+                              <Badge className="bg-white border border-black text-black">
                                 {content.fashionScore}
                               </Badge>
                             </div>
@@ -945,26 +943,26 @@ export default function CreatorUpload() {
                     </Card>
 
                     {/* Quick Actions */}
-                    <Card className="bg-gradient-to-br from-orange-500 to-yellow-500 p-0.5">
-                      <div className="bg-black rounded-lg p-6">
-                        <h3 className="text-white font-bold mb-4 flex items-center gap-2">
-                          <Lightning className="h-4 w-4 text-orange-400" />
+                    <Card className="bg-white border border-black">
+                      <div className="p-6">
+                        <h3 className="text-black font-bold mb-4 flex items-center gap-2">
+                          <Lightning className="h-4 w-4 text-black" />
                           Quick Actions
                         </h3>
                         <div className="grid grid-cols-2 gap-2">
-                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                          <Button size="sm" className="bg-white text-black border border-black hover:bg-gray-100">
                             <Camera className="h-4 w-4 mr-2" />
                             Live
                           </Button>
-                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                          <Button size="sm" className="bg-white text-black border border-black hover:bg-gray-100">
                             <Mic className="h-4 w-4 mr-2" />
                             Record
                           </Button>
-                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                          <Button size="sm" className="bg-white text-black border border-black hover:bg-gray-100">
                             <Sparkles className="h-4 w-4 mr-2" />
                             AI Edit
                           </Button>
-                          <Button size="sm" className="bg-black/50 text-white border border-white/20 hover:bg-white/10">
+                          <Button size="sm" className="bg-white text-black border border-black hover:bg-gray-100">
                             <Crown className="h-4 w-4 mr-2" />
                             Premium
                           </Button>
