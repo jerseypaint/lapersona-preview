@@ -12,7 +12,15 @@ import {
   Play, Camera, Video, Palette, Wand2, Crown, Target, Globe,
   User, Settings, Bell, Plus, Grid, List, ChevronRight,
   ArrowUp, ArrowDown, Zap, Gift, Building, Briefcase,
-  GraduationCap, Handshake, Radio, CheckCircle, ExternalLink
+  GraduationCap, Handshake, Radio, CheckCircle, ExternalLink,
+  Download, Upload, Send, Code, Layers, Scissors, Shirt,
+  Monitor, Smartphone, Tablet, Mic, Headphones, Image,
+  FileText, BarChart3, PieChart, LineChart, DollarSign,
+  ShoppingBag, Package, Truck, Store, CreditCard, Wallet,
+  Lock, Shield, Verified, AlertCircle, Info, HelpCircle,
+  ThumbsUp, ThumbsDown, Flag, MoreHorizontal, X, Check,
+  Refresh, Archive, Trash2, Edit, Copy, Link, QrCode,
+  Facebook, Twitter, Instagram, Youtube, Linkedin, Mail
 } from 'lucide-react';
 
 interface TalentProfile {
@@ -29,6 +37,29 @@ interface TalentProfile {
   completedProjects: number;
   hourlyRate: number;
   availability: 'Available' | 'Busy' | 'Booked';
+  skills: string[];
+  portfolio: {
+    totalProjects: number;
+    featuredWorks: number;
+    collaborations: number;
+    awards: number;
+  };
+  socialMedia: {
+    instagram?: string;
+    twitter?: string;
+    linkedin?: string;
+    website?: string;
+  };
+  earnings: {
+    totalEarned: number;
+    thisMonth: number;
+    averageProject: number;
+  };
+  responseTime: string;
+  languages: string[];
+  certifications: string[];
+  workingHours: string;
+  timezone: string;
 }
 
 interface TalentShowcase {
@@ -44,6 +75,14 @@ interface TalentShowcase {
   timeAgo: string;
   featured: boolean;
   type: 'design' | 'tutorial' | 'collaboration' | 'challenge' | 'live';
+  duration?: string;
+  difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
+  tools: string[];
+  price?: number;
+  collaborators: TalentProfile[];
+  downloadCount?: number;
+  isFree: boolean;
+  format: 'Video' | 'Article' | 'Template' | 'Course' | 'Live Session';
 }
 
 interface Challenge {
@@ -73,7 +112,7 @@ interface Mentor {
   successStories: number;
 }
 
-// Mock data with professional fashion industry focus
+// Enhanced mock data with comprehensive professional profiles
 const mockTalentProfiles: TalentProfile[] = [
   {
     id: '1',
@@ -88,7 +127,29 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Elite',
     completedProjects: 89,
     hourlyRate: 150,
-    availability: 'Available'
+    availability: 'Available',
+    skills: ['Haute Couture', 'Pattern Making', 'Textile Design', 'CAD Design', 'Trend Forecasting'],
+    portfolio: {
+      totalProjects: 89,
+      featuredWorks: 12,
+      collaborations: 23,
+      awards: 8
+    },
+    socialMedia: {
+      instagram: '@isabelladesigns',
+      website: 'isabelladesigns.com',
+      linkedin: 'isabella-chen-fashion'
+    },
+    earnings: {
+      totalEarned: 245000,
+      thisMonth: 18500,
+      averageProject: 2750
+    },
+    responseTime: '< 2 hours',
+    languages: ['English', 'Mandarin', 'French'],
+    certifications: ['Parsons Fashion Design Certificate', 'Sustainable Design Certification'],
+    workingHours: '9 AM - 6 PM EST',
+    timezone: 'EST'
   },
   {
     id: '2',
@@ -103,7 +164,29 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Established',
     completedProjects: 156,
     hourlyRate: 120,
-    availability: 'Busy'
+    availability: 'Busy',
+    skills: ['Fashion Photography', 'Studio Lighting', 'Post-Production', 'Campaign Shoots', 'Editorial'],
+    portfolio: {
+      totalProjects: 156,
+      featuredWorks: 18,
+      collaborations: 45,
+      awards: 6
+    },
+    socialMedia: {
+      instagram: '@marcusstyles',
+      website: 'marcusrodriguezphoto.com',
+      twitter: '@marcusphoto'
+    },
+    earnings: {
+      totalEarned: 189000,
+      thisMonth: 22000,
+      averageProject: 1200
+    },
+    responseTime: '< 4 hours',
+    languages: ['English', 'Spanish'],
+    certifications: ['Adobe Certified Expert', 'Professional Photographers Association'],
+    workingHours: '10 AM - 8 PM PST',
+    timezone: 'PST'
   },
   {
     id: '3',
@@ -118,7 +201,29 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Elite',
     completedProjects: 203,
     hourlyRate: 180,
-    availability: 'Available'
+    availability: 'Available',
+    skills: ['Pattern Making', 'Technical Drawing', 'Grading', 'Draping', 'Fit Analysis'],
+    portfolio: {
+      totalProjects: 203,
+      featuredWorks: 25,
+      collaborations: 67,
+      awards: 12
+    },
+    socialMedia: {
+      instagram: '@sophielaurent',
+      website: 'laurentpatterns.com',
+      linkedin: 'sophie-laurent-patterns'
+    },
+    earnings: {
+      totalEarned: 324000,
+      thisMonth: 28500,
+      averageProject: 1600
+    },
+    responseTime: '< 3 hours',
+    languages: ['French', 'English', 'Italian'],
+    certifications: ['Master Pattern Maker Certificate', 'European Fashion Institute'],
+    workingHours: '9 AM - 6 PM CET',
+    timezone: 'CET'
   },
   {
     id: '4',
@@ -133,7 +238,28 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Rising',
     completedProjects: 45,
     hourlyRate: 85,
-    availability: 'Available'
+    availability: 'Available',
+    skills: ['Streetwear Design', 'Graphics', 'Brand Identity', 'Urban Fashion', 'Youth Culture'],
+    portfolio: {
+      totalProjects: 45,
+      featuredWorks: 8,
+      collaborations: 18,
+      awards: 3
+    },
+    socialMedia: {
+      instagram: '@davidkimfashion',
+      website: 'davidkim.design'
+    },
+    earnings: {
+      totalEarned: 89000,
+      thisMonth: 12400,
+      averageProject: 1980
+    },
+    responseTime: '< 8 hours',
+    languages: ['Korean', 'English'],
+    certifications: ['Streetwear Design Specialist'],
+    workingHours: '10 AM - 7 PM KST',
+    timezone: 'KST'
   },
   {
     id: '5',
@@ -148,7 +274,29 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Established',
     completedProjects: 167,
     hourlyRate: 135,
-    availability: 'Available'
+    availability: 'Available',
+    skills: ['Celebrity Styling', 'Editorial Shoots', 'Wardrobe Consulting', 'Personal Shopping', 'Trend Analysis'],
+    portfolio: {
+      totalProjects: 167,
+      featuredWorks: 22,
+      collaborations: 56,
+      awards: 9
+    },
+    socialMedia: {
+      instagram: '@emmastyles',
+      website: 'emmathompsonstyles.co.uk',
+      linkedin: 'emma-thompson-stylist'
+    },
+    earnings: {
+      totalEarned: 267000,
+      thisMonth: 21800,
+      averageProject: 1600
+    },
+    responseTime: '< 4 hours',
+    languages: ['English', 'French'],
+    certifications: ['British Fashion Council Stylist Certificate', 'Personal Styling Institute'],
+    workingHours: '8 AM - 6 PM GMT',
+    timezone: 'GMT'
   },
   {
     id: '6',
@@ -163,7 +311,29 @@ const mockTalentProfiles: TalentProfile[] = [
     level: 'Elite',
     completedProjects: 78,
     hourlyRate: 165,
-    availability: 'Busy'
+    availability: 'Busy',
+    skills: ['Sustainable Design', 'Zero Waste Fashion', 'Eco Materials', 'Circular Fashion', 'Ethical Production'],
+    portfolio: {
+      totalProjects: 78,
+      featuredWorks: 15,
+      collaborations: 34,
+      awards: 11
+    },
+    socialMedia: {
+      instagram: '@arianakamura',
+      website: 'sustainable-aria.com',
+      twitter: '@ariasustainable'
+    },
+    earnings: {
+      totalEarned: 198000,
+      thisMonth: 19200,
+      averageProject: 2540
+    },
+    responseTime: '< 5 hours',
+    languages: ['Japanese', 'English'],
+    certifications: ['Sustainable Fashion Certificate', 'Zero Waste Fashion Expert'],
+    workingHours: '9 AM - 5 PM JST',
+    timezone: 'JST'
   }
 ];
 
@@ -306,6 +476,13 @@ export default function TalentHub() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [sortBy, setSortBy] = useState('trending');
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500]);
+  const [experienceLevel, setExperienceLevel] = useState('all');
+  const [availabilityFilter, setAvailabilityFilter] = useState('all');
+  const [ratingFilter, setRatingFilter] = useState(0);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
+  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const { toast } = useToast();
 
   const handleFollowCreator = (creatorId: string) => {
@@ -381,30 +558,42 @@ export default function TalentHub() {
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <div className="flex items-center justify-between">
-            <TabsList className="grid w-auto grid-cols-4 bg-gray-50 p-1">
+            <TabsList className="grid w-auto grid-cols-6 bg-gray-50 p-1">
               <TabsTrigger 
                 value="discover" 
-                className="px-6 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
               >
                 Discover Talent
               </TabsTrigger>
               <TabsTrigger 
                 value="challenges" 
-                className="px-6 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
               >
                 Challenges
               </TabsTrigger>
               <TabsTrigger 
                 value="mentorship" 
-                className="px-6 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
               >
                 Mentorship
               </TabsTrigger>
               <TabsTrigger 
                 value="network" 
-                className="px-6 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
               >
                 Network
+              </TabsTrigger>
+              <TabsTrigger 
+                value="portfolio" 
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+              >
+                Portfolio Manager
+              </TabsTrigger>
+              <TabsTrigger 
+                value="analytics" 
+                className="px-4 py-3 data-[state=active]:bg-black data-[state=active]:text-white"
+              >
+                Analytics Hub
               </TabsTrigger>
             </TabsList>
 
@@ -955,6 +1144,449 @@ export default function TalentHub() {
                   </CardContent>
                 </Card>
               ))}
+            </div>
+          </TabsContent>
+
+          {/* Portfolio Manager Tab */}
+          <TabsContent value="portfolio" className="space-y-8">
+            <div className="grid lg:grid-cols-3 gap-8">
+              {/* Portfolio Overview */}
+              <div className="lg:col-span-2 space-y-6">
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-black">Portfolio Overview</CardTitle>
+                        <CardDescription>Manage your creative showcase and professional presence</CardDescription>
+                      </div>
+                      <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Project
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    {/* Portfolio Stats */}
+                    <div className="grid grid-cols-4 gap-4">
+                      <div className="text-center p-4 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">23</div>
+                        <div className="text-sm text-gray-600">Projects</div>
+                      </div>
+                      <div className="text-center p-4 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">156K</div>
+                        <div className="text-sm text-gray-600">Views</div>
+                      </div>
+                      <div className="text-center p-4 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">2.3K</div>
+                        <div className="text-sm text-gray-600">Likes</div>
+                      </div>
+                      <div className="text-center p-4 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">89%</div>
+                        <div className="text-sm text-gray-600">Engagement</div>
+                      </div>
+                    </div>
+
+                    {/* Recent Projects */}
+                    <div className="space-y-4">
+                      <h3 className="font-semibold text-black">Recent Projects</h3>
+                      <div className="space-y-3">
+                        {[
+                          {
+                            title: "Sustainable Luxury Collection",
+                            type: "Fashion Design",
+                            status: "Published",
+                            views: "12.5K",
+                            likes: "456",
+                            date: "2 days ago"
+                          },
+                          {
+                            title: "Editorial Campaign Photography",
+                            type: "Photography",
+                            status: "Draft",
+                            views: "0",
+                            likes: "0",
+                            date: "5 days ago"
+                          },
+                          {
+                            title: "Pattern Innovation Workshop",
+                            type: "Tutorial",
+                            status: "Published",
+                            views: "8.9K",
+                            likes: "234",
+                            date: "1 week ago"
+                          }
+                        ].map((project, index) => (
+                          <div key={index} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-black transition-colors">
+                            <div className="flex items-center gap-4">
+                              <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                                <Image className="h-5 w-5 text-gray-600" />
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-black">{project.title}</h4>
+                                <div className="flex items-center gap-2 text-sm text-gray-600">
+                                  <Badge variant="outline" className="text-xs border-gray-300">
+                                    {project.type}
+                                  </Badge>
+                                  <span>•</span>
+                                  <span>{project.date}</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                              <div className="text-center">
+                                <div className="text-sm font-medium text-black">{project.views}</div>
+                                <div className="text-xs text-gray-500">views</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-sm font-medium text-black">{project.likes}</div>
+                                <div className="text-xs text-gray-500">likes</div>
+                              </div>
+                              <Badge 
+                                variant={project.status === 'Published' ? 'default' : 'outline'}
+                                className={project.status === 'Published' ? 'bg-green-100 text-green-800' : 'border-gray-300'}
+                              >
+                                {project.status}
+                              </Badge>
+                              <Button variant="outline" size="sm" className="border-gray-300">
+                                <Edit className="h-4 w-4" />
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Content Calendar */}
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black">Content Calendar</CardTitle>
+                    <CardDescription>Plan and schedule your creative content</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-7 gap-2 mb-4">
+                      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+                        <div key={day} className="text-center text-sm font-medium text-gray-600 p-2">
+                          {day}
+                        </div>
+                      ))}
+                      {Array.from({ length: 35 }, (_, i) => (
+                        <div key={i} className="aspect-square border border-gray-200 rounded p-1 hover:border-black transition-colors cursor-pointer">
+                          <div className="text-xs text-gray-600">{((i % 30) + 1)}</div>
+                          {i % 7 === 2 && (
+                            <div className="w-2 h-2 bg-black rounded-full mt-1"></div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Sidebar */}
+              <div className="space-y-6">
+                {/* Quick Actions */}
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Quick Actions</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Upload className="h-4 w-4 mr-2" />
+                      Upload New Project
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Video className="h-4 w-4 mr-2" />
+                      Create Tutorial
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Users className="h-4 w-4 mr-2" />
+                      Start Collaboration
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Send className="h-4 w-4 mr-2" />
+                      Share Portfolio
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Collaboration Requests */}
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Collaboration Requests</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {[
+                      { name: "Sarah Miller", project: "Sustainable Campaign", avatar: "/api/placeholder/40/40" },
+                      { name: "Creative Studio", project: "Fashion Week Prep", avatar: "/api/placeholder/40/40" }
+                    ].map((request, index) => (
+                      <div key={index} className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+                        <img src={request.avatar} alt={request.name} className="w-8 h-8 rounded-full" />
+                        <div className="flex-1">
+                          <div className="font-medium text-black text-sm">{request.name}</div>
+                          <div className="text-xs text-gray-600">{request.project}</div>
+                        </div>
+                        <div className="flex gap-1">
+                          <Button size="sm" variant="outline" className="px-2 py-1 border-gray-300">
+                            <X className="h-3 w-3" />
+                          </Button>
+                          <Button size="sm" className="px-2 py-1 bg-black text-white">
+                            <Check className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                {/* Performance Insights */}
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">This Month</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Profile Views</span>
+                        <span className="font-medium text-black">+23%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full" style={{ width: '73%' }}></div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">Project Engagement</span>
+                        <span className="font-medium text-black">+15%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full" style={{ width: '65%' }}></div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-600">New Followers</span>
+                        <span className="font-medium text-black">+45%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full" style={{ width: '85%' }}></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          {/* Analytics Hub Tab */}
+          <TabsContent value="analytics" className="space-y-8">
+            <div className="grid lg:grid-cols-4 gap-6">
+              {/* Key Metrics */}
+              <div className="lg:col-span-4">
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black">Analytics Overview</CardTitle>
+                    <CardDescription>Comprehensive insights into your fashion talent performance</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid md:grid-cols-4 gap-6">
+                      <div className="text-center space-y-2 p-6 bg-gray-50 rounded-lg">
+                        <Eye className="h-8 w-8 text-black mx-auto" />
+                        <div className="text-3xl font-bold text-black">234.5K</div>
+                        <div className="text-sm text-gray-600">Total Views</div>
+                        <div className="text-xs text-green-600 font-medium">↗ +12.3%</div>
+                      </div>
+                      <div className="text-center space-y-2 p-6 bg-gray-50 rounded-lg">
+                        <Heart className="h-8 w-8 text-black mx-auto" />
+                        <div className="text-3xl font-bold text-black">18.9K</div>
+                        <div className="text-sm text-gray-600">Total Likes</div>
+                        <div className="text-xs text-green-600 font-medium">↗ +8.7%</div>
+                      </div>
+                      <div className="text-center space-y-2 p-6 bg-gray-50 rounded-lg">
+                        <Users className="h-8 w-8 text-black mx-auto" />
+                        <div className="text-3xl font-bold text-black">5.2K</div>
+                        <div className="text-sm text-gray-600">Followers</div>
+                        <div className="text-xs text-green-600 font-medium">↗ +15.2%</div>
+                      </div>
+                      <div className="text-center space-y-2 p-6 bg-gray-50 rounded-lg">
+                        <DollarSign className="h-8 w-8 text-black mx-auto" />
+                        <div className="text-3xl font-bold text-black">$12.4K</div>
+                        <div className="text-sm text-gray-600">Earnings</div>
+                        <div className="text-xs text-green-600 font-medium">↗ +24.1%</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Performance Charts */}
+              <div className="lg:col-span-3 space-y-6">
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black">Engagement Trends</CardTitle>
+                    <CardDescription>Weekly engagement metrics over the past 3 months</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-80 flex items-end justify-between gap-2 px-4">
+                      {Array.from({ length: 12 }, (_, i) => (
+                        <div key={i} className="flex flex-col items-center gap-2">
+                          <div 
+                            className="w-6 bg-black rounded-t"
+                            style={{ height: `${Math.random() * 200 + 50}px` }}
+                          ></div>
+                          <div className="text-xs text-gray-600">W{i + 1}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <Card className="border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Top Performing Content</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {[
+                        { title: "Sustainable Fashion Tutorial", views: "45.2K", engagement: "92%" },
+                        { title: "Pattern Making Masterclass", views: "38.1K", engagement: "89%" },
+                        { title: "Designer Collaboration", views: "31.7K", engagement: "85%" }
+                      ].map((content, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                          <div>
+                            <div className="font-medium text-black text-sm">{content.title}</div>
+                            <div className="text-xs text-gray-600">{content.views} views</div>
+                          </div>
+                          <Badge className="bg-black text-white">{content.engagement}</Badge>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-gray-200">
+                    <CardHeader>
+                      <CardTitle className="text-black">Audience Demographics</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-600">Fashion Enthusiasts</span>
+                          <span className="font-medium text-black">45%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{ width: '45%' }}></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-600">Designers</span>
+                          <span className="font-medium text-black">28%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{ width: '28%' }}></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-600">Brands</span>
+                          <span className="font-medium text-black">18%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{ width: '18%' }}></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-600">Students</span>
+                          <span className="font-medium text-black">9%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{ width: '9%' }}></div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+
+              {/* Analytics Sidebar */}
+              <div className="space-y-6">
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Revenue Breakdown</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    {[
+                      { source: "Project Commissions", amount: "$8,200", percentage: "66%" },
+                      { source: "Mentorship Sessions", amount: "$2,800", percentage: "23%" },
+                      { source: "Content Licensing", amount: "$1,400", percentage: "11%" }
+                    ].map((revenue, index) => (
+                      <div key={index} className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-600">{revenue.source}</span>
+                          <span className="font-medium text-black">{revenue.amount}</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className="bg-black h-2 rounded-full" 
+                            style={{ width: revenue.percentage }}
+                          ></div>
+                        </div>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Growth Insights</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+                      <TrendingUp className="h-5 w-5 text-green-600" />
+                      <div>
+                        <div className="font-medium text-black text-sm">Peak Hours</div>
+                        <div className="text-xs text-gray-600">2-4 PM & 7-9 PM</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+                      <Calendar className="h-5 w-5 text-blue-600" />
+                      <div>
+                        <div className="font-medium text-black text-sm">Best Days</div>
+                        <div className="text-xs text-gray-600">Tuesday & Thursday</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
+                      <Target className="h-5 w-5 text-purple-600" />
+                      <div>
+                        <div className="font-medium text-black text-sm">Top Content</div>
+                        <div className="text-xs text-gray-600">Tutorials & Collaborations</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-gray-200">
+                  <CardHeader>
+                    <CardTitle className="text-black text-lg">Export Data</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Download className="h-4 w-4 mr-2" />
+                      Download Report
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Custom Analytics
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-gray-300 hover:border-black">
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Insights
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
