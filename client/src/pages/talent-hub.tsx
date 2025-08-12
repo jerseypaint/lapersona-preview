@@ -19,7 +19,7 @@ import {
   ShoppingBag, Package, Truck, Store, CreditCard, Wallet,
   Lock, Shield, Verified, AlertCircle, Info, HelpCircle,
   ThumbsUp, ThumbsDown, Flag, MoreHorizontal, X, Check,
-  Refresh, Archive, Trash2, Edit, Copy, Link, QrCode,
+  RefreshCw, Archive, Trash2, Edit, Copy, Link, QrCode,
   Facebook, Twitter, Instagram, Youtube, Linkedin, Mail
 } from 'lucide-react';
 
@@ -350,7 +350,13 @@ const mockShowcases: TalentShowcase[] = [
     views: 8900,
     timeAgo: '2 hours ago',
     featured: true,
-    type: 'design'
+    type: 'design',
+    difficulty: 'Expert',
+    tools: ['Sustainable Materials', 'Pattern Making', 'Adobe Illustrator'],
+    collaborators: [],
+    isFree: false,
+    format: 'Article',
+    price: 150
   },
   {
     id: '2',
@@ -364,35 +370,130 @@ const mockShowcases: TalentShowcase[] = [
     views: 5400,
     timeAgo: '4 hours ago',
     featured: false,
-    type: 'tutorial'
+    type: 'tutorial',
+    difficulty: 'Advanced',
+    tools: ['DSLR Camera', 'Studio Lighting', 'Lightroom'],
+    collaborators: [],
+    isFree: true,
+    format: 'Video'
   },
   {
     id: '3',
     creator: mockTalentProfiles[2],
     title: 'Geometric Pattern Workshop',
     description: 'Creating contemporary patterns inspired by architectural forms.',
-    category: 'Pattern Design',
+    category: 'Pattern Making',
     images: ['/api/placeholder/400/600', '/api/placeholder/400/600', '/api/placeholder/400/600'],
     tags: ['patterns', 'geometry', 'architecture', 'contemporary'],
     likes: 567,
     views: 3200,
     timeAgo: '6 hours ago',
     featured: false,
-    type: 'tutorial'
+    type: 'tutorial',
+    difficulty: 'Intermediate',
+    tools: ['Pattern Paper', 'CAD Software', 'Drafting Tools'],
+    collaborators: [],
+    isFree: false,
+    format: 'Course',
+    price: 79
   },
   {
     id: '4',
     creator: mockTalentProfiles[3],
     title: 'Seeking Collaborators: Urban Streetwear Line',
     description: 'Looking for graphic designers and textile artists for new collection.',
-    category: 'Collaboration',
+    category: 'Streetwear Design',
     images: ['/api/placeholder/400/600'],
     tags: ['collaboration', 'streetwear', 'urban', 'graphics'],
     likes: 234,
     views: 1800,
     timeAgo: '8 hours ago',
     featured: false,
-    type: 'collaboration'
+    type: 'collaboration',
+    difficulty: 'Intermediate',
+    tools: ['Graphic Design', 'Screen Printing', 'Textile Selection'],
+    collaborators: [mockTalentProfiles[0]],
+    isFree: true,
+    format: 'Article'
+  },
+  {
+    id: '5',
+    creator: mockTalentProfiles[4],
+    title: 'Celebrity Styling Portfolio Review',
+    description: 'Professional styling techniques for high-profile clients and red carpet events.',
+    category: 'Styling',
+    images: ['/api/placeholder/400/600', '/api/placeholder/400/600'],
+    tags: ['styling', 'celebrity', 'red-carpet', 'portfolio'],
+    likes: 1456,
+    views: 9200,
+    timeAgo: '1 day ago',
+    featured: true,
+    type: 'design',
+    difficulty: 'Expert',
+    tools: ['Wardrobe Planning', 'Color Theory', 'Brand Partnerships'],
+    collaborators: [],
+    isFree: false,
+    format: 'Article',
+    price: 200
+  },
+  {
+    id: '6',
+    creator: mockTalentProfiles[5],
+    title: 'Zero Waste Fashion Design Challenge',
+    description: 'Innovative approaches to creating fashion with minimal environmental impact.',
+    category: 'Sustainable Fashion',
+    images: ['/api/placeholder/400/600'],
+    tags: ['zero-waste', 'sustainable', 'innovation', 'environment'],
+    likes: 892,
+    views: 4700,
+    timeAgo: '2 days ago',
+    featured: false,
+    type: 'challenge',
+    difficulty: 'Advanced',
+    tools: ['Sustainable Materials', 'Zero Waste Techniques', 'Lifecycle Analysis'],
+    collaborators: [],
+    isFree: true,
+    format: 'Live Session'
+  },
+  {
+    id: '7',
+    creator: mockTalentProfiles[0],
+    title: 'Haute Couture Techniques Masterclass',
+    description: 'Traditional French couture methods and modern applications.',
+    category: 'Haute Couture',
+    images: ['/api/placeholder/400/600', '/api/placeholder/400/600'],
+    tags: ['couture', 'french', 'traditional', 'luxury'],
+    likes: 634,
+    views: 3800,
+    timeAgo: '3 days ago',
+    featured: false,
+    type: 'tutorial',
+    difficulty: 'Expert',
+    tools: ['Hand Sewing', 'Couture Techniques', 'Luxury Fabrics'],
+    collaborators: [],
+    isFree: false,
+    format: 'Course',
+    price: 250
+  },
+  {
+    id: '8',
+    creator: mockTalentProfiles[1],
+    title: 'Fashion Trend Forecasting 2025',
+    description: 'Data-driven insights into upcoming fashion trends and consumer behavior.',
+    category: 'Trend Forecasting',
+    images: ['/api/placeholder/400/600'],
+    tags: ['trends', 'forecasting', 'data', 'consumer-behavior'],
+    likes: 723,
+    views: 5100,
+    timeAgo: '4 days ago',
+    featured: false,
+    type: 'design',
+    difficulty: 'Advanced',
+    tools: ['Market Research', 'Trend Analysis', 'Consumer Insights'],
+    collaborators: [],
+    isFree: false,
+    format: 'Article',
+    price: 120
   }
 ];
 
@@ -632,9 +733,23 @@ export default function TalentHub() {
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="all">All Categories</SelectItem>
-                        <SelectItem value="Sustainable Fashion">Sustainable Fashion</SelectItem>
+                        <SelectItem value="Fashion Design">Fashion Design</SelectItem>
                         <SelectItem value="Photography">Photography</SelectItem>
-                        <SelectItem value="Pattern Design">Pattern Design</SelectItem>
+                        <SelectItem value="Pattern Making">Pattern Making</SelectItem>
+                        <SelectItem value="Styling">Fashion Styling</SelectItem>
+                        <SelectItem value="Sustainable Fashion">Sustainable Fashion</SelectItem>
+                        <SelectItem value="Streetwear Design">Streetwear Design</SelectItem>
+                        <SelectItem value="Haute Couture">Haute Couture</SelectItem>
+                        <SelectItem value="Textile Design">Textile Design</SelectItem>
+                        <SelectItem value="Fashion Illustration">Fashion Illustration</SelectItem>
+                        <SelectItem value="Brand Strategy">Brand Strategy</SelectItem>
+                        <SelectItem value="Fashion Marketing">Fashion Marketing</SelectItem>
+                        <SelectItem value="Trend Forecasting">Trend Forecasting</SelectItem>
+                        <SelectItem value="Fashion Tech">Fashion Tech</SelectItem>
+                        <SelectItem value="Creative Direction">Creative Direction</SelectItem>
+                        <SelectItem value="Fashion Writing">Fashion Writing</SelectItem>
+                        <SelectItem value="Model Casting">Model Casting</SelectItem>
+                        <SelectItem value="Fashion Consulting">Fashion Consulting</SelectItem>
                         <SelectItem value="Collaboration">Collaboration</SelectItem>
                       </SelectContent>
                     </Select>
