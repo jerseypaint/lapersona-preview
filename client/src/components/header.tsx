@@ -67,12 +67,11 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Virtual Closet", path: "/virtual-closet" },
       { name: "3D Studio", path: "/3d-fashion-studio" },
       { name: "Blockchain Auth", path: "/blockchain-auth" },
-      { name: "Live Shows", path: "/live-fashion-shows" },
+      { name: "Fashion Authority LIVE", path: "/fashion-authority-live" },
       { name: "Cultural Trends", path: "/cultural-trends" },
       { name: "AI Lab", path: "/fashion-ai-lab" },
       { name: "Metaverse", path: "/metaverse-fashion" },
       { name: "Social Impact", path: "/social-impact-fashion" },
-      { name: "Fashion Authority", path: "/fashion-authority" },
     ],
     "Social": [
       { name: "Social Feed", path: "/social-feed" },

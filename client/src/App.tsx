@@ -27,7 +27,7 @@ const ThreeDFashionStudio = lazy(() => import("@/pages/3d-fashion-studio"));
 const BlockchainAuth = lazy(() => import("@/pages/blockchain-auth"));
 const LiveFashionShows = lazy(() => import("@/pages/live-fashion-shows"));
 const CulturalTrends = lazy(() => import("@/pages/cultural-trends"));
-
+const FashionAuthorityLive = lazy(() => import("@/pages/fashion-authority-live"));
 
 const SocialImpactFashion = lazy(() => import("@/pages/social-impact-fashion"));
 import FashionAuthority from "@/pages/fashion-authority-fixed";
@@ -166,12 +166,13 @@ function Router() {
           <Route path="/social-fashion-challenges" component={SocialFashionChallenges} />
           <Route path="/3d-fashion-studio" component={ThreeDFashionStudio} />
           <Route path="/blockchain-auth" component={BlockchainAuth} />
-          <Route path="/live-fashion-shows" component={LiveFashionShows} />
+          <Route path="/fashion-authority-live" component={FashionAuthorityLive} />
+          <Route path="/live-fashion-shows" component={FashionAuthorityLive} />
+          <Route path="/fashion-authority" component={FashionAuthorityLive} />
           <Route path="/cultural-trends" component={CulturalTrends} />
 
 
           <Route path="/social-impact-fashion" component={SocialImpactFashion} />
-          <Route path="/fashion-authority" component={FashionAuthority} />
           <Route path="/group-buying" component={GroupBuying} />
           <Route path="/fashion-investment-tracker" component={FashionInvestmentTracker} />
           <Route path="/weather-styling" component={WeatherStyling} />
