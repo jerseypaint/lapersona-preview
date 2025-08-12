@@ -1068,7 +1068,7 @@ export default function TalentHub() {
                         <img 
                           src={profile.avatar} 
                           alt={profile.name}
-                          className="w-20 h-20 rounded-full object-cover border-3 border-gray-100"
+                          className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
                         />
                         <div className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-2 border-white ${
                           profile.availability === 'Available' ? 'bg-green-500' :
@@ -1322,7 +1322,7 @@ export default function TalentHub() {
                       { name: "Creative Studio", project: "Fashion Week Prep", avatar: "/api/placeholder/40/40" }
                     ].map((request, index) => (
                       <div key={index} className="flex items-center gap-3 p-3 border border-gray-200 rounded-lg">
-                        <img src={request.avatar} alt={request.name} className="w-8 h-8 rounded-full" />
+                        <img src={request.avatar} alt={request.name} className="w-8 h-8 rounded-full object-cover border border-gray-200" />
                         <div className="flex-1">
                           <div className="font-medium text-black text-sm">{request.name}</div>
                           <div className="text-xs text-gray-600">{request.project}</div>
