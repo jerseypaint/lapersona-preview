@@ -1098,55 +1098,78 @@ export default function Header({ onSearch }: HeaderProps) {
                         <div className="border border-gray-200 p-6">
                           <h4 className="font-medium text-black mb-4">Connect Your Wallets</h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Button className="w-full bg-orange-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#F6851B">
-                                  <path d="M22.56 0L13.67 6.55l1.64-3.91L22.56 0z" fill="#E2761B"/>
-                                  <path d="M1.44 0l8.8 6.63-1.55-4L1.44 0zM19.22 17.38l-2.38 3.64 5.08 1.4 1.46-4.92-4.16-.12zM.68 17.5l1.46 4.92 5.08-1.4-2.38-3.64L.68 17.5z" fill="#E4761B"/>
-                                  <path d="M6.9 10.51l-1.38 2.09 5.04.22-.17-5.42-3.49 3.11zM17.1 10.51l-3.57-3.19-.11 5.5 5.04-.22-1.36-2.09zM7.22 21.02l3.04-1.49L7.58 17.5l-2.36 3.52zM13.74 19.53l3.04 1.49L14.42 17.5l-2.68 2.03z" fill="#F6851B"/>
-                                  <path d="M16.78 21.02l-3.04-1.49.24 2.01-.03.85 2.83-1.37zM7.22 21.02l2.83 1.37-.02-.85.24-2.01-3.05 1.49z" fill="#C0AD9E"/>
-                                  <path d="M10.13 15.63l-2.52-.74.78-3.58 1.74 4.32zM13.87 15.63l1.74-4.32.79 3.58-2.53.74z" fill="#161616"/>
-                                  <path d="M7.22 21.02l.37-3.64-2.75.08 2.38 3.56zM16.41 17.38l.37 3.64 2.38-3.56-2.75-.08z" fill="#763D16"/>
+                            <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                              <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
+                                <svg className="w-6 h-6" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
+                                  <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="238.3,206.8 211.8,247.4 268.5,263 284.8,207.7"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="33.9,207.7 50.1,263 106.8,247.4 80.3,206.8"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="103.6,138.2 87.8,162.1 144.1,164.6 142.1,104.1"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="215,138.2 175.9,103.4 174.6,164.6 230.8,162.1"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
+                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
+                                  <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="211.8,247.4 177.9,230.9 180.6,253 180.3,262.3"/>
+                                  <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 138.3,262.3 138.1,253 140.6,230.9"/>
+                                  <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="138.8,193.5 110.6,185.2 130.5,176.1"/>
+                                  <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="179.7,193.5 188,176.1 208,185.2"/>
+                                  <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 111.6,206.8 80.3,207.7"/>
+                                  <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="207,206.8 211.8,247.4 238.3,207.7"/>
+                                  <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="230.8,162.1 174.6,164.6 179.8,193.5 188.1,176.1 208.1,185.2"/>
+                                  <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="110.6,185.2 130.6,176.1 138.8,193.5 144.1,164.6 87.8,162.1"/>
+                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="87.8,162.1 111.4,208.1 110.6,185.2"/>
+                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="208.1,185.2 207.1,208.1 230.8,162.1"/>
+                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="144.1,164.6 138.8,193.5 145.4,227.6 146.9,182.7"/>
+                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="174.6,164.6 171.9,182.6 173.1,227.6 179.8,193.5"/>
                                 </svg>
                               </div>
                               <div className="text-left">
-                                <div className="font-medium">MetaMask</div>
-                                <div className="text-xs opacity-80">Most popular wallet</div>
+                                <div className="font-semibold text-lg">MetaMask</div>
+                                <div className="text-sm opacity-90">Most popular wallet</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-blue-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#0052FF">
-                                  <path d="M12 24C5.373 24 0 18.627 0 12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12zm5.343-12.5a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/>
+                            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                              <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
+                                <svg className="w-7 h-7" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                                  <circle cx="512" cy="512" r="512" fill="#0052FF"/>
+                                  <path d="M512 692c-99.4 0-180-80.6-180-180s80.6-180 180-180 180 80.6 180 180-80.6 180-180 180zm0-300c-66.2 0-120 53.8-120 120s53.8 120 120 120 120-53.8 120-120-53.8-120-120-120z" fill="white"/>
+                                  <path d="M512 612c-55.2 0-100-44.8-100-100s44.8-100 100-100 100 44.8 100 100-44.8 100-100 100z" fill="#0052FF"/>
                                 </svg>
                               </div>
                               <div className="text-left">
-                                <div className="font-medium">Coinbase Wallet</div>
-                                <div className="text-xs opacity-80">Easy for beginners</div>
+                                <div className="font-semibold text-lg">Coinbase Wallet</div>
+                                <div className="text-sm opacity-90">Easy for beginners</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-purple-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#3B99FC">
-                                  <path d="M5.15 6.85A6.5 6.5 0 0118.85 6.85L17.44 8.26A4.5 4.5 0 006.56 8.26L5.15 6.85zM2.73 4.42L1.32 3.01A10.5 10.5 0 0122.68 3.01L21.27 4.42A8.5 8.5 0 002.73 4.42zM12 12L7.76 16.24L6.35 14.83L12 9.17L17.65 14.83L16.24 16.24L12 12z"/>
+                            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                              <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
+                                <svg className="w-7 h-7" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                                  <rect width="400" height="400" fill="#3B99FC" rx="80"/>
+                                  <path d="M102.7 145.7c49.9-48.8 130.8-48.8 180.7 0l6 5.9c2.5 2.4 2.5 6.3 0 8.7l-20.5 20c-1.2 1.2-3.2 1.2-4.4 0l-8.2-8c-34.8-34-91.1-34-125.9 0l-8.8 8.6c-1.2 1.2-3.2 1.2-4.4 0l-20.5-20c-2.5-2.4-2.5-6.3 0-8.7l7.5-7.3zm223.1 41.3l18.3 17.9c2.5 2.4 2.5 6.3 0 8.7L271.2 284c-2.5 2.4-6.4 2.4-8.8 0l-52.7-51.5c-.6-.6-1.6-.6-2.2 0l-52.7 51.5c-2.5 2.4-6.4 2.4-8.8 0L72.9 213.6c-2.5-2.4-2.5-6.3 0-8.7l18.3-17.9c2.5-2.4 6.4-2.4 8.8 0l52.7 51.5c.6.6 1.6.6 2.2 0l52.7-51.5c2.5-2.4 6.4-2.4 8.8 0l52.7 51.5c.6.6 1.6.6 2.2 0l52.7-51.5c2.4-2.4 6.3-2.4 8.8 0z" fill="white"/>
                                 </svg>
                               </div>
                               <div className="text-left">
-                                <div className="font-medium">WalletConnect</div>
-                                <div className="text-xs opacity-80">Mobile wallets</div>
+                                <div className="font-semibold text-lg">WalletConnect</div>
+                                <div className="text-sm opacity-90">Mobile wallets</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-teal-600 text-white py-4 justify-start">
-                              <div className="w-8 h-8 bg-white rounded mr-3 flex items-center justify-center">
-                                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#0500FF">
-                                  <path d="M12 0L3 6v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V6l-9-6z"/>
-                                  <path d="M12 2.5l6 4v4.5c0 3.6-2.4 7.2-6 8.5-3.6-1.3-6-4.9-6-8.5V6.5l6-4z" fill="white"/>
-                                  <path d="M12 4.5l4 2.7v3.8c0 2.4-1.6 4.8-4 5.7-2.4-.9-4-3.3-4-5.7V7.2l4-2.7z" fill="#0500FF"/>
+                            <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                              <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
+                                <svg className="w-7 h-7" viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg">
+                                  <rect width="336" height="336" fill="url(#gradient)" rx="60"/>
+                                  <defs>
+                                    <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="1">
+                                      <stop offset="0%" stopColor="#0500FF"/>
+                                      <stop offset="100%" stopColor="#0099FF"/>
+                                    </linearGradient>
+                                  </defs>
+                                  <path d="M168 50L68 110v60c0 62.5 43.2 121 100 135 56.8-14 100-72.5 100-135v-60L168 50z" fill="white"/>
+                                  <path d="M168 80l-60 36v45c0 40.5 27 78.5 60 87.5 33-9 60-47 60-87.5v-45l-60-36z" fill="url(#gradient)"/>
                                 </svg>
                               </div>
                               <div className="text-left">
-                                <div className="font-medium">Trust Wallet</div>
-                                <div className="text-xs opacity-80">Mobile first</div>
+                                <div className="font-semibold text-lg">Trust Wallet</div>
+                                <div className="text-sm opacity-90">Mobile first</div>
                               </div>
                             </Button>
                           </div>
@@ -1158,14 +1181,28 @@ export default function Header({ onSearch }: HeaderProps) {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-10 h-10 bg-white rounded flex items-center justify-center">
-                                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="#F6851B">
-                                    <path d="M22.56 0L13.67 6.55l1.64-3.91L22.56 0z" fill="#E2761B"/>
-                                    <path d="M1.44 0l8.8 6.63-1.55-4L1.44 0zM19.22 17.38l-2.38 3.64 5.08 1.4 1.46-4.92-4.16-.12zM.68 17.5l1.46 4.92 5.08-1.4-2.38-3.64L.68 17.5z" fill="#E4761B"/>
-                                    <path d="M6.9 10.51l-1.38 2.09 5.04.22-.17-5.42-3.49 3.11zM17.1 10.51l-3.57-3.19-.11 5.5 5.04-.22-1.36-2.09zM7.22 21.02l3.04-1.49L7.58 17.5l-2.36 3.52zM13.74 19.53l3.04 1.49L14.42 17.5l-2.68 2.03z" fill="#F6851B"/>
-                                    <path d="M16.78 21.02l-3.04-1.49.24 2.01-.03.85 2.83-1.37zM7.22 21.02l2.83 1.37-.02-.85.24-2.01-3.05 1.49z" fill="#C0AD9E"/>
-                                    <path d="M10.13 15.63l-2.52-.74.78-3.58 1.74 4.32zM13.87 15.63l1.74-4.32.79 3.58-2.53.74z" fill="#161616"/>
-                                    <path d="M7.22 21.02l.37-3.64-2.75.08 2.38 3.56zM16.41 17.38l.37 3.64 2.38-3.56-2.75-.08z" fill="#763D16"/>
+                                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
+                                  <svg className="w-8 h-8" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
+                                    <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="238.3,206.8 211.8,247.4 268.5,263 284.8,207.7"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="33.9,207.7 50.1,263 106.8,247.4 80.3,206.8"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="103.6,138.2 87.8,162.1 144.1,164.6 142.1,104.1"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="215,138.2 175.9,103.4 174.6,164.6 230.8,162.1"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
+                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
+                                    <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="211.8,247.4 177.9,230.9 180.6,253 180.3,262.3"/>
+                                    <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 138.3,262.3 138.1,253 140.6,230.9"/>
+                                    <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="138.8,193.5 110.6,185.2 130.5,176.1"/>
+                                    <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="179.7,193.5 188,176.1 208,185.2"/>
+                                    <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 111.6,206.8 80.3,207.7"/>
+                                    <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="207,206.8 211.8,247.4 238.3,207.7"/>
+                                    <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="230.8,162.1 174.6,164.6 179.8,193.5 188.1,176.1 208.1,185.2"/>
+                                    <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="110.6,185.2 130.6,176.1 138.8,193.5 144.1,164.6 87.8,162.1"/>
+                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="87.8,162.1 111.4,208.1 110.6,185.2"/>
+                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="208.1,185.2 207.1,208.1 230.8,162.1"/>
+                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="144.1,164.6 138.8,193.5 145.4,227.6 146.9,182.7"/>
+                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="174.6,164.6 171.9,182.6 173.1,227.6 179.8,193.5"/>
                                   </svg>
                                 </div>
                                 <div>
@@ -1180,9 +1217,11 @@ export default function Header({ onSearch }: HeaderProps) {
                             </div>
                             <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-10 h-10 bg-white rounded flex items-center justify-center">
-                                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="#0052FF">
-                                    <path d="M12 24C5.373 24 0 18.627 0 12S5.373 0 12 0s12 5.373 12 12-5.373 12-12 12zm5.343-12.5a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/>
+                                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
+                                  <svg className="w-8 h-8" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="512" cy="512" r="512" fill="#0052FF"/>
+                                    <path d="M512 692c-99.4 0-180-80.6-180-180s80.6-180 180-180 180 80.6 180 180-80.6 180-180 180zm0-300c-66.2 0-120 53.8-120 120s53.8 120 120 120 120-53.8 120-120-53.8-120-120-120z" fill="white"/>
+                                    <path d="M512 612c-55.2 0-100-44.8-100-100s44.8-100 100-100 100 44.8 100 100-44.8 100-100 100z" fill="#0052FF"/>
                                   </svg>
                                 </div>
                                 <div>
