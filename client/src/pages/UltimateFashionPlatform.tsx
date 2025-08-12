@@ -58,11 +58,20 @@ export default function UltimateFashionPlatform() {
   const [isScanning, setIsScanning] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [priceRange, setPriceRange] = useState("all");
-  const [influencerMode, setInfluencerMode] = useState(true);
+  const [influencerMode, setInfluencerMode] = useState(false);
   const [shoppableMode, setShoppableMode] = useState(true);
   const [showCreatorModal, setShowCreatorModal] = useState(false);
   const [showEarningsModal, setShowEarningsModal] = useState(false);
   const [selectedOutfit, setSelectedOutfit] = useState<CelebrityOutfit | null>(null);
+  const [showInfluencerDashboard, setShowInfluencerDashboard] = useState(false);
+  const [selectedInfluencer, setSelectedInfluencer] = useState<string>('all');
+  const [influencerFilter, setInfluencerFilter] = useState({
+    tier: 'all',
+    category: 'all',
+    followers: 'all',
+    engagement: 'all',
+    location: 'all'
+  });
   const [creatorForm, setCreatorForm] = useState({
     fullName: "",
     email: "",
@@ -92,6 +101,112 @@ export default function UltimateFashionPlatform() {
     accuracyRate: 99.97,
     globalCoverage: 847
   });
+
+  // Top Influencer Data
+  const topInfluencers = [
+    {
+      id: 'kimkardashian',
+      name: 'Kim Kardashian',
+      handle: '@kimkardashian',
+      followers: '364M',
+      engagement: '18.4%',
+      tier: 'mega',
+      category: 'fashion',
+      location: 'Los Angeles',
+      monthlyEarnings: '$847K',
+      totalSales: '$12.8M',
+      avgPrice: '$1,247',
+      conversionRate: '12.7%',
+      topBrands: ['SKIMS', 'Balenciaga', 'Bottega Veneta'],
+      recentPosts: 847,
+      growthRate: '+2.4%'
+    },
+    {
+      id: 'kyliejenner',
+      name: 'Kylie Jenner',
+      handle: '@kyliejenner',
+      followers: '399M',
+      engagement: '16.2%',
+      tier: 'mega',
+      category: 'beauty',
+      location: 'Los Angeles',
+      monthlyEarnings: '$592K',
+      totalSales: '$9.4M',
+      avgPrice: '$894',
+      conversionRate: '14.2%',
+      topBrands: ['Kylie Cosmetics', 'Hermès', 'Jacquemus'],
+      recentPosts: 623,
+      growthRate: '+1.8%'
+    },
+    {
+      id: 'zendaya',
+      name: 'Zendaya',
+      handle: '@zendaya',
+      followers: '184M',
+      engagement: '22.1%',
+      tier: 'mega',
+      category: 'fashion',
+      location: 'New York',
+      monthlyEarnings: '$789K',
+      totalSales: '$8.9M',
+      avgPrice: '$2,147',
+      conversionRate: '9.8%',
+      topBrands: ['Valentino', 'Louis Vuitton', 'Versace'],
+      recentPosts: 234,
+      growthRate: '+5.2%'
+    },
+    {
+      id: 'emmastone',
+      name: 'Emma Stone',
+      handle: '@emmastone',
+      followers: '89M',
+      engagement: '19.7%',
+      tier: 'macro',
+      category: 'lifestyle',
+      location: 'New York',
+      monthlyEarnings: '$347K',
+      totalSales: '$4.2M',
+      avgPrice: '$1,567',
+      conversionRate: '11.3%',
+      topBrands: ['Louis Vuitton', 'Chanel', 'Gucci'],
+      recentPosts: 156,
+      growthRate: '+3.1%'
+    },
+    {
+      id: 'arianagrande',
+      name: 'Ariana Grande',
+      handle: '@arianagrande',
+      followers: '378M',
+      engagement: '15.8%',
+      tier: 'mega',
+      category: 'beauty',
+      location: 'Los Angeles',
+      monthlyEarnings: '$456K',
+      totalSales: '$6.7M',
+      avgPrice: '$743',
+      conversionRate: '13.5%',
+      topBrands: ['r.e.m. beauty', 'Givenchy', 'Thom Browne'],
+      recentPosts: 389,
+      growthRate: '+1.2%'
+    },
+    {
+      id: 'selenagomez',
+      name: 'Selena Gomez',
+      handle: '@selenagomez',
+      followers: '426M',
+      engagement: '17.3%',
+      tier: 'mega',
+      category: 'beauty',
+      location: 'Los Angeles',
+      monthlyEarnings: '$623K',
+      totalSales: '$7.8M',
+      avgPrice: '$567',
+      conversionRate: '15.1%',
+      topBrands: ['Rare Beauty', 'Coach', 'Puma'],
+      recentPosts: 445,
+      growthRate: '+2.7%'
+    }
+  ];
 
   // Stylepicks categories
   const categories = [
@@ -232,7 +347,12 @@ export default function UltimateFashionPlatform() {
             <div className="flex items-center space-x-4">
               <Button 
                 className={`${influencerMode ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'} hover:bg-gray-800 rounded-full px-6`}
-                onClick={() => setInfluencerMode(!influencerMode)}
+                onClick={() => {
+                  setInfluencerMode(!influencerMode);
+                  if (!influencerMode) {
+                    setShowInfluencerDashboard(true);
+                  }
+                }}
               >
                 <Users className="w-4 h-4 mr-2" />
                 Influencer Mode
@@ -306,7 +426,296 @@ export default function UltimateFashionPlatform() {
         </div>
       </div>
 
+      {/* Advanced Influencer Dashboard - Shows when Influencer Mode is active */}
+      {influencerMode && (
+        <div className="bg-white py-12 border-t border-black">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Dashboard Header */}
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h3 className="text-3xl font-bold text-black mb-2 flex items-center gap-3">
+                  <Users className="h-8 w-8 text-black" />
+                  Influencer Intelligence Dashboard
+                </h3>
+                <p className="text-gray-600">Advanced analytics and insights on top-performing influencers</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <Badge className="bg-black text-white px-4 py-2 rounded-full">
+                  2,847 Active Influencers
+                </Badge>
+                <Button className="bg-black text-white rounded-lg px-6 py-2">
+                  <BarChart3 className="w-4 h-4 mr-2" />
+                  Export Data
+                </Button>
+              </div>
+            </div>
 
+            {/* Influencer Filter Controls */}
+            <div className="bg-gray-50 p-6 rounded-lg mb-8">
+              <div className="grid grid-cols-5 gap-4">
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Influencer Tier</Label>
+                  <Select value={influencerFilter.tier} onValueChange={(value) => setInfluencerFilter({...influencerFilter, tier: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Tiers" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Tiers</SelectItem>
+                      <SelectItem value="mega">Mega (10M+)</SelectItem>
+                      <SelectItem value="macro">Macro (1M-10M)</SelectItem>
+                      <SelectItem value="mid">Mid (100K-1M)</SelectItem>
+                      <SelectItem value="micro">Micro (10K-100K)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Category</Label>
+                  <Select value={influencerFilter.category} onValueChange={(value) => setInfluencerFilter({...influencerFilter, category: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Categories" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Categories</SelectItem>
+                      <SelectItem value="fashion">Fashion</SelectItem>
+                      <SelectItem value="beauty">Beauty</SelectItem>
+                      <SelectItem value="lifestyle">Lifestyle</SelectItem>
+                      <SelectItem value="fitness">Fitness</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Followers</Label>
+                  <Select value={influencerFilter.followers} onValueChange={(value) => setInfluencerFilter({...influencerFilter, followers: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Ranges" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Ranges</SelectItem>
+                      <SelectItem value="500m+">500M+</SelectItem>
+                      <SelectItem value="100m-500m">100M-500M</SelectItem>
+                      <SelectItem value="50m-100m">50M-100M</SelectItem>
+                      <SelectItem value="10m-50m">10M-50M</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Engagement Rate</Label>
+                  <Select value={influencerFilter.engagement} onValueChange={(value) => setInfluencerFilter({...influencerFilter, engagement: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Rates" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Rates</SelectItem>
+                      <SelectItem value="20%+">20%+</SelectItem>
+                      <SelectItem value="15-20%">15-20%</SelectItem>
+                      <SelectItem value="10-15%">10-15%</SelectItem>
+                      <SelectItem value="5-10%">5-10%</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Location</Label>
+                  <Select value={influencerFilter.location} onValueChange={(value) => setInfluencerFilter({...influencerFilter, location: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Locations" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Locations</SelectItem>
+                      <SelectItem value="los-angeles">Los Angeles</SelectItem>
+                      <SelectItem value="new-york">New York</SelectItem>
+                      <SelectItem value="miami">Miami</SelectItem>
+                      <SelectItem value="london">London</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </div>
+
+            {/* Key Metrics Overview */}
+            <div className="grid grid-cols-4 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <DollarSign className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+12.4%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">$47.8M</h4>
+                <p className="text-gray-600 text-sm">Total Revenue Tracked</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <TrendingUp className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+8.7%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">16.8%</h4>
+                <p className="text-gray-600 text-sm">Avg Conversion Rate</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Eye className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+24.3%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">2.4B</h4>
+                <p className="text-gray-600 text-sm">Monthly Impressions</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Star className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">+5.9%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">94.7%</h4>
+                <p className="text-gray-600 text-sm">Satisfaction Score</p>
+              </div>
+            </div>
+
+            {/* Top Performing Influencers Table */}
+            <div className="bg-white rounded-lg border border-black overflow-hidden mb-8">
+              <div className="px-6 py-4 bg-gray-50 border-b border-black">
+                <h4 className="text-lg font-bold text-black">Top Performing Influencers</h4>
+                <p className="text-gray-600 text-sm">Real-time performance data and analytics</p>
+              </div>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Influencer</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Followers</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Engagement</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Monthly Revenue</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg Price</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Growth</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {topInfluencers.map((influencer, index) => (
+                      <tr key={influencer.id} className="hover:bg-gray-50">
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="flex items-center">
+                            <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center mr-3">
+                              <span className="text-white font-bold text-sm">
+                                {influencer.name.split(' ').map(n => n[0]).join('')}
+                              </span>
+                            </div>
+                            <div>
+                              <div className="text-sm font-medium text-black">{influencer.name}</div>
+                              <div className="text-sm text-gray-500">{influencer.handle}</div>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-medium text-black">{influencer.followers}</div>
+                          <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs rounded-full">
+                            {influencer.tier}
+                          </Badge>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-bold text-black">{influencer.engagement}</div>
+                          <div className="text-sm text-gray-500">{influencer.conversionRate} conv</div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-bold text-black">{influencer.monthlyEarnings}</div>
+                          <div className="text-sm text-gray-500">{influencer.totalSales} total</div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <div className="text-sm font-medium text-black">{influencer.avgPrice}</div>
+                          <div className="text-sm text-gray-500">{influencer.recentPosts} posts</div>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <Badge className={`px-2 py-1 text-xs rounded-full ${
+                            influencer.growthRate.includes('+') ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                          }`}>
+                            {influencer.growthRate}
+                          </Badge>
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                          <Button 
+                            className="bg-black text-white rounded-lg px-4 py-2 mr-2"
+                            onClick={() => setSelectedInfluencer(influencer.id)}
+                          >
+                            View Details
+                          </Button>
+                          <Button className="bg-white text-black border border-black rounded-lg px-4 py-2">
+                            Connect
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Category Performance Insights */}
+            <div className="grid grid-cols-2 gap-8">
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Category Performance</h4>
+                <div className="space-y-4">
+                  {[
+                    { category: 'Fashion', revenue: '$18.7M', growth: '+15.2%', influencers: 847 },
+                    { category: 'Beauty', revenue: '$12.4M', growth: '+22.8%', influencers: 623 },
+                    { category: 'Lifestyle', revenue: '$8.9M', growth: '+18.4%', influencers: 445 },
+                    { category: 'Fitness', revenue: '$7.8M', growth: '+12.1%', influencers: 334 }
+                  ].map((cat, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">{cat.category}</div>
+                        <div className="text-sm text-gray-600">{cat.influencers} influencers</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-black">{cat.revenue}</div>
+                        <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">
+                          {cat.growth}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Trending Brands</h4>
+                <div className="space-y-4">
+                  {[
+                    { brand: 'Balenciaga', partnerships: 89, revenue: '$4.2M', trend: 'up' },
+                    { brand: 'Hermès', partnerships: 67, revenue: '$3.8M', trend: 'up' },
+                    { brand: 'Louis Vuitton', partnerships: 134, revenue: '$5.1M', trend: 'up' },
+                    { brand: 'Chanel', partnerships: 78, revenue: '$3.4M', trend: 'stable' }
+                  ].map((brand, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">{brand.brand}</div>
+                        <div className="text-sm text-gray-600">{brand.partnerships} partnerships</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-black">{brand.revenue}</div>
+                        <div className={`text-xs ${brand.trend === 'up' ? 'text-green-600' : 'text-gray-600'}`}>
+                          {brand.trend === 'up' ? '↗ Trending' : '→ Stable'}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Influencer Feed Section */}
       <div className="max-w-7xl mx-auto px-6 py-8">
