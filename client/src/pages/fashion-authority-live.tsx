@@ -662,7 +662,7 @@ export default function FashionAuthorityLive() {
                 </TabsTrigger>
                 <TabsTrigger value="shopping" className="data-[state=active]:bg-black data-[state=active]:text-white text-black text-xs">
                   <ShoppingBag className="w-3 h-3 mr-1" />
-                  Shop
+                  Presale
                 </TabsTrigger>
               </TabsList>
 
@@ -842,11 +842,11 @@ export default function FashionAuthorityLive() {
               <TabsContent value="shopping" className="space-y-6">
                 <div className="text-center py-12">
                   <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-gray-400" />
-                  <h3 className="text-xl font-semibold text-black mb-2">Shop Live</h3>
-                  <p className="text-gray-600 mb-4">Purchase pieces directly from the runway</p>
+                  <h3 className="text-xl font-semibold text-black mb-2">Presale Access</h3>
+                  <p className="text-gray-600 mb-4">Exclusive pre-order access to runway pieces</p>
                   <Button className="bg-black text-white hover:bg-gray-800">
                     <CreditCard className="h-4 w-4 mr-2" />
-                    Browse Collection
+                    View Presale Items
                   </Button>
                 </div>
               </TabsContent>
