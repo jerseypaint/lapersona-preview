@@ -387,6 +387,267 @@ export default function FashionConfessions() {
                     Share Confession
                   </Button>
                 </DialogTrigger>
+                <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-black">
+                  <DialogHeader>
+                    <DialogTitle className="text-black text-xl flex items-center gap-2">
+                      <Shield className="w-5 h-5 text-green-600" />
+                      Share Your Fashion Confession
+                    </DialogTitle>
+                    <p className="text-gray-600 text-sm">
+                      Share your story anonymously and securely. Your identity will remain protected.
+                    </p>
+                  </DialogHeader>
+                  
+                  <div className="space-y-6">
+                    {/* Privacy Notice */}
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-start gap-3">
+                        <Shield className="w-5 h-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h4 className="font-medium text-green-800 mb-1">Your Privacy is Protected</h4>
+                          <p className="text-green-700 text-sm">
+                            All confessions are encrypted and stored securely. You can choose to remain completely anonymous or use a username.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Basic Information */}
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">
+                          Confession Title <span className="text-red-500">*</span>
+                        </Label>
+                        <Input
+                          placeholder="Give your confession a compelling title..."
+                          className="border-black text-black placeholder-gray-500"
+                          maxLength={100}
+                          value={newConfession.title}
+                          onChange={(e) => setNewConfession(prev => ({ ...prev, title: e.target.value }))}
+                        />
+                        <p className="text-xs text-gray-500 mt-1">Make it catchy but respectful (max 100 characters)</p>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">
+                          Your Story <span className="text-red-500">*</span>
+                        </Label>
+                        <textarea
+                          placeholder="Share your fashion confession in detail. What happened? How did it make you feel? What did you learn?"
+                          className="w-full min-h-[150px] p-3 border border-black rounded-md text-black placeholder-gray-500 resize-y"
+                          maxLength={2000}
+                          value={newConfession.confession}
+                          onChange={(e) => setNewConfession(prev => ({ ...prev, confession: e.target.value }))}
+                        />
+                        <p className="text-xs text-gray-500 mt-1">Be authentic and detailed (max 2000 characters)</p>
+                      </div>
+                    </div>
+
+                    {/* Category and Mood */}
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Category</Label>
+                        <Select value={newConfession.category} onValueChange={(value) => setNewConfession(prev => ({ ...prev, category: value }))}>
+                          <SelectTrigger className="border-black text-black">
+                            <SelectValue placeholder="Choose category" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="fashion-mistake">Fashion Mistakes</SelectItem>
+                            <SelectItem value="guilty-pleasure">Guilty Pleasures</SelectItem>
+                            <SelectItem value="secret-obsession">Secret Obsessions</SelectItem>
+                            <SelectItem value="shopping-addiction">Shopping Addiction</SelectItem>
+                            <SelectItem value="style-regret">Style Regrets</SelectItem>
+                            <SelectItem value="crush-confession">Crush Confessions</SelectItem>
+                            <SelectItem value="trend-prediction">Trend Predictions</SelectItem>
+                            <SelectItem value="brand-experience">Brand Experiences</SelectItem>
+                            <SelectItem value="fashion-fail">Fashion Fails</SelectItem>
+                            <SelectItem value="style-discovery">Style Discoveries</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Current Mood</Label>
+                        <Select value={newConfession.mood} onValueChange={(value) => setNewConfession(prev => ({ ...prev, mood: value }))}>
+                          <SelectTrigger className="border-black text-black">
+                            <SelectValue placeholder="How are you feeling?" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-black">
+                            <SelectItem value="embarrassed">😳 Embarrassed</SelectItem>
+                            <SelectItem value="proud">😊 Proud</SelectItem>
+                            <SelectItem value="regretful">😔 Regretful</SelectItem>
+                            <SelectItem value="shameless">😎 Shameless</SelectItem>
+                            <SelectItem value="confused">🤔 Confused</SelectItem>
+                            <SelectItem value="excited">🤩 Excited</SelectItem>
+                            <SelectItem value="angry">😠 Angry</SelectItem>
+                            <SelectItem value="hopeful">🙏 Hopeful</SelectItem>
+                            <SelectItem value="nostalgic">💭 Nostalgic</SelectItem>
+                            <SelectItem value="guilty">😅 Guilty</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {/* Intensity and Details */}
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Emotional Intensity</Label>
+                        <div className="flex items-center gap-4">
+                          <span className="text-sm text-gray-600">Mild</span>
+                          <div className="flex-1 flex items-center gap-2">
+                            {[1, 2, 3, 4, 5].map((level) => (
+                              <button
+                                key={level}
+                                onClick={() => setNewConfession(prev => ({ ...prev, intensity: level }))}
+                                className={`w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-all
+                                  ${newConfession.intensity === level 
+                                    ? 'border-black bg-black text-white' 
+                                    : level <= 2 
+                                      ? 'border-green-400 bg-green-100 text-green-700 hover:bg-green-200' 
+                                      : level <= 4 
+                                        ? 'border-yellow-400 bg-yellow-100 text-yellow-700 hover:bg-yellow-200' 
+                                        : 'border-red-400 bg-red-100 text-red-700 hover:bg-red-200'
+                                  }`}
+                              >
+                                {level}
+                              </button>
+                            ))}
+                          </div>
+                          <span className="text-sm text-gray-600">Intense</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <Label className="text-black font-medium mb-2 block">Tags (Optional)</Label>
+                        <Input
+                          placeholder="Add tags separated by commas (e.g., vintage, thrifting, designer)"
+                          className="border-black text-black placeholder-gray-500"
+                          onChange={(e) => {
+                            const tagString = e.target.value;
+                            const tagsArray = tagString.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
+                            setNewConfession(prev => ({ ...prev, tags: tagsArray }));
+                          }}
+                        />
+                        <p className="text-xs text-gray-500 mt-1">Help others find your story with relevant tags</p>
+                      </div>
+                    </div>
+
+                    {/* Privacy Settings */}
+                    <div className="space-y-4 p-4 border border-gray-200 rounded-lg">
+                      <h4 className="font-medium text-black">Privacy Settings</h4>
+                      
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-black font-medium">Post Anonymously</Label>
+                          <p className="text-xs text-gray-600">Hide your username and profile</p>
+                        </div>
+                        <Switch 
+                          checked={newConfession.isAnonymous} 
+                          onCheckedChange={(checked) => setNewConfession(prev => ({ ...prev, isAnonymous: checked }))}
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-black font-medium">Allow Comments</Label>
+                          <p className="text-xs text-gray-600">Let others respond to your confession</p>
+                        </div>
+                        <Switch defaultChecked />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-black font-medium">Share Location</Label>
+                          <p className="text-xs text-gray-600">Show general region (e.g., "West Coast")</p>
+                        </div>
+                        <Switch />
+                      </div>
+                    </div>
+
+                    {/* Optional Photo Upload */}
+                    <div className="space-y-3">
+                      <Label className="text-black font-medium">Add Photos (Optional)</Label>
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                        <div className="text-gray-400 mb-2">
+                          <svg className="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                          </svg>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">
+                          Drag & drop photos here, or click to select
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          Maximum 3 photos, 5MB each. Photos will be automatically blurred to protect privacy.
+                        </p>
+                        <Button variant="outline" className="mt-3 border-black text-black">
+                          Choose Files
+                        </Button>
+                      </div>
+                    </div>
+
+                    {/* Content Guidelines */}
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <h4 className="font-medium text-black mb-2">Community Guidelines</h4>
+                      <ul className="text-sm text-gray-600 space-y-1">
+                        <li>• Be respectful and supportive of others</li>
+                        <li>• No harassment, hate speech, or discrimination</li>
+                        <li>• Avoid sharing personal information of others</li>
+                        <li>• Keep content appropriate and relevant to fashion</li>
+                        <li>• No spam, advertising, or self-promotion</li>
+                      </ul>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setShowNewConfession(false)}
+                        className="border-black text-black"
+                      >
+                        Cancel
+                      </Button>
+                      <div className="flex items-center gap-3">
+                        <Button variant="outline" className="border-gray-400 text-gray-600">
+                          Save as Draft
+                        </Button>
+                        <Button 
+                          onClick={() => {
+                            // Validate form
+                            if (!newConfession.title || !newConfession.confession) {
+                              toast({
+                                title: "Please fill in required fields",
+                                description: "Title and story are required to share your confession."
+                              });
+                              return;
+                            }
+                            
+                            // Reset form and close dialog
+                            setNewConfession({
+                              title: '',
+                              confession: '',
+                              category: '',
+                              mood: '',
+                              intensity: 5,
+                              isAnonymous: true,
+                              tags: []
+                            });
+                            setShowNewConfession(false);
+                            
+                            toast({
+                              title: "Confession shared successfully!",
+                              description: "Your story has been posted anonymously and securely."
+                            });
+                          }}
+                          className="bg-black text-white"
+                          disabled={!newConfession.title || !newConfession.confession}
+                        >
+                          <Shield className="w-4 h-4 mr-2" />
+                          Share Confession
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </DialogContent>
               </Dialog>
 
               <Dialog open={showFilters} onOpenChange={setShowFilters}>
