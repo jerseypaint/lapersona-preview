@@ -562,7 +562,7 @@ export default function WholesaleOrdering() {
                               <div className="flex gap-2">
                                 <Button
                                   size="sm"
-                                  className="bg-green-600 text-white hover:bg-green-700"
+                                  className="bg-black text-white hover:bg-gray-800"
                                   onClick={() => handleQuickTrade(unit, 'buy')}
                                 >
                                   <PlusCircle className="h-3 w-3 mr-1" />
@@ -616,14 +616,14 @@ export default function WholesaleOrdering() {
                       <div className="grid grid-cols-2 gap-2">
                         <Button
                           variant={tradeType === 'buy' ? 'default' : 'outline'}
-                          className={`${tradeType === 'buy' ? 'bg-green-600 text-white' : 'border-green-600 text-green-600'}`}
+                          className={`${tradeType === 'buy' ? 'bg-black text-white' : 'border-black text-black'}`}
                           onClick={() => setTradeType('buy')}
                         >
                           Buy
                         </Button>
                         <Button
                           variant={tradeType === 'sell' ? 'default' : 'outline'}
-                          className={`${tradeType === 'sell' ? 'bg-red-600 text-white' : 'border-red-600 text-red-600'}`}
+                          className={`${tradeType === 'sell' ? 'bg-black text-white' : 'border-black text-black'}`}
                           onClick={() => setTradeType('sell')}
                         >
                           Sell
