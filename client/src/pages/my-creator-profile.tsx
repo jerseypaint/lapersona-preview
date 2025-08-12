@@ -1700,7 +1700,7 @@ export default function MyCreatorProfile() {
           </Card>
 
           {/* Live Social Features */}
-          <Card className="bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-black hover:shadow-xl">
+          <Card className="bg-white border-2 border-black hover:shadow-xl">
             <CardHeader className="pb-4">
               <CardTitle className="text-lg font-bold flex items-center">
                 <Radio className="h-5 w-5 mr-2 text-red-500" />
