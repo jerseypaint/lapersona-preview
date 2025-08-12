@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { 
   Search, Camera, Heart, MessageCircle, Share, ShoppingBag, Eye, TrendingUp, 
   BarChart3, Tag, Filter, Radar, Brain, Layers, Mic, Bookmark, Download, 
-  Zap, Star, MapPin, Calendar, Users, DollarSign, Palette, Scissors,
+  Zap, Star, MapPin, Calendar, Users, DollarSign, Palette, Scissors, ExternalLink,
   ArrowRight, Play, Pause, Volume2, Bell, Settings, Sparkles, Globe, 
   Smartphone, Target, Clock, Shuffle, Copy, Lock, Crown, Gift, Cpu, 
   Wand2, Scan, Bot, Atom, Dna, Waves, Rocket, Diamond, Infinity,
@@ -24,6 +24,7 @@ import {
   TrendingDown, PieChart, Activity, Layers3, Code, Hash, Coins,
   Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook
 } from "lucide-react";
+import { Link } from "wouter";
 
 interface CelebrityOutfit {
   celebrityId: string;
@@ -79,6 +80,14 @@ export default function UltimateFashionPlatform() {
     engagement: 'all',
     brand: 'all',
     dateRange: 'all'
+  });
+  const [wishlistMode, setWishlistMode] = useState(false);
+  const [wishlistFilter, setWishlistFilter] = useState({
+    category: 'all',
+    brand: 'all',
+    priceRange: 'all',
+    priority: 'all',
+    availability: 'all'
   });
   const [creatorForm, setCreatorForm] = useState({
     fullName: "",
@@ -346,6 +355,141 @@ export default function UltimateFashionPlatform() {
     }
   ];
 
+  // Wishlist Items Data
+  const wishlistItems = [
+    {
+      id: 1,
+      name: "Hermès Birkin 35 Togo Leather",
+      brand: "Hermès",
+      price: 12000,
+      originalPrice: 15000,
+      imageUrl: "https://picsum.photos/300/400?random=7",
+      category: "Handbags",
+      addedDate: "2024-01-15",
+      priority: "high",
+      inStock: true,
+      priceDropAlert: true,
+      investmentScore: 95,
+      trendScore: 88,
+      retailer: "Hermès Boutique",
+      discount: 20,
+      daysSinceAdded: 89,
+      priceHistory: [
+        { date: "2024-01-15", price: 15000 },
+        { date: "2024-02-01", price: 14200 },
+        { date: "2024-02-15", price: 13500 },
+        { date: "2024-03-01", price: 12000 }
+      ]
+    },
+    {
+      id: 2,
+      name: "Chanel Classic Flap Bag Medium",
+      brand: "Chanel",
+      price: 8500,
+      originalPrice: 8500,
+      imageUrl: "https://picsum.photos/300/400?random=8",
+      category: "Handbags",
+      addedDate: "2024-02-20",
+      priority: "medium",
+      inStock: false,
+      priceDropAlert: true,
+      investmentScore: 92,
+      trendScore: 95,
+      retailer: "Chanel Boutique",
+      discount: 0,
+      daysSinceAdded: 54,
+      priceHistory: [
+        { date: "2024-02-20", price: 8500 }
+      ]
+    },
+    {
+      id: 3,
+      name: "Christian Louboutin So Kate 120mm",
+      brand: "Christian Louboutin",
+      price: 795,
+      originalPrice: 895,
+      imageUrl: "https://picsum.photos/300/400?random=9",
+      category: "Shoes",
+      addedDate: "2024-03-10",
+      priority: "medium",
+      inStock: true,
+      priceDropAlert: true,
+      investmentScore: 82,
+      trendScore: 90,
+      retailer: "Louboutin Boutique",
+      discount: 11,
+      daysSinceAdded: 36,
+      priceHistory: [
+        { date: "2024-03-10", price: 895 },
+        { date: "2024-03-20", price: 850 },
+        { date: "2024-04-01", price: 795 }
+      ]
+    },
+    {
+      id: 4,
+      name: "The Row Margaux 15 Bag",
+      brand: "The Row",
+      price: 4990,
+      originalPrice: 4990,
+      imageUrl: "https://picsum.photos/300/400?random=10",
+      category: "Handbags",
+      addedDate: "2024-04-01",
+      priority: "high",
+      inStock: true,
+      priceDropAlert: false,
+      investmentScore: 88,
+      trendScore: 92,
+      retailer: "The Row",
+      discount: 0,
+      daysSinceAdded: 14,
+      priceHistory: [
+        { date: "2024-04-01", price: 4990 }
+      ]
+    },
+    {
+      id: 5,
+      name: "Cartier Love Bracelet",
+      brand: "Cartier",
+      price: 7350,
+      originalPrice: 7350,
+      imageUrl: "https://picsum.photos/300/400?random=11",
+      category: "Jewelry",
+      addedDate: "2024-04-15",
+      priority: "high",
+      inStock: true,
+      priceDropAlert: false,
+      investmentScore: 94,
+      trendScore: 87,
+      retailer: "Cartier",
+      discount: 0,
+      daysSinceAdded: 1,
+      priceHistory: [
+        { date: "2024-04-15", price: 7350 }
+      ]
+    },
+    {
+      id: 6,
+      name: "Bottega Veneta Intrecciato Clutch",
+      brand: "Bottega Veneta",
+      price: 1650,
+      originalPrice: 1650,
+      imageUrl: "https://picsum.photos/300/400?random=12",
+      category: "Handbags",
+      addedDate: "2024-03-25",
+      priority: "low",
+      inStock: true,
+      priceDropAlert: false,
+      investmentScore: 78,
+      trendScore: 85,
+      retailer: "Bottega Veneta",
+      discount: 0,
+      daysSinceAdded: 21,
+      priceHistory: [
+        { date: "2024-03-25", price: 1650 }
+      ]
+    }
+  ];
+
   // Stylepicks categories
   const categories = [
     "All", "Fashion", "Beauty", "Home", "Travel", "Fitness", "Tech", "Kids"
@@ -507,6 +651,21 @@ export default function UltimateFashionPlatform() {
                 <ShoppingBag className="w-4 h-4 mr-2" />
                 Shoppable Posts
               </Button>
+              <Button 
+                className={`${wishlistMode ? 'bg-black text-white' : 'bg-gray-100 text-gray-600'} hover:bg-gray-800 rounded-full px-6`}
+                onClick={() => {
+                  setWishlistMode(!wishlistMode);
+                }}
+              >
+                <Heart className="w-4 h-4 mr-2" />
+                My Wishlist
+              </Button>
+              <Link href="/wishlist">
+                <Button className="bg-white text-gray-600 border border-gray-300 hover:bg-gray-50 rounded-full px-4 py-2 text-sm">
+                  <ExternalLink className="w-3 h-3 mr-1" />
+                  Full View
+                </Button>
+              </Link>
             </div>
           </div>
           
@@ -1161,6 +1320,323 @@ export default function UltimateFashionPlatform() {
                       </div>
                     </div>
                   ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Advanced Wishlist Dashboard - Shows when Wishlist Mode is active */}
+      {wishlistMode && (
+        <div className="bg-white py-12 border-t border-black">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Dashboard Header */}
+            <div className="flex items-center justify-between mb-8">
+              <div>
+                <h3 className="text-3xl font-bold text-black mb-2 flex items-center gap-3">
+                  <Heart className="h-8 w-8 text-black" />
+                  Wishlist Intelligence Center
+                </h3>
+                <p className="text-gray-600">Advanced wishlist management with investment tracking and price analytics</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <Badge className="bg-black text-white px-4 py-2 rounded-full">
+                  {wishlistItems.length} Saved Items
+                </Badge>
+                <Button className="bg-black text-white rounded-lg px-6 py-2">
+                  <Download className="w-4 h-4 mr-2" />
+                  Export Wishlist
+                </Button>
+              </div>
+            </div>
+
+            {/* Wishlist Filter Controls */}
+            <div className="bg-gray-50 p-6 rounded-lg mb-8">
+              <div className="grid grid-cols-5 gap-4">
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Category</Label>
+                  <Select value={wishlistFilter.category} onValueChange={(value) => setWishlistFilter({...wishlistFilter, category: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Categories" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Categories</SelectItem>
+                      <SelectItem value="handbags">Handbags</SelectItem>
+                      <SelectItem value="shoes">Shoes</SelectItem>
+                      <SelectItem value="jewelry">Jewelry</SelectItem>
+                      <SelectItem value="clothing">Clothing</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Brand</Label>
+                  <Select value={wishlistFilter.brand} onValueChange={(value) => setWishlistFilter({...wishlistFilter, brand: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Brands" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Brands</SelectItem>
+                      <SelectItem value="hermes">Hermès</SelectItem>
+                      <SelectItem value="chanel">Chanel</SelectItem>
+                      <SelectItem value="louboutin">Louboutin</SelectItem>
+                      <SelectItem value="cartier">Cartier</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Price Range</Label>
+                  <Select value={wishlistFilter.priceRange} onValueChange={(value) => setWishlistFilter({...wishlistFilter, priceRange: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Prices" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Prices</SelectItem>
+                      <SelectItem value="0-1000">Under $1K</SelectItem>
+                      <SelectItem value="1000-5000">$1K-$5K</SelectItem>
+                      <SelectItem value="5000-10000">$5K-$10K</SelectItem>
+                      <SelectItem value="10000+">$10K+</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Priority</Label>
+                  <Select value={wishlistFilter.priority} onValueChange={(value) => setWishlistFilter({...wishlistFilter, priority: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Priorities" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Priorities</SelectItem>
+                      <SelectItem value="high">High Priority</SelectItem>
+                      <SelectItem value="medium">Medium Priority</SelectItem>
+                      <SelectItem value="low">Low Priority</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label className="text-sm font-medium text-black mb-2 block">Availability</Label>
+                  <Select value={wishlistFilter.availability} onValueChange={(value) => setWishlistFilter({...wishlistFilter, availability: value})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="All Items" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Items</SelectItem>
+                      <SelectItem value="in-stock">In Stock</SelectItem>
+                      <SelectItem value="out-of-stock">Out of Stock</SelectItem>
+                      <SelectItem value="price-drop">Price Drops</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+            </div>
+
+            {/* Key Metrics Overview */}
+            <div className="grid grid-cols-4 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <DollarSign className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">-15.2%</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">${wishlistItems.reduce((acc, item) => acc + item.price, 0).toLocaleString()}</h4>
+                <p className="text-gray-600 text-sm">Total Wishlist Value</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <TrendingDown className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">$3,100 saved</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">${wishlistItems.reduce((acc, item) => acc + (item.originalPrice - item.price), 0).toLocaleString()}</h4>
+                <p className="text-gray-600 text-sm">Total Price Drops</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Target className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">91.2 avg</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">{Math.round(wishlistItems.reduce((acc, item) => acc + item.investmentScore, 0) / wishlistItems.length)}%</h4>
+                <p className="text-gray-600 text-sm">Avg Investment Score</p>
+              </div>
+              
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center">
+                    <Bell className="h-6 w-6" />
+                  </div>
+                  <Badge className="bg-gray-100 text-gray-700 px-2 py-1 text-xs">{wishlistItems.filter(item => item.priceDropAlert).length} active</Badge>
+                </div>
+                <h4 className="text-2xl font-bold text-black mb-1">{wishlistItems.filter(item => item.inStock).length}</h4>
+                <p className="text-gray-600 text-sm">Items In Stock</p>
+              </div>
+            </div>
+
+            {/* Wishlist Items Grid */}
+            <div className="mb-8">
+              <h4 className="text-xl font-bold text-black mb-6">Your Wishlist Items</h4>
+              <div className="grid grid-cols-3 gap-6">
+                {wishlistItems.map((item, index) => (
+                  <div key={item.id} className="bg-white rounded-lg border border-black overflow-hidden">
+                    {/* Item Image */}
+                    <div className="relative h-64 bg-gray-200">
+                      <img 
+                        src={item.imageUrl}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                      
+                      {/* Priority Badge */}
+                      <div className="absolute top-3 left-3">
+                        <Badge className={`px-2 py-1 text-xs rounded ${
+                          item.priority === 'high' ? 'bg-red-100 text-red-800' :
+                          item.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-green-100 text-green-800'
+                        }`}>
+                          {item.priority.toUpperCase()}
+                        </Badge>
+                      </div>
+                      
+                      {/* Stock Status */}
+                      <div className="absolute top-3 right-3">
+                        <Badge className={`px-2 py-1 text-xs rounded ${
+                          item.inStock ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        }`}>
+                          {item.inStock ? 'In Stock' : 'Out of Stock'}
+                        </Badge>
+                      </div>
+                      
+                      {/* Price Drop Alert */}
+                      {item.discount > 0 && (
+                        <div className="absolute bottom-0 left-0 right-0 bg-black/80 text-white p-3">
+                          <div className="flex items-center justify-between text-xs">
+                            <Badge className="bg-red-600 text-white px-2 py-1">
+                              {item.discount}% OFF
+                            </Badge>
+                            <span className="text-white font-bold">
+                              ${item.originalPrice.toLocaleString()} → ${item.price.toLocaleString()}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Item Content */}
+                    <div className="p-4">
+                      {/* Brand & Name */}
+                      <div className="mb-3">
+                        <div className="text-xs text-gray-500 mb-1">{item.brand}</div>
+                        <div className="font-medium text-black text-sm line-clamp-2">{item.name}</div>
+                      </div>
+                      
+                      {/* Price Info */}
+                      <div className="mb-3">
+                        <div className="flex items-center gap-2">
+                          <span className="font-bold text-black">${item.price.toLocaleString()}</span>
+                          {item.originalPrice > item.price && (
+                            <span className="text-gray-500 line-through text-sm">${item.originalPrice.toLocaleString()}</span>
+                          )}
+                        </div>
+                        <div className="text-xs text-gray-600">{item.retailer}</div>
+                      </div>
+                      
+                      {/* Investment Metrics */}
+                      <div className="space-y-2 mb-4">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Investment Score</span>
+                          <Badge className="bg-green-100 text-green-800 px-2 py-1 text-xs">
+                            {item.investmentScore}%
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Trend Score</span>
+                          <Badge className="bg-blue-100 text-blue-800 px-2 py-1 text-xs">
+                            {item.trendScore}%
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-gray-600">Added</span>
+                          <span className="font-medium text-black">{item.daysSinceAdded} days ago</span>
+                        </div>
+                      </div>
+                      
+                      {/* Action Buttons */}
+                      <div className="flex items-center gap-2">
+                        <Button className="bg-black text-white rounded px-3 py-1 text-xs flex-1">
+                          {item.inStock ? 'Buy Now' : 'Notify When Available'}
+                        </Button>
+                        <Button className="bg-white text-black border border-black rounded px-2 py-1 text-xs">
+                          <Heart className="w-3 h-3" />
+                        </Button>
+                        <Button className="bg-white text-black border border-black rounded px-2 py-1 text-xs">
+                          <Share className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Analytics Insights */}
+            <div className="grid grid-cols-2 gap-8">
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Category Breakdown</h4>
+                <div className="space-y-4">
+                  {[
+                    { category: 'Handbags', count: 4, value: '$35,140', percentage: 75 },
+                    { category: 'Shoes', count: 1, value: '$795', percentage: 20 },
+                    { category: 'Jewelry', count: 1, value: '$7,350', percentage: 15 }
+                  ].map((cat, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">{cat.category}</div>
+                        <div className="text-sm text-gray-600">{cat.count} items</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-black">{cat.value}</div>
+                        <div className="text-xs text-gray-600">{cat.percentage}% of total</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border border-black">
+                <h4 className="text-lg font-bold text-black mb-4">Price Drop Alerts</h4>
+                <div className="space-y-4">
+                  {wishlistItems.filter(item => item.discount > 0).map((item, index) => (
+                    <div key={index} className="flex items-center justify-between p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div>
+                        <div className="font-medium text-black text-sm">{item.name}</div>
+                        <div className="text-sm text-gray-600">{item.brand}</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-red-600 text-white px-2 py-1 text-xs mb-1">
+                          {item.discount}% OFF
+                        </Badge>
+                        <div className="text-xs text-gray-600">
+                          ${item.originalPrice.toLocaleString()} → ${item.price.toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                  {wishlistItems.filter(item => item.discount > 0).length === 0 && (
+                    <div className="text-center text-gray-500 py-8">
+                      <Bell className="w-8 h-8 mx-auto mb-2 text-gray-400" />
+                      <p>No price drops at the moment</p>
+                      <p className="text-sm">We'll notify you when prices drop!</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
