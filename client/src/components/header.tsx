@@ -64,7 +64,7 @@ export default function Header({ onSearch }: HeaderProps) {
     ],
     "Studio": [
       { name: "Creative Director Portfolio", path: "/creative-director-portfolio" },
-      { name: "Virtual Closet", path: "/virtual-closet" },
+      { name: "Virtual Try-On Studio", path: "/virtual-tryon-studio" },
       { name: "3D Studio", path: "/3d-fashion-studio" },
       { name: "Blockchain Auth", path: "/blockchain-auth" },
       { name: "Fashion Authority LIVE", path: "/fashion-authority-live" },

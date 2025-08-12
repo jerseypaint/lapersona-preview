@@ -18,6 +18,7 @@ const Wishlist = lazy(() => import("@/pages/wishlist"));
 const NotFound = lazy(() => import("@/pages/not-found"));
 const VirtualCloset = lazy(() => import("@/pages/virtual-closet"));
 const VirtualTryOn = lazy(() => import("@/pages/virtual-tryon"));
+const VirtualTryOnStudio = lazy(() => import("@/pages/virtual-tryon-studio"));
 const SocialFeed = lazy(() => import("@/pages/social-feed"));
 const RevenueOptimization = lazy(() => import("@/pages/revenue-optimization"));
 const AffiliateDashboard = lazy(() => import("@/pages/affiliate-dashboard"));
@@ -135,8 +136,9 @@ function Router() {
           <Route path="/luxury-marketplace" component={LuxuryMarketplace} />
           <Route path="/products" component={Products} />
           <Route path="/products/:slug" component={ProductDetail} />
-          <Route path="/virtual-closet" component={VirtualCloset} />
-          <Route path="/virtual-tryon" component={VirtualTryOn} />
+          <Route path="/virtual-tryon-studio" component={VirtualTryOnStudio} />
+          <Route path="/virtual-closet" component={VirtualTryOnStudio} />
+          <Route path="/virtual-tryon" component={VirtualTryOnStudio} />
           <Route path="/social-feed" component={SocialFeed} />
           <Route path="/visual-search" component={VisualSearch} />
           <Route path="/categories" component={Categories} />
