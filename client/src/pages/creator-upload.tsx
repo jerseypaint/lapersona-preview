@@ -976,10 +976,10 @@ export default function CreatorUpload() {
               <TabsContent value="trending" className="space-y-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-pink-300 to-purple-300 bg-clip-text text-transparent">
+                    <h2 className="text-3xl font-bold text-black">
                       Trending Fashion Content
                     </h2>
-                    <p className="text-purple-300 mt-2">Discover what's hot in fashion right now</p>
+                    <p className="text-black mt-2">Discover what's hot in fashion right now</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10">
