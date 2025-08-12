@@ -69,7 +69,6 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Blockchain Auth", path: "/blockchain-auth" },
       { name: "Fashion Authority LIVE", path: "/fashion-authority-live" },
       { name: "Cultural Trends", path: "/cultural-trends" },
-      { name: "AI Lab", path: "/fashion-ai-lab" },
       { name: "Metaverse", path: "/metaverse-fashion" },
       { name: "Social Impact", path: "/social-impact-fashion" },
     ],
