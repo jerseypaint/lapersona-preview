@@ -1081,10 +1081,10 @@ export default function CreatorUpload() {
 
               <TabsContent value="tools" className="space-y-6">
                 <div className="text-center mb-8">
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent mb-2">
+                  <h2 className="text-3xl font-bold text-black mb-2">
                     AI Fashion Tools
                   </h2>
-                  <p className="text-purple-300">Advanced AI-powered tools for fashion content creation</p>
+                  <p className="text-black">Advanced AI-powered tools for fashion content creation</p>
                 </div>
 
                 {/* Tool Categories */}
