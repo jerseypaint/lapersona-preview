@@ -5,6 +5,8 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Search, Filter, Star, Users, TrendingUp, Award, Trophy, Calendar,
@@ -584,6 +586,10 @@ export default function TalentHub() {
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [selectedSkills, setSelectedSkills] = useState<string[]>([]);
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
+  const [selectedTalent, setSelectedTalent] = useState<TalentProfile | null>(null);
+  const [selectedShowcase, setSelectedShowcase] = useState<TalentShowcase | null>(null);
+  const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
+  const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
   const { toast } = useToast();
 
   const handleFollowCreator = (creatorId: string) => {
@@ -604,6 +610,41 @@ export default function TalentHub() {
     toast({
       title: "Mentor Session Booked",
       description: "Your mentorship session has been scheduled. Check your calendar for details.",
+    });
+  };
+
+  const handleViewTalentDetails = (talent: TalentProfile) => {
+    setSelectedTalent(talent);
+    setSelectedShowcase(null);
+    setSelectedChallenge(null);
+    setIsDetailsModalOpen(true);
+  };
+
+  const handleViewShowcaseDetails = (showcase: TalentShowcase) => {
+    setSelectedShowcase(showcase);
+    setSelectedTalent(null);
+    setSelectedChallenge(null);
+    setIsDetailsModalOpen(true);
+  };
+
+  const handleViewChallengeDetails = (challenge: Challenge) => {
+    setSelectedChallenge(challenge);
+    setSelectedTalent(null);
+    setSelectedShowcase(null);
+    setIsDetailsModalOpen(true);
+  };
+
+  const handleContactTalent = (talentId: string) => {
+    toast({
+      title: "Message Sent",
+      description: "Your message has been sent to the talent. They'll respond within 24 hours.",
+    });
+  };
+
+  const handleHireTalent = (talentId: string) => {
+    toast({
+      title: "Hire Request Sent",
+      description: "Your hiring request has been sent. You'll receive a response soon.",
     });
   };
 
@@ -940,9 +981,10 @@ export default function TalentHub() {
                           variant="outline" 
                           size="sm"
                           className="flex-1 text-xs border-gray-300 text-gray-700 hover:border-black hover:text-black h-8"
+                          onClick={() => handleViewShowcaseDetails(showcase)}
                         >
                           <Eye className="h-3 w-3 mr-1" />
-                          View
+                          View Details
                         </Button>
                         <Button 
                           size="sm" 
@@ -1033,25 +1075,35 @@ export default function TalentHub() {
                       </Badge>
                     </div>
 
-                    <Button 
-                      className="w-full bg-black text-white hover:bg-gray-800"
-                      onClick={() => handleJoinChallenge(challenge.id)}
-                      disabled={challenge.status === 'completed'}
-                    >
-                      {challenge.status === 'active' ? (
-                        <>
-                          <Trophy className="h-4 w-4 mr-2" />
-                          Join Challenge
-                        </>
-                      ) : challenge.status === 'upcoming' ? (
-                        <>
-                          <Bell className="h-4 w-4 mr-2" />
-                          Get Notified
-                        </>
-                      ) : (
-                        'Challenge Completed'
-                      )}
-                    </Button>
+                    <div className="space-y-2">
+                      <Button 
+                        variant="outline"
+                        className="w-full border-gray-300 hover:border-black"
+                        onClick={() => handleViewChallengeDetails(challenge)}
+                      >
+                        <Info className="h-4 w-4 mr-2" />
+                        View Details
+                      </Button>
+                      <Button 
+                        className="w-full bg-black text-white hover:bg-gray-800"
+                        onClick={() => handleJoinChallenge(challenge.id)}
+                        disabled={challenge.status === 'completed'}
+                      >
+                        {challenge.status === 'active' ? (
+                          <>
+                            <Trophy className="h-4 w-4 mr-2" />
+                            Join Challenge
+                          </>
+                        ) : challenge.status === 'upcoming' ? (
+                          <>
+                            <Bell className="h-4 w-4 mr-2" />
+                            Get Notified
+                          </>
+                        ) : (
+                          'Challenge Completed'
+                        )}
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -1239,22 +1291,32 @@ export default function TalentHub() {
                       <div className="text-sm text-gray-600">{profile.availability}</div>
                     </div>
 
-                    <div className="flex gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
-                      >
-                        <MessageCircle className="h-3 w-3 mr-1" />
-                        Message
-                      </Button>
+                    <div className="space-y-2">
                       <Button 
                         size="sm" 
-                        className="flex-1 bg-black text-white hover:bg-gray-800"
-                        onClick={() => handleFollowCreator(profile.id)}
+                        className="w-full bg-black text-white hover:bg-gray-800"
+                        onClick={() => handleViewTalentDetails(profile)}
                       >
-                        Follow
+                        <User className="h-3 w-3 mr-2" />
+                        View Details
                       </Button>
+                      <div className="flex gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                        >
+                          <MessageCircle className="h-3 w-3 mr-1" />
+                          Message
+                        </Button>
+                        <Button 
+                          size="sm" 
+                          className="flex-1 bg-gray-800 text-white hover:bg-black"
+                          onClick={() => handleFollowCreator(profile.id)}
+                        >
+                          Follow
+                        </Button>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -1706,6 +1768,407 @@ export default function TalentHub() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Comprehensive Details Modal */}
+      <Dialog open={isDetailsModalOpen} onOpenChange={setIsDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              {selectedTalent && `${selectedTalent.name} - Profile Details`}
+              {selectedShowcase && `${selectedShowcase.title} - Showcase Details`}
+              {selectedChallenge && `${selectedChallenge.title} - Challenge Details`}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {/* Talent Details */}
+          {selectedTalent && (
+            <div className="space-y-8">
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-4">
+                    <img 
+                      src={selectedTalent.avatar} 
+                      alt={selectedTalent.name}
+                      className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <h3 className="text-2xl font-bold text-black">{selectedTalent.name}</h3>
+                        {selectedTalent.verified && (
+                          <CheckCircle className="h-6 w-6 text-blue-600" />
+                        )}
+                      </div>
+                      <p className="text-gray-600 text-lg">{selectedTalent.specialty}</p>
+                      <div className="flex items-center gap-3 mt-2">
+                        <div className="flex items-center gap-1">
+                          <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                          <span className="font-semibold">{selectedTalent.rating}</span>
+                        </div>
+                        <Badge className={`${
+                          selectedTalent.level === 'Legend' ? 'bg-purple-100 text-purple-800' :
+                          selectedTalent.level === 'Elite' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-blue-100 text-blue-800'
+                        }`}>
+                          {selectedTalent.level}
+                        </Badge>
+                        <Badge className={`${
+                          selectedTalent.availability === 'Available' ? 'bg-green-100 text-green-800' :
+                          selectedTalent.availability === 'Busy' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                        }`}>
+                          {selectedTalent.availability}
+                        </Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4 text-center">
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <div className="text-2xl font-bold text-black">{selectedTalent.completedProjects}</div>
+                        <div className="text-sm text-gray-600">Projects</div>
+                      </div>
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <div className="text-2xl font-bold text-black">${selectedTalent.hourlyRate}</div>
+                        <div className="text-sm text-gray-600">Per Hour</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-black">Skills & Expertise</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedTalent.skills.map((skill) => (
+                          <Badge key={skill} variant="outline" className="border-gray-300 text-gray-700">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-black">Languages</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedTalent.languages?.map((language) => (
+                          <Badge key={language} variant="outline" className="border-blue-300 text-blue-700">
+                            {language}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-black">Working Hours</h4>
+                      <p className="text-gray-600">{selectedTalent.workingHours} ({selectedTalent.timezone})</p>
+                      <p className="text-sm text-gray-500">Response Time: {selectedTalent.responseTime}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Portfolio Stats</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-xl font-bold text-black">{selectedTalent.portfolio.totalProjects}</div>
+                        <div className="text-xs text-gray-600">Total Projects</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-xl font-bold text-black">{selectedTalent.portfolio.featuredWorks}</div>
+                        <div className="text-xs text-gray-600">Featured Works</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-xl font-bold text-black">{selectedTalent.portfolio.collaborations}</div>
+                        <div className="text-xs text-gray-600">Collaborations</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-xl font-bold text-black">{selectedTalent.portfolio.awards}</div>
+                        <div className="text-xs text-gray-600">Awards</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Earnings Overview</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Earned</span>
+                        <span className="font-bold text-green-600">${selectedTalent.earnings.totalEarned.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">This Month</span>
+                        <span className="font-semibold text-black">${selectedTalent.earnings.thisMonth.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Avg per Project</span>
+                        <span className="font-semibold text-black">${selectedTalent.earnings.averageProject.toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Certifications</h4>
+                    <div className="space-y-2">
+                      {selectedTalent.certifications?.map((cert, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded-lg">
+                          <Award className="h-4 w-4 text-yellow-600" />
+                          <span className="text-sm text-gray-700">{cert}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Social Media</h4>
+                    <div className="flex gap-2">
+                      {selectedTalent.socialMedia.instagram && (
+                        <Button variant="outline" size="sm" className="gap-2">
+                          <Instagram className="h-4 w-4" />
+                          {selectedTalent.socialMedia.instagram}
+                        </Button>
+                      )}
+                      {selectedTalent.socialMedia.twitter && (
+                        <Button variant="outline" size="sm" className="gap-2">
+                          <Twitter className="h-4 w-4" />
+                          {selectedTalent.socialMedia.twitter}
+                        </Button>
+                      )}
+                      {selectedTalent.socialMedia.website && (
+                        <Button variant="outline" size="sm" className="gap-2">
+                          <ExternalLink className="h-4 w-4" />
+                          Website
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contact Actions */}
+              <div className="border-t pt-6">
+                <div className="flex gap-4">
+                  <Button 
+                    className="flex-1 bg-black text-white hover:bg-gray-800"
+                    onClick={() => handleHireTalent(selectedTalent.id)}
+                  >
+                    <Briefcase className="h-4 w-4 mr-2" />
+                    Hire Now - ${selectedTalent.hourlyRate}/hr
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    className="flex-1 border-gray-300 hover:border-black"
+                    onClick={() => handleContactTalent(selectedTalent.id)}
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                </div>
+                <div className="mt-4">
+                  <Textarea 
+                    placeholder="Write a message to introduce your project and requirements..."
+                    className="min-h-[100px] border-gray-300"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Showcase Details */}
+          {selectedShowcase && (
+            <div className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    {selectedShowcase.images.map((image, index) => (
+                      <img 
+                        key={index}
+                        src={image} 
+                        alt={`${selectedShowcase.title} ${index + 1}`}
+                        className="w-full h-40 object-cover rounded-lg border border-gray-200"
+                      />
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-center gap-4 text-sm text-gray-600">
+                    <div className="flex items-center gap-1">
+                      <Eye className="h-4 w-4" />
+                      {selectedShowcase.views.toLocaleString()} views
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Heart className="h-4 w-4" />
+                      {selectedShowcase.likes.toLocaleString()} likes
+                    </div>
+                    <span>{selectedShowcase.timeAgo}</span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-xl font-bold text-black mb-2">{selectedShowcase.title}</h3>
+                    <p className="text-gray-600 mb-4">{selectedShowcase.description}</p>
+                    
+                    <div className="space-y-3">
+                      <div>
+                        <span className="text-sm text-gray-500">Category:</span>
+                        <Badge className="ml-2 bg-gray-100 text-gray-800">{selectedShowcase.category}</Badge>
+                      </div>
+                      
+                      <div>
+                        <span className="text-sm text-gray-500">Difficulty:</span>
+                        <Badge className="ml-2 bg-blue-100 text-blue-800">{selectedShowcase.difficulty}</Badge>
+                      </div>
+
+                      <div>
+                        <span className="text-sm text-gray-500">Format:</span>
+                        <Badge className="ml-2 bg-green-100 text-green-800">{selectedShowcase.format}</Badge>
+                      </div>
+
+                      {selectedShowcase.price && (
+                        <div>
+                          <span className="text-sm text-gray-500">Price:</span>
+                          <span className="ml-2 font-bold text-green-600">${selectedShowcase.price}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Tools Used</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedShowcase.tools.map((tool, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                          {tool}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Tags</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedShowcase.tags.map((tag, index) => (
+                        <Badge key={index} className="bg-black text-white">
+                          #{tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t pt-4">
+                <div className="flex items-center gap-4 mb-4">
+                  <img 
+                    src={selectedShowcase.creator.avatar} 
+                    alt={selectedShowcase.creator.name}
+                    className="w-12 h-12 rounded-full object-cover border border-gray-200"
+                  />
+                  <div>
+                    <div className="font-semibold text-black">{selectedShowcase.creator.name}</div>
+                    <div className="text-sm text-gray-600">{selectedShowcase.creator.specialty}</div>
+                  </div>
+                  <Button variant="outline" className="ml-auto border-gray-300 hover:border-black">
+                    <User className="h-4 w-4 mr-2" />
+                    View Profile
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Challenge Details */}
+          {selectedChallenge && (
+            <div className="space-y-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-sm text-gray-500">Sponsor:</span>
+                      <div className="font-semibold text-black">{selectedChallenge.sponsor}</div>
+                    </div>
+                    
+                    <div>
+                      <span className="text-sm text-gray-500">Prize:</span>
+                      <div className="text-2xl font-bold text-green-600">{selectedChallenge.prize}</div>
+                    </div>
+                    
+                    <div>
+                      <span className="text-sm text-gray-500">Deadline:</span>
+                      <div className="font-semibold text-black">{selectedChallenge.deadline}</div>
+                    </div>
+                    
+                    <div>
+                      <span className="text-sm text-gray-500">Category:</span>
+                      <Badge className="ml-2 bg-gray-100 text-gray-800">{selectedChallenge.category}</Badge>
+                    </div>
+                    
+                    <div>
+                      <span className="text-sm text-gray-500">Difficulty:</span>
+                      <Badge className="ml-2 bg-blue-100 text-blue-800">{selectedChallenge.difficulty}</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Participation</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Current Participants</span>
+                        <span className="font-bold text-black">{selectedChallenge.participants.toLocaleString()}</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-3">
+                        <div 
+                          className="bg-black h-3 rounded-full transition-all duration-500" 
+                          style={{ width: `${Math.min((selectedChallenge.participants / 5000) * 100, 100)}%` }}
+                        />
+                      </div>
+                      <div className="text-xs text-gray-500">Target: 5,000 participants</div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Status</h4>
+                    <Badge className={`${
+                      selectedChallenge.status === 'active' ? 'bg-green-100 text-green-800' :
+                      selectedChallenge.status === 'upcoming' ? 'bg-blue-100 text-blue-800' :
+                      'bg-gray-100 text-gray-800'
+                    }`}>
+                      {selectedChallenge.status.charAt(0).toUpperCase() + selectedChallenge.status.slice(1)}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-semibold text-black mb-3">Challenge Description</h4>
+                <p className="text-gray-700 leading-relaxed">{selectedChallenge.description}</p>
+              </div>
+
+              <div className="border-t pt-4">
+                <Button 
+                  className="w-full bg-black text-white hover:bg-gray-800"
+                  onClick={() => handleJoinChallenge(selectedChallenge.id)}
+                  disabled={selectedChallenge.status === 'completed'}
+                >
+                  {selectedChallenge.status === 'active' ? (
+                    <>
+                      <Trophy className="h-4 w-4 mr-2" />
+                      Join Challenge Now
+                    </>
+                  ) : selectedChallenge.status === 'upcoming' ? (
+                    <>
+                      <Bell className="h-4 w-4 mr-2" />
+                      Get Notified When Live
+                    </>
+                  ) : (
+                    'Challenge Completed'
+                  )}
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
