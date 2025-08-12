@@ -518,7 +518,7 @@ export default function StoryCommerce() {
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-full bg-black flex items-center justify-center">
                               <span className="text-white font-bold">SB</span>
                             </div>
                             <div>
