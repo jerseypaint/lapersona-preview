@@ -125,64 +125,64 @@ export default function FashionPredictionMarket() {
   });
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-white text-black p-6">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <div className="bg-gradient-to-r from-black to-gray-800 p-3 rounded-xl">
+            <div className="bg-black border border-black p-3 rounded-xl">
               <Brain className="w-8 h-8 text-white" />
             </div>
             <div>
-              <h1 className="text-4xl font-bold text-white">
+              <h1 className="text-4xl font-bold text-black">
                 Fashion Prediction Market
               </h1>
-              <p className="text-gray-300 text-lg">Real-money betting on fashion trends with AI-powered insights</p>
+              <p className="text-gray-600 text-lg">Real-money betting on fashion trends with AI-powered insights</p>
             </div>
           </div>
 
           {/* Market Stats */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <Card className="bg-black border-white shadow-sm">
+            <Card className="bg-white border-black shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <DollarSign className="w-5 h-5 text-white" />
+                  <DollarSign className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-300">Total Volume</p>
-                    <p className="text-xl font-bold text-white">$2.4M</p>
+                    <p className="text-sm text-gray-600">Total Volume</p>
+                    <p className="text-xl font-bold text-black">$2.4M</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black border-white shadow-sm">
+            <Card className="bg-white border-black shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-white" />
+                  <Users className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-300">Active Traders</p>
-                    <p className="text-xl font-bold text-white">8,450</p>
+                    <p className="text-sm text-gray-600">Active Traders</p>
+                    <p className="text-xl font-bold text-black">8,450</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black border-white shadow-sm">
+            <Card className="bg-white border-black shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-white" />
+                  <Activity className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-300">24h Volume</p>
-                    <p className="text-xl font-bold text-white">$189K</p>
+                    <p className="text-sm text-gray-600">24h Volume</p>
+                    <p className="text-xl font-bold text-black">$189K</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
-            <Card className="bg-black border-white shadow-sm">
+            <Card className="bg-white border-black shadow-sm">
               <CardContent className="p-4">
                 <div className="flex items-center gap-2">
-                  <Trophy className="w-5 h-5 text-white" />
+                  <Trophy className="w-5 h-5 text-black" />
                   <div>
-                    <p className="text-sm text-gray-300">Top Accuracy</p>
-                    <p className="text-xl font-bold text-white">89%</p>
+                    <p className="text-sm text-gray-600">Top Accuracy</p>
+                    <p className="text-xl font-bold text-black">89%</p>
                   </div>
                 </div>
               </CardContent>
@@ -191,28 +191,28 @@ export default function FashionPredictionMarket() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-black border border-white p-1 rounded-xl grid grid-cols-6 w-full">
-            <TabsTrigger value="market" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+          <TabsList className="bg-white border border-black p-1 rounded-xl grid grid-cols-6 w-full">
+            <TabsTrigger value="market" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <BarChart3 className="w-4 h-4 mr-2" />
               Market
             </TabsTrigger>
-            <TabsTrigger value="portfolio" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+            <TabsTrigger value="portfolio" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Wallet className="w-4 h-4 mr-2" />
               Portfolio
             </TabsTrigger>
-            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+            <TabsTrigger value="leaderboard" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Crown className="w-4 h-4 mr-2" />
               Leaderboard
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <LineChart className="w-4 h-4 mr-2" />
               Analytics
             </TabsTrigger>
-            <TabsTrigger value="ai-insights" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+            <TabsTrigger value="ai-insights" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Brain className="w-4 h-4 mr-2" />
               AI Insights
             </TabsTrigger>
-            <TabsTrigger value="create" className="data-[state=active]:bg-white data-[state=active]:text-black text-white">
+            <TabsTrigger value="create" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <Sparkles className="w-4 h-4 mr-2" />
               Create
             </TabsTrigger>
@@ -223,10 +223,10 @@ export default function FashionPredictionMarket() {
             {/* Filters */}
             <div className="flex gap-4 mb-6">
               <Select value={filter} onValueChange={setFilter}>
-                <SelectTrigger className="w-48 bg-black border-white text-white">
+                <SelectTrigger className="w-48 bg-white border-black text-black">
                   <SelectValue placeholder="Filter by category" />
                 </SelectTrigger>
-                <SelectContent className="bg-black border-white text-white">
+                <SelectContent className="bg-white border-black text-black">
                   <SelectItem value="all">All Categories</SelectItem>
                   <SelectItem value="aesthetic">Aesthetic Trends</SelectItem>
                   <SelectItem value="market">Market Dynamics</SelectItem>
@@ -238,7 +238,7 @@ export default function FashionPredictionMarket() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className={`border-white text-white ${quickFilter === 'hot' ? 'bg-white text-black' : ''}`}
+                  className={`border-black text-black ${quickFilter === 'hot' ? 'bg-black text-white' : ''}`}
                   onClick={() => setQuickFilter(quickFilter === 'hot' ? 'all' : 'hot')}
                 >
                   <TrendingUp className="w-4 h-4 mr-2" />
@@ -247,7 +247,7 @@ export default function FashionPredictionMarket() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className={`border-white text-white ${quickFilter === 'ending-soon' ? 'bg-white text-black' : ''}`}
+                  className={`border-black text-black ${quickFilter === 'ending-soon' ? 'bg-black text-white' : ''}`}
                   onClick={() => setQuickFilter(quickFilter === 'ending-soon' ? 'all' : 'ending-soon')}
                 >
                   <Timer className="w-4 h-4 mr-2" />
@@ -256,7 +256,7 @@ export default function FashionPredictionMarket() {
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className={`border-white text-white ${quickFilter === 'high-volume' ? 'bg-white text-black' : ''}`}
+                  className={`border-black text-black ${quickFilter === 'high-volume' ? 'bg-black text-white' : ''}`}
                   onClick={() => setQuickFilter(quickFilter === 'high-volume' ? 'all' : 'high-volume')}
                 >
                   <Bolt className="w-4 h-4 mr-2" />
@@ -268,12 +268,12 @@ export default function FashionPredictionMarket() {
             {/* Prediction Cards */}
             <div className="grid gap-6">
               {filteredPredictions.length === 0 ? (
-                <Card className="bg-black border-white shadow-sm">
+                <Card className="bg-white border-black shadow-sm">
                   <CardContent className="p-6 text-center">
-                    <p className="text-gray-300 text-lg">No predictions match your current filters</p>
+                    <p className="text-gray-600 text-lg">No predictions match your current filters</p>
                     <Button 
                       variant="outline" 
-                      className="mt-4 border-white text-white"
+                      className="mt-4 border-black text-black"
                       onClick={() => {
                         setFilter('all');
                         setQuickFilter('all');
@@ -285,13 +285,13 @@ export default function FashionPredictionMarket() {
                 </Card>
               ) : (
                 filteredPredictions.map((prediction) => (
-                <Card key={prediction.id} className="bg-black border-white shadow-sm">
+                <Card key={prediction.id} className="bg-white border-black shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-2">
-                          <h3 className="text-xl font-bold text-white">{prediction.title}</h3>
-                          <Badge variant="secondary" className="bg-white text-black">
+                          <h3 className="text-xl font-bold text-black">{prediction.title}</h3>
+                          <Badge variant="secondary" className="bg-black text-white">
                             {prediction.category}
                           </Badge>
                           <Badge variant="outline" className={`${
@@ -302,30 +302,30 @@ export default function FashionPredictionMarket() {
                             AI: {prediction.aiPrediction}
                           </Badge>
                         </div>
-                        <p className="text-gray-300 mb-4">{prediction.description}</p>
+                        <p className="text-gray-600 mb-4">{prediction.description}</p>
                         
                         <div className="flex gap-6 mb-4">
                           <div className="flex items-center gap-2">
-                            <DollarSign className="w-4 h-4 text-white" />
-                            <span className="text-sm text-gray-300">Pool: ${prediction.totalPool.toLocaleString()}</span>
+                            <DollarSign className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">Pool: ${prediction.totalPool.toLocaleString()}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Users className="w-4 h-4 text-white" />
-                            <span className="text-sm text-gray-300">{prediction.participants} traders</span>
+                            <Users className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.participants} traders</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Calendar className="w-4 h-4 text-white" />
-                            <span className="text-sm text-gray-300">{prediction.timeLeft} left</span>
+                            <Calendar className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.timeLeft} left</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <Star className="w-4 h-4 text-white" />
-                            <span className="text-sm text-gray-300">{prediction.expertRating}/5 expert rating</span>
+                            <Star className="w-4 h-4 text-black" />
+                            <span className="text-sm text-gray-600">{prediction.expertRating}/5 expert rating</span>
                           </div>
                         </div>
 
                         <div className="flex gap-2 mb-4">
                           {prediction.tags.map((tag) => (
-                            <Badge key={tag} variant="outline" className="text-xs border-white text-white">
+                            <Badge key={tag} variant="outline" className="text-xs border-black text-black">
                               {tag}
                             </Badge>
                           ))}
@@ -336,12 +336,12 @@ export default function FashionPredictionMarket() {
                         <div className="mb-4">
                           <div className="flex gap-4">
                             <div className="text-center">
-                              <p className="text-sm text-gray-300">YES</p>
-                              <p className="text-2xl font-bold text-green-400">{prediction.currentOdds.yes}x</p>
+                              <p className="text-sm text-gray-600">YES</p>
+                              <p className="text-2xl font-bold text-green-600">{prediction.currentOdds.yes}x</p>
                             </div>
                             <div className="text-center">
-                              <p className="text-sm text-gray-300">NO</p>
-                              <p className="text-2xl font-bold text-red-400">{prediction.currentOdds.no}x</p>
+                              <p className="text-sm text-gray-600">NO</p>
+                              <p className="text-2xl font-bold text-red-600">{prediction.currentOdds.no}x</p>
                             </div>
                           </div>
                         </div>
@@ -349,7 +349,7 @@ export default function FashionPredictionMarket() {
                         <Dialog>
                           <DialogTrigger asChild>
                             <Button 
-                              className="bg-white text-black hover:bg-gray-200"
+                              className="bg-black text-white hover:bg-gray-800"
                               onClick={() => setSelectedPrediction(prediction)}
                             >
                               Place Bet
