@@ -648,6 +648,20 @@ export default function TalentHub() {
     });
   };
 
+  const handleBookTalent = (talent: TalentProfile) => {
+    toast({
+      title: "Booking Request Sent",
+      description: `Your booking request has been sent to ${talent.name}. They will respond within ${talent.responseTime}.`,
+    });
+  };
+
+  const handleMessageTalent = (talent: TalentProfile) => {
+    toast({
+      title: "Message Sent",
+      description: `Your message has been sent to ${talent.name}. Expected response within ${talent.responseTime}.`,
+    });
+  };
+
   const filteredShowcases = mockShowcases.filter(showcase => {
     const matchesSearch = showcase.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          showcase.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -832,8 +846,19 @@ export default function TalentHub() {
 
                   {/* Sort Options */}
                   <div className="flex items-center justify-between">
-                    <div className="text-sm text-gray-600">
-                      Showing {filteredShowcases.length} results
+                    <div className="flex items-center gap-4 text-sm text-gray-600">
+                      <span>Showing {filteredShowcases.length} results</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-green-600 font-medium">
+                          {filteredShowcases.filter(s => s.creator.availability === 'Available').length} Available Now
+                        </span>
+                        <span className="text-blue-600 font-medium">
+                          {filteredShowcases.filter(s => s.isFree).length} Free Content
+                        </span>
+                        <span className="text-purple-600 font-medium">
+                          {filteredShowcases.filter(s => s.featured).length} Featured
+                        </span>
+                      </div>
                     </div>
                     <Select value={sortBy} onValueChange={setSortBy}>
                       <SelectTrigger className="w-40 border-gray-300">
@@ -930,8 +955,12 @@ export default function TalentHub() {
                             <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                             {showcase.creator.rating}
                           </span>
-                          <span>${showcase.creator.hourlyRate}/hr</span>
+                          <span className="font-medium text-green-600">${showcase.creator.hourlyRate}/hr</span>
                           <span>{showcase.creator.completedProjects} projects</span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="h-3 w-3" />
+                            {showcase.creator.responseTime || '2h'} response
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -960,39 +989,72 @@ export default function TalentHub() {
                       )}
                     </div>
 
-                    {/* Engagement & Actions */}
+                    {/* Engagement & Booking Actions */}
                     <div className="space-y-3 pt-2 border-t border-gray-100">
-                      <div className="flex items-center justify-between text-sm text-gray-500">
-                        <div className="flex items-center gap-3">
+                      {/* Engagement Stats */}
+                      <div className="flex items-center justify-between text-sm">
+                        <div className="flex items-center gap-3 text-gray-500">
                           <button className="flex items-center gap-1 hover:text-red-500 transition-colors">
                             <Heart className="h-3 w-3" />
                             <span className="text-xs">{showcase.likes.toLocaleString()}</span>
                           </button>
                           <button className="flex items-center gap-1 hover:text-blue-500 transition-colors">
                             <MessageCircle className="h-3 w-3" />
+                            <span className="text-xs">{showcase.comments || 23}</span>
                           </button>
                           <button className="flex items-center gap-1 hover:text-green-500 transition-colors">
                             <Share2 className="h-3 w-3" />
                           </button>
                         </div>
+                        <div className="flex items-center gap-1 text-xs text-gray-500">
+                          <Calendar className="h-3 w-3" />
+                          <span>Available {showcase.creator.nextAvailability || 'today'}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
+
+                      {/* Quick Booking Info */}
+                      <div className="bg-gray-50 rounded-lg p-2 text-xs">
+                        <div className="flex justify-between items-center">
+                          <span className="text-gray-600">Starting Rate:</span>
+                          <span className="font-semibold text-black">${showcase.creator.hourlyRate}/hr</span>
+                        </div>
+                        <div className="flex justify-between items-center mt-1">
+                          <span className="text-gray-600">Min. Project:</span>
+                          <span className="text-black">${showcase.creator.minProject || 500}</span>
+                        </div>
+                      </div>
+
+                      {/* Action Buttons */}
+                      <div className="space-y-2">
                         <Button 
                           variant="outline" 
                           size="sm"
-                          className="flex-1 text-xs border-gray-300 text-gray-700 hover:border-black hover:text-black h-8"
+                          className="w-full text-xs border-gray-300 text-gray-700 hover:border-black hover:text-black h-8"
                           onClick={() => handleViewShowcaseDetails(showcase)}
                         >
                           <Eye className="h-3 w-3 mr-1" />
-                          View Details
+                          View Full Portfolio
                         </Button>
-                        <Button 
-                          size="sm" 
-                          className="flex-1 text-xs bg-black text-white hover:bg-gray-800 h-8"
-                          onClick={() => handleFollowCreator(showcase.creator.id)}
-                        >
-                          Follow
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            size="sm" 
+                            className="flex-1 text-xs bg-black text-white hover:bg-gray-800 h-8"
+                            onClick={() => handleBookTalent(showcase.creator)}
+                            disabled={showcase.creator.availability === 'Unavailable'}
+                          >
+                            <Briefcase className="h-3 w-3 mr-1" />
+                            {showcase.creator.availability === 'Available' ? 'Book Now' : 'Get Quote'}
+                          </Button>
+                          <Button 
+                            variant="outline"
+                            size="sm" 
+                            className="flex-1 text-xs border-gray-300 text-gray-700 hover:border-black hover:text-black h-8"
+                            onClick={() => handleMessageTalent(showcase.creator)}
+                          >
+                            <MessageCircle className="h-3 w-3 mr-1" />
+                            Message
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </CardContent>
@@ -1204,13 +1266,49 @@ export default function TalentHub() {
                       </div>
                     </div>
 
-                    <Button 
-                      className="w-full bg-black text-white hover:bg-gray-800"
-                      onClick={() => handleBookMentor(mentor.id)}
-                    >
-                      <GraduationCap className="h-4 w-4 mr-2" />
-                      Book Session
-                    </Button>
+                    <div className="space-y-3 pt-4 border-t border-gray-100">
+                      <div className="text-center">
+                        <div className="text-sm text-gray-600 mb-2">Available Today</div>
+                        <Badge className={`${
+                          mentor.profile.availability === 'Available' 
+                            ? 'bg-green-100 text-green-800' 
+                            : 'bg-orange-100 text-orange-800'
+                        }`}>
+                          {mentor.profile.availability}
+                        </Badge>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button 
+                          className="w-full bg-black text-white hover:bg-gray-800"
+                          onClick={() => handleBookMentor(mentor.id)}
+                          disabled={mentor.profile.availability === 'Booked'}
+                        >
+                          <GraduationCap className="h-4 w-4 mr-2" />
+                          Book Session - ${mentor.pricing.perHour}/hr
+                        </Button>
+                        <div className="flex gap-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                            onClick={() => handleViewTalentDetails(mentor.profile)}
+                          >
+                            <User className="h-4 w-4 mr-1" />
+                            View Profile
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                            onClick={() => handleMessageTalent(mentor.profile)}
+                          >
+                            <MessageCircle className="h-4 w-4 mr-1" />
+                            Message
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -1286,35 +1384,72 @@ export default function TalentHub() {
                       </div>
                     </div>
 
-                    <div className="text-center">
-                      <div className="text-lg font-bold text-black">${profile.hourlyRate}/hr</div>
-                      <div className="text-sm text-gray-600">{profile.availability}</div>
+                    <div className="space-y-3">
+                      {/* Pricing & Availability */}
+                      <div className="bg-gray-50 rounded-lg p-3 text-center">
+                        <div className="text-lg font-bold text-black">${profile.hourlyRate}/hr</div>
+                        <div className={`text-sm font-medium ${
+                          profile.availability === 'Available' ? 'text-green-600' :
+                          profile.availability === 'Busy' ? 'text-orange-600' : 'text-red-600'
+                        }`}>
+                          {profile.availability}
+                        </div>
+                        <div className="flex items-center justify-center gap-1 text-xs text-gray-500 mt-1">
+                          <Clock className="h-3 w-3" />
+                          <span>Responds in {profile.responseTime}</span>
+                        </div>
+                      </div>
+
+                      {/* Quick Stats */}
+                      <div className="text-xs text-gray-600 space-y-1">
+                        <div className="flex justify-between">
+                          <span>Min. project:</span>
+                          <span className="font-medium text-black">${profile.earnings.averageProject}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Success rate:</span>
+                          <span className="font-medium text-green-600">98%</span>
+                        </div>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
                       <Button 
                         size="sm" 
                         className="w-full bg-black text-white hover:bg-gray-800"
-                        onClick={() => handleViewTalentDetails(profile)}
+                        onClick={() => handleBookTalent(profile)}
+                        disabled={profile.availability === 'Booked'}
                       >
-                        <User className="h-3 w-3 mr-2" />
-                        View Details
+                        <Briefcase className="h-3 w-3 mr-2" />
+                        {profile.availability === 'Available' ? 'Book Now' : 
+                         profile.availability === 'Busy' ? 'Request Quote' : 'Unavailable'}
                       </Button>
-                      <div className="flex gap-2">
+                      <div className="flex gap-1">
                         <Button 
                           variant="outline" 
                           size="sm" 
-                          className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                          className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black h-8 text-xs"
+                          onClick={() => handleViewTalentDetails(profile)}
+                        >
+                          <User className="h-3 w-3 mr-1" />
+                          Details
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black h-8 text-xs"
+                          onClick={() => handleMessageTalent(profile)}
                         >
                           <MessageCircle className="h-3 w-3 mr-1" />
                           Message
                         </Button>
                         <Button 
+                          variant="outline"
                           size="sm" 
-                          className="flex-1 bg-gray-800 text-white hover:bg-black"
+                          className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black h-8 text-xs"
                           onClick={() => handleFollowCreator(profile.id)}
                         >
-                          Follow
+                          <Heart className="h-3 w-3" />
                         </Button>
                       </div>
                     </div>
