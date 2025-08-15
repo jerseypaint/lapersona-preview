@@ -195,6 +195,9 @@ export default function FashionEducation() {
   });
   const [showStartLearningPathDetails, setShowStartLearningPathDetails] = useState(false);
   const [startLearningPathDetailsStep, setStartLearningPathDetailsStep] = useState(1);
+  const [showCourseDetails, setShowCourseDetails] = useState(false);
+  const [courseDetailsStep, setCourseDetailsStep] = useState(1);
+  const [selectedCourseForDetails, setSelectedCourseForDetails] = useState<Course | null>(null);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -902,6 +905,13 @@ export default function FashionEducation() {
   const handleStartLearningPathDetails = () => {
     setShowStartLearningPathDetails(true);
     setStartLearningPathDetailsStep(1);
+  };
+
+  // Handler for Course Details
+  const handleCourseDetails = (course: Course) => {
+    setSelectedCourseForDetails(course);
+    setShowCourseDetails(true);
+    setCourseDetailsStep(1);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -2434,7 +2444,7 @@ export default function FashionEducation() {
                     <div className="flex gap-2">
                       <Button 
                         className="flex-1 bg-purple-600 hover:bg-purple-700"
-                        onClick={() => { setSelectedCourse(course); setShowCourseModal(true); }}
+                        onClick={() => handleCourseDetails(course)}
                       >
                         View Details
                       </Button>
@@ -3502,6 +3512,323 @@ export default function FashionEducation() {
                   <Button 
                     className="bg-black text-white hover:bg-gray-800"
                     onClick={() => setShowStartLearningPathDetails(false)}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Complete
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Course Details Modal */}
+      {showCourseDetails && selectedCourseForDetails && (
+        <Dialog open={showCourseDetails} onOpenChange={setShowCourseDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <BookOpen className="h-8 w-8 text-black" />
+                Course Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced course analysis platform with comprehensive curriculum insights, instructor evaluation, and intelligent learning optimization for maximum educational success
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  courseDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  courseDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  courseDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {courseDetailsStep === 1 && "Course Overview"}
+                  {courseDetailsStep === 2 && "Curriculum Analysis"}
+                  {courseDetailsStep === 3 && "AI Insights"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {courseDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Course Overview */}
+            {courseDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">{selectedCourseForDetails.title}</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    {selectedCourseForDetails.description}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Clock className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedCourseForDetails.duration}h</h4>
+                      <p className="text-gray-600 text-sm">Total Duration</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <BookOpen className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedCourseForDetails.modules}</h4>
+                      <p className="text-gray-600 text-sm">Modules</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Star className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedCourseForDetails.rating}</h4>
+                      <p className="text-gray-600 text-sm">Student Rating</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Users className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedCourseForDetails.students.toLocaleString()}</h4>
+                      <p className="text-gray-600 text-sm">Students Enrolled</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black">Skills You'll Learn</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedCourseForDetails.skills.map((skill, index) => (
+                          <Badge key={index} className="bg-blue-100 border border-blue-500 text-blue-600">
+                            {skill}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black">Career Outcomes</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Average Salary</span>
+                        <span className="text-black font-bold">${selectedCourseForDetails.jobOutcomes.avgSalary.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Placement Rate</span>
+                        <span className="text-black font-bold">{selectedCourseForDetails.jobOutcomes.placementRate}%</span>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCourseDetailsStep(2)}
+                  >
+                    View Curriculum Analysis
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Curriculum Analysis */}
+            {courseDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Curriculum Analysis</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Comprehensive curriculum breakdown featuring module-by-module analysis, learning objectives, 
+                    practical assignments, and industry-aligned skill development with real-time progress tracking 
+                    and sophisticated educational pathway enhancement for maximum learning effectiveness.
+                  </p>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Master {selectedCourseForDetails.title}?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Join {selectedCourseForDetails.students.toLocaleString()} students with {selectedCourseForDetails.rating}/5 rating and comprehensive industry-aligned curriculum.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-blue-600 text-white">{selectedCourseForDetails.modules} Modules</Badge>
+                      <Badge className="bg-green-600 text-white">{selectedCourseForDetails.duration}h Content</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <BookOpen className="w-4 h-4 mr-2" />
+                      Enroll Now
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCourseDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCourseDetailsStep(3)}
+                  >
+                    View AI Insights
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Insights */}
+            {courseDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Course Insights</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent course recommendations and actionable insights powered by advanced AI analysis to optimize 
+                    your learning journey, enhance skill acquisition, and maximize career outcomes with 
+                    personalized study suggestions and professional guidance for seamless educational success.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <BookOpen className="h-6 w-6 text-blue-600" />
+                        Smart Learning Path
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent learning path optimization recommendations based on comprehensive skill analysis, 
+                        course objectives, and professional career alignment standards.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Course Flow</Badge>
+                            <span className="text-black font-semibold text-sm">Optimal Learning Sequence</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Complete {selectedCourseForDetails.modules} modules in optimized sequence to maximize retention by 94%.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-blue-600 text-white text-xs">Apply Path</Button>
+                            <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Customize</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-green-100 text-green-700 text-xs">Skills</Badge>
+                            <span className="text-black font-semibold text-sm">Skill Development Track</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Focus on {selectedCourseForDetails.skills.length} core skills to boost career readiness by 87%.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-green-600 text-white text-xs">Start Track</Button>
+                            <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Preview</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-green-600" />
+                        Success Prediction
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced success prediction and completion optimization recommendations to enhance learning outcomes, 
+                        skill mastery, and career advancement potential.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Completion Probability</h5>
+                            <p className="text-gray-600 text-xs">Based on your learning profile</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">92.4%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">High</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Career Impact</h5>
+                            <p className="text-gray-600 text-xs">Projected outcome influence</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">8.7/10</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-green-600 text-white">
+                        <BookOpen className="h-4 w-4 mr-2" />
+                        Enroll with AI Optimization
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Master {selectedCourseForDetails.title}?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Join {selectedCourseForDetails.students.toLocaleString()} students with {selectedCourseForDetails.rating}/5 rating and comprehensive industry-aligned curriculum.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-blue-600 text-white">{selectedCourseForDetails.modules} Modules</Badge>
+                      <Badge className="bg-green-600 text-white">{selectedCourseForDetails.duration}h Content</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <BookOpen className="w-4 h-4 mr-2" />
+                      Enroll Now
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCourseDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => setShowCourseDetails(false)}
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Complete
