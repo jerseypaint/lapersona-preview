@@ -151,6 +151,8 @@ export default function FashionNewsEditorial() {
   const [aiStyleAssistantDetailsStep, setAiStyleAssistantDetailsStep] = useState(1);
   const [showPhotoLibraryDetails, setShowPhotoLibraryDetails] = useState(false);
   const [photoLibraryDetailsStep, setPhotoLibraryDetailsStep] = useState(1);
+  const [showArticleGeneratorDetails, setShowArticleGeneratorDetails] = useState(false);
+  const [articleGeneratorDetailsStep, setArticleGeneratorDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -746,6 +748,12 @@ export default function FashionNewsEditorial() {
     setPhotoLibraryDetailsStep(1);
   };
 
+  // Handler for Article Generator Details
+  const handleArticleGeneratorDetails = () => {
+    setShowArticleGeneratorDetails(true);
+    setArticleGeneratorDetailsStep(1);
+  };
+
   const renderMainContent = () => {
     if (isWriting) {
       return (
@@ -859,13 +867,23 @@ export default function FashionNewsEditorial() {
                 <CardTitle className="text-black">Writing Tools</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <Button 
-                  className="w-full bg-black text-white"
-                  onClick={() => setShowArticleGeneratorModal(true)}
-                >
-                  <PenTool className="h-4 w-4 mr-2" />
-                  Article Generator
-                </Button>
+                <div className="flex gap-1">
+                  <Button 
+                    className="flex-1 bg-black text-white"
+                    onClick={() => setShowArticleGeneratorModal(true)}
+                  >
+                    <PenTool className="h-4 w-4 mr-2" />
+                    Article Generator
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleArticleGeneratorDetails}
+                    className="border-black text-black bg-white text-xs px-2"
+                  >
+                    Details
+                  </Button>
+                </div>
                 <div className="space-y-2">
                   <div className="flex gap-1">
                     <Button 
@@ -9688,6 +9706,357 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowPhotoLibraryDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Article Generator Details Modal */}
+    {showArticleGeneratorDetails && (
+      <Dialog open={showArticleGeneratorDetails} onOpenChange={setShowArticleGeneratorDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <PenTool className="h-8 w-8 text-black" />
+              Article Generator Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered article generation platform with comprehensive content creation, writing assistance, and intelligent editorial optimization for maximum journalistic excellence
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                articleGeneratorDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                articleGeneratorDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                articleGeneratorDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                articleGeneratorDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                4
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {articleGeneratorDetailsStep === 1 && "Article Generator Overview"}
+                {articleGeneratorDetailsStep === 2 && "Creation Capabilities"}
+                {articleGeneratorDetailsStep === 3 && "Technical Infrastructure"}
+                {articleGeneratorDetailsStep === 4 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {articleGeneratorDetailsStep} of 4</div>
+            </div>
+          </div>
+
+          {/* Step 1: Article Generator Overview */}
+          {articleGeneratorDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Article Generator Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered article generation platform providing comprehensive content creation, 
+                  writing assistance, and intelligent editorial optimization with real-time content processing 
+                  and sophisticated journalistic article generation for maximum editorial excellence and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <PenTool className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">245,672</h4>
+                    <p className="text-gray-600 text-sm">Articles Generated Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <FileText className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">97.9%</h4>
+                    <p className="text-gray-600 text-sm">Content Quality Score</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">23s</h4>
+                    <p className="text-gray-600 text-sm">Average Generation Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Sparkles className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">168.3K</h4>
+                    <p className="text-gray-600 text-sm">Editorial Enhancements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setArticleGeneratorDetailsStep(2)}
+                >
+                  View Creation Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Creation Capabilities */}
+          {articleGeneratorDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Article Creation Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered article creation capabilities featuring intelligent content generation, 
+                  comprehensive editorial assistance, professional writing optimization, and advanced 
+                  journalistic article creation tools with real-time content enhancement and sophisticated editorial intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Content Creation with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI article generation capabilities with 97.9% content quality score and professional-grade writing tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">245K+ Articles Generated</Badge>
+                    <Badge className="bg-green-600 text-white">97.9% Quality</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <PenTool className="w-4 h-4 mr-2" />
+                    Start Article Generator
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setArticleGeneratorDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setArticleGeneratorDetailsStep(3)}
+                >
+                  View Technical Infrastructure
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {articleGeneratorDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Technical Infrastructure</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Enterprise-grade technical infrastructure powering advanced AI article generation with high-performance 
+                  content processing engines, scalable cloud architecture, and real-time writing assistance 
+                  with comprehensive security and reliability features for professional editorial content creation.
+                </p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <h4 className="text-black font-bold text-lg mb-3 flex items-center gap-2">
+                  <Info className="h-5 w-5 text-blue-600" />
+                  Article Generation Architecture
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Content Processing</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Real-time article generation and optimization</li>
+                      <li>• Advanced natural language processing algorithms</li>
+                      <li>• Editorial style and tone analysis</li>
+                      <li>• Content quality assessment and scoring</li>
+                      <li>• Automated fact-checking and verification</li>
+                      <li>• Professional journalism standards compliance</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Quality Assurance</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Multi-layer content validation system</li>
+                      <li>• Editorial expert review integration</li>
+                      <li>• Continuous learning and improvement</li>
+                      <li>• A/B testing for content optimization</li>
+                      <li>• Quality metrics monitoring and enhancement</li>
+                      <li>• User feedback incorporation and analysis</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setArticleGeneratorDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setArticleGeneratorDetailsStep(4)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: AI Recommendations */}
+          {articleGeneratorDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Article Generation Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent article generation recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial content creation effectiveness, enhance writing quality, and maximize reader impact with 
+                  personalized generation suggestions and professional guidance for seamless content optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <PenTool className="h-6 w-6 text-blue-600" />
+                      Smart Content Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent content optimization recommendations based on comprehensive writing analysis, 
+                      editorial assessment, and professional journalistic content creation standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Content</Badge>
+                          <span className="text-black font-semibold text-sm">Writing Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 21 writing elements to improve content quality score from 8.7 to 9.9.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Editorial</Badge>
+                          <span className="text-black font-semibold text-sm">Article Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 17 editorial improvements to boost article impact and reader engagement.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Content Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced content performance optimization recommendations to enhance article effectiveness, 
+                      writing improvements, and overall editorial content quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Content Quality Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ quality score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">93.1%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Editorial Excellence</h5>
+                          <p className="text-gray-600 text-xs">Optimize for journalism</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.7/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <PenTool className="h-4 w-4 mr-2" />
+                      Apply All Content Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Content Creation with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI article generation capabilities with 97.9% content quality score and professional-grade writing tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">245K+ Articles Generated</Badge>
+                    <Badge className="bg-green-600 text-white">97.9% Quality</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <PenTool className="w-4 h-4 mr-2" />
+                    Start Article Generator
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setArticleGeneratorDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowArticleGeneratorDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
