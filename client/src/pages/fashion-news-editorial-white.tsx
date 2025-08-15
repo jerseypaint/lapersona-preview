@@ -104,6 +104,8 @@ export default function FashionNewsEditorial() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [showAIStyleAssistantModal, setShowAIStyleAssistantModal] = useState(false);
   const [aiStyleAssistantStep, setAiStyleAssistantStep] = useState(1);
+  const [showPhotoLibraryModal, setShowPhotoLibraryModal] = useState(false);
+  const [photoLibraryStep, setPhotoLibraryStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -179,6 +181,82 @@ export default function FashionNewsEditorial() {
       recommendationAccuracy: 97.3,
       userEngagement: 87.4,
       professionalUsage: 78.9
+    }
+  });
+
+  // Comprehensive Photo Library Data
+  const [photoLibraryData] = useState({
+    overview: {
+      totalImages: 47832,
+      dailyUploads: 2947,
+      activeUsers: 6142,
+      storageUsed: "2.4TB",
+      processingSpeed: "< 0.5s",
+      aiTagged: 43297,
+      fashionCategories: 34,
+      organizationAccuracy: "98.7%"
+    },
+    capabilities: {
+      smartOrganization: {
+        name: "AI-Powered Photo Organization",
+        description: "Advanced machine learning algorithms automatically categorize, tag, and organize fashion photos with exceptional accuracy",
+        features: [
+          "Automatic fashion category detection (clothing, accessories, shoes, jewelry)",
+          "Color palette analysis and extraction for styling coordination",
+          "Brand and designer recognition with 96% accuracy rate",
+          "Seasonal trend classification and style period identification"
+        ],
+        accuracy: "98.7%",
+        responseTime: "< 0.3s"
+      },
+      visualSearch: {
+        name: "Advanced Visual Search Engine",
+        description: "Sophisticated image recognition technology for finding similar styles, colors, and fashion elements",
+        features: [
+          "Reverse image search with fashion-specific algorithms",
+          "Similar style recommendations based on visual analysis",
+          "Color-based filtering and matching capabilities",
+          "Texture and pattern recognition for detailed searches"
+        ],
+        accuracy: "96.4%",
+        responseTime: "< 0.4s"
+      },
+      editorialIntegration: {
+        name: "Editorial Workflow Integration",
+        description: "Seamless integration with fashion editorial workflows for efficient content creation and publishing",
+        features: [
+          "One-click insertion into articles with automatic sizing",
+          "Batch processing for fashion week coverage and editorials",
+          "Mood board creation with drag-and-drop functionality",
+          "Social media optimization with platform-specific formatting"
+        ],
+        accuracy: "99.1%",
+        responseTime: "< 0.2s"
+      }
+    },
+    technicalInfrastructure: {
+      cloudStorage: "Enterprise-grade cloud storage with 99.9% uptime and automated backup systems",
+      imageProcessing: "Real-time image processing with advanced compression maintaining 4K quality",
+      aiModels: "Custom-trained neural networks on 500M+ fashion images for optimal recognition",
+      searchAlgorithms: "Proprietary visual search algorithms optimized for fashion and style elements",
+      apiIntegration: "RESTful APIs with real-time synchronization across editorial platforms",
+      securityProtocol: "End-to-end encryption with enterprise-grade access controls and audit logs"
+    },
+    professionalFeatures: {
+      editorialWorkflows: "Streamlined workflows for fashion editors with batch processing and automated tagging",
+      brandCollaborations: "Direct integration with fashion brands for exclusive photo access and licensing",
+      rightsManagement: "Comprehensive rights management system with usage tracking and license verification",
+      analyticsReporting: "Detailed analytics on photo performance, usage patterns, and engagement metrics",
+      teamCollaboration: "Multi-user collaboration tools with role-based permissions and review workflows",
+      customization: "Fully customizable organization systems and tagging schemas for specific editorial needs"
+    },
+    userMetrics: {
+      satisfactionRate: 97.8,
+      adoptionRate: 91.2,
+      retentionRate: 96.3,
+      searchAccuracy: 96.4,
+      userProductivity: 89.7,
+      editorialEfficiency: 84.6
     }
   });
 
@@ -403,10 +481,24 @@ export default function FashionNewsEditorial() {
                     View Details
                   </Button>
                 </div>
-                <Button className="w-full bg-black text-white">
-                  <Camera className="h-4 w-4 mr-2" />
-                  Photo Library
-                </Button>
+                <div className="space-y-2">
+                  <Button className="w-full bg-black text-white">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Photo Library
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setShowPhotoLibraryModal(true);
+                      setPhotoLibraryStep(1);
+                    }}
+                    className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                  >
+                    <Eye className="h-3 w-3 mr-1" />
+                    View Details
+                  </Button>
+                </div>
                 <Button className="w-full bg-black text-white">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   SEO Optimizer
@@ -2860,6 +2952,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Photo Library Details Modal */}
+    {showPhotoLibraryModal && (
+      <Dialog open={showPhotoLibraryModal} onOpenChange={setShowPhotoLibraryModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Camera className="w-6 h-6 mr-3 text-black" />
+              Photo Library Technology Details
+              <Badge className="ml-3 bg-black text-white">{photoLibraryStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    photoLibraryStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {photoLibraryStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${photoLibraryStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {photoLibraryStep}: {
+                photoLibraryStep === 1 ? 'Library Overview' :
+                photoLibraryStep === 2 ? 'AI Capabilities' :
+                photoLibraryStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Library Overview */}
+          {photoLibraryStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Camera className="w-5 h-5 mr-2" />
+                  Fashion Photo Library Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Images</span>
+                        <div className="flex items-center">
+                          <ImageIcon className="w-4 h-4 mr-1 text-blue-500" />
+                          <span className="font-bold text-blue-600">{photoLibraryData.overview.totalImages.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion photos managed</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Uploads</span>
+                        <span className="font-bold text-green-600">{photoLibraryData.overview.dailyUploads.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">New photos added today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Organization Accuracy</span>
+                        <span className="font-bold text-purple-600">{photoLibraryData.overview.organizationAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">AI organization accuracy</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{photoLibraryData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average processing time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-orange-600">{photoLibraryData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion editors active</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Storage Used</span>
+                        <span className="font-bold text-red-600">{photoLibraryData.overview.storageUsed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Cloud storage utilized</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">AI Tagged</span>
+                        <span className="font-bold text-indigo-600">{photoLibraryData.overview.aiTagged.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Photos automatically tagged</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Categories</span>
+                        <span className="font-bold text-teal-600">{photoLibraryData.overview.fashionCategories}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion categories organized</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    AI-Powered Fashion Photo Management
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our Photo Library leverages advanced computer vision and machine learning to automatically organize, tag, and optimize fashion photos for editorial workflows with unprecedented accuracy.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-blue-600 mb-1">47.8K+</div>
+                      <div className="text-xs text-gray-600">Photos Managed</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">98.7%</div>
+                      <div className="text-xs text-gray-600">Organization Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">&lt; 0.5s</div>
+                      <div className="text-xs text-gray-600">Processing Speed</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowPhotoLibraryModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoLibraryStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {photoLibraryStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced Photo Management Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* Smart Organization */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Settings className="w-4 h-4 mr-2 text-blue-500" />
+                      {photoLibraryData.capabilities.smartOrganization.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoLibraryData.capabilities.smartOrganization.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Accuracy Rate</div>
+                        <div className="font-bold text-blue-600">{photoLibraryData.capabilities.smartOrganization.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{photoLibraryData.capabilities.smartOrganization.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoLibraryData.capabilities.smartOrganization.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Visual Search */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Search className="w-4 h-4 mr-2 text-purple-500" />
+                      {photoLibraryData.capabilities.visualSearch.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoLibraryData.capabilities.visualSearch.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Search Accuracy</div>
+                        <div className="font-bold text-purple-600">{photoLibraryData.capabilities.visualSearch.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Search Time</div>
+                        <div className="font-bold text-green-600">{photoLibraryData.capabilities.visualSearch.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoLibraryData.capabilities.visualSearch.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Editorial Integration */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <PenTool className="w-4 h-4 mr-2 text-green-500" />
+                      {photoLibraryData.capabilities.editorialIntegration.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoLibraryData.capabilities.editorialIntegration.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Integration Accuracy</div>
+                        <div className="font-bold text-green-600">{photoLibraryData.capabilities.editorialIntegration.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                        <div className="font-bold text-green-600">{photoLibraryData.capabilities.editorialIntegration.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoLibraryData.capabilities.editorialIntegration.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoLibraryStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoLibraryStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {photoLibraryStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  Photo Library Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced Photo Management Technology
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.cloudStorage}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.imageProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.searchAlgorithms}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoLibraryData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{photoLibraryData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{photoLibraryData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{photoLibraryData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{photoLibraryData.userMetrics.searchAccuracy}%</div>
+                        <div className="text-xs text-gray-600">Search Accuracy</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{photoLibraryData.userMetrics.userProductivity}%</div>
+                        <div className="text-xs text-gray-600">User Productivity</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{photoLibraryData.userMetrics.editorialEfficiency}%</div>
+                        <div className="text-xs text-gray-600">Editorial Efficiency</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoLibraryStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoLibraryStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {photoLibraryStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional Photo Library Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion Photo Management
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <PenTool className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial Workflows
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.editorialWorkflows}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-purple-500" />
+                          Brand Collaborations
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.brandCollaborations}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Shield className="w-4 h-4 mr-2 text-green-500" />
+                          Rights Management
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.rightsManagement}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-orange-500" />
+                          Analytics Reporting
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.analyticsReporting}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-red-500" />
+                          Team Collaboration
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.teamCollaboration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-indigo-500" />
+                          Customization
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoLibraryData.professionalFeatures.customization}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Revolutionize Your Photo Management?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced photo library capabilities with 98.7% organization accuracy and professional-grade features. 
+                    Transform your fashion editorial workflow with intelligent photo management.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        47.8K+ Photos
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        98.7% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        Enterprise Grade
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Camera className="w-4 h-4 mr-2" />
+                      Launch Photo Library
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoLibraryStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowPhotoLibraryModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
