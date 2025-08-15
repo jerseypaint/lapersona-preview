@@ -606,6 +606,25 @@ export default function TalentHub() {
     urgency: 'standard',
     paymentSchedule: 'milestone'
   });
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [createType, setCreateType] = useState('');
+  const [createStep, setCreateStep] = useState(1);
+  const [createData, setCreateData] = useState({
+    title: '',
+    description: '',
+    category: '',
+    tags: [] as string[],
+    budget: '',
+    timeline: '',
+    visibility: 'public',
+    requirements: '',
+    skills: [] as string[],
+    experience: '',
+    collaboration: false,
+    images: [] as string[],
+    portfolioLink: '',
+    contactInfo: ''
+  });
   const { toast } = useToast();
 
   const handleFollowCreator = (creatorId: string) => {
@@ -744,6 +763,86 @@ export default function TalentHub() {
     return Math.round(timelineHours * selectedTalentForBooking.hourlyRate * urgencyMultiplier);
   };
 
+  const handleCreateNew = () => {
+    setIsCreateModalOpen(true);
+    setCreateStep(1);
+    setCreateType('');
+    // Reset create data
+    setCreateData({
+      title: '',
+      description: '',
+      category: '',
+      tags: [],
+      budget: '',
+      timeline: '',
+      visibility: 'public',
+      requirements: '',
+      skills: [],
+      experience: '',
+      collaboration: false,
+      images: [],
+      portfolioLink: '',
+      contactInfo: ''
+    });
+  };
+
+  const handleCreateNext = () => {
+    if (createStep < 3) {
+      setCreateStep(createStep + 1);
+    }
+  };
+
+  const handleCreatePrevious = () => {
+    if (createStep > 1) {
+      setCreateStep(createStep - 1);
+    }
+  };
+
+  const handleCreateSubmit = () => {
+    const typeLabels = {
+      'showcase': 'Portfolio Showcase',
+      'challenge': 'Fashion Challenge',
+      'collaboration': 'Collaboration Request',
+      'mentorship': 'Mentorship Opportunity',
+      'project': 'Project Brief'
+    };
+
+    toast({
+      title: "Created Successfully!",
+      description: `Your ${typeLabels[createType as keyof typeof typeLabels]} "${createData.title}" has been published and is now live.`,
+    });
+    setIsCreateModalOpen(false);
+    setCreateStep(1);
+    setCreateType('');
+  };
+
+  const updateCreateData = (field: string, value: string | string[] | boolean) => {
+    setCreateData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const addTag = (tag: string) => {
+    if (tag.trim() && !createData.tags.includes(tag.trim())) {
+      updateCreateData('tags', [...createData.tags, tag.trim()]);
+    }
+  };
+
+  const removeTag = (tagToRemove: string) => {
+    updateCreateData('tags', createData.tags.filter(tag => tag !== tagToRemove));
+  };
+
+  const addSkill = (skill: string) => {
+    if (skill.trim() && !createData.skills.includes(skill.trim())) {
+      updateCreateData('skills', [...createData.skills, skill.trim()]);
+    }
+  };
+
+  const removeSkill = (skillToRemove: string) => {
+    updateCreateData('skills', createData.skills.filter(skill => skill !== skillToRemove));
+  };
+
   const filteredShowcases = mockShowcases.filter(showcase => {
     const matchesSearch = showcase.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          showcase.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -840,7 +939,7 @@ export default function TalentHub() {
                 <Bell className="h-4 w-4 mr-2" />
                 Notifications
               </Button>
-              <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+              <Button size="sm" className="bg-black text-white hover:bg-gray-800" onClick={handleCreateNew}>
                 <Plus className="h-4 w-4 mr-2" />
                 Create
               </Button>
@@ -2818,6 +2917,529 @@ export default function TalentHub() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Create Modal */}
+      <Dialog open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Create New Content
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Indicator */}
+            <div className="flex items-center justify-center space-x-2">
+              {[1, 2, 3].map((step) => (
+                <React.Fragment key={step}>
+                  <div className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${
+                    step <= createStep 
+                      ? 'bg-black text-white border-black' 
+                      : 'bg-white text-gray-400 border-gray-300'
+                  }`}>
+                    {step < createStep ? <Check className="h-4 w-4" /> : step}
+                  </div>
+                  {step < 3 && (
+                    <div className={`w-8 h-0.5 ${
+                      step < createStep ? 'bg-black' : 'bg-gray-300'
+                    }`} />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+
+            {/* Step Labels */}
+            <div className="grid grid-cols-3 gap-4 text-center text-sm">
+              <div className={createStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}>
+                Choose Type
+              </div>
+              <div className={createStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}>
+                Content Details
+              </div>
+              <div className={createStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}>
+                Publish Settings
+              </div>
+            </div>
+
+            {/* Step Content */}
+            <div className="min-h-[500px]">
+              {/* Step 1: Choose Type */}
+              {createStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black text-center">What would you like to create?</h3>
+                  
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {[
+                      {
+                        type: 'showcase',
+                        title: 'Portfolio Showcase',
+                        description: 'Share your latest work and attract potential clients',
+                        icon: Camera,
+                        color: 'bg-blue-50 border-blue-200 hover:border-blue-400',
+                        iconColor: 'text-blue-600'
+                      },
+                      {
+                        type: 'challenge',
+                        title: 'Fashion Challenge',
+                        description: 'Create and host your own design competition',
+                        icon: Trophy,
+                        color: 'bg-yellow-50 border-yellow-200 hover:border-yellow-400',
+                        iconColor: 'text-yellow-600'
+                      },
+                      {
+                        type: 'collaboration',
+                        title: 'Collaboration Request',
+                        description: 'Find partners for your next creative project',
+                        icon: Handshake,
+                        color: 'bg-green-50 border-green-200 hover:border-green-400',
+                        iconColor: 'text-green-600'
+                      },
+                      {
+                        type: 'mentorship',
+                        title: 'Mentorship Opportunity',
+                        description: 'Offer your expertise or find a mentor',
+                        icon: GraduationCap,
+                        color: 'bg-purple-50 border-purple-200 hover:border-purple-400',
+                        iconColor: 'text-purple-600'
+                      },
+                      {
+                        type: 'project',
+                        title: 'Project Brief',
+                        description: 'Post a detailed project for others to bid on',
+                        icon: Briefcase,
+                        color: 'bg-orange-50 border-orange-200 hover:border-orange-400',
+                        iconColor: 'text-orange-600'
+                      },
+                      {
+                        type: 'event',
+                        title: 'Fashion Event',
+                        description: 'Organize shows, workshops, or networking events',
+                        icon: Calendar,
+                        color: 'bg-pink-50 border-pink-200 hover:border-pink-400',
+                        iconColor: 'text-pink-600'
+                      }
+                    ].map((option) => (
+                      <Card 
+                        key={option.type}
+                        className={`cursor-pointer border-2 transition-all duration-200 ${
+                          createType === option.type 
+                            ? 'border-black bg-gray-50' 
+                            : option.color
+                        }`}
+                        onClick={() => setCreateType(option.type)}
+                      >
+                        <CardContent className="p-6 text-center space-y-4">
+                          <div className="flex justify-center">
+                            <option.icon className={`h-12 w-12 ${
+                              createType === option.type ? 'text-black' : option.iconColor
+                            }`} />
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="font-semibold text-black">{option.title}</h4>
+                            <p className="text-sm text-gray-600 leading-relaxed">
+                              {option.description}
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {createType && (
+                    <div className="bg-gray-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-black mb-2">✨ Why Create This?</h4>
+                      <div className="text-sm text-gray-700">
+                        {createType === 'showcase' && (
+                          <ul className="space-y-1">
+                            <li>• Increase your visibility to potential clients</li>
+                            <li>• Build your professional portfolio</li>
+                            <li>• Receive feedback from the community</li>
+                            <li>• Establish yourself as a thought leader</li>
+                          </ul>
+                        )}
+                        {createType === 'challenge' && (
+                          <ul className="space-y-1">
+                            <li>• Build your brand as a challenge host</li>
+                            <li>• Discover emerging talent</li>
+                            <li>• Create buzz around your projects</li>
+                            <li>• Establish industry connections</li>
+                          </ul>
+                        )}
+                        {createType === 'collaboration' && (
+                          <ul className="space-y-1">
+                            <li>• Find like-minded creative partners</li>
+                            <li>• Expand your skill set through collaboration</li>
+                            <li>• Share costs and resources</li>
+                            <li>• Build lasting professional relationships</li>
+                          </ul>
+                        )}
+                        {createType === 'mentorship' && (
+                          <ul className="space-y-1">
+                            <li>• Share your expertise with the next generation</li>
+                            <li>• Build a network of mentees</li>
+                            <li>• Generate additional income</li>
+                            <li>• Enhance your reputation as an expert</li>
+                          </ul>
+                        )}
+                        {createType === 'project' && (
+                          <ul className="space-y-1">
+                            <li>• Get competitive bids for your project</li>
+                            <li>• Find specialized talent quickly</li>
+                            <li>• Compare different approaches</li>
+                            <li>• Ensure quality through competition</li>
+                          </ul>
+                        )}
+                        {createType === 'event' && (
+                          <ul className="space-y-1">
+                            <li>• Build a community around your brand</li>
+                            <li>• Generate leads and new connections</li>
+                            <li>• Establish yourself as an industry leader</li>
+                            <li>• Create memorable experiences</li>
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Step 2: Content Details */}
+              {createStep === 2 && createType && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black">
+                    {createType === 'showcase' && 'Showcase Details'}
+                    {createType === 'challenge' && 'Challenge Details'}
+                    {createType === 'collaboration' && 'Collaboration Details'}
+                    {createType === 'mentorship' && 'Mentorship Details'}
+                    {createType === 'project' && 'Project Details'}
+                    {createType === 'event' && 'Event Details'}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Title *
+                        </label>
+                        <Input 
+                          value={createData.title}
+                          onChange={(e) => updateCreateData('title', e.target.value)}
+                          placeholder={
+                            createType === 'showcase' ? 'Enter showcase title' :
+                            createType === 'challenge' ? 'Enter challenge title' :
+                            createType === 'collaboration' ? 'Enter collaboration title' :
+                            createType === 'mentorship' ? 'Enter mentorship title' :
+                            createType === 'project' ? 'Enter project title' :
+                            'Enter event title'
+                          }
+                          className="border-gray-300"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Category *
+                        </label>
+                        <Select value={createData.category} onValueChange={(value) => updateCreateData('category', value)}>
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue placeholder="Select category" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white">
+                            <SelectItem value="fashion-design">Fashion Design</SelectItem>
+                            <SelectItem value="photography">Photography</SelectItem>
+                            <SelectItem value="styling">Styling</SelectItem>
+                            <SelectItem value="pattern-making">Pattern Making</SelectItem>
+                            <SelectItem value="sustainable-fashion">Sustainable Fashion</SelectItem>
+                            <SelectItem value="streetwear">Streetwear</SelectItem>
+                            <SelectItem value="haute-couture">Haute Couture</SelectItem>
+                            <SelectItem value="textile-design">Textile Design</SelectItem>
+                            <SelectItem value="fashion-tech">Fashion Tech</SelectItem>
+                            <SelectItem value="branding">Branding</SelectItem>
+                            <SelectItem value="marketing">Marketing</SelectItem>
+                            <SelectItem value="consulting">Consulting</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {(createType === 'project' || createType === 'challenge') && (
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Budget Range
+                          </label>
+                          <Select value={createData.budget} onValueChange={(value) => updateCreateData('budget', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select budget range" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="under-500">Under $500</SelectItem>
+                              <SelectItem value="500-1000">$500 - $1,000</SelectItem>
+                              <SelectItem value="1000-2500">$1,000 - $2,500</SelectItem>
+                              <SelectItem value="2500-5000">$2,500 - $5,000</SelectItem>
+                              <SelectItem value="5000-10000">$5,000 - $10,000</SelectItem>
+                              <SelectItem value="10000+">$10,000+</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Timeline
+                        </label>
+                        <Select value={createData.timeline} onValueChange={(value) => updateCreateData('timeline', value)}>
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue placeholder="Select timeline" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white">
+                            <SelectItem value="asap">ASAP</SelectItem>
+                            <SelectItem value="1-week">Within 1 week</SelectItem>
+                            <SelectItem value="2-weeks">Within 2 weeks</SelectItem>
+                            <SelectItem value="1-month">Within 1 month</SelectItem>
+                            <SelectItem value="2-months">Within 2 months</SelectItem>
+                            <SelectItem value="3-months">Within 3 months</SelectItem>
+                            <SelectItem value="flexible">Flexible</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Description *
+                        </label>
+                        <Textarea 
+                          value={createData.description}
+                          onChange={(e) => updateCreateData('description', e.target.value)}
+                          placeholder="Provide a detailed description..."
+                          className="border-gray-300 h-32 resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Required Skills/Experience
+                        </label>
+                        <Textarea 
+                          value={createData.requirements}
+                          onChange={(e) => updateCreateData('requirements', e.target.value)}
+                          placeholder="List any specific requirements..."
+                          className="border-gray-300 h-20 resize-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tags Section */}
+                  <div className="space-y-3">
+                    <label className="block text-sm font-medium text-black">
+                      Tags (Press Enter to add)
+                    </label>
+                    <Input 
+                      placeholder="Add relevant tags..."
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const target = e.target as HTMLInputElement;
+                          addTag(target.value);
+                          target.value = '';
+                        }
+                      }}
+                    />
+                    {createData.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-2">
+                        {createData.tags.map((tag, index) => (
+                          <Badge 
+                            key={index} 
+                            variant="outline" 
+                            className="border-gray-300 text-gray-700"
+                          >
+                            #{tag}
+                            <X 
+                              className="h-3 w-3 ml-1 cursor-pointer hover:text-red-500" 
+                              onClick={() => removeTag(tag)}
+                            />
+                          </Badge>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Skills Section for Collaboration/Mentorship */}
+                  {(createType === 'collaboration' || createType === 'mentorship') && (
+                    <div className="space-y-3">
+                      <label className="block text-sm font-medium text-black">
+                        Skills Involved (Press Enter to add)
+                      </label>
+                      <Input 
+                        placeholder="Add skills..."
+                        className="border-gray-300"
+                        onKeyPress={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            const target = e.target as HTMLInputElement;
+                            addSkill(target.value);
+                            target.value = '';
+                          }
+                        }}
+                      />
+                      {createData.skills.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {createData.skills.map((skill, index) => (
+                            <Badge 
+                              key={index} 
+                              className="bg-black text-white"
+                            >
+                              {skill}
+                              <X 
+                                className="h-3 w-3 ml-1 cursor-pointer hover:text-red-300" 
+                                onClick={() => removeSkill(skill)}
+                              />
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Step 3: Publish Settings */}
+              {createStep === 3 && createType && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black">Publish Settings & Contact</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Visibility
+                        </label>
+                        <Select value={createData.visibility} onValueChange={(value) => updateCreateData('visibility', value)}>
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white">
+                            <SelectItem value="public">Public - Visible to everyone</SelectItem>
+                            <SelectItem value="members">Members Only - Visible to platform members</SelectItem>
+                            <SelectItem value="private">Private - Visible by invitation only</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Portfolio/Work Link
+                        </label>
+                        <Input 
+                          value={createData.portfolioLink}
+                          onChange={(e) => updateCreateData('portfolioLink', e.target.value)}
+                          placeholder="https://your-portfolio.com"
+                          className="border-gray-300"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Contact Information
+                        </label>
+                        <Textarea 
+                          value={createData.contactInfo}
+                          onChange={(e) => updateCreateData('contactInfo', e.target.value)}
+                          placeholder="Email, social media, or preferred contact method..."
+                          className="border-gray-300 h-20 resize-none"
+                        />
+                      </div>
+
+                      {createType === 'collaboration' && (
+                        <div className="flex items-center space-x-2">
+                          <input 
+                            type="checkbox" 
+                            id="collaboration-check"
+                            checked={createData.collaboration}
+                            onChange={(e) => updateCreateData('collaboration', e.target.checked)}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor="collaboration-check" className="text-sm text-gray-700">
+                            Open to long-term partnerships
+                          </label>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="bg-gray-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-black mb-3">📋 Summary</h4>
+                        <div className="space-y-2 text-sm">
+                          <div><span className="text-gray-600">Type:</span> {createType}</div>
+                          <div><span className="text-gray-600">Title:</span> {createData.title}</div>
+                          <div><span className="text-gray-600">Category:</span> {createData.category}</div>
+                          <div><span className="text-gray-600">Timeline:</span> {createData.timeline}</div>
+                          {createData.budget && (
+                            <div><span className="text-gray-600">Budget:</span> {createData.budget}</div>
+                          )}
+                          <div><span className="text-gray-600">Visibility:</span> {createData.visibility}</div>
+                          <div><span className="text-gray-600">Tags:</span> {createData.tags.length} added</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-blue-50 p-4 rounded-lg">
+                        <h4 className="font-medium text-black mb-2">🚀 What Happens Next?</h4>
+                        <div className="text-sm text-gray-700 space-y-1">
+                          <div>• Your content will be published immediately</div>
+                          <div>• You'll receive notifications for responses</div>
+                          <div>• Analytics will be available in your dashboard</div>
+                          <div>• You can edit or update anytime</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Navigation Buttons */}
+            <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+              <Button 
+                variant="outline" 
+                onClick={handleCreatePrevious}
+                disabled={createStep === 1}
+                className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+              >
+                <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                Previous
+              </Button>
+
+              <div className="text-sm text-gray-500">
+                Step {createStep} of 3
+              </div>
+
+              {createStep < 3 ? (
+                <Button 
+                  onClick={handleCreateNext}
+                  className="bg-black text-white hover:bg-gray-800"
+                  disabled={
+                    (createStep === 1 && !createType) ||
+                    (createStep === 2 && (!createData.title || !createData.description || !createData.category))
+                  }
+                >
+                  Continue
+                  <ChevronRight className="h-4 w-4 ml-2" />
+                </Button>
+              ) : (
+                <Button 
+                  onClick={handleCreateSubmit}
+                  className="bg-green-600 text-white hover:bg-green-700"
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Publish Now
+                </Button>
+              )}
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
