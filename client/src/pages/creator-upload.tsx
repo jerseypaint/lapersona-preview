@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Upload, Video, Camera, Image as ImageIcon, Play, Send, X, CheckCircle, ThumbsUp, 
@@ -26,7 +27,7 @@ import {
   FileVideo, FileImage, FileAudio, Code, Type, AlignLeft, AlignCenter, AlignRight,
   Bold, Italic, Underline, StrikethroughIcon, HighlighterIcon, PaintBucket,
   MousePointer, Move, RotateCcw, FlipHorizontal, FlipVertical, Crop as CropIcon,
-  Contrast
+  Contrast, ArrowUpRight, Building, Users as UsersIcon
 } from 'lucide-react';
 
 interface ContentItem {
@@ -94,6 +95,9 @@ export default function CreatorUpload() {
     snapchat: false,
     ultra: true
   });
+  const [isAiToolDetailsModalOpen, setIsAiToolDetailsModalOpen] = useState(false);
+  const [aiToolDetailsStep, setAiToolDetailsStep] = useState(1);
+  const [selectedTool, setSelectedTool] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -131,6 +135,97 @@ export default function CreatorUpload() {
       confidence: 89
     }
   ];
+
+  // Comprehensive AI Tool Details Data
+  const [aiToolDetailsData] = useState({
+    toolOverview: {
+      totalTools: 23,
+      dailyUsage: 18742,
+      activeUsers: 5628,
+      toolCategories: 4,
+      aiAccuracy: "96.8%",
+      processingSpeed: "< 0.5s",
+      premiumTools: 8,
+      totalProcessed: "2.4M"
+    },
+    toolDetails: {
+      'ai-stylist': {
+        id: 'ai-stylist',
+        name: 'AI Fashion Stylist',
+        category: 'AI Analysis',
+        description: 'Advanced AI-powered personal styling assistant that analyzes your fashion preferences, body type, and lifestyle to create personalized outfit recommendations with professional fashion expertise',
+        technicalSpecs: {
+          aiAccuracy: "97.2% styling accuracy",
+          responseTime: "< 0.4 seconds",
+          dataAnalysis: "15+ fashion parameters",
+          personalization: "Individual style DNA profiling"
+        },
+        features: [
+          "Personal style analysis with comprehensive fashion DNA profiling and preference mapping",
+          "Seasonal wardrobe planning with trend integration and budget optimization",
+          "Professional styling suggestions for occasions, events, and lifestyle needs",
+          "Color palette analysis and coordination with skin tone and personal preferences"
+        ],
+        analytics: {
+          qualityScore: 97,
+          userSatisfaction: 95,
+          adoptionRate: 89,
+          performanceRating: 96
+        }
+      },
+      'trend-analyzer': {
+        id: 'trend-analyzer',
+        name: 'Trend Analyzer',
+        category: 'Trend Prediction',
+        description: 'Real-time fashion trend analysis platform that monitors global fashion movements, social media buzz, and runway shows to predict emerging trends with precision',
+        technicalSpecs: {
+          trendAccuracy: "94.8% prediction accuracy",
+          dataProcessing: "1M+ fashion posts daily",
+          trendSources: "500+ fashion platforms",
+          updateFrequency: "Real-time monitoring"
+        },
+        features: [
+          "Global trend monitoring across fashion weeks, social platforms, and street style photography",
+          "Predictive analytics for emerging fashion movements with confidence scoring",
+          "Regional trend analysis showing geographic fashion preferences and cultural influences",
+          "Brand trend integration tracking how luxury and mainstream brands adopt new styles"
+        ],
+        analytics: {
+          qualityScore: 95,
+          userSatisfaction: 92,
+          adoptionRate: 91,
+          performanceRating: 94
+        }
+      }
+    },
+    technicalInfrastructure: {
+      aiProcessing: {
+        vision: "Advanced computer vision with 97.2% fashion item recognition across 50+ categories",
+        nlp: "Natural language processing for style descriptions and fashion terminology understanding",
+        ml: "Machine learning models trained on 10M+ fashion images and professional styling data",
+        cloud: "Scalable cloud infrastructure processing 500K+ requests daily with 99.9% uptime"
+      },
+      dataIntegration: {
+        sources: "Integration with 200+ fashion brands, retailers, and trend platforms for comprehensive data",
+        apis: "RESTful APIs with real-time data synchronization and webhook support",
+        analytics: "Advanced analytics engine tracking user behavior, preferences, and fashion trends",
+        security: "Enterprise-grade security with end-to-end encryption and privacy protection"
+      },
+      userExperience: {
+        interface: "Intuitive user interface with drag-and-drop functionality and visual feedback",
+        mobile: "Responsive design optimized for mobile devices with native app performance",
+        collaboration: "Real-time collaboration tools for stylists, brands, and fashion teams",
+        personalization: "AI-driven personalization engine adapting to individual user preferences"
+      }
+    },
+    professionalFeatures: {
+      brandIntegration: "Direct integration with fashion brands for exclusive access to new collections and styling tools",
+      influencerTools: "Professional influencer toolkit including campaign management and brand collaboration features",
+      analyticsReporting: "Comprehensive analytics reporting with ROI tracking and performance insights for fashion content",
+      enterpriseSolutions: "Enterprise-grade solutions for fashion brands, retailers, and styling professionals",
+      apiAccess: "Developer API access for custom integrations and third-party application development"
+    }
+  });
 
   const contentFeed: ContentItem[] = [
     {
@@ -1131,9 +1226,24 @@ export default function CreatorUpload() {
                         </div>
                         <h3 className="text-lg font-bold text-white mb-2">{name}</h3>
                         <p className="text-gray-300 text-sm mb-4 flex-1">{description}</p>
-                        <Button className="w-full bg-white text-black hover:bg-gray-200 group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-100 transition-all">
-                          Launch Tool
-                        </Button>
+                        <div className="space-y-2">
+                          <Button className="w-full bg-white text-black hover:bg-gray-200 group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-100 transition-all">
+                            Launch Tool
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setSelectedTool(id);
+                              setIsAiToolDetailsModalOpen(true);
+                              setAiToolDetailsStep(1);
+                            }}
+                            className="w-full text-white border-white/20 hover:bg-white/10 text-xs"
+                          >
+                            <Eye className="h-3 w-3 mr-1" />
+                            View Details
+                          </Button>
+                        </div>
                       </div>
                     </Card>
                   ))}
@@ -1266,6 +1376,485 @@ export default function CreatorUpload() {
 
       {/* Create Modal */}
       {showCreateModal && <CreateModal />}
+
+      {/* Comprehensive AI Tool Details Modal */}
+      <Dialog open={isAiToolDetailsModalOpen} onOpenChange={setIsAiToolDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Bot className="w-6 h-6 mr-3 text-black" />
+              AI Fashion Tool Technology Details
+              <Badge className="ml-3 bg-black text-white">{aiToolDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    aiToolDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {aiToolDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${aiToolDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {aiToolDetailsStep}: {
+                aiToolDetailsStep === 1 ? 'Tool Overview' :
+                aiToolDetailsStep === 2 ? 'AI Capabilities' :
+                aiToolDetailsStep === 3 ? 'Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Tool Overview */}
+          {aiToolDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Bot className="w-5 h-5 mr-2" />
+                  AI Fashion Tools Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Tools</span>
+                        <div className="flex items-center">
+                          <Bot className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{aiToolDetailsData.toolOverview.totalTools}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">AI-powered fashion tools</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Usage</span>
+                        <span className="font-bold text-blue-600">{aiToolDetailsData.toolOverview.dailyUsage.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Tool interactions today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">AI Accuracy</span>
+                        <span className="font-bold text-green-600">{aiToolDetailsData.toolOverview.aiAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Overall AI performance</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-purple-600">{aiToolDetailsData.toolOverview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion creators using AI</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{aiToolDetailsData.toolOverview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average response time</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Processed</span>
+                        <span className="font-bold text-orange-600">{aiToolDetailsData.toolOverview.totalProcessed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion items analyzed</div>
+                    </div>
+                  </div>
+                </div>
+
+                {selectedTool && (aiToolDetailsData.toolDetails as any)[selectedTool] && (
+                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                      {(aiToolDetailsData.toolDetails as any)[selectedTool].name}
+                    </h4>
+                    <p className="text-gray-700 mb-3">{(aiToolDetailsData.toolDetails as any)[selectedTool].description}</p>
+                    
+                    <div className="grid grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border">
+                        <div className="text-xs text-gray-500 mb-1">Category</div>
+                        <div className="font-bold text-blue-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].category}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].technicalSpecs.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {(aiToolDetailsData.toolDetails as any)[selectedTool].features.map((feature: string, index: number) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsAiToolDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiToolDetailsStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {aiToolDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced AI Capabilities
+                </h3>
+                
+                {selectedTool && (aiToolDetailsData.toolDetails as any)[selectedTool] && (
+                  <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                      {(aiToolDetailsData.toolDetails as any)[selectedTool].name} Capabilities
+                    </h4>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">AI Accuracy</div>
+                        <div className="font-bold text-green-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].technicalSpecs.aiAccuracy || (aiToolDetailsData.toolDetails as any)[selectedTool].technicalSpecs.trendAccuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Data Analysis</div>
+                        <div className="font-bold text-blue-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].technicalSpecs.dataAnalysis || (aiToolDetailsData.toolDetails as any)[selectedTool].technicalSpecs.dataProcessing}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {(aiToolDetailsData.toolDetails as any)[selectedTool].features.map((feature: string, index: number) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Performance Analytics
+                    </h5>
+                    {selectedTool && (aiToolDetailsData.toolDetails as any)[selectedTool] && (
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-sm text-gray-600">Quality Score</span>
+                          <span className="font-bold text-green-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.qualityScore}%</span>
+                        </div>
+                        <Progress value={(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.qualityScore} className="h-2" />
+                        <div className="flex justify-between">
+                          <span className="text-sm text-gray-600">User Satisfaction</span>
+                          <span className="font-bold text-blue-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.userSatisfaction}%</span>
+                        </div>
+                        <Progress value={(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.userSatisfaction} className="h-2" />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                      Adoption Metrics
+                    </h5>
+                    {selectedTool && (aiToolDetailsData.toolDetails as any)[selectedTool] && (
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-sm text-gray-600">Adoption Rate</span>
+                          <span className="font-bold text-purple-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.adoptionRate}%</span>
+                        </div>
+                        <Progress value={(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.adoptionRate} className="h-2" />
+                        <div className="flex justify-between">
+                          <span className="text-sm text-gray-600">Performance</span>
+                          <span className="font-bold text-green-600">{(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.performanceRating}%</span>
+                        </div>
+                        <Progress value={(aiToolDetailsData.toolDetails as any)[selectedTool].analytics.performanceRating} className="h-2" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiToolDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiToolDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {aiToolDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  AI Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      AI Processing Technology
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.aiProcessing.vision}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.aiProcessing.nlp}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.aiProcessing.ml}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.aiProcessing.cloud}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Share className="w-4 h-4 mr-2 text-purple-500" />
+                      Data Integration
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.dataIntegration.sources}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.dataIntegration.apis}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.dataIntegration.analytics}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.dataIntegration.security}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Users className="w-4 h-4 mr-2 text-green-500" />
+                      User Experience
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.userExperience.interface}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.userExperience.mobile}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.userExperience.collaboration}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{aiToolDetailsData.technicalInfrastructure.userExperience.personalization}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiToolDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiToolDetailsStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {aiToolDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional AI Tools & Enterprise Features
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion AI Solutions
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Building className="w-4 h-4 mr-2 text-blue-500" />
+                          Brand Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiToolDetailsData.professionalFeatures.brandIntegration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-red-500" />
+                          Influencer Tools
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiToolDetailsData.professionalFeatures.influencerTools}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                          Analytics Reporting
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiToolDetailsData.professionalFeatures.analyticsReporting}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Shield className="w-4 h-4 mr-2 text-green-500" />
+                          Enterprise Solutions
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiToolDetailsData.professionalFeatures.enterpriseSolutions}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Code className="w-4 h-4 mr-2 text-pink-500" />
+                          API Access
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiToolDetailsData.professionalFeatures.apiAccess}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-yellow-500" />
+                          24/7 Support
+                        </h5>
+                        <p className="text-sm text-gray-700">Dedicated technical support for AI fashion tools with priority assistance</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Fashion Creation?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access 23+ AI fashion tools with 96.8% accuracy and professional-grade capabilities. 
+                    Create stunning fashion content with intelligent AI assistance.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        23+ AI Tools
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        96.8% Accuracy
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Professional Grade
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Bot className="w-4 h-4 mr-2" />
+                      Launch AI Studio
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiToolDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsAiToolDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
