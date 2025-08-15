@@ -149,6 +149,8 @@ export default function FashionNewsEditorial() {
   const [seoOptimizerDetailsStep, setSeoOptimizerDetailsStep] = useState(1);
   const [showAiStyleAssistantDetails, setShowAiStyleAssistantDetails] = useState(false);
   const [aiStyleAssistantDetailsStep, setAiStyleAssistantDetailsStep] = useState(1);
+  const [showPhotoLibraryDetails, setShowPhotoLibraryDetails] = useState(false);
+  const [photoLibraryDetailsStep, setPhotoLibraryDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -738,6 +740,12 @@ export default function FashionNewsEditorial() {
     setAiStyleAssistantDetailsStep(1);
   };
 
+  // Handler for Photo Library Details
+  const handlePhotoLibraryDetails = () => {
+    setShowPhotoLibraryDetails(true);
+    setPhotoLibraryDetailsStep(1);
+  };
+
   const renderMainContent = () => {
     if (isWriting) {
       return (
@@ -895,10 +903,28 @@ export default function FashionNewsEditorial() {
                   </Button>
                 </div>
                 <div className="space-y-2">
-                  <Button className="w-full bg-black text-white">
-                    <Camera className="h-4 w-4 mr-2" />
-                    Photo Library
-                  </Button>
+                  <div className="flex gap-1">
+                    <Button 
+                      className="flex-1 bg-black text-white"
+                      onClick={() => {
+                        toast({
+                          title: "Photo Library Launched",
+                          description: "Opening comprehensive photo management tools...",
+                        });
+                      }}
+                    >
+                      <Camera className="h-4 w-4 mr-2" />
+                      Photo Library
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handlePhotoLibraryDetails}
+                      className="border-black text-black bg-white text-xs px-2"
+                    >
+                      Details
+                    </Button>
+                  </div>
                   <Button
                     variant="outline"
                     size="sm"
@@ -9376,6 +9402,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowAiStyleAssistantDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Photo Library Details Modal */}
+    {showPhotoLibraryDetails && (
+      <Dialog open={showPhotoLibraryDetails} onOpenChange={setShowPhotoLibraryDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Camera className="h-8 w-8 text-black" />
+              Photo Library Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered photo library platform with comprehensive image management, photo organization, and intelligent asset optimization for editorial excellence
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                photoLibraryDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                photoLibraryDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                photoLibraryDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {photoLibraryDetailsStep === 1 && "Photo Library Overview"}
+                {photoLibraryDetailsStep === 2 && "Management Capabilities"}
+                {photoLibraryDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {photoLibraryDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Photo Library Overview */}
+          {photoLibraryDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Photo Library Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered photo library platform providing comprehensive image management, 
+                  photo organization, and intelligent asset optimization with real-time photo processing 
+                  and sophisticated editorial photo management for maximum visual excellence and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Camera className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">127,439</h4>
+                    <p className="text-gray-600 text-sm">Photos Managed Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Image className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">98.4%</h4>
+                    <p className="text-gray-600 text-sm">Organization Accuracy</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">1.3s</h4>
+                    <p className="text-gray-600 text-sm">Average Processing Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Folder className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">89.7K</h4>
+                    <p className="text-gray-600 text-sm">Albums Organized</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setPhotoLibraryDetailsStep(2)}
+                >
+                  View Management Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Management Capabilities */}
+          {photoLibraryDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Photo Management Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered photo management capabilities featuring intelligent image organization, 
+                  automatic tagging, comprehensive metadata management, and professional 
+                  editorial photo library tools with real-time asset optimization and advanced search functionality.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Photo Management with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI photo library capabilities with 98.4% organization accuracy and professional-grade management tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">127K+ Photos Managed</Badge>
+                    <Badge className="bg-green-600 text-white">98.4% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Camera className="w-4 h-4 mr-2" />
+                    Start Photo Library
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoLibraryDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setPhotoLibraryDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {photoLibraryDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Photo Library Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent photo library recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial photo management effectiveness, enhance visual organization, and maximize asset impact with 
+                  personalized library suggestions and professional guidance for seamless photo optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Camera className="h-6 w-6 text-blue-600" />
+                      Smart Photo Organization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent photo organization recommendations based on comprehensive visual analysis, 
+                      metadata assessment, and professional editorial photo library standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Organization</Badge>
+                          <span className="text-black font-semibold text-sm">Smart Categorization</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Organize 347 photos into 23 categories to improve library efficiency by 89%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Quality</Badge>
+                          <span className="text-black font-semibold text-sm">Visual Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 19 quality improvements to boost photo library performance and visual appeal.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Library Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced photo library performance optimization recommendations to enhance visual management, 
+                      organization improvements, and overall editorial photo library quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Organization Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ organization score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">91.7%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Visual Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for editorial</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.5/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Apply All Library Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Photo Management with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI photo library capabilities with 98.4% organization accuracy and professional-grade management tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">127K+ Photos Managed</Badge>
+                    <Badge className="bg-green-600 text-white">98.4% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Camera className="w-4 h-4 mr-2" />
+                    Start Photo Library
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoLibraryDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowPhotoLibraryDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
