@@ -347,6 +347,9 @@ export default function TalentHub() {
   const [selectedTutorialForEdit, setSelectedTutorialForEdit] = useState<any>(null);
   const [isSharePortfolioModalOpen, setIsSharePortfolioModalOpen] = useState(false);
   const [sharePortfolioStep, setSharePortfolioStep] = useState(1);
+  const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
+  const [selectedNotificationForDetails, setSelectedNotificationForDetails] = useState<any>(null);
+  const [notificationDetailsStep, setNotificationDetailsStep] = useState(1);
 
   const [conversations] = useState<Conversation[]>([
     {
@@ -2103,7 +2106,8 @@ export default function TalentHub() {
                           className="border-gray-300 hover:border-black text-xs"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleViewNotificationDetails(notification);
+                            setSelectedNotificationForDetails(notification);
+                            setIsNotificationDetailsModalOpen(true);
                           }}
                         >
                           <Info className="h-3 w-3 mr-1" />
@@ -8781,6 +8785,738 @@ export default function TalentHub() {
               </div>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Notification Details Modal */}
+      <Dialog open={isNotificationDetailsModalOpen} onOpenChange={setIsNotificationDetailsModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Bell className="h-6 w-6" />
+              Notification Details
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedNotificationForDetails && (
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    notificationDetailsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${notificationDetailsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Overview
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${notificationDetailsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    notificationDetailsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${notificationDetailsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Context & Data
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${notificationDetailsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    notificationDetailsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${notificationDetailsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Actions & History
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${notificationDetailsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    notificationDetailsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${notificationDetailsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Response & Follow-up
+                  </span>
+                </div>
+              </div>
+
+              {/* Notification Header */}
+              <div className="bg-gray-50 rounded-lg p-4 border-l-4 border-blue-500">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-start gap-3">
+                    <div className={`p-2 rounded-full ${
+                      selectedNotificationForDetails.type === 'challenge' ? 'bg-yellow-100' :
+                      selectedNotificationForDetails.type === 'collaboration' ? 'bg-green-100' :
+                      selectedNotificationForDetails.type === 'message' ? 'bg-blue-100' :
+                      selectedNotificationForDetails.type === 'achievement' ? 'bg-purple-100' :
+                      'bg-gray-100'
+                    }`}>
+                      {selectedNotificationForDetails.type === 'challenge' && <Trophy className="h-5 w-5 text-yellow-600" />}
+                      {selectedNotificationForDetails.type === 'collaboration' && <Users className="h-5 w-5 text-green-600" />}
+                      {selectedNotificationForDetails.type === 'message' && <MessageCircle className="h-5 w-5 text-blue-600" />}
+                      {selectedNotificationForDetails.type === 'achievement' && <Award className="h-5 w-5 text-purple-600" />}
+                      {selectedNotificationForDetails.type === 'system' && <Settings className="h-5 w-5 text-gray-600" />}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black text-lg">{selectedNotificationForDetails.title}</h4>
+                      <p className="text-sm text-gray-600 mt-1">{selectedNotificationForDetails.message}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className={`${
+                      selectedNotificationForDetails.priority === 'urgent' ? 'bg-red-100 text-red-800' :
+                      selectedNotificationForDetails.priority === 'high' ? 'bg-orange-100 text-orange-800' :
+                      selectedNotificationForDetails.priority === 'medium' ? 'bg-blue-100 text-blue-800' :
+                      'bg-gray-100 text-gray-800'
+                    }`}>
+                      {selectedNotificationForDetails.priority}
+                    </Badge>
+                    <Badge variant="outline" className="border-gray-300 text-gray-600 capitalize">
+                      {selectedNotificationForDetails.type}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 1: Overview */}
+              {notificationDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Notification Overview</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Notification Information</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <span className="text-sm text-gray-600">Received</span>
+                          <span className="font-medium text-black">{selectedNotificationForDetails.timestamp}</span>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <span className="text-sm text-gray-600">Status</span>
+                          <Badge className={selectedNotificationForDetails.read ? 'bg-gray-100 text-gray-800' : 'bg-blue-100 text-blue-800'}>
+                            {selectedNotificationForDetails.read ? 'Read' : 'Unread'}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <span className="text-sm text-gray-600">Priority Level</span>
+                          <Badge className={`${
+                            selectedNotificationForDetails.priority === 'urgent' ? 'bg-red-100 text-red-800' :
+                            selectedNotificationForDetails.priority === 'high' ? 'bg-orange-100 text-orange-800' :
+                            selectedNotificationForDetails.priority === 'medium' ? 'bg-blue-100 text-blue-800' :
+                            'bg-gray-100 text-gray-800'
+                          }`}>
+                            {selectedNotificationForDetails.priority}
+                          </Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <span className="text-sm text-gray-600">Category</span>
+                          <span className="font-medium text-black capitalize">{selectedNotificationForDetails.type}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Quick Summary</h4>
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div>
+                            <span className="text-sm font-medium text-black">Subject:</span>
+                            <p className="text-sm text-gray-700 mt-1">{selectedNotificationForDetails.title}</p>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-black">Message:</span>
+                            <p className="text-sm text-gray-700 mt-1">{selectedNotificationForDetails.message}</p>
+                          </div>
+                          {selectedNotificationForDetails.actionUrl && (
+                            <div>
+                              <span className="text-sm font-medium text-black">Action Required:</span>
+                              <p className="text-sm text-gray-700 mt-1">This notification requires your attention and action.</p>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Impact Assessment */}
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-2">Impact Assessment</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          {selectedNotificationForDetails.priority === 'urgent' && (
+                            <div>• Requires immediate attention - high impact on your workflow</div>
+                          )}
+                          {selectedNotificationForDetails.priority === 'high' && (
+                            <div>• Important update - moderate impact on your activities</div>
+                          )}
+                          {selectedNotificationForDetails.type === 'challenge' && (
+                            <div>• New opportunity available - could enhance your portfolio</div>
+                          )}
+                          {selectedNotificationForDetails.type === 'collaboration' && (
+                            <div>• Professional connection request - networking opportunity</div>
+                          )}
+                          {selectedNotificationForDetails.type === 'achievement' && (
+                            <div>• Recognition of your work - positive career milestone</div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Related Notifications */}
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Related Notifications</h4>
+                    <div className="space-y-2">
+                      {notifications
+                        .filter(n => n.type === selectedNotificationForDetails.type && n.id !== selectedNotificationForDetails.id)
+                        .slice(0, 3)
+                        .map((notification, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                            <div className="flex items-center gap-3">
+                              <div className={`p-1 rounded-full ${
+                                notification.type === 'challenge' ? 'bg-yellow-100' :
+                                notification.type === 'collaboration' ? 'bg-green-100' :
+                                notification.type === 'message' ? 'bg-blue-100' :
+                                notification.type === 'achievement' ? 'bg-purple-100' :
+                                'bg-gray-100'
+                              }`}>
+                                {notification.type === 'challenge' && <Trophy className="h-3 w-3 text-yellow-600" />}
+                                {notification.type === 'collaboration' && <Users className="h-3 w-3 text-green-600" />}
+                                {notification.type === 'message' && <MessageCircle className="h-3 w-3 text-blue-600" />}
+                                {notification.type === 'achievement' && <Award className="h-3 w-3 text-purple-600" />}
+                                {notification.type === 'system' && <Settings className="h-3 w-3 text-gray-600" />}
+                              </div>
+                              <div>
+                                <div className="text-sm font-medium text-black">{notification.title}</div>
+                                <div className="text-xs text-gray-600">{notification.timestamp}</div>
+                              </div>
+                            </div>
+                            <Button size="sm" variant="ghost" className="text-xs text-gray-500">
+                              <Eye className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Context & Data */}
+              {notificationDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Context & Detailed Data</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Technical Details</h4>
+                      <div className="space-y-3">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <div className="space-y-2">
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-gray-600">Notification ID</span>
+                              <code className="text-xs bg-gray-100 px-2 py-1 rounded">{selectedNotificationForDetails.id}</code>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-gray-600">Source System</span>
+                              <span className="text-sm font-medium text-black">Fashion Talent Hub</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-gray-600">Delivery Method</span>
+                              <span className="text-sm font-medium text-black">Real-time Push</span>
+                            </div>
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-gray-600">Auto-expire</span>
+                              <span className="text-sm font-medium text-black">30 days</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {selectedNotificationForDetails.metadata && (
+                          <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-2">Metadata</h5>
+                            <div className="space-y-2">
+                              {selectedNotificationForDetails.type === 'challenge' && selectedNotificationForDetails.metadata?.challengeId && (
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-gray-600">Challenge ID</span>
+                                  <code className="text-xs bg-gray-100 px-2 py-1 rounded">{selectedNotificationForDetails.metadata.challengeId}</code>
+                                </div>
+                              )}
+                              {selectedNotificationForDetails.type === 'collaboration' && selectedNotificationForDetails.metadata?.userId && (
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-gray-600">User ID</span>
+                                  <code className="text-xs bg-gray-100 px-2 py-1 rounded">{selectedNotificationForDetails.metadata.userId}</code>
+                                </div>
+                              )}
+                              {selectedNotificationForDetails.type === 'achievement' && selectedNotificationForDetails.metadata?.amount && (
+                                <div className="flex justify-between items-center">
+                                  <span className="text-sm text-gray-600">Achievement Value</span>
+                                  <span className="text-sm font-medium text-green-600">${selectedNotificationForDetails.metadata.amount.toLocaleString()}</span>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Contextual Information</h4>
+                      
+                      {selectedNotificationForDetails.type === 'challenge' && (
+                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <h5 className="font-medium text-yellow-800 mb-2">Challenge Details</h5>
+                          <div className="space-y-2 text-sm text-yellow-700">
+                            <div>• Challenge Type: Sustainable Fashion Design</div>
+                            <div>• Duration: 3 weeks</div>
+                            <div>• Prize Pool: $15,000</div>
+                            <div>• Participants: 47 registered</div>
+                            <div>• Deadline: March 15, 2025</div>
+                            <div>• Submission Format: Design portfolio + presentation</div>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedNotificationForDetails.type === 'collaboration' && (
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <h5 className="font-medium text-green-800 mb-2">Collaboration Details</h5>
+                          <div className="space-y-2 text-sm text-green-700">
+                            <div>• Project Type: Fashion Photography Campaign</div>
+                            <div>• Budget Range: $5,000 - $8,000</div>
+                            <div>• Duration: 2-3 weeks</div>
+                            <div>• Location: New York City</div>
+                            <div>• Experience Level: Professional</div>
+                            <div>• Skills Required: Portrait, Fashion, Studio lighting</div>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedNotificationForDetails.type === 'achievement' && (
+                        <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                          <h5 className="font-medium text-purple-800 mb-2">Achievement Details</h5>
+                          <div className="space-y-2 text-sm text-purple-700">
+                            <div>• Milestone: First $10K in earnings</div>
+                            <div>• Date Achieved: January 15, 2025</div>
+                            <div>• Projects Completed: 12</div>
+                            <div>• Client Satisfaction: 4.9/5.0</div>
+                            <div>• Next Milestone: $25K earnings</div>
+                            <div>• Reward Unlocked: Premium portfolio features</div>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedNotificationForDetails.type === 'message' && (
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <h5 className="font-medium text-blue-800 mb-2">Message Details</h5>
+                          <div className="space-y-2 text-sm text-blue-700">
+                            <div>• Sender: Elena Rodriguez, Creative Director</div>
+                            <div>• Company: Luxe Fashion House</div>
+                            <div>• Subject: Photography Collaboration Inquiry</div>
+                            <div>• Response Time: Within 24 hours expected</div>
+                            <div>• Message Length: 247 characters</div>
+                            <div>• Attachments: Portfolio requirements PDF</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Timeline */}
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Notification Timeline</h4>
+                    <div className="space-y-3">
+                      {[
+                        { time: "2 hours ago", event: "Notification generated", status: "completed" },
+                        { time: "2 hours ago", event: "Delivered to your inbox", status: "completed" },
+                        { time: "1 hour ago", event: "Marked as read", status: "completed" },
+                        { time: "Now", event: "Viewing detailed information", status: "current" },
+                        { time: "Pending", event: "Action required", status: "pending" }
+                      ].map((item, index) => (
+                        <div key={index} className="flex items-center gap-3">
+                          <div className={`w-3 h-3 rounded-full ${
+                            item.status === 'completed' ? 'bg-green-500' :
+                            item.status === 'current' ? 'bg-blue-500' :
+                            'bg-gray-300'
+                          }`}></div>
+                          <div className="flex-1">
+                            <div className="text-sm font-medium text-black">{item.event}</div>
+                            <div className="text-xs text-gray-600">{item.time}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Actions & History */}
+              {notificationDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Available Actions & History</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Available Actions</h4>
+                      <div className="space-y-3">
+                        {selectedNotificationForDetails.type === 'challenge' && (
+                          <>
+                            <Button className="w-full bg-black text-white hover:bg-gray-800">
+                              <Trophy className="h-4 w-4 mr-2" />
+                              Join Challenge
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Eye className="h-4 w-4 mr-2" />
+                              View Challenge Details
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Share2 className="h-4 w-4 mr-2" />
+                              Share with Network
+                            </Button>
+                          </>
+                        )}
+
+                        {selectedNotificationForDetails.type === 'collaboration' && (
+                          <>
+                            <Button className="w-full bg-black text-white hover:bg-gray-800">
+                              <MessageCircle className="h-4 w-4 mr-2" />
+                              Respond to Request
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <User className="h-4 w-4 mr-2" />
+                              View Client Profile
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Calendar className="h-4 w-4 mr-2" />
+                              Schedule Meeting
+                            </Button>
+                          </>
+                        )}
+
+                        {selectedNotificationForDetails.type === 'achievement' && (
+                          <>
+                            <Button className="w-full bg-black text-white hover:bg-gray-800">
+                              <Share2 className="h-4 w-4 mr-2" />
+                              Share Achievement
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Award className="h-4 w-4 mr-2" />
+                              View All Achievements
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <TrendingUp className="h-4 w-4 mr-2" />
+                              See Progress Analytics
+                            </Button>
+                          </>
+                        )}
+
+                        {selectedNotificationForDetails.type === 'message' && (
+                          <>
+                            <Button className="w-full bg-black text-white hover:bg-gray-800">
+                              <MessageCircle className="h-4 w-4 mr-2" />
+                              Reply to Message
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Phone className="h-4 w-4 mr-2" />
+                              Schedule Call
+                            </Button>
+                            <Button variant="outline" className="w-full border-gray-300 hover:border-black">
+                              <Archive className="h-4 w-4 mr-2" />
+                              Archive Conversation
+                            </Button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Interaction History</h4>
+                      <div className="space-y-3">
+                        {[
+                          { action: "Notification received", time: "2 hours ago", user: "System", icon: Bell },
+                          { action: "Marked as read", time: "1 hour ago", user: "You", icon: Eye },
+                          { action: "Opened details view", time: "Now", user: "You", icon: Info }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded border border-gray-200">
+                            <div className="p-2 bg-white rounded-full">
+                              <item.icon className="h-3 w-3 text-gray-500" />
+                            </div>
+                            <div className="flex-1">
+                              <div className="text-sm font-medium text-black">{item.action}</div>
+                              <div className="text-xs text-gray-600">{item.time} • {item.user}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Quick Actions */}
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Quick Actions</h5>
+                        <div className="space-y-2">
+                          <Button size="sm" variant="outline" className="w-full border-gray-300 hover:border-black text-xs">
+                            <Archive className="h-3 w-3 mr-2" />
+                            Archive Notification
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-gray-300 hover:border-black text-xs">
+                            <Star className="h-3 w-3 mr-2" />
+                            Mark as Important
+                          </Button>
+                          <Button size="sm" variant="outline" className="w-full border-gray-300 hover:border-black text-xs">
+                            <Forward className="h-3 w-3 mr-2" />
+                            Forward to Colleague
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Notification Settings */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Notification Preferences</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Similar notifications</span>
+                          <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Email alerts for {selectedNotificationForDetails.type}</span>
+                          <input type="checkbox" defaultChecked={selectedNotificationForDetails.priority === 'high'} className="rounded border-gray-300" />
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Push notifications</span>
+                          <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Weekly digest inclusion</span>
+                          <input type="checkbox" defaultChecked={false} className="rounded border-gray-300" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Response & Follow-up */}
+              {notificationDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Response & Follow-up Actions</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Recommended Actions</h4>
+                      
+                      {selectedNotificationForDetails.type === 'challenge' && (
+                        <div className="space-y-3">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Trophy className="h-4 w-4 text-green-600" />
+                              <span className="font-medium text-green-800">Immediate Action</span>
+                            </div>
+                            <p className="text-sm text-green-700 mb-3">
+                              This challenge aligns with your portfolio focus on sustainable fashion. Joining could enhance your professional profile.
+                            </p>
+                            <div className="space-y-2">
+                              <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                                Join Challenge Now
+                              </Button>
+                              <div className="text-xs text-green-600">⏰ 5 days remaining to register</div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Info className="h-4 w-4 text-blue-600" />
+                              <span className="font-medium text-blue-800">Preparation Steps</span>
+                            </div>
+                            <div className="space-y-1 text-sm text-blue-700">
+                              <div>1. Review challenge requirements and criteria</div>
+                              <div>2. Prepare portfolio samples relevant to sustainability</div>
+                              <div>3. Draft initial concept and timeline</div>
+                              <div>4. Submit application before deadline</div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedNotificationForDetails.type === 'collaboration' && (
+                        <div className="space-y-3">
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Users className="h-4 w-4 text-green-600" />
+                              <span className="font-medium text-green-800">Response Template</span>
+                            </div>
+                            <Textarea
+                              defaultValue="Thank you for reaching out about this photography collaboration. I'm interested in learning more about the project requirements and discussing how my expertise in fashion photography can contribute to your campaign goals."
+                              rows={3}
+                              className="border-green-300 bg-white text-sm"
+                            />
+                            <Button className="w-full mt-2 bg-green-600 text-white hover:bg-green-700">
+                              Send Response
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedNotificationForDetails.type === 'achievement' && (
+                        <div className="space-y-3">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Award className="h-4 w-4 text-purple-600" />
+                              <span className="font-medium text-purple-800">Share Your Success</span>
+                            </div>
+                            <p className="text-sm text-purple-700 mb-3">
+                              Celebrate this milestone by sharing with your professional network!
+                            </p>
+                            <div className="space-y-2">
+                              <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                                <Share2 className="h-4 w-4 mr-2" />
+                                Share on LinkedIn
+                              </Button>
+                              <Button variant="outline" className="w-full border-purple-300 text-purple-700 hover:bg-purple-50">
+                                <Camera className="h-4 w-4 mr-2" />
+                                Update Portfolio
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Follow-up Planning</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Set Reminders</h5>
+                        <div className="space-y-3">
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Reminder Date</label>
+                            <Input
+                              type="datetime-local"
+                              className="border-gray-300"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-1">Reminder Message</label>
+                            <Input
+                              placeholder="Follow up on collaboration request"
+                              className="border-gray-300"
+                            />
+                          </div>
+                          <Button size="sm" variant="outline" className="w-full border-gray-300 hover:border-black">
+                            <Clock className="h-4 w-4 mr-2" />
+                            Set Reminder
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Related Tasks</h5>
+                        <div className="space-y-2">
+                          {[
+                            "Update portfolio with recent work",
+                            "Review collaboration agreements",
+                            "Prepare project timeline estimate",
+                            "Research client background"
+                          ].map((task, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <input type="checkbox" className="rounded border-gray-300" />
+                              <span className="text-sm text-gray-700">{task}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-2">💡 Smart Suggestions</h5>
+                        <div className="space-y-1 text-sm text-yellow-700">
+                          <div>• Update your availability calendar</div>
+                          <div>• Review similar past projects for reference</div>
+                          <div>• Prepare rate sheet for negotiations</div>
+                          <div>• Check portfolio for relevant samples</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Action Summary</h4>
+                    <div className="grid md:grid-cols-3 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">2</div>
+                        <div className="text-xs text-gray-600">Actions Available</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">1</div>
+                        <div className="text-xs text-gray-600">Reminders Set</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">0</div>
+                        <div className="text-xs text-gray-600">Tasks Completed</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {notificationDetailsStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setNotificationDetailsStep(notificationDetailsStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {notificationDetailsStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Complete review</div>
+                      <div className="text-xl font-bold text-black">{selectedNotificationForDetails.title}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (notificationDetailsStep < 4) {
+                        setNotificationDetailsStep(notificationDetailsStep + 1);
+                      } else {
+                        // Mark as handled and close
+                        handleMarkAsRead(selectedNotificationForDetails.id);
+                        toast({
+                          title: "Notification Reviewed",
+                          description: "Detailed review completed. Notification marked as processed.",
+                        });
+                        setIsNotificationDetailsModalOpen(false);
+                        setNotificationDetailsStep(1);
+                      }
+                    }}
+                  >
+                    {notificationDetailsStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Mark as Handled
+                      </>
+                    ) : (
+                      'Next'
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
