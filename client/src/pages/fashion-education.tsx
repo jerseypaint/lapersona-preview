@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2, AlertTriangle, Shield, Database, Brain
+  Trash2, AlertTriangle, Shield, Database, Brain, Sparkles
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -216,6 +216,8 @@ export default function FashionEducation() {
   const [progressResetDetailsStep, setProgressResetDetailsStep] = useState(1);
   const [showAccountDeletionDetails, setShowAccountDeletionDetails] = useState(false);
   const [accountDeletionDetailsStep, setAccountDeletionDetailsStep] = useState(1);
+  const [showStartLearningPathDetails, setShowStartLearningPathDetails] = useState(false);
+  const [startLearningPathDetailsStep, setStartLearningPathDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -972,6 +974,11 @@ export default function FashionEducation() {
     setShowAccountDeletionDetails(true);
   };
 
+  const handleStartLearningPathDetails = () => {
+    setStartLearningPathDetailsStep(1);
+    setShowStartLearningPathDetails(true);
+  };
+
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
     let title = '';
     let description = '';
@@ -1635,15 +1642,10 @@ export default function FashionEducation() {
                           <div className="flex gap-1">
                             <Button 
                               className="flex-1 bg-black hover:bg-gray-800 text-white"
-                              onClick={() => {
-                                toast({
-                                  title: "Learning Path Started",
-                                  description: "Beginning your comprehensive fashion education journey...",
-                                });
-                              }}
+                              onClick={handleStartLearningPathDetails}
                             >
                               <ArrowRight className="h-4 w-4 mr-2" />
-                              Start Learning Path
+                              Details
                             </Button>
                             <Button
                               variant="outline"
