@@ -739,6 +739,15 @@ export default function SocialFeed() {
                                 {post.interactions.liveViewers?.toLocaleString()}
                               </Badge>
                             )}
+                            <Button 
+                              size="sm" 
+                              variant="secondary" 
+                              className="bg-orange-500 text-white border-2 border-orange-600 hover:bg-orange-600 font-bold shadow-lg animate-pulse"
+                              onClick={() => handleShopLookDetails(post.outfit)}
+                            >
+                              <ShoppingBag className="h-4 w-4 mr-1" />
+                              🛍️ Shop Look
+                            </Button>
                           </div>
 
                           <div className="absolute bottom-4 left-4 right-4 z-20 text-white">
