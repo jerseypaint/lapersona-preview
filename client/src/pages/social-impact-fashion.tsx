@@ -86,6 +86,8 @@ export default function SocialImpactFashion() {
   const [joinCampaignOpen, setJoinCampaignOpen] = useState(false);
   const [showDonationDetailsModal, setShowDonationDetailsModal] = useState(false);
   const [donationDetailsStep, setDonationDetailsStep] = useState(1);
+  const [showSocialShareDetailsModal, setShowSocialShareDetailsModal] = useState(false);
+  const [socialShareDetailsStep, setSocialShareDetailsStep] = useState(1);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
@@ -219,6 +221,82 @@ export default function SocialImpactFashion() {
       fundEfficiency: 91.7,
       causeMatching: 89.3,
       communityEngagement: 87.5
+    }
+  });
+
+  // Comprehensive Social Sharing Platform Data
+  const [socialSharePlatformData] = useState({
+    overview: {
+      totalShares: 5847290,
+      activeSharers: 892340,
+      shareSuccess: "98.7%",
+      averageEngagement: "14.8%",
+      platformsSupported: 12,
+      campaignsShared: 2847,
+      impactReach: "45.2M views",
+      viralCampaigns: "287 trending"
+    },
+    capabilities: {
+      contentGeneration: {
+        name: "AI-Powered Content Generation Engine",
+        description: "Advanced AI system for creating compelling social media content with impact-focused messaging and visual storytelling",
+        features: [
+          "Auto-generated impact stories with personalized metrics and achievement highlights",
+          "Platform-optimized content formatting for Instagram, Twitter, TikTok, and Facebook",
+          "Visual impact infographics with progress charts, donation tracking, and cause statistics",
+          "Hashtag optimization with trending tags, cause-specific keywords, and community engagement tools"
+        ],
+        accuracy: "97.3%",
+        responseTime: "< 1.1s"
+      },
+      socialAnalytics: {
+        name: "Comprehensive Social Impact Analytics Hub",
+        description: "Real-time social media analytics platform tracking reach, engagement, and social impact conversion metrics",
+        features: [
+          "Multi-platform engagement tracking with reach analysis, click-through rates, and conversion metrics",
+          "Impact influence scoring with social proof metrics, peer engagement, and community growth tracking",
+          "Audience sentiment analysis with emotional response tracking and message effectiveness scoring",
+          "Campaign performance optimization with A/B testing, timing analysis, and content recommendation engine"
+        ],
+        accuracy: "95.8%",
+        responseTime: "< 0.7s"
+      },
+      communityBuilding: {
+        name: "Social Impact Community Amplification System",
+        description: "Advanced community building tools for expanding social impact reach through peer networks and influencer partnerships",
+        features: [
+          "Peer network amplification with friend invitation systems and collaborative impact sharing features",
+          "Influencer partnership matching with cause alignment analysis and reach optimization tools",
+          "Community challenge creation with group goals, leaderboards, and collective impact tracking",
+          "Social proof integration with testimonials, success stories, and peer recommendation systems"
+        ],
+        accuracy: "92.4%",
+        responseTime: "< 1.5s"
+      }
+    },
+    technicalInfrastructure: {
+      platformIntegration: "Advanced multi-platform API integration with native sharing capabilities, OAuth authentication, and real-time content synchronization",
+      contentOptimization: "AI-powered content optimization engine with platform-specific formatting, visual enhancement, and engagement prediction algorithms",
+      analyticsEngine: "Comprehensive analytics infrastructure with real-time tracking, sentiment analysis, and conversion attribution modeling",
+      privacyProtection: "Enterprise-grade privacy protection with user consent management, data anonymization, and secure sharing protocols",
+      scalabilityFramework: "Global content distribution network with high-performance caching, load balancing, and multi-region deployment",
+      apiManagement: "Robust API management system with rate limiting, authentication, and comprehensive social platform integration"
+    },
+    professionalFeatures: {
+      shareStudio: "Professional content creation studio with templates, brand kits, visual editors, and campaign scheduling tools",
+      impactTracking: "Advanced impact measurement dashboard with reach analysis, engagement metrics, and conversion tracking systems",
+      campaignManagement: "Comprehensive campaign management tools with goal setting, progress monitoring, and team collaboration features",
+      audienceInsights: "Detailed audience analytics with demographic analysis, interest profiling, and engagement pattern recognition",
+      influencerTools: "Professional influencer collaboration platform with partnership matching, content approval, and performance tracking",
+      brandingSuite: "Complete branding solution with custom templates, logo integration, and consistent visual identity management"
+    },
+    userMetrics: {
+      shareSuccess: 98.7,
+      engagementRate: 14.8,
+      viralPotential: 87.3,
+      audienceGrowth: 156.2,
+      contentQuality: 94.5,
+      platformReach: 91.8
     }
   });
 
@@ -813,15 +891,29 @@ export default function SocialImpactFashion() {
                       </DialogTrigger>
                     </Dialog>
 
-                    <Dialog open={socialShareOpen} onOpenChange={setSocialShareOpen}>
-                      <DialogTrigger asChild>
-                        <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
-                          <Share2 className="h-6 w-6" />
-                          <span className="text-sm font-medium text-center">Share Progress</span>
-                          <span className="text-xs text-gray-600 text-center">Show your impact</span>
-                        </Button>
-                      </DialogTrigger>
-                    </Dialog>
+                    <div className="space-y-2">
+                      <Dialog open={socialShareOpen} onOpenChange={setSocialShareOpen}>
+                        <DialogTrigger asChild>
+                          <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4 w-full">
+                            <Share2 className="h-6 w-6" />
+                            <span className="text-sm font-medium text-center">Share Progress</span>
+                            <span className="text-xs text-gray-600 text-center">Show your impact</span>
+                          </Button>
+                        </DialogTrigger>
+                      </Dialog>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                        onClick={() => {
+                          setShowSocialShareDetailsModal(true);
+                          setSocialShareDetailsStep(1);
+                        }}
+                      >
+                        <Eye className="w-3 h-3 mr-1" />
+                        Details
+                      </Button>
+                    </div>
 
                     <div className="space-y-2">
                       <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4 w-full">
@@ -2754,6 +2846,493 @@ export default function SocialImpactFashion() {
             )}
           </DialogContent>
         </Dialog>
+
+        {/* Social Share Details Modal */}
+        {showSocialShareDetailsModal && (
+          <Dialog open={showSocialShareDetailsModal} onOpenChange={setShowSocialShareDetailsModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                  <Share2 className="w-6 h-6 mr-3 text-black" />
+                  Social Sharing Platform Details
+                  <Badge className="ml-3 bg-black text-white">{socialShareDetailsStep} of 4</Badge>
+                </DialogTitle>
+              </DialogHeader>
+
+              {/* Step Progress Indicator */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div key={step} className="flex items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                        socialShareDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                      }`}>
+                        {socialShareDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                      </div>
+                      {step < 4 && <div className={`w-12 h-1 ${socialShareDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm text-gray-600">
+                  Step {socialShareDetailsStep}: {
+                    socialShareDetailsStep === 1 ? 'Sharing Overview' :
+                    socialShareDetailsStep === 2 ? 'Platform Capabilities' :
+                    socialShareDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                  }
+                </div>
+              </div>
+
+              {/* Step 1: Sharing Overview */}
+              {socialShareDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Share2 className="w-5 h-5 mr-2" />
+                      Social Impact Sharing Platform
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Total Shares</span>
+                            <div className="flex items-center">
+                              <Share2 className="w-4 h-4 mr-1 text-blue-500" />
+                              <span className="font-bold text-blue-600">{socialSharePlatformData.overview.totalShares.toLocaleString()}</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500">Impact stories shared globally</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Active Sharers</span>
+                            <span className="font-bold text-green-600">{socialSharePlatformData.overview.activeSharers.toLocaleString()}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Users actively sharing impact</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Share Success</span>
+                            <span className="font-bold text-purple-600">{socialSharePlatformData.overview.shareSuccess}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Successful share completion</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Avg Engagement</span>
+                            <span className="font-bold text-orange-600">{socialSharePlatformData.overview.averageEngagement}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Average post engagement rate</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Platforms</span>
+                            <span className="font-bold text-green-600">{socialSharePlatformData.overview.platformsSupported}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Social platforms integrated</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Campaigns Shared</span>
+                            <span className="font-bold text-indigo-600">{socialSharePlatformData.overview.campaignsShared.toLocaleString()}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Impact campaigns amplified</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Impact Reach</span>
+                            <span className="font-bold text-red-600">{socialSharePlatformData.overview.impactReach}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Total social media reach</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Viral Campaigns</span>
+                            <span className="font-bold text-teal-600">{socialSharePlatformData.overview.viralCampaigns}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Trending impact campaigns</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <TrendingUp className="w-4 h-4 mr-2 text-blue-500" />
+                        Global Social Impact Amplification Network
+                      </h4>
+                      <p className="text-gray-700 mb-4">
+                        Our social sharing platform amplifies your impact story across all major social networks, creating viral awareness and inspiring others to join meaningful causes.
+                      </p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-blue-600 mb-1">5.8M</div>
+                          <div className="text-xs text-gray-600">Total Shares</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-purple-600 mb-1">98.7%</div>
+                          <div className="text-xs text-gray-600">Share Success</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-green-600 mb-1">45.2M</div>
+                          <div className="text-xs text-gray-600">Impact Reach</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setShowSocialShareDetailsModal(false)}>
+                      Close
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setSocialShareDetailsStep(2)}
+                    >
+                      Next: Platform Capabilities
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Platform Capabilities */}
+              {socialShareDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Zap className="w-5 h-5 mr-2" />
+                      Advanced Social Sharing Capabilities
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      {/* Content Generation */}
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Camera className="w-4 h-4 mr-2 text-green-500" />
+                          {socialSharePlatformData.capabilities.contentGeneration.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{socialSharePlatformData.capabilities.contentGeneration.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Generation Accuracy</div>
+                            <div className="font-bold text-green-600">{socialSharePlatformData.capabilities.contentGeneration.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                            <div className="font-bold text-green-600">{socialSharePlatformData.capabilities.contentGeneration.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {socialSharePlatformData.capabilities.contentGeneration.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Social Analytics */}
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                          {socialSharePlatformData.capabilities.socialAnalytics.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{socialSharePlatformData.capabilities.socialAnalytics.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Analytics Accuracy</div>
+                            <div className="font-bold text-purple-600">{socialSharePlatformData.capabilities.socialAnalytics.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Update Time</div>
+                            <div className="font-bold text-green-600">{socialSharePlatformData.capabilities.socialAnalytics.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {socialSharePlatformData.capabilities.socialAnalytics.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Community Building */}
+                      <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-blue-500" />
+                          {socialSharePlatformData.capabilities.communityBuilding.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{socialSharePlatformData.capabilities.communityBuilding.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Community Building Accuracy</div>
+                            <div className="font-bold text-blue-600">{socialSharePlatformData.capabilities.communityBuilding.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                            <div className="font-bold text-green-600">{socialSharePlatformData.capabilities.communityBuilding.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {socialSharePlatformData.capabilities.communityBuilding.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSocialShareDetailsStep(1)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setSocialShareDetailsStep(3)}
+                    >
+                      Next: Technical Infrastructure
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Technical Infrastructure */}
+              {socialShareDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Settings className="w-5 h-5 mr-2" />
+                      Social Sharing Infrastructure & Performance
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Globe className="w-4 h-4 mr-2 text-blue-500" />
+                          Advanced Social Sharing Technology Stack
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex items-start space-x-2">
+                            <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.platformIntegration}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Zap className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.contentOptimization}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <BarChart3 className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.analyticsEngine}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Shield className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.privacyProtection}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Globe className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.scalabilityFramework}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Settings className="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{socialSharePlatformData.technicalInfrastructure.apiManagement}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                          Social Sharing Performance Metrics
+                        </h4>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-purple-600 mb-1">{socialSharePlatformData.userMetrics.shareSuccess}%</div>
+                            <div className="text-xs text-gray-600">Share Success</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-blue-600 mb-1">{socialSharePlatformData.userMetrics.engagementRate}%</div>
+                            <div className="text-xs text-gray-600">Engagement Rate</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-green-600 mb-1">{socialSharePlatformData.userMetrics.viralPotential}%</div>
+                            <div className="text-xs text-gray-600">Viral Potential</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-orange-600 mb-1">{socialSharePlatformData.userMetrics.audienceGrowth}%</div>
+                            <div className="text-xs text-gray-600">Audience Growth</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-red-600 mb-1">{socialSharePlatformData.userMetrics.contentQuality}%</div>
+                            <div className="text-xs text-gray-600">Content Quality</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-indigo-600 mb-1">{socialSharePlatformData.userMetrics.platformReach}%</div>
+                            <div className="text-xs text-gray-600">Platform Reach</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSocialShareDetailsStep(2)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setSocialShareDetailsStep(4)}
+                    >
+                      Next: Professional Features
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Professional Features */}
+              {socialShareDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Crown className="w-5 h-5 mr-2" />
+                      Professional Social Sharing Solutions
+                    </h3>
+                    
+                    <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                      <h4 className="font-bold text-black mb-4 flex items-center">
+                        <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                        Enterprise Social Impact Amplification
+                      </h4>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Camera className="w-4 h-4 mr-2 text-blue-500" />
+                              Share Studio
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.shareStudio}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                              Impact Tracking
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.impactTracking}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Target className="w-4 h-4 mr-2 text-green-500" />
+                              Campaign Management
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.campaignManagement}</p>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Users className="w-4 h-4 mr-2 text-red-500" />
+                              Audience Insights
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.audienceInsights}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Star className="w-4 h-4 mr-2 text-orange-500" />
+                              Influencer Tools
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.influencerTools}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Crown className="w-4 h-4 mr-2 text-indigo-500" />
+                              Branding Suite
+                            </h5>
+                            <p className="text-sm text-gray-700">{socialSharePlatformData.professionalFeatures.brandingSuite}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black text-white rounded-lg p-6">
+                      <h4 className="font-bold text-white mb-3 flex items-center">
+                        <TrendingUp className="w-4 h-4 mr-2 text-blue-400" />
+                        Ready to Amplify Your Social Impact?
+                      </h4>
+                      <p className="text-gray-300 mb-4">
+                        Access professional social sharing tools with 98.7% success rate and comprehensive engagement analytics. 
+                        Transform your impact story into viral social movements with intelligent content generation.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge className="bg-purple-600 text-white">
+                            5.8M Shares
+                          </Badge>
+                          <Badge className="bg-blue-600 text-white">
+                            98.7% Success
+                          </Badge>
+                          <Badge className="bg-green-600 text-white">
+                            45.2M Reach
+                          </Badge>
+                        </div>
+                        <Button 
+                          className="bg-white text-black hover:bg-gray-100"
+                        >
+                          <Share2 className="w-4 h-4 mr-2" />
+                          Launch Share Studio
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSocialShareDetailsStep(3)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setShowSocialShareDetailsModal(false)}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Complete
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        )}
 
         {/* Donation Details Modal */}
         {showDonationDetailsModal && (
