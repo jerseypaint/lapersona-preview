@@ -139,6 +139,8 @@ export default function FashionNewsEditorial() {
   const [improveFlowDetailsStep, setImproveFlowDetailsStep] = useState(1);
   const [showEnhanceClarityDetails, setShowEnhanceClarityDetails] = useState(false);
   const [enhanceClarityDetailsStep, setEnhanceClarityDetailsStep] = useState(1);
+  const [showAddStyleDetails, setShowAddStyleDetails] = useState(false);
+  const [addStyleDetailsStep, setAddStyleDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -696,6 +698,12 @@ export default function FashionNewsEditorial() {
   const handleEnhanceClarityDetails = () => {
     setShowEnhanceClarityDetails(true);
     setEnhanceClarityDetailsStep(1);
+  };
+
+  // Handler for Add Style Details
+  const handleAddStyleDetails = () => {
+    setShowAddStyleDetails(true);
+    setAddStyleDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -2304,10 +2312,30 @@ The transformation is already underway. Fashion's future will be defined not jus
                             Details
                           </Button>
                         </div>
-                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
-                          <Sparkles className="h-3 w-3 mr-1" />
-                          Add Style
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs flex-1"
+                            onClick={() => {
+                              toast({
+                                title: "Style Enhancement Started",
+                                description: "Analyzing content style patterns...",
+                              });
+                            }}
+                          >
+                            <Sparkles className="h-3 w-3 mr-1" />
+                            Add Style
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs px-2"
+                            onClick={handleAddStyleDetails}
+                          >
+                            Details
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -7751,6 +7779,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowEnhanceClarityDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Add Style Details Modal */}
+    {showAddStyleDetails && (
+      <Dialog open={showAddStyleDetails} onOpenChange={setShowAddStyleDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Sparkles className="h-8 w-8 text-black" />
+              AI Style Enhancement Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered content style analysis and enhancement system with intelligent tone optimization, voice refinement, and professional style transformation capabilities
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                addStyleDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                addStyleDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                addStyleDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {addStyleDetailsStep === 1 && "Style Analysis Overview"}
+                {addStyleDetailsStep === 2 && "Enhancement Capabilities"}
+                {addStyleDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {addStyleDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Style Analysis Overview */}
+          {addStyleDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI Style Enhancement Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered content style analysis system providing comprehensive tone optimization, 
+                  voice refinement, and professional style transformation with intelligent pattern recognition 
+                  and sophisticated editorial guidance for enhanced content personality and engagement.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Sparkles className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">37,892</h4>
+                    <p className="text-gray-600 text-sm">Style Analyses Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Palette className="h-12 w-12 text-pink-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">93.2%</h4>
+                    <p className="text-gray-600 text-sm">Style Improvement Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-orange-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.3s</h4>
+                    <p className="text-gray-600 text-sm">Analysis Speed</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-indigo-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">31.4K</h4>
+                    <p className="text-gray-600 text-sm">Style Enhancements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAddStyleDetailsStep(2)}
+                >
+                  View Enhancement Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Enhancement Capabilities */}
+          {addStyleDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Style Enhancement Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered style enhancement capabilities featuring intelligent tone analysis, 
+                  voice optimization, personality enhancement, and professional style refinement with 
+                  real-time engagement metrics and comprehensive writing style transformation.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Content Style with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI style enhancement capabilities with 93.2% improvement rate and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-purple-600 text-white">37K+ Style Analyses</Badge>
+                    <Badge className="bg-pink-600 text-white">93.2% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Start Style Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAddStyleDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAddStyleDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {addStyleDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Style Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent style enhancement recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your content style effectiveness, enhance personality expression, and maximize editorial impact with 
+                  personalized style suggestions and professional guidance for seamless content transformation.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Sparkles className="h-6 w-6 text-purple-600" />
+                      Smart Style Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent style optimization recommendations based on comprehensive tone analysis, 
+                      voice assessment, and professional editorial style standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-purple-100 text-purple-700 text-xs">Tone</Badge>
+                          <span className="text-black font-semibold text-sm">Voice Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Enhance 4 sentences with stronger voice to improve engagement score from 6.8 to 8.7.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-purple-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-pink-50 border border-pink-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-pink-100 text-pink-700 text-xs">Personality</Badge>
+                          <span className="text-black font-semibold text-sm">Style Transformation</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Add 6 style elements to enhance content personality and reader connection.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-pink-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-pink-300 text-pink-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-indigo-600" />
+                      Style Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced style performance optimization recommendations to enhance content effectiveness, 
+                      reader engagement, and overall editorial style quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Engagement Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 85%+ style engagement</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">76.3%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Style Consistency</h5>
+                          <p className="text-gray-600 text-xs">Optimize for brand voice</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.1/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-indigo-600 text-white">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Apply All Style Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Content Style with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI style enhancement capabilities with 93.2% improvement rate and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-purple-600 text-white">37K+ Style Analyses</Badge>
+                    <Badge className="bg-pink-600 text-white">93.2% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Sparkles className="w-4 h-4 mr-2" />
+                    Start Style Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAddStyleDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAddStyleDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
