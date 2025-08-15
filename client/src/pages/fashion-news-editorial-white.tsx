@@ -163,6 +163,8 @@ export default function FashionNewsEditorial() {
   const [seoOptimizeDetailsStep, setSeoOptimizeDetailsStep] = useState(1);
   const [showToneAdjustDetails, setShowToneAdjustDetails] = useState(false);
   const [toneAdjustDetailsStep, setToneAdjustDetailsStep] = useState(1);
+  const [showPreviewDetails, setShowPreviewDetails] = useState(false);
+  const [previewDetailsStep, setPreviewDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -792,6 +794,12 @@ export default function FashionNewsEditorial() {
   const handleToneAdjustDetails = () => {
     setShowToneAdjustDetails(true);
     setToneAdjustDetailsStep(1);
+  };
+
+  // Handler for Preview Details
+  const handlePreviewDetails = () => {
+    setShowPreviewDetails(true);
+    setPreviewDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -1872,10 +1880,29 @@ The transformation is already underway. Fashion's future will be defined not jus
                             <Save className="h-3 w-3 mr-1" />
                             Save
                           </Button>
-                          <Button size="sm" className="bg-black text-white">
-                            <Eye className="h-3 w-3 mr-1" />
-                            Preview
-                          </Button>
+                          <div className="flex gap-1">
+                            <Button 
+                              size="sm" 
+                              className="flex-1 bg-black text-white text-xs"
+                              onClick={() => {
+                                toast({
+                                  title: "Preview Generated",
+                                  description: "Article preview has been rendered successfully.",
+                                });
+                              }}
+                            >
+                              <Eye className="h-3 w-3 mr-1" />
+                              Preview
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={handlePreviewDetails}
+                              className="border-black text-black bg-white text-xs px-1"
+                            >
+                              Details
+                            </Button>
+                          </div>
                         </div>
                       </div>
                     </CardContent>
@@ -11629,6 +11656,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowToneAdjustDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Preview Details Modal */}
+    {showPreviewDetails && (
+      <Dialog open={showPreviewDetails} onOpenChange={setShowPreviewDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Eye className="h-8 w-8 text-black" />
+              Preview Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced preview generation platform with comprehensive content visualization, rendering optimization, and intelligent preview enhancement for maximum editorial presentation
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                previewDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                previewDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                previewDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {previewDetailsStep === 1 && "Preview Overview"}
+                {previewDetailsStep === 2 && "Rendering System"}
+                {previewDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {previewDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Preview Overview */}
+          {previewDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Preview Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced preview generation platform providing comprehensive content visualization, 
+                  rendering optimization, and intelligent preview enhancement with real-time 
+                  content processing and sophisticated editorial preview improvement for maximum presentation and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Eye className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">234,891</h4>
+                    <p className="text-gray-600 text-sm">Previews Generated Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">97.8%</h4>
+                    <p className="text-gray-600 text-sm">Rendering Accuracy</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.8s</h4>
+                    <p className="text-gray-600 text-sm">Generation Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Monitor className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">892K</h4>
+                    <p className="text-gray-600 text-sm">Articles Previewed</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setPreviewDetailsStep(2)}
+                >
+                  View Rendering System
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Rendering System */}
+          {previewDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Preview Rendering System</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated preview rendering capabilities featuring intelligent content visualization, 
+                  comprehensive layout optimization, professional presentation enhancement, and advanced 
+                  editorial preview system with real-time rendering processing and sophisticated visualization intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Preview with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced preview capabilities with 97.8% rendering accuracy and professional-grade visualization analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">234K+ Previews Daily</Badge>
+                    <Badge className="bg-green-600 text-white">97.8% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Eye className="w-4 h-4 mr-2" />
+                    Generate Preview
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPreviewDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setPreviewDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {previewDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Preview Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent preview recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial content visualization, enhance presentation quality, and maximize preview effectiveness with 
+                  personalized rendering suggestions and professional guidance for seamless visualization excellence.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Eye className="h-6 w-6 text-blue-600" />
+                      Smart Preview Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent preview optimization recommendations based on comprehensive visualization analysis, 
+                      content assessment, and professional editorial preview standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Layout</Badge>
+                          <span className="text-black font-semibold text-sm">Visual Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 27 preview elements to improve visual clarity and presentation quality by 96%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Format</Badge>
+                          <span className="text-black font-semibold text-sm">Rendering Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 15 formatting improvements to boost preview quality and visual engagement.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Preview Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced preview performance optimization recommendations to enhance visualization quality, 
+                      rendering improvements, and overall editorial preview presentation metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Preview Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ preview score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">93.2%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Visual Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for presentation</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.6/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Eye className="h-4 w-4 mr-2" />
+                      Apply All Preview Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Preview with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced preview capabilities with 97.8% rendering accuracy and professional-grade visualization analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">234K+ Previews Daily</Badge>
+                    <Badge className="bg-green-600 text-white">97.8% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Eye className="w-4 h-4 mr-2" />
+                    Generate Preview
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPreviewDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowPreviewDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
