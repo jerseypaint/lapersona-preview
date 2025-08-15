@@ -64,7 +64,10 @@ import {
   Wifi,
   Smartphone,
   Monitor,
-  Handshake
+  Handshake,
+  CheckCircle,
+  Shield,
+  DollarSign
 } from "lucide-react";
 import Header from "@/components/header";
 import { isUnauthorizedError } from "@/lib/authUtils";
