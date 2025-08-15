@@ -489,13 +489,16 @@ export default function SocialFeed() {
   };
 
   const handleShopLookDetails = (outfit: any) => {
-    console.log("Opening Shop Look Details for outfit:", outfit);
+    console.log("🛍️ SHOP LOOK DETAILS CLICKED!", outfit);
+    console.log("Current modal state:", shopLookDetailsOpen);
     setSelectedOutfit(outfit);
     setShopLookDetailsOpen(true);
     setShopLookDetailsStep(1);
+    console.log("Modal should now be open:", true);
     toast({
-      title: "Shop Look Details",
-      description: "Opening Fashion Shopping Intelligence Hub...",
+      title: "Shop Look Details Opened",
+      description: "Fashion Shopping Intelligence Hub is loading...",
+      variant: "default"
     });
   };
 
@@ -749,11 +752,11 @@ export default function SocialFeed() {
                                 <Button 
                                   size="sm" 
                                   variant="secondary" 
-                                  className="text-black"
+                                  className="text-black bg-white border-2 border-purple-500 hover:bg-purple-50 font-semibold"
                                   onClick={() => handleShopLookDetails(post.outfit)}
                                 >
                                   <ShoppingBag className="h-3 w-3 mr-1" />
-                                  Shop Look
+                                  Shop Look Details
                                 </Button>
                                 <Button size="sm" variant="secondary" className="text-black">
                                   <Wand2 className="h-3 w-3 mr-1" />
