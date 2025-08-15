@@ -204,6 +204,9 @@ export default function FashionEducation() {
   const [showStudyRecommendationDetails, setShowStudyRecommendationDetails] = useState(false);
   const [studyRecommendationDetailsStep, setStudyRecommendationDetailsStep] = useState(1);
   const [selectedRecommendationForDetails, setSelectedRecommendationForDetails] = useState<any>(null);
+  const [showCertificateDetails, setShowCertificateDetails] = useState(false);
+  const [certificateDetailsStep, setCertificateDetailsStep] = useState(1);
+  const [selectedCertificateForDetails, setSelectedCertificateForDetails] = useState<any>(null);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -931,6 +934,12 @@ export default function FashionEducation() {
     setSelectedRecommendationForDetails(recommendation);
     setShowStudyRecommendationDetails(true);
     setStudyRecommendationDetailsStep(1);
+  }
+
+  const handleCertificateDetails = (certificate: any) => {
+    setSelectedCertificateForDetails(certificate);
+    setCertificateDetailsStep(1);
+    setShowCertificateDetails(true);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -2964,10 +2973,10 @@ export default function FashionEducation() {
                               size="sm" 
                               variant="outline" 
                               className="border-black text-black hover:bg-black hover:text-white text-xs"
-                              onClick={() => handleCertificateDownload(certificate.id)}
+                              onClick={() => handleCertificateDetails(certificate)}
                             >
                               <Download className="h-3 w-3 mr-1" />
-                              Download
+                              Details
                             </Button>
                             <Button 
                               size="sm" 
@@ -4645,6 +4654,425 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Start Learning
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Certificate Details Modal */}
+      {showCertificateDetails && selectedCertificateForDetails && (
+        <Dialog open={showCertificateDetails} onOpenChange={setShowCertificateDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Award className="h-8 w-8 text-black" />
+                Certificate Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced certificate verification platform with comprehensive credential analysis, blockchain verification, and intelligent certification tracking for professional growth
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {certificateDetailsStep === 1 && "Certificate Overview"}
+                  {certificateDetailsStep === 2 && "Verification & Analytics"}
+                  {certificateDetailsStep === 3 && "AI Career Insights"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {certificateDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Certificate Overview */}
+            {certificateDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Certificate Intelligence Platform</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced certificate verification system providing comprehensive credential analysis, 
+                    blockchain verification technology, intelligent certification tracking, and sophisticated 
+                    professional validation with real-time verification monitoring and enhanced career intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">1,842</h4>
+                      <p className="text-gray-600 text-sm">Certificates Verified Daily</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Shield className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">99.7%</h4>
+                      <p className="text-gray-600 text-sm">Verification Accuracy</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Globe className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">47K</h4>
+                      <p className="text-gray-600 text-sm">Global Employers</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Award className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">284</h4>
+                      <p className="text-gray-600 text-sm">Industry Partners</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6">
+                    <h4 className="text-black font-bold text-lg mb-4">Certificate Details: {selectedCertificateForDetails.title}</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Instructor</span>
+                          <span className="text-black font-semibold">{selectedCertificateForDetails.instructor}</span>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Grade</span>
+                          <Badge className="bg-green-100 border border-green-600 text-green-600">{selectedCertificateForDetails.grade}</Badge>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Completion Date</span>
+                          <span className="text-black font-semibold">{selectedCertificateForDetails.completedDate}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Credential ID</span>
+                          <span className="text-black font-mono text-sm">{selectedCertificateForDetails.credentialId}</span>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Verification Status</span>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-green-600 font-semibold">Verified</span>
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Skills Count</span>
+                          <span className="text-black font-semibold">{selectedCertificateForDetails.skills.length} Skills</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCertificateDetailsStep(2)}
+                  >
+                    View Verification Analytics
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Verification & Analytics */}
+            {certificateDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Verification & Analytics System</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated verification analytics featuring blockchain authentication, 
+                    comprehensive credential tracking, professional validation metrics, and advanced 
+                    certificate intelligence with real-time verification processing and sophisticated authenticity analysis.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Shield className="h-5 w-5 mr-2 text-blue-600" />
+                        Blockchain Verification
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Blockchain Hash</h5>
+                            <p className="text-gray-600 text-xs">Immutable verification</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-mono text-xs">0x7f8a...c3d2</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Verified</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Verification Score</h5>
+                            <p className="text-gray-600 text-xs">Authenticity rating</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">98.7%</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Authentic</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Institution Rating</h5>
+                            <p className="text-gray-600 text-xs">Accreditation level</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">9.2/10</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Premium</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2 text-green-600" />
+                        Market Value Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Market Demand</h5>
+                            <p className="text-gray-600 text-xs">Industry relevance</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">High</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">+23% This Year</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Salary Impact</h5>
+                            <p className="text-gray-600 text-xs">Average increase</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">+18%</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Above Average</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Hiring Interest</h5>
+                            <p className="text-gray-600 text-xs">Employer demand</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">2,847</div>
+                            <Badge className="bg-yellow-100 text-yellow-700 text-xs">Seeking This Skill</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Brain className="h-5 w-5 mr-2 text-purple-600" />
+                      Skills Mastery Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {selectedCertificateForDetails.skills.map((skill: string, index: number) => (
+                        <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                          <h5 className="text-black font-semibold text-sm mb-2">{skill}</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-xs">
+                              <span className="text-gray-600">Proficiency</span>
+                              <span className="text-black font-semibold">{88 + index * 3}%</span>
+                            </div>
+                            <Progress value={88 + index * 3} className="h-2" />
+                            <div className="flex justify-between text-xs">
+                              <span className="text-gray-600">Market Value</span>
+                              <Badge className="bg-green-100 text-green-700 text-xs">High</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCertificateDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCertificateDetailsStep(3)}
+                  >
+                    View AI Career Insights
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Career Insights */}
+            {certificateDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Career Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced career intelligence system providing personalized career recommendations, 
+                    AI-powered opportunity analysis, comprehensive growth predictions, and sophisticated 
+                    professional pathway optimization with real-time career processing and intelligent market insights.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Target className="h-5 w-5 mr-2 text-blue-600" />
+                        Career Opportunities
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        {[
+                          { role: 'Senior Fashion Designer', match: '94%', salary: '$85K-$120K' },
+                          { role: 'Brand Creative Director', match: '87%', salary: '$95K-$140K' },
+                          { role: 'Fashion Consultant', match: '91%', salary: '$70K-$95K' }
+                        ].map((opportunity, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div className="flex justify-between items-start mb-2">
+                              <h5 className="text-black font-semibold text-sm">{opportunity.role}</h5>
+                              <Badge className="bg-green-100 text-green-700 text-xs">{opportunity.match} Match</Badge>
+                            </div>
+                            <div className="flex justify-between text-xs">
+                              <span className="text-gray-600">Salary Range</span>
+                              <span className="text-black font-semibold">{opportunity.salary}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2 text-green-600" />
+                        Growth Predictions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Career Advancement</h5>
+                            <p className="text-gray-600 text-xs">Next level timeline</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">12-18 months</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">On Track</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Skill Demand</h5>
+                            <p className="text-gray-600 text-xs">Market growth</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">+31%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Growing</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Industry Impact</h5>
+                            <p className="text-gray-600 text-xs">Career influence</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">High</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Industry Leader</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Leverage Your Certificate: {selectedCertificateForDetails.title}
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Your certificate shows 98.7% verification accuracy and opens doors to high-demand fashion careers with +18% salary impact.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">98.7% Verified</Badge>
+                      <Badge className="bg-blue-600 text-white">+18% Salary Impact</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Download className="w-4 h-4 mr-2" />
+                      Download Certificate
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCertificateDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowCertificateDetails(false);
+                      toast({
+                        title: "Certificate Downloaded",
+                        description: `${selectedCertificateForDetails.title} certificate ready for professional use`,
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Download & Share
                   </Button>
                 </div>
               </div>
