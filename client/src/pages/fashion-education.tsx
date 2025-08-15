@@ -2873,10 +2873,10 @@ export default function FashionEducation() {
 
           {/* Certificates Tab */}
           <TabsContent value="certificates" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Award className="h-6 w-6 mr-2 text-green-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Award className="h-6 w-6 mr-2 text-black" />
                   Your Certificates
                 </CardTitle>
               </CardHeader>
@@ -2914,36 +2914,36 @@ export default function FashionEducation() {
                       verified: true
                     },
                   ].map((certificate) => (
-                    <Card key={certificate.id} className="bg-gray-800/50 border-gray-700 hover:border-green-500/50 transition-all duration-300">
+                    <Card key={certificate.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300">
                       <CardContent className="p-6">
                         <div className="text-center mb-4">
                           <div className="w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-3">
                             <Award className="h-8 w-8 text-white" />
                           </div>
-                          <h3 className="text-white font-bold text-lg">{certificate.title}</h3>
-                          <p className="text-gray-400 text-sm">Instructor: {certificate.instructor}</p>
+                          <h3 className="text-black font-bold text-lg">{certificate.title}</h3>
+                          <p className="text-gray-600 text-sm">Instructor: {certificate.instructor}</p>
                         </div>
 
                         <div className="space-y-3 mb-4">
                           <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-400">Completed</span>
-                            <span className="text-white">{certificate.completedDate}</span>
+                            <span className="text-gray-600">Completed</span>
+                            <span className="text-black">{certificate.completedDate}</span>
                           </div>
                           <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-400">Grade</span>
-                            <Badge className="bg-green-500/20 text-green-400">{certificate.grade}</Badge>
+                            <span className="text-gray-600">Grade</span>
+                            <Badge className="bg-green-100 border border-green-600 text-green-600">{certificate.grade}</Badge>
                           </div>
                           <div className="flex items-center justify-between text-sm">
-                            <span className="text-gray-400">Credential ID</span>
-                            <span className="text-white font-mono text-xs">{certificate.credentialId}</span>
+                            <span className="text-gray-600">Credential ID</span>
+                            <span className="text-black font-mono text-xs">{certificate.credentialId}</span>
                           </div>
                         </div>
 
                         <div className="space-y-2 mb-4">
-                          <p className="text-gray-400 text-xs">Skills Mastered</p>
+                          <p className="text-gray-600 text-xs">Skills Mastered</p>
                           <div className="flex flex-wrap gap-1">
                             {certificate.skills.map((skill, index) => (
-                              <Badge key={index} className="bg-blue-500/20 text-blue-400 text-xs">
+                              <Badge key={index} className="bg-blue-100 border border-blue-600 text-blue-600 text-xs">
                                 {skill}
                               </Badge>
                             ))}
@@ -2954,8 +2954,8 @@ export default function FashionEducation() {
                           <div className="flex items-center gap-1">
                             {certificate.verified && (
                               <>
-                                <CheckCircle className="h-3 w-3 text-green-400" />
-                                <span className="text-green-400 text-xs">Verified</span>
+                                <CheckCircle className="h-3 w-3 text-green-600" />
+                                <span className="text-green-600 text-xs">Verified</span>
                               </>
                             )}
                           </div>
@@ -2963,7 +2963,7 @@ export default function FashionEducation() {
                             <Button 
                               size="sm" 
                               variant="outline" 
-                              className="border-gray-600 text-xs"
+                              className="border-black text-black hover:bg-black hover:text-white text-xs"
                               onClick={() => handleCertificateDownload(certificate.id)}
                             >
                               <Download className="h-3 w-3 mr-1" />
@@ -2972,7 +2972,7 @@ export default function FashionEducation() {
                             <Button 
                               size="sm" 
                               variant="outline" 
-                              className="border-gray-600 text-xs"
+                              className="border-black text-black hover:bg-black hover:text-white text-xs"
                               onClick={() => handleCertificateShare(certificate.id)}
                             >
                               <Share className="h-3 w-3 mr-1" />
