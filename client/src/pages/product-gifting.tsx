@@ -319,6 +319,119 @@ export default function ProductGifting() {
     setApplicationDetailsStep(1);
   };
 
+  // Follow Up Modal States
+  const [isFollowUpModalOpen, setIsFollowUpModalOpen] = useState(false);
+  const [followUpStep, setFollowUpStep] = useState(1);
+  const [selectedApplicationForFollowUp, setSelectedApplicationForFollowUp] = useState<any>(null);
+  const [followUpData, setFollowUpData] = useState({
+    applicationInfo: {
+      applicationId: "APP-2025-002",
+      campaign: "Reformation - Summer Dress Collection",
+      brandName: "Reformation",
+      productValue: "$298",
+      appliedDate: "Feb 10, 2025",
+      status: "Under Review",
+      expectedResponse: "Feb 12, 2025",
+      daysWaiting: 2,
+      urgencyLevel: "Medium"
+    },
+    followUpHistory: [
+      {
+        date: "Feb 10, 2025",
+        time: "11:45 AM",
+        type: "Application Submitted",
+        action: "Initial application sent",
+        status: "Completed",
+        response: "Application received and under review"
+      }
+    ],
+    communicationPreferences: {
+      preferredMethod: "email",
+      tone: "professional",
+      frequency: "weekly",
+      autoFollowUp: true,
+      includeMetrics: true
+    },
+    followUpTemplates: [
+      {
+        id: "polite-inquiry",
+        name: "Polite Status Inquiry",
+        subject: "Following up on {Campaign} Application",
+        tone: "Professional & Polite",
+        urgency: "Low",
+        content: "Hello {BrandName} team,\n\nI hope this message finds you well. I wanted to follow up on my application for the {Campaign} campaign that I submitted on {ApplicationDate}.\n\nI'm very excited about the opportunity to work with {BrandName} and showcase the {ProductName} to my engaged audience of {FollowerCount} followers.\n\nI understand you likely receive many applications, but I wanted to respectfully inquire about the status of my application and the expected timeline for a decision.\n\nThank you for your time and consideration.\n\nBest regards,\n{CreatorName}"
+      },
+      {
+        id: "value-proposition",
+        name: "Value Proposition Reminder",
+        subject: "Additional Value for {Campaign} Partnership",
+        tone: "Confident & Professional",
+        urgency: "Medium", 
+        content: "Hi {BrandName} team,\n\nI wanted to follow up on my {Campaign} application and share some additional context about the value I can bring to this partnership.\n\nSince submitting my application:\n• My engagement rate has increased to {EngagementRate}%\n• I've gained {NewFollowers} new followers\n• My recent fashion content has performed exceptionally well\n\nI'm particularly passionate about sustainable fashion and believe {BrandName}'s values align perfectly with my audience's interests. I have several creative content ideas that would authentically showcase the {ProductName} while driving meaningful engagement.\n\nI'd love to discuss this opportunity further at your convenience.\n\nBest,\n{CreatorName}"
+      },
+      {
+        id: "urgent-follow-up",
+        name: "Urgent Follow-Up",
+        subject: "Time-Sensitive: {Campaign} Application Status",
+        tone: "Urgent but Respectful",
+        urgency: "High",
+        content: "Hello {BrandName} team,\n\nI hope you're doing well. I'm following up on my application for the {Campaign} campaign submitted on {ApplicationDate}.\n\nAs we're approaching the campaign deadline, I wanted to check on the status of my application. If selected, I'm ready to begin content creation immediately and can deliver high-quality results within your timeline.\n\nMy metrics continue to grow:\n• {FollowerCount} engaged followers\n• {EngagementRate}% engagement rate\n• Proven track record with similar campaigns\n\nI'm very interested in this partnership and would appreciate any update you can provide.\n\nThank you for your consideration.\n\n{CreatorName}"
+      }
+    ],
+    customMessage: {
+      subject: "",
+      content: "",
+      tone: "professional",
+      includeBrandMention: true,
+      includeMetrics: true,
+      includePortfolio: false,
+      urgencyLevel: "medium"
+    },
+    brandContactInfo: {
+      primaryContact: "partnerships@reformation.com",
+      brandManager: "Jessica Martinez",
+      socialMedia: "@reformation",
+      responseTime: "2-3 business days",
+      preferredContactTime: "9 AM - 5 PM PST"
+    },
+    followUpStrategies: [
+      {
+        strategy: "Email Follow-Up",
+        description: "Professional email to brand partnership team",
+        timing: "2-3 days after application",
+        successRate: "65%",
+        recommended: true
+      },
+      {
+        strategy: "Social Media Engagement",
+        description: "Engage with brand's recent posts professionally",
+        timing: "Daily light engagement",
+        successRate: "45%",
+        recommended: true
+      },
+      {
+        strategy: "Direct Message",
+        description: "Polite DM through Instagram or other platforms",
+        timing: "1 week after application",
+        successRate: "35%",
+        recommended: false
+      },
+      {
+        strategy: "Phone Call",
+        description: "Direct phone call to partnerships department",
+        timing: "Only if very urgent",
+        successRate: "25%",
+        recommended: false
+      }
+    ]
+  });
+
+  const handleFollowUp = (applicationData: any) => {
+    setSelectedApplicationForFollowUp(applicationData);
+    setIsFollowUpModalOpen(true);
+    setFollowUpStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -714,7 +827,11 @@ export default function ProductGifting() {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Button variant="outline" size="sm" className="border-black text-black">
+                      <Button variant="outline" size="sm" className="border-black text-black" onClick={() => handleFollowUp({
+                        campaign: "Reformation - Summer Dress Collection",
+                        status: "Pending",
+                        applicationId: "APP-2025-002"
+                      })}>
                         <MessageSquare className="h-4 w-4 mr-2" />
                         Follow Up
                       </Button>
@@ -3007,6 +3124,631 @@ export default function ProductGifting() {
                       <>
                         <CheckCircle className="h-4 w-4 mr-2" />
                         Complete Review
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Follow-Up Modal */}
+        <Dialog open={isFollowUpModalOpen} onOpenChange={() => setIsFollowUpModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <MessageSquare className="h-6 w-6" />
+                Follow-Up Strategy: {selectedApplicationForFollowUp?.campaign}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    followUpStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${followUpStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Application Status
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${followUpStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    followUpStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${followUpStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Communication Strategy
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${followUpStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    followUpStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${followUpStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Message Templates
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${followUpStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    followUpStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${followUpStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Send Follow-Up
+                  </span>
+                </div>
+              </div>
+
+              {/* Application Status Banner */}
+              <div className={`rounded-lg p-4 border-l-4 ${
+                followUpData.applicationInfo.urgencyLevel === 'High' 
+                  ? 'bg-gradient-to-r from-red-50 to-orange-50 border-red-500'
+                  : followUpData.applicationInfo.urgencyLevel === 'Medium'
+                  ? 'bg-gradient-to-r from-blue-50 to-yellow-50 border-blue-500'
+                  : 'bg-gradient-to-r from-green-50 to-blue-50 border-green-500'
+              }`}>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{followUpData.applicationInfo.status}</h4>
+                    <p className="text-sm text-gray-600">Application #{followUpData.applicationInfo.applicationId} • {followUpData.applicationInfo.brandName}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className={
+                      followUpData.applicationInfo.urgencyLevel === 'High' 
+                        ? 'bg-red-100 text-red-800'
+                        : followUpData.applicationInfo.urgencyLevel === 'Medium'
+                        ? 'bg-yellow-100 text-yellow-800'
+                        : 'bg-green-100 text-green-800'
+                    }>
+                      <Clock className="h-3 w-3 mr-1" />
+                      {followUpData.applicationInfo.daysWaiting} days waiting
+                    </Badge>
+                    <Badge className="bg-purple-100 text-purple-800">
+                      <DollarSign className="h-3 w-3 mr-1" />
+                      {followUpData.applicationInfo.productValue} value
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Follow-up Urgency</span>
+                    <span className={`font-medium ${
+                      followUpData.applicationInfo.urgencyLevel === 'High' ? 'text-red-600' :
+                      followUpData.applicationInfo.urgencyLevel === 'Medium' ? 'text-yellow-600' : 'text-green-600'
+                    }`}>{followUpData.applicationInfo.urgencyLevel} Priority</span>
+                  </div>
+                  <Progress value={
+                    followUpData.applicationInfo.urgencyLevel === 'High' ? 85 :
+                    followUpData.applicationInfo.urgencyLevel === 'Medium' ? 60 : 30
+                  } className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Application Status */}
+              {followUpStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Current Application Status Review</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Application Timeline</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Campaign:</span>
+                            <span className="font-medium text-black">{followUpData.applicationInfo.campaign}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Brand:</span>
+                            <span className="font-medium text-black">{followUpData.applicationInfo.brandName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Applied Date:</span>
+                            <span className="font-medium text-black">{followUpData.applicationInfo.appliedDate}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Expected Response:</span>
+                            <span className="font-medium text-blue-600">{followUpData.applicationInfo.expectedResponse}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Days Waiting:</span>
+                            <span className="font-medium text-orange-600">{followUpData.applicationInfo.daysWaiting} days</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📧 Brand Contact Information</h5>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Primary Contact:</span>
+                            <span className="font-medium text-blue-800">{followUpData.brandContactInfo.primaryContact}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Brand Manager:</span>
+                            <span className="font-medium text-blue-800">{followUpData.brandContactInfo.brandManager}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Response Time:</span>
+                            <span className="font-medium text-blue-800">{followUpData.brandContactInfo.responseTime}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Contact Hours:</span>
+                            <span className="font-medium text-blue-800">{followUpData.brandContactInfo.preferredContactTime}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Follow-Up History</h4>
+                      
+                      <div className="space-y-3">
+                        {followUpData.followUpHistory.map((item, index) => (
+                          <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black text-sm">{item.type}</h5>
+                                  <p className="text-xs text-gray-500">{item.date} • {item.time}</p>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-800">
+                                {item.status}
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-2">{item.action}</p>
+                            <p className="text-xs text-blue-600 bg-blue-50 p-2 rounded">
+                              {item.response}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">⚠️ Follow-Up Recommendations</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• {followUpData.applicationInfo.daysWaiting} days have passed since application</div>
+                          <div>• Expected response date is {followUpData.applicationInfo.expectedResponse}</div>
+                          <div>• Recommended action: Professional follow-up email</div>
+                          <div>• Best timing: Business hours (9 AM - 5 PM PST)</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Communication Strategy */}
+              {followUpStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Strategic Communication Approach</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Follow-Up Strategies</h4>
+                      
+                      <div className="space-y-3">
+                        {followUpData.followUpStrategies.map((strategy, index) => (
+                          <div key={index} className={`p-4 border rounded-lg ${
+                            strategy.recommended 
+                              ? 'bg-green-50 border-green-200' 
+                              : 'bg-gray-50 border-gray-200'
+                          }`}>
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-black">{strategy.strategy}</h5>
+                              <div className="flex items-center gap-2">
+                                <Badge className={
+                                  strategy.recommended 
+                                    ? 'bg-green-100 text-green-800' 
+                                    : 'bg-gray-100 text-gray-800'
+                                }>
+                                  {strategy.successRate} success
+                                </Badge>
+                                {strategy.recommended && (
+                                  <Badge className="bg-blue-100 text-blue-800">
+                                    <Star className="h-3 w-3 mr-1" />
+                                    Recommended
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-2">{strategy.description}</p>
+                            <div className="flex items-center gap-4 text-xs text-gray-500">
+                              <span className="flex items-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                {strategy.timing}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Target className="h-3 w-3" />
+                                {strategy.successRate} effectiveness
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Communication Preferences</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Your Settings</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Preferred Method:</span>
+                            <Select defaultValue={followUpData.communicationPreferences.preferredMethod}>
+                              <SelectTrigger className="w-32 h-8 text-sm">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="email">Email</SelectItem>
+                                <SelectItem value="dm">Direct Message</SelectItem>
+                                <SelectItem value="phone">Phone Call</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Communication Tone:</span>
+                            <Select defaultValue={followUpData.communicationPreferences.tone}>
+                              <SelectTrigger className="w-32 h-8 text-sm">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="professional">Professional</SelectItem>
+                                <SelectItem value="friendly">Friendly</SelectItem>
+                                <SelectItem value="urgent">Urgent</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Follow-up Frequency:</span>
+                            <Select defaultValue={followUpData.communicationPreferences.frequency}>
+                              <SelectTrigger className="w-32 h-8 text-sm">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="daily">Daily</SelectItem>
+                                <SelectItem value="weekly">Weekly</SelectItem>
+                                <SelectItem value="biweekly">Bi-weekly</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Advanced Options</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Auto Follow-up</span>
+                            <Switch checked={followUpData.communicationPreferences.autoFollowUp} />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Include Metrics</span>
+                            <Switch checked={followUpData.communicationPreferences.includeMetrics} />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📊 Strategy Analysis</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div>• Email follow-up: 65% success rate (recommended)</div>
+                          <div>• Social engagement: 45% effectiveness</div>
+                          <div>• Optimal timing: Tuesday-Thursday, 10 AM - 2 PM</div>
+                          <div>• Include recent metrics for higher response rates</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Message Templates */}
+              {followUpStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Professional Message Templates</h3>
+                  
+                  <div className="space-y-4">
+                    {followUpData.followUpTemplates.map((template, index) => (
+                      <div key={template.id} className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <h5 className="font-medium text-black">{template.name}</h5>
+                            <Badge className={
+                              template.urgency === 'High' ? 'bg-red-100 text-red-800' :
+                              template.urgency === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                              'bg-green-100 text-green-800'
+                            }>
+                              {template.urgency} Priority
+                            </Badge>
+                            <Badge variant="outline" className="border-blue-300 text-blue-600">
+                              {template.tone}
+                            </Badge>
+                          </div>
+                          <Button size="sm" variant="outline" className="border-black text-black">
+                            <Copy className="h-4 w-4 mr-2" />
+                            Use Template
+                          </Button>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-2 gap-4">
+                          <div>
+                            <h6 className="font-medium text-gray-700 mb-2">Subject Line:</h6>
+                            <p className="text-sm bg-gray-50 p-3 rounded border">{template.subject}</p>
+                          </div>
+                          <div>
+                            <h6 className="font-medium text-gray-700 mb-2">Preview:</h6>
+                            <div className="text-sm bg-gray-50 p-3 rounded border max-h-24 overflow-y-auto">
+                              {template.content.split('\n').slice(0, 3).map((line, i) => (
+                                <p key={i} className="mb-1">{line}</p>
+                              ))}
+                              {template.content.split('\n').length > 3 && (
+                                <p className="text-gray-500 italic">...and more</p>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Custom Message Builder */}
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">✏️ Custom Message Builder</h4>
+                    <div className="space-y-4">
+                      <div className="grid md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-medium text-blue-700 mb-2 block">Subject Line:</label>
+                          <input 
+                            type="text" 
+                            className="w-full p-2 border border-blue-300 rounded text-sm"
+                            placeholder="Enter custom subject line..."
+                            value={followUpData.customMessage.subject}
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-blue-700 mb-2 block">Tone:</label>
+                          <Select defaultValue={followUpData.customMessage.tone}>
+                            <SelectTrigger className="border-blue-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="professional">Professional</SelectItem>
+                              <SelectItem value="friendly">Friendly</SelectItem>
+                              <SelectItem value="urgent">Urgent</SelectItem>
+                              <SelectItem value="casual">Casual</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium text-blue-700 mb-2 block">Message Content:</label>
+                        <textarea 
+                          className="w-full p-3 border border-blue-300 rounded text-sm h-32"
+                          placeholder="Write your custom follow-up message..."
+                          value={followUpData.customMessage.content}
+                        />
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-2">
+                          <input 
+                            type="checkbox" 
+                            id="includeBrand" 
+                            checked={followUpData.customMessage.includeBrandMention}
+                          />
+                          <label htmlFor="includeBrand" className="text-sm text-blue-700">Include brand mention</label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input 
+                            type="checkbox" 
+                            id="includeMetrics" 
+                            checked={followUpData.customMessage.includeMetrics}
+                          />
+                          <label htmlFor="includeMetrics" className="text-sm text-blue-700">Include my metrics</label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input 
+                            type="checkbox" 
+                            id="includePortfolio" 
+                            checked={followUpData.customMessage.includePortfolio}
+                          />
+                          <label htmlFor="includePortfolio" className="text-sm text-blue-700">Include portfolio link</label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Send Follow-Up */}
+              {followUpStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Send Professional Follow-Up</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Final Message Review</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div>
+                            <h5 className="font-medium text-black mb-2">To:</h5>
+                            <p className="text-sm bg-gray-50 p-2 rounded">{followUpData.brandContactInfo.primaryContact}</p>
+                          </div>
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Subject:</h5>
+                            <p className="text-sm bg-gray-50 p-2 rounded">Following up on {followUpData.applicationInfo.campaign} Application</p>
+                          </div>
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Message:</h5>
+                            <div className="text-sm bg-gray-50 p-3 rounded border max-h-48 overflow-y-auto">
+                              <p className="mb-2">Hello {followUpData.applicationInfo.brandName} team,</p>
+                              <p className="mb-2">I hope this message finds you well. I wanted to follow up on my application for the {followUpData.applicationInfo.campaign} campaign that I submitted on {followUpData.applicationInfo.appliedDate}.</p>
+                              <p className="mb-2">I'm very excited about the opportunity to work with {followUpData.applicationInfo.brandName} and showcase this beautiful collection to my engaged audience.</p>
+                              <p className="mb-2">Since submitting my application, my metrics continue to grow: 12.4K Instagram followers with 4.8% engagement rate, and my recent fashion content has performed exceptionally well.</p>
+                              <p className="mb-2">I understand you likely receive many applications, but I wanted to respectfully inquire about the status of my application and the expected timeline for a decision.</p>
+                              <p className="mb-2">Thank you for your time and consideration.</p>
+                              <p>Best regards,<br />Sarah Johnson</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">✅ Pre-Send Checklist</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            Professional tone and formatting
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            Brand name mentioned correctly
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            Current metrics included
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            Respectful and enthusiastic tone
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            Clear call-to-action
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Send Options</h4>
+                      
+                      <div className="space-y-3">
+                        <Button className="w-full bg-black text-white h-12 text-base">
+                          <Mail className="h-5 w-5 mr-2" />
+                          Send Follow-Up Email Now
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-black text-black h-12 text-base">
+                          <Clock className="h-5 w-5 mr-2" />
+                          Schedule for Later
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-black text-black h-12 text-base">
+                          <Copy className="h-5 w-5 mr-2" />
+                          Copy to Clipboard
+                        </Button>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📈 Follow-Up Tracking</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Read Receipt</span>
+                            <Switch />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Auto-Reminder</span>
+                            <Switch checked />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Response Tracking</span>
+                            <Switch checked />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">⏰ Optimal Timing</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• Best days: Tuesday - Thursday</div>
+                          <div>• Optimal time: 10 AM - 2 PM PST</div>
+                          <div>• Avoid: Mondays and Fridays</div>
+                          <div>• Response rate peaks at 11 AM</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📊 Expected Outcomes</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div>• 65% chance of response within 48 hours</div>
+                          <div>• 85% brands appreciate professional follow-ups</div>
+                          <div>• Follow-ups increase approval rates by 23%</div>
+                          <div>• Your profile scoring: 92/100</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {followUpStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setFollowUpStep(followUpStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {followUpStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Ready to send professional follow-up</div>
+                      <div className="text-xl font-bold text-black">65% Expected Response Rate</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (followUpStep < 4) {
+                        setFollowUpStep(followUpStep + 1);
+                      } else {
+                        // Send follow-up and show success
+                        toast({
+                          title: "Follow-Up Sent Successfully!",
+                          description: `Your professional follow-up has been sent to ${followUpData.brandContactInfo.primaryContact}. You'll be notified when they respond. Expected response time: ${followUpData.brandContactInfo.responseTime}.`,
+                        });
+                        setIsFollowUpModalOpen(false);
+                        setFollowUpStep(1);
+                      }
+                    }}
+                  >
+                    {followUpStep === 4 ? (
+                      <>
+                        <Send className="h-4 w-4 mr-2" />
+                        Send Follow-Up
                       </>
                     ) : (
                       <>
