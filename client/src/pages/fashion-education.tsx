@@ -2252,32 +2252,32 @@ export default function FashionEducation() {
                   {/* Interactive Learning Games Section */}
                   <div className="mt-8">
                     <div className="flex items-center gap-3 mb-6">
-                      <Gamepad2 className="h-6 w-6 text-pink-400" />
-                      <h3 className="text-xl font-bold text-white">Interactive Learning Games</h3>
-                      <Badge className="bg-pink-500/20 text-pink-400">
+                      <Gamepad2 className="h-6 w-6 text-black" />
+                      <h3 className="text-xl font-bold text-black">Interactive Learning Games</h3>
+                      <Badge className="bg-gray-100 border border-black text-black">
                         Gamified Learning
                       </Badge>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {interactiveLearningGames.map((game) => (
-                        <Card key={game.id} className="bg-gray-800/50 border-gray-700 hover:border-pink-500/50 transition-all duration-300 cursor-pointer group">
+                        <Card key={game.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300 cursor-pointer group">
                           <CardContent className="p-4">
                             <div className="flex items-start gap-3 mb-3">
-                              <div className="p-2 bg-pink-600 rounded-lg">
+                              <div className="p-2 bg-black rounded-lg">
                                 <game.icon className="h-5 w-5 text-white" />
                               </div>
                               <div className="flex-1">
-                                <h4 className="text-white font-semibold text-sm group-hover:text-pink-400 transition-colors">
+                                <h4 className="text-black font-semibold text-sm group-hover:text-gray-600 transition-colors">
                                   {game.title}
                                 </h4>
-                                <p className="text-gray-400 text-xs">{game.category}</p>
+                                <p className="text-gray-600 text-xs">{game.category}</p>
                               </div>
                             </div>
 
-                            <p className="text-gray-300 text-xs mb-3 line-clamp-2">{game.description}</p>
+                            <p className="text-gray-600 text-xs mb-3 line-clamp-2">{game.description}</p>
 
-                            <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
+                            <div className="flex items-center gap-3 text-xs text-gray-600 mb-3">
                               <div className="flex items-center gap-1">
                                 <Clock className="h-3 w-3" />
                                 <span>{game.duration}</span>
@@ -2287,21 +2287,21 @@ export default function FashionEducation() {
                                 <span>{game.players}</span>
                               </div>
                               <div className="flex items-center gap-1">
-                                <Star className="h-3 w-3 text-yellow-400" />
-                                <span className="text-yellow-400">{game.xpReward} XP</span>
+                                <Star className="h-3 w-3 text-yellow-600" />
+                                <span className="text-yellow-600">{game.xpReward} XP</span>
                               </div>
                             </div>
 
                             <div className="flex items-center justify-between">
                               <Badge className={`text-xs ${
-                                game.difficulty === 'Beginner' ? 'bg-green-500/20 text-green-400' :
-                                game.difficulty === 'Intermediate' ? 'bg-blue-500/20 text-blue-400' :
-                                game.difficulty === 'Advanced' ? 'bg-orange-500/20 text-orange-400' :
-                                'bg-red-500/20 text-red-400'
+                                game.difficulty === 'Beginner' ? 'bg-green-100 border border-green-600 text-green-600' :
+                                game.difficulty === 'Intermediate' ? 'bg-blue-100 border border-blue-600 text-blue-600' :
+                                game.difficulty === 'Advanced' ? 'bg-orange-100 border border-orange-600 text-orange-600' :
+                                'bg-red-100 border border-red-600 text-red-600'
                               }`}>
                                 {game.difficulty}
                               </Badge>
-                              <Button size="sm" className="bg-pink-600 hover:bg-pink-700 text-xs h-6">
+                              <Button size="sm" className="bg-black hover:bg-gray-800 text-white text-xs h-6">
                                 <Play className="h-3 w-3 mr-1" />
                                 Play
                               </Button>
@@ -2315,14 +2315,14 @@ export default function FashionEducation() {
                   {/* Brand Creation Achievements */}
                   <div className="mt-8">
                     <div className="flex items-center gap-3 mb-6">
-                      <Trophy className="h-6 w-6 text-yellow-400" />
-                      <h3 className="text-xl font-bold text-white">Brand Creation Achievements</h3>
+                      <Trophy className="h-6 w-6 text-yellow-600" />
+                      <h3 className="text-xl font-bold text-black">Brand Creation Achievements</h3>
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                       {brandCreationAchievements.map((achievement) => (
-                        <Card key={achievement.id} className={`border-gray-700 ${
-                          achievement.earned ? 'bg-yellow-900/20 border-yellow-500/30' : 'bg-gray-800/30'
+                        <Card key={achievement.id} className={`border-black ${
+                          achievement.earned ? 'bg-yellow-50 border-yellow-600' : 'bg-white'
                         }`}>
                           <CardContent className="p-4">
                             <div className="text-center mb-3">
@@ -2331,26 +2331,26 @@ export default function FashionEducation() {
                               }`}>
                                 <achievement.icon className="h-6 w-6 text-white" />
                               </div>
-                              <h4 className="text-white font-semibold text-sm">{achievement.title}</h4>
-                              <p className="text-gray-400 text-xs">{achievement.description}</p>
+                              <h4 className="text-black font-semibold text-sm">{achievement.title}</h4>
+                              <p className="text-gray-600 text-xs">{achievement.description}</p>
                             </div>
 
                             <div className="space-y-2">
                               <div className="flex items-center justify-between text-xs">
                                 <Badge className={`${
-                                  achievement.rarity === 'common' ? 'bg-gray-500/20 text-gray-400' :
-                                  achievement.rarity === 'rare' ? 'bg-blue-500/20 text-blue-400' :
-                                  achievement.rarity === 'epic' ? 'bg-purple-500/20 text-purple-400' :
-                                  'bg-yellow-500/20 text-yellow-400'
+                                  achievement.rarity === 'common' ? 'bg-gray-100 border border-gray-600 text-gray-600' :
+                                  achievement.rarity === 'rare' ? 'bg-blue-100 border border-blue-600 text-blue-600' :
+                                  achievement.rarity === 'epic' ? 'bg-purple-100 border border-purple-600 text-purple-600' :
+                                  'bg-yellow-100 border border-yellow-600 text-yellow-600'
                                 }`}>
                                   {achievement.rarity.toUpperCase()}
                                 </Badge>
-                                <span className="text-yellow-400 font-semibold">{achievement.xpReward} XP</span>
+                                <span className="text-yellow-600 font-semibold">{achievement.xpReward} XP</span>
                               </div>
 
                               {achievement.earned ? (
                                 <div className="text-center">
-                                  <Badge className="bg-green-500/20 text-green-400 text-xs">
+                                  <Badge className="bg-green-100 border border-green-600 text-green-600 text-xs">
                                     <CheckCircle className="h-3 w-3 mr-1" />
                                     Unlocked!
                                   </Badge>
@@ -2358,8 +2358,8 @@ export default function FashionEducation() {
                               ) : (
                                 <div className="space-y-1">
                                   <div className="flex items-center justify-between text-xs">
-                                    <span className="text-gray-400">Progress</span>
-                                    <span className="text-white">{achievement.progress}%</span>
+                                    <span className="text-gray-600">Progress</span>
+                                    <span className="text-black">{achievement.progress}%</span>
                                   </div>
                                   <Progress value={achievement.progress} className="h-1" />
                                 </div>
@@ -2377,19 +2377,19 @@ export default function FashionEducation() {
             {/* Search and Filters */}
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
-                <Search className="h-4 w-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <Search className="h-4 w-4 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-600" />
                 <Input
                   placeholder="Search courses, instructors, or skills..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10 bg-gray-800 border-gray-700 text-white"
+                  className="pl-10 bg-white border-black text-black"
                 />
               </div>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-48 bg-gray-800 border-gray-700">
+                <SelectTrigger className="w-48 bg-white border-black">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
+                <SelectContent className="bg-white border-black">
                   {categories.map((category) => (
                     <SelectItem key={category.id} value={category.id}>
                       <div className="flex items-center gap-2">
@@ -2401,10 +2401,10 @@ export default function FashionEducation() {
                 </SelectContent>
               </Select>
               <Select value={selectedLevel} onValueChange={setSelectedLevel}>
-                <SelectTrigger className="w-32 bg-gray-800 border-gray-700">
+                <SelectTrigger className="w-32 bg-white border-black">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent className="bg-gray-800 border-gray-700">
+                <SelectContent className="bg-white border-black">
                   <SelectItem value="all">All Levels</SelectItem>
                   <SelectItem value="beginner">Beginner</SelectItem>
                   <SelectItem value="intermediate">Intermediate</SelectItem>
@@ -2417,25 +2417,25 @@ export default function FashionEducation() {
             {/* Regular Courses Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
               {filteredCourses.map((course) => (
-                <Card key={course.id} className="bg-gray-800/50 border-gray-700 hover:border-purple-500/50 transition-all duration-300 cursor-pointer group">
+                <Card key={course.id} className="bg-white border-black hover:border-gray-600 transition-all duration-300 cursor-pointer group">
                   <div className="relative">
-                    <div className="h-48 bg-gray-700 rounded-t-lg flex items-center justify-center">
-                      <PlayCircle className="h-16 w-16 text-gray-500" />
+                    <div className="h-48 bg-gray-200 rounded-t-lg flex items-center justify-center">
+                      <PlayCircle className="h-16 w-16 text-gray-600" />
                     </div>
                     {course.trending && (
-                      <Badge className="absolute top-3 left-3 bg-red-500/90 text-white">
+                      <Badge className="absolute top-3 left-3 bg-red-600 text-white">
                         <TrendingUp className="h-3 w-3 mr-1" />
                         Trending
                       </Badge>
                     )}
                     {course.bestseller && (
-                      <Badge className="absolute top-3 right-3 bg-yellow-500/90 text-black">
+                      <Badge className="absolute top-3 right-3 bg-yellow-600 text-white">
                         <Crown className="h-3 w-3 mr-1" />
                         Bestseller
                       </Badge>
                     )}
                     {course.exclusive && (
-                      <Badge className="absolute top-12 right-3 bg-purple-500/90 text-white">
+                      <Badge className="absolute top-12 right-3 bg-black text-white">
                         Exclusive
                       </Badge>
                     )}
@@ -2443,64 +2443,64 @@ export default function FashionEducation() {
                   <CardContent className="p-6">
                     <div className="flex items-center gap-2 mb-3">
                       <Badge className={`text-xs ${
-                        course.level === 'beginner' ? 'bg-green-500/20 text-green-400' :
-                        course.level === 'intermediate' ? 'bg-blue-500/20 text-blue-400' :
-                        course.level === 'advanced' ? 'bg-orange-500/20 text-orange-400' :
-                        'bg-red-500/20 text-red-400'
+                        course.level === 'beginner' ? 'bg-green-100 border border-green-600 text-green-700' :
+                        course.level === 'intermediate' ? 'bg-blue-100 border border-blue-600 text-blue-700' :
+                        course.level === 'advanced' ? 'bg-orange-100 border border-orange-600 text-orange-700' :
+                        'bg-red-100 border border-red-600 text-red-700'
                       }`}>
                         {course.level.charAt(0).toUpperCase() + course.level.slice(1)}
                       </Badge>
-                      <span className="text-gray-400 text-xs">•</span>
-                      <span className="text-gray-400 text-xs">{course.duration}h</span>
-                      <span className="text-gray-400 text-xs">•</span>
-                      <span className="text-gray-400 text-xs">{course.modules} modules</span>
+                      <span className="text-gray-600 text-xs">•</span>
+                      <span className="text-gray-600 text-xs">{course.duration}h</span>
+                      <span className="text-gray-600 text-xs">•</span>
+                      <span className="text-gray-600 text-xs">{course.modules} modules</span>
                     </div>
 
-                    <h3 className="text-white font-bold text-lg mb-2 group-hover:text-purple-400 transition-colors line-clamp-2">
+                    <h3 className="text-black font-bold text-lg mb-2 group-hover:text-gray-600 transition-colors line-clamp-2">
                       {course.title}
                     </h3>
-                    <p className="text-gray-400 text-sm mb-4 line-clamp-2">{course.description}</p>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-2">{course.description}</p>
 
                     <div className="flex items-center gap-3 mb-4">
                       <Avatar className="h-8 w-8">
-                        <AvatarFallback className="bg-purple-600 text-white text-xs">
+                        <AvatarFallback className="bg-black text-white text-xs">
                           {course.instructor.name.split(' ').map(n => n[0]).join('')}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex-1">
                         <div className="flex items-center gap-1">
-                          <p className="text-white text-sm font-medium">{course.instructor.name}</p>
+                          <p className="text-black text-sm font-medium">{course.instructor.name}</p>
                           {course.instructor.verified && (
-                            <CheckCircle className="h-3 w-3 text-blue-400" />
+                            <CheckCircle className="h-3 w-3 text-blue-600" />
                           )}
                         </div>
-                        <p className="text-gray-400 text-xs">{course.instructor.title}</p>
+                        <p className="text-gray-600 text-xs">{course.instructor.title}</p>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-4 text-sm">
                         <div className="flex items-center gap-1">
-                          <Star className="h-3 w-3 text-yellow-400" />
-                          <span className="text-white">{course.rating}</span>
-                          <span className="text-gray-400">({course.reviews})</span>
+                          <Star className="h-3 w-3 text-yellow-600" />
+                          <span className="text-black">{course.rating}</span>
+                          <span className="text-gray-600">({course.reviews})</span>
                         </div>
                         <div className="flex items-center gap-1">
-                          <Users className="h-3 w-3 text-gray-400" />
-                          <span className="text-gray-400">{(course.students / 1000).toFixed(1)}K</span>
+                          <Users className="h-3 w-3 text-gray-600" />
+                          <span className="text-gray-600">{(course.students / 1000).toFixed(1)}K</span>
                         </div>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
-                        <span className="text-2xl font-bold text-green-400">${course.price}</span>
+                        <span className="text-2xl font-bold text-green-600">${course.price}</span>
                         {course.originalPrice && (
-                          <span className="text-gray-400 line-through text-sm">${course.originalPrice}</span>
+                          <span className="text-gray-600 line-through text-sm">${course.originalPrice}</span>
                         )}
                       </div>
                       {course.certificate && (
-                        <Badge className="bg-blue-500/20 text-blue-400 text-xs">
+                        <Badge className="bg-blue-100 border border-blue-600 text-blue-700 text-xs">
                           <Award className="h-3 w-3 mr-1" />
                           Certificate
                         </Badge>
@@ -2508,15 +2508,15 @@ export default function FashionEducation() {
                     </div>
 
                     <div className="space-y-2 mb-4">
-                      <p className="text-gray-400 text-xs">Key Skills</p>
+                      <p className="text-gray-600 text-xs">Key Skills</p>
                       <div className="flex flex-wrap gap-1">
                         {course.skills.slice(0, 3).map((skill, index) => (
-                          <Badge key={index} className="bg-purple-500/20 text-purple-400 text-xs">
+                          <Badge key={index} className="bg-gray-100 border border-black text-black text-xs">
                             {skill}
                           </Badge>
                         ))}
                         {course.skills.length > 3 && (
-                          <Badge className="bg-gray-500/20 text-gray-400 text-xs">
+                          <Badge className="bg-gray-100 border border-gray-400 text-gray-600 text-xs">
                             +{course.skills.length - 3} more
                           </Badge>
                         )}
@@ -2525,7 +2525,7 @@ export default function FashionEducation() {
 
                     <div className="flex gap-2">
                       <Button 
-                        className="flex-1 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 bg-black hover:bg-gray-800 text-white"
                         onClick={() => handleCourseDetails(course)}
                       >
                         View Details
@@ -2533,7 +2533,7 @@ export default function FashionEducation() {
                       <Button 
                         size="sm" 
                         variant="outline" 
-                        className="border-gray-600"
+                        className="border-black text-black hover:bg-black hover:text-white"
                         onClick={() => handleEnrollCourse(course.id)}
                       >
                         <Plus className="h-4 w-4" />
