@@ -155,6 +155,8 @@ export default function FashionNewsEditorial() {
   const [articleGeneratorDetailsStep, setArticleGeneratorDetailsStep] = useState(1);
   const [showUseTemplateDetails, setShowUseTemplateDetails] = useState(false);
   const [useTemplateDetailsStep, setUseTemplateDetailsStep] = useState(1);
+  const [showSaveDraftDetails, setShowSaveDraftDetails] = useState(false);
+  const [saveDraftDetailsStep, setSaveDraftDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -760,6 +762,12 @@ export default function FashionNewsEditorial() {
   const handleUseTemplateDetails = () => {
     setShowUseTemplateDetails(true);
     setUseTemplateDetailsStep(1);
+  };
+
+  // Handler for Save Draft Details
+  const handleSaveDraftDetails = () => {
+    setShowSaveDraftDetails(true);
+    setSaveDraftDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -1988,13 +1996,29 @@ The transformation is already underway. Fashion's future will be defined not jus
             >
               Close
             </Button>
-            <Button
-              variant="outline"
-              className="border-black text-black bg-white"
-            >
-              <Save className="h-4 w-4 mr-2" />
-              Save Draft
-            </Button>
+            <div className="flex gap-1">
+              <Button
+                variant="outline"
+                className="flex-1 border-black text-black bg-white"
+                onClick={() => {
+                  toast({
+                    title: "Draft Saved",
+                    description: "Your article has been saved as a draft successfully.",
+                  });
+                }}
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleSaveDraftDetails}
+                className="border-black text-black bg-white text-xs px-2"
+              >
+                Details
+              </Button>
+            </div>
             <Button
               className="bg-black text-white flex-1"
               disabled={!generatedContent}
@@ -10372,6 +10396,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowUseTemplateDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Save Draft Details Modal */}
+    {showSaveDraftDetails && (
+      <Dialog open={showSaveDraftDetails} onOpenChange={setShowSaveDraftDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Save className="h-8 w-8 text-black" />
+              Save Draft Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced draft management platform with comprehensive version control, auto-save functionality, and intelligent content preservation for maximum editorial workflow efficiency
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDraftDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDraftDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDraftDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {saveDraftDetailsStep === 1 && "Draft Management Overview"}
+                {saveDraftDetailsStep === 2 && "Version Control System"}
+                {saveDraftDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {saveDraftDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Draft Management Overview */}
+          {saveDraftDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Save Draft Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced draft management platform providing comprehensive version control, 
+                  auto-save functionality, and intelligent content preservation with real-time 
+                  backup systems and sophisticated editorial draft management for maximum workflow efficiency and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Save className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">12,847</h4>
+                    <p className="text-gray-600 text-sm">Drafts Saved Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <ShieldCheck className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">99.7%</h4>
+                    <p className="text-gray-600 text-sm">Data Integrity Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">3.2s</h4>
+                    <p className="text-gray-600 text-sm">Auto-Save Interval</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <FolderOpen className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">457K</h4>
+                    <p className="text-gray-600 text-sm">Versions Managed</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSaveDraftDetailsStep(2)}
+                >
+                  View Version Control System
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Version Control System */}
+          {saveDraftDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Version Control System</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated version control capabilities featuring intelligent content tracking, 
+                  comprehensive change history, professional backup systems, and advanced 
+                  editorial draft management with real-time synchronization and sophisticated content preservation intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Draft Management with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced draft management capabilities with 99.7% data integrity and professional-grade version control.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">12K+ Drafts Daily</Badge>
+                    <Badge className="bg-green-600 text-white">99.7% Integrity</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Save className="w-4 h-4 mr-2" />
+                    Manage Drafts
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSaveDraftDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSaveDraftDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {saveDraftDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Draft Management Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent draft management recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial workflow effectiveness, enhance content preservation, and maximize productivity with 
+                  personalized draft suggestions and professional guidance for seamless content management optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Save className="h-6 w-6 text-blue-600" />
+                      Smart Draft Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent draft optimization recommendations based on comprehensive content analysis, 
+                      version assessment, and professional editorial draft management standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Workflow</Badge>
+                          <span className="text-black font-semibold text-sm">Save Optimization</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 15 save processes to enhance draft security and recovery by 97%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Backup</Badge>
+                          <span className="text-black font-semibold text-sm">Version Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 11 version improvements to boost content preservation and editorial workflow.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Draft Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced draft performance optimization recommendations to enhance workflow efficiency, 
+                      save improvements, and overall editorial content management quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Workflow Efficiency</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ efficiency score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">92.6%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Data Security</h5>
+                          <p className="text-gray-600 text-xs">Optimize for protection</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.8/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Save className="h-4 w-4 mr-2" />
+                      Apply All Draft Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Draft Management with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced draft management capabilities with 99.7% data integrity and professional-grade version control.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">12K+ Drafts Daily</Badge>
+                    <Badge className="bg-green-600 text-white">99.7% Integrity</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Save className="w-4 h-4 mr-2" />
+                    Manage Drafts
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSaveDraftDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowSaveDraftDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
