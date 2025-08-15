@@ -761,8 +761,8 @@ export default function FashionMoodboard() {
     const actions = {
       like: () => toast({ title: "Pin Liked!", description: `Added to your liked pins` }),
       save: () => toast({ title: "Pin Saved!", description: `Added to your saved collection` }),
-      share: () => toast({ title: "Pin Shared!", description: `Shared "${pin.title}"` }),
-      view: () => toast({ title: "Pin Opened", description: `Viewing "${pin.title}"` })
+      share: () => toast({ title: "Pin Shared!", description: `Shared "${pin.title || 'this pin'}"` }),
+      view: () => toast({ title: "Pin Opened", description: `Viewing "${pin.title || 'this pin'}"` })
     };
 
     actions[action]();
@@ -793,11 +793,11 @@ export default function FashionMoodboard() {
       position: 'absolute' as const,
       left: `${(index % 5) * 20 + Math.random() * 10}%`,
       top: `${Math.floor(index / 5) * 25 + Math.random() * 5}%`,
-      width: `${pin.collageData.width}px`,
-      height: `${pin.collageData.height}px`,
-      transform: `rotate(${pin.collageData.rotation}deg) scale(${zoomLevel / 100})`,
-      zIndex: isHovered ? 1000 : pin.collageData.zIndex,
-      opacity: pin.collageData.opacity,
+      width: `${pin.collageData?.width || 280}px`,
+      height: `${pin.collageData?.height || 420}px`,
+      transform: `rotate(${pin.collageData?.rotation || 0}deg) scale(${zoomLevel / 100})`,
+      zIndex: isHovered ? 1000 : (pin.collageData?.zIndex || 1),
+      opacity: pin.collageData?.opacity || 1,
       transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)'
     } : {};
 
@@ -815,7 +815,7 @@ export default function FashionMoodboard() {
       >
         <div className="relative">
           {/* Enhanced Image */}
-          <div className="relative overflow-hidden" style={{ borderRadius: `${pin.collageData.borderRadius}px` }}>
+          <div className="relative overflow-hidden" style={{ borderRadius: `${pin.collageData?.borderRadius || 12}px` }}>
             <img 
               src={pin.imageUrl} 
               alt={pin.title}
@@ -864,11 +864,11 @@ export default function FashionMoodboard() {
             <div className="absolute top-3 right-3">
               <div className="bg-black/80 backdrop-blur-sm rounded-full p-1 flex items-center gap-1">
                 <img 
-                  src={pin.creator.avatar} 
-                  alt={pin.creator.name}
+                  src={pin.creator?.avatar || ''} 
+                  alt={pin.creator?.name || 'Creator'}
                   className="w-6 h-6 rounded-full border border-white"
                 />
-                {pin.creator.verified && (
+                {pin.creator?.verified && (
                   <Star className="w-3 h-3 text-blue-400 fill-current" />
                 )}
               </div>
@@ -879,7 +879,7 @@ export default function FashionMoodboard() {
               <div className="bg-black/90 backdrop-blur-sm rounded-lg p-3 space-y-2">
                 {/* Color swatches */}
                 <div className="flex items-center gap-1">
-                  {pin.colors.slice(0, 5).map((color, i) => (
+                  {(pin.colors || []).slice(0, 5).map((color, i) => (
                     <div 
                       key={i}
                       className="w-4 h-4 rounded-full border border-white/30"
@@ -887,8 +887,8 @@ export default function FashionMoodboard() {
                       title={color}
                     />
                   ))}
-                  {pin.colors.length > 5 && (
-                    <span className="text-xs text-white/70 ml-1">+{pin.colors.length - 5}</span>
+                  {(pin.colors?.length || 0) > 5 && (
+                    <span className="text-xs text-white/70 ml-1">+{(pin.colors?.length || 0) - 5}</span>
                   )}
                 </div>
 
@@ -897,19 +897,19 @@ export default function FashionMoodboard() {
                   <div className="flex items-center space-x-3">
                     <span className="flex items-center">
                       <Heart className="w-3 h-3 mr-1" />
-                      {pin.stats.likes.toLocaleString()}
+                      {(pin.stats?.likes || 0).toLocaleString()}
                     </span>
                     <span className="flex items-center">
                       <BookmarkPlus className="w-3 h-3 mr-1" />
-                      {pin.stats.saves.toLocaleString()}
+                      {(pin.stats?.saves || 0).toLocaleString()}
                     </span>
                     <span className="flex items-center">
                       <Eye className="w-3 h-3 mr-1" />
-                      {pin.stats.views.toLocaleString()}
+                      {(pin.stats?.views || 0).toLocaleString()}
                     </span>
                   </div>
                   <Badge variant="outline" className="text-white border-white/30">
-                    {pin.engagement.engagementScore.toFixed(1)}
+                    {(pin.engagement?.engagementScore || 0).toFixed(1)}
                   </Badge>
                 </div>
               </div>
@@ -976,19 +976,19 @@ export default function FashionMoodboard() {
           {/* Creator info */}
           <div className="flex items-center gap-2 mb-3">
             <img 
-              src={pin.creator.avatar} 
-              alt={pin.creator.name}
+              src={pin.creator?.avatar || ''} 
+              alt={pin.creator?.name || 'Creator'}
               className="w-8 h-8 rounded-full"
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1">
-                <p className="text-sm font-medium text-black truncate">{pin.creator.name}</p>
-                {pin.creator.verified && <Star className="w-3 h-3 text-blue-500 fill-current" />}
+                <p className="text-sm font-medium text-black truncate">{pin.creator?.name || 'Unknown'}</p>
+                {pin.creator?.verified && <Star className="w-3 h-3 text-blue-500 fill-current" />}
                 <Badge variant="outline" className="text-xs">
-                  {pin.creator.level}
+                  {pin.creator?.level || 'amateur'}
                 </Badge>
               </div>
-              <p className="text-xs text-gray-500">{pin.creator.followers.toLocaleString()} followers</p>
+              <p className="text-xs text-gray-500">{(pin.creator?.followers || 0).toLocaleString()} followers</p>
             </div>
           </div>
 
@@ -998,7 +998,7 @@ export default function FashionMoodboard() {
 
           {/* Tags */}
           <div className="flex flex-wrap gap-1 mb-3">
-            {pin.tags.slice(0, 3).map(tag => (
+            {(pin.tags || []).slice(0, 3).map(tag => (
               <Badge key={tag} variant="outline" className="text-xs">
                 #{tag}
               </Badge>
@@ -1010,17 +1010,17 @@ export default function FashionMoodboard() {
             <div className="flex justify-between">
               <span>Difficulty:</span>
               <Badge variant="outline" className="text-xs">
-                {pin.metadata.difficulty}
+                {pin.metadata?.difficulty || 'easy'}
               </Badge>
             </div>
             <div className="flex justify-between">
               <span>Time to Create:</span>
-              <span>{pin.metadata.timeToCreate}</span>
+              <span>{pin.metadata?.timeToCreate || '1-2 hours'}</span>
             </div>
-            {pin.collections.length > 0 && (
+            {(pin.collections?.length || 0) > 0 && (
               <div className="flex justify-between">
                 <span>Collections:</span>
-                <span>{pin.collections.length}</span>
+                <span>{pin.collections?.length || 0}</span>
               </div>
             )}
           </div>
