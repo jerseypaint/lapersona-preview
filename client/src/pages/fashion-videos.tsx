@@ -208,6 +208,8 @@ export default function FashionVideos() {
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
   const [showVideoDetailsModal, setShowVideoDetailsModal] = useState(false);
   const [videoDetailsStep, setVideoDetailsStep] = useState(1);
+  const [showCreatorDetailsModal, setShowCreatorDetailsModal] = useState(false);
+  const [creatorDetailsStep, setCreatorDetailsStep] = useState(1);
   const [watchHistory, setWatchHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedVideos, setLikedVideos] = useState<string[]>([]);
@@ -305,6 +307,82 @@ export default function FashionVideos() {
       creatorRetention: 91.7,
       viewerEngagement: 88.3,
       revenueGrowth: 156.2
+    }
+  });
+
+  // Comprehensive Creator Platform Data
+  const [creatorPlatformData] = useState({
+    overview: {
+      totalCreators: 8934,
+      activeCreators: 6847,
+      premiumCreators: 2456,
+      contentUploaded: "234 hours daily",
+      averageEarnings: "$2,340/month",
+      platformAccuracy: "98.4%",
+      globalCreators: 67,
+      successRate: "94.7%"
+    },
+    capabilities: {
+      contentCreation: {
+        name: "Advanced Creator Studio",
+        description: "Professional-grade video creation and editing suite designed specifically for fashion content creators",
+        features: [
+          "Professional video editing with fashion-specific templates and effects",
+          "AI-powered fashion trend analysis with real-time style recommendations",
+          "Interactive fashion item tagging with automated product identification",
+          "Multi-camera live streaming with integrated shopping cart functionality"
+        ],
+        accuracy: "98.4%",
+        responseTime: "< 0.5s"
+      },
+      audienceAnalytics: {
+        name: "Creator Intelligence Platform",
+        description: "Advanced analytics and audience insights for fashion content creators with performance optimization tools",
+        features: [
+          "Comprehensive audience demographics with fashion preference mapping",
+          "Performance analytics with engagement scoring and viral potential prediction",
+          "Revenue optimization with brand partnership matching and sponsorship opportunities",
+          "Competitive analysis with fashion industry benchmarking and trend forecasting"
+        ],
+        accuracy: "97.2%",
+        responseTime: "< 0.8s"
+      },
+      monetization: {
+        name: "Fashion Monetization Engine",
+        description: "Multi-stream revenue generation platform for fashion creators with advanced earning optimization",
+        features: [
+          "Brand partnership marketplace with automated collaboration matching",
+          "Affiliate marketing integration with fashion retailer networks",
+          "Premium subscription management with exclusive content delivery",
+          "Live shopping integration with real-time sales tracking and analytics"
+        ],
+        accuracy: "99.1%",
+        responseTime: "< 0.3s"
+      }
+    },
+    technicalInfrastructure: {
+      videoProcessing: "Advanced video processing with real-time editing, automatic color correction, and fashion-specific filters",
+      aiModels: "Specialized AI models trained on 5M+ fashion videos for style recognition and trend prediction",
+      cloudDelivery: "Global CDN with 99.8% uptime optimized for high-quality fashion content delivery",
+      storageCapacity: "Unlimited cloud storage with automatic backup and version control for creator content",
+      apiIntegration: "Direct integration with major social platforms, fashion brands, and e-commerce systems",
+      securityProtocol: "Enterprise-grade security with content protection and creator copyright management"
+    },
+    professionalFeatures: {
+      studioTools: "Comprehensive creator studio with advanced editing, live streaming, and content management tools",
+      brandCollabs: "Professional brand collaboration platform with contract management and payment processing",
+      analytics: "Advanced analytics dashboard with audience insights, performance tracking, and revenue reporting",
+      community: "Creator community platform with mentorship programs, collaboration tools, and peer networking",
+      support: "24/7 creator support with technical assistance, content guidance, and career development resources",
+      education: "Fashion creator academy with courses on content creation, business development, and industry trends"
+    },
+    userMetrics: {
+      creatorSatisfaction: 96.8,
+      contentQuality: 95.2,
+      platformReliability: 98.4,
+      earningsGrowth: 187.3,
+      audienceGrowth: 142.8,
+      brandPartnerships: 234.5
     }
   });
 
@@ -2292,14 +2370,27 @@ export default function FashionVideos() {
                   </DialogContent>
                 </Dialog>
 
-                <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black">
-                      <Users className="h-4 w-4 mr-2" />
-                      Creators
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
+                <div className="flex flex-col space-y-2">
+                  <Dialog open={showCreatorModal} onOpenChange={setShowCreatorModal}>
+                    <DialogTrigger asChild>
+                      <Button variant="outline" className="border-black text-black">
+                        <Users className="h-4 w-4 mr-2" />
+                        Creators
+                      </Button>
+                    </DialogTrigger>
+                  </Dialog>
+                  <Button
+                    variant="outline"
+                    className="text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                    onClick={() => {
+                      setShowCreatorDetailsModal(true);
+                      setCreatorDetailsStep(1);
+                    }}
+                  >
+                    <Eye className="w-3 h-3 mr-1" />
+                    Details
+                  </Button>
+                </div>
 
                 <Button className="bg-black text-white">
                   <Upload className="h-4 w-4 mr-2" />
@@ -5011,6 +5102,493 @@ export default function FashionVideos() {
                       <Button 
                         className="bg-black text-white hover:bg-gray-800"
                         onClick={() => setShowVideoDetailsModal(false)}
+                      >
+                        <Check className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Creator Details Modal */}
+          {showCreatorDetailsModal && (
+            <Dialog open={showCreatorDetailsModal} onOpenChange={setShowCreatorDetailsModal}>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                    <Users className="w-6 h-6 mr-3 text-black" />
+                    Fashion Creator Platform Details
+                    <Badge className="ml-3 bg-black text-white">{creatorDetailsStep} of 4</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {/* Step Progress Indicator */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                          creatorDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {creatorDetailsStep > step ? <Check className="w-5 h-5" /> : step}
+                        </div>
+                        {step < 4 && <div className={`w-12 h-1 ${creatorDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Step {creatorDetailsStep}: {
+                      creatorDetailsStep === 1 ? 'Creator Overview' :
+                      creatorDetailsStep === 2 ? 'Creator Capabilities' :
+                      creatorDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                    }
+                  </div>
+                </div>
+
+                {/* Step 1: Creator Overview */}
+                {creatorDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Users className="w-5 h-5 mr-2" />
+                        Fashion Creator Ecosystem
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Creators</span>
+                              <div className="flex items-center">
+                                <Users className="w-4 h-4 mr-1 text-green-500" />
+                                <span className="font-bold text-green-600">{creatorPlatformData.overview.totalCreators.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion content creators</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Active Creators</span>
+                              <span className="font-bold text-blue-600">{creatorPlatformData.overview.activeCreators.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Creating content this month</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Platform Accuracy</span>
+                              <span className="font-bold text-purple-600">{creatorPlatformData.overview.platformAccuracy}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Creator tool reliability</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Success Rate</span>
+                              <span className="font-bold text-green-600">{creatorPlatformData.overview.successRate}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Creator achievement rate</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Premium Creators</span>
+                              <span className="font-bold text-orange-600">{creatorPlatformData.overview.premiumCreators.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Top-tier fashion creators</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Average Earnings</span>
+                              <span className="font-bold text-red-600">{creatorPlatformData.overview.averageEarnings}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Per creator monthly income</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Content Uploaded</span>
+                              <span className="font-bold text-indigo-600">{creatorPlatformData.overview.contentUploaded}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Daily content creation</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Global Creators</span>
+                              <span className="font-bold text-teal-600">{creatorPlatformData.overview.globalCreators}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Countries represented</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                          AI-Powered Creator Intelligence
+                        </h4>
+                        <p className="text-gray-700 mb-4">
+                          Our creator platform leverages advanced AI to provide content optimization, audience analytics, and revenue maximization tools for fashion creators worldwide.
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">8.9K+</div>
+                            <div className="text-xs text-gray-600">Active Creators</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">98.4%</div>
+                            <div className="text-xs text-gray-600">Platform Accuracy</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-red-600 mb-1">$2,340</div>
+                            <div className="text-xs text-gray-600">Avg Monthly Income</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShowCreatorDetailsModal(false)}>
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setCreatorDetailsStep(2)}
+                      >
+                        Next: Creator Capabilities
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Creator Capabilities */}
+                {creatorDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Sparkles className="w-5 h-5 mr-2" />
+                        Advanced Creator Capabilities
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        {/* Content Creation */}
+                        <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Camera className="w-4 h-4 mr-2 text-blue-500" />
+                            {creatorPlatformData.capabilities.contentCreation.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{creatorPlatformData.capabilities.contentCreation.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Creation Accuracy</div>
+                              <div className="font-bold text-blue-600">{creatorPlatformData.capabilities.contentCreation.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{creatorPlatformData.capabilities.contentCreation.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {creatorPlatformData.capabilities.contentCreation.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Audience Analytics */}
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                            {creatorPlatformData.capabilities.audienceAnalytics.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{creatorPlatformData.capabilities.audienceAnalytics.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Analytics Accuracy</div>
+                              <div className="font-bold text-green-600">{creatorPlatformData.capabilities.audienceAnalytics.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                              <div className="font-bold text-green-600">{creatorPlatformData.capabilities.audienceAnalytics.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {creatorPlatformData.capabilities.audienceAnalytics.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Monetization */}
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <DollarSign className="w-4 h-4 mr-2 text-purple-500" />
+                            {creatorPlatformData.capabilities.monetization.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{creatorPlatformData.capabilities.monetization.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Monetization Accuracy</div>
+                              <div className="font-bold text-purple-600">{creatorPlatformData.capabilities.monetization.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                              <div className="font-bold text-green-600">{creatorPlatformData.capabilities.monetization.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {creatorPlatformData.capabilities.monetization.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setCreatorDetailsStep(1)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setCreatorDetailsStep(3)}
+                      >
+                        Next: Technical Infrastructure
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Technical Infrastructure */}
+                {creatorDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Settings className="w-5 h-5 mr-2" />
+                        Creator Infrastructure & Performance
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <HardDrive className="w-4 h-4 mr-2 text-blue-500" />
+                            Advanced Creator Technology Stack
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.videoProcessing}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.aiModels}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.cloudDelivery}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.storageCapacity}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.apiIntegration}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{creatorPlatformData.technicalInfrastructure.securityProtocol}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Activity className="w-4 h-4 mr-2 text-purple-500" />
+                            Creator Performance Metrics
+                          </h4>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-purple-600 mb-1">{creatorPlatformData.userMetrics.creatorSatisfaction}%</div>
+                              <div className="text-xs text-gray-600">Creator Satisfaction</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-blue-600 mb-1">{creatorPlatformData.userMetrics.contentQuality}%</div>
+                              <div className="text-xs text-gray-600">Content Quality</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-green-600 mb-1">{creatorPlatformData.userMetrics.platformReliability}%</div>
+                              <div className="text-xs text-gray-600">Platform Reliability</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-orange-600 mb-1">{creatorPlatformData.userMetrics.earningsGrowth}%</div>
+                              <div className="text-xs text-gray-600">Earnings Growth</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-red-600 mb-1">{creatorPlatformData.userMetrics.audienceGrowth}%</div>
+                              <div className="text-xs text-gray-600">Audience Growth</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-indigo-600 mb-1">{creatorPlatformData.userMetrics.brandPartnerships}%</div>
+                              <div className="text-xs text-gray-600">Brand Partnerships</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setCreatorDetailsStep(2)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setCreatorDetailsStep(4)}
+                      >
+                        Next: Professional Features
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {creatorDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Professional Creator Solutions
+                      </h3>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                        <h4 className="font-bold text-black mb-4 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Fashion Creator Management
+                        </h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Camera className="w-4 h-4 mr-2 text-blue-500" />
+                                Studio Tools
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.studioTools}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Crown className="w-4 h-4 mr-2 text-purple-500" />
+                                Brand Collaborations
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.brandCollabs}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                                Analytics
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.analytics}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Users className="w-4 h-4 mr-2 text-orange-500" />
+                                Community
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.community}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Shield className="w-4 h-4 mr-2 text-red-500" />
+                                Support
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.support}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Lightbulb className="w-4 h-4 mr-2 text-indigo-500" />
+                                Education
+                              </h5>
+                              <p className="text-sm text-gray-700">{creatorPlatformData.professionalFeatures.education}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-black text-white rounded-lg p-6">
+                        <h4 className="font-bold text-white mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                          Ready to Transform Your Fashion Creator Journey?
+                        </h4>
+                        <p className="text-gray-300 mb-4">
+                          Access advanced creator tools with 98.4% accuracy and professional-grade content studio. 
+                          Transform your fashion content strategy with intelligent creator platform capabilities.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Badge className="bg-purple-600 text-white">
+                              8.9K+ Creators
+                            </Badge>
+                            <Badge className="bg-blue-600 text-white">
+                              98.4% Accuracy
+                            </Badge>
+                            <Badge className="bg-green-600 text-white">
+                              $2,340 Avg Income
+                            </Badge>
+                          </div>
+                          <Button 
+                            className="bg-white text-black hover:bg-gray-100"
+                          >
+                            <Camera className="w-4 h-4 mr-2" />
+                            Launch Creator Studio
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setCreatorDetailsStep(3)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setShowCreatorDetailsModal(false)}
                       >
                         <Check className="w-4 h-4 mr-2" />
                         Complete
