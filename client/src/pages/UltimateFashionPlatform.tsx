@@ -22,7 +22,7 @@ import {
   Headphones, Mic2, Video, Cast, Wifi, Bluetooth, PlayCircle, Share2,
   Trophy, Flame, Shield, CheckCircle, Award, Briefcase, BookOpen,
   TrendingDown, PieChart, Activity, Layers3, Code, Hash, Coins,
-  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook, User
+  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook, User, FileText
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -123,6 +123,8 @@ export default function UltimateFashionPlatform() {
   const [showShoppablePostDetails, setShowShoppablePostDetails] = useState(false);
   const [shoppablePostDetailsStep, setShoppablePostDetailsStep] = useState(1);
   const [selectedShoppablePost, setSelectedShoppablePost] = useState<any>(null);
+  const [showWishlistExportDetails, setShowWishlistExportDetails] = useState(false);
+  const [wishlistExportDetailsStep, setWishlistExportDetailsStep] = useState(1);
 
   // Top Influencer Data
   const topInfluencers = [
@@ -1352,9 +1354,9 @@ export default function UltimateFashionPlatform() {
                 <Badge className="bg-black text-white px-4 py-2 rounded-full">
                   {wishlistItems.length} Saved Items
                 </Badge>
-                <Button className="bg-black text-white rounded-lg px-6 py-2">
+                <Button onClick={handleWishlistExportDetails} className="bg-black text-white rounded-lg px-6 py-2">
                   <Download className="w-4 h-4 mr-2" />
-                  Export Wishlist
+                  Export Wishlist - Details
                 </Button>
               </div>
             </div>
@@ -4129,6 +4131,553 @@ export default function UltimateFashionPlatform() {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* Wishlist Export Details Modal */}
+      <Dialog open={showWishlistExportDetails} onOpenChange={setShowWishlistExportDetails}>
+        <DialogContent className="bg-white max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <Heart className="h-7 w-7" />
+              Wishlist Export Details System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">
+              Advanced wishlist analytics export with investment tracking, price optimization, and comprehensive portfolio insights
+            </p>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Indicator */}
+            <div className="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+              <div className="flex space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div
+                    key={step}
+                    className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                      wishlistExportDetailsStep >= step
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-black border-gray-300'
+                    }`}
+                  >
+                    <span className="font-bold">{step}</span>
+                  </div>
+                ))}
+              </div>
+              <Badge className="bg-black text-white px-4 py-2">
+                Step {wishlistExportDetailsStep} of 4
+              </Badge>
+            </div>
+
+            {/* Step 1: Export Overview */}
+            {wishlistExportDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Wishlist Intelligence Export Overview</h3>
+                  <p className="text-gray-600 mb-6">
+                    Comprehensive wishlist analytics export featuring investment tracking, price optimization insights, 
+                    portfolio performance analysis, and AI-powered luxury fashion intelligence.
+                  </p>
+                  <div className="grid grid-cols-3 gap-6 mb-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <TrendingUp className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Investment Analytics</h4>
+                      <p className="text-sm text-gray-600">Advanced ROI tracking and portfolio optimization</p>
+                    </div>
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Target className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Price Intelligence</h4>
+                      <p className="text-sm text-gray-600">Smart price tracking and trend analysis</p>
+                    </div>
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Crown className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Luxury Insights</h4>
+                      <p className="text-sm text-gray-600">Premium fashion market intelligence</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Database className="h-5 w-5" />
+                      Export Capabilities
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Investment Portfolio</span>
+                        <Badge className="bg-black text-white">Complete</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Price Drop Analytics</span>
+                        <Badge className="bg-gray-100 text-gray-700">Real-time</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Trend Forecasting</span>
+                        <Badge className="bg-gray-100 text-gray-700">AI-Powered</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Brand Performance</span>
+                        <Badge className="bg-gray-100 text-gray-700">Premium</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <PieChart className="h-5 w-5" />
+                      Portfolio Summary
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-gray-50 rounded-lg text-center">
+                        <div className="text-2xl font-bold text-black">${wishlistItems.reduce((acc, item) => acc + item.price, 0).toLocaleString()}</div>
+                        <div className="text-sm text-gray-600">Total Portfolio Value</div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="p-3 bg-gray-50 rounded-lg text-center">
+                          <div className="text-lg font-bold text-black">{wishlistItems.length}</div>
+                          <div className="text-xs text-gray-600">Total Items</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg text-center">
+                          <div className="text-lg font-bold text-black">{Math.round(wishlistItems.reduce((acc, item) => acc + item.investmentScore, 0) / wishlistItems.length)}%</div>
+                          <div className="text-xs text-gray-600">Avg Score</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button onClick={() => setWishlistExportDetailsStep(2)} className="bg-black text-white px-8 py-2">
+                    View Analytics Features
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Analytics Features */}
+            {wishlistExportDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Analytics Features</h3>
+                  <p className="text-gray-600 mb-6">
+                    Sophisticated wishlist analytics with AI-powered investment insights, luxury market intelligence, 
+                    and comprehensive portfolio optimization recommendations tailored for fashion enthusiasts.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Brain className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">AI Investment Analysis</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• ROI prediction modeling</li>
+                      <li>• Market trend analysis</li>
+                      <li>• Price elasticity tracking</li>
+                      <li>• Investment risk assessment</li>
+                      <li>• Portfolio diversification</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Activity className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Price Intelligence</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Real-time price monitoring</li>
+                      <li>• Historical price analysis</li>
+                      <li>• Discount opportunity alerts</li>
+                      <li>• Seasonal pricing patterns</li>
+                      <li>• Competitive price tracking</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Crown className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Luxury Market Data</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Brand performance metrics</li>
+                      <li>• Designer collection tracking</li>
+                      <li>• Limited edition alerts</li>
+                      <li>• Resale value predictions</li>
+                      <li>• Authenticity verification</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5" />
+                      Performance Metrics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-black font-medium">Investment Performance</span>
+                          <span className="text-black font-bold">+18.7%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '75%'}}></div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-black font-medium">Price Drop Capture</span>
+                          <span className="text-black font-bold">87%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '87%'}}></div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-center mb-2">
+                          <span className="text-black font-medium">Trend Accuracy</span>
+                          <span className="text-black font-bold">94.2%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '94%'}}></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Target className="h-5 w-5" />
+                      Smart Recommendations
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="font-medium text-black text-sm">Buy Now Opportunities</div>
+                        <div className="text-xs text-gray-600">3 items with optimal purchase timing</div>
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="font-medium text-black text-sm">Price Drop Alerts</div>
+                        <div className="text-xs text-gray-600">2 items approaching target prices</div>
+                      </div>
+                      <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <div className="font-medium text-black text-sm">Investment Insights</div>
+                        <div className="text-xs text-gray-600">Portfolio rebalancing suggestions</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-between">
+                  <Button onClick={() => setWishlistExportDetailsStep(1)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Overview
+                  </Button>
+                  <Button onClick={() => setWishlistExportDetailsStep(3)} className="bg-black text-white px-8 py-2">
+                    View Export Formats
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Export Formats */}
+            {wishlistExportDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Professional Export Formats</h3>
+                  <p className="text-gray-600 mb-6">
+                    Multiple export formats optimized for different use cases, from personal tracking spreadsheets 
+                    to professional portfolio presentations and investment analysis reports.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-4 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <FileText className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">Excel Premium</h4>
+                    <div className="text-2xl font-bold text-black mb-1">.xlsx</div>
+                    <div className="text-xs text-gray-600">Advanced Analytics</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <FileText className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">PDF Report</h4>
+                    <div className="text-2xl font-bold text-black mb-1">.pdf</div>
+                    <div className="text-xs text-gray-600">Professional</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Database className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">CSV Data</h4>
+                    <div className="text-2xl font-bold text-black mb-1">.csv</div>
+                    <div className="text-xs text-gray-600">Raw Data</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Code className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">JSON API</h4>
+                    <div className="text-2xl font-bold text-black mb-1">.json</div>
+                    <div className="text-xs text-gray-600">API Format</div>
+                  </div>
+                </div>
+
+                <div className="bg-white p-6 rounded-lg border border-black">
+                  <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Layers className="h-5 w-5" />
+                    Export Content Overview
+                  </h4>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Investment Data</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Item valuations and price history</li>
+                          <li>• Investment scores and ROI projections</li>
+                          <li>• Portfolio allocation analysis</li>
+                          <li>• Risk assessment metrics</li>
+                        </ul>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Market Intelligence</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Brand performance rankings</li>
+                          <li>• Trend analysis and forecasting</li>
+                          <li>• Seasonal price patterns</li>
+                          <li>• Competitive positioning data</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Product Details</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• Complete product specifications</li>
+                          <li>• Brand and designer information</li>
+                          <li>• Availability and stock status</li>
+                          <li>• Retail and resale values</li>
+                        </ul>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Visual Assets</h5>
+                        <ul className="text-sm text-gray-600 space-y-1">
+                          <li>• High-resolution product images</li>
+                          <li>• Performance charts and graphs</li>
+                          <li>• Brand logos and styling</li>
+                          <li>• Custom infographics</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-between">
+                  <Button onClick={() => setWishlistExportDetailsStep(2)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Analytics
+                  </Button>
+                  <Button onClick={() => setWishlistExportDetailsStep(4)} className="bg-black text-white px-8 py-2">
+                    View Professional Features
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Professional Features */}
+            {wishlistExportDetailsStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Professional Wishlist Features</h3>
+                  <p className="text-gray-600 mb-6">
+                    Enterprise-level wishlist management with advanced portfolio analytics, automated investment insights, 
+                    and comprehensive luxury fashion intelligence for sophisticated collectors and investors.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Crown className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Luxury Portfolio</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Premium brand tracking</li>
+                      <li>• Designer collection alerts</li>
+                      <li>• Limited edition notifications</li>
+                      <li>• Authenticity verification</li>
+                      <li>• Resale value monitoring</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <TrendingUp className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Investment Intelligence</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• ROI prediction algorithms</li>
+                      <li>• Market timing recommendations</li>
+                      <li>• Risk-adjusted returns</li>
+                      <li>• Portfolio rebalancing</li>
+                      <li>• Tax optimization insights</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Shield className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Advanced Security</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Encrypted data storage</li>
+                      <li>• Secure export protocols</li>
+                      <li>• Privacy protection</li>
+                      <li>• Access control</li>
+                      <li>• Audit trail logging</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Briefcase className="h-5 w-5" />
+                      Professional Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">Portfolio Performance</div>
+                          <Badge className="bg-green-100 text-green-800 text-xs">Excellent</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">Your wishlist shows 18.7% annual growth potential</div>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">Risk Assessment</div>
+                          <Badge className="bg-blue-100 text-blue-800 text-xs">Moderate</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">Diversified across luxury segments with balanced exposure</div>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">Market Timing</div>
+                          <Badge className="bg-yellow-100 text-yellow-800 text-xs">Optimal</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">87% of items show favorable purchase timing</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Award className="h-5 w-5" />
+                      Investment Summary
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">${wishlistItems.reduce((acc, item) => acc + item.price, 0).toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Total Value</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">${wishlistItems.reduce((acc, item) => acc + (item.originalPrice - item.price), 0).toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Savings</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">{Math.round(wishlistItems.reduce((acc, item) => acc + item.investmentScore, 0) / wishlistItems.length)}%</div>
+                          <div className="text-sm text-gray-600">Avg Score</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">+18.7%</div>
+                          <div className="text-sm text-gray-600">Growth</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex justify-between items-center pt-6">
+                  <Button onClick={() => setWishlistExportDetailsStep(3)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Export Formats
+                  </Button>
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={() => {
+                        toast({
+                          title: "Wishlist Export Generated",
+                          description: "Professional investment portfolio report with analytics has been created.",
+                        });
+                        setShowWishlistExportDetails(false);
+                      }} 
+                      className="bg-black text-white px-8 py-2"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Export Portfolio
+                    </Button>
+                    <Button 
+                      onClick={() => {
+                        toast({
+                          title: "Analytics Scheduled",
+                          description: "Automated wishlist analytics reports have been configured.",
+                        });
+                        setShowWishlistExportDetails(false);
+                      }} 
+                      className="bg-white text-black border border-black px-8 py-2"
+                    >
+                      <Clock className="w-4 h-4 mr-2" />
+                      Schedule Reports
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Investment Portfolio Summary */}
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-bold text-black mb-3 flex items-center gap-2">
+                    <Trophy className="h-5 w-5" />
+                    Wishlist Investment Performance
+                  </h4>
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-black">{wishlistItems.length}</div>
+                      <div className="text-sm text-gray-600">Premium Items</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">${(wishlistItems.reduce((acc, item) => acc + item.price, 0) / 1000).toFixed(0)}K</div>
+                      <div className="text-sm text-gray-600">Portfolio Value</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">91%</div>
+                      <div className="text-sm text-gray-600">Investment Grade</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">A+</div>
+                      <div className="text-sm text-gray-600">Portfolio Rating</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -4226,4 +4775,10 @@ const handleShoppablePostDetails = (post: any) => {
   setSelectedShoppablePost(post);
   setShowShoppablePostDetails(true);
   setShoppablePostDetailsStep(1);
+};
+
+// Handler for Wishlist Export Details modal
+const handleWishlistExportDetails = () => {
+  setShowWishlistExportDetails(true);
+  setWishlistExportDetailsStep(1);
 };
