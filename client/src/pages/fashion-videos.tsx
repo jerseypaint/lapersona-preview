@@ -24,7 +24,8 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
   Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
   Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3,
-  Tablet, Activity, HardDrive, Folder, ShoppingBag
+  Tablet, Activity, HardDrive, Folder, ShoppingBag, Shield, Settings,
+  Crown, Sparkles as SparklesIcon
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated video platform
@@ -205,6 +206,8 @@ export default function FashionVideos() {
   const [showCreatorModal, setShowCreatorModal] = useState(false);
   const [showPlaylistModal, setShowPlaylistModal] = useState(false);
   const [showAnalyticsModal, setShowAnalyticsModal] = useState(false);
+  const [showVideoDetailsModal, setShowVideoDetailsModal] = useState(false);
+  const [videoDetailsStep, setVideoDetailsStep] = useState(1);
   const [watchHistory, setWatchHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedVideos, setLikedVideos] = useState<string[]>([]);
@@ -227,6 +230,82 @@ export default function FashionVideos() {
     premiumContent: 12456,
     totalViews: 89234567,
     dailyUploads: 456
+  });
+
+  // Comprehensive Video Platform Data
+  const [videoPlatformData] = useState({
+    overview: {
+      totalVideos: 45678,
+      dailyUploads: 456,
+      activeCreators: 8934,
+      totalViews: 89234567,
+      averageWatchTime: "18:42",
+      streamingQuality: "4K/8K",
+      globalReach: 195,
+      platformAccuracy: "99.2%"
+    },
+    capabilities: {
+      videoStreaming: {
+        name: "Advanced Video Streaming Platform",
+        description: "Ultra-high-definition fashion video streaming with AI-powered content discovery and personalized recommendations",
+        features: [
+          "4K/8K fashion video streaming with adaptive bitrate for optimal viewing experience",
+          "AI-powered fashion content discovery with style-based recommendation algorithms",
+          "Real-time fashion trend analysis from video content and viewer engagement patterns",
+          "Interactive fashion item identification with direct shopping links and price tracking"
+        ],
+        accuracy: "99.2%",
+        responseTime: "< 0.3s"
+      },
+      contentCreation: {
+        name: "Fashion Content Studio",
+        description: "Professional-grade content creation tools for fashion creators and brands with advanced editing capabilities",
+        features: [
+          "Professional video editing suite with fashion-specific filters and templates",
+          "AI-powered automatic captioning and translation for global fashion audience reach",
+          "Live streaming capabilities with multi-camera support and real-time audience interaction",
+          "Brand partnership management with revenue tracking and collaboration tools"
+        ],
+        accuracy: "98.7%",
+        responseTime: "< 1.2s"
+      },
+      analytics: {
+        name: "Fashion Video Intelligence",
+        description: "Comprehensive analytics platform for fashion video performance, audience insights, and revenue optimization",
+        features: [
+          "Advanced audience analytics with fashion preference mapping and demographic insights",
+          "Content performance tracking with engagement scoring and viral potential prediction",
+          "Revenue optimization with sponsorship matching and affiliate marketing integration",
+          "Competitive analysis with fashion industry benchmarking and trend identification"
+        ],
+        accuracy: "97.9%",
+        responseTime: "< 0.8s"
+      }
+    },
+    technicalInfrastructure: {
+      videoProcessing: "Advanced video processing engines with real-time transcoding and adaptive streaming optimization",
+      aiModels: "Specialized computer vision models trained on 10M+ fashion videos and style identification datasets",
+      cloudDelivery: "Global CDN with 99.9% uptime and edge caching for instant fashion video delivery worldwide",
+      storageCapacity: "Petabyte-scale cloud storage with automatic backup and version control for creator content",
+      apiIntegration: "Direct integration with major fashion platforms, social media APIs, and e-commerce systems",
+      securityProtocol: "Enterprise-grade content security with DRM protection and creator copyright management"
+    },
+    professionalFeatures: {
+      creatorStudio: "Comprehensive creator studio with advanced editing tools, monetization tracking, and audience management",
+      brandPartnerships: "Professional brand partnership platform with collaboration tools and revenue sharing systems",
+      liveStreaming: "Enterprise live streaming with multi-camera support, real-time chat, and audience interaction features",
+      contentModeration: "AI-powered content moderation with fashion industry compliance and brand safety protocols",
+      analyticsReporting: "Professional analytics reporting with custom dashboards and automated insights delivery",
+      monetization: "Advanced monetization options including subscriptions, pay-per-view, and integrated shopping experiences"
+    },
+    userMetrics: {
+      satisfactionRate: 96.4,
+      contentQuality: 94.8,
+      streamingReliability: 99.2,
+      creatorRetention: 91.7,
+      viewerEngagement: 88.3,
+      revenueGrowth: 156.2
+    }
   });
 
   // Refs for video player
@@ -1097,18 +1176,33 @@ export default function FashionVideos() {
           {/* Action buttons */}
           <div className="flex items-center justify-between">
             <div className="flex space-x-2">
-              <Button 
-                size="sm" 
-                variant="outline" 
-                className="text-xs"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleVideoAction(video.id, 'watch');
-                }}
-              >
-                <Play className="w-3 h-3 mr-1" />
-                Watch
-              </Button>
+              <div className="flex flex-col space-y-1">
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  className="text-xs"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleVideoAction(video.id, 'watch');
+                  }}
+                >
+                  <Play className="w-3 h-3 mr-1" />
+                  Watch
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowVideoDetailsModal(true);
+                    setVideoDetailsStep(1);
+                  }}
+                >
+                  <Eye className="w-3 h-3 mr-1" />
+                  Details
+                </Button>
+              </div>
               <Button 
                 size="sm" 
                 variant="outline" 
@@ -4440,6 +4534,493 @@ export default function FashionVideos() {
               </div>
             </TabsContent>
           </Tabs>
+
+          {/* Video Details Modal */}
+          {showVideoDetailsModal && (
+            <Dialog open={showVideoDetailsModal} onOpenChange={setShowVideoDetailsModal}>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                    <Video className="w-6 h-6 mr-3 text-black" />
+                    Fashion Video Platform Details
+                    <Badge className="ml-3 bg-black text-white">{videoDetailsStep} of 4</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {/* Step Progress Indicator */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                          videoDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {videoDetailsStep > step ? <Check className="w-5 h-5" /> : step}
+                        </div>
+                        {step < 4 && <div className={`w-12 h-1 ${videoDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Step {videoDetailsStep}: {
+                      videoDetailsStep === 1 ? 'Platform Overview' :
+                      videoDetailsStep === 2 ? 'AI Capabilities' :
+                      videoDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                    }
+                  </div>
+                </div>
+
+                {/* Step 1: Platform Overview */}
+                {videoDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Play className="w-5 h-5 mr-2" />
+                        Fashion Video Streaming Platform
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Videos</span>
+                              <div className="flex items-center">
+                                <Video className="w-4 h-4 mr-1 text-green-500" />
+                                <span className="font-bold text-green-600">{videoPlatformData.overview.totalVideos.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion videos in library</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Daily Uploads</span>
+                              <span className="font-bold text-blue-600">{videoPlatformData.overview.dailyUploads}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">New videos uploaded today</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Platform Accuracy</span>
+                              <span className="font-bold text-purple-600">{videoPlatformData.overview.platformAccuracy}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Content delivery reliability</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Streaming Quality</span>
+                              <span className="font-bold text-green-600">{videoPlatformData.overview.streamingQuality}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Maximum resolution supported</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Active Creators</span>
+                              <span className="font-bold text-orange-600">{videoPlatformData.overview.activeCreators.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion content creators</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Average Watch Time</span>
+                              <span className="font-bold text-red-600">{videoPlatformData.overview.averageWatchTime}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Per session engagement</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Views</span>
+                              <span className="font-bold text-indigo-600">{videoPlatformData.overview.totalViews.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Lifetime platform views</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Global Reach</span>
+                              <span className="font-bold text-teal-600">{videoPlatformData.overview.globalReach}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Countries served</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                          AI-Powered Fashion Video Intelligence
+                        </h4>
+                        <p className="text-gray-700 mb-4">
+                          Our video platform leverages advanced AI and machine learning to deliver personalized fashion content discovery, real-time trend analysis, and interactive shopping experiences.
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">45K+</div>
+                            <div className="text-xs text-gray-600">Fashion Videos</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">99.2%</div>
+                            <div className="text-xs text-gray-600">Platform Accuracy</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-red-600 mb-1">18:42</div>
+                            <div className="text-xs text-gray-600">Avg Watch Time</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShowVideoDetailsModal(false)}>
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setVideoDetailsStep(2)}
+                      >
+                        Next: AI Capabilities
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: AI Capabilities */}
+                {videoDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Sparkles className="w-5 h-5 mr-2" />
+                        Advanced Video Capabilities
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        {/* Video Streaming */}
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Play className="w-4 h-4 mr-2 text-green-500" />
+                            {videoPlatformData.capabilities.videoStreaming.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{videoPlatformData.capabilities.videoStreaming.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Streaming Accuracy</div>
+                              <div className="font-bold text-green-600">{videoPlatformData.capabilities.videoStreaming.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{videoPlatformData.capabilities.videoStreaming.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {videoPlatformData.capabilities.videoStreaming.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Content Creation */}
+                        <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Camera className="w-4 h-4 mr-2 text-blue-500" />
+                            {videoPlatformData.capabilities.contentCreation.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{videoPlatformData.capabilities.contentCreation.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Creation Accuracy</div>
+                              <div className="font-bold text-blue-600">{videoPlatformData.capabilities.contentCreation.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                              <div className="font-bold text-green-600">{videoPlatformData.capabilities.contentCreation.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {videoPlatformData.capabilities.contentCreation.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Analytics */}
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                            {videoPlatformData.capabilities.analytics.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{videoPlatformData.capabilities.analytics.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Analytics Accuracy</div>
+                              <div className="font-bold text-purple-600">{videoPlatformData.capabilities.analytics.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                              <div className="font-bold text-green-600">{videoPlatformData.capabilities.analytics.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {videoPlatformData.capabilities.analytics.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setVideoDetailsStep(1)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setVideoDetailsStep(3)}
+                      >
+                        Next: Technical Infrastructure
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Technical Infrastructure */}
+                {videoDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Settings className="w-5 h-5 mr-2" />
+                        Video Infrastructure & Performance
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <HardDrive className="w-4 h-4 mr-2 text-blue-500" />
+                            Advanced Video Technology Stack
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.videoProcessing}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.aiModels}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.cloudDelivery}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.storageCapacity}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.apiIntegration}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{videoPlatformData.technicalInfrastructure.securityProtocol}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Activity className="w-4 h-4 mr-2 text-purple-500" />
+                            Performance Metrics
+                          </h4>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-purple-600 mb-1">{videoPlatformData.userMetrics.satisfactionRate}%</div>
+                              <div className="text-xs text-gray-600">User Satisfaction</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-blue-600 mb-1">{videoPlatformData.userMetrics.contentQuality}%</div>
+                              <div className="text-xs text-gray-600">Content Quality</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-green-600 mb-1">{videoPlatformData.userMetrics.streamingReliability}%</div>
+                              <div className="text-xs text-gray-600">Streaming Reliability</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-orange-600 mb-1">{videoPlatformData.userMetrics.creatorRetention}%</div>
+                              <div className="text-xs text-gray-600">Creator Retention</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-red-600 mb-1">{videoPlatformData.userMetrics.viewerEngagement}%</div>
+                              <div className="text-xs text-gray-600">Viewer Engagement</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-indigo-600 mb-1">{videoPlatformData.userMetrics.revenueGrowth}%</div>
+                              <div className="text-xs text-gray-600">Revenue Growth</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setVideoDetailsStep(2)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setVideoDetailsStep(4)}
+                      >
+                        Next: Professional Features
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {videoDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Professional Video Solutions
+                      </h3>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                        <h4 className="font-bold text-black mb-4 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Fashion Video Management
+                        </h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Camera className="w-4 h-4 mr-2 text-blue-500" />
+                                Creator Studio
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.creatorStudio}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Crown className="w-4 h-4 mr-2 text-purple-500" />
+                                Brand Partnerships
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.brandPartnerships}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Radio className="w-4 h-4 mr-2 text-green-500" />
+                                Live Streaming
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.liveStreaming}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Shield className="w-4 h-4 mr-2 text-orange-500" />
+                                Content Moderation
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.contentModeration}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <BarChart3 className="w-4 h-4 mr-2 text-red-500" />
+                                Analytics Reporting
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.analyticsReporting}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <DollarSign className="w-4 h-4 mr-2 text-indigo-500" />
+                                Monetization
+                              </h5>
+                              <p className="text-sm text-gray-700">{videoPlatformData.professionalFeatures.monetization}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-black text-white rounded-lg p-6">
+                        <h4 className="font-bold text-white mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                          Ready to Transform Your Fashion Video Experience?
+                        </h4>
+                        <p className="text-gray-300 mb-4">
+                          Access advanced video streaming with 99.2% accuracy and professional-grade content creation tools. 
+                          Transform your fashion content strategy with intelligent video platform capabilities.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Badge className="bg-purple-600 text-white">
+                              45K+ Videos
+                            </Badge>
+                            <Badge className="bg-blue-600 text-white">
+                              99.2% Accuracy
+                            </Badge>
+                            <Badge className="bg-green-600 text-white">
+                              18:42 Watch Time
+                            </Badge>
+                          </div>
+                          <Button 
+                            className="bg-white text-black hover:bg-gray-100"
+                          >
+                            <Play className="w-4 h-4 mr-2" />
+                            Launch Video Studio
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setVideoDetailsStep(3)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setShowVideoDetailsModal(false)}
+                      >
+                        <Check className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
 
           {/* Video Player Modal */}
           <Dialog open={showVideoPlayer} onOpenChange={setShowVideoPlayer}>
