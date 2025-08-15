@@ -1154,6 +1154,211 @@ export default function ProductGifting() {
     setFindSimilarStep(1);
   };
 
+  // Export Applications Modal States
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  const [exportStep, setExportStep] = useState(1);
+  const [selectedExportData, setSelectedExportData] = useState<any>(null);
+  const [exportApplicationsData, setExportApplicationsData] = useState({
+    exportSummary: {
+      totalApplications: 47,
+      dateRange: "Jan 2024 - Feb 2025",
+      totalValue: "$15.2K",
+      categories: ["Beauty", "Fashion", "Lifestyle", "Wellness"],
+      brands: 23,
+      successRate: 68,
+      averageResponseTime: "3.2 days",
+      lastExport: "Never"
+    },
+    filterOptions: {
+      dateRanges: [
+        { label: "All Time", value: "all", applications: 47 },
+        { label: "Last 30 Days", value: "30d", applications: 8 },
+        { label: "Last 90 Days", value: "90d", applications: 18 },
+        { label: "Last 6 Months", value: "6m", applications: 31 },
+        { label: "Last Year", value: "1y", applications: 42 },
+        { label: "Custom Range", value: "custom", applications: 0 }
+      ],
+      statusFilters: [
+        { label: "All Statuses", value: "all", count: 47 },
+        { label: "Approved", value: "approved", count: 23 },
+        { label: "Pending", value: "pending", count: 16 },
+        { label: "Rejected", value: "rejected", count: 6 },
+        { label: "Shipped", value: "shipped", count: 18 },
+        { label: "Delivered", value: "delivered", count: 15 }
+      ],
+      categoryFilters: [
+        { label: "All Categories", value: "all", count: 47 },
+        { label: "Beauty", value: "beauty", count: 18 },
+        { label: "Fashion", value: "fashion", count: 14 },
+        { label: "Lifestyle", value: "lifestyle", count: 9 },
+        { label: "Wellness", value: "wellness", count: 6 }
+      ],
+      dataFields: [
+        { field: "Application ID", included: true, description: "Unique identifier for each application" },
+        { field: "Brand Name", included: true, description: "Company or brand name" },
+        { field: "Product Name", included: true, description: "Name of the gifted product" },
+        { field: "Product Value", included: true, description: "Retail value of the product" },
+        { field: "Category", included: true, description: "Product category (Beauty, Fashion, etc.)" },
+        { field: "Application Date", included: true, description: "Date application was submitted" },
+        { field: "Status", included: true, description: "Current application status" },
+        { field: "Response Date", included: true, description: "Date brand responded to application" },
+        { field: "Approval Date", included: false, description: "Date application was approved (if applicable)" },
+        { field: "Shipping Date", included: false, description: "Date product was shipped" },
+        { field: "Tracking Number", included: false, description: "Package tracking information" },
+        { field: "Content Requirements", included: false, description: "Required content posting details" },
+        { field: "Engagement Metrics", included: false, description: "Post performance data" },
+        { field: "Brand Feedback", included: false, description: "Comments from brand partners" },
+        { field: "Commission Earned", included: false, description: "Affiliate commission amount" }
+      ]
+    },
+    exportFormats: [
+      {
+        format: "CSV",
+        description: "Comma-separated values, compatible with Excel and Google Sheets",
+        fileSize: "~45 KB",
+        recommended: true,
+        features: ["Easy to import", "Universal compatibility", "Lightweight"]
+      },
+      {
+        format: "Excel (.xlsx)",
+        description: "Microsoft Excel format with advanced formatting",
+        fileSize: "~125 KB",
+        recommended: false,
+        features: ["Rich formatting", "Multiple sheets", "Charts and graphs"]
+      },
+      {
+        format: "PDF",
+        description: "Formatted report with visual presentation",
+        fileSize: "~280 KB",
+        recommended: false,
+        features: ["Professional layout", "Print-ready", "Visual charts"]
+      },
+      {
+        format: "JSON",
+        description: "Machine-readable format for developers",
+        fileSize: "~35 KB",
+        recommended: false,
+        features: ["API compatible", "Structured data", "Programmatic access"]
+      }
+    ],
+    previewData: {
+      sampleApplications: [
+        {
+          applicationId: "APP-2025-001",
+          brandName: "Glossier",
+          productName: "Complete Skincare Set",
+          productValue: "$150",
+          category: "Beauty",
+          applicationDate: "2025-02-08",
+          status: "Approved",
+          responseDate: "2025-02-09",
+          approvalDate: "2025-02-09",
+          shippingDate: "2025-02-10",
+          trackingNumber: "#1Z999AA1234567890",
+          contentRequirements: "Instagram Story within 7 days",
+          engagementMetrics: "2.4K views, 4.8% engagement",
+          brandFeedback: "Excellent content quality",
+          commissionEarned: "$15.00"
+        },
+        {
+          applicationId: "APP-2025-002",
+          brandName: "Sephora",
+          productName: "Holiday Beauty Box",
+          productValue: "$185",
+          category: "Beauty",
+          applicationDate: "2025-01-25",
+          status: "Delivered",
+          responseDate: "2025-01-26",
+          approvalDate: "2025-01-26",
+          shippingDate: "2025-02-03",
+          trackingNumber: "#1Z999BB9876543210",
+          contentRequirements: "Instagram Story + Post within 7 days",
+          engagementMetrics: "3.1K views, 5.2% engagement",
+          brandFeedback: "Great authentic storytelling",
+          commissionEarned: "$22.50"
+        },
+        {
+          applicationId: "APP-2025-003",
+          brandName: "Reformation",
+          productName: "Summer Dress Collection",
+          productValue: "$298",
+          category: "Fashion",
+          applicationDate: "2025-01-15",
+          status: "Pending",
+          responseDate: null,
+          approvalDate: null,
+          shippingDate: null,
+          trackingNumber: null,
+          contentRequirements: "No posting required",
+          engagementMetrics: null,
+          brandFeedback: null,
+          commissionEarned: null
+        }
+      ],
+      totalRecords: 47,
+      estimatedFileSize: "45 KB",
+      generationTime: "~2-3 seconds"
+    },
+    analyticsData: {
+      exportHistory: [
+        {
+          date: "Never exported before",
+          format: null,
+          recordCount: 0,
+          fileSize: null
+        }
+      ],
+      usageStats: {
+        mostExportedCategory: "Beauty",
+        averageExportsPerMonth: 0,
+        peakExportPeriod: "End of month",
+        popularFormats: ["CSV (recommended)", "Excel", "PDF"]
+      },
+      dataInsights: {
+        applicationTrends: [
+          "Most applications submitted on Mondays and Tuesdays",
+          "Beauty category has highest approval rate (72%)",
+          "Average response time has improved by 15% over last 6 months",
+          "Premium brands typically require 48-72 hours for response"
+        ],
+        exportRecommendations: [
+          "Export monthly for better tracking and analysis",
+          "Include engagement metrics for performance optimization",
+          "Use CSV format for easy integration with analytics tools",
+          "Filter by status to focus on successful campaigns"
+        ]
+      }
+    },
+    automationFeatures: {
+      scheduledExports: {
+        available: true,
+        frequencies: ["Weekly", "Monthly", "Quarterly"],
+        emailDelivery: true,
+        cloudStorage: ["Google Drive", "Dropbox", "OneDrive"]
+      },
+      customReports: {
+        templates: [
+          "Monthly Performance Report",
+          "Brand Partnership Summary",
+          "Campaign Success Analysis",
+          "Revenue Tracking Report"
+        ],
+        customization: ["Date ranges", "Metrics selection", "Visual formatting", "Automated insights"]
+      },
+      apiAccess: {
+        available: false,
+        comingSoon: true,
+        features: ["Real-time data", "Webhook notifications", "Custom integrations", "Programmatic exports"]
+      }
+    }
+  });
+
+  const handleExportApplications = (exportData: any) => {
+    setSelectedExportData(exportData);
+    setIsExportModalOpen(true);
+    setExportStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -1739,7 +1944,11 @@ export default function ProductGifting() {
                     <span className="font-medium">Find Similar Campaigns</span>
                     <span className="text-xs text-gray-600 text-center">Discover campaigns matching your approved applications</span>
                   </Button>
-                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col" onClick={() => handleExportApplications({
+                    type: "export",
+                    totalApplications: 47,
+                    dateRange: "All Time"
+                  })}>
                     <FileText className="h-5 w-5" />
                     <span className="font-medium">Export Applications</span>
                     <span className="text-xs text-gray-600 text-center">Download your application history as CSV</span>
@@ -7125,6 +7334,581 @@ export default function ProductGifting() {
                       <>
                         <CheckCircle className="h-4 w-4 mr-2" />
                         Complete Discovery
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Export Applications Modal */}
+        <Dialog open={isExportModalOpen} onOpenChange={() => setIsExportModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <FileText className="h-6 w-6" />
+                Export Application Data
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    exportStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${exportStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Export Overview
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${exportStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    exportStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${exportStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Filter & Customize
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${exportStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    exportStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${exportStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Preview & Format
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${exportStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    exportStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${exportStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Generate & Download
+                  </span>
+                </div>
+              </div>
+
+              {/* Export Summary Banner */}
+              <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-green-50 to-blue-50 border-green-500">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">Ready to Export {exportApplicationsData.exportSummary.totalApplications} Applications</h4>
+                    <p className="text-sm text-gray-600">Data from {exportApplicationsData.exportSummary.dateRange} • Total value: {exportApplicationsData.exportSummary.totalValue}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-green-100 text-green-800">
+                      <Database className="h-3 w-3 mr-1" />
+                      {exportApplicationsData.exportSummary.totalApplications} Records
+                    </Badge>
+                    <Badge className="bg-blue-100 text-blue-800">
+                      <Calendar className="h-3 w-3 mr-1" />
+                      {exportApplicationsData.exportSummary.dateRange}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Export Progress</span>
+                    <span className="font-medium text-green-600">Ready to Configure</span>
+                  </div>
+                  <Progress value={25 * exportStep} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Export Overview */}
+              {exportStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Application Data Overview</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Data Summary</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Total Applications:</span>
+                            <span className="font-medium text-black">{exportApplicationsData.exportSummary.totalApplications}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Date Range:</span>
+                            <span className="font-medium text-black">{exportApplicationsData.exportSummary.dateRange}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Total Value:</span>
+                            <span className="font-medium text-green-600">{exportApplicationsData.exportSummary.totalValue}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Success Rate:</span>
+                            <span className="font-medium text-blue-600">{exportApplicationsData.exportSummary.successRate}%</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Partner Brands:</span>
+                            <span className="font-medium text-purple-600">{exportApplicationsData.exportSummary.brands}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📊 Categories Included</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {exportApplicationsData.exportSummary.categories.map((category, index) => (
+                            <span key={index} className="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">
+                              {category}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">📈 Performance Metrics</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div><strong>Success Rate:</strong> {exportApplicationsData.exportSummary.successRate}% approval rate</div>
+                          <div><strong>Response Time:</strong> {exportApplicationsData.exportSummary.averageResponseTime} average</div>
+                          <div><strong>Last Export:</strong> {exportApplicationsData.exportSummary.lastExport}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Export Benefits</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">🎯 Why Export Your Data</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Analyze application patterns and success rates</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Track revenue and commission earnings</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Create reports for tax purposes</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Backup important application records</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Share performance data with agents or partners</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">💡 Export Tips</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• Export monthly for consistent tracking</div>
+                          <div>• Include engagement metrics for optimization</div>
+                          <div>• Filter by successful campaigns for analysis</div>
+                          <div>• Use CSV format for easy spreadsheet import</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h5 className="font-medium text-purple-800 mb-3">🔒 Data Privacy</h5>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <div>• All exports are secure and encrypted</div>
+                          <div>• No personal brand information shared</div>
+                          <div>• Compliance with data protection regulations</div>
+                          <div>• Download links expire after 24 hours</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Filter & Customize */}
+              {exportStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Filter & Customize Export</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Date Range</h4>
+                      
+                      <div className="space-y-3">
+                        {exportApplicationsData.filterOptions.dateRanges.map((range, index) => (
+                          <div key={index} className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <input type="radio" name="dateRange" className="text-black" defaultChecked={range.value === 'all'} />
+                                <span className="font-medium text-black">{range.label}</span>
+                              </div>
+                              <Badge className="bg-gray-100 text-gray-700">
+                                {range.applications} apps
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <h4 className="font-semibold text-black pt-4">Application Status</h4>
+                      
+                      <div className="space-y-3">
+                        {exportApplicationsData.filterOptions.statusFilters.map((status, index) => (
+                          <div key={index} className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <input type="checkbox" className="text-black" defaultChecked={status.value === 'all'} />
+                                <span className="font-medium text-black">{status.label}</span>
+                              </div>
+                              <Badge className={`${
+                                status.value === 'approved' ? 'bg-green-100 text-green-800' :
+                                status.value === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                status.value === 'rejected' ? 'bg-red-100 text-red-800' :
+                                'bg-gray-100 text-gray-700'
+                              }`}>
+                                {status.count}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Categories</h4>
+                      
+                      <div className="space-y-3">
+                        {exportApplicationsData.filterOptions.categoryFilters.map((category, index) => (
+                          <div key={index} className="p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <input type="checkbox" className="text-black" defaultChecked={category.value === 'all'} />
+                                <span className="font-medium text-black">{category.label}</span>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-800">
+                                {category.count}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <h4 className="font-semibold text-black pt-4">Data Fields</h4>
+                      
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="space-y-3 max-h-64 overflow-y-auto">
+                          {exportApplicationsData.filterOptions.dataFields.map((field, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <input 
+                                type="checkbox" 
+                                className="text-black mt-1" 
+                                defaultChecked={field.included} 
+                              />
+                              <div className="flex-1">
+                                <div className="font-medium text-black text-sm">{field.field}</div>
+                                <div className="text-xs text-gray-600">{field.description}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Quick Filter Presets */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">⚡ Quick Presets</h4>
+                    <div className="grid md:grid-cols-4 gap-4">
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Trophy className="h-5 w-5" />
+                        <span className="font-medium">Successful Only</span>
+                        <span className="text-xs text-gray-600 text-center">Approved & delivered</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Calendar className="h-5 w-5" />
+                        <span className="font-medium">Last Month</span>
+                        <span className="text-xs text-gray-600 text-center">Recent activity only</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <DollarSign className="h-5 w-5" />
+                        <span className="font-medium">High Value</span>
+                        <span className="text-xs text-gray-600 text-center">$100+ products</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Star className="h-5 w-5" />
+                        <span className="font-medium">Beauty Focus</span>
+                        <span className="text-xs text-gray-600 text-center">Beauty category only</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Preview & Format */}
+              {exportStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Preview Data & Select Format</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Data Preview</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-4">
+                          <h5 className="font-medium text-black">Sample Data (3 of {exportApplicationsData.previewData.totalRecords})</h5>
+                          <Badge className="bg-blue-100 text-blue-800">
+                            {exportApplicationsData.previewData.estimatedFileSize}
+                          </Badge>
+                        </div>
+                        
+                        <div className="space-y-3 max-h-80 overflow-y-auto">
+                          {exportApplicationsData.previewData.sampleApplications.map((app, index) => (
+                            <div key={index} className="p-3 bg-gray-50 rounded border">
+                              <div className="grid grid-cols-2 gap-2 text-sm">
+                                <div><strong>ID:</strong> {app.applicationId}</div>
+                                <div><strong>Brand:</strong> {app.brandName}</div>
+                                <div><strong>Product:</strong> {app.productName}</div>
+                                <div><strong>Value:</strong> {app.productValue}</div>
+                                <div><strong>Category:</strong> {app.category}</div>
+                                <div><strong>Status:</strong> 
+                                  <Badge className={`ml-2 ${
+                                    app.status === 'Approved' ? 'bg-green-100 text-green-800' :
+                                    app.status === 'Delivered' ? 'bg-blue-100 text-blue-800' :
+                                    'bg-yellow-100 text-yellow-800'
+                                  }`}>
+                                    {app.status}
+                                  </Badge>
+                                </div>
+                                <div><strong>Applied:</strong> {app.applicationDate}</div>
+                                <div><strong>Commission:</strong> {app.commissionEarned || 'N/A'}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        
+                        <div className="mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600">
+                          Preview shows first 3 records. Full export will include all {exportApplicationsData.previewData.totalRecords} applications.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Export Format</h4>
+                      
+                      <div className="space-y-3">
+                        {exportApplicationsData.exportFormats.map((format, index) => (
+                          <div key={index} className={`p-4 border rounded-lg cursor-pointer hover:bg-gray-50 ${
+                            format.recommended ? 'border-green-500 bg-green-50' : 'border-gray-200'
+                          }`}>
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <input 
+                                  type="radio" 
+                                  name="exportFormat" 
+                                  className="text-black" 
+                                  defaultChecked={format.recommended}
+                                />
+                                <span className="font-medium text-black">{format.format}</span>
+                                {format.recommended && (
+                                  <Badge className="bg-green-100 text-green-800">Recommended</Badge>
+                                )}
+                              </div>
+                              <span className="text-sm text-gray-600">{format.fileSize}</span>
+                            </div>
+                            <p className="text-sm text-gray-700 mb-2">{format.description}</p>
+                            <div className="flex flex-wrap gap-1">
+                              {format.features.map((feature, idx) => (
+                                <span key={idx} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
+                                  {feature}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📋 Export Details</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div><strong>Records:</strong> {exportApplicationsData.previewData.totalRecords} applications</div>
+                          <div><strong>File Size:</strong> {exportApplicationsData.previewData.estimatedFileSize}</div>
+                          <div><strong>Generation Time:</strong> {exportApplicationsData.previewData.generationTime}</div>
+                          <div><strong>Download:</strong> Available for 24 hours</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Generate & Download */}
+              {exportStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Generate Export & Analytics</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Export Generation</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="text-center py-8">
+                          <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <Download className="h-8 w-8 text-green-600" />
+                          </div>
+                          <h5 className="font-semibold text-black mb-2">Ready to Generate Export</h5>
+                          <p className="text-sm text-gray-600 mb-4">
+                            Your export will include {exportApplicationsData.previewData.totalRecords} applications in CSV format
+                          </p>
+                          <Button className="bg-black text-white">
+                            <Download className="h-4 w-4 mr-2" />
+                            Generate & Download
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">✅ Export Summary</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div><strong>Applications:</strong> 47 total records</div>
+                          <div><strong>Date Range:</strong> All time</div>
+                          <div><strong>Format:</strong> CSV (Recommended)</div>
+                          <div><strong>File Size:</strong> ~45 KB</div>
+                          <div><strong>Fields:</strong> 8 core data fields included</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Data Insights</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📊 Application Trends</h5>
+                        <div className="space-y-3">
+                          {exportApplicationsData.analyticsData.dataInsights.applicationTrends.map((trend, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <TrendingUp className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{trend}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">💡 Export Recommendations</h5>
+                        <div className="space-y-3">
+                          {exportApplicationsData.analyticsData.dataInsights.exportRecommendations.map((rec, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <Lightbulb className="h-4 w-4 text-yellow-600 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-yellow-700">{rec}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h5 className="font-medium text-purple-800 mb-3">🚀 Automation Features</h5>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <div><strong>Scheduled Exports:</strong> Available (Weekly, Monthly, Quarterly)</div>
+                          <div><strong>Email Delivery:</strong> Automatic delivery to your inbox</div>
+                          <div><strong>Cloud Storage:</strong> Google Drive, Dropbox, OneDrive sync</div>
+                          <div><strong>API Access:</strong> Coming soon for developers</div>
+                        </div>
+                        <Button variant="outline" className="w-full mt-3 border-purple-600 text-purple-800">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Setup Automation
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Action Buttons */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">⚡ Additional Actions</h4>
+                    <div className="grid md:grid-cols-4 gap-4">
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Mail className="h-5 w-5" />
+                        <span className="font-medium">Email Export</span>
+                        <span className="text-xs text-gray-600 text-center">Send to your inbox</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Cloud className="h-5 w-5" />
+                        <span className="font-medium">Save to Cloud</span>
+                        <span className="text-xs text-gray-600 text-center">Google Drive sync</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Calendar className="h-5 w-5" />
+                        <span className="font-medium">Schedule Exports</span>
+                        <span className="text-xs text-gray-600 text-center">Automated delivery</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Share className="h-5 w-5" />
+                        <span className="font-medium">Share Link</span>
+                        <span className="text-xs text-gray-600 text-center">Generate secure link</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {exportStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setExportStep(exportStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {exportStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Export ready</div>
+                      <div className="text-xl font-bold text-black">{exportApplicationsData.previewData.totalRecords} applications</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (exportStep < 4) {
+                        setExportStep(exportStep + 1);
+                      } else {
+                        // Complete export and show success
+                        toast({
+                          title: "Export Generated Successfully!",
+                          description: `Downloaded ${exportApplicationsData.previewData.totalRecords} applications as CSV file. Check your downloads folder.`,
+                        });
+                        setIsExportModalOpen(false);
+                        setExportStep(1);
+                      }
+                    }}
+                  >
+                    {exportStep === 4 ? (
+                      <>
+                        <Download className="h-4 w-4 mr-2" />
+                        Download Export
                       </>
                     ) : (
                       <>
