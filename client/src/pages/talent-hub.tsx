@@ -187,6 +187,8 @@ export default function TalentHub() {
   const [isTalentDetailsModalOpen, setIsTalentDetailsModalOpen] = useState(false);
   const [isAddProjectModalOpen, setIsAddProjectModalOpen] = useState(false);
   const [isUploadProjectModalOpen, setIsUploadProjectModalOpen] = useState(false);
+  const [isCreateTutorialModalOpen, setIsCreateTutorialModalOpen] = useState(false);
+  const [isTutorialDetailsModalOpen, setIsTutorialDetailsModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
@@ -199,6 +201,7 @@ export default function TalentHub() {
   const [quoteStep, setQuoteStep] = useState(1);
   const [addProjectStep, setAddProjectStep] = useState(1);
   const [uploadProjectStep, setUploadProjectStep] = useState(1);
+  const [createTutorialStep, setCreateTutorialStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -306,6 +309,39 @@ export default function TalentHub() {
       credits: ''
     }
   });
+
+  const [tutorialForm, setTutorialForm] = useState({
+    title: '',
+    description: '',
+    category: 'photography',
+    difficulty: 'beginner',
+    duration: 15,
+    language: 'english',
+    materials: [] as string[],
+    objectives: [] as string[],
+    outline: [
+      { step: 1, title: '', description: '', duration: 5 }
+    ],
+    thumbnail: null as File | null,
+    videoFiles: [] as File[],
+    resources: [] as { name: string; type: string; url: string }[],
+    prerequisites: [] as string[],
+    targetAudience: 'beginners',
+    tags: [] as string[],
+    pricing: {
+      type: 'free',
+      amount: 0,
+      currency: 'USD'
+    },
+    settings: {
+      allowComments: true,
+      allowRatings: true,
+      publishDate: '',
+      visibility: 'public'
+    }
+  });
+
+  const [selectedTutorialForDetails, setSelectedTutorialForDetails] = useState<any>(null);
 
   const [conversations] = useState<Conversation[]>([
     {
@@ -1335,12 +1371,241 @@ export default function TalentHub() {
               </TabsContent>
 
               <TabsContent value="analytics" className="space-y-6 mt-8">
-                <div className="text-center py-12">
-                  <BarChart3 className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-black mb-2">Analytics Hub</h3>
-                  <p className="text-gray-600 max-w-md mx-auto">
-                    Track your performance and growth with comprehensive analytics.
-                  </p>
+                {/* Analytics Hub Header */}
+                <div className="bg-gray-50 rounded-lg p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-2xl font-bold text-black mb-2">Analytics Hub</h2>
+                      <p className="text-gray-600">Track your performance and growth with comprehensive analytics</p>
+                    </div>
+                    <div className="flex gap-3">
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => setIsCreateTutorialModalOpen(true)}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Tutorial
+                      </Button>
+                      <Button className="bg-black text-white hover:bg-gray-800">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Data
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Key Metrics Grid */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-black mb-1">2.4K</div>
+                    <div className="text-sm text-gray-600">Profile Views</div>
+                    <div className="text-xs text-green-600 mt-1">+12% this month</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-black mb-1">156</div>
+                    <div className="text-sm text-gray-600">Project Likes</div>
+                    <div className="text-xs text-green-600 mt-1">+8% this month</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-black mb-1">23</div>
+                    <div className="text-sm text-gray-600">Collaboration Requests</div>
+                    <div className="text-xs text-blue-600 mt-1">+3 this week</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-black mb-1">$5.2K</div>
+                    <div className="text-sm text-gray-600">Earnings (MTD)</div>
+                    <div className="text-xs text-green-600 mt-1">+18% vs last month</div>
+                  </div>
+                </div>
+
+                {/* Performance Charts */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Portfolio Performance</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Views Trend</span>
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                      </div>
+                      <div className="h-32 bg-gray-50 rounded flex items-center justify-center">
+                        <BarChart3 className="h-8 w-8 text-gray-400" />
+                        <span className="ml-2 text-sm text-gray-500">Chart visualization</span>
+                      </div>
+                      <div className="text-xs text-gray-500 text-center">
+                        Shows 30-day portfolio view trends and engagement patterns
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Engagement Analytics</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Interaction Rate</span>
+                        <span className="text-sm font-medium text-black">7.2%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Avg. Session Duration</span>
+                        <span className="text-sm font-medium text-black">3m 42s</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Return Visitor Rate</span>
+                        <span className="text-sm font-medium text-black">31%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Social Shares</span>
+                        <span className="text-sm font-medium text-black">89</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tutorial Management Section */}
+                <div className="bg-white border border-gray-200 rounded-lg">
+                  <div className="p-6 border-b border-gray-200">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-lg font-semibold text-black">Tutorial Management</h3>
+                        <p className="text-sm text-gray-600">Create and manage your educational content</p>
+                      </div>
+                      <Badge className="bg-blue-100 text-blue-800">5 Published</Badge>
+                    </div>
+                  </div>
+
+                  <div className="p-6 pt-0 space-y-3">
+                    {/* Recent Tutorials */}
+                    {[
+                      { id: 1, title: "Fashion Photography Lighting Basics", views: 1240, status: "published", engagement: "89%" },
+                      { id: 2, title: "Color Grading for Fashion Editorials", views: 892, status: "published", engagement: "76%" },
+                      { id: 3, title: "Sustainable Fashion Design Process", views: 567, status: "draft", engagement: "N/A" }
+                    ].map((tutorial) => (
+                      <div key={tutorial.id} className="rounded-lg border bg-card text-card-foreground shadow-sm border-gray-200 p-4">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <h4 className="font-medium text-black">{tutorial.title}</h4>
+                              <Badge variant="outline" className={`text-xs ${
+                                tutorial.status === 'published' ? 'border-green-500 text-green-700' : 'border-yellow-500 text-yellow-700'
+                              }`}>
+                                {tutorial.status}
+                              </Badge>
+                            </div>
+                            <div className="flex items-center gap-4 text-sm text-gray-600">
+                              <span className="flex items-center gap-1">
+                                <Eye className="h-3 w-3" />
+                                {tutorial.views.toLocaleString()} views
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <BarChart3 className="h-3 w-3" />
+                                {tutorial.engagement} engagement
+                              </span>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-300 hover:border-black text-xs"
+                              onClick={() => {
+                                setSelectedTutorialForDetails(tutorial);
+                                setIsTutorialDetailsModalOpen(true);
+                              }}
+                            >
+                              <Info className="h-3 w-3 mr-1" />
+                              Details
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+
+                    {/* Create Tutorial CTA */}
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-black transition-colors">
+                      <Book className="h-8 w-8 text-gray-400 mx-auto mb-3" />
+                      <h4 className="font-medium text-black mb-2">Share Your Knowledge</h4>
+                      <p className="text-sm text-gray-600 mb-4">
+                        Create tutorials to share your expertise and help others learn from your experience.
+                      </p>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setIsCreateTutorialModalOpen(true)}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Create Tutorial
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Analytics Insights */}
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Top Performing Content</h3>
+                    <div className="space-y-3">
+                      {[
+                        { title: "Summer Collection Shoot", views: 2140, type: "Photography" },
+                        { title: "Sustainable Materials Guide", views: 1890, type: "Tutorial" },
+                        { title: "Brand Identity Design", views: 1567, type: "Design" }
+                      ].map((item, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                          <div>
+                            <div className="font-medium text-black text-sm">{item.title}</div>
+                            <div className="text-xs text-gray-600">{item.type}</div>
+                          </div>
+                          <div className="text-sm font-medium text-black">{item.views.toLocaleString()}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Audience Demographics</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Fashion Students</span>
+                        <span className="text-sm font-medium text-black">34%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Professional Designers</span>
+                        <span className="text-sm font-medium text-black">28%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Photographers</span>
+                        <span className="text-sm font-medium text-black">22%</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Other Creatives</span>
+                        <span className="text-sm font-medium text-black">16%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Growth Insights</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-gray-700">Profile growth accelerating</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Target className="h-4 w-4 text-blue-500" />
+                        <span className="text-sm text-gray-700">High engagement on tutorials</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Users className="h-4 w-4 text-purple-500" />
+                        <span className="text-sm text-gray-700">Growing international audience</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Star className="h-4 w-4 text-yellow-500" />
+                        <span className="text-sm text-gray-700">Quality content driving growth</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </TabsContent>
             </Tabs>
@@ -5795,6 +6060,1230 @@ export default function TalentHub() {
               </div>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Create Tutorial Modal */}
+      <Dialog open={isCreateTutorialModalOpen} onOpenChange={setIsCreateTutorialModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Book className="h-6 w-6" />
+              Create Tutorial
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  createTutorialStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${createTutorialStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Basic Info
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${createTutorialStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  createTutorialStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${createTutorialStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Content
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${createTutorialStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  createTutorialStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${createTutorialStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Pricing & Settings
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${createTutorialStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  createTutorialStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${createTutorialStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Review
+                </span>
+              </div>
+            </div>
+
+            {/* Step 1: Basic Information */}
+            {createTutorialStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Tutorial Basic Information</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Tutorial Title *</label>
+                      <Input
+                        value={tutorialForm.title}
+                        onChange={(e) => setTutorialForm(prev => ({...prev, title: e.target.value}))}
+                        placeholder="Enter tutorial title"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Category *</label>
+                      <Select 
+                        value={tutorialForm.category} 
+                        onValueChange={(value) => setTutorialForm(prev => ({...prev, category: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="photography">Photography</SelectItem>
+                          <SelectItem value="fashion-design">Fashion Design</SelectItem>
+                          <SelectItem value="styling">Styling</SelectItem>
+                          <SelectItem value="graphic-design">Graphic Design</SelectItem>
+                          <SelectItem value="video-editing">Video Editing</SelectItem>
+                          <SelectItem value="business">Business & Marketing</SelectItem>
+                          <SelectItem value="technical">Technical Skills</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Difficulty Level</label>
+                      <Select 
+                        value={tutorialForm.difficulty} 
+                        onValueChange={(value) => setTutorialForm(prev => ({...prev, difficulty: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="beginner">Beginner</SelectItem>
+                          <SelectItem value="intermediate">Intermediate</SelectItem>
+                          <SelectItem value="advanced">Advanced</SelectItem>
+                          <SelectItem value="expert">Expert</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Duration (minutes)</label>
+                      <Select 
+                        value={tutorialForm.duration.toString()} 
+                        onValueChange={(value) => setTutorialForm(prev => ({...prev, duration: parseInt(value)}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="5">5 minutes</SelectItem>
+                          <SelectItem value="10">10 minutes</SelectItem>
+                          <SelectItem value="15">15 minutes</SelectItem>
+                          <SelectItem value="30">30 minutes</SelectItem>
+                          <SelectItem value="45">45 minutes</SelectItem>
+                          <SelectItem value="60">1 hour</SelectItem>
+                          <SelectItem value="90">1.5 hours</SelectItem>
+                          <SelectItem value="120">2 hours</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Description *</label>
+                      <Textarea
+                        value={tutorialForm.description}
+                        onChange={(e) => setTutorialForm(prev => ({...prev, description: e.target.value}))}
+                        placeholder="Describe what your tutorial covers..."
+                        rows={4}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Target Audience</label>
+                      <Select 
+                        value={tutorialForm.targetAudience} 
+                        onValueChange={(value) => setTutorialForm(prev => ({...prev, targetAudience: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="beginners">Beginners</SelectItem>
+                          <SelectItem value="students">Students</SelectItem>
+                          <SelectItem value="professionals">Professionals</SelectItem>
+                          <SelectItem value="entrepreneurs">Entrepreneurs</SelectItem>
+                          <SelectItem value="hobbyists">Hobbyists</SelectItem>
+                          <SelectItem value="all">All Levels</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Language</label>
+                      <Select 
+                        value={tutorialForm.language} 
+                        onValueChange={(value) => setTutorialForm(prev => ({...prev, language: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="english">English</SelectItem>
+                          <SelectItem value="spanish">Spanish</SelectItem>
+                          <SelectItem value="french">French</SelectItem>
+                          <SelectItem value="german">German</SelectItem>
+                          <SelectItem value="italian">Italian</SelectItem>
+                          <SelectItem value="portuguese">Portuguese</SelectItem>
+                          <SelectItem value="chinese">Chinese</SelectItem>
+                          <SelectItem value="japanese">Japanese</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tutorial Thumbnail */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Tutorial Thumbnail</label>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-black transition-colors">
+                    <Image className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h4 className="text-lg font-medium text-black mb-2">Upload Thumbnail</h4>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Choose an eye-catching image to represent your tutorial (1280x720 recommended)
+                    </p>
+                    <Button 
+                      variant="outline"
+                      className="border-gray-300 hover:border-black"
+                      onClick={() => {
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.accept = 'image/*';
+                        input.onchange = (e) => {
+                          const file = (e.target as HTMLInputElement).files?.[0];
+                          if (file) {
+                            setTutorialForm(prev => ({...prev, thumbnail: file}));
+                          }
+                        };
+                        input.click();
+                      }}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      Choose Image
+                    </Button>
+                    {tutorialForm.thumbnail && (
+                      <div className="mt-3 text-sm text-green-600">
+                        ✓ {tutorialForm.thumbnail.name} selected
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tags */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Tags</label>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add tags (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !tutorialForm.tags.includes(value)) {
+                            setTutorialForm(prev => ({
+                              ...prev, 
+                              tags: [...prev.tags, value]
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      {tutorialForm.tags.map((tag, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                          {tag}
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-4 w-4 p-0 ml-1"
+                            onClick={() => {
+                              setTutorialForm(prev => ({
+                                ...prev,
+                                tags: prev.tags.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Content & Structure */}
+            {createTutorialStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Tutorial Content & Structure</h3>
+                
+                {/* Learning Objectives */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Learning Objectives</label>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add learning objective (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !tutorialForm.objectives.includes(value)) {
+                            setTutorialForm(prev => ({
+                              ...prev, 
+                              objectives: [...prev.objectives, value]
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="space-y-2">
+                      {tutorialForm.objectives.map((objective, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <Target className="h-4 w-4 text-gray-400" />
+                          <span className="flex-1 text-sm text-black">{objective}</span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              setTutorialForm(prev => ({
+                                ...prev,
+                                objectives: prev.objectives.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Prerequisites */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Prerequisites</label>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add prerequisite (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !tutorialForm.prerequisites.includes(value)) {
+                            setTutorialForm(prev => ({
+                              ...prev, 
+                              prerequisites: [...prev.prerequisites, value]
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      {tutorialForm.prerequisites.map((prereq, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                          {prereq}
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-4 w-4 p-0 ml-1"
+                            onClick={() => {
+                              setTutorialForm(prev => ({
+                                ...prev,
+                                prerequisites: prev.prerequisites.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Materials Needed */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Materials & Equipment Needed</label>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add material/equipment (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !tutorialForm.materials.includes(value)) {
+                            setTutorialForm(prev => ({
+                              ...prev, 
+                              materials: [...prev.materials, value]
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="space-y-2">
+                      {tutorialForm.materials.map((material, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <Package className="h-4 w-4 text-gray-400" />
+                          <span className="flex-1 text-sm text-black">{material}</span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              setTutorialForm(prev => ({
+                                ...prev,
+                                materials: prev.materials.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Tutorial Outline */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Tutorial Outline</label>
+                  <div className="space-y-4">
+                    {tutorialForm.outline.map((step, index) => (
+                      <div key={index} className="border border-gray-200 rounded-lg p-4">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-medium">
+                            {step.step}
+                          </div>
+                          <Input
+                            value={step.title}
+                            onChange={(e) => {
+                              const newOutline = [...tutorialForm.outline];
+                              newOutline[index].title = e.target.value;
+                              setTutorialForm(prev => ({...prev, outline: newOutline}));
+                            }}
+                            placeholder="Step title"
+                            className="flex-1 border-gray-300"
+                          />
+                          <Select 
+                            value={step.duration.toString()} 
+                            onValueChange={(value) => {
+                              const newOutline = [...tutorialForm.outline];
+                              newOutline[index].duration = parseInt(value);
+                              setTutorialForm(prev => ({...prev, outline: newOutline}));
+                            }}
+                          >
+                            <SelectTrigger className="w-24 border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="1">1min</SelectItem>
+                              <SelectItem value="2">2min</SelectItem>
+                              <SelectItem value="3">3min</SelectItem>
+                              <SelectItem value="5">5min</SelectItem>
+                              <SelectItem value="10">10min</SelectItem>
+                              <SelectItem value="15">15min</SelectItem>
+                              <SelectItem value="20">20min</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          {tutorialForm.outline.length > 1 && (
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              className="h-8 w-8 p-0 text-gray-500 hover:text-red-600"
+                              onClick={() => {
+                                const newOutline = tutorialForm.outline.filter((_, i) => i !== index);
+                                // Renumber steps
+                                newOutline.forEach((step, i) => {
+                                  step.step = i + 1;
+                                });
+                                setTutorialForm(prev => ({...prev, outline: newOutline}));
+                              }}
+                            >
+                              ×
+                            </Button>
+                          )}
+                        </div>
+                        <Textarea
+                          value={step.description}
+                          onChange={(e) => {
+                            const newOutline = [...tutorialForm.outline];
+                            newOutline[index].description = e.target.value;
+                            setTutorialForm(prev => ({...prev, outline: newOutline}));
+                          }}
+                          placeholder="Describe what you'll cover in this step..."
+                          className="border-gray-300"
+                          rows={2}
+                        />
+                      </div>
+                    ))}
+                    
+                    <Button 
+                      variant="outline" 
+                      className="w-full border-gray-300 hover:border-black"
+                      onClick={() => {
+                        setTutorialForm(prev => ({
+                          ...prev,
+                          outline: [...prev.outline, {
+                            step: prev.outline.length + 1,
+                            title: '',
+                            description: '',
+                            duration: 5
+                          }]
+                        }));
+                      }}
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Step
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Video Files */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Video Content</label>
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-black transition-colors">
+                    <Video className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h4 className="text-lg font-medium text-black mb-2">Upload Video Files</h4>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Upload your tutorial videos. Supports MP4, MOV, AVI formats up to 2GB each.
+                    </p>
+                    <Button 
+                      variant="outline"
+                      className="border-gray-300 hover:border-black"
+                      onClick={() => {
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.multiple = true;
+                        input.accept = 'video/*';
+                        input.onchange = (e) => {
+                          const files = Array.from((e.target as HTMLInputElement).files || []);
+                          setTutorialForm(prev => ({
+                            ...prev,
+                            videoFiles: [...prev.videoFiles, ...files]
+                          }));
+                        };
+                        input.click();
+                      }}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      Choose Videos
+                    </Button>
+                    {tutorialForm.videoFiles.length > 0 && (
+                      <div className="mt-4 space-y-2">
+                        {tutorialForm.videoFiles.map((file, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                            <span className="text-sm text-black">{file.name}</span>
+                            <span className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(1)} MB</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Pricing & Settings */}
+            {createTutorialStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Pricing & Tutorial Settings</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Pricing Options</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Pricing Type</label>
+                      <Select 
+                        value={tutorialForm.pricing.type} 
+                        onValueChange={(value) => setTutorialForm(prev => ({
+                          ...prev, 
+                          pricing: { ...prev.pricing, type: value }
+                        }))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="free">Free</SelectItem>
+                          <SelectItem value="paid">Paid</SelectItem>
+                          <SelectItem value="subscription">Subscription Only</SelectItem>
+                          <SelectItem value="premium">Premium Content</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    {tutorialForm.pricing.type === 'paid' && (
+                      <>
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">Price Amount</label>
+                          <div className="flex gap-2">
+                            <Select 
+                              value={tutorialForm.pricing.currency} 
+                              onValueChange={(value) => setTutorialForm(prev => ({
+                                ...prev, 
+                                pricing: { ...prev.pricing, currency: value }
+                              }))}
+                            >
+                              <SelectTrigger className="w-20 border-gray-300">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="USD">USD</SelectItem>
+                                <SelectItem value="EUR">EUR</SelectItem>
+                                <SelectItem value="GBP">GBP</SelectItem>
+                                <SelectItem value="CAD">CAD</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <Input
+                              type="number"
+                              value={tutorialForm.pricing.amount}
+                              onChange={(e) => setTutorialForm(prev => ({
+                                ...prev, 
+                                pricing: { ...prev.pricing, amount: parseFloat(e.target.value) || 0 }
+                              }))}
+                              placeholder="0.00"
+                              className="flex-1 border-gray-300"
+                            />
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Visibility</label>
+                      <Select 
+                        value={tutorialForm.settings.visibility} 
+                        onValueChange={(value) => setTutorialForm(prev => ({
+                          ...prev, 
+                          settings: { ...prev.settings, visibility: value }
+                        }))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="public">Public</SelectItem>
+                          <SelectItem value="unlisted">Unlisted</SelectItem>
+                          <SelectItem value="private">Private</SelectItem>
+                          <SelectItem value="members-only">Members Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Publish Date</label>
+                      <Input
+                        type="datetime-local"
+                        value={tutorialForm.settings.publishDate}
+                        onChange={(e) => setTutorialForm(prev => ({
+                          ...prev, 
+                          settings: { ...prev.settings, publishDate: e.target.value }
+                        }))}
+                        className="border-gray-300"
+                      />
+                      <div className="text-xs text-gray-500 mt-1">
+                        Leave empty to publish immediately
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Interaction Settings</h4>
+                    
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Allow Comments</span>
+                        <input
+                          type="checkbox"
+                          checked={tutorialForm.settings.allowComments}
+                          onChange={(e) => setTutorialForm(prev => ({
+                            ...prev,
+                            settings: { ...prev.settings, allowComments: e.target.checked }
+                          }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Allow Ratings</span>
+                        <input
+                          type="checkbox"
+                          checked={tutorialForm.settings.allowRatings}
+                          onChange={(e) => setTutorialForm(prev => ({
+                            ...prev,
+                            settings: { ...prev.settings, allowRatings: e.target.checked }
+                          }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h5 className="font-medium text-black mb-2">Tutorial Analytics</h5>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <div>• Track viewer engagement and completion rates</div>
+                        <div>• Monitor comments and feedback</div>
+                        <div>• Analyze revenue and performance metrics</div>
+                        <div>• Export detailed analytics reports</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Additional Resources */}
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Additional Resources</label>
+                  <div className="space-y-3">
+                    <div className="flex gap-2">
+                      <Input
+                        placeholder="Resource name"
+                        className="flex-1 border-gray-300"
+                        id="resource-name"
+                      />
+                      <Select>
+                        <SelectTrigger className="w-32 border-gray-300">
+                          <SelectValue placeholder="Type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="pdf">PDF</SelectItem>
+                          <SelectItem value="link">Link</SelectItem>
+                          <SelectItem value="template">Template</SelectItem>
+                          <SelectItem value="guide">Guide</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Input
+                        placeholder="URL"
+                        className="flex-1 border-gray-300"
+                        id="resource-url"
+                      />
+                      <Button 
+                        variant="outline" 
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => {
+                          const name = (document.getElementById('resource-name') as HTMLInputElement)?.value;
+                          const url = (document.getElementById('resource-url') as HTMLInputElement)?.value;
+                          const type = 'pdf'; // Get from select
+                          
+                          if (name && url) {
+                            setTutorialForm(prev => ({
+                              ...prev,
+                              resources: [...prev.resources, { name, type, url }]
+                            }));
+                            (document.getElementById('resource-name') as HTMLInputElement).value = '';
+                            (document.getElementById('resource-url') as HTMLInputElement).value = '';
+                          }
+                        }}
+                      >
+                        Add
+                      </Button>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      {tutorialForm.resources.map((resource, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <FileText className="h-4 w-4 text-gray-400" />
+                          <span className="flex-1 text-sm text-black">{resource.name}</span>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                            {resource.type}
+                          </Badge>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              setTutorialForm(prev => ({
+                                ...prev,
+                                resources: prev.resources.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Review & Publish */}
+            {createTutorialStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Review & Publish Tutorial</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Tutorial Information</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Title:</span>
+                          <span className="font-medium text-black">{tutorialForm.title}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Category:</span>
+                          <span className="font-medium text-black capitalize">{tutorialForm.category.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Difficulty:</span>
+                          <span className="font-medium text-black capitalize">{tutorialForm.difficulty}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Duration:</span>
+                          <span className="font-medium text-black">{tutorialForm.duration} minutes</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Language:</span>
+                          <span className="font-medium text-black capitalize">{tutorialForm.language}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Content Overview</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Steps:</span>
+                          <span className="font-medium text-black">{tutorialForm.outline.length} steps</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Objectives:</span>
+                          <span className="font-medium text-black">{tutorialForm.objectives.length} defined</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Materials:</span>
+                          <span className="font-medium text-black">{tutorialForm.materials.length} listed</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Video Files:</span>
+                          <span className="font-medium text-black">{tutorialForm.videoFiles.length} uploaded</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Resources:</span>
+                          <span className="font-medium text-black">{tutorialForm.resources.length} attached</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Publishing Settings</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Pricing:</span>
+                          <span className="font-medium text-black capitalize">
+                            {tutorialForm.pricing.type}
+                            {tutorialForm.pricing.type === 'paid' && ` - ${tutorialForm.pricing.currency} ${tutorialForm.pricing.amount}`}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Visibility:</span>
+                          <span className="font-medium text-black capitalize">{tutorialForm.settings.visibility.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Comments:</span>
+                          <span className={`font-medium ${tutorialForm.settings.allowComments ? 'text-green-600' : 'text-red-600'}`}>
+                            {tutorialForm.settings.allowComments ? 'Enabled' : 'Disabled'}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Ratings:</span>
+                          <span className={`font-medium ${tutorialForm.settings.allowRatings ? 'text-green-600' : 'text-red-600'}`}>
+                            {tutorialForm.settings.allowRatings ? 'Enabled' : 'Disabled'}
+                          </span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Publish Date:</span>
+                          <span className="font-medium text-black">
+                            {tutorialForm.settings.publishDate ? 
+                              new Date(tutorialForm.settings.publishDate).toLocaleDateString() : 
+                              'Immediately'
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Tutorial Preview</h4>
+                      <div className="space-y-3">
+                        <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
+                          <div className="text-center">
+                            <Video className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                            <span className="text-sm text-gray-500">Video Preview</span>
+                          </div>
+                        </div>
+                        <div className="text-center">
+                          <div className="font-medium text-black text-sm">{tutorialForm.title}</div>
+                          <div className="text-xs text-gray-600">{tutorialForm.duration} min • {tutorialForm.difficulty}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {tutorialForm.description && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Tutorial Description</h4>
+                    <p className="text-sm text-gray-700 leading-relaxed">{tutorialForm.description}</p>
+                  </div>
+                )}
+
+                {tutorialForm.objectives.length > 0 && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Learning Objectives</h4>
+                    <div className="space-y-1">
+                      {tutorialForm.objectives.map((objective, index) => (
+                        <div key={index} className="flex items-center gap-2 text-sm text-gray-700">
+                          <Target className="h-3 w-3 text-gray-400" />
+                          {objective}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tutorialForm.outline.length > 0 && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Tutorial Outline</h4>
+                    <div className="space-y-2">
+                      {tutorialForm.outline.map((step, index) => (
+                        <div key={index} className="flex items-start gap-3 text-sm">
+                          <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs font-medium flex-shrink-0 mt-0.5">
+                            {step.step}
+                          </div>
+                          <div className="flex-1">
+                            <div className="font-medium text-black">{step.title}</div>
+                            <div className="text-gray-600">{step.description}</div>
+                            <div className="text-xs text-gray-500 mt-1">{step.duration} minutes</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tutorialForm.tags.length > 0 && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Tags</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {tutorialForm.tags.map((tag, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {createTutorialStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setCreateTutorialStep(createTutorialStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {createTutorialStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to publish</div>
+                    <div className="text-xl font-bold text-black">{tutorialForm.title || 'Untitled Tutorial'}</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (createTutorialStep < 4) {
+                      setCreateTutorialStep(createTutorialStep + 1);
+                    } else {
+                      // Publish the tutorial
+                      toast({
+                        title: "Tutorial Published!",
+                        description: `${tutorialForm.title} has been successfully published and is now available to students.`,
+                      });
+                      setIsCreateTutorialModalOpen(false);
+                      setCreateTutorialStep(1);
+                      // Reset form
+                      setTutorialForm({
+                        title: '',
+                        description: '',
+                        category: 'photography',
+                        difficulty: 'beginner',
+                        duration: 15,
+                        language: 'english',
+                        materials: [],
+                        objectives: [],
+                        outline: [
+                          { step: 1, title: '', description: '', duration: 5 }
+                        ],
+                        thumbnail: null,
+                        videoFiles: [],
+                        resources: [],
+                        prerequisites: [],
+                        targetAudience: 'beginners',
+                        tags: [],
+                        pricing: {
+                          type: 'free',
+                          amount: 0,
+                          currency: 'USD'
+                        },
+                        settings: {
+                          allowComments: true,
+                          allowRatings: true,
+                          publishDate: '',
+                          visibility: 'public'
+                        }
+                      });
+                    }
+                  }}
+                  disabled={createTutorialStep === 1 && !tutorialForm.title}
+                >
+                  {createTutorialStep === 4 ? (
+                    <>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Publish Tutorial
+                    </>
+                  ) : (
+                    'Next'
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Tutorial Details Modal */}
+      <Dialog open={isTutorialDetailsModalOpen} onOpenChange={setIsTutorialDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Info className="h-6 w-6" />
+              Tutorial Details
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTutorialForDetails && (
+            <div className="space-y-6">
+              {/* Tutorial Overview */}
+              <div className="bg-gray-50 rounded-lg p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-semibold text-black">{selectedTutorialForDetails.title}</h3>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <Badge className={`${
+                        selectedTutorialForDetails.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                      }`}>
+                        {selectedTutorialForDetails.status}
+                      </Badge>
+                      <Badge variant="outline" className="border-gray-300 text-gray-600">Photography</Badge>
+                      <Badge variant="outline" className="border-gray-300 text-gray-600">Beginner</Badge>
+                    </div>
+                    
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-1">
+                        <Eye className="h-4 w-4 text-gray-400" />
+                        <span className="text-sm text-gray-700">{selectedTutorialForDetails.views.toLocaleString()} views</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <BarChart3 className="h-4 w-4 text-gray-400" />
+                        <span className="text-sm text-gray-700">{selectedTutorialForDetails.engagement} engagement</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Clock className="h-4 w-4 text-gray-400" />
+                        <span className="text-sm text-gray-700">25 minutes</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
+                      <div className="text-center">
+                        <Video className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                        <span className="text-sm text-gray-500">Tutorial Preview</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Analytics Data */}
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Performance Metrics</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Completion Rate</span>
+                      <span className="font-medium text-black">74%</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Average Rating</span>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                        <span className="font-medium text-black">4.7</span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Comments</span>
+                      <span className="font-medium text-black">47</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Shares</span>
+                      <span className="font-medium text-black">23</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Revenue Data</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Total Revenue</span>
+                      <span className="font-medium text-black">Free</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Students</span>
+                      <span className="font-medium text-black">342</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Certificates</span>
+                      <span className="font-medium text-black">89</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Referrals</span>
+                      <span className="font-medium text-black">15</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Student Feedback</h4>
+                  <div className="space-y-3">
+                    <div className="text-sm">
+                      <div className="flex justify-between mb-1">
+                        <span className="text-gray-600">5 stars</span>
+                        <span className="text-black">78%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1">
+                        <div className="bg-green-500 h-1 rounded-full" style={{width: '78%'}}></div>
+                      </div>
+                    </div>
+                    <div className="text-sm">
+                      <div className="flex justify-between mb-1">
+                        <span className="text-gray-600">4 stars</span>
+                        <span className="text-black">16%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1">
+                        <div className="bg-blue-500 h-1 rounded-full" style={{width: '16%'}}></div>
+                      </div>
+                    </div>
+                    <div className="text-sm">
+                      <div className="flex justify-between mb-1">
+                        <span className="text-gray-600">3 stars</span>
+                        <span className="text-black">4%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-1">
+                        <div className="bg-yellow-500 h-1 rounded-full" style={{width: '4%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Recent Comments */}
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <h4 className="font-semibold text-black mb-4">Recent Comments</h4>
+                <div className="space-y-4">
+                  {[
+                    { name: "Sarah Chen", comment: "Amazing tutorial! The lighting tips really helped improve my photography.", rating: 5, time: "2 days ago" },
+                    { name: "Marcus Johnson", comment: "Clear explanations and great examples. Looking forward to more content!", rating: 5, time: "1 week ago" },
+                    { name: "Elena Rodriguez", comment: "Perfect for beginners. The step-by-step approach made it easy to follow.", rating: 4, time: "2 weeks ago" }
+                  ].map((comment, index) => (
+                    <div key={index} className="border-b border-gray-100 pb-3 last:border-b-0">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                            <User className="h-4 w-4 text-gray-500" />
+                          </div>
+                          <span className="font-medium text-black text-sm">{comment.name}</span>
+                          <div className="flex items-center gap-1">
+                            {[...Array(comment.rating)].map((_, i) => (
+                              <Star key={i} className="h-3 w-3 text-yellow-500 fill-current" />
+                            ))}
+                          </div>
+                        </div>
+                        <span className="text-xs text-gray-500">{comment.time}</span>
+                      </div>
+                      <p className="text-sm text-gray-700">{comment.comment}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setIsTutorialDetailsModalOpen(false)}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  Close
+                </Button>
+
+                <div className="flex gap-3">
+                  <Button variant="outline" className="border-gray-300 hover:border-black">
+                    <Edit className="h-4 w-4 mr-2" />
+                    Edit Tutorial
+                  </Button>
+                  <Button variant="outline" className="border-gray-300 hover:border-black">
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    View Analytics
+                  </Button>
+                  <Button className="bg-black text-white hover:bg-gray-800">
+                    <Share className="h-4 w-4 mr-2" />
+                    Share Tutorial
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
