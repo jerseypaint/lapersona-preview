@@ -184,12 +184,14 @@ export default function TalentHub() {
   const [isMessagingModalOpen, setIsMessagingModalOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
+  const [isTalentDetailsModalOpen, setIsTalentDetailsModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
   const [selectedTalentForMessaging, setSelectedTalentForMessaging] = useState<TalentProfile | null>(null);
   const [selectedTalentForQuote, setSelectedTalentForQuote] = useState<TalentProfile | null>(null);
   const [selectedNotificationForDetails, setSelectedNotificationForDetails] = useState<Notification | null>(null);
+  const [selectedTalentForDetails, setSelectedTalentForDetails] = useState<TalentProfile | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
   const [quoteStep, setQuoteStep] = useState(1);
@@ -551,6 +553,11 @@ export default function TalentHub() {
     setIsNotificationDetailsModalOpen(true);
     // Mark as read when viewing details
     handleMarkAsRead(notification.id);
+  };
+
+  const handleViewTalentDetails = (talent: TalentProfile) => {
+    setSelectedTalentForDetails(talent);
+    setIsTalentDetailsModalOpen(true);
   };
 
   const calculateBookingCost = () => {
@@ -2128,6 +2135,14 @@ export default function TalentHub() {
                         <MessageCircle className="h-4 w-4 mr-2" />
                         Send Message
                       </Button>
+                      <Button 
+                        variant="outline" 
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => handleViewTalentDetails(selectedTalentForProfile)}
+                      >
+                        <Info className="h-4 w-4 mr-2" />
+                        Details
+                      </Button>
                       <Button variant="outline" className="border-gray-300 hover:border-black">
                         <Heart className="h-4 w-4 mr-2" />
                         Follow
@@ -3540,6 +3555,414 @@ export default function TalentHub() {
                       Take Action
                     </Button>
                   )}
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Talent Details Modal */}
+      <Dialog open={isTalentDetailsModalOpen} onOpenChange={setIsTalentDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <User className="h-6 w-6" />
+              Talent Professional Details
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTalentForDetails && (
+            <div className="space-y-6">
+              {/* Talent Overview Header */}
+              <div className="bg-gray-50 rounded-lg p-6">
+                <div className="flex items-start gap-6">
+                  <div className="relative">
+                    <img 
+                      src={selectedTalentForDetails.avatar} 
+                      alt={selectedTalentForDetails.name}
+                      className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg"
+                    />
+                    {selectedTalentForDetails.verified && (
+                      <div className="absolute -bottom-2 -right-2 bg-blue-500 rounded-full p-1">
+                        <Verified className="h-4 w-4 text-white" />
+                      </div>
+                    )}
+                  </div>
+                  
+                  <div className="flex-1">
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <h2 className="text-2xl font-bold text-black">{selectedTalentForDetails.name}</h2>
+                        <p className="text-lg text-gray-600 mb-2">{selectedTalentForDetails.specialty}</p>
+                        <div className="flex items-center gap-2 text-gray-600">
+                          <MapPin className="h-4 w-4" />
+                          <span>{selectedTalentForDetails.location}</span>
+                        </div>
+                      </div>
+                      <Badge className={`text-sm px-3 py-1 ${
+                        selectedTalentForDetails.availability === 'Available' ? 'bg-green-100 text-green-800' :
+                        selectedTalentForDetails.availability === 'Busy' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {selectedTalentForDetails.availability}
+                      </Badge>
+                    </div>
+
+                    {/* Performance Metrics */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="flex items-center justify-center gap-1 mb-1">
+                          <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                          <span className="font-bold text-black">{selectedTalentForDetails.rating}</span>
+                        </div>
+                        <p className="text-xs text-gray-600">Rating</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black">${selectedTalentForDetails.hourlyRate}</div>
+                        <p className="text-xs text-gray-600">Per Hour</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black">{selectedTalentForDetails.completedProjects}</div>
+                        <p className="text-xs text-gray-600">Projects</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black">{(selectedTalentForDetails.followers / 1000).toFixed(1)}K</div>
+                        <p className="text-xs text-gray-600">Followers</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Detailed Professional Information */}
+              <div className="grid md:grid-cols-2 gap-6">
+                {/* Professional Background */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Professional Background</h3>
+                  
+                  <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3 flex items-center gap-2">
+                      <Briefcase className="h-4 w-4" />
+                      Experience & Expertise
+                    </h4>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Years of Experience:</span>
+                        <span className="font-medium text-black">{Math.floor(selectedTalentForDetails.completedProjects / 10)}+ years</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Specialty Focus:</span>
+                        <span className="font-medium text-black">{selectedTalentForDetails.specialty}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Response Time:</span>
+                        <span className="font-medium text-green-600">Within 2 hours</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Languages:</span>
+                        <span className="font-medium text-black">English, Spanish</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3 flex items-center gap-2">
+                      <Award className="h-4 w-4" />
+                      Certifications & Awards
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm text-gray-700">Fashion Institute Certified Designer</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm text-gray-700">Top Rated Professional (2024)</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm text-gray-700">Sustainable Fashion Advocate</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm text-gray-700">International Design Excellence Award</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Skills and Services */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Skills & Services</h3>
+                  
+                  <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3 flex items-center gap-2">
+                      <Star className="h-4 w-4" />
+                      Core Skills
+                    </h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedTalentForDetails.skills.map((skill, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1 text-xs">
+                          {skill}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3 flex items-center gap-2">
+                      <Settings className="h-4 w-4" />
+                      Service Offerings
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Fashion Consultation</span>
+                        <span className="text-xs text-green-600 font-medium">Available</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Design & Development</span>
+                        <span className="text-xs text-green-600 font-medium">Available</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Portfolio Reviews</span>
+                        <span className="text-xs text-green-600 font-medium">Available</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Creative Workshops</span>
+                        <span className="text-xs text-blue-600 font-medium">By Request</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Portfolio & Work History */}
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-black mb-4 flex items-center gap-2">
+                  <Camera className="h-5 w-5" />
+                  Portfolio Highlights & Work History
+                </h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Recent Projects</h4>
+                    <div className="space-y-3">
+                      <div className="border border-gray-200 rounded-lg p-3">
+                        <div className="flex items-center justify-between mb-2">
+                          <h5 className="font-medium text-black">Luxury Brand Campaign</h5>
+                          <Badge variant="outline" className="text-xs border-green-200 text-green-700">
+                            Completed
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">
+                          Led creative direction for high-end fashion campaign featuring sustainable materials
+                        </p>
+                        <div className="flex items-center gap-2 text-xs text-gray-500">
+                          <Calendar className="h-3 w-3" />
+                          <span>Completed: Dec 2024</span>
+                        </div>
+                      </div>
+                      
+                      <div className="border border-gray-200 rounded-lg p-3">
+                        <div className="flex items-center justify-between mb-2">
+                          <h5 className="font-medium text-black">Emerging Designer Mentorship</h5>
+                          <Badge variant="outline" className="text-xs border-blue-200 text-blue-700">
+                            Ongoing
+                          </Badge>
+                        </div>
+                        <p className="text-sm text-gray-600 mb-2">
+                          Providing guidance and creative direction for up-and-coming fashion talent
+                        </p>
+                        <div className="flex items-center gap-2 text-xs text-gray-500">
+                          <Calendar className="h-3 w-3" />
+                          <span>Started: Nov 2024</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Career Highlights</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                        <div>
+                          <p className="text-sm font-medium text-black">Featured in Vogue Italia</p>
+                          <p className="text-xs text-gray-600">Recognition for innovative sustainable design approach</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                        <div>
+                          <p className="text-sm font-medium text-black">Paris Fashion Week Collaborator</p>
+                          <p className="text-xs text-gray-600">Worked with multiple designers during 2024 season</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                        <div>
+                          <p className="text-sm font-medium text-black">Industry Mentor & Speaker</p>
+                          <p className="text-xs text-gray-600">Regular speaker at fashion design conferences</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Working Style & Preferences */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h3 className="text-lg font-semibold text-black mb-3 flex items-center gap-2">
+                    <Clock className="h-5 w-5" />
+                    Working Style
+                  </h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Preferred Meeting Style:</span>
+                      <span className="font-medium text-black">Virtual & In-Person</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Working Hours:</span>
+                      <span className="font-medium text-black">9 AM - 6 PM EST</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Project Approach:</span>
+                      <span className="font-medium text-black">Collaborative</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Communication Style:</span>
+                      <span className="font-medium text-black">Regular Updates</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h3 className="text-lg font-semibold text-black mb-3 flex items-center gap-2">
+                    <DollarSign className="h-5 w-5" />
+                    Pricing & Availability
+                  </h3>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Hourly Rate:</span>
+                      <span className="font-medium text-black">${selectedTalentForDetails.hourlyRate}/hour</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Project Minimum:</span>
+                      <span className="font-medium text-black">${selectedTalentForDetails.hourlyRate * 2}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Rush Fee:</span>
+                      <span className="font-medium text-black">+50%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Booking Lead Time:</span>
+                      <span className="font-medium text-black">1-2 weeks</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Client Reviews Section */}
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-black mb-4 flex items-center gap-2">
+                  <MessageCircle className="h-5 w-5" />
+                  Client Reviews & Testimonials
+                </h3>
+                
+                <div className="space-y-4">
+                  <div className="border border-gray-100 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                          <User className="h-4 w-4 text-gray-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-black text-sm">Sarah Martinez</p>
+                          <p className="text-xs text-gray-500">Fashion Brand Owner</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star key={star} className="h-3 w-3 text-yellow-500 fill-current" />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                      "Exceptional creative vision and professional execution. {selectedTalentForDetails.name} transformed our brand identity beyond our expectations. Highly recommend!"
+                    </p>
+                  </div>
+
+                  <div className="border border-gray-100 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                          <User className="h-4 w-4 text-gray-600" />
+                        </div>
+                        <div>
+                          <p className="font-medium text-black text-sm">David Chen</p>
+                          <p className="text-xs text-gray-500">Creative Director</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star key={star} className="h-3 w-3 text-yellow-500 fill-current" />
+                        ))}
+                      </div>
+                    </div>
+                    <p className="text-sm text-gray-700 leading-relaxed">
+                      "Professional, reliable, and incredibly talented. The collaboration exceeded all expectations and delivered results that impressed our entire team."
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setIsTalentDetailsModalOpen(false)}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  Close Details
+                </Button>
+
+                <div className="flex gap-3">
+                  <Button 
+                    variant="outline"
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      setIsTalentDetailsModalOpen(false);
+                      handleSendMessage(selectedTalentForDetails);
+                    }}
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                  
+                  <Button 
+                    variant="outline"
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      setIsTalentDetailsModalOpen(false);
+                      handleRequestQuote(selectedTalentForDetails);
+                    }}
+                  >
+                    <FileText className="h-4 w-4 mr-2" />
+                    Request Quote
+                  </Button>
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setIsTalentDetailsModalOpen(false);
+                      handleBookSession(selectedTalentForDetails);
+                    }}
+                  >
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Book Session
+                  </Button>
                 </div>
               </div>
             </div>
