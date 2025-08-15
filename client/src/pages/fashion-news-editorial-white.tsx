@@ -143,6 +143,8 @@ export default function FashionNewsEditorial() {
   const [addStyleDetailsStep, setAddStyleDetailsStep] = useState(1);
   const [showLaunchPhotoEditorDetails, setShowLaunchPhotoEditorDetails] = useState(false);
   const [launchPhotoEditorDetailsStep, setLaunchPhotoEditorDetailsStep] = useState(1);
+  const [showAnalyticsStudioDetails, setShowAnalyticsStudioDetails] = useState(false);
+  const [analyticsStudioDetailsStep, setAnalyticsStudioDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -714,6 +716,12 @@ export default function FashionNewsEditorial() {
     setLaunchPhotoEditorDetailsStep(1);
   };
 
+  // Handler for Analytics Studio Details
+  const handleAnalyticsStudioDetails = () => {
+    setShowAnalyticsStudioDetails(true);
+    setAnalyticsStudioDetailsStep(1);
+  };
+
   const renderMainContent = () => {
     if (isWriting) {
       return (
@@ -1206,10 +1214,29 @@ export default function FashionNewsEditorial() {
                     </Button>
                   </div>
                   <div className="space-y-2">
-                    <Button size="sm" className="w-full bg-black text-white text-sm">
-                      <BarChart3 className="h-4 w-4 mr-2" />
-                      Analytics Studio
-                    </Button>
+                    <div className="flex gap-1">
+                      <Button 
+                        size="sm" 
+                        className="flex-1 bg-black text-white text-sm"
+                        onClick={() => {
+                          toast({
+                            title: "Analytics Studio Launched",
+                            description: "Opening comprehensive analytics dashboard...",
+                          });
+                        }}
+                      >
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        Analytics Studio
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={handleAnalyticsStudioDetails}
+                        className="border-black text-black bg-white text-xs px-2"
+                      >
+                        Details
+                      </Button>
+                    </div>
                     <Button
                       variant="outline"
                       size="sm"
@@ -8374,6 +8401,357 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowLaunchPhotoEditorDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Analytics Studio Details Modal */}
+    {showAnalyticsStudioDetails && (
+      <Dialog open={showAnalyticsStudioDetails} onOpenChange={setShowAnalyticsStudioDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <BarChart3 className="h-8 w-8 text-black" />
+              Analytics Studio Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered analytics platform with comprehensive data visualization, performance tracking, and intelligent insights for editorial content optimization
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyticsStudioDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyticsStudioDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyticsStudioDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyticsStudioDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                4
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {analyticsStudioDetailsStep === 1 && "Analytics Overview"}
+                {analyticsStudioDetailsStep === 2 && "Data Capabilities"}
+                {analyticsStudioDetailsStep === 3 && "Technical Infrastructure"}
+                {analyticsStudioDetailsStep === 4 && "AI Insights"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {analyticsStudioDetailsStep} of 4</div>
+            </div>
+          </div>
+
+          {/* Step 1: Analytics Overview */}
+          {analyticsStudioDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Analytics Studio Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered analytics platform providing comprehensive data visualization, 
+                  performance tracking, and intelligent insights with real-time monitoring 
+                  and sophisticated editorial content optimization for maximum engagement and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <BarChart3 className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">156,842</h4>
+                    <p className="text-gray-600 text-sm">Analytics Points Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">97.3%</h4>
+                    <p className="text-gray-600 text-sm">Data Accuracy Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.1s</h4>
+                    <p className="text-gray-600 text-sm">Analysis Speed</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Eye className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">73.2K</h4>
+                    <p className="text-gray-600 text-sm">Insights Generated</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyticsStudioDetailsStep(2)}
+                >
+                  View Data Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Data Capabilities */}
+          {analyticsStudioDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Data Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered data capabilities featuring intelligent visualization, 
+                  real-time performance tracking, comprehensive engagement analysis, and professional 
+                  insights generation with advanced pattern recognition and editorial optimization tools.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Analytics with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI analytics capabilities with 97.3% data accuracy and professional-grade insights.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">156K+ Analytics Points</Badge>
+                    <Badge className="bg-green-600 text-white">97.3% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <BarChart3 className="w-4 h-4 mr-2" />
+                    Start Analytics Studio
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyticsStudioDetailsStep(3)}
+                >
+                  View Technical Infrastructure
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {analyticsStudioDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Technical Infrastructure</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Enterprise-grade technical infrastructure powering advanced AI analytics with high-performance 
+                  data processing engines, scalable cloud architecture, and real-time visualization 
+                  with comprehensive security and reliability features for professional editorial analytics.
+                </p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <h4 className="text-black font-bold text-lg mb-3 flex items-center gap-2">
+                  <Info className="h-5 w-5 text-blue-600" />
+                  Analytics Architecture
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Data Processing</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Real-time data ingestion and processing</li>
+                      <li>• Advanced pattern recognition algorithms</li>
+                      <li>• Engagement metrics and trend analysis</li>
+                      <li>• Performance optimization and tracking</li>
+                      <li>• Editorial impact measurement system</li>
+                      <li>• Professional analytics validation and testing</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Quality Assurance</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Multi-source data validation system</li>
+                      <li>• Analytics expert review integration</li>
+                      <li>• Continuous learning and improvement</li>
+                      <li>• A/B testing for insights optimization</li>
+                      <li>• Quality metrics monitoring and enhancement</li>
+                      <li>• User feedback incorporation and analysis</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyticsStudioDetailsStep(4)}
+                >
+                  View AI Insights
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: AI Insights */}
+          {analyticsStudioDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Analytics Insights</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent analytics insights and actionable recommendations powered by advanced AI analysis to optimize 
+                  your editorial performance effectiveness, enhance content engagement, and maximize audience impact with 
+                  personalized analytics suggestions and professional guidance for seamless content optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <BarChart3 className="h-6 w-6 text-blue-600" />
+                      Smart Analytics Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent analytics optimization recommendations based on comprehensive engagement analysis, 
+                      performance assessment, and professional editorial analytics standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Engagement</Badge>
+                          <span className="text-black font-semibold text-sm">Performance Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 15 metrics to improve engagement score from 8.2 to 9.7.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Insights</Badge>
+                          <span className="text-black font-semibold text-sm">Analytics Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Generate 22 new insights to enhance editorial analytics and audience understanding.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Analytics Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced analytics performance optimization recommendations to enhance data effectiveness, 
+                      insights generation, and overall editorial analytics quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Data Accuracy Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ accuracy score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">91.8%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Insights Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for analytics</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.6/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Apply All Analytics Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Analytics with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI analytics capabilities with 97.3% data accuracy and professional-grade insights.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">156K+ Analytics Points</Badge>
+                    <Badge className="bg-green-600 text-white">97.3% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <BarChart3 className="w-4 h-4 mr-2" />
+                    Start Analytics Studio
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAnalyticsStudioDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
