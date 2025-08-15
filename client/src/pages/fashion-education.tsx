@@ -3009,43 +3009,43 @@ export default function FashionEducation() {
           {/* Settings Tab */}
           <TabsContent value="settings" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white">Learning Preferences</CardTitle>
+                  <CardTitle className="text-black">Learning Preferences</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Email Notifications</h4>
-                        <p className="text-gray-400 text-sm">Receive updates about new courses and achievements</p>
+                        <h4 className="text-black font-semibold">Email Notifications</h4>
+                        <p className="text-gray-600 text-sm">Receive updates about new courses and achievements</p>
                       </div>
                       <Switch defaultChecked />
                     </div>
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Study Reminders</h4>
-                        <p className="text-gray-400 text-sm">Daily reminders to maintain your learning streak</p>
+                        <h4 className="text-black font-semibold">Study Reminders</h4>
+                        <p className="text-gray-600 text-sm">Daily reminders to maintain your learning streak</p>
                       </div>
                       <Switch defaultChecked />
                     </div>
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Auto-play Next Lesson</h4>
-                        <p className="text-gray-400 text-sm">Automatically start the next lesson when one finishes</p>
+                        <h4 className="text-black font-semibold">Auto-play Next Lesson</h4>
+                        <p className="text-gray-600 text-sm">Automatically start the next lesson when one finishes</p>
                       </div>
                       <Switch />
                     </div>
 
                     <div className="space-y-3">
-                      <h4 className="text-white font-semibold">Preferred Learning Pace</h4>
+                      <h4 className="text-black font-semibold">Preferred Learning Pace</h4>
                       <Select defaultValue="moderate">
-                        <SelectTrigger className="bg-gray-800 border-gray-700">
+                        <SelectTrigger className="bg-white border-black">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-gray-700">
+                        <SelectContent className="bg-white border-black">
                           <SelectItem value="relaxed">Relaxed (2-3 hours/week)</SelectItem>
                           <SelectItem value="moderate">Moderate (4-6 hours/week)</SelectItem>
                           <SelectItem value="intensive">Intensive (7+ hours/week)</SelectItem>
@@ -3054,12 +3054,12 @@ export default function FashionEducation() {
                     </div>
 
                     <div className="space-y-3">
-                      <h4 className="text-white font-semibold">Video Quality</h4>
+                      <h4 className="text-black font-semibold">Video Quality</h4>
                       <Select defaultValue="auto">
-                        <SelectTrigger className="bg-gray-800 border-gray-700">
+                        <SelectTrigger className="bg-white border-black">
                           <SelectValue />
                         </SelectTrigger>
-                        <SelectContent className="bg-gray-800 border-gray-700">
+                        <SelectContent className="bg-white border-black">
                           <SelectItem value="auto">Auto (Recommended)</SelectItem>
                           <SelectItem value="720p">720p HD</SelectItem>
                           <SelectItem value="1080p">1080p Full HD</SelectItem>
@@ -3071,42 +3071,42 @@ export default function FashionEducation() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-gray-900/50 border-gray-800">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white">Account & Privacy</CardTitle>
+                  <CardTitle className="text-black">Account & Privacy</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Public Profile</h4>
-                        <p className="text-gray-400 text-sm">Make your learning progress visible to others</p>
+                        <h4 className="text-black font-semibold">Public Profile</h4>
+                        <p className="text-gray-600 text-sm">Make your learning progress visible to others</p>
                       </div>
                       <Switch />
                     </div>
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Show Achievements</h4>
-                        <p className="text-gray-400 text-sm">Display your badges and certifications publicly</p>
+                        <h4 className="text-black font-semibold">Show Achievements</h4>
+                        <p className="text-gray-600 text-sm">Display your badges and certifications publicly</p>
                       </div>
                       <Switch defaultChecked />
                     </div>
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <h4 className="text-white font-semibold">Data Analytics</h4>
-                        <p className="text-gray-400 text-sm">Help improve the platform with anonymous usage data</p>
+                        <h4 className="text-black font-semibold">Data Analytics</h4>
+                        <p className="text-gray-600 text-sm">Help improve the platform with anonymous usage data</p>
                       </div>
                       <Switch defaultChecked />
                     </div>
 
-                    <Separator className="border-gray-700" />
+                    <Separator className="border-black" />
 
                     <div className="space-y-3">
                       <Button 
                         variant="outline" 
-                        className="w-full border-gray-600"
+                        className="w-full border-black text-black hover:bg-black hover:text-white"
                         onClick={() => toast({
                           title: "Data Export Started",
                           description: "Your learning data export will be sent to your email within 24 hours.",
@@ -3117,7 +3117,7 @@ export default function FashionEducation() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full border-gray-600"
+                        className="w-full border-black text-black hover:bg-black hover:text-white"
                         onClick={() => toast({
                           title: "Progress Reset Confirmation",
                           description: "This action cannot be undone. Are you sure you want to reset all progress?",
@@ -3129,7 +3129,7 @@ export default function FashionEducation() {
                       </Button>
                       <Button 
                         variant="destructive" 
-                        className="w-full"
+                        className="w-full bg-red-600 hover:bg-red-700 border-red-600 text-white"
                         onClick={() => toast({
                           title: "Account Deletion Warning",
                           description: "Please contact support to delete your account. This action is irreversible.",
