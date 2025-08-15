@@ -83,6 +83,9 @@ export default function SocialFeed() {
   const [selectedPoll, setSelectedPoll] = useState<any>(null);
   const [virtualEventOpen, setVirtualEventOpen] = useState(false);
   const [collaborationOpen, setCollaborationOpen] = useState(false);
+  const [liveStreamDetailsOpen, setLiveStreamDetailsOpen] = useState(false);
+  const [selectedLiveStream, setSelectedLiveStream] = useState<any>(null);
+  const [liveStreamDetailsStep, setLiveStreamDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -471,6 +474,12 @@ export default function SocialFeed() {
       description: "You're now connected to the live styling session.",
     });
     setLiveStreamOpen(false);
+  };
+
+  const handleLiveStreamDetails = (stream: any) => {
+    setSelectedLiveStream(stream);
+    setLiveStreamDetailsOpen(true);
+    setLiveStreamDetailsStep(1);
   };
 
   if (isLoading) {
@@ -869,7 +878,12 @@ export default function SocialFeed() {
                               <p className="text-xs opacity-90">{stream.viewers.toLocaleString()} viewers</p>
                             </div>
                             <div className="absolute bottom-2 right-2">
-                              <Button size="sm" variant="secondary" className="text-black">
+                              <Button 
+                                size="sm" 
+                                variant="secondary" 
+                                className="text-black"
+                                onClick={() => handleLiveStreamDetails(stream)}
+                              >
                                 <Play className="h-3 w-3 mr-1" />
                                 {stream.isLive ? 'Join' : 'Watch'}
                               </Button>
@@ -1357,6 +1371,690 @@ export default function SocialFeed() {
               </Tabs>
             </DialogContent>
           </Dialog>
+
+          {/* Live Stream Details Modal */}
+          {liveStreamDetailsOpen && selectedLiveStream && (
+            <Dialog open={liveStreamDetailsOpen} onOpenChange={setLiveStreamDetailsOpen}>
+              <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                    <Radio className="h-8 w-8 text-red-600" />
+                    Live Stream Experience Hub
+                  </DialogTitle>
+                  <div className="text-gray-600 text-lg">
+                    Comprehensive live streaming platform featuring advanced stream analytics, interactive participation tools, 
+                    AI-powered style insights, and real-time community engagement for immersive fashion experiences
+                  </div>
+                </DialogHeader>
+
+                {/* Step Navigation */}
+                <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center space-x-4">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      liveStreamDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      1
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      liveStreamDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      2
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      liveStreamDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      3
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      liveStreamDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      4
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-black font-semibold">
+                      {liveStreamDetailsStep === 1 && "Stream Overview"}
+                      {liveStreamDetailsStep === 2 && "Interactive Features"}
+                      {liveStreamDetailsStep === 3 && "Style Analytics"}
+                      {liveStreamDetailsStep === 4 && "Community Engagement"}
+                    </div>
+                    <div className="text-gray-600 text-sm">Step {liveStreamDetailsStep} of 4</div>
+                  </div>
+                </div>
+
+                {/* Step 1: Stream Overview */}
+                {liveStreamDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Live Stream Experience Overview</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Immersive live fashion streaming platform featuring real-time style analysis, expert commentary, 
+                        interactive participation tools, and AI-powered insights for comprehensive fashion learning and engagement 
+                        with industry professionals and style enthusiasts worldwide.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Radio className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">
+                            {selectedLiveStream.isLive ? 'LIVE NOW' : 'REPLAY'}
+                          </h4>
+                          <p className="text-gray-600 text-sm">Stream Status</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Users className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">{selectedLiveStream.viewers.toLocaleString()}</h4>
+                          <p className="text-gray-600 text-sm">Active Viewers</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Clock className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">{selectedLiveStream.duration || '45m'}</h4>
+                          <p className="text-gray-600 text-sm">Duration</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Star className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">4.9/5</h4>
+                          <p className="text-gray-600 text-sm">Rating</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Monitor className="h-6 w-6 text-purple-600" />
+                            Stream Information
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Creator</h5>
+                                <p className="text-gray-600 text-xs">Style Expert</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-purple-600 font-bold text-sm">{selectedLiveStream.creator}</div>
+                                <Badge className="bg-purple-100 border border-purple-600 text-purple-700 text-xs">Verified</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Title</h5>
+                                <p className="text-gray-600 text-xs">Stream topic</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-blue-600 font-bold text-sm">{selectedLiveStream.title}</div>
+                                <Badge className="bg-blue-100 border border-blue-600 text-blue-700 text-xs">Live Session</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Quality</h5>
+                                <p className="text-gray-600 text-xs">Video resolution</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-green-600 font-bold text-sm">4K Ultra HD</div>
+                                <Badge className="bg-green-100 border border-green-600 text-green-700 text-xs">Premium</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Handshake className="h-6 w-6 text-orange-600" />
+                            Stream Features
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Interactive Chat</h5>
+                                <p className="text-gray-600 text-xs">Real-time messaging</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-orange-600 font-bold text-sm">Enabled</div>
+                                <Badge className="bg-orange-100 border border-orange-600 text-orange-700 text-xs">Active</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Style Q&A</h5>
+                                <p className="text-gray-600 text-xs">Expert guidance</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-teal-600 font-bold text-sm">Available</div>
+                                <Badge className="bg-teal-100 border border-teal-600 text-teal-700 text-xs">Expert</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Shopping Integration</h5>
+                                <p className="text-gray-600 text-xs">Direct purchase</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-indigo-600 font-bold text-sm">Live Shopping</div>
+                                <Badge className="bg-indigo-100 border border-indigo-600 text-indigo-700 text-xs">Shop</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <Radio className="w-5 h-5 mr-2" />
+                        Stream Tags & Categories
+                      </h4>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedLiveStream.tags && selectedLiveStream.tags.map((tag, index) => (
+                          <Badge key={index} className="bg-black text-white">{tag}</Badge>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end">
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setLiveStreamDetailsStep(2)}
+                      >
+                        Interactive Features
+                        <Play className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Interactive Features */}
+                {liveStreamDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Interactive Features & Tools</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced interactive platform featuring real-time chat engagement, live Q&A sessions, 
+                        instant shopping integration, style voting polls, and collaborative styling tools for 
+                        immersive participation in live fashion experiences and expert-led style sessions.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <MessageCircle className="h-6 w-6 text-blue-600" />
+                            Live Chat & Engagement
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Real-time messaging with style experts, instant feedback, community discussions, 
+                            and collaborative styling experiences with fashion enthusiasts worldwide.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Real-time Chat</Badge>
+                                <span className="text-black font-semibold text-sm">1.2K Messages</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Active community discussion with 847 participants sharing style insights and questions.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-blue-600 text-white text-xs">Join Chat</Button>
+                                <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">View History</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-green-100 text-green-700 text-xs">Expert Q&A</Badge>
+                                <span className="text-black font-semibold text-sm">Live Now</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Direct access to style experts for personalized advice and professional guidance.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-green-600 text-white text-xs">Ask Question</Button>
+                                <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Queue Status</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <ShoppingBag className="h-6 w-6 text-purple-600" />
+                            Live Shopping Experience
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Instant purchase capabilities with exclusive stream discounts, limited-time offers, 
+                            and curated fashion collections featured during live styling sessions.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">Featured Items</Badge>
+                                <span className="text-black font-semibold text-sm">12 Products</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Exclusive access to featured fashion items with live stream special pricing.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-purple-600 text-white text-xs">Shop Collection</Button>
+                                <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">View Offers</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-red-100 text-red-700 text-xs">Limited Time</Badge>
+                                <span className="text-black font-semibold text-sm">30% Off</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Exclusive live stream discount available for the next 15 minutes only.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-red-600 text-white text-xs">Claim Discount</Button>
+                                <Button size="sm" variant="outline" className="border-red-300 text-red-700 text-xs">Timer: 14:32</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+                      <h4 className="font-bold text-yellow-800 mb-3 flex items-center">
+                        <Target className="w-5 h-5 mr-2" />
+                        Interactive Participation Tools
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Sparkles className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Style Polls</h5>
+                          <p className="text-yellow-700 text-sm">Vote on styling choices and outfit combinations</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">Participate</Button>
+                        </div>
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Heart className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Reaction System</h5>
+                          <p className="text-yellow-700 text-sm">Express reactions and style preferences</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">React Live</Button>
+                        </div>
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Users className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Community Challenges</h5>
+                          <p className="text-yellow-700 text-sm">Join styling challenges and competitions</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">Join Challenge</Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setLiveStreamDetailsStep(1)}>
+                        <Play className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setLiveStreamDetailsStep(3)}
+                      >
+                        Style Analytics
+                        <TrendingUp className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Style Analytics */}
+                {liveStreamDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Style Analytics</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced fashion analytics platform featuring real-time style assessment, trend analysis, 
+                        color harmony evaluation, and AI-powered style recommendations with comprehensive data insights 
+                        for personalized fashion intelligence and style optimization during live streaming experiences.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <TrendingUp className="h-6 w-6 text-green-600" />
+                            Real-time Style Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            AI-powered analysis of featured styles with real-time trend scoring, color analysis, 
+                            and style compatibility assessment for informed fashion decisions.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Trend Score</h5>
+                                <p className="text-gray-600 text-xs">Current style relevance</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-green-600 font-bold text-sm">94.7/100</div>
+                                <Badge className="bg-green-100 text-green-700 text-xs">Trending</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Color Harmony</h5>
+                                <p className="text-gray-600 text-xs">Palette compatibility</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-blue-600 font-bold text-sm">92.3%</div>
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Excellent</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Style Confidence</h5>
+                                <p className="text-gray-600 text-xs">AI assessment score</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-purple-600 font-bold text-sm">96.8%</div>
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">High Confidence</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Eye className="h-6 w-6 text-orange-600" />
+                            Visual Style Insights
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Comprehensive visual analysis with detailed breakdowns of style elements, 
+                            proportions, textures, and overall aesthetic impact for educational insights.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Silhouette Analysis</h5>
+                                <p className="text-gray-600 text-xs">Shape and proportion</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-orange-600 font-bold text-sm">Structured</div>
+                                <Badge className="bg-orange-100 text-orange-700 text-xs">Balanced</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Texture Harmony</h5>
+                                <p className="text-gray-600 text-xs">Material compatibility</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-teal-600 font-bold text-sm">89.4%</div>
+                                <Badge className="bg-teal-100 text-teal-700 text-xs">Sophisticated</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Overall Impact</h5>
+                                <p className="text-gray-600 text-xs">Style effectiveness</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-indigo-600 font-bold text-sm">Exceptional</div>
+                                <Badge className="bg-indigo-100 text-indigo-700 text-xs">Premium</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <Bot className="w-5 h-5 mr-2" />
+                        AI Style Recommendations
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Style Enhancement Tips:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-yellow-600" />
+                              <span className="text-gray-600 text-sm">Add metallic accessories for evening sophistication</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-yellow-600" />
+                              <span className="text-gray-600 text-sm">Consider layering for texture contrast</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-yellow-600" />
+                              <span className="text-gray-600 text-sm">Statement footwear would elevate the look</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Styling Alternatives:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Try with oversized blazer for power dressing</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Experiment with bold color blocking</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <TrendingUp className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Mix textures for visual interest</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setLiveStreamDetailsStep(2)}>
+                        <Play className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setLiveStreamDetailsStep(4)}
+                      >
+                        Community Engagement
+                        <Users className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Community Engagement */}
+                {liveStreamDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Community Engagement Platform</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced community interaction platform featuring collaborative styling sessions, social networking tools, 
+                        expert mentorship opportunities, and comprehensive engagement analytics for building meaningful connections 
+                        and fostering fashion community growth through shared styling experiences and knowledge exchange.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Users className="h-6 w-6 text-blue-600" />
+                            Community Networking
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Connect with fashion enthusiasts, industry professionals, and style experts through collaborative 
+                            styling sessions, networking events, and mentorship opportunities.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Active Members</Badge>
+                                <span className="text-black font-semibold text-sm">2.4K Online</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Engage with a vibrant community of fashion professionals and style enthusiasts worldwide.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-blue-600 text-white text-xs">Connect</Button>
+                                <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Browse Profiles</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-green-100 text-green-700 text-xs">Mentorship</Badge>
+                                <span className="text-black font-semibold text-sm">Expert Guidance</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Access one-on-one mentorship from industry professionals and certified style consultants.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-green-600 text-white text-xs">Find Mentor</Button>
+                                <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Schedule Session</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Handshake className="h-6 w-6 text-purple-600" />
+                            Collaborative Features
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Participate in collaborative styling projects, group challenges, and community-driven 
+                            fashion initiatives with real-time collaboration tools and shared experiences.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">Group Projects</Badge>
+                                <span className="text-black font-semibold text-sm">8 Active</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Join collaborative styling projects and contribute to community fashion initiatives.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-purple-600 text-white text-xs">Join Project</Button>
+                                <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Create New</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-orange-100 text-orange-700 text-xs">Challenges</Badge>
+                                <span className="text-black font-semibold text-sm">Weekly Events</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Participate in styling challenges, competitions, and themed fashion events.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-orange-600 text-white text-xs">Join Challenge</Button>
+                                <Button size="sm" variant="outline" className="border-orange-300 text-orange-700 text-xs">View Leaderboard</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-black text-white rounded-lg p-6">
+                      <h4 className="font-bold text-white mb-3 flex items-center">
+                        <Radio className="w-5 h-5 mr-2 text-red-400" />
+                        Ready to Join the Live Stream?
+                      </h4>
+                      <p className="text-gray-300 mb-4">
+                        Experience immersive live fashion streaming with {selectedLiveStream.creator}. Connect with {selectedLiveStream.viewers.toLocaleString()} viewers, 
+                        participate in real-time style discussions, and access exclusive shopping opportunities during this {selectedLiveStream.isLive ? 'live' : 'recorded'} session.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge className="bg-red-600 text-white">
+                            {selectedLiveStream.isLive ? 'LIVE NOW' : 'REPLAY AVAILABLE'}
+                          </Badge>
+                          <Badge className="bg-blue-600 text-white">{selectedLiveStream.viewers.toLocaleString()} Viewers</Badge>
+                          <Badge className="bg-green-600 text-white">4K Quality</Badge>
+                        </div>
+                        <Button 
+                          className="bg-white text-black hover:bg-gray-100"
+                          onClick={() => {
+                            setLiveStreamDetailsOpen(false);
+                            joinLiveStream(selectedLiveStream.id);
+                          }}
+                        >
+                          <Play className="w-4 h-4 mr-2" />
+                          {selectedLiveStream.isLive ? 'Join Live Stream' : 'Watch Replay'}
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setLiveStreamDetailsStep(3)}>
+                        <Play className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => {
+                          setLiveStreamDetailsOpen(false);
+                          toast({
+                            title: "Stream Details Reviewed",
+                            description: `Comprehensive live stream analysis completed for ${selectedLiveStream.title}.`,
+                          });
+                        }}
+                      >
+                        <Eye className="w-4 h-4 mr-2" />
+                        Complete Review
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
 
         </div>
       </div>
