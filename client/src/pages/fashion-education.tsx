@@ -214,6 +214,8 @@ export default function FashionEducation() {
   const [dataExportDetailsStep, setDataExportDetailsStep] = useState(1);
   const [showProgressResetDetails, setShowProgressResetDetails] = useState(false);
   const [progressResetDetailsStep, setProgressResetDetailsStep] = useState(1);
+  const [showAccountDeletionDetails, setShowAccountDeletionDetails] = useState(false);
+  const [accountDeletionDetailsStep, setAccountDeletionDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -963,6 +965,11 @@ export default function FashionEducation() {
   const handleProgressResetDetails = () => {
     setProgressResetDetailsStep(1);
     setShowProgressResetDetails(true);
+  };
+
+  const handleAccountDeletionDetails = () => {
+    setAccountDeletionDetailsStep(1);
+    setShowAccountDeletionDetails(true);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -3137,14 +3144,10 @@ export default function FashionEducation() {
                       <Button 
                         variant="destructive" 
                         className="w-full bg-red-600 hover:bg-red-700 border-red-600 text-white"
-                        onClick={() => toast({
-                          title: "Account Deletion Warning",
-                          description: "Please contact support to delete your account. This action is irreversible.",
-                          variant: "destructive"
-                        })}
+                        onClick={handleAccountDeletionDetails}
                       >
                         <AlertTriangle className="h-4 w-4 mr-2" />
-                        Delete Account
+                        Details
                       </Button>
                     </div>
                   </div>
@@ -6272,6 +6275,418 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Cancel Reset
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Account Deletion Details Modal */}
+      {showAccountDeletionDetails && (
+        <Dialog open={showAccountDeletionDetails} onOpenChange={setShowAccountDeletionDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <AlertTriangle className="h-8 w-8 text-red-600" />
+                Account Deletion Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced account deletion platform with comprehensive data impact analysis, deletion analytics, and intelligent account management for secure data handling
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  accountDeletionDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  accountDeletionDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  accountDeletionDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {accountDeletionDetailsStep === 1 && "Deletion Overview"}
+                  {accountDeletionDetailsStep === 2 && "Data Impact Analysis"}
+                  {accountDeletionDetailsStep === 3 && "AI Account Management"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {accountDeletionDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Deletion Overview */}
+            {accountDeletionDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Account Deletion Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced account deletion platform providing comprehensive data impact analysis, 
+                    intelligent deletion capabilities, and secure account management with comprehensive 
+                    data protection and sophisticated deletion intelligence for complete account data management.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <AlertTriangle className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">127</h4>
+                      <p className="text-gray-600 text-sm">Deletions Processed Daily</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Shield className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">100%</h4>
+                      <p className="text-gray-600 text-sm">GDPR Compliance</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">24hrs</h4>
+                      <p className="text-gray-600 text-sm">Processing Time</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Database className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">187MB</h4>
+                      <p className="text-gray-600 text-sm">Your Account Data</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+                  <h4 className="font-bold text-red-800 mb-3 flex items-center">
+                    <AlertTriangle className="w-5 h-5 mr-2" />
+                    Critical: Account Deletion Impact Assessment
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <h5 className="font-semibold text-red-700 mb-2">Data to be Permanently Deleted:</h5>
+                      <ul className="space-y-1 text-red-600">
+                        <li>• Complete learning history (342 hours)</li>
+                        <li>• 8 certificates and achievements</li>
+                        <li>• 24 completed courses</li>
+                        <li>• Payment and billing history</li>
+                        <li>• Profile and account settings</li>
+                        <li>• Social connections and messages</li>
+                        <li>• Subscription and premium features</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-red-700 mb-2">Legal Requirements:</h5>
+                      <ul className="space-y-1 text-orange-600">
+                        <li>• 24-hour processing period</li>
+                        <li>• GDPR Article 17 compliance</li>
+                        <li>• Irreversible deletion</li>
+                        <li>• Support ticket required</li>
+                        <li>• Identity verification needed</li>
+                        <li>• Final confirmation email</li>
+                        <li>• No data recovery possible</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setAccountDeletionDetailsStep(2)}
+                  >
+                    View Data Impact Analysis
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Data Impact Analysis */}
+            {accountDeletionDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Data Impact Analysis</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated data impact assessment featuring intelligent account analysis, 
+                    comprehensive deletion implications, secure data processing, and advanced 
+                    impact management system with real-time account tracking and sophisticated data impact intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-red-600" />
+                        Account Value Assessment
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Learning Investment</h5>
+                            <p className="text-gray-600 text-xs">$2,847 in courses & certifications</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-red-600 font-bold text-sm">Will Lose</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">High Value</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Professional Network</h5>
+                            <p className="text-gray-600 text-xs">247 connections & collaborations</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-red-600 font-bold text-sm">Will Lose</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">Critical</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Career Progress</h5>
+                            <p className="text-gray-600 text-xs">2 years of skill development</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-red-600 font-bold text-sm">Will Lose</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">Irreversible</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Clock className="h-6 w-6 text-blue-600" />
+                        Deletion Process Timeline
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Support Verification</h5>
+                            <p className="text-gray-600 text-xs">Identity confirmation required</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">1-2 hrs</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Manual</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Data Processing</h5>
+                            <p className="text-gray-600 text-xs">Complete account removal</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">24 hours</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Automated</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Final Confirmation</h5>
+                            <p className="text-gray-600 text-xs">Deletion complete email</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">48 hours</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Notification</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setAccountDeletionDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setAccountDeletionDetailsStep(3)}
+                  >
+                    View AI Account Management
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Account Management */}
+            {accountDeletionDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Account Management</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent account management recommendations and actionable insights powered by advanced AI analysis to optimize 
+                    your deletion decision, assess account value, and provide professional guidance with 
+                    personalized account insights and comprehensive data protection for informed account decisions.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Brain className="h-6 w-6 text-purple-600" />
+                        Smart Account Alternatives
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent account alternatives based on comprehensive usage analysis, 
+                        learning patterns, and professional educational account management standards.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-yellow-100 text-yellow-700 text-xs">Alternative</Badge>
+                            <span className="text-black font-semibold text-sm">Account Suspension</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Temporarily deactivate account while preserving all data and progress for future reactivation.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-yellow-600 text-white text-xs">Suspend Account</Button>
+                            <Button size="sm" variant="outline" className="border-yellow-300 text-yellow-700 text-xs">Learn More</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Privacy</Badge>
+                            <span className="text-black font-semibold text-sm">Data Minimization</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Remove personal information while keeping learning progress and certificates anonymous.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-blue-600 text-white text-xs">Minimize Data</Button>
+                            <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Shield className="h-6 w-6 text-green-600" />
+                        Deletion Safety Analysis
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced deletion safety assessment with comprehensive data protection analysis, 
+                        risk evaluation, and legal compliance metrics.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Legal Compliance</h5>
+                            <p className="text-gray-600 text-xs">GDPR Article 17 adherence</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">100%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Compliant</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Recovery Possibility</h5>
+                            <p className="text-gray-600 text-xs">Data restoration potential</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">0%</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">Irreversible</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Process Security</h5>
+                            <p className="text-gray-600 text-xs">Deletion security score</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">100%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Secure</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-red-600 text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <AlertTriangle className="w-4 h-4 mr-2 text-yellow-400" />
+                    Final Warning: Permanent Account Deletion
+                  </h4>
+                  <p className="text-gray-200 mb-4">
+                    This action will permanently delete your entire account including $2,847 in learning investments, 247 professional connections, and 2 years of career progress. This cannot be undone.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-red-800 text-white">Irreversible</Badge>
+                      <Badge className="bg-yellow-600 text-white">Support Required</Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-red-600 hover:bg-gray-100 font-semibold"
+                      onClick={() => {
+                        toast({
+                          title: "Support Contact Required",
+                          description: "Please contact our support team to proceed with account deletion. This ensures proper verification and compliance.",
+                          variant: "destructive"
+                        });
+                      }}
+                    >
+                      <AlertTriangle className="w-4 h-4 mr-2" />
+                      Contact Support
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setAccountDeletionDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowAccountDeletionDetails(false);
+                      toast({
+                        title: "Account Deletion Cancelled",
+                        description: "Your account and all data remain safe and intact. Consider alternatives like account suspension.",
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Cancel Deletion
                   </Button>
                 </div>
               </div>
