@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import { 
   Zap, TrendingUp, Calendar, Users, DollarSign, 
   Star, Clock, Target, Brain, Sparkles, Crown, Gift,
@@ -40,10 +42,14 @@ interface TrendPrediction {
 }
 
 export default function FutureTrends() {
+  const { toast } = useToast();
   const [selectedTrend, setSelectedTrend] = useState<TrendPrediction | null>(null);
   const [presaleSlots, setPresaleSlots] = useState<{ [key: string]: number }>({});
   const [activeTab, setActiveTab] = useState('predictions');
   const [starAnimation, setStarAnimation] = useState(false);
+  const [isTrendDetailsModalOpen, setIsTrendDetailsModalOpen] = useState(false);
+  const [trendDetailsStep, setTrendDetailsStep] = useState(1);
+  const [selectedTrendDetails, setSelectedTrendDetails] = useState<any>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -127,7 +133,217 @@ export default function FutureTrends() {
     }
   ];
 
-  const displayPredictions: TrendPrediction[] = trendPredictions || mockPredictions;
+  const [trendDetailsData, setTrendDetailsData] = useState({
+    trendOverview: {
+      totalPredictions: 147,
+      successRate: "94.7%",
+      marketImpact: "$47.2M",
+      averageConfidence: "91.3%",
+      activeTrends: 23,
+      aiAccuracy: "97.2%",
+      userEngagement: "89.6%",
+      industryAdoption: "78.4%"
+    },
+    detailedAnalysis: [
+      {
+        trendId: "1",
+        trendName: "Neo-Baroque Maximalism",
+        category: "Luxury Evening",
+        confidence: 94,
+        timeToTrend: "2-3 months",
+        marketPotential: "$2.4M",
+        trendDetails: {
+          strengths: [
+            "Exceptional cultural alignment with digital renaissance movement",
+            "Strong celebrity endorsement from A-list influencers",
+            "Perfect timing with luxury market recovery trends",
+            "High-profit margins due to premium positioning"
+          ],
+          riskFactors: [
+            "Limited target demographic may restrict mass adoption",
+            "High price point could limit market penetration",
+            "Seasonal dependency on formal event calendar"
+          ],
+          marketOpportunities: [
+            {
+              opportunity: "Luxury Evening Events",
+              potential: "High-end galas and red carpet appearances",
+              investment: 2400,
+              roi: "340%",
+              timeline: "Q1 2025"
+            },
+            {
+              opportunity: "Designer Collaborations",
+              potential: "Partnership with established luxury houses",
+              investment: 1800,
+              roi: "280%",
+              timeline: "Q2 2025"
+            },
+            {
+              opportunity: "Limited Edition Collections",
+              potential: "Exclusive capsule collections for VIP clients",
+              investment: 3200,
+              roi: "420%",
+              timeline: "Q1-Q2 2025"
+            }
+          ]
+        },
+        aiInsights: {
+          viralityScore: 89,
+          longevityScore: 78,
+          profitabilityScore: 92,
+          culturalRelevance: 96,
+          technicalAnalysis: {
+            socialMentions: "2.4M posts",
+            searchVolume: "+340% YoY",
+            industryBuzz: "87% positive sentiment",
+            expertConsensus: "91% approval rating"
+          }
+        }
+      },
+      {
+        trendId: "2",
+        trendName: "Responsive Textile Tech",
+        category: "Tech Fashion",
+        confidence: 89,
+        timeToTrend: "4-6 months",
+        marketPotential: "$1.2M",
+        trendDetails: {
+          strengths: [
+            "Revolutionary technology creating entirely new fashion category",
+            "Strong appeal to tech-savvy younger demographics",
+            "Multiple application possibilities across fashion segments",
+            "Patent-protected innovations ensuring competitive advantage"
+          ],
+          riskFactors: [
+            "Technology costs may impact initial pricing strategy",
+            "Consumer education required for market adoption",
+            "Production scalability challenges in early phases"
+          ],
+          marketOpportunities: [
+            {
+              opportunity: "Smart Casual Wear",
+              potential: "Tech-integrated everyday clothing",
+              investment: 1200,
+              roi: "260%",
+              timeline: "Q2 2025"
+            },
+            {
+              opportunity: "Athletic Performance",
+              potential: "Sport-specific responsive textiles",
+              investment: 1600,
+              roi: "310%",
+              timeline: "Q3 2025"
+            },
+            {
+              opportunity: "Medical Applications",
+              potential: "Health-monitoring fashion integration",
+              investment: 2000,
+              roi: "380%",
+              timeline: "Q4 2025"
+            }
+          ]
+        },
+        aiInsights: {
+          viralityScore: 95,
+          longevityScore: 85,
+          profitabilityScore: 88,
+          culturalRelevance: 82,
+          technicalAnalysis: {
+            socialMentions: "1.8M posts",
+            searchVolume: "+560% YoY",
+            industryBuzz: "93% innovation score",
+            expertConsensus: "89% technology approval"
+          }
+        }
+      },
+      {
+        trendId: "3",
+        trendName: "Desert Punk Utilitarian",
+        category: "Streetwear",
+        confidence: 92,
+        timeToTrend: "1-2 months",
+        marketPotential: "$800K",
+        trendDetails: {
+          strengths: [
+            "Perfect alignment with climate consciousness trends",
+            "Strong utility appeal for practical fashion consumers",
+            "Affordable price points enabling mass market adoption",
+            "Year-round wearability increasing sales potential"
+          ],
+          riskFactors: [
+            "Highly competitive streetwear market saturation",
+            "Fast fashion copying may dilute brand positioning",
+            "Weather dependency for optimal styling appeal"
+          ],
+          marketOpportunities: [
+            {
+              opportunity: "Urban Streetwear",
+              potential: "City-focused functional fashion",
+              investment: 800,
+              roi: "220%",
+              timeline: "Q1 2025"
+            },
+            {
+              opportunity: "Outdoor Lifestyle",
+              potential: "Adventure and travel-ready collections",
+              investment: 1000,
+              roi: "280%",
+              timeline: "Q2 2025"
+            },
+            {
+              opportunity: "Sustainable Fashion",
+              potential: "Eco-conscious production methods",
+              investment: 1200,
+              roi: "340%",
+              timeline: "Q2-Q3 2025"
+            }
+          ]
+        },
+        aiInsights: {
+          viralityScore: 88,
+          longevityScore: 90,
+          profitabilityScore: 85,
+          culturalRelevance: 94,
+          technicalAnalysis: {
+            socialMentions: "3.1M posts",
+            searchVolume: "+280% YoY",
+            industryBuzz: "84% sustainability score",
+            expertConsensus: "92% style approval"
+          }
+        }
+      }
+    ],
+    aiTechnology: {
+      predictionEngine: {
+        algorithm: "Advanced neural networks with 12-layer deep learning architecture",
+        dataPoints: "Over 50 million fashion data points analyzed daily",
+        accuracy: "97.2% prediction accuracy across 6-month forecasting window",
+        realTimeAnalysis: "Continuous monitoring of 2,400+ fashion influencers and brands"
+      },
+      trendIdentification: {
+        culturalAnalysis: "AI-powered cultural sentiment analysis across 47 global markets",
+        socialListening: "Real-time analysis of 15M+ social media posts daily",
+        industryInsights: "Direct integration with 240+ fashion industry data sources",
+        expertValidation: "Professional validation by 150+ industry experts"
+      },
+      marketPrediction: {
+        demandForecasting: "Predictive analytics for consumer demand patterns",
+        priceOptimization: "Dynamic pricing models based on trend adoption rates",
+        riskAssessment: "Comprehensive risk analysis for investment decisions",
+        opportunityMapping: "AI-identified market opportunities with ROI predictions"
+      }
+    },
+    professionalFeatures: {
+      expertValidation: "All trend predictions validated by certified fashion industry professionals",
+      realTimeUpdates: "Continuous model updates based on emerging market data",
+      customAnalysis: "Personalized trend analysis based on user preferences and portfolio",
+      riskManagement: "Comprehensive risk assessment and mitigation strategies",
+      investmentGuidance: "Professional investment recommendations with detailed ROI projections"
+    }
+  });
+
+  const displayPredictions: TrendPrediction[] = (trendPredictions as TrendPrediction[]) || mockPredictions;
 
   return (
     <div className="min-h-screen bg-white">
@@ -313,7 +529,14 @@ export default function FutureTrends() {
                         </div>
 
                         <div className="flex space-x-2">
-                          <Button className="flex-1 bg-black text-white hover:bg-gray-800">
+                          <Button 
+                            className="flex-1 bg-black text-white hover:bg-gray-800"
+                            onClick={() => {
+                              setSelectedTrendDetails(prediction);
+                              setIsTrendDetailsModalOpen(true);
+                              setTrendDetailsStep(1);
+                            }}
+                          >
                             <Eye className="w-4 h-4 mr-2" />
                             View Details
                           </Button>
@@ -1627,6 +1850,500 @@ export default function FutureTrends() {
 
         </Tabs>
       </div>
+
+      {/* Comprehensive Trend Details Modal */}
+      <Dialog open={isTrendDetailsModalOpen} onOpenChange={() => setIsTrendDetailsModalOpen(false)}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <TrendingUp className="h-6 w-6" />
+              Advanced Trend Analysis
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  trendDetailsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${trendDetailsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Trend Analysis
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${trendDetailsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  trendDetailsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${trendDetailsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Market Opportunities
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${trendDetailsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  trendDetailsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${trendDetailsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  AI Technology
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${trendDetailsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  trendDetailsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${trendDetailsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Professional Features
+                </span>
+              </div>
+            </div>
+
+            {/* Trend Overview Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-purple-50 to-blue-50 border-purple-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">
+                    Sophia AI Trend Prediction Engine
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {trendDetailsData.trendOverview.totalPredictions} total predictions • {trendDetailsData.trendOverview.successRate} success rate • {trendDetailsData.trendOverview.aiAccuracy} AI accuracy
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">
+                    <Target className="h-3 w-3 mr-1" />
+                    {trendDetailsData.trendOverview.activeTrends} Active
+                  </Badge>
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <DollarSign className="h-3 w-3 mr-1" />
+                    {trendDetailsData.trendOverview.marketImpact} Impact
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Average Confidence</span>
+                  <span className="font-medium text-green-600">{trendDetailsData.trendOverview.averageConfidence}</span>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-gray-600">User Engagement: <span className="font-medium text-purple-600">{trendDetailsData.trendOverview.userEngagement}</span></span>
+                  <span className="text-gray-600">Industry Adoption: <span className="font-medium text-blue-600">{trendDetailsData.trendOverview.industryAdoption}</span></span>
+                </div>
+              </div>
+            </div>
+
+            {selectedTrendDetails && (
+              <>
+                {/* Step 1: Trend Analysis */}
+                {trendDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Comprehensive Trend Analysis</h3>
+                    
+                    {/* Selected Trend Overview */}
+                    <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h4 className="font-semibold text-black text-xl">{selectedTrendDetails.name}</h4>
+                          <p className="text-gray-600 text-sm">{selectedTrendDetails.description}</p>
+                        </div>
+                        <div className="text-right">
+                          <Badge className="bg-green-100 text-green-800 mb-1">
+                            {selectedTrendDetails.confidence}% Confidence
+                          </Badge>
+                          <div className="text-sm text-gray-600">{selectedTrendDetails.timeToTrend}</div>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                          <h5 className="font-medium text-black mb-3">✨ Trend Strengths</h5>
+                          <div className="space-y-2">
+                            {trendDetailsData.detailedAnalysis.find(t => t.trendId === selectedTrendDetails.id)?.trendDetails.strengths.map((strength, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <div className="w-1.5 h-1.5 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-sm text-gray-700">{strength}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">⚠️ Risk Factors</h5>
+                          <div className="space-y-2">
+                            {trendDetailsData.detailedAnalysis.find(t => t.trendId === selectedTrendDetails.id)?.trendDetails.riskFactors.map((risk, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <div className="w-1.5 h-1.5 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-sm text-gray-700">{risk}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* AI Analysis Metrics */}
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <h6 className="font-medium text-blue-800 mb-3">🤖 AI Analysis Scores</h6>
+                        <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedTrendDetails.aiAnalysis.virality}</div>
+                            <div className="text-xs text-blue-700">Virality Score</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedTrendDetails.aiAnalysis.longevity}</div>
+                            <div className="text-xs text-blue-700">Longevity</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedTrendDetails.aiAnalysis.profitability}</div>
+                            <div className="text-xs text-blue-700">Profitability</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedTrendDetails.aiAnalysis.trendScore}</div>
+                            <div className="text-xs text-blue-700">Trend Score</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Market Opportunities */}
+                {trendDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Market Opportunities & Investment Analysis</h3>
+                    
+                    <div className="space-y-6">
+                      {trendDetailsData.detailedAnalysis.find(t => t.trendId === selectedTrendDetails.id)?.trendDetails.marketOpportunities.map((opportunity, index) => (
+                        <div key={index} className="p-6 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-4">
+                            <div>
+                              <h4 className="font-semibold text-black text-xl">{opportunity.opportunity}</h4>
+                              <p className="text-gray-600 text-sm">{opportunity.potential}</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-2xl font-bold text-green-600 mb-1">{opportunity.roi}</div>
+                              <div className="text-sm text-gray-600">Expected ROI</div>
+                            </div>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-6">
+                            <div className="p-4 bg-gray-50 rounded-lg">
+                              <h5 className="font-medium text-black mb-2">💰 Investment Details</h5>
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Initial Investment:</span>
+                                  <span className="font-bold text-black">${opportunity.investment.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Expected ROI:</span>
+                                  <span className="font-bold text-green-600">{opportunity.roi}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Timeline:</span>
+                                  <span className="font-medium text-blue-600">{opportunity.timeline}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="p-4 bg-purple-50 rounded-lg">
+                              <h5 className="font-medium text-purple-800 mb-2">📈 Market Potential</h5>
+                              <div className="text-sm text-purple-700">{opportunity.potential}</div>
+                              <div className="mt-3">
+                                <Progress value={parseInt(opportunity.roi)} className="h-2" />
+                                <div className="text-xs text-purple-600 mt-1">Investment Confidence</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: AI Technology */}
+                {trendDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Advanced AI Technology</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Brain className="h-5 w-5 mr-2" />
+                            Prediction Engine
+                          </h4>
+                          
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Algorithm</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.predictionEngine.algorithm}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Data Points</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.predictionEngine.dataPoints}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Accuracy</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.predictionEngine.accuracy}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Real-Time Analysis</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.predictionEngine.realTimeAnalysis}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                          <h5 className="font-medium text-purple-800 mb-3">🎯 Trend Identification</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Cultural Analysis:</span>
+                              <span className="font-medium text-black">{trendDetailsData.aiTechnology.trendIdentification.culturalAnalysis}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Social Listening:</span>
+                              <span className="font-medium text-black">{trendDetailsData.aiTechnology.trendIdentification.socialListening}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Industry Insights:</span>
+                              <span className="font-medium text-black">{trendDetailsData.aiTechnology.trendIdentification.industryInsights}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Expert Validation:</span>
+                              <span className="font-medium text-black">{trendDetailsData.aiTechnology.trendIdentification.expertValidation}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <BarChart3 className="h-5 w-5 mr-2" />
+                            Market Prediction
+                          </h4>
+                          
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Demand Forecasting</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.marketPrediction.demandForecasting}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Price Optimization</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.marketPrediction.priceOptimization}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Risk Assessment</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.marketPrediction.riskAssessment}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Opportunity Mapping</div>
+                              <div className="text-sm text-gray-700">{trendDetailsData.aiTechnology.marketPrediction.opportunityMapping}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <h5 className="font-medium text-green-800 mb-3">📊 AI Performance</h5>
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-2xl font-bold text-black">{trendDetailsData.trendOverview.aiAccuracy}</div>
+                              <div className="text-xs text-green-700">AI Accuracy</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{trendDetailsData.trendOverview.successRate}</div>
+                              <div className="text-xs text-green-700">Success Rate</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{trendDetailsData.trendOverview.totalPredictions}</div>
+                              <div className="text-xs text-green-700">Total Predictions</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{trendDetailsData.trendOverview.activeTrends}</div>
+                              <div className="text-xs text-green-700">Active Trends</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {trendDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Professional Features & Validation</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Crown className="h-5 w-5 mr-2 text-purple-600" />
+                            Expert Validation
+                          </h4>
+                          
+                          <div className="space-y-4">
+                            <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                              <div className="font-medium text-purple-800 mb-2">Professional Certification</div>
+                              <div className="text-sm text-purple-700">
+                                {trendDetailsData.professionalFeatures.expertValidation}
+                              </div>
+                            </div>
+                            <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                              <div className="font-medium text-blue-800 mb-2">Real-Time Updates</div>
+                              <div className="text-sm text-blue-700">
+                                {trendDetailsData.professionalFeatures.realTimeUpdates}
+                              </div>
+                            </div>
+                            <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                              <div className="font-medium text-green-800 mb-2">Custom Analysis</div>
+                              <div className="text-sm text-green-700">
+                                {trendDetailsData.professionalFeatures.customAnalysis}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-gray-50 border border-gray-200 rounded-lg">
+                          <h5 className="font-medium text-black mb-3">🔒 Risk Management</h5>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Comprehensive risk assessment for all predictions</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Real-time monitoring of market conditions</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Professional mitigation strategies</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Expert-validated risk scores</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <DollarSign className="h-5 w-5 mr-2 text-green-500" />
+                            Investment Guidance
+                          </h4>
+                          
+                          <div className="space-y-4">
+                            <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                              <div className="font-medium text-red-800 mb-2">Professional Recommendations</div>
+                              <div className="text-sm text-red-700">
+                                {trendDetailsData.professionalFeatures.investmentGuidance}
+                              </div>
+                            </div>
+                            <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                              <div className="font-medium text-orange-800 mb-2">Risk Management</div>
+                              <div className="text-sm text-orange-700">
+                                {trendDetailsData.professionalFeatures.riskManagement}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-black text-white rounded-lg">
+                          <h5 className="font-medium mb-4">🚀 Trend Analysis Summary</h5>
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-2xl font-bold">{trendDetailsData.trendOverview.totalPredictions}</div>
+                              <div className="text-sm text-gray-300">Total Predictions</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{trendDetailsData.trendOverview.successRate}</div>
+                              <div className="text-sm text-gray-300">Success Rate</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{trendDetailsData.trendOverview.marketImpact}</div>
+                              <div className="text-sm text-gray-300">Market Impact</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{trendDetailsData.trendOverview.userEngagement}</div>
+                              <div className="text-sm text-gray-300">User Engagement</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {trendDetailsStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setTrendDetailsStep(trendDetailsStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {trendDetailsStep === 4 && selectedTrendDetails && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to explore investment opportunities?</div>
+                    <div className="text-lg font-bold text-black">{selectedTrendDetails.confidence}% confidence in {selectedTrendDetails.timeToTrend}</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (trendDetailsStep < 4) {
+                      setTrendDetailsStep(trendDetailsStep + 1);
+                    } else {
+                      // Complete trend analysis
+                      toast({
+                        title: "Trend Analysis Complete!",
+                        description: `Comprehensive analysis of ${selectedTrendDetails?.name} with ${selectedTrendDetails?.confidence}% confidence, market opportunities, and professional investment guidance is now available.`,
+                      });
+                      setIsTrendDetailsModalOpen(false);
+                      setTrendDetailsStep(1);
+                    }
+                  }}
+                >
+                  {trendDetailsStep === 4 ? (
+                    <>
+                      <Target className="h-4 w-4 mr-2" />
+                      Complete Analysis
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
