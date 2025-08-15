@@ -1044,9 +1044,22 @@ export default function SocialFeed() {
                         <Lightbulb className="h-4 w-4 mr-2" />
                         Style Inspiration
                       </Button>
-                      <Button variant="outline" className="w-full border-black text-black">
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-2 border-purple-500 text-purple-700 hover:bg-purple-50 font-semibold"
+                        onClick={() => handleShopLookDetails({
+                          totalValue: "$2,847",
+                          sustainabilityScore: 85,
+                          items: [
+                            { name: "Designer Blazer", price: "$890", brand: "Theory" },
+                            { name: "Premium Jeans", price: "$340", brand: "Frame" },
+                            { name: "Luxury Handbag", price: "$1,200", brand: "Saint Laurent" },
+                            { name: "Italian Loafers", price: "$417", brand: "Tod's" }
+                          ]
+                        })}
+                      >
                         <ShoppingBag className="h-4 w-4 mr-2" />
-                        Shop The Look
+                        🛍️ Shop The Look Details
                       </Button>
                     </CardContent>
                   </Card>
