@@ -625,6 +625,26 @@ export default function TalentHub() {
     portfolioLink: '',
     contactInfo: ''
   });
+  const [isJoinChallengeModalOpen, setIsJoinChallengeModalOpen] = useState(false);
+  const [selectedChallengeForJoin, setSelectedChallengeForJoin] = useState<Challenge | null>(null);
+  const [joinStep, setJoinStep] = useState(1);
+  const [joinData, setJoinData] = useState({
+    participantName: '',
+    email: '',
+    portfolio: '',
+    experience: '',
+    motivation: '',
+    designConcept: '',
+    timeline: '',
+    specialSkills: [] as string[],
+    previousWork: '',
+    teamSize: '1',
+    collaborators: '',
+    socialMedia: '',
+    agreeToTerms: false,
+    agreeToDeadlines: false,
+    allowMarketing: false
+  });
   const { toast } = useToast();
 
   const handleFollowCreator = (creatorId: string) => {
@@ -841,6 +861,74 @@ export default function TalentHub() {
 
   const removeSkill = (skillToRemove: string) => {
     updateCreateData('skills', createData.skills.filter(skill => skill !== skillToRemove));
+  };
+
+  const handleJoinChallenge = (challengeId: string) => {
+    const challenge = mockChallenges.find(c => c.id === challengeId);
+    if (challenge) {
+      setSelectedChallengeForJoin(challenge);
+      setIsJoinChallengeModalOpen(true);
+      setJoinStep(1);
+      // Reset join data
+      setJoinData({
+        participantName: '',
+        email: '',
+        portfolio: '',
+        experience: '',
+        motivation: '',
+        designConcept: '',
+        timeline: '',
+        specialSkills: [],
+        previousWork: '',
+        teamSize: '1',
+        collaborators: '',
+        socialMedia: '',
+        agreeToTerms: false,
+        agreeToDeadlines: false,
+        allowMarketing: false
+      });
+    }
+  };
+
+  const handleJoinNext = () => {
+    if (joinStep < 4) {
+      setJoinStep(joinStep + 1);
+    }
+  };
+
+  const handleJoinPrevious = () => {
+    if (joinStep > 1) {
+      setJoinStep(joinStep - 1);
+    }
+  };
+
+  const handleJoinSubmit = () => {
+    if (selectedChallengeForJoin) {
+      toast({
+        title: "Challenge Registration Successful!",
+        description: `You've successfully registered for "${selectedChallengeForJoin.title}". You'll receive updates and submission guidelines via email.`,
+      });
+      setIsJoinChallengeModalOpen(false);
+      setJoinStep(1);
+      setSelectedChallengeForJoin(null);
+    }
+  };
+
+  const updateJoinData = (field: string, value: string | string[] | boolean) => {
+    setJoinData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const addSpecialSkill = (skill: string) => {
+    if (skill.trim() && !joinData.specialSkills.includes(skill.trim())) {
+      updateJoinData('specialSkills', [...joinData.specialSkills, skill.trim()]);
+    }
+  };
+
+  const removeSpecialSkill = (skillToRemove: string) => {
+    updateJoinData('specialSkills', joinData.specialSkills.filter(skill => skill !== skillToRemove));
   };
 
   const filteredShowcases = mockShowcases.filter(showcase => {
@@ -3440,6 +3528,492 @@ export default function TalentHub() {
               )}
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Join Challenge Modal */}
+      <Dialog open={isJoinChallengeModalOpen} onOpenChange={setIsJoinChallengeModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Join Challenge: {selectedChallengeForJoin?.title}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedChallengeForJoin && (
+            <div className="space-y-6">
+              {/* Challenge Summary */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-yellow-600" />
+                      <span className="font-medium text-black">Prize: {selectedChallengeForJoin.prize}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-5 w-5 text-red-600" />
+                      <span className="text-sm text-gray-700">Deadline: {selectedChallengeForJoin.deadline}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-600" />
+                      <span className="text-sm text-gray-700">{selectedChallengeForJoin.participants.toLocaleString()} participants</span>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Building className="h-5 w-5 text-purple-600" />
+                      <span className="text-sm text-gray-700">Sponsor: {selectedChallengeForJoin.sponsor}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-600" />
+                      <span className="text-sm text-gray-700">Difficulty: {selectedChallengeForJoin.difficulty}</span>
+                    </div>
+                    <Badge className="bg-black text-white">
+                      {selectedChallengeForJoin.category}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-center space-x-2">
+                {[1, 2, 3, 4].map((step) => (
+                  <React.Fragment key={step}>
+                    <div className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${
+                      step <= joinStep 
+                        ? 'bg-black text-white border-black' 
+                        : 'bg-white text-gray-400 border-gray-300'
+                    }`}>
+                      {step < joinStep ? <Check className="h-4 w-4" /> : step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-8 h-0.5 ${
+                        step < joinStep ? 'bg-black' : 'bg-gray-300'
+                      }`} />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+
+              {/* Step Labels */}
+              <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                <div className={joinStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Personal Info
+                </div>
+                <div className={joinStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Experience & Skills
+                </div>
+                <div className={joinStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Challenge Concept
+                </div>
+                <div className={joinStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Final Review
+                </div>
+              </div>
+
+              {/* Step Content */}
+              <div className="min-h-[400px]">
+                {/* Step 1: Personal Information */}
+                {joinStep === 1 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Personal Information</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Full Name *
+                          </label>
+                          <Input 
+                            value={joinData.participantName}
+                            onChange={(e) => updateJoinData('participantName', e.target.value)}
+                            placeholder="Enter your full name"
+                            className="border-gray-300"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Email Address *
+                          </label>
+                          <Input 
+                            type="email"
+                            value={joinData.email}
+                            onChange={(e) => updateJoinData('email', e.target.value)}
+                            placeholder="Enter your email address"
+                            className="border-gray-300"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Portfolio/Website URL
+                          </label>
+                          <Input 
+                            value={joinData.portfolio}
+                            onChange={(e) => updateJoinData('portfolio', e.target.value)}
+                            placeholder="https://your-portfolio.com"
+                            className="border-gray-300"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Team Size
+                          </label>
+                          <Select value={joinData.teamSize} onValueChange={(value) => updateJoinData('teamSize', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="1">Solo (Individual)</SelectItem>
+                              <SelectItem value="2">Team of 2</SelectItem>
+                              <SelectItem value="3">Team of 3</SelectItem>
+                              <SelectItem value="4">Team of 4</SelectItem>
+                              <SelectItem value="5+">Team of 5+</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Social Media (Optional)
+                          </label>
+                          <Textarea 
+                            value={joinData.socialMedia}
+                            onChange={(e) => updateJoinData('socialMedia', e.target.value)}
+                            placeholder="Instagram, TikTok, LinkedIn profiles..."
+                            className="border-gray-300 h-20 resize-none"
+                          />
+                        </div>
+
+                        {joinData.teamSize !== '1' && (
+                          <div>
+                            <label className="block text-sm font-medium text-black mb-2">
+                              Team Members/Collaborators
+                            </label>
+                            <Textarea 
+                              value={joinData.collaborators}
+                              onChange={(e) => updateJoinData('collaborators', e.target.value)}
+                              placeholder="List your team members and their roles..."
+                              className="border-gray-300 h-24 resize-none"
+                            />
+                          </div>
+                        )}
+
+                        <div className="bg-blue-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">💡 Registration Tips</h4>
+                          <ul className="text-sm text-gray-700 space-y-1">
+                            <li>• Use your professional name for networking</li>
+                            <li>• Portfolio links help showcase your style</li>
+                            <li>• Team registration allows collaborative entries</li>
+                            <li>• Social media helps build your challenge presence</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Experience & Skills */}
+                {joinStep === 2 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Experience & Skills</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Fashion Experience Level *
+                          </label>
+                          <Select value={joinData.experience} onValueChange={(value) => updateJoinData('experience', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select experience level" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="beginner">Beginner (0-1 years)</SelectItem>
+                              <SelectItem value="intermediate">Intermediate (2-4 years)</SelectItem>
+                              <SelectItem value="advanced">Advanced (5-9 years)</SelectItem>
+                              <SelectItem value="expert">Expert (10+ years)</SelectItem>
+                              <SelectItem value="student">Fashion Student</SelectItem>
+                              <SelectItem value="hobbyist">Hobbyist/Enthusiast</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Previous Challenge/Competition Experience
+                          </label>
+                          <Textarea 
+                            value={joinData.previousWork}
+                            onChange={(e) => updateJoinData('previousWork', e.target.value)}
+                            placeholder="Describe any relevant competitions, exhibitions, or challenges you've participated in..."
+                            className="border-gray-300 h-24 resize-none"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Estimated Time Commitment
+                          </label>
+                          <Select value={joinData.timeline} onValueChange={(value) => updateJoinData('timeline', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select time commitment" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="part-time">Part-time (10-20 hrs/week)</SelectItem>
+                              <SelectItem value="half-time">Half-time (20-30 hrs/week)</SelectItem>
+                              <SelectItem value="full-time">Full-time (40+ hrs/week)</SelectItem>
+                              <SelectItem value="weekends">Weekends only</SelectItem>
+                              <SelectItem value="flexible">Flexible schedule</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Special Skills (Press Enter to add)
+                          </label>
+                          <Input 
+                            placeholder="Add your special skills..."
+                            className="border-gray-300"
+                            onKeyPress={(e) => {
+                              if (e.key === 'Enter') {
+                                e.preventDefault();
+                                const target = e.target as HTMLInputElement;
+                                addSpecialSkill(target.value);
+                                target.value = '';
+                              }
+                            }}
+                          />
+                          {joinData.specialSkills.length > 0 && (
+                            <div className="flex flex-wrap gap-2 mt-2">
+                              {joinData.specialSkills.map((skill, index) => (
+                                <Badge 
+                                  key={index} 
+                                  className="bg-black text-white"
+                                >
+                                  {skill}
+                                  <X 
+                                    className="h-3 w-3 ml-1 cursor-pointer hover:text-red-300" 
+                                    onClick={() => removeSpecialSkill(skill)}
+                                  />
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="bg-green-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">🎯 Skill Suggestions</h4>
+                          <div className="grid grid-cols-2 gap-1 text-sm text-gray-700">
+                            <div>• Pattern Making</div>
+                            <div>• 3D Design</div>
+                            <div>• Sustainable Materials</div>
+                            <div>• Digital Illustration</div>
+                            <div>• Fashion Photography</div>
+                            <div>• Textile Innovation</div>
+                            <div>• Trend Forecasting</div>
+                            <div>• Technical Drawing</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Challenge Concept */}
+                {joinStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Your Challenge Concept</h3>
+                    
+                    <div className="space-y-6">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Why do you want to join this challenge? *
+                        </label>
+                        <Textarea 
+                          value={joinData.motivation}
+                          onChange={(e) => updateJoinData('motivation', e.target.value)}
+                          placeholder="Share your motivation and what you hope to achieve..."
+                          className="border-gray-300 h-24 resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Initial Design Concept/Approach *
+                        </label>
+                        <Textarea 
+                          value={joinData.designConcept}
+                          onChange={(e) => updateJoinData('designConcept', e.target.value)}
+                          placeholder="Describe your initial approach or concept for this challenge..."
+                          className="border-gray-300 h-32 resize-none"
+                        />
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="bg-yellow-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">🏆 Challenge Requirements</h4>
+                          <div className="text-sm text-gray-700 space-y-1">
+                            <div>• Original design work only</div>
+                            <div>• Submit by {selectedChallengeForJoin.deadline}</div>
+                            <div>• Include design process documentation</div>
+                            <div>• Follow category guidelines</div>
+                            <div>• Professional presentation required</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-purple-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">💡 Success Tips</h4>
+                          <div className="text-sm text-gray-700 space-y-1">
+                            <div>• Research the sponsor's aesthetic</div>
+                            <div>• Show your unique perspective</div>
+                            <div>• Document your design process</div>
+                            <div>• Engage with community feedback</div>
+                            <div>• Submit early to avoid technical issues</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Final Review */}
+                {joinStep === 4 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Final Review & Agreement</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-3">📋 Registration Summary</h4>
+                          <div className="space-y-2 text-sm">
+                            <div><span className="text-gray-600">Name:</span> {joinData.participantName}</div>
+                            <div><span className="text-gray-600">Email:</span> {joinData.email}</div>
+                            <div><span className="text-gray-600">Experience:</span> {joinData.experience}</div>
+                            <div><span className="text-gray-600">Team Size:</span> {joinData.teamSize}</div>
+                            <div><span className="text-gray-600">Time Commitment:</span> {joinData.timeline}</div>
+                            <div><span className="text-gray-600">Skills:</span> {joinData.specialSkills.length} added</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-start space-x-2">
+                            <input 
+                              type="checkbox" 
+                              id="terms-check"
+                              checked={joinData.agreeToTerms}
+                              onChange={(e) => updateJoinData('agreeToTerms', e.target.checked)}
+                              className="rounded border-gray-300 mt-1"
+                            />
+                            <label htmlFor="terms-check" className="text-sm text-gray-700">
+                              I agree to the challenge terms and conditions, including intellectual property guidelines and submission requirements. *
+                            </label>
+                          </div>
+
+                          <div className="flex items-start space-x-2">
+                            <input 
+                              type="checkbox" 
+                              id="deadlines-check"
+                              checked={joinData.agreeToDeadlines}
+                              onChange={(e) => updateJoinData('agreeToDeadlines', e.target.checked)}
+                              className="rounded border-gray-300 mt-1"
+                            />
+                            <label htmlFor="deadlines-check" className="text-sm text-gray-700">
+                              I understand and commit to meeting all challenge deadlines and requirements. *
+                            </label>
+                          </div>
+
+                          <div className="flex items-start space-x-2">
+                            <input 
+                              type="checkbox" 
+                              id="marketing-check"
+                              checked={joinData.allowMarketing}
+                              onChange={(e) => updateJoinData('allowMarketing', e.target.checked)}
+                              className="rounded border-gray-300 mt-1"
+                            />
+                            <label htmlFor="marketing-check" className="text-sm text-gray-700">
+                              I allow my work to be featured in challenge marketing and promotional materials.
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="bg-green-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">🚀 What Happens Next?</h4>
+                          <div className="text-sm text-gray-700 space-y-1">
+                            <div>• Confirmation email sent immediately</div>
+                            <div>• Challenge briefing materials within 24hrs</div>
+                            <div>• Access to participant resources and community</div>
+                            <div>• Regular progress check-ins and support</div>
+                            <div>• Submission portal opens 2 weeks before deadline</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-orange-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">⚠️ Important Notes</h4>
+                          <div className="text-sm text-gray-700 space-y-1">
+                            <div>• Registration closes 48hrs before deadline</div>
+                            <div>• All submissions must be original work</div>
+                            <div>• Late submissions will not be accepted</div>
+                            <div>• Winners announced within 2 weeks of deadline</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Navigation Buttons */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={handleJoinPrevious}
+                  disabled={joinStep === 1}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+
+                <div className="text-sm text-gray-500">
+                  Step {joinStep} of 4
+                </div>
+
+                {joinStep < 4 ? (
+                  <Button 
+                    onClick={handleJoinNext}
+                    className="bg-black text-white hover:bg-gray-800"
+                    disabled={
+                      (joinStep === 1 && (!joinData.participantName || !joinData.email)) ||
+                      (joinStep === 2 && !joinData.experience) ||
+                      (joinStep === 3 && (!joinData.motivation || !joinData.designConcept))
+                    }
+                  >
+                    Continue
+                    <ChevronRight className="h-4 w-4 ml-2" />
+                  </Button>
+                ) : (
+                  <Button 
+                    onClick={handleJoinSubmit}
+                    className="bg-green-600 text-white hover:bg-green-700"
+                    disabled={!joinData.agreeToTerms || !joinData.agreeToDeadlines}
+                  >
+                    <Trophy className="h-4 w-4 mr-2" />
+                    Join Challenge
+                  </Button>
+                )}
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
