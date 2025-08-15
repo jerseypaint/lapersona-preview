@@ -2409,23 +2409,23 @@ export default function LuxuryMarketplace() {
             
             <div className="h-[75vh] overflow-y-auto">
               <Tabs defaultValue="personality-analysis" className="w-full">
-                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
-                  <TabsTrigger value="personality-analysis" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black p-1 m-4">
+                  <TabsTrigger value="personality-analysis" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Style DNA
                   </TabsTrigger>
-                  <TabsTrigger value="preference-mapping" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                  <TabsTrigger value="preference-mapping" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Preferences
                   </TabsTrigger>
-                  <TabsTrigger value="lifestyle-assessment" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                  <TabsTrigger value="lifestyle-assessment" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Lifestyle
                   </TabsTrigger>
-                  <TabsTrigger value="color-analysis" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                  <TabsTrigger value="color-analysis" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Color Profile
                   </TabsTrigger>
-                  <TabsTrigger value="body-confidence" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                  <TabsTrigger value="body-confidence" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Body Confidence
                   </TabsTrigger>
-                  <TabsTrigger value="results-recommendations" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
+                  <TabsTrigger value="results-recommendations" className="text-black data-[state=active]:bg-black data-[state=active]:text-white">
                     Results
                   </TabsTrigger>
                 </TabsList>
@@ -2436,13 +2436,13 @@ export default function LuxuryMarketplace() {
                     <Card className="border-2 border-black">
                       <CardContent className="p-6">
                         <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
-                          <FlaskConical className="w-5 h-5 mr-2 text-purple-500" />
+                          <FlaskConical className="w-5 h-5 mr-2 text-black" />
                           Style Personality Assessment
                         </h3>
                         
                         <div className="space-y-4">
-                          <div className="p-4 bg-purple-50 border border-purple-200 rounded">
-                            <h4 className="font-medium text-purple-800 mb-3">Core Style Archetype</h4>
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Core Style Archetype</h4>
                             <div className="space-y-3">
                               {[
                                 {
@@ -2470,21 +2470,21 @@ export default function LuxuryMarketplace() {
                                   traits: ['Graceful', 'Polished', 'Traditional']
                                 }
                               ].map((style, index) => (
-                                <div key={index} className="p-3 bg-white border border-purple-300 rounded">
+                                <div key={index} className="p-3 bg-gray-50 border-2 border-gray-300 rounded">
                                   <div className="flex items-center justify-between mb-2">
-                                    <h5 className="font-medium text-purple-800">{style.archetype}</h5>
-                                    <span className="text-purple-800 font-bold">{style.percentage}%</span>
+                                    <h5 className="font-medium text-black">{style.archetype}</h5>
+                                    <span className="text-black font-bold">{style.percentage}%</span>
                                   </div>
-                                  <p className="text-xs text-purple-700 mb-2">{style.description}</p>
-                                  <div className="w-full bg-purple-200 rounded-full h-2 mb-2">
+                                  <p className="text-xs text-gray-700 mb-2">{style.description}</p>
+                                  <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
                                     <div 
-                                      className="bg-purple-600 h-2 rounded-full" 
+                                      className="bg-black h-2 rounded-full" 
                                       style={{ width: `${style.percentage}%` }}
                                     ></div>
                                   </div>
                                   <div className="flex flex-wrap gap-1">
                                     {style.traits.map((trait, i) => (
-                                      <Badge key={i} className="bg-purple-100 text-purple-800 text-xs">{trait}</Badge>
+                                      <Badge key={i} className="bg-white border border-black text-black text-xs">{trait}</Badge>
                                     ))}
                                   </div>
                                 </div>
@@ -2492,8 +2492,8 @@ export default function LuxuryMarketplace() {
                             </div>
                           </div>
 
-                          <div className="p-3 bg-blue-50 border border-blue-200 rounded">
-                            <h4 className="font-medium text-blue-800 mb-2">Quiz Progress</h4>
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Quiz Progress</h4>
                             <div className="space-y-2">
                               {[
                                 { section: 'Style Preferences', completed: true, score: '8/8' },
@@ -2501,12 +2501,12 @@ export default function LuxuryMarketplace() {
                                 { section: 'Color Preferences', completed: false, score: '3/7' },
                                 { section: 'Body Shape Analysis', completed: false, score: '0/5' }
                               ].map((section, index) => (
-                                <div key={index} className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
-                                  <span className="text-blue-700 text-sm">{section.section}</span>
+                                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 border border-gray-300 rounded">
+                                  <span className="text-black text-sm">{section.section}</span>
                                   <div className="flex items-center space-x-2">
-                                    <span className="text-blue-800 font-medium text-sm">{section.score}</span>
+                                    <span className="text-black font-medium text-sm">{section.score}</span>
                                     <div className={`w-2 h-2 rounded-full ${
-                                      section.completed ? 'bg-green-500' : 'bg-gray-300'
+                                      section.completed ? 'bg-black' : 'bg-gray-300'
                                     }`} />
                                   </div>
                                 </div>
@@ -2520,7 +2520,7 @@ export default function LuxuryMarketplace() {
                     <Card className="border-2 border-black">
                       <CardContent className="p-6">
                         <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
-                          <Users className="w-5 h-5 mr-2 text-green-500" />
+                          <Users className="w-5 h-5 mr-2 text-black" />
                           Celebrity Style Matches
                         </h3>
                         
@@ -2551,26 +2551,26 @@ export default function LuxuryMarketplace() {
                               signature: 'Tailored pieces, rich fabrics, vintage inspired'
                             }
                           ].map((match, index) => (
-                            <div key={index} className="p-4 border border-green-200 rounded bg-green-50">
+                            <div key={index} className="p-4 border-2 border-black rounded bg-white">
                               <div className="flex items-center justify-between mb-3">
                                 <div className="flex items-center space-x-3">
                                   <div className="text-2xl">{match.image}</div>
                                   <div>
-                                    <h4 className="font-medium text-green-800">{match.celebrity}</h4>
-                                    <p className="text-sm text-green-600">{match.style}</p>
+                                    <h4 className="font-medium text-black">{match.celebrity}</h4>
+                                    <p className="text-sm text-gray-600">{match.style}</p>
                                   </div>
                                 </div>
-                                <Badge className="bg-green-100 text-green-800">{match.match} Match</Badge>
+                                <Badge className="bg-white border border-black text-black">{match.match} Match</Badge>
                               </div>
-                              <p className="text-xs text-green-700 mb-2">{match.description}</p>
-                              <p className="text-xs text-green-600 italic">{match.signature}</p>
+                              <p className="text-xs text-gray-700 mb-2">{match.description}</p>
+                              <p className="text-xs text-gray-600 italic">{match.signature}</p>
                               
                               <div className="flex space-x-2 mt-3">
-                                <Button size="sm" className="flex-1 bg-green-600 text-white text-xs">
+                                <Button size="sm" className="flex-1 bg-black text-white text-xs">
                                   <Eye className="w-3 h-3 mr-1" />
                                   View Style Guide
                                 </Button>
-                                <Button size="sm" variant="outline" className="border-green-500 text-green-600 text-xs">
+                                <Button size="sm" variant="outline" className="border-black text-black text-xs">
                                   <ShoppingBag className="w-3 h-3 mr-1" />
                                   Shop Look
                                 </Button>
@@ -2578,9 +2578,9 @@ export default function LuxuryMarketplace() {
                             </div>
                           ))}
 
-                          <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
-                            <h4 className="font-medium text-yellow-800 mb-2">Style Evolution Insights</h4>
-                            <ul className="text-sm text-yellow-700 space-y-1">
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Style Evolution Insights</h4>
+                            <ul className="text-sm text-gray-700 space-y-1">
                               <li>• Your style has become 23% more minimalist over time</li>
                               <li>• Strong preference for neutral color palettes</li>
                               <li>• Investment in quality over quantity approach</li>
@@ -2599,16 +2599,16 @@ export default function LuxuryMarketplace() {
                     <Card className="border-2 border-black">
                       <CardContent className="p-6">
                         <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
-                          <Heart className="w-5 h-5 mr-2 text-red-500" />
+                          <Heart className="w-5 h-5 mr-2 text-black" />
                           Fashion Preferences Quiz
                         </h3>
                         
                         <div className="space-y-4">
-                          <div className="p-4 bg-red-50 border border-red-200 rounded">
-                            <h4 className="font-medium text-red-800 mb-3">Current Question</h4>
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Current Question</h4>
                             <div className="space-y-3">
-                              <div className="p-3 bg-white border border-red-300 rounded">
-                                <h5 className="font-medium text-red-800 mb-3">
+                              <div className="p-3 bg-gray-50 border border-gray-300 rounded">
+                                <h5 className="font-medium text-black mb-3">
                                   What's your ideal weekend outfit?
                                 </h5>
                                 <div className="space-y-2">
@@ -2619,20 +2619,20 @@ export default function LuxuryMarketplace() {
                                     'Casual jumpsuit with sneakers',
                                     'Vintage band tee and leather jacket'
                                   ].map((option, index) => (
-                                    <label key={index} className="flex items-center space-x-3 p-2 bg-gray-50 rounded cursor-pointer">
-                                      <input type="radio" name="weekend-outfit" className="text-red-600" />
-                                      <span className="text-sm text-gray-800">{option}</span>
+                                    <label key={index} className="flex items-center space-x-3 p-2 bg-white border border-gray-200 rounded cursor-pointer">
+                                      <input type="radio" name="weekend-outfit" className="text-black" />
+                                      <span className="text-sm text-black">{option}</span>
                                     </label>
                                   ))}
                                 </div>
                               </div>
 
                               <div className="grid grid-cols-2 gap-3">
-                                <Button variant="outline" className="border-red-500 text-red-600 text-sm">
+                                <Button variant="outline" className="border-black text-black text-sm">
                                   <ArrowUpRight className="w-4 h-4 mr-1" />
                                   Previous
                                 </Button>
-                                <Button className="bg-red-600 text-white text-sm">
+                                <Button className="bg-black text-white text-sm">
                                   Next Question
                                   <ArrowUpRight className="w-4 h-4 ml-1" />
                                 </Button>
@@ -2640,8 +2640,8 @@ export default function LuxuryMarketplace() {
                             </div>
                           </div>
 
-                          <div className="p-3 bg-orange-50 border border-orange-200 rounded">
-                            <h4 className="font-medium text-orange-800 mb-2">Quiz Categories</h4>
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Quiz Categories</h4>
                             <div className="grid grid-cols-2 gap-2">
                               {[
                                 { category: 'Silhouettes', completed: true },
@@ -2651,10 +2651,10 @@ export default function LuxuryMarketplace() {
                                 { category: 'Accessories', completed: false },
                                 { category: 'Seasonal', completed: false }
                               ].map((cat, index) => (
-                                <div key={index} className={`p-2 rounded text-center text-xs ${
+                                <div key={index} className={`p-2 border-2 rounded text-center text-xs ${
                                   cat.completed 
-                                    ? 'bg-green-100 text-green-800' 
-                                    : 'bg-orange-100 text-orange-800'
+                                    ? 'bg-black text-white border-black' 
+                                    : 'bg-white text-black border-gray-300'
                                 }`}>
                                   <div className="flex items-center justify-center space-x-1">
                                     <span>{cat.category}</span>
@@ -2673,8 +2673,8 @@ export default function LuxuryMarketplace() {
                         <h3 className="text-lg font-semibold text-black mb-4">Preference Insights</h3>
                         
                         <div className="space-y-4">
-                          <div className="p-4 bg-blue-50 border border-blue-200 rounded">
-                            <h4 className="font-medium text-blue-800 mb-3">Style Tendencies</h4>
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Style Tendencies</h4>
                             <div className="space-y-3">
                               {[
                                 {
@@ -2702,63 +2702,63 @@ export default function LuxuryMarketplace() {
                                   insight: 'Adopt trends that align with personal style'
                                 }
                               ].map((pref, index) => (
-                                <div key={index} className="p-3 bg-white border border-blue-300 rounded">
+                                <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded">
                                   <div className="flex items-center justify-between mb-2">
-                                    <h5 className="font-medium text-blue-800">{pref.preference}</h5>
-                                    <span className="text-blue-800 font-bold">{pref.current}</span>
+                                    <h5 className="font-medium text-black">{pref.preference}</h5>
+                                    <span className="text-black font-bold">{pref.current}</span>
                                   </div>
-                                  <div className="w-full bg-blue-200 rounded-full h-2 mb-1">
+                                  <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
                                     <div 
-                                      className="bg-blue-600 h-2 rounded-full" 
+                                      className="bg-black h-2 rounded-full" 
                                       style={{ width: `${pref.percentage}%` }}
                                     ></div>
                                   </div>
-                                  <p className="text-xs text-blue-700">{pref.insight}</p>
+                                  <p className="text-xs text-gray-700">{pref.insight}</p>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          <div className="p-3 bg-purple-50 border border-purple-200 rounded">
-                            <h4 className="font-medium text-purple-800 mb-2">Shopping Behavior</h4>
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Shopping Behavior</h4>
                             <div className="space-y-2 text-sm">
                               <div className="flex justify-between">
-                                <span className="text-purple-700">Budget Focus:</span>
-                                <span className="text-purple-800 font-medium">Quality Investment</span>
+                                <span className="text-gray-700">Budget Focus:</span>
+                                <span className="text-black font-medium">Quality Investment</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-purple-700">Purchase Frequency:</span>
-                                <span className="text-purple-800 font-medium">Curated Selection</span>
+                                <span className="text-gray-700">Purchase Frequency:</span>
+                                <span className="text-black font-medium">Curated Selection</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-purple-700">Brand Loyalty:</span>
-                                <span className="text-purple-800 font-medium">Moderate</span>
+                                <span className="text-gray-700">Brand Loyalty:</span>
+                                <span className="text-black font-medium">Moderate</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-purple-700">Sustainability:</span>
-                                <span className="text-purple-800 font-medium">Important Factor</span>
+                                <span className="text-gray-700">Sustainability:</span>
+                                <span className="text-black font-medium">Important Factor</span>
                               </div>
                             </div>
                           </div>
 
-                          <div className="p-3 bg-green-50 border border-green-200 rounded">
-                            <h4 className="font-medium text-green-800 mb-2">Personalized Recommendations</h4>
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Personalized Recommendations</h4>
                             <div className="space-y-1 text-sm">
                               <div className="flex items-center space-x-2">
-                                <Sparkles className="w-3 h-3 text-green-600" />
-                                <span className="text-green-700">Focus on timeless, versatile pieces</span>
+                                <Sparkles className="w-3 h-3 text-black" />
+                                <span className="text-gray-700">Focus on timeless, versatile pieces</span>
                               </div>
                               <div className="flex items-center space-x-2">
-                                <Sparkles className="w-3 h-3 text-green-600" />
-                                <span className="text-green-700">Build capsule wardrobe with neutral base</span>
+                                <Sparkles className="w-3 h-3 text-black" />
+                                <span className="text-gray-700">Build capsule wardrobe with neutral base</span>
                               </div>
                               <div className="flex items-center space-x-2">
-                                <Sparkles className="w-3 h-3 text-green-600" />
-                                <span className="text-green-700">Add texture through fabric choices</span>
+                                <Sparkles className="w-3 h-3 text-black" />
+                                <span className="text-gray-700">Add texture through fabric choices</span>
                               </div>
                               <div className="flex items-center space-x-2">
-                                <Sparkles className="w-3 h-3 text-green-600" />
-                                <span className="text-green-700">Invest in quality accessories</span>
+                                <Sparkles className="w-3 h-3 text-black" />
+                                <span className="text-gray-700">Invest in quality accessories</span>
                               </div>
                             </div>
                           </div>
@@ -2774,13 +2774,13 @@ export default function LuxuryMarketplace() {
                     <Card className="border-2 border-black">
                       <CardContent className="p-6">
                         <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
-                          <Activity className="w-5 h-5 mr-2 text-orange-500" />
+                          <Activity className="w-5 h-5 mr-2 text-black" />
                           Lifestyle Analysis
                         </h3>
                         
                         <div className="space-y-4">
-                          <div className="p-4 bg-orange-50 border border-orange-200 rounded">
-                            <h4 className="font-medium text-orange-800 mb-3">Daily Activities</h4>
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Daily Activities</h4>
                             <div className="space-y-3">
                               {[
                                 {
@@ -2808,17 +2808,17 @@ export default function LuxuryMarketplace() {
                                   needs: ['Packable items', 'Mix & match', 'Multi-climate']
                                 }
                               ].map((lifestyle, index) => (
-                                <div key={index} className="p-3 bg-white border border-orange-300 rounded">
+                                <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded">
                                   <div className="flex items-center justify-between mb-2">
-                                    <h5 className="font-medium text-orange-800">{lifestyle.activity}</h5>
+                                    <h5 className="font-medium text-black">{lifestyle.activity}</h5>
                                     <div className="text-right">
-                                      <p className="text-orange-800 font-bold text-sm">{lifestyle.time}</p>
-                                      <p className="text-orange-600 text-xs">{lifestyle.style}</p>
+                                      <p className="text-black font-bold text-sm">{lifestyle.time}</p>
+                                      <p className="text-gray-600 text-xs">{lifestyle.style}</p>
                                     </div>
                                   </div>
                                   <div className="flex flex-wrap gap-1 mt-2">
                                     {lifestyle.needs.map((need, i) => (
-                                      <Badge key={i} className="bg-orange-100 text-orange-800 text-xs">{need}</Badge>
+                                      <Badge key={i} className="bg-white border border-black text-black text-xs">{need}</Badge>
                                     ))}
                                   </div>
                                 </div>
@@ -2826,24 +2826,24 @@ export default function LuxuryMarketplace() {
                             </div>
                           </div>
 
-                          <div className="p-3 bg-teal-50 border border-teal-200 rounded">
-                            <h4 className="font-medium text-teal-800 mb-2">Climate & Location</h4>
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Climate & Location</h4>
                             <div className="space-y-2 text-sm">
                               <div className="flex justify-between">
-                                <span className="text-teal-700">Primary Location:</span>
-                                <span className="text-teal-800 font-medium">Urban Metropolitan</span>
+                                <span className="text-gray-700">Primary Location:</span>
+                                <span className="text-black font-medium">Urban Metropolitan</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-teal-700">Climate:</span>
-                                <span className="text-teal-800 font-medium">Four Seasons</span>
+                                <span className="text-gray-700">Climate:</span>
+                                <span className="text-black font-medium">Four Seasons</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-teal-700">Transportation:</span>
-                                <span className="text-teal-800 font-medium">Walking + Public Transit</span>
+                                <span className="text-gray-700">Transportation:</span>
+                                <span className="text-black font-medium">Walking + Public Transit</span>
                               </div>
                               <div className="flex justify-between">
-                                <span className="text-teal-700">Storage Space:</span>
-                                <span className="text-teal-800 font-medium">Moderate</span>
+                                <span className="text-gray-700">Storage Space:</span>
+                                <span className="text-black font-medium">Moderate</span>
                               </div>
                             </div>
                           </div>
@@ -2856,30 +2856,30 @@ export default function LuxuryMarketplace() {
                         <h3 className="text-lg font-semibold text-black mb-4">Wardrobe Optimization</h3>
                         
                         <div className="space-y-4">
-                          <div className="p-4 bg-indigo-50 border border-indigo-200 rounded">
-                            <h4 className="font-medium text-indigo-800 mb-3">Wardrobe Analysis</h4>
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Wardrobe Analysis</h4>
                             <div className="space-y-3">
                               <div className="grid grid-cols-2 gap-3">
-                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
-                                  <p className="text-2xl font-bold text-indigo-800">89</p>
-                                  <p className="text-xs text-indigo-600">Total Pieces</p>
+                                <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                  <p className="text-2xl font-bold text-black">89</p>
+                                  <p className="text-xs text-gray-600">Total Pieces</p>
                                 </div>
-                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
-                                  <p className="text-2xl font-bold text-indigo-800">67%</p>
-                                  <p className="text-xs text-indigo-600">Utilization Rate</p>
+                                <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                  <p className="text-2xl font-bold text-black">67%</p>
+                                  <p className="text-xs text-gray-600">Utilization Rate</p>
                                 </div>
-                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
-                                  <p className="text-2xl font-bold text-indigo-800">23</p>
-                                  <p className="text-xs text-indigo-600">Outfit Combos</p>
+                                <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                  <p className="text-2xl font-bold text-black">23</p>
+                                  <p className="text-xs text-gray-600">Outfit Combos</p>
                                 </div>
-                                <div className="text-center p-3 bg-white border border-indigo-300 rounded">
-                                  <p className="text-2xl font-bold text-indigo-800">12</p>
-                                  <p className="text-xs text-indigo-600">Gap Items</p>
+                                <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                  <p className="text-2xl font-bold text-black">12</p>
+                                  <p className="text-xs text-gray-600">Gap Items</p>
                                 </div>
                               </div>
 
-                              <div className="pt-3 border-t border-indigo-300">
-                                <h5 className="font-medium text-indigo-800 mb-2">Category Breakdown</h5>
+                              <div className="pt-3 border-t border-gray-300">
+                                <h5 className="font-medium text-black mb-2">Category Breakdown</h5>
                                 <div className="space-y-1">
                                   {[
                                     { category: 'Tops', count: 24, utilization: 78 },
@@ -2889,15 +2889,15 @@ export default function LuxuryMarketplace() {
                                     { category: 'Shoes', count: 20, utilization: 40 }
                                   ].map((cat, index) => (
                                     <div key={index} className="flex items-center justify-between">
-                                      <span className="text-sm text-indigo-700">{cat.category} ({cat.count})</span>
+                                      <span className="text-sm text-gray-700">{cat.category} ({cat.count})</span>
                                       <div className="flex items-center space-x-2">
-                                        <div className="w-16 bg-indigo-200 rounded-full h-2">
+                                        <div className="w-16 bg-gray-200 rounded-full h-2">
                                           <div 
-                                            className="bg-indigo-600 h-2 rounded-full" 
+                                            className="bg-black h-2 rounded-full" 
                                             style={{ width: `${cat.utilization}%` }}
                                           ></div>
                                         </div>
-                                        <span className="text-sm text-indigo-800 font-medium">{cat.utilization}%</span>
+                                        <span className="text-sm text-black font-medium">{cat.utilization}%</span>
                                       </div>
                                     </div>
                                   ))}
