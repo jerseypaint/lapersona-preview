@@ -183,11 +183,13 @@ export default function TalentHub() {
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isMessagingModalOpen, setIsMessagingModalOpen] = useState(false);
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
   const [selectedTalentForMessaging, setSelectedTalentForMessaging] = useState<TalentProfile | null>(null);
   const [selectedTalentForQuote, setSelectedTalentForQuote] = useState<TalentProfile | null>(null);
+  const [selectedNotificationForDetails, setSelectedNotificationForDetails] = useState<Notification | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
   const [quoteStep, setQuoteStep] = useState(1);
@@ -542,6 +544,13 @@ export default function TalentHub() {
       urgency: 'standard',
       preferredContactMethod: 'email'
     });
+  };
+
+  const handleViewNotificationDetails = (notification: Notification) => {
+    setSelectedNotificationForDetails(notification);
+    setIsNotificationDetailsModalOpen(true);
+    // Mark as read when viewing details
+    handleMarkAsRead(notification.id);
   };
 
   const calculateBookingCost = () => {
@@ -1429,25 +1438,39 @@ export default function TalentHub() {
                         </div>
                       </div>
 
-                      {/* Action Button */}
-                      {notification.actionUrl && (
+                      {/* Action Buttons */}
+                      <div className="flex gap-1">
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-gray-300 hover:border-black text-xs"
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (notification.type === 'challenge' && notification.metadata?.challengeId) {
-                              setActiveTab('challenges');
-                              setIsNotificationsModalOpen(false);
-                            }
-                            handleMarkAsRead(notification.id);
+                            handleViewNotificationDetails(notification);
                           }}
                         >
-                          <ExternalLink className="h-3 w-3 mr-1" />
-                          View
+                          <Info className="h-3 w-3 mr-1" />
+                          Details
                         </Button>
-                      )}
+                        {notification.actionUrl && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="border-gray-300 hover:border-black text-xs"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (notification.type === 'challenge' && notification.metadata?.challengeId) {
+                                setActiveTab('challenges');
+                                setIsNotificationsModalOpen(false);
+                              }
+                              handleMarkAsRead(notification.id);
+                            }}
+                          >
+                            <ExternalLink className="h-3 w-3 mr-1" />
+                            View
+                          </Button>
+                        )}
+                      </div>
                     </div>
 
                     {/* Additional metadata for specific notification types */}
@@ -3167,6 +3190,356 @@ export default function TalentHub() {
                       'Next'
                     )}
                   </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Notification Details Modal */}
+      <Dialog open={isNotificationDetailsModalOpen} onOpenChange={setIsNotificationDetailsModalOpen}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Bell className="h-6 w-6" />
+              Notification Details
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedNotificationForDetails && (
+            <div className="space-y-6">
+              {/* Notification Header */}
+              <div className="bg-gray-50 rounded-lg p-6">
+                <div className="flex items-start gap-4">
+                  <div className={`p-3 rounded-full ${
+                    selectedNotificationForDetails.type === 'challenge' ? 'bg-yellow-100' :
+                    selectedNotificationForDetails.type === 'collaboration' ? 'bg-green-100' :
+                    selectedNotificationForDetails.type === 'message' ? 'bg-blue-100' :
+                    selectedNotificationForDetails.type === 'achievement' ? 'bg-purple-100' :
+                    'bg-gray-100'
+                  }`}>
+                    {selectedNotificationForDetails.type === 'challenge' && <Trophy className="h-6 w-6 text-yellow-600" />}
+                    {selectedNotificationForDetails.type === 'collaboration' && <Users className="h-6 w-6 text-green-600" />}
+                    {selectedNotificationForDetails.type === 'message' && <MessageCircle className="h-6 w-6 text-blue-600" />}
+                    {selectedNotificationForDetails.type === 'achievement' && <Award className="h-6 w-6 text-purple-600" />}
+                    {selectedNotificationForDetails.type === 'system' && <Settings className="h-6 w-6 text-gray-600" />}
+                  </div>
+                  
+                  <div className="flex-1">
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <h3 className="text-xl font-bold text-black">{selectedNotificationForDetails.title}</h3>
+                        <div className="flex items-center gap-3 mt-2">
+                          <Badge variant="outline" className={`${
+                            selectedNotificationForDetails.priority === 'urgent' ? 'border-red-500 text-red-700 bg-red-50' :
+                            selectedNotificationForDetails.priority === 'high' ? 'border-orange-500 text-orange-700 bg-orange-50' :
+                            selectedNotificationForDetails.priority === 'medium' ? 'border-blue-500 text-blue-700 bg-blue-50' :
+                            'border-gray-300 text-gray-600 bg-gray-50'
+                          }`}>
+                            {selectedNotificationForDetails.priority.toUpperCase()} PRIORITY
+                          </Badge>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600 bg-gray-50 capitalize">
+                            {selectedNotificationForDetails.type}
+                          </Badge>
+                          <span className="text-sm text-gray-500">{selectedNotificationForDetails.timestamp}</span>
+                        </div>
+                      </div>
+                      <div className={`w-3 h-3 rounded-full ${selectedNotificationForDetails.read ? 'bg-gray-400' : 'bg-blue-500'}`}></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Notification Content */}
+              <div className="space-y-4">
+                <div>
+                  <h4 className="font-semibold text-black mb-3">Message Content</h4>
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <p className="text-gray-700 leading-relaxed">{selectedNotificationForDetails.message}</p>
+                  </div>
+                </div>
+
+                {/* Metadata Section */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Notification Details</h4>
+                    <div className="space-y-3 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Status:</span>
+                        <span className={`font-medium ${selectedNotificationForDetails.read ? 'text-gray-600' : 'text-blue-600'}`}>
+                          {selectedNotificationForDetails.read ? 'Read' : 'Unread'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Type:</span>
+                        <span className="font-medium text-black capitalize">{selectedNotificationForDetails.type}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Priority:</span>
+                        <span className={`font-medium ${
+                          selectedNotificationForDetails.priority === 'urgent' ? 'text-red-600' :
+                          selectedNotificationForDetails.priority === 'high' ? 'text-orange-600' :
+                          selectedNotificationForDetails.priority === 'medium' ? 'text-blue-600' :
+                          'text-gray-600'
+                        }`}>
+                          {selectedNotificationForDetails.priority.charAt(0).toUpperCase() + selectedNotificationForDetails.priority.slice(1)}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Received:</span>
+                        <span className="font-medium text-black">{selectedNotificationForDetails.timestamp}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Additional Information</h4>
+                    <div className="space-y-3 text-sm">
+                      {selectedNotificationForDetails.actionUrl && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Action Available:</span>
+                          <span className="font-medium text-green-600">Yes</span>
+                        </div>
+                      )}
+                      
+                      {selectedNotificationForDetails.metadata?.challengeId && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Challenge ID:</span>
+                          <span className="font-medium text-black">{selectedNotificationForDetails.metadata.challengeId}</span>
+                        </div>
+                      )}
+                      
+                      {selectedNotificationForDetails.metadata?.userId && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">User ID:</span>
+                          <span className="font-medium text-black">{selectedNotificationForDetails.metadata.userId}</span>
+                        </div>
+                      )}
+                      
+                      {selectedNotificationForDetails.metadata?.amount && (
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Value:</span>
+                          <span className="font-medium text-green-600">${selectedNotificationForDetails.metadata.amount.toLocaleString()}</span>
+                        </div>
+                      )}
+                      
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Notification ID:</span>
+                        <span className="font-mono text-xs text-gray-500">{selectedNotificationForDetails.id}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Type-Specific Content */}
+                {selectedNotificationForDetails.type === 'challenge' && (
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-yellow-600" />
+                      Challenge Information
+                    </h4>
+                    <ul className="text-sm text-yellow-800 space-y-1">
+                      <li>• This notification is related to a fashion challenge</li>
+                      <li>• Click "Take Action" to view the challenge details and participate</li>
+                      <li>• Challenge ID: {selectedNotificationForDetails.metadata?.challengeId || 'N/A'}</li>
+                      <li>• Make sure to read all requirements before joining</li>
+                    </ul>
+                  </div>
+                )}
+
+                {selectedNotificationForDetails.type === 'collaboration' && (
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <Users className="h-5 w-5 text-green-600" />
+                      Collaboration Opportunity
+                    </h4>
+                    <ul className="text-sm text-green-800 space-y-1">
+                      <li>• Someone wants to collaborate with you on a project</li>
+                      <li>• Review their profile and portfolio before responding</li>
+                      <li>• You can message them directly to discuss details</li>
+                      <li>• User ID: {selectedNotificationForDetails.metadata?.userId || 'N/A'}</li>
+                    </ul>
+                  </div>
+                )}
+
+                {selectedNotificationForDetails.type === 'message' && (
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-blue-600" />
+                      Direct Message
+                    </h4>
+                    <ul className="text-sm text-blue-800 space-y-1">
+                      <li>• You have received a new direct message</li>
+                      <li>• Click "Take Action" to view and respond to the message</li>
+                      <li>• Messages are private between you and the sender</li>
+                      <li>• You can block users if they send inappropriate content</li>
+                    </ul>
+                  </div>
+                )}
+
+                {selectedNotificationForDetails.type === 'achievement' && (
+                  <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <Award className="h-5 w-5 text-purple-600" />
+                      Achievement Unlocked
+                    </h4>
+                    <ul className="text-sm text-purple-800 space-y-1">
+                      <li>• Congratulations on reaching a new milestone!</li>
+                      <li>• This achievement has been added to your profile</li>
+                      {selectedNotificationForDetails.metadata?.amount && (
+                        <li>• Achievement value: ${selectedNotificationForDetails.metadata.amount.toLocaleString()}</li>
+                      )}
+                      <li>• Share your achievement with the community to inspire others</li>
+                    </ul>
+                  </div>
+                )}
+
+                {selectedNotificationForDetails.type === 'system' && (
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-gray-600" />
+                      System Update
+                    </h4>
+                    <ul className="text-sm text-gray-700 space-y-1">
+                      <li>• This is an important system notification</li>
+                      <li>• Please read the content carefully for important updates</li>
+                      <li>• System updates may affect platform functionality</li>
+                      <li>• Contact support if you have questions about this update</li>
+                    </ul>
+                  </div>
+                )}
+
+                {/* Related Actions */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Available Actions</h4>
+                  <div className="grid md:grid-cols-2 gap-3">
+                    <Button
+                      variant="outline"
+                      className="border-gray-300 hover:border-black justify-start"
+                      onClick={() => {
+                        handleMarkAsRead(selectedNotificationForDetails.id);
+                        toast({
+                          title: "Notification Updated",
+                          description: "Notification has been marked as read.",
+                        });
+                      }}
+                      disabled={selectedNotificationForDetails.read}
+                    >
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      {selectedNotificationForDetails.read ? 'Already Read' : 'Mark as Read'}
+                    </Button>
+                    
+                    <Button
+                      variant="outline"
+                      className="border-gray-300 hover:border-black justify-start"
+                      onClick={() => {
+                        toast({
+                          title: "Notification Archived",
+                          description: "Notification has been moved to your archives.",
+                        });
+                      }}
+                    >
+                      <Archive className="h-4 w-4 mr-2" />
+                      Archive Notification
+                    </Button>
+                    
+                    {selectedNotificationForDetails.actionUrl && (
+                      <Button
+                        variant="outline"
+                        className="border-gray-300 hover:border-black justify-start"
+                        onClick={() => {
+                          if (selectedNotificationForDetails.type === 'challenge' && selectedNotificationForDetails.metadata?.challengeId) {
+                            setActiveTab('challenges');
+                            setIsNotificationDetailsModalOpen(false);
+                            setIsNotificationsModalOpen(false);
+                          }
+                          handleMarkAsRead(selectedNotificationForDetails.id);
+                        }}
+                      >
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Take Action
+                      </Button>
+                    )}
+                    
+                    <Button
+                      variant="outline"
+                      className="border-gray-300 hover:border-black justify-start"
+                      onClick={() => {
+                        toast({
+                          title: "Support Contacted",
+                          description: "Our support team will help you with this notification.",
+                        });
+                      }}
+                    >
+                      <HelpCircle className="h-4 w-4 mr-2" />
+                      Contact Support
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setIsNotificationDetailsModalOpen(false)}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  Close Details
+                </Button>
+
+                <div className="flex gap-3">
+                  <Button 
+                    variant="outline"
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      // Navigate to previous/next notification
+                      const currentIndex = notifications.findIndex(n => n.id === selectedNotificationForDetails.id);
+                      if (currentIndex > 0) {
+                        const prevNotification = notifications[currentIndex - 1];
+                        setSelectedNotificationForDetails(prevNotification);
+                      }
+                    }}
+                    disabled={notifications.findIndex(n => n.id === selectedNotificationForDetails.id) === 0}
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  
+                  <Button 
+                    variant="outline"
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      // Navigate to previous/next notification
+                      const currentIndex = notifications.findIndex(n => n.id === selectedNotificationForDetails.id);
+                      if (currentIndex < notifications.length - 1) {
+                        const nextNotification = notifications[currentIndex + 1];
+                        setSelectedNotificationForDetails(nextNotification);
+                      }
+                    }}
+                    disabled={notifications.findIndex(n => n.id === selectedNotificationForDetails.id) === notifications.length - 1}
+                  >
+                    Next
+                    <ChevronRight className="h-4 w-4 ml-2" />
+                  </Button>
+                  
+                  {selectedNotificationForDetails.actionUrl && (
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (selectedNotificationForDetails.type === 'challenge' && selectedNotificationForDetails.metadata?.challengeId) {
+                          setActiveTab('challenges');
+                          setIsNotificationDetailsModalOpen(false);
+                          setIsNotificationsModalOpen(false);
+                        }
+                        handleMarkAsRead(selectedNotificationForDetails.id);
+                      }}
+                    >
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Take Action
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
