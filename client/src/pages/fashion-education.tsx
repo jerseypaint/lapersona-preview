@@ -198,6 +198,9 @@ export default function FashionEducation() {
   const [showCourseDetails, setShowCourseDetails] = useState(false);
   const [courseDetailsStep, setCourseDetailsStep] = useState(1);
   const [selectedCourseForDetails, setSelectedCourseForDetails] = useState<Course | null>(null);
+  const [showInstructorDetails, setShowInstructorDetails] = useState(false);
+  const [instructorDetailsStep, setInstructorDetailsStep] = useState(1);
+  const [selectedInstructorForDetails, setSelectedInstructorForDetails] = useState<Instructor | null>(null);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -912,6 +915,13 @@ export default function FashionEducation() {
     setSelectedCourseForDetails(course);
     setShowCourseDetails(true);
     setCourseDetailsStep(1);
+  };
+
+  // Handler for Instructor Details
+  const handleInstructorDetails = (instructor: Instructor) => {
+    setSelectedInstructorForDetails(instructor);
+    setShowInstructorDetails(true);
+    setInstructorDetailsStep(1);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -2550,7 +2560,12 @@ export default function FashionEducation() {
                               <p className="text-white text-sm font-semibold">{(instructor.socialFollowing.youtube / 1000).toFixed(0)}K</p>
                             </div>
                           </div>
-                          <Button size="sm" variant="outline" className="border-gray-600">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-gray-600"
+                            onClick={() => handleInstructorDetails(instructor)}
+                          >
                             View Profile
                           </Button>
                         </div>
@@ -3829,6 +3844,321 @@ export default function FashionEducation() {
                   <Button 
                     className="bg-black text-white hover:bg-gray-800"
                     onClick={() => setShowCourseDetails(false)}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Complete
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Instructor Details Modal */}
+      {showInstructorDetails && selectedInstructorForDetails && (
+        <Dialog open={showInstructorDetails} onOpenChange={setShowInstructorDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Users className="h-8 w-8 text-black" />
+                Instructor Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced instructor analysis platform with comprehensive background verification, teaching expertise evaluation, and intelligent career guidance optimization for maximum educational success
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  instructorDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  instructorDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  instructorDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {instructorDetailsStep === 1 && "Instructor Profile"}
+                  {instructorDetailsStep === 2 && "Teaching Excellence"}
+                  {instructorDetailsStep === 3 && "AI Insights"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {instructorDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Instructor Profile */}
+            {instructorDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">{selectedInstructorForDetails.name}</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    {selectedInstructorForDetails.bio}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Star className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedInstructorForDetails.rating}/5</h4>
+                      <p className="text-gray-600 text-sm">Student Rating</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Users className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{(selectedInstructorForDetails.students / 1000).toFixed(0)}K</h4>
+                      <p className="text-gray-600 text-sm">Students</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <BookOpen className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedInstructorForDetails.courses}</h4>
+                      <p className="text-gray-600 text-sm">Courses</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Clock className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedInstructorForDetails.experience}+</h4>
+                      <p className="text-gray-600 text-sm">Years Experience</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black">Specialties</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="flex flex-wrap gap-2">
+                        {selectedInstructorForDetails.specialties.map((specialty, index) => (
+                          <Badge key={index} className="bg-blue-100 border border-blue-500 text-blue-600">
+                            {specialty}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black">Achievements</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                      {selectedInstructorForDetails.achievements.map((achievement, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <Award className="h-4 w-4 text-black" />
+                          <span className="text-black text-sm">{achievement}</span>
+                        </div>
+                      ))}
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setInstructorDetailsStep(2)}
+                  >
+                    View Teaching Excellence
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Teaching Excellence */}
+            {instructorDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Teaching Excellence Analysis</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Comprehensive teaching methodology evaluation featuring pedagogical approach analysis, 
+                    student engagement metrics, industry expertise validation, and advanced 
+                    educational delivery assessment with real-time performance tracking and sophisticated teaching intelligence.
+                  </p>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Learn from {selectedInstructorForDetails.name}
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Join {(selectedInstructorForDetails.students / 1000).toFixed(0)}K+ students with {selectedInstructorForDetails.rating}/5 rating from expert {selectedInstructorForDetails.title}.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-blue-600 text-white">{selectedInstructorForDetails.courses} Courses</Badge>
+                      <Badge className="bg-green-600 text-white">{selectedInstructorForDetails.experience}+ Years</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Users className="w-4 h-4 mr-2" />
+                      Follow Instructor
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setInstructorDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setInstructorDetailsStep(3)}
+                  >
+                    View AI Insights
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Insights */}
+            {instructorDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Instructor Insights</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent instructor recommendations and actionable insights powered by advanced AI analysis to optimize 
+                    your learning experience, enhance educational outcomes, and maximize career development with 
+                    personalized instructor matching and professional guidance for seamless educational excellence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Users className="h-6 w-6 text-blue-600" />
+                        Teaching Style Match
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent teaching style compatibility analysis based on your learning preferences, 
+                        educational goals, and professional development requirements.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Learning Style</Badge>
+                            <span className="text-black font-semibold text-sm">Perfect Match</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            96% compatibility with your visual-practical learning preferences and career objectives.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-blue-600 text-white text-xs">Enroll Now</Button>
+                            <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Preview</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-green-100 text-green-700 text-xs">Success Rate</Badge>
+                            <span className="text-black font-semibold text-sm">High Performance</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Students with similar profiles achieve 94% course completion under this instructor.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-green-600 text-white text-xs">View Stats</Button>
+                            <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Details</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-green-600" />
+                        Career Impact
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced career impact analysis and success prediction based on instructor expertise, 
+                        industry connections, and alumni outcomes.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Career Advancement</h5>
+                            <p className="text-gray-600 text-xs">Projected outcome impact</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">9.2/10</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Industry Network</h5>
+                            <p className="text-gray-600 text-xs">Professional connections</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">8.8/10</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">High</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-green-600 text-white">
+                        <Users className="h-4 w-4 mr-2" />
+                        Connect with Instructor
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Learn from {selectedInstructorForDetails.name}
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Join {(selectedInstructorForDetails.students / 1000).toFixed(0)}K+ students with {selectedInstructorForDetails.rating}/5 rating from expert {selectedInstructorForDetails.title}.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-blue-600 text-white">{selectedInstructorForDetails.courses} Courses</Badge>
+                      <Badge className="bg-green-600 text-white">{selectedInstructorForDetails.experience}+ Years</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Users className="w-4 h-4 mr-2" />
+                      Follow Instructor
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setInstructorDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => setShowInstructorDetails(false)}
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Complete
