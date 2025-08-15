@@ -125,6 +125,9 @@ export default function UltimateFashionPlatform() {
   const [selectedShoppablePost, setSelectedShoppablePost] = useState<any>(null);
   const [showWishlistExportDetails, setShowWishlistExportDetails] = useState(false);
   const [wishlistExportDetailsStep, setWishlistExportDetailsStep] = useState(1);
+  const [showSharePostDetails, setShowSharePostDetails] = useState(false);
+  const [sharePostDetailsStep, setSharePostDetailsStep] = useState(1);
+  const [selectedSharePost, setSelectedSharePost] = useState<any>(null);
 
   // Top Influencer Data
   const topInfluencers = [
@@ -1275,7 +1278,10 @@ export default function UltimateFashionPlatform() {
                         >
                           View Details
                         </Button>
-                        <Button className="bg-white text-black border border-black rounded px-3 py-1 text-xs">
+                        <Button 
+                          onClick={() => handleSharePostDetails(post)}
+                          className="bg-white text-black border border-black rounded px-3 py-1 text-xs"
+                        >
                           <Share className="w-3 h-3" />
                         </Button>
                       </div>
@@ -4678,6 +4684,620 @@ export default function UltimateFashionPlatform() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Share Post Details Modal */}
+      <Dialog open={showSharePostDetails} onOpenChange={setShowSharePostDetails}>
+        <DialogContent className="bg-white max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <Share className="h-7 w-7" />
+              Social Share Details System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">
+              Comprehensive social sharing analytics with platform optimization, viral tracking, and engagement intelligence
+            </p>
+          </DialogHeader>
+
+          {selectedSharePost && (
+            <div className="space-y-6">
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                <div className="flex space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div
+                      key={step}
+                      className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                        sharePostDetailsStep >= step
+                          ? 'bg-black text-white border-black'
+                          : 'bg-white text-black border-gray-300'
+                      }`}
+                    >
+                      <span className="font-bold">{step}</span>
+                    </div>
+                  ))}
+                </div>
+                <Badge className="bg-black text-white px-4 py-2">
+                  Step {sharePostDetailsStep} of 4
+                </Badge>
+              </div>
+
+              {/* Step 1: Share Overview */}
+              {sharePostDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Social Share Intelligence Overview</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced social sharing analytics for {selectedSharePost.influencer}'s content with viral tracking, 
+                      platform optimization, and comprehensive engagement intelligence across all social media channels.
+                    </p>
+                    <div className="grid grid-cols-3 gap-6 mb-6">
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Share className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Viral Tracking</h4>
+                        <p className="text-sm text-gray-600">Real-time share monitoring and viral analytics</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Globe className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Platform Intelligence</h4>
+                        <p className="text-sm text-gray-600">Cross-platform performance optimization</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Users className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Audience Analysis</h4>
+                        <p className="text-sm text-gray-600">Social network and reach analytics</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Share className="h-5 w-5" />
+                        Share Performance
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Total Shares</span>
+                          <Badge className="bg-black text-white">{(selectedSharePost.likes * 0.15).toFixed(0)}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Viral Score</span>
+                          <Badge className="bg-gray-100 text-gray-700">{(Math.random() * 40 + 60).toFixed(0)}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Reach Amplification</span>
+                          <Badge className="bg-gray-100 text-gray-700">{(selectedSharePost.likes * 2.8).toFixed(0)}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Share Rate</span>
+                          <Badge className="bg-gray-100 text-gray-700">{(Math.random() * 8 + 12).toFixed(1)}%</Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Globe className="h-5 w-5" />
+                        Platform Breakdown
+                      </h4>
+                      <div className="space-y-3">
+                        {[
+                          { platform: 'Instagram Stories', shares: Math.floor(selectedSharePost.likes * 0.06), percentage: '40%' },
+                          { platform: 'Twitter/X', shares: Math.floor(selectedSharePost.likes * 0.04), percentage: '27%' },
+                          { platform: 'Facebook', shares: Math.floor(selectedSharePost.likes * 0.03), percentage: '20%' },
+                          { platform: 'TikTok', shares: Math.floor(selectedSharePost.likes * 0.02), percentage: '13%' }
+                        ].map((platform, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div>
+                              <div className="font-medium text-black text-sm">{platform.platform}</div>
+                              <div className="text-xs text-gray-600">{platform.shares} shares</div>
+                            </div>
+                            <Badge className="bg-gray-100 text-gray-700 text-xs">{platform.percentage}</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button onClick={() => setSharePostDetailsStep(2)} className="bg-black text-white px-8 py-2">
+                      View Analytics Dashboard
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Analytics Dashboard */}
+              {sharePostDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Advanced Sharing Analytics</h3>
+                    <p className="text-gray-600 mb-6">
+                      Deep dive into social sharing patterns with real-time viral tracking, audience network analysis, 
+                      and comprehensive engagement attribution across all major social media platforms.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Share className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Total Shares</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(selectedSharePost.likes * 0.15).toFixed(0)}</div>
+                      <div className="text-xs text-gray-600">Cross-Platform</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Globe className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Viral Reach</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(selectedSharePost.likes * 2.8 / 1000).toFixed(0)}K</div>
+                      <div className="text-xs text-gray-600">Extended Audience</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <TrendingUp className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Viral Score</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(Math.random() * 40 + 60).toFixed(0)}</div>
+                      <div className="text-xs text-gray-600">Performance Index</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Users className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Network Effect</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(Math.random() * 5 + 3).toFixed(1)}x</div>
+                      <div className="text-xs text-gray-600">Amplification</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Activity className="h-5 w-5" />
+                        Sharing Timeline
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Peak Sharing Period</div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Hour 1-3</div>
+                              <div className="font-medium text-black">67% of total shares</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Peak Hour</div>
+                              <div className="font-medium text-black">Hour 2 (34%)</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Day 1</div>
+                              <div className="font-medium text-black">89% completion</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Velocity</div>
+                              <div className="font-medium text-black">18.3 shares/min</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Viral Cascade Pattern</div>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Primary Wave</span>
+                              <span className="font-medium text-black">0-6 hours</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Secondary Wave</span>
+                              <span className="font-medium text-black">6-24 hours</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Long Tail</span>
+                              <span className="font-medium text-black">24+ hours</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Network className="h-5 w-5" />
+                        Network Analysis
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Influencer Amplification</span>
+                            <span className="text-black font-bold">23.4%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '78%'}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Organic Sharing</span>
+                            <span className="text-black font-bold">76.6%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '85%'}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Cross-Platform Bridging</span>
+                            <span className="text-black font-bold">41.2%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '62%'}}></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setSharePostDetailsStep(1)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Overview
+                    </Button>
+                    <Button onClick={() => setSharePostDetailsStep(3)} className="bg-black text-white px-8 py-2">
+                      View Platform Optimization
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Platform Optimization */}
+              {sharePostDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Platform Optimization Intelligence</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced platform-specific optimization strategies with AI-powered content adaptation, 
+                      timing optimization, and audience targeting for maximum viral potential across all social networks.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Globe className="h-5 w-5" />
+                      Platform-Specific Performance
+                    </h4>
+                    <div className="space-y-4">
+                      {[
+                        { 
+                          platform: 'Instagram', 
+                          shares: Math.floor(selectedSharePost.likes * 0.06), 
+                          engagement: '18.7%', 
+                          optimal: '7:30 PM EST',
+                          format: 'Stories + Reels'
+                        },
+                        { 
+                          platform: 'Twitter/X', 
+                          shares: Math.floor(selectedSharePost.likes * 0.04), 
+                          engagement: '24.1%', 
+                          optimal: '12:00 PM EST',
+                          format: 'Thread + Images'
+                        },
+                        { 
+                          platform: 'TikTok', 
+                          shares: Math.floor(selectedSharePost.likes * 0.02), 
+                          engagement: '31.5%', 
+                          optimal: '6:00 PM EST',
+                          format: 'Short Video'
+                        },
+                        { 
+                          platform: 'Facebook', 
+                          shares: Math.floor(selectedSharePost.likes * 0.03), 
+                          engagement: '14.3%', 
+                          optimal: '1:00 PM EST',
+                          format: 'Carousel Post'
+                        }
+                      ].map((platform, index) => (
+                        <div key={index} className="p-4 bg-gray-50 rounded-lg">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
+                                <Globe className="h-6 w-6 text-white" />
+                              </div>
+                              <div>
+                                <div className="font-medium text-black">{platform.platform}</div>
+                                <div className="text-sm text-gray-600">{platform.shares} shares • {platform.engagement} engagement</div>
+                              </div>
+                            </div>
+                            <Badge className="bg-black text-white">{platform.format}</Badge>
+                          </div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Optimal Posting Time</div>
+                              <div className="font-medium text-black">{platform.optimal}</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Share Velocity</div>
+                              <div className="font-medium text-black">{(platform.shares / 60).toFixed(1)}/min peak</div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Content Optimization
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="font-medium text-black mb-2">High-Performance Elements</div>
+                          <ul className="text-sm text-gray-600 space-y-1">
+                            <li>• Visual aesthetics (+34% share rate)</li>
+                            <li>• Product tagging (+28% engagement)</li>
+                            <li>• Trending hashtags (+19% reach)</li>
+                            <li>• Call-to-action placement (+15% CTR)</li>
+                          </ul>
+                        </div>
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="font-medium text-black mb-2">Optimization Opportunities</div>
+                          <ul className="text-sm text-gray-600 space-y-1">
+                            <li>• Add lifestyle context (+23% shares)</li>
+                            <li>• Include behind-scenes content</li>
+                            <li>• Cross-platform teasers</li>
+                            <li>• User-generated content integration</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Clock className="h-5 w-5" />
+                        Timing Intelligence
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Global Peak Time</span>
+                            <span className="font-bold text-black">7:30 PM EST</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">Optimal for Instagram & TikTok</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Business Hours</span>
+                            <span className="font-bold text-black">12:00-2:00 PM</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">LinkedIn & Twitter performance</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Weekend Boost</span>
+                            <span className="font-bold text-black">Saturday 6-8 PM</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">+47% higher engagement</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setSharePostDetailsStep(2)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Analytics
+                    </Button>
+                    <Button onClick={() => setSharePostDetailsStep(4)} className="bg-black text-white px-8 py-2">
+                      View AI Recommendations
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: AI Recommendations */}
+              {sharePostDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Sharing Recommendations</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced machine learning insights for viral content optimization with predictive sharing analytics, 
+                      automated platform adaptation, and intelligent audience targeting for maximum social impact.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Brain className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Content Intelligence</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Viral potential scoring</li>
+                        <li>• Content format optimization</li>
+                        <li>• Hashtag performance prediction</li>
+                        <li>• Visual element analysis</li>
+                        <li>• Caption sentiment optimization</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Rocket className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Viral Optimization</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Increase shares by 45%</li>
+                        <li>• Boost viral reach by 67%</li>
+                        <li>• Improve share velocity by 34%</li>
+                        <li>• Enhance cross-platform bridging</li>
+                        <li>• Network effect amplification</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Zap className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Quick Wins</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Add trending audio (+23% TikTok)</li>
+                        <li>• Story countdown stickers</li>
+                        <li>• Cross-platform teasing</li>
+                        <li>• Influencer collaboration tags</li>
+                        <li>• User-generated content prompts</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Lightbulb className="h-5 w-5" />
+                        AI Strategic Insights
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">High Viral Potential</div>
+                              <div className="text-sm text-gray-600">Content aligns with 3 trending topics and optimal visual elements</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <Lightbulb className="h-5 w-5 text-blue-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Platform Synergy</div>
+                              <div className="text-sm text-gray-600">Sequential posting strategy could increase total shares by 34%</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <TrendingUp className="h-5 w-5 text-yellow-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Timing Optimization</div>
+                              <div className="text-sm text-gray-600">Staggered release schedule shows 67% higher engagement potential</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Actionable Recommendations
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Sequential Release</div>
+                            <Badge className="bg-green-100 text-green-800 text-xs">High Impact</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Post on Instagram first, then TikTok after 2 hours for viral momentum</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Content Adaptation</div>
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">Medium Impact</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Create platform-specific versions with optimized aspect ratios</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Engagement Boosters</div>
+                            <Badge className="bg-yellow-100 text-yellow-800 text-xs">Quick Win</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Add interactive elements like polls and questions for +28% engagement</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center pt-6">
+                    <Button onClick={() => setSharePostDetailsStep(3)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Platform Optimization
+                    </Button>
+                    <div className="flex gap-4">
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Share Strategy Applied",
+                            description: "AI-optimized sharing strategy has been implemented across all platforms.",
+                          });
+                          setShowSharePostDetails(false);
+                        }} 
+                        className="bg-black text-white px-8 py-2"
+                      >
+                        <Rocket className="w-4 h-4 mr-2" />
+                        Execute Strategy
+                      </Button>
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Share Report Generated",
+                            description: "Comprehensive social sharing analytics report has been created.",
+                          });
+                          setShowSharePostDetails(false);
+                        }} 
+                        className="bg-white text-black border border-black px-8 py-2"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Export Report
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Performance Summary */}
+                  <div className="bg-gray-50 p-6 rounded-lg">
+                    <h4 className="font-bold text-black mb-3 flex items-center gap-2">
+                      <Award className="h-5 w-5" />
+                      Social Sharing Performance Summary
+                    </h4>
+                    <div className="grid grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold text-black">{(selectedSharePost.likes * 0.15).toFixed(0)}</div>
+                        <div className="text-sm text-gray-600">Total Shares</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">{(selectedSharePost.likes * 2.8 / 1000).toFixed(0)}K</div>
+                        <div className="text-sm text-gray-600">Viral Reach</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">{(Math.random() * 5 + 3).toFixed(1)}x</div>
+                        <div className="text-sm text-gray-600">Network Effect</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">A+</div>
+                        <div className="text-sm text-gray-600">Viral Score</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -4781,4 +5401,11 @@ const handleShoppablePostDetails = (post: any) => {
 const handleWishlistExportDetails = () => {
   setShowWishlistExportDetails(true);
   setWishlistExportDetailsStep(1);
+};
+
+// Handler for Share Post Details modal
+const handleSharePostDetails = (post: any) => {
+  setSelectedSharePost(post);
+  setShowSharePostDetails(true);
+  setSharePostDetailsStep(1);
 };
