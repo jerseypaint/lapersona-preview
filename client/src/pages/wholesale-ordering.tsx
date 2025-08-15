@@ -10,8 +10,12 @@ import {
   ShoppingCart, Package, Building, TrendingUp, Search, Filter,
   Eye, Star, DollarSign, Truck, Users, CheckCircle, Clock,
   BarChart3, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw,
-  PlusCircle, MinusCircle, Activity, Zap, AlertCircle, Target
+  PlusCircle, MinusCircle, Activity, Zap, AlertCircle, Target,
+  Catalog, ArrowRight, Grid, List, ShoppingBag, Palette,
+  Layers, Award, Globe, Leaf, Calendar, Info
 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Progress } from '@/components/ui/progress';
 
 interface WholesaleOrder {
   id: string;
@@ -252,6 +256,419 @@ export default function WholesaleOrdering() {
   const [tradeQuantity, setTradeQuantity] = useState('');
   const [tradePrice, setTradePrice] = useState('');
   const [showOrderBook, setShowOrderBook] = useState(false);
+  
+  // View Catalog Modal States
+  const [isViewCatalogModalOpen, setIsViewCatalogModalOpen] = useState(false);
+  const [catalogStep, setCatalogStep] = useState(1);
+  const [selectedCatalogData, setSelectedCatalogData] = useState<any>(null);
+  const [catalogSystemData, setCatalogSystemData] = useState({
+    brandPortfolio: {
+      totalProducts: 1247,
+      activeCategories: 12,
+      seasonalCollections: 4,
+      averageRating: 4.7,
+      totalReviews: 3856,
+      priceRange: { min: 15, max: 850 },
+      bestsellers: 89,
+      newArrivals: 156
+    },
+    productCategories: [
+      {
+        category: "Premium Apparel",
+        description: "High-quality clothing lines for upscale retail markets",
+        productCount: 342,
+        averagePrice: 185,
+        marginRange: "45-60%",
+        seasonality: "Year-round with seasonal highlights",
+        topProducts: [
+          {
+            id: "PA001",
+            name: "Executive Collection Blazer",
+            sku: "EC-BLZ-001",
+            price: 295,
+            wholesalePrice: 147.50,
+            minOrder: 25,
+            availableStock: 850,
+            colors: ["Navy", "Charcoal", "Black", "Camel"],
+            sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+            materials: ["68% Wool", "30% Polyester", "2% Elastane"],
+            description: "Premium business blazer with contemporary fit",
+            leadTime: "14-21 days",
+            rating: 4.8,
+            reviews: 267,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "PA002", 
+            name: "Cashmere Blend Sweater",
+            sku: "CB-SWT-002",
+            price: 225,
+            wholesalePrice: 112.50,
+            minOrder: 30,
+            availableStock: 640,
+            colors: ["Cream", "Grey", "Navy", "Burgundy", "Black"],
+            sizes: ["XS", "S", "M", "L", "XL"],
+            materials: ["40% Cashmere", "35% Wool", "25% Silk"],
+            description: "Luxurious lightweight sweater perfect for layering",
+            leadTime: "10-14 days", 
+            rating: 4.9,
+            reviews: 189,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "PA003",
+            name: "Tailored Trousers Premium",
+            sku: "TT-PRM-003",
+            price: 165,
+            wholesalePrice: 82.50,
+            minOrder: 40,
+            availableStock: 920,
+            colors: ["Navy", "Charcoal", "Black", "Khaki"],
+            sizes: ["28", "30", "32", "34", "36", "38", "40"],
+            materials: ["70% Wool", "28% Polyester", "2% Elastane"],
+            description: "Classic tailored trousers with modern comfort fit",
+            leadTime: "12-18 days",
+            rating: 4.7,
+            reviews: 345,
+            imageUrl: "/api/placeholder/300/400"
+          }
+        ],
+        growthMetrics: {
+          quarterlyGrowth: "+23%",
+          yearOverYear: "+41%",
+          marketDemand: "Very High",
+          competitorAnalysis: "Leading edge pricing"
+        }
+      },
+      {
+        category: "Casual & Streetwear",
+        description: "Contemporary casual wear targeting younger demographics",
+        productCount: 289,
+        averagePrice: 85,
+        marginRange: "35-50%",
+        seasonality: "Peak spring/summer demand",
+        topProducts: [
+          {
+            id: "CS001",
+            name: "Urban Explorer Hoodie",
+            sku: "UE-HD-001",
+            price: 95,
+            wholesalePrice: 47.50,
+            minOrder: 50,
+            availableStock: 1240,
+            colors: ["Black", "Grey", "Navy", "Olive", "Maroon"],
+            sizes: ["S", "M", "L", "XL", "XXL"],
+            materials: ["80% Cotton", "20% Polyester"],
+            description: "Premium streetwear hoodie with kangaroo pocket",
+            leadTime: "7-10 days",
+            rating: 4.6,
+            reviews: 823,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "CS002",
+            name: "Vintage Wash Denim Jacket",
+            sku: "VW-DJ-002",
+            price: 125,
+            wholesalePrice: 62.50,
+            minOrder: 35,
+            availableStock: 460,
+            colors: ["Light Blue", "Dark Blue", "Black", "Grey"],
+            sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+            materials: ["100% Cotton Denim"],
+            description: "Classic denim jacket with authentic vintage wash",
+            leadTime: "14-21 days",
+            rating: 4.8,
+            reviews: 456,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "CS003",
+            name: "Performance Athletic Shorts",
+            sku: "PA-SH-003",
+            price: 55,
+            wholesalePrice: 27.50,
+            minOrder: 75,
+            availableStock: 1580,
+            colors: ["Black", "Navy", "Grey", "Red", "Blue"],
+            sizes: ["S", "M", "L", "XL", "XXL"],
+            materials: ["92% Polyester", "8% Elastane"],
+            description: "Moisture-wicking athletic shorts with side pockets",
+            leadTime: "5-7 days",
+            rating: 4.5,
+            reviews: 672,
+            imageUrl: "/api/placeholder/300/400"
+          }
+        ],
+        growthMetrics: {
+          quarterlyGrowth: "+34%",
+          yearOverYear: "+67%",
+          marketDemand: "Extremely High",
+          competitorAnalysis: "Competitive pricing advantage"
+        }
+      },
+      {
+        category: "Accessories & Footwear",
+        description: "Complementary accessories and footwear collections",
+        productCount: 156,
+        averagePrice: 125,
+        marginRange: "40-55%",
+        seasonality: "Consistent year-round sales",
+        topProducts: [
+          {
+            id: "AF001",
+            name: "Leather Business Portfolio",
+            sku: "LB-PF-001",
+            price: 185,
+            wholesalePrice: 92.50,
+            minOrder: 20,
+            availableStock: 340,
+            colors: ["Black", "Brown", "Navy"],
+            sizes: ["One Size"],
+            materials: ["100% Genuine Leather"],
+            description: "Premium leather portfolio for professionals",
+            leadTime: "21-28 days",
+            rating: 4.9,
+            reviews: 156,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "AF002",
+            name: "Minimalist Watch Collection",
+            sku: "MW-COL-002", 
+            price: 235,
+            wholesalePrice: 117.50,
+            minOrder: 15,
+            availableStock: 280,
+            colors: ["Silver", "Gold", "Black", "Rose Gold"],
+            sizes: ["One Size"],
+            materials: ["Stainless Steel", "Sapphire Glass"],
+            description: "Contemporary minimalist watch design",
+            leadTime: "14-21 days",
+            rating: 4.7,
+            reviews: 89,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "AF003",
+            name: "Designer Sunglasses Set",
+            sku: "DS-SET-003",
+            price: 165,
+            wholesalePrice: 82.50,
+            minOrder: 25,
+            availableStock: 520,
+            colors: ["Black", "Tortoise", "Silver", "Blue"],
+            sizes: ["One Size"],
+            materials: ["UV400 Polarized Lenses", "Acetate Frame"],
+            description: "Premium sunglasses with UV protection",
+            leadTime: "7-14 days",
+            rating: 4.6,
+            reviews: 234,
+            imageUrl: "/api/placeholder/300/400"
+          }
+        ],
+        growthMetrics: {
+          quarterlyGrowth: "+18%",
+          yearOverYear: "+29%", 
+          marketDemand: "High",
+          competitorAnalysis: "Premium positioning advantage"
+        }
+      },
+      {
+        category: "Sustainable Fashion",
+        description: "Eco-friendly and ethically manufactured fashion pieces",
+        productCount: 198,
+        averagePrice: 155,
+        marginRange: "38-52%",
+        seasonality: "Growing consumer demand year-round",
+        topProducts: [
+          {
+            id: "SF001",
+            name: "Organic Cotton T-Shirt Set", 
+            sku: "OCT-SET-001",
+            price: 75,
+            wholesalePrice: 37.50,
+            minOrder: 60,
+            availableStock: 890,
+            colors: ["White", "Black", "Grey", "Natural"],
+            sizes: ["XS", "S", "M", "L", "XL", "XXL"],
+            materials: ["100% Organic Cotton"],
+            description: "Premium organic cotton basics collection",
+            leadTime: "10-14 days",
+            rating: 4.8,
+            reviews: 567,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "SF002",
+            name: "Recycled Polyester Jacket",
+            sku: "RP-JKT-002",
+            price: 195,
+            wholesalePrice: 97.50,
+            minOrder: 30,
+            availableStock: 380,
+            colors: ["Forest Green", "Ocean Blue", "Charcoal"],
+            sizes: ["S", "M", "L", "XL", "XXL"],
+            materials: ["100% Recycled Polyester"],
+            description: "Sustainable outdoor jacket from recycled materials",
+            leadTime: "21-28 days",
+            rating: 4.9,
+            reviews: 178,
+            imageUrl: "/api/placeholder/300/400"
+          },
+          {
+            id: "SF003",
+            name: "Hemp Blend Dress Collection",
+            sku: "HB-DR-003",
+            price: 145,
+            wholesalePrice: 72.50,
+            minOrder: 25,
+            availableStock: 290,
+            colors: ["Natural", "Sage", "Terracotta", "Indigo"],
+            sizes: ["XS", "S", "M", "L", "XL"],
+            materials: ["55% Hemp", "45% Organic Cotton"],
+            description: "Comfortable and sustainable dress designs",
+            leadTime: "18-25 days",
+            rating: 4.7,
+            reviews: 234,
+            imageUrl: "/api/placeholder/300/400"
+          }
+        ],
+        growthMetrics: {
+          quarterlyGrowth: "+45%",
+          yearOverYear: "+78%",
+          marketDemand: "Rapidly Growing",
+          competitorAnalysis: "First-mover advantage"
+        }
+      }
+    ],
+    orderingInformation: {
+      minimumOrderValues: {
+        newCustomers: 2500,
+        establishedClients: 1500,
+        vipPartners: 1000
+      },
+      paymentTerms: {
+        newCustomers: "50% deposit, 50% on delivery",
+        establishedClients: "Net 30 days",
+        vipPartners: "Net 45 days"
+      },
+      shippingOptions: [
+        {
+          method: "Standard Ground",
+          timeframe: "5-7 business days", 
+          cost: "Free on orders $3,000+",
+          regions: ["Continental US", "Canada"]
+        },
+        {
+          method: "Express Shipping",
+          timeframe: "2-3 business days",
+          cost: "$125 flat rate",
+          regions: ["Continental US"]
+        },
+        {
+          method: "International",
+          timeframe: "10-21 business days",
+          cost: "Calculated by weight/destination",
+          regions: ["Europe", "Asia", "Australia"]
+        }
+      ],
+      customizationServices: [
+        {
+          service: "Private Label Manufacturing",
+          description: "Custom branding and labeling on existing designs",
+          minimumOrder: 500,
+          additionalCost: "+15-25%",
+          leadTime: "4-6 weeks"
+        },
+        {
+          service: "Custom Color Development",
+          description: "Exclusive colorways for your brand",
+          minimumOrder: 200,
+          additionalCost: "+10-20%",
+          leadTime: "3-5 weeks"
+        },
+        {
+          service: "Size Range Expansion", 
+          description: "Extended sizing options beyond standard range",
+          minimumOrder: 100,
+          additionalCost: "+8-15%",
+          leadTime: "2-4 weeks"
+        }
+      ]
+    },
+    qualityAssurance: {
+      certifications: ["OEKO-TEX Standard 100", "GOTS Certified", "Fair Trade", "ISO 9001:2015"],
+      qualityMetrics: {
+        defectRate: "< 0.5%",
+        customerSatisfaction: "96.8%",
+        returnRate: "1.2%",
+        onTimeDelivery: "94.5%"
+      },
+      inspectionProcess: [
+        "Incoming material inspection",
+        "In-process quality checks", 
+        "Final product inspection",
+        "Pre-shipment audit",
+        "Customer feedback integration"
+      ]
+    },
+    marketInsights: {
+      trendAnalysis: {
+        emergingTrends: [
+          "Sustainable materials gaining 45% more interest",
+          "Gender-neutral designs up 67% in demand",
+          "Technical fabrics expanding into casual wear",
+          "Made-to-order reducing inventory risk"
+        ],
+        seasonalForecasts: [
+          {
+            season: "Spring 2025",
+            keyTrends: ["Vibrant colors", "Lightweight layers", "Sustainable fabrics"],
+            expectedDemand: "35% increase vs 2024",
+            recommendedCategories: ["Casual wear", "Sustainable fashion"]
+          },
+          {
+            season: "Summer 2025",
+            keyTrends: ["Performance materials", "UV protection", "Cooling technology"],
+            expectedDemand: "28% increase vs 2024", 
+            recommendedCategories: ["Athletic wear", "Casual shorts"]
+          }
+        ]
+      },
+      competitorAnalysis: {
+        pricePositioning: "15-20% below premium competitors",
+        qualityRating: "Above industry average",
+        deliveryAdvantage: "Faster lead times than 78% of competitors",
+        uniqueSellingPoints: [
+          "Comprehensive customization services",
+          "Sustainable material focus",
+          "Flexible minimum order quantities",
+          "Industry-leading quality standards"
+        ]
+      }
+    },
+    supportServices: {
+      accountManagement: {
+        dedicatedManager: "Available for orders $5,000+",
+        responseTime: "< 4 hours during business hours",
+        supportChannels: ["Phone", "Email", "Live Chat", "Video calls"]
+      },
+      marketingSupport: {
+        productPhotography: "Professional photos for all catalog items",
+        marketingAssets: "High-res images, product descriptions, technical specs",
+        brandingGuidelines: "Comprehensive brand usage documentation",
+        salesTraining: "Product knowledge sessions for retail staff"
+      },
+      analyticsReporting: {
+        salesPerformance: "Monthly detailed sales reports",
+        inventoryTracking: "Real-time stock level monitoring",
+        trendAnalysis: "Quarterly market trend reports",
+        customReports: "Tailored analytics based on business needs"
+      }
+    }
+  });
+
   const { toast } = useToast();
 
   const handlePlaceOrder = (brandId: string) => {
@@ -291,6 +708,12 @@ export default function WholesaleOrdering() {
     setTradeType(type);
     setTradePrice(unit.currentPrice.toString());
     setShowOrderBook(true);
+  };
+
+  const handleViewCatalog = (catalogData: any) => {
+    setSelectedCatalogData(catalogData);
+    setIsViewCatalogModalOpen(true);
+    setCatalogStep(1);
   };
 
   const filteredBrands = mockBrands.filter(brand => {
@@ -373,7 +796,12 @@ export default function WholesaleOrdering() {
                     </div>
 
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm" className="flex-1">
+                      <Button variant="outline" size="sm" className="flex-1" onClick={() => handleViewCatalog({
+                        brandId: brand.id,
+                        brandName: brand.name,
+                        productCount: brand.productCount,
+                        categories: brand.categories
+                      })}>
                         <Eye className="h-4 w-4 mr-1" />
                         View Catalog
                       </Button>
@@ -746,6 +1174,765 @@ export default function WholesaleOrdering() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Comprehensive View Catalog Modal */}
+      <Dialog open={isViewCatalogModalOpen} onOpenChange={() => setIsViewCatalogModalOpen(false)}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Catalog className="h-6 w-6" />
+              Wholesale Product Catalog
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  catalogStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${catalogStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Catalog Overview
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${catalogStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  catalogStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${catalogStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Product Categories
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${catalogStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  catalogStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${catalogStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Ordering & Services
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${catalogStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  catalogStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${catalogStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Quality & Support
+                </span>
+              </div>
+            </div>
+
+            {/* Current Brand Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">
+                    {selectedCatalogData?.brandName} Wholesale Catalog
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {catalogSystemData.brandPortfolio.totalProducts} products • {catalogSystemData.brandPortfolio.activeCategories} categories • {catalogSystemData.brandPortfolio.seasonalCollections} seasonal collections
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <Award className="h-3 w-3 mr-1" />
+                    {catalogSystemData.brandPortfolio.averageRating}★ Rating
+                  </Badge>
+                  <Badge className="bg-purple-100 text-purple-800">
+                    <ShoppingBag className="h-3 w-3 mr-1" />
+                    {catalogSystemData.brandPortfolio.bestsellers} Bestsellers
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Price Range</span>
+                  <span className="font-medium text-purple-600">
+                    ${catalogSystemData.brandPortfolio.priceRange.min} - ${catalogSystemData.brandPortfolio.priceRange.max}
+                  </span>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-gray-600">New Arrivals: <span className="font-medium text-green-600">{catalogSystemData.brandPortfolio.newArrivals}</span></span>
+                  <span className="text-gray-600">Total Reviews: <span className="font-medium text-blue-600">{catalogSystemData.brandPortfolio.totalReviews}</span></span>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 1: Catalog Overview */}
+            {catalogStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Comprehensive Catalog Overview</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4">📊 Portfolio Statistics</h4>
+                      
+                      <div className="grid grid-cols-2 gap-4 mb-4">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-black">{catalogSystemData.brandPortfolio.totalProducts}</div>
+                          <div className="text-sm text-gray-600">Total Products</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-blue-600">{catalogSystemData.brandPortfolio.activeCategories}</div>
+                          <div className="text-sm text-gray-600">Active Categories</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-green-600">{catalogSystemData.brandPortfolio.bestsellers}</div>
+                          <div className="text-sm text-gray-600">Bestsellers</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-purple-600">{catalogSystemData.brandPortfolio.newArrivals}</div>
+                          <div className="text-sm text-gray-600">New Arrivals</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Average Rating:</span>
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                            <span className="font-medium text-black">{catalogSystemData.brandPortfolio.averageRating}</span>
+                          </div>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Total Reviews:</span>
+                          <span className="font-medium text-blue-600">{catalogSystemData.brandPortfolio.totalReviews}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Seasonal Collections:</span>
+                          <span className="font-medium text-green-600">{catalogSystemData.brandPortfolio.seasonalCollections}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <h5 className="font-medium text-yellow-800 mb-3">💰 Pricing Structure</h5>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-yellow-700">Price Range:</span>
+                          <span className="font-medium text-black">
+                            ${catalogSystemData.brandPortfolio.priceRange.min} - ${catalogSystemData.brandPortfolio.priceRange.max}
+                          </span>
+                        </div>
+                        <div className="text-sm text-yellow-700">
+                          • Wholesale pricing: 45-55% off retail
+                        </div>
+                        <div className="text-sm text-yellow-700">
+                          • Volume discounts available for large orders
+                        </div>
+                        <div className="text-sm text-yellow-700">
+                          • Seasonal promotions up to 25% additional savings
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3">🎯 Key Benefits</h5>
+                      <div className="space-y-2 text-sm text-green-700">
+                        <div>• Comprehensive product range across all categories</div>
+                        <div>• Competitive wholesale pricing with volume discounts</div>
+                        <div>• High-quality materials and craftsmanship standards</div>
+                        <div>• Flexible minimum order quantities</div>
+                        <div>• Fast turnaround times and reliable delivery</div>
+                        <div>• Full customization services available</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Quick Category Preview</h4>
+                    
+                    <div className="space-y-3">
+                      {catalogSystemData.productCategories.slice(0, 4).map((category, index) => (
+                        <div key={index} className="p-3 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-2">
+                            <h5 className="font-medium text-black">{category.category}</h5>
+                            <Badge className="bg-gray-100 text-gray-700 text-xs">
+                              {category.productCount} products
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-gray-600 mb-2">{category.description}</p>
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Avg Price: <span className="font-medium text-black">${category.averagePrice}</span></span>
+                            <span className="text-gray-600">Margin: <span className="font-medium text-green-600">{category.marginRange}</span></span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3">🚀 Market Performance</h5>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">+34%</div>
+                          <div className="text-xs text-blue-600">Quarterly Growth</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">+56%</div>
+                          <div className="text-xs text-blue-600">YoY Revenue</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">96.8%</div>
+                          <div className="text-xs text-blue-600">Satisfaction Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">94.5%</div>
+                          <div className="text-xs text-blue-600">On-Time Delivery</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h5 className="font-medium text-purple-800 mb-3">🎨 Design Innovation</h5>
+                      <div className="space-y-2 text-sm text-purple-700">
+                        <div>• AI-powered trend prediction and design development</div>
+                        <div>• Sustainable materials research and implementation</div>
+                        <div>• Custom colorway and pattern development services</div>
+                        <div>• Collaborative design process with retail partners</div>
+                        <div>• Seasonal trend reporting and market insights</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Product Categories */}
+            {catalogStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Detailed Product Categories</h3>
+                
+                <div className="space-y-6">
+                  {catalogSystemData.productCategories.map((category, categoryIndex) => (
+                    <div key={categoryIndex} className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h4 className="font-semibold text-black text-xl">{category.category}</h4>
+                          <p className="text-gray-600 text-sm">{category.description}</p>
+                        </div>
+                        <div className="text-right">
+                          <Badge className="bg-blue-100 text-blue-800 mb-1">
+                            {category.productCount} Products
+                          </Badge>
+                          <div className="text-sm text-gray-600">Avg: ${category.averagePrice}</div>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-4 gap-4 mb-6">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-black">{category.marginRange}</div>
+                          <div className="text-xs text-gray-600">Margin Range</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-600">{category.growthMetrics.quarterlyGrowth}</div>
+                          <div className="text-xs text-gray-600">Quarterly Growth</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-blue-600">{category.growthMetrics.yearOverYear}</div>
+                          <div className="text-xs text-gray-600">Year over Year</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-sm font-bold text-purple-600">{category.growthMetrics.marketDemand}</div>
+                          <div className="text-xs text-gray-600">Market Demand</div>
+                        </div>
+                      </div>
+
+                      {/* Top Products */}
+                      <h5 className="font-semibold text-black mb-3">Featured Products</h5>
+                      <div className="grid md:grid-cols-3 gap-4 mb-4">
+                        {category.topProducts.map((product, productIndex) => (
+                          <div key={productIndex} className="p-4 bg-gray-50 rounded-lg border">
+                            <div className="flex items-start justify-between mb-3">
+                              <div>
+                                <h6 className="font-medium text-black text-sm">{product.name}</h6>
+                                <p className="text-xs text-gray-600 mb-1">SKU: {product.sku}</p>
+                                <div className="flex items-center gap-1 mb-2">
+                                  <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                  <span className="text-xs text-gray-600">{product.rating} ({product.reviews} reviews)</span>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-sm font-bold text-black">${product.price}</div>
+                                <div className="text-xs text-green-600">W: ${product.wholesalePrice}</div>
+                              </div>
+                            </div>
+
+                            <p className="text-xs text-gray-700 mb-3">{product.description}</p>
+
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Min Order:</span>
+                                <span className="font-medium text-black">{product.minOrder} units</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Stock:</span>
+                                <span className="font-medium text-green-600">{product.availableStock}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Lead Time:</span>
+                                <span className="font-medium text-blue-600">{product.leadTime}</span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3">
+                              <div className="text-xs text-gray-600 mb-1">Available Colors:</div>
+                              <div className="flex flex-wrap gap-1">
+                                {product.colors.slice(0, 3).map((color, colorIndex) => (
+                                  <span key={colorIndex} className="px-2 py-1 bg-white text-gray-700 text-xs rounded border">
+                                    {color}
+                                  </span>
+                                ))}
+                                {product.colors.length > 3 && (
+                                  <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
+                                    +{product.colors.length - 3}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="mt-3">
+                              <div className="text-xs text-gray-600 mb-1">Materials:</div>
+                              <div className="text-xs text-gray-700">
+                                {product.materials.join(', ')}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <div className="text-sm text-gray-600">
+                          <span className="font-medium text-black">Seasonality:</span> {category.seasonality}
+                        </div>
+                        <Button size="sm" className="bg-black text-white">
+                          <Grid className="h-4 w-4 mr-2" />
+                          View All {category.productCount} Products
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Ordering & Services */}
+            {catalogStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Ordering Information & Services</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <DollarSign className="h-5 w-5 mr-2" />
+                        Minimum Order Requirements
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                          <div>
+                            <div className="font-medium text-black">New Customers</div>
+                            <div className="text-sm text-gray-600">First-time wholesale buyers</div>
+                          </div>
+                          <div className="text-lg font-bold text-blue-600">
+                            ${catalogSystemData.orderingInformation.minimumOrderValues.newCustomers.toLocaleString()}
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                          <div>
+                            <div className="font-medium text-black">Established Clients</div>
+                            <div className="text-sm text-gray-600">Existing wholesale partners</div>
+                          </div>
+                          <div className="text-lg font-bold text-green-600">
+                            ${catalogSystemData.orderingInformation.minimumOrderValues.establishedClients.toLocaleString()}
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded border">
+                          <div>
+                            <div className="font-medium text-black">VIP Partners</div>
+                            <div className="text-sm text-gray-600">Premium wholesale accounts</div>
+                          </div>
+                          <div className="text-lg font-bold text-purple-600">
+                            ${catalogSystemData.orderingInformation.minimumOrderValues.vipPartners.toLocaleString()}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3 flex items-center">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Payment Terms
+                      </h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-blue-700">New Customers:</span>
+                          <span className="font-medium text-black">{catalogSystemData.orderingInformation.paymentTerms.newCustomers}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-blue-700">Established Clients:</span>
+                          <span className="font-medium text-black">{catalogSystemData.orderingInformation.paymentTerms.establishedClients}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-blue-700">VIP Partners:</span>
+                          <span className="font-medium text-black">{catalogSystemData.orderingInformation.paymentTerms.vipPartners}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3 flex items-center">
+                        <Truck className="h-4 w-4 mr-2" />
+                        Shipping Options
+                      </h5>
+                      <div className="space-y-3">
+                        {catalogSystemData.orderingInformation.shippingOptions.map((option, index) => (
+                          <div key={index} className="p-3 bg-white rounded border">
+                            <div className="flex justify-between items-start mb-2">
+                              <h6 className="font-medium text-black text-sm">{option.method}</h6>
+                              <Badge className="bg-green-100 text-green-800 text-xs">{option.timeframe}</Badge>
+                            </div>
+                            <div className="text-xs text-green-700 mb-1">Cost: {option.cost}</div>
+                            <div className="text-xs text-gray-600">Regions: {option.regions.join(', ')}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Palette className="h-5 w-5 mr-2" />
+                        Customization Services
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        {catalogSystemData.orderingInformation.customizationServices.map((service, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg border">
+                            <div className="flex justify-between items-start mb-3">
+                              <div>
+                                <h5 className="font-medium text-black text-sm">{service.service}</h5>
+                                <p className="text-xs text-gray-600">{service.description}</p>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-800 text-xs">
+                                {service.leadTime}
+                              </Badge>
+                            </div>
+                            
+                            <div className="grid grid-cols-2 gap-3 text-xs">
+                              <div>
+                                <span className="text-gray-600">Min Order:</span>
+                                <div className="font-medium text-black">{service.minimumOrder} units</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-600">Additional Cost:</span>
+                                <div className="font-medium text-green-600">{service.additionalCost}</div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h5 className="font-medium text-purple-800 mb-3 flex items-center">
+                        <Layers className="h-4 w-4 mr-2" />
+                        Service Highlights
+                      </h5>
+                      <div className="space-y-2 text-sm text-purple-700">
+                        <div>• Private label manufacturing available</div>
+                        <div>• Custom color development services</div>
+                        <div>• Extended size range options</div>
+                        <div>• Flexible production scheduling</div>
+                        <div>• Quality assurance guarantees</div>
+                        <div>• Dedicated account management</div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <h5 className="font-medium text-yellow-800 mb-3">📋 Order Process</h5>
+                      <div className="space-y-2 text-sm text-yellow-700">
+                        <div>1. Product selection and quantity confirmation</div>
+                        <div>2. Customization requirements specification</div>
+                        <div>3. Quote generation and approval</div>
+                        <div>4. Payment processing and order confirmation</div>
+                        <div>5. Production scheduling and tracking</div>
+                        <div>6. Quality inspection and shipment</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Quality & Support */}
+            {catalogStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Quality Assurance & Support Services</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Award className="h-5 w-5 mr-2" />
+                        Quality Standards
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        <div>
+                          <h5 className="font-medium text-black mb-2">Certifications</h5>
+                          <div className="flex flex-wrap gap-2">
+                            {catalogSystemData.qualityAssurance.certifications.map((cert, index) => (
+                              <Badge key={index} className="bg-green-100 text-green-800 border border-green-500">
+                                <CheckCircle className="h-3 w-3 mr-1" />
+                                {cert}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Quality Metrics</h5>
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="text-center p-3 bg-green-50 rounded border border-green-200">
+                              <div className="text-lg font-bold text-green-600">{catalogSystemData.qualityAssurance.qualityMetrics.defectRate}</div>
+                              <div className="text-xs text-green-700">Defect Rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-blue-50 rounded border border-blue-200">
+                              <div className="text-lg font-bold text-blue-600">{catalogSystemData.qualityAssurance.qualityMetrics.customerSatisfaction}</div>
+                              <div className="text-xs text-blue-700">Customer Satisfaction</div>
+                            </div>
+                            <div className="text-center p-3 bg-yellow-50 rounded border border-yellow-200">
+                              <div className="text-lg font-bold text-yellow-600">{catalogSystemData.qualityAssurance.qualityMetrics.returnRate}</div>
+                              <div className="text-xs text-yellow-700">Return Rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-purple-50 rounded border border-purple-200">
+                              <div className="text-lg font-bold text-purple-600">{catalogSystemData.qualityAssurance.qualityMetrics.onTimeDelivery}</div>
+                              <div className="text-xs text-purple-700">On-Time Delivery</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-2">Inspection Process</h5>
+                          <div className="space-y-2">
+                            {catalogSystemData.qualityAssurance.inspectionProcess.map((step, index) => (
+                              <div key={index} className="flex items-center gap-2 text-sm">
+                                <CheckCircle className="h-4 w-4 text-green-500" />
+                                <span className="text-gray-700">{step}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3 flex items-center">
+                        <Users className="h-4 w-4 mr-2" />
+                        Account Management
+                      </h5>
+                      <div className="space-y-3 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-blue-700">Dedicated Manager:</span>
+                          <span className="font-medium text-black">{catalogSystemData.supportServices.accountManagement.dedicatedManager}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-blue-700">Response Time:</span>
+                          <span className="font-medium text-green-600">{catalogSystemData.supportServices.accountManagement.responseTime}</span>
+                        </div>
+                        <div>
+                          <span className="text-blue-700">Support Channels:</span>
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {catalogSystemData.supportServices.accountManagement.supportChannels.map((channel, index) => (
+                              <span key={index} className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">
+                                {channel}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Globe className="h-5 w-5 mr-2" />
+                        Market Insights
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        <div>
+                          <h5 className="font-medium text-black mb-2">Emerging Trends</h5>
+                          <div className="space-y-2">
+                            {catalogSystemData.marketInsights.trendAnalysis.emergingTrends.map((trend, index) => (
+                              <div key={index} className="flex items-start gap-2 text-sm">
+                                <TrendingUp className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-gray-700">{trend}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">Seasonal Forecasts</h5>
+                          <div className="space-y-3">
+                            {catalogSystemData.marketInsights.trendAnalysis.seasonalForecasts.map((forecast, index) => (
+                              <div key={index} className="p-3 bg-gray-50 rounded border">
+                                <div className="flex justify-between items-center mb-2">
+                                  <h6 className="font-medium text-black text-sm">{forecast.season}</h6>
+                                  <Badge className="bg-green-100 text-green-800 text-xs">{forecast.expectedDemand}</Badge>
+                                </div>
+                                <div className="text-xs text-gray-600 mb-2">
+                                  Key Trends: {forecast.keyTrends.join(', ')}
+                                </div>
+                                <div className="text-xs text-blue-600">
+                                  Recommended: {forecast.recommendedCategories.join(', ')}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3 flex items-center">
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        Analytics & Reporting
+                      </h5>
+                      <div className="space-y-2 text-sm text-green-700">
+                        <div>• Monthly detailed sales performance reports</div>
+                        <div>• Real-time inventory tracking and alerts</div>
+                        <div>• Quarterly market trend analysis</div>
+                        <div>• Custom analytics based on business needs</div>
+                        <div>• Performance benchmarking against industry standards</div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h5 className="font-medium text-purple-800 mb-3 flex items-center">
+                        <Info className="h-4 w-4 mr-2" />
+                        Marketing Support
+                      </h5>
+                      <div className="space-y-2 text-sm text-purple-700">
+                        <div>• Professional product photography included</div>
+                        <div>• High-resolution marketing assets provided</div>
+                        <div>• Comprehensive branding guidelines</div>
+                        <div>• Sales training for retail staff</div>
+                        <div>• Co-marketing campaign opportunities</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Competitive Advantage Summary */}
+                <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                  <h4 className="font-semibold text-black mb-4">🏆 Competitive Advantages</h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-black mb-3">Why Choose Our Catalog</h5>
+                      <div className="space-y-2 text-sm">
+                        {catalogSystemData.marketInsights.competitorAnalysis.uniqueSellingPoints.map((point, index) => (
+                          <div key={index} className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-gray-700">{point}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-black mb-3">Market Position</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Price Positioning:</span>
+                          <span className="font-medium text-green-600">{catalogSystemData.marketInsights.competitorAnalysis.pricePositioning}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Quality Rating:</span>
+                          <span className="font-medium text-blue-600">{catalogSystemData.marketInsights.competitorAnalysis.qualityRating}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Delivery Advantage:</span>
+                          <span className="font-medium text-purple-600">{catalogSystemData.marketInsights.competitorAnalysis.deliveryAdvantage}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {catalogStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setCatalogStep(catalogStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {catalogStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to start ordering?</div>
+                    <div className="text-xl font-bold text-black">{catalogSystemData.brandPortfolio.totalProducts} products available</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (catalogStep < 4) {
+                      setCatalogStep(catalogStep + 1);
+                    } else {
+                      // Start ordering process
+                      toast({
+                        title: "Catalog Access Granted!",
+                        description: `Full access to ${selectedCatalogData?.brandName} wholesale catalog with ${catalogSystemData.brandPortfolio.totalProducts} products.`,
+                      });
+                      setIsViewCatalogModalOpen(false);
+                      setCatalogStep(1);
+                    }
+                  }}
+                >
+                  {catalogStep === 4 ? (
+                    <>
+                      <ShoppingBag className="h-4 w-4 mr-2" />
+                      Start Wholesale Order
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
