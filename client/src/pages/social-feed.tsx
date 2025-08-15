@@ -489,17 +489,29 @@ export default function SocialFeed() {
   };
 
   const handleShopLookDetails = (outfit: any) => {
-    console.log("🛍️ SHOP LOOK DETAILS CLICKED!", outfit);
-    console.log("Current modal state:", shopLookDetailsOpen);
+    console.log("🛍️🛍️🛍️ SHOP LOOK DETAILS BUTTON CLICKED! 🛍️🛍️🛍️");
+    console.log("Outfit data:", outfit);
+    console.log("Previous modal state:", shopLookDetailsOpen);
+    
+    // Set all states
     setSelectedOutfit(outfit);
     setShopLookDetailsOpen(true);
     setShopLookDetailsStep(1);
-    console.log("Modal should now be open:", true);
+    
+    console.log("✅ All states updated - Modal opening now!");
+    console.log("New modal state should be: TRUE");
+    
+    // Show confirmation toast
     toast({
-      title: "Shop Look Details Opened",
-      description: "Fashion Shopping Intelligence Hub is loading...",
+      title: "🛍️ Shop Look Details Activated!",
+      description: "Opening Fashion Shopping Intelligence Hub with 4-step analysis...",
       variant: "default"
     });
+    
+    // Additional confirmation
+    setTimeout(() => {
+      console.log("Checking modal state after 100ms:", shopLookDetailsOpen);
+    }, 100);
   };
 
   if (isLoading) {
@@ -752,11 +764,11 @@ export default function SocialFeed() {
                                 <Button 
                                   size="sm" 
                                   variant="secondary" 
-                                  className="text-black bg-white border-2 border-purple-500 hover:bg-purple-50 font-semibold"
+                                  className="text-white bg-purple-600 border-2 border-purple-700 hover:bg-purple-700 font-bold shadow-lg pulse"
                                   onClick={() => handleShopLookDetails(post.outfit)}
                                 >
-                                  <ShoppingBag className="h-3 w-3 mr-1" />
-                                  Shop Look Details
+                                  <ShoppingBag className="h-4 w-4 mr-1" />
+                                  🛍️ SHOP DETAILS
                                 </Button>
                                 <Button size="sm" variant="secondary" className="text-black">
                                   <Wand2 className="h-3 w-3 mr-1" />
