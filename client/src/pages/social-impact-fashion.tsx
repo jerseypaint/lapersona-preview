@@ -67,7 +67,9 @@ import {
   RefreshCw,
   Lock,
   Unlock,
-  Download
+  Download,
+  Shield,
+  ArrowLeft
 } from "lucide-react";
 
 export default function SocialImpactFashion() {
@@ -82,6 +84,8 @@ export default function SocialImpactFashion() {
   const [campaignPreviewOpen, setCampaignPreviewOpen] = useState(false);
   const [acceptChallengeOpen, setAcceptChallengeOpen] = useState(false);
   const [joinCampaignOpen, setJoinCampaignOpen] = useState(false);
+  const [showDonationDetailsModal, setShowDonationDetailsModal] = useState(false);
+  const [donationDetailsStep, setDonationDetailsStep] = useState(1);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
@@ -142,6 +146,82 @@ export default function SocialImpactFashion() {
     onlineActivists: 89234,
     fundsRaised: 24560000
   });
+  // Comprehensive Donation Platform Data
+  const [donationPlatformData] = useState({
+    overview: {
+      totalDonations: 24567890,
+      activeDonors: 567890,
+      donationSuccess: "96.4%",
+      averageDonation: "$47.20",
+      causesSupported: 89,
+      charityPartners: 234,
+      impactReached: "5.8M lives",
+      fundingGoals: "87% achieved"
+    },
+    capabilities: {
+      donationManagement: {
+        name: "Advanced Donation Processing Engine",
+        description: "Comprehensive donation platform with secure payment processing, impact tracking, and cause-specific fund allocation",
+        features: [
+          "Multi-currency donation processing with instant conversion and transparent fee structure",
+          "Automated cause matching based on donor preferences and social impact priorities",
+          "Real-time impact tracking with detailed reporting and transparent fund utilization",
+          "Recurring donation management with flexible scheduling and automatic payment processing"
+        ],
+        accuracy: "99.2%",
+        responseTime: "< 0.5s"
+      },
+      impactTracking: {
+        name: "Social Impact Measurement Hub",
+        description: "AI-powered impact tracking system with comprehensive metrics, transparency reporting, and donor engagement tools",
+        features: [
+          "Live impact visualization with real-time updates on fund utilization and cause progress",
+          "Personalized donor dashboard with contribution history and impact achievements tracking",
+          "Transparent reporting system with detailed breakdowns of how donations create change",
+          "Social sharing features with impact stories, donor recognition, and community engagement tools"
+        ],
+        accuracy: "98.7%",
+        responseTime: "< 1.2s"
+      },
+      causeMatching: {
+        name: "Intelligent Cause Recommendation System",
+        description: "Advanced AI system for matching donors with causes that align with their values and maximizes social impact",
+        features: [
+          "Smart cause recommendation based on donation history, interests, and impact preferences",
+          "Priority cause alerts with urgent funding needs and time-sensitive charity campaigns",
+          "Community-driven cause discovery with peer recommendations and social proof integration",
+          "Global cause mapping with geographic impact visualization and local charity connections"
+        ],
+        accuracy: "94.8%",
+        responseTime: "< 0.8s"
+      }
+    },
+    technicalInfrastructure: {
+      paymentProcessing: "Enterprise-grade secure payment processing with PCI compliance, fraud protection, and multi-gateway redundancy",
+      impactAnalytics: "Advanced analytics engine with real-time impact measurement, ROI tracking, and comprehensive donor insights",
+      transparencyEngine: "Blockchain-powered transparency system with immutable donation records and verified impact reporting",
+      securityProtocol: "Bank-level security with encryption, secure data storage, and comprehensive donor privacy protection",
+      globalInfrastructure: "Worldwide payment processing with local payment methods, currency support, and regulatory compliance",
+      apiIntegration: "Direct integration with charity databases, impact measurement tools, and social media platforms"
+    },
+    professionalFeatures: {
+      donorDashboard: "Comprehensive donor management dashboard with giving history, impact tracking, tax reporting, and recognition features",
+      causeAnalytics: "Advanced cause analytics with success metrics, funding gaps, impact projections, and optimization recommendations",
+      campaignTools: "Professional fundraising campaign tools with goal setting, progress tracking, and social sharing capabilities",
+      impactReporting: "Detailed impact reporting with visual dashboards, story integration, and transparent fund allocation tracking",
+      communityFeatures: "Social giving features with donor communities, peer challenges, and collaborative fundraising initiatives",
+      taxSupport: "Comprehensive tax support with automated receipts, deduction tracking, and charitable giving optimization"
+    },
+    userMetrics: {
+      donationSuccess: 96.4,
+      donorSatisfaction: 94.8,
+      impactTransparency: 98.2,
+      fundEfficiency: 91.7,
+      causeMatching: 89.3,
+      communityEngagement: 87.5
+    }
+  });
+
   const { toast } = useToast();
 
   // Simulate real-time updates
@@ -743,11 +823,25 @@ export default function SocialImpactFashion() {
                       </DialogTrigger>
                     </Dialog>
 
-                    <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
-                      <DollarSign className="h-6 w-6" />
-                      <span className="text-sm font-medium text-center">Quick Donate</span>
-                      <span className="text-xs text-gray-600 text-center">Support causes</span>
-                    </Button>
+                    <div className="space-y-2">
+                      <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4 w-full">
+                        <DollarSign className="h-6 w-6" />
+                        <span className="text-sm font-medium text-center">Quick Donate</span>
+                        <span className="text-xs text-gray-600 text-center">Support causes</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                        onClick={() => {
+                          setShowDonationDetailsModal(true);
+                          setDonationDetailsStep(1);
+                        }}
+                      >
+                        <Eye className="w-3 h-3 mr-1" />
+                        Details
+                      </Button>
+                    </div>
 
                     <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
                       <Trophy className="h-6 w-6" />
@@ -2660,6 +2754,493 @@ export default function SocialImpactFashion() {
             )}
           </DialogContent>
         </Dialog>
+
+        {/* Donation Details Modal */}
+        {showDonationDetailsModal && (
+          <Dialog open={showDonationDetailsModal} onOpenChange={setShowDonationDetailsModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                  <DollarSign className="w-6 h-6 mr-3 text-black" />
+                  Donation Platform Details
+                  <Badge className="ml-3 bg-black text-white">{donationDetailsStep} of 4</Badge>
+                </DialogTitle>
+              </DialogHeader>
+
+              {/* Step Progress Indicator */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div key={step} className="flex items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                        donationDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                      }`}>
+                        {donationDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                      </div>
+                      {step < 4 && <div className={`w-12 h-1 ${donationDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm text-gray-600">
+                  Step {donationDetailsStep}: {
+                    donationDetailsStep === 1 ? 'Donation Overview' :
+                    donationDetailsStep === 2 ? 'Platform Capabilities' :
+                    donationDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                  }
+                </div>
+              </div>
+
+              {/* Step 1: Donation Overview */}
+              {donationDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <DollarSign className="w-5 h-5 mr-2" />
+                      Social Impact Donation Platform
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Total Donations</span>
+                            <div className="flex items-center">
+                              <DollarSign className="w-4 h-4 mr-1 text-green-500" />
+                              <span className="font-bold text-green-600">${donationPlatformData.overview.totalDonations.toLocaleString()}</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500">Platform lifetime donations</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Active Donors</span>
+                            <span className="font-bold text-blue-600">{donationPlatformData.overview.activeDonors.toLocaleString()}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Contributing to causes</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Success Rate</span>
+                            <span className="font-bold text-purple-600">{donationPlatformData.overview.donationSuccess}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Successful donations</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Average Donation</span>
+                            <span className="font-bold text-orange-600">{donationPlatformData.overview.averageDonation}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Per donation amount</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Causes Supported</span>
+                            <span className="font-bold text-green-600">{donationPlatformData.overview.causesSupported}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Active charity causes</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Charity Partners</span>
+                            <span className="font-bold text-indigo-600">{donationPlatformData.overview.charityPartners}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Verified organizations</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Lives Impacted</span>
+                            <span className="font-bold text-red-600">{donationPlatformData.overview.impactReached}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">People helped globally</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Funding Goals</span>
+                            <span className="font-bold text-teal-600">{donationPlatformData.overview.fundingGoals}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Campaign completion rate</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <Heart className="w-4 h-4 mr-2 text-green-500" />
+                        Global Social Impact Donation Network
+                      </h4>
+                      <p className="text-gray-700 mb-4">
+                        Our donation platform connects generous donors with verified causes, ensuring maximum impact through transparent fund allocation and real-time progress tracking.
+                      </p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-green-600 mb-1">$24.5M</div>
+                          <div className="text-xs text-gray-600">Total Donations</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-blue-600 mb-1">96.4%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-purple-600 mb-1">5.8M</div>
+                          <div className="text-xs text-gray-600">Lives Impacted</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setShowDonationDetailsModal(false)}>
+                      Close
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setDonationDetailsStep(2)}
+                    >
+                      Next: Platform Capabilities
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Platform Capabilities */}
+              {donationDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Zap className="w-5 h-5 mr-2" />
+                      Advanced Donation Capabilities
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      {/* Donation Management */}
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <DollarSign className="w-4 h-4 mr-2 text-green-500" />
+                          {donationPlatformData.capabilities.donationManagement.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{donationPlatformData.capabilities.donationManagement.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Processing Accuracy</div>
+                            <div className="font-bold text-green-600">{donationPlatformData.capabilities.donationManagement.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                            <div className="font-bold text-green-600">{donationPlatformData.capabilities.donationManagement.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {donationPlatformData.capabilities.donationManagement.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Impact Tracking */}
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                          {donationPlatformData.capabilities.impactTracking.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{donationPlatformData.capabilities.impactTracking.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Tracking Accuracy</div>
+                            <div className="font-bold text-purple-600">{donationPlatformData.capabilities.impactTracking.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Update Time</div>
+                            <div className="font-bold text-green-600">{donationPlatformData.capabilities.impactTracking.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {donationPlatformData.capabilities.impactTracking.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Cause Matching */}
+                      <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Heart className="w-4 h-4 mr-2 text-blue-500" />
+                          {donationPlatformData.capabilities.causeMatching.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{donationPlatformData.capabilities.causeMatching.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Matching Accuracy</div>
+                            <div className="font-bold text-blue-600">{donationPlatformData.capabilities.causeMatching.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                            <div className="font-bold text-green-600">{donationPlatformData.capabilities.causeMatching.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {donationPlatformData.capabilities.causeMatching.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setDonationDetailsStep(1)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setDonationDetailsStep(3)}
+                    >
+                      Next: Technical Infrastructure
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Technical Infrastructure */}
+              {donationDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Settings className="w-5 h-5 mr-2" />
+                      Donation Infrastructure & Performance
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Globe className="w-4 h-4 mr-2 text-blue-500" />
+                          Advanced Donation Technology Stack
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex items-start space-x-2">
+                            <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.paymentProcessing}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <BarChart3 className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.impactAnalytics}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Shield className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.transparencyEngine}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Lock className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.securityProtocol}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Globe className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.globalInfrastructure}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Zap className="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{donationPlatformData.technicalInfrastructure.apiIntegration}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                          Donation Performance Metrics
+                        </h4>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-purple-600 mb-1">{donationPlatformData.userMetrics.donationSuccess}%</div>
+                            <div className="text-xs text-gray-600">Donation Success</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-blue-600 mb-1">{donationPlatformData.userMetrics.donorSatisfaction}%</div>
+                            <div className="text-xs text-gray-600">Donor Satisfaction</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-green-600 mb-1">{donationPlatformData.userMetrics.impactTransparency}%</div>
+                            <div className="text-xs text-gray-600">Impact Transparency</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-orange-600 mb-1">{donationPlatformData.userMetrics.fundEfficiency}%</div>
+                            <div className="text-xs text-gray-600">Fund Efficiency</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-red-600 mb-1">{donationPlatformData.userMetrics.causeMatching}%</div>
+                            <div className="text-xs text-gray-600">Cause Matching</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-indigo-600 mb-1">{donationPlatformData.userMetrics.communityEngagement}%</div>
+                            <div className="text-xs text-gray-600">Community Engagement</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setDonationDetailsStep(2)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setDonationDetailsStep(4)}
+                    >
+                      Next: Professional Features
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Professional Features */}
+              {donationDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Crown className="w-5 h-5 mr-2" />
+                      Professional Donation Solutions
+                    </h3>
+                    
+                    <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                      <h4 className="font-bold text-black mb-4 flex items-center">
+                        <Gift className="w-4 h-4 mr-2 text-yellow-500" />
+                        Enterprise Social Impact Management
+                      </h4>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <BarChart3 className="w-4 h-4 mr-2 text-blue-500" />
+                              Donor Dashboard
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.donorDashboard}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                              Cause Analytics
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.causeAnalytics}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Target className="w-4 h-4 mr-2 text-green-500" />
+                              Campaign Tools
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.campaignTools}</p>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Eye className="w-4 h-4 mr-2 text-red-500" />
+                              Impact Reporting
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.impactReporting}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Users className="w-4 h-4 mr-2 text-orange-500" />
+                              Community Features
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.communityFeatures}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Calculator className="w-4 h-4 mr-2 text-indigo-500" />
+                              Tax Support
+                            </h5>
+                            <p className="text-sm text-gray-700">{donationPlatformData.professionalFeatures.taxSupport}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black text-white rounded-lg p-6">
+                      <h4 className="font-bold text-white mb-3 flex items-center">
+                        <Heart className="w-4 h-4 mr-2 text-red-400" />
+                        Ready to Make a Global Impact?
+                      </h4>
+                      <p className="text-gray-300 mb-4">
+                        Access professional donation tools with 96.4% success rate and comprehensive impact tracking. 
+                        Transform your giving with intelligent cause matching and transparent fund allocation.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge className="bg-purple-600 text-white">
+                            $24.5M Donated
+                          </Badge>
+                          <Badge className="bg-blue-600 text-white">
+                            96.4% Success
+                          </Badge>
+                          <Badge className="bg-green-600 text-white">
+                            5.8M Lives
+                          </Badge>
+                        </div>
+                        <Button 
+                          className="bg-white text-black hover:bg-gray-100"
+                        >
+                          <DollarSign className="w-4 h-4 mr-2" />
+                          Launch Donation Hub
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setDonationDetailsStep(3)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setShowDonationDetailsModal(false)}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Complete
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        )}
 
       </div>
     </div>
