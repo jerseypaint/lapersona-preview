@@ -212,6 +212,8 @@ export default function FashionVideos() {
   const [creatorDetailsStep, setCreatorDetailsStep] = useState(1);
   const [showUploadDetailsModal, setShowUploadDetailsModal] = useState(false);
   const [uploadDetailsStep, setUploadDetailsStep] = useState(1);
+  const [showSeriesDetailsModal, setShowSeriesDetailsModal] = useState(false);
+  const [seriesDetailsStep, setSeriesDetailsStep] = useState(1);
   const [watchHistory, setWatchHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedVideos, setLikedVideos] = useState<string[]>([]);
@@ -461,6 +463,82 @@ export default function FashionVideos() {
       contentQuality: 95.6,
       deliveryReliability: 99.3,
       platformStability: 98.9
+    }
+  });
+
+  // Comprehensive Series Platform Data
+  const [seriesPlatformData] = useState({
+    overview: {
+      totalSeries: 847,
+      totalEpisodes: 12456,
+      completionRate: "94.8%",
+      averageRating: "4.7/5",
+      watchTime: "156 hours",
+      categories: 23,
+      creators: 234,
+      subscribers: "2.8M"
+    },
+    capabilities: {
+      seriesProduction: {
+        name: "Professional Series Production Engine",
+        description: "Advanced multi-episode fashion series creation platform with comprehensive production workflow management",
+        features: [
+          "Multi-episode story planning with narrative arc development and seasonal content structuring",
+          "Professional production pipeline with episode scheduling, crew management, and resource allocation",
+          "Advanced post-production suite with series-wide consistency tools and brand integration",
+          "Collaborative editing workspace with team reviews, approval workflows, and version control"
+        ],
+        accuracy: "96.4%",
+        responseTime: "< 3.2min"
+      },
+      contentCuration: {
+        name: "Fashion Series Intelligence Hub",
+        description: "AI-powered content curation and recommendation system with fashion trend integration and audience analytics",
+        features: [
+          "Smart episode ordering with viewer engagement optimization and binge-watching flow analysis",
+          "Personalized series recommendations based on fashion preferences and viewing history patterns",
+          "Trend-based content suggestions with seasonal fashion integration and market timing optimization",
+          "Advanced analytics dashboard with series performance tracking and audience retention insights"
+        ],
+        accuracy: "95.7%",
+        responseTime: "< 1.5min"
+      },
+      distributionPlatform: {
+        name: "Global Fashion Series Network",
+        description: "Comprehensive series distribution platform with multi-format delivery and cross-platform synchronization",
+        features: [
+          "Multi-platform series deployment with format optimization for different viewing devices",
+          "Episode release scheduling with optimal timing analysis and audience availability targeting",
+          "Interactive series features with shoppable episodes, behind-scenes content, and creator commentary",
+          "Global audience management with localization tools, subtitle generation, and cultural adaptation"
+        ],
+        accuracy: "98.2%",
+        responseTime: "< 0.8s"
+      }
+    },
+    technicalInfrastructure: {
+      productionTechnology: "Advanced series production workflow with multi-camera management, real-time editing, and collaborative review systems",
+      contentManagement: "Enterprise content management system with episode versioning, metadata tracking, and automated quality assurance",
+      distributionNetwork: "Global CDN with adaptive streaming, multi-device compatibility, and intelligent caching for optimal viewing experience",
+      analyticsEngine: "Comprehensive series analytics with viewer behavior tracking, engagement metrics, and performance optimization insights",
+      interactiveFeatures: "Advanced interactive elements including shoppable content, social integration, and real-time viewer engagement tools",
+      qualityAssurance: "Automated quality control with consistency checking, brand compliance verification, and professional standards validation"
+    },
+    professionalFeatures: {
+      seriesStudio: "Complete series production studio with episode planning, script management, production scheduling, and team collaboration tools",
+      contentLibrary: "Advanced series library with intelligent organization, search capabilities, metadata management, and cross-series analytics",
+      audienceInsights: "Detailed audience analytics with viewing patterns, engagement metrics, demographic analysis, and retention optimization",
+      monetization: "Comprehensive monetization suite with subscription management, premium content tiers, and brand partnership integration",
+      distribution: "Multi-platform distribution tools with automated publishing, format optimization, and performance tracking across channels",
+      collaboration: "Professional collaboration workspace with role-based access, approval workflows, and integrated communication tools"
+    },
+    userMetrics: {
+      seriesSuccess: 94.8,
+      viewerSatisfaction: 97.3,
+      completionRate: 89.5,
+      contentQuality: 96.1,
+      platformReliability: 98.7,
+      audienceGrowth: 156.8
     }
   });
 
@@ -3342,10 +3420,26 @@ export default function FashionVideos() {
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-                          <Button size="lg" className="bg-white text-black">
-                            <Play className="h-6 w-6 mr-2" />
-                            Watch Series
-                          </Button>
+                          <div className="flex flex-col space-y-2 items-center">
+                            <Button size="lg" className="bg-white text-black">
+                              <Play className="h-6 w-6 mr-2" />
+                              Watch Series
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="text-xs bg-white/10 border-white/30 text-white hover:bg-white/20"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setShowSeriesDetailsModal(true);
+                                setSeriesDetailsStep(1);
+                              }}
+                            >
+                              <Eye className="w-3 h-3 mr-1" />
+                              Details
+                            </Button>
+                          </div>
                         </div>
                         <div className="absolute top-4 left-4">
                           <Badge className="bg-purple-600 text-white">
@@ -6167,6 +6261,493 @@ export default function FashionVideos() {
                       <Button 
                         className="bg-black text-white hover:bg-gray-800"
                         onClick={() => setShowUploadDetailsModal(false)}
+                      >
+                        <Check className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Series Details Modal */}
+          {showSeriesDetailsModal && (
+            <Dialog open={showSeriesDetailsModal} onOpenChange={setShowSeriesDetailsModal}>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                    <VideoLibrary className="w-6 h-6 mr-3 text-black" />
+                    Fashion Series Platform Details
+                    <Badge className="ml-3 bg-black text-white">{seriesDetailsStep} of 4</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {/* Step Progress Indicator */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                          seriesDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {seriesDetailsStep > step ? <Check className="w-5 h-5" /> : step}
+                        </div>
+                        {step < 4 && <div className={`w-12 h-1 ${seriesDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Step {seriesDetailsStep}: {
+                      seriesDetailsStep === 1 ? 'Series Overview' :
+                      seriesDetailsStep === 2 ? 'Series Capabilities' :
+                      seriesDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                    }
+                  </div>
+                </div>
+
+                {/* Step 1: Series Overview */}
+                {seriesDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <VideoLibrary className="w-5 h-5 mr-2" />
+                        Fashion Series Platform
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Series</span>
+                              <div className="flex items-center">
+                                <VideoLibrary className="w-4 h-4 mr-1 text-purple-500" />
+                                <span className="font-bold text-purple-600">{seriesPlatformData.overview.totalSeries.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion series available</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Episodes</span>
+                              <span className="font-bold text-blue-600">{seriesPlatformData.overview.totalEpisodes.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Episodes across all series</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Completion Rate</span>
+                              <span className="font-bold text-green-600">{seriesPlatformData.overview.completionRate}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Series completion by viewers</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Average Rating</span>
+                              <span className="font-bold text-yellow-600">{seriesPlatformData.overview.averageRating}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">User rating across platform</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Watch Time</span>
+                              <span className="font-bold text-orange-600">{seriesPlatformData.overview.watchTime}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Average total watch time</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Categories</span>
+                              <span className="font-bold text-indigo-600">{seriesPlatformData.overview.categories}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion content categories</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Creators</span>
+                              <span className="font-bold text-red-600">{seriesPlatformData.overview.creators}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Active series creators</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Subscribers</span>
+                              <span className="font-bold text-teal-600">{seriesPlatformData.overview.subscribers}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Platform subscribers</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-purple-500" />
+                          Premium Fashion Series Network
+                        </h4>
+                        <p className="text-gray-700 mb-4">
+                          Our series platform delivers comprehensive fashion storytelling through professional multi-episode content with advanced analytics and viewer engagement.
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">847</div>
+                            <div className="text-xs text-gray-600">Total Series</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">94.8%</div>
+                            <div className="text-xs text-gray-600">Completion Rate</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-blue-600 mb-1">12.4K</div>
+                            <div className="text-xs text-gray-600">Episodes</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShowSeriesDetailsModal(false)}>
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSeriesDetailsStep(2)}
+                      >
+                        Next: Series Capabilities
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Series Capabilities */}
+                {seriesDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Sparkles className="w-5 h-5 mr-2" />
+                        Advanced Series Capabilities
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        {/* Series Production */}
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-4 border border-blue-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <VideoLibrary className="w-4 h-4 mr-2 text-blue-500" />
+                            {seriesPlatformData.capabilities.seriesProduction.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{seriesPlatformData.capabilities.seriesProduction.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Production Accuracy</div>
+                              <div className="font-bold text-blue-600">{seriesPlatformData.capabilities.seriesProduction.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{seriesPlatformData.capabilities.seriesProduction.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {seriesPlatformData.capabilities.seriesProduction.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Content Curation */}
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                            {seriesPlatformData.capabilities.contentCuration.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{seriesPlatformData.capabilities.contentCuration.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Curation Accuracy</div>
+                              <div className="font-bold text-green-600">{seriesPlatformData.capabilities.contentCuration.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                              <div className="font-bold text-green-600">{seriesPlatformData.capabilities.contentCuration.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {seriesPlatformData.capabilities.contentCuration.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Distribution Platform */}
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Globe className="w-4 h-4 mr-2 text-purple-500" />
+                            {seriesPlatformData.capabilities.distributionPlatform.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{seriesPlatformData.capabilities.distributionPlatform.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Distribution Accuracy</div>
+                              <div className="font-bold text-purple-600">{seriesPlatformData.capabilities.distributionPlatform.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Delivery Time</div>
+                              <div className="font-bold text-green-600">{seriesPlatformData.capabilities.distributionPlatform.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {seriesPlatformData.capabilities.distributionPlatform.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSeriesDetailsStep(1)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSeriesDetailsStep(3)}
+                      >
+                        Next: Technical Infrastructure
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Technical Infrastructure */}
+                {seriesDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Settings className="w-5 h-5 mr-2" />
+                        Series Infrastructure & Performance
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <HardDrive className="w-4 h-4 mr-2 text-blue-500" />
+                            Advanced Series Technology Stack
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.productionTechnology}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.contentManagement}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.distributionNetwork}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <BarChart3 className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.analyticsEngine}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.interactiveFeatures}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Shield className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{seriesPlatformData.technicalInfrastructure.qualityAssurance}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Activity className="w-4 h-4 mr-2 text-purple-500" />
+                            Series Performance Metrics
+                          </h4>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-purple-600 mb-1">{seriesPlatformData.userMetrics.seriesSuccess}%</div>
+                              <div className="text-xs text-gray-600">Series Success</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-blue-600 mb-1">{seriesPlatformData.userMetrics.viewerSatisfaction}%</div>
+                              <div className="text-xs text-gray-600">Viewer Satisfaction</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-green-600 mb-1">{seriesPlatformData.userMetrics.completionRate}%</div>
+                              <div className="text-xs text-gray-600">Completion Rate</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-orange-600 mb-1">{seriesPlatformData.userMetrics.contentQuality}%</div>
+                              <div className="text-xs text-gray-600">Content Quality</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-red-600 mb-1">{seriesPlatformData.userMetrics.platformReliability}%</div>
+                              <div className="text-xs text-gray-600">Platform Reliability</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-indigo-600 mb-1">{seriesPlatformData.userMetrics.audienceGrowth}%</div>
+                              <div className="text-xs text-gray-600">Audience Growth</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSeriesDetailsStep(2)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSeriesDetailsStep(4)}
+                      >
+                        Next: Professional Features
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {seriesDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Professional Series Solutions
+                      </h3>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                        <h4 className="font-bold text-black mb-4 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Fashion Series Management
+                        </h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <VideoLibrary className="w-4 h-4 mr-2 text-blue-500" />
+                                Series Studio
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.seriesStudio}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Archive className="w-4 h-4 mr-2 text-purple-500" />
+                                Content Library
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.contentLibrary}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                                Audience Insights
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.audienceInsights}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <DollarSign className="w-4 h-4 mr-2 text-red-500" />
+                                Monetization
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.monetization}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Globe className="w-4 h-4 mr-2 text-orange-500" />
+                                Distribution
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.distribution}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Users className="w-4 h-4 mr-2 text-indigo-500" />
+                                Collaboration
+                              </h5>
+                              <p className="text-sm text-gray-700">{seriesPlatformData.professionalFeatures.collaboration}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-black text-white rounded-lg p-6">
+                        <h4 className="font-bold text-white mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                          Ready to Transform Your Fashion Series Strategy?
+                        </h4>
+                        <p className="text-gray-300 mb-4">
+                          Access advanced series production with 94.8% completion rate and professional-grade content management tools. 
+                          Transform your fashion storytelling with intelligent series platform capabilities.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Badge className="bg-purple-600 text-white">
+                              847 Series
+                            </Badge>
+                            <Badge className="bg-blue-600 text-white">
+                              94.8% Completion
+                            </Badge>
+                            <Badge className="bg-green-600 text-white">
+                              12.4K Episodes
+                            </Badge>
+                          </div>
+                          <Button 
+                            className="bg-white text-black hover:bg-gray-100"
+                          >
+                            <VideoLibrary className="w-4 h-4 mr-2" />
+                            Launch Series Studio
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSeriesDetailsStep(3)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setShowSeriesDetailsModal(false)}
                       >
                         <Check className="w-4 h-4 mr-2" />
                         Complete
