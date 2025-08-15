@@ -2655,10 +2655,10 @@ export default function FashionEducation() {
           <TabsContent value="progress" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 space-y-6">
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white flex items-center">
-                      <BarChart3 className="h-6 w-6 mr-2 text-blue-400" />
+                    <CardTitle className="text-black flex items-center">
+                      <BarChart3 className="h-6 w-6 mr-2 text-black" />
                       Learning Analytics
                     </CardTitle>
                   </CardHeader>
@@ -2668,8 +2668,8 @@ export default function FashionEducation() {
                         <div className="space-y-4">
                           <div>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-gray-400 text-sm">Overall Progress</span>
-                              <span className="text-white font-semibold">
+                              <span className="text-gray-600 text-sm">Overall Progress</span>
+                              <span className="text-black font-semibold">
                                 {Math.round((userProgress.completedCourses / userProgress.totalCourses) * 100)}%
                               </span>
                             </div>
@@ -2681,55 +2681,55 @@ export default function FashionEducation() {
 
                           <div>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-gray-400 text-sm">Weekly Goal</span>
-                              <span className="text-white font-semibold">85%</span>
+                              <span className="text-gray-600 text-sm">Weekly Goal</span>
+                              <span className="text-black font-semibold">85%</span>
                             </div>
                             <Progress value={85} className="h-3" />
                           </div>
 
                           <div>
                             <div className="flex items-center justify-between mb-2">
-                              <span className="text-gray-400 text-sm">Skill Mastery</span>
-                              <span className="text-white font-semibold">72%</span>
+                              <span className="text-gray-600 text-sm">Skill Mastery</span>
+                              <span className="text-black font-semibold">72%</span>
                             </div>
                             <Progress value={72} className="h-3" />
                           </div>
                         </div>
 
                         <div className="space-y-4">
-                          <div className="bg-gray-800/50 rounded-lg p-4">
+                          <div className="bg-gray-100 border border-black rounded-lg p-4">
                             <div className="flex items-center gap-2 mb-2">
-                              <Trophy className="h-4 w-4 text-yellow-400" />
-                              <span className="text-white font-semibold">Current Streak</span>
+                              <Trophy className="h-4 w-4 text-black" />
+                              <span className="text-black font-semibold">Current Streak</span>
                             </div>
-                            <p className="text-2xl font-bold text-yellow-400">{userProgress.studyStreak} days</p>
-                            <p className="text-gray-400 text-xs">Keep it up!</p>
+                            <p className="text-2xl font-bold text-black">{userProgress.studyStreak} days</p>
+                            <p className="text-gray-600 text-xs">Keep it up!</p>
                           </div>
 
-                          <div className="bg-gray-800/50 rounded-lg p-4">
+                          <div className="bg-gray-100 border border-black rounded-lg p-4">
                             <div className="flex items-center gap-2 mb-2">
-                              <Clock className="h-4 w-4 text-green-400" />
-                              <span className="text-white font-semibold">This Week</span>
+                              <Clock className="h-4 w-4 text-black" />
+                              <span className="text-black font-semibold">This Week</span>
                             </div>
-                            <p className="text-2xl font-bold text-green-400">12.5h</p>
-                            <p className="text-gray-400 text-xs">+2.5h vs last week</p>
+                            <p className="text-2xl font-bold text-black">12.5h</p>
+                            <p className="text-gray-600 text-xs">+2.5h vs last week</p>
                           </div>
                         </div>
                       </div>
 
-                      <div className="h-64 bg-gray-800/30 rounded-lg flex items-center justify-center">
+                      <div className="h-64 bg-gray-100 border border-black rounded-lg flex items-center justify-center">
                         <div className="text-center">
-                          <Activity className="h-12 w-12 text-gray-500 mx-auto mb-2" />
-                          <p className="text-gray-400">Learning activity chart would be displayed here</p>
+                          <Activity className="h-12 w-12 text-black mx-auto mb-2" />
+                          <p className="text-gray-600">Learning activity chart would be displayed here</p>
                         </div>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white">Recent Activity</CardTitle>
+                    <CardTitle className="text-black">Recent Activity</CardTitle>
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
@@ -2739,28 +2739,28 @@ export default function FashionEducation() {
                         { type: 'started', course: 'Brand Building Bootcamp', time: '2 days ago', xp: 0 },
                         { type: 'certificate', course: 'Color Theory Mastery', time: '3 days ago', xp: 250 },
                       ].map((activity, index) => (
-                        <div key={index} className="flex items-center gap-4 p-3 bg-gray-800/30 rounded-lg">
+                        <div key={index} className="flex items-center gap-4 p-3 bg-gray-100 border border-gray-300 rounded-lg">
                           <div className={`p-2 rounded-full ${
-                            activity.type === 'completed' ? 'bg-green-500/20' :
-                            activity.type === 'achievement' ? 'bg-yellow-500/20' :
-                            activity.type === 'started' ? 'bg-blue-500/20' : 'bg-purple-500/20'
+                            activity.type === 'completed' ? 'bg-green-100 border border-green-600' :
+                            activity.type === 'achievement' ? 'bg-yellow-100 border border-yellow-600' :
+                            activity.type === 'started' ? 'bg-blue-100 border border-blue-600' : 'bg-purple-100 border border-purple-600'
                           }`}>
-                            {activity.type === 'completed' && <CheckCircle className="h-4 w-4 text-green-400" />}
-                            {activity.type === 'achievement' && <Trophy className="h-4 w-4 text-yellow-400" />}
-                            {activity.type === 'started' && <Play className="h-4 w-4 text-blue-400" />}
-                            {activity.type === 'certificate' && <Award className="h-4 w-4 text-purple-400" />}
+                            {activity.type === 'completed' && <CheckCircle className="h-4 w-4 text-green-600" />}
+                            {activity.type === 'achievement' && <Trophy className="h-4 w-4 text-yellow-600" />}
+                            {activity.type === 'started' && <Play className="h-4 w-4 text-blue-600" />}
+                            {activity.type === 'certificate' && <Award className="h-4 w-4 text-purple-600" />}
                           </div>
                           <div className="flex-1">
-                            <p className="text-white font-medium">
+                            <p className="text-black font-medium">
                               {activity.type === 'completed' && `Completed: ${activity.course}`}
                               {activity.type === 'achievement' && `Achievement unlocked: ${activity.name}`}
                               {activity.type === 'started' && `Started: ${activity.course}`}
                               {activity.type === 'certificate' && `Certificate earned: ${activity.course}`}
                             </p>
-                            <p className="text-gray-400 text-sm">{activity.time}</p>
+                            <p className="text-gray-600 text-sm">{activity.time}</p>
                           </div>
                           {activity.xp > 0 && (
-                            <Badge className="bg-purple-500/20 text-purple-400">
+                            <Badge className="bg-purple-100 border border-purple-600 text-purple-600">
                               +{activity.xp} XP
                             </Badge>
                           )}
@@ -2772,9 +2772,9 @@ export default function FashionEducation() {
               </div>
 
               <div className="space-y-6">
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white text-lg">Skill Progress</CardTitle>
+                    <CardTitle className="text-black text-lg">Skill Progress</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     {[
@@ -2786,12 +2786,18 @@ export default function FashionEducation() {
                     ].map((skill, index) => (
                       <div key={index} className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-white font-medium text-sm">{skill.skill}</span>
+                          <span className="text-black font-medium text-sm">{skill.skill}</span>
                           <div className="flex items-center gap-2">
-                            <Badge className={`text-xs bg-${skill.color}-500/20 text-${skill.color}-400`}>
+                            <Badge className={`text-xs ${
+                              skill.color === 'blue' ? 'bg-blue-100 border border-blue-600 text-blue-600' :
+                              skill.color === 'green' ? 'bg-green-100 border border-green-600 text-green-600' :
+                              skill.color === 'purple' ? 'bg-purple-100 border border-purple-600 text-purple-600' :
+                              skill.color === 'orange' ? 'bg-orange-100 border border-orange-600 text-orange-600' :
+                              'bg-pink-100 border border-pink-600 text-pink-600'
+                            }`}>
                               Level {skill.level}
                             </Badge>
-                            <span className="text-gray-400 text-xs">{skill.progress}%</span>
+                            <span className="text-gray-600 text-xs">{skill.progress}%</span>
                           </div>
                         </div>
                         <Progress value={skill.progress} className="h-2" />
@@ -2800,9 +2806,9 @@ export default function FashionEducation() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-gray-900/50 border-gray-800">
+                <Card className="bg-white border-black">
                   <CardHeader>
-                    <CardTitle className="text-white text-lg">Study Recommendations</CardTitle>
+                    <CardTitle className="text-black text-lg">Study Recommendations</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
                     {[
@@ -2825,24 +2831,24 @@ export default function FashionEducation() {
                         timeEstimate: '1 hour'
                       }
                     ].map((rec, index) => (
-                      <div key={index} className="p-3 bg-gray-800/30 rounded-lg">
+                      <div key={index} className="p-3 bg-gray-100 border border-gray-300 rounded-lg">
                         <div className="flex items-start justify-between mb-2">
-                          <h4 className="text-white font-medium text-sm">{rec.title}</h4>
+                          <h4 className="text-black font-medium text-sm">{rec.title}</h4>
                           <Badge className={`text-xs ${
-                            rec.priority === 'high' ? 'bg-red-500/20 text-red-400' :
-                            rec.priority === 'medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                            'bg-gray-500/20 text-gray-400'
+                            rec.priority === 'high' ? 'bg-red-100 border border-red-600 text-red-600' :
+                            rec.priority === 'medium' ? 'bg-yellow-100 border border-yellow-600 text-yellow-600' :
+                            'bg-gray-100 border border-gray-600 text-gray-600'
                           }`}>
                             {rec.priority}
                           </Badge>
                         </div>
-                        <p className="text-gray-400 text-xs mb-2">{rec.description}</p>
+                        <p className="text-gray-600 text-xs mb-2">{rec.description}</p>
                         <div className="flex items-center justify-between">
-                          <span className="text-gray-500 text-xs">{rec.timeEstimate}</span>
+                          <span className="text-gray-600 text-xs">{rec.timeEstimate}</span>
                           <Button 
                             size="sm" 
                             variant="outline" 
-                            className="h-6 px-2 text-xs border-gray-600"
+                            className="h-6 px-2 text-xs border-black text-black hover:bg-black hover:text-white"
                             onClick={() => toast({
                               title: "Recommendation Started",
                               description: `Starting: ${rec.title}`,
