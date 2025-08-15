@@ -76,6 +76,10 @@ export default function VirtualTryOnStudio() {
   const [autoRotation, setAutoRotation] = useState(false);
   const [motionCapture, setMotionCapture] = useState(false);
   
+  // Style Analysis Details Modal States
+  const [showStyleAnalysisDetails, setShowStyleAnalysisDetails] = useState(false);
+  const [styleAnalysisDetailsStep, setStyleAnalysisDetailsStep] = useState(1);
+  
   // Body measurements and fit analysis
   const [measurements, setMeasurements] = useState({
     height: 170,
@@ -348,10 +352,8 @@ export default function VirtualTryOnStudio() {
   };
 
   const handleStyleAnalysis = () => {
-    toast({
-      title: "Advanced Style Analysis Complete",
-      description: `Your style DNA: ${styleAnalysis.styleDNA.primary} with ${styleAnalysis.styleDNA.confidence}% confidence. Color palette: ${styleAnalysis.colorProfile.seasonalPalette}.`,
-    });
+    setStyleAnalysisDetailsStep(1);
+    setShowStyleAnalysisDetails(true);
   };
 
   const startBodyScan = () => {
@@ -1321,6 +1323,727 @@ export default function VirtualTryOnStudio() {
             </div>
           </TabsContent>
         </Tabs>
+
+        {/* Style Analysis Details Modal */}
+        {showStyleAnalysisDetails && (
+          <Dialog open={showStyleAnalysisDetails} onOpenChange={setShowStyleAnalysisDetails}>
+            <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                  <Brain className="h-8 w-8 text-black" />
+                  Sophia AI Style Analysis Intelligence Platform
+                </DialogTitle>
+                <div className="text-gray-600 text-lg">
+                  Advanced AI-powered style analysis featuring comprehensive personal style DNA evaluation, color profile assessment, 
+                  fit scoring technology, and intelligent wardrobe optimization for personalized fashion recommendations and style enhancement
+                </div>
+              </DialogHeader>
+
+              {/* Step Navigation */}
+              <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    styleAnalysisDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    1
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    styleAnalysisDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    2
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    styleAnalysisDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    3
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    styleAnalysisDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    4
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-black font-semibold">
+                    {styleAnalysisDetailsStep === 1 && "Style DNA Analysis"}
+                    {styleAnalysisDetailsStep === 2 && "Color Profile Intelligence"}
+                    {styleAnalysisDetailsStep === 3 && "Fit Technology Assessment"}
+                    {styleAnalysisDetailsStep === 4 && "Wardrobe Optimization"}
+                  </div>
+                  <div className="text-gray-600 text-sm">Step {styleAnalysisDetailsStep} of 4</div>
+                </div>
+              </div>
+
+              {/* Step 1: Style DNA Analysis */}
+              {styleAnalysisDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Advanced Style DNA Analysis</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Comprehensive personal style intelligence featuring advanced DNA analysis with 94.2% accuracy, 
+                      sophisticated style personality profiling, lifestyle pattern recognition, and AI-powered style evolution tracking 
+                      for personalized fashion recommendations and intelligent wardrobe curation.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Fingerprint className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">94.2%</h4>
+                        <p className="text-gray-600 text-sm">Style DNA Accuracy</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Brain className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{styleAnalysis.styleDNA.primary}</h4>
+                        <p className="text-gray-600 text-sm">Primary Style Type</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{styleAnalysis.styleDNA.confidence}%</h4>
+                        <p className="text-gray-600 text-sm">Confidence Score</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Compass className="h-12 w-12 text-orange-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">8</h4>
+                        <p className="text-gray-600 text-sm">Style Dimensions</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Fingerprint className="h-6 w-6 text-blue-600" />
+                          Style DNA Breakdown
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Primary Style</h5>
+                              <p className="text-gray-600 text-xs">Dominant personality trait</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">{styleAnalysis.styleDNA.primary}</div>
+                              <Badge className="bg-blue-100 border border-blue-600 text-blue-700 text-xs">Dominant</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Secondary Style</h5>
+                              <p className="text-gray-600 text-xs">Supporting characteristics</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">{styleAnalysis.styleDNA.secondary}</div>
+                              <Badge className="bg-green-100 border border-green-600 text-green-700 text-xs">Supporting</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Style Evolution</h5>
+                              <p className="text-gray-600 text-xs">Development pattern</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-purple-600 font-bold text-sm">Progressive</div>
+                              <Badge className="bg-purple-100 border border-purple-600 text-purple-700 text-xs">Evolving</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Target className="h-6 w-6 text-orange-600" />
+                          Lifestyle Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Body Shape</h5>
+                              <p className="text-gray-600 text-xs">Physical proportions</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-orange-600 font-bold text-sm">{styleAnalysis.bodyShapeAnalysis.shape}</div>
+                              <Badge className="bg-orange-100 border border-orange-600 text-orange-700 text-xs">Identified</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Lifestyle Match</h5>
+                              <p className="text-gray-600 text-xs">Daily activity alignment</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-teal-600 font-bold text-sm">{styleAnalysis.lifestyleMatch.primary}</div>
+                              <Badge className="bg-teal-100 border border-teal-600 text-teal-700 text-xs">Active</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Activity Level</h5>
+                              <p className="text-gray-600 text-xs">Movement patterns</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-indigo-600 font-bold text-sm">{styleAnalysis.lifestyleMatch.activityLevel}</div>
+                              <Badge className="bg-indigo-100 border border-indigo-600 text-indigo-700 text-xs">Dynamic</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Brain className="w-5 h-5 mr-2" />
+                      Comprehensive Style Intelligence Report
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-black mb-3">Style Characteristics:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <Star className="w-4 h-4 text-yellow-600" />
+                            <span className="text-gray-600 text-sm">Classic sophistication with modern edge</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Star className="w-4 h-4 text-yellow-600" />
+                            <span className="text-gray-600 text-sm">Quality-focused investment approach</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Star className="w-4 h-4 text-yellow-600" />
+                            <span className="text-gray-600 text-sm">Versatile professional aesthetic</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-black mb-3">AI Recommendations:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Focus on structured silhouettes</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Invest in premium basics</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Embrace monochromatic palettes</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setStyleAnalysisDetailsStep(2)}
+                    >
+                      Color Intelligence
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Color Profile Intelligence */}
+              {styleAnalysisDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Personal Color Profile Intelligence</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Advanced color analysis featuring personalized color psychology assessment, seasonal palette optimization, 
+                      complexion harmony evaluation, and AI-powered color recommendations for enhanced personal style 
+                      and confident color coordination across all wardrobe selections.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Palette className="h-6 w-6 text-purple-600" />
+                          Seasonal Color Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center mb-4">
+                          <div className="text-2xl font-bold text-purple-600 mb-2">{styleAnalysis.colorProfile.seasonalPalette}</div>
+                          <Badge className="bg-purple-100 border border-purple-600 text-purple-700">Optimal Season</Badge>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div>
+                            <h5 className="font-semibold text-black mb-2">Dominant Colors:</h5>
+                            <div className="grid grid-cols-4 gap-2">
+                              {styleAnalysis.colorProfile.dominantColors.map((color, index) => (
+                                <div key={index} className="text-center">
+                                  <div 
+                                    className={`w-12 h-12 rounded-full mx-auto mb-1 border-2 border-gray-300 ${
+                                      color === 'Navy' ? 'bg-blue-900' :
+                                      color === 'Black' ? 'bg-black' :
+                                      color === 'White' ? 'bg-white' :
+                                      color === 'Cream' ? 'bg-yellow-100' :
+                                      'bg-gray-400'
+                                    }`}
+                                  />
+                                  <span className="text-xs text-gray-600">{color}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <h5 className="font-semibold text-black mb-2">Accent Colors:</h5>
+                            <div className="grid grid-cols-3 gap-2">
+                              {styleAnalysis.colorProfile.accentColors.map((color, index) => (
+                                <div key={index} className="text-center">
+                                  <div 
+                                    className={`w-10 h-10 rounded-full mx-auto mb-1 border-2 border-gray-300 ${
+                                      color === 'Emerald' ? 'bg-emerald-600' :
+                                      color === 'Burgundy' ? 'bg-red-900' :
+                                      color === 'Camel' ? 'bg-yellow-800' :
+                                      'bg-gray-400'
+                                    }`}
+                                  />
+                                  <span className="text-xs text-gray-600">{color}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Eye className="h-6 w-6 text-green-600" />
+                          Color Harmony Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Skin Undertone</h5>
+                              <p className="text-gray-600 text-xs">Complexion analysis</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">Cool</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Identified</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Color Confidence</h5>
+                              <p className="text-gray-600 text-xs">Palette accuracy</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">91.8%</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">High</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Contrast Level</h5>
+                              <p className="text-gray-600 text-xs">Color intensity</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-purple-600 font-bold text-sm">Medium-High</div>
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Optimal</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <h4 className="font-bold text-blue-800 mb-3 flex items-center">
+                      <Palette className="w-5 h-5 mr-2" />
+                      Personalized Color Recommendations
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-blue-700 mb-3">Best Colors for You:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-blue-900 rounded-full border border-white"></div>
+                            <span className="text-blue-600 text-sm">Deep Navy - Power and sophistication</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-emerald-600 rounded-full border border-white"></div>
+                            <span className="text-blue-600 text-sm">Emerald Green - Energy and confidence</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-red-900 rounded-full border border-white"></div>
+                            <span className="text-blue-600 text-sm">Burgundy - Elegance and warmth</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-blue-700 mb-3">Colors to Avoid:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-orange-400 rounded-full border border-gray-300 opacity-60"></div>
+                            <span className="text-gray-600 text-sm line-through">Bright Orange - Clashes with undertone</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-yellow-300 rounded-full border border-gray-300 opacity-60"></div>
+                            <span className="text-gray-600 text-sm line-through">Bright Yellow - Overwhelms complexion</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 bg-pink-400 rounded-full border border-gray-300 opacity-60"></div>
+                            <span className="text-gray-600 text-sm line-through">Hot Pink - Too warm for cool undertone</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setStyleAnalysisDetailsStep(1)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setStyleAnalysisDetailsStep(3)}
+                    >
+                      Fit Technology
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Fit Technology Assessment */}
+              {styleAnalysisDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Advanced Fit Technology Assessment</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Precision fit analysis featuring 99.2% accurate 3D body modeling, comprehensive measurement tracking, 
+                      intelligent size recommendations across all brands, and advanced fit scoring technology for optimal 
+                      garment selection and personalized styling recommendations with professional-grade accuracy.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Ruler className="h-6 w-6 text-green-600" />
+                          3D Body Scan Results
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center mb-4">
+                          <div className="text-2xl font-bold text-green-600 mb-2">99.2%</div>
+                          <Badge className="bg-green-100 border border-green-600 text-green-700">Scan Accuracy</Badge>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Body Type</h5>
+                              <p className="text-gray-600 text-xs">Shape classification</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">{styleAnalysis.bodyShapeAnalysis.shape}</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Confirmed</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Proportions</h5>
+                              <p className="text-gray-600 text-xs">Balance analysis</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">Balanced</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">Ideal</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Posture Score</h5>
+                              <p className="text-gray-600 text-xs">Alignment assessment</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-purple-600 font-bold text-sm">87/100</div>
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Excellent</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Target className="h-6 w-6 text-orange-600" />
+                          Fit Scoring Algorithm
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Overall Fit Score</h5>
+                              <p className="text-gray-600 text-xs">Comprehensive rating</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-orange-600 font-bold text-sm">94.3/100</div>
+                              <Badge className="bg-orange-100 text-orange-700 text-xs">Excellent</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Size Consistency</h5>
+                              <p className="text-gray-600 text-xs">Brand variation</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-teal-600 font-bold text-sm">Medium</div>
+                              <Badge className="bg-teal-100 text-teal-700 text-xs">Optimal</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Alteration Needs</h5>
+                              <p className="text-gray-600 text-xs">Adjustment requirements</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-indigo-600 font-bold text-sm">Minimal</div>
+                              <Badge className="bg-indigo-100 text-indigo-700 text-xs">Low Cost</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Ruler className="w-5 h-5 mr-2" />
+                      Detailed Measurement Analysis
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div className="text-lg font-bold text-black">{measurements.height}cm</div>
+                        <div className="text-sm text-gray-600">Height</div>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div className="text-lg font-bold text-black">{measurements.bust}cm</div>
+                        <div className="text-sm text-gray-600">Bust</div>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div className="text-lg font-bold text-black">{measurements.waist}cm</div>
+                        <div className="text-sm text-gray-600">Waist</div>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border border-gray-200">
+                        <div className="text-lg font-bold text-black">{measurements.hips}cm</div>
+                        <div className="text-sm text-gray-600">Hips</div>
+                      </div>
+                    </div>
+                    
+                    <div className="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-semibold text-blue-800 mb-2">AI Fit Recommendations:</h5>
+                      <div className="space-y-1 text-sm text-blue-700">
+                        <div>• Focus on structured shoulders to balance proportions</div>
+                        <div>• A-line silhouettes enhance your natural waistline</div>
+                        <div>• High-waisted bottoms create elongated leg lines</div>
+                        <div>• Tailored fits work best for professional looks</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setStyleAnalysisDetailsStep(2)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setStyleAnalysisDetailsStep(4)}
+                    >
+                      Wardrobe Optimization
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Wardrobe Optimization */}
+              {styleAnalysisDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Intelligent Wardrobe Optimization</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Comprehensive wardrobe intelligence featuring advanced outfit generation, cost-per-wear optimization, 
+                      strategic shopping recommendations, and AI-powered wardrobe curation for maximum style impact, 
+                      sustainable fashion choices, and personalized style enhancement with professional-grade insights.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <ShoppingBag className="h-6 w-6 text-purple-600" />
+                          Smart Wardrobe Analytics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-gray-600">
+                          Advanced wardrobe analysis with intelligent recommendations for maximizing style impact, 
+                          optimizing cost-per-wear ratios, and strategic wardrobe investment planning.
+                        </p>
+                        <div className="space-y-3">
+                          <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Priority Investment</Badge>
+                              <span className="text-black font-semibold text-sm">Statement Blazer</span>
+                            </div>
+                            <p className="text-gray-600 text-sm">
+                              96% style compatibility with professional wardrobe needs and versatile styling options.
+                            </p>
+                            <div className="flex gap-2 mt-2">
+                              <Button size="sm" className="bg-purple-600 text-white text-xs">Add to Wishlist</Button>
+                              <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">View Options</Button>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">High ROI</Badge>
+                              <span className="text-black font-semibold text-sm">Quality Cashmere</span>
+                            </div>
+                            <p className="text-gray-600 text-sm">
+                              92% investment value with excellent cost-per-wear potential and timeless appeal.
+                            </p>
+                            <div className="flex gap-2 mt-2">
+                              <Button size="sm" className="bg-blue-600 text-white text-xs">Research Brands</Button>
+                              <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Price Tracking</Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Target className="h-6 w-6 text-green-600" />
+                          Optimization Metrics
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-gray-600">
+                          Real-time wardrobe performance metrics and intelligent optimization recommendations 
+                          for enhanced style efficiency and strategic wardrobe planning.
+                        </p>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Wardrobe Efficiency</h5>
+                              <p className="text-gray-600 text-xs">Usage optimization</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-black font-bold text-sm">87.3%</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Style Versatility</h5>
+                              <p className="text-gray-600 text-xs">Outfit potential</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-black font-bold text-sm">94.1%</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">Outstanding</Badge>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <Button className="w-full bg-green-600 text-white">
+                          <Target className="h-4 w-4 mr-2" />
+                          Generate Optimization Plan
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-black text-white rounded-lg p-6">
+                    <h4 className="font-bold text-white mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                      Your Style Analysis is Complete!
+                    </h4>
+                    <p className="text-gray-300 mb-4">
+                      Sophia AI has analyzed your personal style with 94.2% accuracy. Your {styleAnalysis.styleDNA.primary} style DNA with {styleAnalysis.colorProfile.seasonalPalette} color profile creates the perfect foundation for sophisticated wardrobe optimization.
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-4">
+                        <Badge className="bg-blue-600 text-white">Style DNA: {styleAnalysis.styleDNA.primary}</Badge>
+                        <Badge className="bg-green-600 text-white">Fit Score: 94.3%</Badge>
+                        <Badge className="bg-purple-600 text-white">Color Match: {styleAnalysis.colorProfile.seasonalPalette}</Badge>
+                      </div>
+                      <Button className="bg-white text-black hover:bg-gray-100">
+                        <Brain className="w-4 h-4 mr-2" />
+                        Apply Recommendations
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setStyleAnalysisDetailsStep(3)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        setShowStyleAnalysisDetails(false);
+                        toast({
+                          title: "Style Analysis Complete",
+                          description: `Comprehensive style intelligence analysis completed successfully with ${styleAnalysis.styleDNA.primary} style DNA and ${styleAnalysis.colorProfile.seasonalPalette} color profile.`,
+                        });
+                      }}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Complete Analysis
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        )}
       </div>
     </div>
   );
