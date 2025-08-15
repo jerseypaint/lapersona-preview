@@ -187,6 +187,138 @@ export default function ProductGifting() {
     setTrackingStep(1);
   };
 
+  // Application Details Modal States
+  const [isApplicationDetailsModalOpen, setIsApplicationDetailsModalOpen] = useState(false);
+  const [applicationDetailsStep, setApplicationDetailsStep] = useState(1);
+  const [selectedApplicationForDetails, setSelectedApplicationForDetails] = useState<any>(null);
+  const [applicationDetailsData, setApplicationDetailsData] = useState({
+    applicationId: "APP-2025-001",
+    campaign: {
+      brandName: "Glossier",
+      productName: "Complete Skincare Set",
+      productValue: "$150",
+      category: "Beauty",
+      description: "Full-size skincare essentials including cleanser, serum, and moisturizer",
+      requirements: "One Instagram Story mentioning @glossier within 7 days",
+      noContentRequired: false
+    },
+    applicationStatus: {
+      status: "Approved",
+      appliedDate: "Feb 8, 2025",
+      reviewedDate: "Feb 9, 2025",
+      approvalTime: "18 hours",
+      progress: 100,
+      currentStage: "Approved - Awaiting Shipment"
+    },
+    creatorProfile: {
+      name: "Sarah Johnson",
+      email: "sarah.johnson@email.com",
+      phone: "+1 (555) 123-4567",
+      location: "New York, NY",
+      socialPlatforms: {
+        instagram: {
+          handle: "@sarahjohnson",
+          followers: "12.4K",
+          engagement: "4.8%",
+          verified: true,
+          averageLikes: "595",
+          averageComments: "47"
+        },
+        tiktok: {
+          handle: "@sarahj_style",
+          followers: "8.2K",
+          engagement: "6.2%",
+          verified: false,
+          averageViews: "2.1K",
+          averageLikes: "430"
+        }
+      },
+      contentStyle: ["Minimalist", "Natural Beauty", "Sustainable Living"],
+      demographics: {
+        age: "25-34",
+        gender: "Female",
+        interests: ["Beauty", "Skincare", "Wellness", "Fashion"],
+        location: "Urban - New York Metro"
+      }
+    },
+    applicationDetails: {
+      submissionMethod: "Platform Application",
+      applicationScore: 92,
+      matchingCriteria: {
+        followersMatch: true,
+        engagementMatch: true,
+        demographicsMatch: true,
+        contentStyleMatch: true,
+        audienceMatch: true
+      },
+      competitionStats: {
+        totalApplicants: 127,
+        approvalRate: "18%",
+        userRanking: 8,
+        scoringBreakdown: {
+          followerCount: 25,
+          engagement: 28,
+          contentQuality: 22,
+          audienceAlignment: 17
+        }
+      }
+    },
+    campaignRequirements: {
+      contentDeadline: "7 days after receipt",
+      postingRequirements: ["Instagram Story", "Tag @glossier", "Use #GlossierPartner"],
+      contentGuidelines: {
+        tone: "Authentic and natural",
+        style: "Lifestyle focused",
+        restrictions: ["No competing brands", "No negative reviews"],
+        suggestions: ["Show before/after", "Demonstrate product use", "Share honest experience"]
+      },
+      deliverables: {
+        required: ["1 Instagram Story"],
+        optional: ["Instagram Post", "Product Review"],
+        timeline: "Within 7 days of product receipt"
+      }
+    },
+    shippingInfo: {
+      status: "Preparing for shipment",
+      estimatedShipDate: "Feb 12, 2025",
+      estimatedDelivery: "Feb 15-17, 2025",
+      shippingMethod: "Standard shipping",
+      trackingAvailable: false,
+      address: {
+        name: "Sarah Johnson",
+        street: "123 Fashion Ave, Apt 4B",
+        city: "New York",
+        state: "NY",
+        zipCode: "10001",
+        country: "United States"
+      }
+    },
+    communicationHistory: [
+      {
+        date: "Feb 9, 2025",
+        time: "2:30 PM",
+        type: "Approval Notification",
+        sender: "Glossier Team",
+        message: "Congratulations! Your application has been approved. We'll be shipping your skincare set within 3-5 business days.",
+        status: "sent"
+      },
+      {
+        date: "Feb 8, 2025",
+        time: "11:45 AM",
+        type: "Application Confirmation",
+        sender: "System",
+        message: "Thank you for applying to the Glossier Complete Skincare Set campaign. We'll review your application and get back to you within 24-48 hours.",
+        status: "sent"
+      }
+    ]
+  });
+
+  const handleViewApplicationDetails = (applicationData: any) => {
+    setSelectedApplicationForDetails(applicationData);
+    setIsApplicationDetailsModalOpen(true);
+    setApplicationDetailsStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -515,7 +647,11 @@ export default function ProductGifting() {
                         <Truck className="h-4 w-4 mr-2" />
                         Track Shipping
                       </Button>
-                      <Button variant="outline" size="sm" className="border-black text-black">
+                      <Button variant="outline" size="sm" className="border-black text-black" onClick={() => handleViewApplicationDetails({
+                        campaign: "Glossier - Complete Skincare Set",
+                        status: "Approved",
+                        applicationId: "APP-2025-001"
+                      })}>
                         <Eye className="h-4 w-4 mr-2" />
                         View Details
                       </Button>
@@ -582,7 +718,11 @@ export default function ProductGifting() {
                         <MessageSquare className="h-4 w-4 mr-2" />
                         Follow Up
                       </Button>
-                      <Button variant="outline" size="sm" className="border-black text-black">
+                      <Button variant="outline" size="sm" className="border-black text-black" onClick={() => handleViewApplicationDetails({
+                        campaign: "Reformation - Summer Dress Collection",
+                        status: "Pending",
+                        applicationId: "APP-2025-002"
+                      })}>
                         <Eye className="h-4 w-4 mr-2" />
                         View Details
                       </Button>
@@ -2171,6 +2311,702 @@ export default function ProductGifting() {
                       <>
                         <CheckCircle className="h-4 w-4 mr-2" />
                         Complete Tracking
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Application Details Modal */}
+        <Dialog open={isApplicationDetailsModalOpen} onOpenChange={() => setIsApplicationDetailsModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <Eye className="h-6 w-6" />
+                Application Details: {selectedApplicationForDetails?.campaign}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    applicationDetailsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${applicationDetailsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Application Overview
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${applicationDetailsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    applicationDetailsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${applicationDetailsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Creator Profile
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${applicationDetailsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    applicationDetailsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${applicationDetailsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Campaign Requirements
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${applicationDetailsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    applicationDetailsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${applicationDetailsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Status & Communications
+                  </span>
+                </div>
+              </div>
+
+              {/* Application Status Banner */}
+              <div className={`rounded-lg p-4 border-l-4 ${
+                applicationDetailsData.applicationStatus.status === 'Approved' 
+                  ? 'bg-gradient-to-r from-green-50 to-blue-50 border-green-500'
+                  : applicationDetailsData.applicationStatus.status === 'Pending'
+                  ? 'bg-gradient-to-r from-blue-50 to-yellow-50 border-blue-500'
+                  : 'bg-gradient-to-r from-red-50 to-gray-50 border-red-500'
+              }`}>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{applicationDetailsData.applicationStatus.status}</h4>
+                    <p className="text-sm text-gray-600">Application #{applicationDetailsData.applicationId} • {applicationDetailsData.campaign.brandName}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className={
+                      applicationDetailsData.applicationStatus.status === 'Approved' 
+                        ? 'bg-green-100 text-green-800'
+                        : applicationDetailsData.applicationStatus.status === 'Pending'
+                        ? 'bg-blue-100 text-blue-800'
+                        : 'bg-red-100 text-red-800'
+                    }>
+                      <Clock className="h-3 w-3 mr-1" />
+                      {applicationDetailsData.applicationStatus.currentStage}
+                    </Badge>
+                    <Badge className="bg-purple-100 text-purple-800">
+                      <Star className="h-3 w-3 mr-1" />
+                      Score: {applicationDetailsData.applicationDetails.applicationScore}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Application Progress</span>
+                    <span className="font-medium text-blue-600">{applicationDetailsData.applicationStatus.progress}% Complete</span>
+                  </div>
+                  <Progress value={applicationDetailsData.applicationStatus.progress} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Application Overview */}
+              {applicationDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Complete Application Overview</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Campaign Information</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Brand:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.campaign.brandName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Product:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.campaign.productName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Value:</span>
+                            <span className="font-medium text-green-600">{applicationDetailsData.campaign.productValue}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Category:</span>
+                            <span className="font-medium text-blue-600">{applicationDetailsData.campaign.category}</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-gray-200">
+                          <p className="text-sm text-gray-600">{applicationDetailsData.campaign.description}</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📊 Competition Analytics</h5>
+                        <div className="grid grid-cols-2 gap-4 text-center">
+                          <div>
+                            <div className="text-lg font-bold text-blue-800">{applicationDetailsData.applicationDetails.competitionStats.totalApplicants}</div>
+                            <div className="text-sm text-blue-600">Total Applicants</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-blue-800">{applicationDetailsData.applicationDetails.competitionStats.approvalRate}</div>
+                            <div className="text-sm text-blue-600">Approval Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-green-600">#{applicationDetailsData.applicationDetails.competitionStats.userRanking}</div>
+                            <div className="text-sm text-blue-600">Your Ranking</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-purple-600">{applicationDetailsData.applicationDetails.applicationScore}</div>
+                            <div className="text-sm text-blue-600">Application Score</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Application Timeline</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Applied Date:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.applicationStatus.appliedDate}</span>
+                          </div>
+                        </div>
+                        {applicationDetailsData.applicationStatus.reviewedDate && (
+                          <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <span className="text-gray-600">Reviewed Date:</span>
+                              <span className="font-medium text-black">{applicationDetailsData.applicationStatus.reviewedDate}</span>
+                            </div>
+                          </div>
+                        )}
+                        <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-green-600">Review Time:</span>
+                            <span className="font-medium text-green-800">{applicationDetailsData.applicationStatus.approvalTime}</span>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-blue-600">Current Status:</span>
+                            <span className="font-medium text-blue-800">{applicationDetailsData.applicationStatus.currentStage}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Matching Criteria</h5>
+                        <div className="space-y-2">
+                          {Object.entries(applicationDetailsData.applicationDetails.matchingCriteria).map(([key, value]) => (
+                            <div key={key} className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}:</span>
+                              <span className="flex items-center gap-1">
+                                {value ? (
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                ) : (
+                                  <X className="h-4 w-4 text-red-600" />
+                                )}
+                                <span className={`text-sm font-medium ${value ? 'text-green-600' : 'text-red-600'}`}>
+                                  {value ? 'Match' : 'No Match'}
+                                </span>
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Scoring Breakdown */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Application Scoring Breakdown</h4>
+                    <div className="grid md:grid-cols-4 gap-4">
+                      {Object.entries(applicationDetailsData.applicationDetails.competitionStats.scoringBreakdown).map(([key, value]) => (
+                        <div key={key} className="text-center">
+                          <div className="text-xl font-bold text-black">{value}/30</div>
+                          <div className="text-sm text-gray-600 capitalize">{key.replace(/([A-Z])/g, ' $1').trim()}</div>
+                          <Progress value={(value / 30) * 100} className="h-2 mt-2" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Creator Profile */}
+              {applicationDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Detailed Creator Profile Analysis</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Personal Information</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Full Name:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.creatorProfile.name}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Email:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.creatorProfile.email}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Phone:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.creatorProfile.phone}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Location:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.creatorProfile.location}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Content Style</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {applicationDetailsData.creatorProfile.contentStyle.map((style, index) => (
+                            <Badge key={index} variant="outline" className="border-black text-black">
+                              {style}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">👥 Demographics</h5>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Age Range:</span>
+                            <span className="font-medium text-blue-800">{applicationDetailsData.creatorProfile.demographics.age}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Gender:</span>
+                            <span className="font-medium text-blue-800">{applicationDetailsData.creatorProfile.demographics.gender}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-600">Location Type:</span>
+                            <span className="font-medium text-blue-800">{applicationDetailsData.creatorProfile.demographics.location}</span>
+                          </div>
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-blue-200">
+                          <h6 className="font-medium text-blue-800 mb-2">Interests:</h6>
+                          <div className="flex flex-wrap gap-1">
+                            {applicationDetailsData.creatorProfile.demographics.interests.map((interest, index) => (
+                              <span key={index} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                {interest}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Social Media Analytics</h4>
+                      
+                      {/* Instagram Analytics */}
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center gap-3 mb-3">
+                          <SiInstagram className="h-5 w-5 text-pink-600" />
+                          <h5 className="font-medium text-black">Instagram</h5>
+                          {applicationDetailsData.creatorProfile.socialPlatforms.instagram.verified && (
+                            <Badge variant="outline" className="border-blue-300 text-blue-600">
+                              <Verified className="h-3 w-3 mr-1" />
+                              Verified
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <span className="text-gray-600">Handle:</span>
+                            <div className="font-medium text-black">{applicationDetailsData.creatorProfile.socialPlatforms.instagram.handle}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Followers:</span>
+                            <div className="font-medium text-blue-600">{applicationDetailsData.creatorProfile.socialPlatforms.instagram.followers}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Engagement:</span>
+                            <div className="font-medium text-green-600">{applicationDetailsData.creatorProfile.socialPlatforms.instagram.engagement}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Avg. Likes:</span>
+                            <div className="font-medium text-purple-600">{applicationDetailsData.creatorProfile.socialPlatforms.instagram.averageLikes}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* TikTok Analytics */}
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center gap-3 mb-3">
+                          <SiTiktok className="h-5 w-5 text-black" />
+                          <h5 className="font-medium text-black">TikTok</h5>
+                          {!applicationDetailsData.creatorProfile.socialPlatforms.tiktok.verified && (
+                            <Badge variant="outline" className="border-gray-300 text-gray-600">
+                              Unverified
+                            </Badge>
+                          )}
+                        </div>
+                        <div className="grid grid-cols-2 gap-3 text-sm">
+                          <div>
+                            <span className="text-gray-600">Handle:</span>
+                            <div className="font-medium text-black">{applicationDetailsData.creatorProfile.socialPlatforms.tiktok.handle}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Followers:</span>
+                            <div className="font-medium text-blue-600">{applicationDetailsData.creatorProfile.socialPlatforms.tiktok.followers}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Engagement:</span>
+                            <div className="font-medium text-green-600">{applicationDetailsData.creatorProfile.socialPlatforms.tiktok.engagement}</div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Avg. Views:</span>
+                            <div className="font-medium text-purple-600">{applicationDetailsData.creatorProfile.socialPlatforms.tiktok.averageViews}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h5 className="font-medium text-yellow-800 mb-3">🏆 Platform Performance</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• Instagram engagement rate 23% above average</div>
+                          <div>• TikTok growth rate +15% in last 30 days</div>
+                          <div>• Cross-platform audience overlap: 67%</div>
+                          <div>• Content consistency score: 8.4/10</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Campaign Requirements */}
+              {applicationDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Complete Campaign Requirements & Guidelines</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Content Requirements</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Posting Requirements</h5>
+                        <div className="space-y-2">
+                          {applicationDetailsData.campaignRequirements.postingRequirements.map((req, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <CheckCircle className="h-4 w-4 text-green-600" />
+                              <span className="text-sm text-black">{req}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Deliverables</h5>
+                        <div className="space-y-3">
+                          <div>
+                            <h6 className="text-sm font-medium text-green-800 mb-1">Required:</h6>
+                            <div className="space-y-1">
+                              {applicationDetailsData.campaignRequirements.deliverables.required.map((item, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                  <Star className="h-3 w-3 text-green-600" />
+                                  <span className="text-sm text-black">{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <h6 className="text-sm font-medium text-blue-800 mb-1">Optional:</h6>
+                            <div className="space-y-1">
+                              {applicationDetailsData.campaignRequirements.deliverables.optional.map((item, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                  <Plus className="h-3 w-3 text-blue-600" />
+                                  <span className="text-sm text-gray-600">{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <div className="mt-3 pt-3 border-t border-gray-200">
+                          <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Timeline:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.campaignRequirements.deliverables.timeline}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">⏰ Important Deadlines</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div className="flex justify-between">
+                            <span>Content Deadline:</span>
+                            <span className="font-medium">{applicationDetailsData.campaignRequirements.contentDeadline}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Estimated Ship Date:</span>
+                            <span className="font-medium">{applicationDetailsData.shippingInfo.estimatedShipDate}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Estimated Delivery:</span>
+                            <span className="font-medium">{applicationDetailsData.shippingInfo.estimatedDelivery}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Content Guidelines</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Style Guidelines</h5>
+                        <div className="space-y-3 text-sm">
+                          <div>
+                            <span className="font-medium text-gray-700">Tone:</span>
+                            <span className="ml-2 text-black">{applicationDetailsData.campaignRequirements.contentGuidelines.tone}</span>
+                          </div>
+                          <div>
+                            <span className="font-medium text-gray-700">Style:</span>
+                            <span className="ml-2 text-black">{applicationDetailsData.campaignRequirements.contentGuidelines.style}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h5 className="font-medium text-red-800 mb-3">🚫 Restrictions</h5>
+                        <div className="space-y-1">
+                          {applicationDetailsData.campaignRequirements.contentGuidelines.restrictions.map((restriction, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <X className="h-3 w-3 text-red-600" />
+                              <span className="text-sm text-red-700">{restriction}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">💡 Content Suggestions</h5>
+                        <div className="space-y-1">
+                          {applicationDetailsData.campaignRequirements.contentGuidelines.suggestions.map((suggestion, index) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <Sparkles className="h-3 w-3 text-blue-600" />
+                              <span className="text-sm text-blue-700">{suggestion}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Shipping Information</h5>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Status:</span>
+                            <span className="font-medium text-blue-600">{applicationDetailsData.shippingInfo.status}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Method:</span>
+                            <span className="font-medium text-black">{applicationDetailsData.shippingInfo.shippingMethod}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Tracking:</span>
+                            <span className="font-medium text-gray-600">
+                              {applicationDetailsData.shippingInfo.trackingAvailable ? 'Available' : 'Not yet available'}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Status & Communications */}
+              {applicationDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Application Status & Communication History</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Communication Timeline</h4>
+                      
+                      <div className="space-y-3">
+                        {applicationDetailsData.communicationHistory.map((comm, index) => (
+                          <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                  <Mail className="h-4 w-4 text-blue-600" />
+                                </div>
+                                <div>
+                                  <h5 className="font-medium text-black text-sm">{comm.type}</h5>
+                                  <p className="text-xs text-gray-500">From: {comm.sender}</p>
+                                </div>
+                              </div>
+                              <div className="text-right text-xs text-gray-500">
+                                <div>{comm.date}</div>
+                                <div>{comm.time}</div>
+                              </div>
+                            </div>
+                            <p className="text-sm text-gray-600 bg-gray-50 p-3 rounded">
+                              {comm.message}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">✅ Next Steps</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div>• Wait for product shipment notification</div>
+                          <div>• Prepare content strategy and ideas</div>
+                          <div>• Review brand guidelines and hashtags</div>
+                          <div>• Set reminder for content deadline</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Application Actions</h4>
+                      
+                      <div className="space-y-3">
+                        <Button className="w-full bg-black text-white">
+                          <MessageSquare className="h-4 w-4 mr-2" />
+                          Contact Brand Team
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Download className="h-4 w-4 mr-2" />
+                          Download Guidelines PDF
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Calendar className="h-4 w-4 mr-2" />
+                          Add to Calendar
+                        </Button>
+                        <Button variant="outline" className="w-full border-black text-black">
+                          <Share2 className="h-4 w-4 mr-2" />
+                          Share Application
+                        </Button>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📱 Notification Settings</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Shipping Updates</span>
+                            <Switch checked />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Content Reminders</span>
+                            <Switch checked />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Campaign Updates</span>
+                            <Switch />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-gray-600">Brand Messages</span>
+                            <Switch checked />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">⚠️ Important Reminders</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• Content must be posted within 7 days</div>
+                          <div>• Tag @glossier in all posts</div>
+                          <div>• Use hashtag #GlossierPartner</div>
+                          <div>• Maintain authentic tone and style</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">🎉 Application Summary</h4>
+                    <div className="grid md:grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">{applicationDetailsData.applicationId}</div>
+                        <div className="text-sm text-gray-600">Application ID</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">{applicationDetailsData.applicationStatus.status}</div>
+                        <div className="text-sm text-gray-600">Current Status</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">{applicationDetailsData.campaign.productValue}</div>
+                        <div className="text-sm text-gray-600">Product Value</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-purple-600">{applicationDetailsData.applicationDetails.applicationScore}</div>
+                        <div className="text-sm text-gray-600">Application Score</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {applicationDetailsStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setApplicationDetailsStep(applicationDetailsStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {applicationDetailsStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Application review complete</div>
+                      <div className="text-xl font-bold text-black">{applicationDetailsData.applicationStatus.status}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (applicationDetailsStep < 4) {
+                        setApplicationDetailsStep(applicationDetailsStep + 1);
+                      } else {
+                        // Close modal and show success
+                        toast({
+                          title: "Application Review Complete!",
+                          description: `Your ${applicationDetailsData.campaign.productName} application is ${applicationDetailsData.applicationStatus.status.toLowerCase()}. ${applicationDetailsData.shippingInfo.trackingAvailable ? 'Tracking information will be available soon.' : 'You\'ll receive shipping notifications when your product ships.'}`,
+                        });
+                        setIsApplicationDetailsModalOpen(false);
+                        setApplicationDetailsStep(1);
+                      }
+                    }}
+                  >
+                    {applicationDetailsStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Complete Review
                       </>
                     ) : (
                       <>
