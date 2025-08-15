@@ -210,6 +210,8 @@ export default function FashionVideos() {
   const [videoDetailsStep, setVideoDetailsStep] = useState(1);
   const [showCreatorDetailsModal, setShowCreatorDetailsModal] = useState(false);
   const [creatorDetailsStep, setCreatorDetailsStep] = useState(1);
+  const [showUploadDetailsModal, setShowUploadDetailsModal] = useState(false);
+  const [uploadDetailsStep, setUploadDetailsStep] = useState(1);
   const [watchHistory, setWatchHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedVideos, setLikedVideos] = useState<string[]>([]);
@@ -383,6 +385,82 @@ export default function FashionVideos() {
       earningsGrowth: 187.3,
       audienceGrowth: 142.8,
       brandPartnerships: 234.5
+    }
+  });
+
+  // Comprehensive Upload Video Platform Data
+  const [uploadPlatformData] = useState({
+    overview: {
+      totalUploads: 45678,
+      dailyUploads: 456,
+      successRate: "99.7%",
+      averageUploadTime: "2:34 min",
+      maxFileSize: "8GB",
+      supportedFormats: "MP4, MOV, AVI, MKV",
+      processingAccuracy: "99.3%",
+      cloudStorage: "Unlimited"
+    },
+    capabilities: {
+      uploadProcessing: {
+        name: "Advanced Video Upload Engine",
+        description: "Professional-grade video upload and processing system with intelligent compression and optimization",
+        features: [
+          "Real-time video compression with quality preservation and adaptive bitrate encoding",
+          "Automatic metadata extraction with fashion content analysis and tag generation",
+          "Multi-format support with instant transcoding to optimal streaming formats",
+          "AI-powered content moderation with fashion industry compliance and brand safety"
+        ],
+        accuracy: "99.3%",
+        responseTime: "< 2.5min"
+      },
+      contentOptimization: {
+        name: "Fashion Content Intelligence",
+        description: "AI-powered content optimization with fashion-specific enhancement and discovery features",
+        features: [
+          "Automatic fashion item identification with product tagging and shopping integration",
+          "Smart thumbnail generation with fashion-focused composition and aesthetic analysis",
+          "Content categorization with trend analysis and audience targeting recommendations",
+          "Quality enhancement with color correction, stabilization, and fashion-specific filters"
+        ],
+        accuracy: "98.7%",
+        responseTime: "< 1.8min"
+      },
+      distributionEngine: {
+        name: "Global Fashion Video Distribution",
+        description: "Advanced video distribution network with optimized delivery and multi-platform publishing",
+        features: [
+          "Global CDN distribution with edge caching for instant worldwide video delivery",
+          "Multi-platform publishing with automatic format adaptation for social media channels",
+          "Smart scheduling with optimal posting times based on fashion audience analytics",
+          "Performance tracking with detailed analytics and engagement optimization insights"
+        ],
+        accuracy: "99.8%",
+        responseTime: "< 0.3s"
+      }
+    },
+    technicalInfrastructure: {
+      uploadTechnology: "Advanced parallel upload processing with resumable transfers and automatic error recovery",
+      videoProcessing: "GPU-accelerated transcoding with real-time preview generation and quality optimization",
+      storageSystem: "Enterprise cloud storage with automatic backup, version control, and instant retrieval",
+      securityProtocol: "End-to-end encryption with content protection and creator copyright management",
+      apiIntegration: "Direct integration with major fashion brands, social platforms, and e-commerce systems",
+      qualityControl: "Automated quality assurance with fashion industry standards compliance and brand guidelines"
+    },
+    professionalFeatures: {
+      uploadStudio: "Comprehensive upload studio with drag-and-drop interface, batch processing, and metadata management",
+      contentManager: "Advanced content management system with organization tools, collaboration features, and workflow automation",
+      analytics: "Detailed upload analytics with performance tracking, audience insights, and optimization recommendations",
+      scheduling: "Smart content scheduling with optimal timing analysis and automated publishing workflows",
+      monetization: "Integrated monetization tools with revenue tracking, brand partnership opportunities, and advertising integration",
+      collaboration: "Team collaboration features with role-based access, approval workflows, and project management tools"
+    },
+    userMetrics: {
+      uploadSuccess: 99.7,
+      processingSpeed: 94.8,
+      userSatisfaction: 96.2,
+      contentQuality: 95.6,
+      deliveryReliability: 99.3,
+      platformStability: 98.9
     }
   });
 
@@ -2392,10 +2470,23 @@ export default function FashionVideos() {
                   </Button>
                 </div>
 
-                <Button className="bg-black text-white">
-                  <Upload className="h-4 w-4 mr-2" />
-                  Upload Video
-                </Button>
+                <div className="flex flex-col space-y-2">
+                  <Button className="bg-black text-white">
+                    <Upload className="h-4 w-4 mr-2" />
+                    Upload Video
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                    onClick={() => {
+                      setShowUploadDetailsModal(true);
+                      setUploadDetailsStep(1);
+                    }}
+                  >
+                    <Eye className="w-3 h-3 mr-1" />
+                    Details
+                  </Button>
+                </div>
               </div>
             </div>
 
@@ -5589,6 +5680,493 @@ export default function FashionVideos() {
                       <Button 
                         className="bg-black text-white hover:bg-gray-800"
                         onClick={() => setShowCreatorDetailsModal(false)}
+                      >
+                        <Check className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Upload Video Details Modal */}
+          {showUploadDetailsModal && (
+            <Dialog open={showUploadDetailsModal} onOpenChange={setShowUploadDetailsModal}>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                    <Upload className="w-6 h-6 mr-3 text-black" />
+                    Fashion Video Upload Platform Details
+                    <Badge className="ml-3 bg-black text-white">{uploadDetailsStep} of 4</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {/* Step Progress Indicator */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                          uploadDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {uploadDetailsStep > step ? <Check className="w-5 h-5" /> : step}
+                        </div>
+                        {step < 4 && <div className={`w-12 h-1 ${uploadDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Step {uploadDetailsStep}: {
+                      uploadDetailsStep === 1 ? 'Upload Overview' :
+                      uploadDetailsStep === 2 ? 'Upload Capabilities' :
+                      uploadDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                    }
+                  </div>
+                </div>
+
+                {/* Step 1: Upload Overview */}
+                {uploadDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Upload className="w-5 h-5 mr-2" />
+                        Fashion Video Upload System
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Uploads</span>
+                              <div className="flex items-center">
+                                <Upload className="w-4 h-4 mr-1 text-green-500" />
+                                <span className="font-bold text-green-600">{uploadPlatformData.overview.totalUploads.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion videos uploaded</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Daily Uploads</span>
+                              <span className="font-bold text-blue-600">{uploadPlatformData.overview.dailyUploads}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Videos uploaded today</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Success Rate</span>
+                              <span className="font-bold text-purple-600">{uploadPlatformData.overview.successRate}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Upload completion rate</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Processing Accuracy</span>
+                              <span className="font-bold text-green-600">{uploadPlatformData.overview.processingAccuracy}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Video processing reliability</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Average Upload Time</span>
+                              <span className="font-bold text-orange-600">{uploadPlatformData.overview.averageUploadTime}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Per video processing time</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Max File Size</span>
+                              <span className="font-bold text-red-600">{uploadPlatformData.overview.maxFileSize}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Maximum supported file size</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Supported Formats</span>
+                              <span className="font-bold text-indigo-600">{uploadPlatformData.overview.supportedFormats}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Video format compatibility</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Cloud Storage</span>
+                              <span className="font-bold text-teal-600">{uploadPlatformData.overview.cloudStorage}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Storage capacity available</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                          AI-Powered Upload Intelligence
+                        </h4>
+                        <p className="text-gray-700 mb-4">
+                          Our upload platform leverages advanced AI to provide intelligent video processing, automatic optimization, and seamless fashion content distribution.
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">45K+</div>
+                            <div className="text-xs text-gray-600">Total Uploads</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">99.7%</div>
+                            <div className="text-xs text-gray-600">Success Rate</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-red-600 mb-1">2:34</div>
+                            <div className="text-xs text-gray-600">Avg Upload Time</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShowUploadDetailsModal(false)}>
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setUploadDetailsStep(2)}
+                      >
+                        Next: Upload Capabilities
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Upload Capabilities */}
+                {uploadDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Sparkles className="w-5 h-5 mr-2" />
+                        Advanced Upload Capabilities
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        {/* Upload Processing */}
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Upload className="w-4 h-4 mr-2 text-purple-500" />
+                            {uploadPlatformData.capabilities.uploadProcessing.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{uploadPlatformData.capabilities.uploadProcessing.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Processing Accuracy</div>
+                              <div className="font-bold text-purple-600">{uploadPlatformData.capabilities.uploadProcessing.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{uploadPlatformData.capabilities.uploadProcessing.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {uploadPlatformData.capabilities.uploadProcessing.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Content Optimization */}
+                        <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Sparkles className="w-4 h-4 mr-2 text-blue-500" />
+                            {uploadPlatformData.capabilities.contentOptimization.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{uploadPlatformData.capabilities.contentOptimization.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Optimization Accuracy</div>
+                              <div className="font-bold text-blue-600">{uploadPlatformData.capabilities.contentOptimization.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                              <div className="font-bold text-green-600">{uploadPlatformData.capabilities.contentOptimization.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {uploadPlatformData.capabilities.contentOptimization.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Distribution Engine */}
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Globe className="w-4 h-4 mr-2 text-green-500" />
+                            {uploadPlatformData.capabilities.distributionEngine.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{uploadPlatformData.capabilities.distributionEngine.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Distribution Accuracy</div>
+                              <div className="font-bold text-green-600">{uploadPlatformData.capabilities.distributionEngine.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Delivery Time</div>
+                              <div className="font-bold text-green-600">{uploadPlatformData.capabilities.distributionEngine.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {uploadPlatformData.capabilities.distributionEngine.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setUploadDetailsStep(1)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setUploadDetailsStep(3)}
+                      >
+                        Next: Technical Infrastructure
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Technical Infrastructure */}
+                {uploadDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Settings className="w-5 h-5 mr-2" />
+                        Upload Infrastructure & Performance
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <HardDrive className="w-4 h-4 mr-2 text-blue-500" />
+                            Advanced Upload Technology Stack
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.uploadTechnology}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.videoProcessing}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.storageSystem}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.securityProtocol}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.apiIntegration}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{uploadPlatformData.technicalInfrastructure.qualityControl}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Activity className="w-4 h-4 mr-2 text-purple-500" />
+                            Upload Performance Metrics
+                          </h4>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-purple-600 mb-1">{uploadPlatformData.userMetrics.uploadSuccess}%</div>
+                              <div className="text-xs text-gray-600">Upload Success</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-blue-600 mb-1">{uploadPlatformData.userMetrics.processingSpeed}%</div>
+                              <div className="text-xs text-gray-600">Processing Speed</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-green-600 mb-1">{uploadPlatformData.userMetrics.userSatisfaction}%</div>
+                              <div className="text-xs text-gray-600">User Satisfaction</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-orange-600 mb-1">{uploadPlatformData.userMetrics.contentQuality}%</div>
+                              <div className="text-xs text-gray-600">Content Quality</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-red-600 mb-1">{uploadPlatformData.userMetrics.deliveryReliability}%</div>
+                              <div className="text-xs text-gray-600">Delivery Reliability</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-indigo-600 mb-1">{uploadPlatformData.userMetrics.platformStability}%</div>
+                              <div className="text-xs text-gray-600">Platform Stability</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setUploadDetailsStep(2)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setUploadDetailsStep(4)}
+                      >
+                        Next: Professional Features
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {uploadDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Professional Upload Solutions
+                      </h3>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                        <h4 className="font-bold text-black mb-4 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Fashion Video Upload Management
+                        </h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Upload className="w-4 h-4 mr-2 text-blue-500" />
+                                Upload Studio
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.uploadStudio}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Settings className="w-4 h-4 mr-2 text-purple-500" />
+                                Content Manager
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.contentManager}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                                Analytics
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.analytics}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Clock className="w-4 h-4 mr-2 text-orange-500" />
+                                Scheduling
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.scheduling}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <DollarSign className="w-4 h-4 mr-2 text-red-500" />
+                                Monetization
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.monetization}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Users className="w-4 h-4 mr-2 text-indigo-500" />
+                                Collaboration
+                              </h5>
+                              <p className="text-sm text-gray-700">{uploadPlatformData.professionalFeatures.collaboration}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-black text-white rounded-lg p-6">
+                        <h4 className="font-bold text-white mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                          Ready to Transform Your Fashion Video Uploads?
+                        </h4>
+                        <p className="text-gray-300 mb-4">
+                          Access advanced upload processing with 99.7% success rate and professional-grade content management tools. 
+                          Transform your fashion content strategy with intelligent upload platform capabilities.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Badge className="bg-purple-600 text-white">
+                              45K+ Uploads
+                            </Badge>
+                            <Badge className="bg-blue-600 text-white">
+                              99.7% Success
+                            </Badge>
+                            <Badge className="bg-green-600 text-white">
+                              2:34 Avg Time
+                            </Badge>
+                          </div>
+                          <Button 
+                            className="bg-white text-black hover:bg-gray-100"
+                          >
+                            <Upload className="w-4 h-4 mr-2" />
+                            Launch Upload Studio
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setUploadDetailsStep(3)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setShowUploadDetailsModal(false)}
                       >
                         <Check className="w-4 h-4 mr-2" />
                         Complete
