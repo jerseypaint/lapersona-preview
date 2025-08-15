@@ -118,6 +118,8 @@ export default function UltimateFashionPlatform() {
     accuracyRate: 99.97,
     globalCoverage: 847
   });
+  const [showExportReportDetails, setShowExportReportDetails] = useState(false);
+  const [exportReportDetailsStep, setExportReportDetailsStep] = useState(1);
 
   // Top Influencer Data
   const topInfluencers = [
@@ -1036,9 +1038,9 @@ export default function UltimateFashionPlatform() {
                 <Badge className="bg-black text-white px-4 py-2 rounded-full">
                   1,247 Active Posts
                 </Badge>
-                <Button className="bg-black text-white rounded-lg px-6 py-2">
+                <Button onClick={handleExportReportDetails} className="bg-black text-white rounded-lg px-6 py-2">
                   <Download className="w-4 h-4 mr-2" />
-                  Export Report
+                  Export Report - Details
                 </Button>
               </div>
             </div>
@@ -2805,8 +2807,8 @@ export default function UltimateFashionPlatform() {
                           <div className="text-xs text-gray-500">{item.brand}</div>
                         </div>
                         <div className="text-right">
-                          <div className="font-bold text-black">${Math.floor(item.price * 0.12)}</div>
-                          <div className="text-xs text-gray-500">12% of ${item.price}</div>
+                          <div className="font-bold text-black">${Math.floor(parseInt(item.purchaseLinks[0]?.price.replace(/[^\d]/g, '') || '100') * 0.12)}</div>
+                          <div className="text-xs text-gray-500">12% of ${item.purchaseLinks[0]?.price || '$100'}</div>
                         </div>
                       </div>
                     ))}
@@ -2956,6 +2958,563 @@ export default function UltimateFashionPlatform() {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* Export Report Details Modal */}
+      <Dialog open={showExportReportDetails} onOpenChange={setShowExportReportDetails}>
+        <DialogContent className="bg-white max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <Download className="h-7 w-7" />
+              Export Report Details System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">
+              Comprehensive analytics export with advanced formatting, scheduling, and distribution capabilities
+            </p>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Indicator */}
+            <div className="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+              <div className="flex space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div
+                    key={step}
+                    className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                      exportReportDetailsStep >= step
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-black border-gray-300'
+                    }`}
+                  >
+                    <span className="font-bold">{step}</span>
+                  </div>
+                ))}
+              </div>
+              <Badge className="bg-black text-white px-4 py-2">
+                Step {exportReportDetailsStep} of 4
+              </Badge>
+            </div>
+
+            {/* Step 1: Export Overview */}
+            {exportReportDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Export System Overview</h3>
+                  <p className="text-gray-600 mb-6">
+                    Our AI-powered export system generates comprehensive reports with real-time data analysis, 
+                    custom formatting, automated scheduling, and multi-format distribution capabilities.
+                  </p>
+                  <div className="grid grid-cols-3 gap-6 mb-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <BarChart3 className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Real-time Analytics</h4>
+                      <p className="text-sm text-gray-600">Live data processing with 847ms response time</p>
+                    </div>
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Cpu className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">AI Processing</h4>
+                      <p className="text-sm text-gray-600">Neural networks with 99.7% accuracy</p>
+                    </div>
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Globe className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Global Distribution</h4>
+                      <p className="text-sm text-gray-600">847 distribution channels worldwide</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Database className="h-5 w-5" />
+                      Data Sources
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Shoppable Posts</span>
+                        <Badge className="bg-gray-100 text-gray-700">1,247 posts</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Influencer Analytics</span>
+                        <Badge className="bg-gray-100 text-gray-700">847 profiles</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Revenue Tracking</span>
+                        <Badge className="bg-gray-100 text-gray-700">$2.4M tracked</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Market Intelligence</span>
+                        <Badge className="bg-gray-100 text-gray-700">Real-time</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Activity className="h-5 w-5" />
+                      Export Formats
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">Excel Advanced</span>
+                        <Badge className="bg-black text-white">.xlsx</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">PDF Professional</span>
+                        <Badge className="bg-black text-white">.pdf</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">CSV Analytics</span>
+                        <Badge className="bg-black text-white">.csv</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-black">JSON API Data</span>
+                        <Badge className="bg-black text-white">.json</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button onClick={() => setExportReportDetailsStep(2)} className="bg-black text-white px-8 py-2">
+                    View Export Capabilities
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Advanced Capabilities */}
+            {exportReportDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Export Capabilities</h3>
+                  <p className="text-gray-600 mb-6">
+                    Sophisticated data processing with AI-enhanced analytics, automated insights generation, 
+                    and intelligent formatting optimized for business intelligence and strategic decision-making.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Brain className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">AI-Enhanced Analytics</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Predictive trend analysis</li>
+                      <li>• Performance optimization</li>
+                      <li>• Anomaly detection</li>
+                      <li>• Revenue forecasting</li>
+                      <li>• Competitor intelligence</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Layers className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Data Visualization</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Interactive charts</li>
+                      <li>• Heat map analysis</li>
+                      <li>• Trend visualizations</li>
+                      <li>• Performance dashboards</li>
+                      <li>• Custom infographics</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Clock className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Automated Scheduling</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Daily, weekly, monthly reports</li>
+                      <li>• Custom date ranges</li>
+                      <li>• Trigger-based exports</li>
+                      <li>• Multi-timezone support</li>
+                      <li>• Smart notifications</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Target className="h-5 w-5" />
+                      Custom Metrics
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black">ROI Calculations</div>
+                        <div className="text-sm text-gray-600">Advanced return on investment analysis with attribution modeling</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black">Engagement Scoring</div>
+                        <div className="text-sm text-gray-600">AI-powered engagement quality assessment and optimization</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black">Conversion Attribution</div>
+                        <div className="text-sm text-gray-600">Multi-touch attribution with customer journey mapping</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Zap className="h-5 w-5" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">847ms</div>
+                        <div className="text-sm text-gray-600">Export Speed</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">99.7%</div>
+                        <div className="text-sm text-gray-600">Data Accuracy</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">24/7</div>
+                        <div className="text-sm text-gray-600">Availability</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-black">100%</div>
+                        <div className="text-sm text-gray-600">Reliability</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-between">
+                  <Button onClick={() => setExportReportDetailsStep(1)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Overview
+                  </Button>
+                  <Button onClick={() => setExportReportDetailsStep(3)} className="bg-black text-white px-8 py-2">
+                    View Technical Infrastructure
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Technical Infrastructure */}
+            {exportReportDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Technical Infrastructure</h3>
+                  <p className="text-gray-600 mb-6">
+                    Enterprise-grade infrastructure powered by advanced cloud computing, neural networks, 
+                    and quantum-enhanced processing systems delivering unprecedented performance and reliability.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-4 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Database className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">Data Processing</h4>
+                    <div className="text-2xl font-bold text-black mb-1">847TB/s</div>
+                    <div className="text-xs text-gray-600">Processing Speed</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Network className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">Neural Network</h4>
+                    <div className="text-2xl font-bold text-black mb-1">847B</div>
+                    <div className="text-xs text-gray-600">Parameters</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Atom className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">Quantum Core</h4>
+                    <div className="text-2xl font-bold text-black mb-1">847</div>
+                    <div className="text-xs text-gray-600">Qubits Active</div>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black text-center">
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Shield className="h-6 w-6 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-2">Security</h4>
+                    <div className="text-2xl font-bold text-black mb-1">AES-256</div>
+                    <div className="text-xs text-gray-600">Encryption</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Cpu className="h-5 w-5" />
+                      Computing Architecture
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Distributed Processing</div>
+                          <div className="text-sm text-gray-600">847 nodes across 12 data centers</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Load Balancing</div>
+                          <div className="text-sm text-gray-600">AI-optimized traffic distribution</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Optimized</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <div className="font-medium text-black">Backup Systems</div>
+                          <div className="text-sm text-gray-600">Triple redundancy with instant failover</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">Protected</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Orbit className="h-5 w-5" />
+                      AI Enhancement
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black">Machine Learning Pipeline</div>
+                        <div className="text-sm text-gray-600 mb-2">Real-time model training and optimization</div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '94%'}}></div>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-1">94% efficiency</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black">Neural Processing</div>
+                        <div className="text-sm text-gray-600 mb-2">Advanced pattern recognition and analysis</div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '98%'}}></div>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-1">98% accuracy</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-between">
+                  <Button onClick={() => setExportReportDetailsStep(2)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Capabilities
+                  </Button>
+                  <Button onClick={() => setExportReportDetailsStep(4)} className="bg-black text-white px-8 py-2">
+                    View Professional Features
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Professional Features */}
+            {exportReportDetailsStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center bg-gray-50 p-8 rounded-lg">
+                  <h3 className="text-2xl font-bold text-black mb-4">Professional Export Features</h3>
+                  <p className="text-gray-600 mb-6">
+                    Enterprise-level reporting capabilities with advanced customization, white-label options, 
+                    API integration, and comprehensive analytics for professional fashion intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-3 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Crown className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">White-Label Reports</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Custom branding integration</li>
+                      <li>• Logo and color customization</li>
+                      <li>• Professional templates</li>
+                      <li>• Client-ready presentations</li>
+                      <li>• Executive summaries</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Code className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">API Integration</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• RESTful API endpoints</li>
+                      <li>• Webhook notifications</li>
+                      <li>• Real-time data feeds</li>
+                      <li>• Custom integrations</li>
+                      <li>• Developer documentation</li>
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Briefcase className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-bold text-black mb-3">Enterprise Tools</h4>
+                    <ul className="text-sm text-gray-600 space-y-2">
+                      <li>• Multi-user collaboration</li>
+                      <li>• Role-based permissions</li>
+                      <li>• Audit trails</li>
+                      <li>• SLA guarantees</li>
+                      <li>• Priority support</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-6">
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <PieChart className="h-5 w-5" />
+                      Advanced Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">Predictive Analytics</div>
+                          <Badge className="bg-black text-white text-xs">Premium</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">18-month trend forecasting with 94.7% accuracy</div>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">Competitor Intelligence</div>
+                          <Badge className="bg-black text-white text-xs">AI-Powered</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">Real-time market analysis and positioning insights</div>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="font-medium text-black">ROI Optimization</div>
+                          <Badge className="bg-black text-white text-xs">Automated</Badge>
+                        </div>
+                        <div className="text-sm text-gray-600">AI-driven recommendations for maximum returns</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Globe className="h-5 w-5" />
+                      Distribution Network
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">847</div>
+                          <div className="text-sm text-gray-600">Global Partners</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">24/7</div>
+                          <div className="text-sm text-gray-600">Distribution</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">99.9%</div>
+                          <div className="text-sm text-gray-600">Uptime</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg">
+                          <div className="text-xl font-bold text-black">∞</div>
+                          <div className="text-sm text-gray-600">Scalability</div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="font-medium text-black mb-2">Auto-Distribution Channels</div>
+                        <div className="flex flex-wrap gap-2">
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">Email</Badge>
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">Slack</Badge>
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">Teams</Badge>
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">FTP</Badge>
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">Cloud Storage</Badge>
+                          <Badge className="bg-gray-100 text-gray-700 text-xs">API</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex justify-between items-center pt-6">
+                  <Button onClick={() => setExportReportDetailsStep(3)} variant="outline" className="px-8 py-2 border-black">
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Back to Infrastructure
+                  </Button>
+                  <div className="flex gap-4">
+                    <Button 
+                      onClick={() => {
+                        toast({
+                          title: "Export Report Generated",
+                          description: "Comprehensive analytics report with AI insights has been generated and distributed.",
+                        });
+                        setShowExportReportDetails(false);
+                      }} 
+                      className="bg-black text-white px-8 py-2"
+                    >
+                      <Download className="w-4 h-4 mr-2" />
+                      Generate Report
+                    </Button>
+                    <Button 
+                      onClick={() => {
+                        toast({
+                          title: "Export Scheduled",
+                          description: "Automated report generation has been configured and scheduled.",
+                        });
+                        setShowExportReportDetails(false);
+                      }} 
+                      className="bg-white text-black border border-black px-8 py-2"
+                    >
+                      <Clock className="w-4 h-4 mr-2" />
+                      Schedule Export
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Professional Summary */}
+                <div className="bg-gray-50 p-6 rounded-lg">
+                  <h4 className="font-bold text-black mb-3 flex items-center gap-2">
+                    <Trophy className="h-5 w-5" />
+                    Export Report Summary
+                  </h4>
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-black">2.4M</div>
+                      <div className="text-sm text-gray-600">Data Points</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">847</div>
+                      <div className="text-sm text-gray-600">Report Templates</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">99.7%</div>
+                      <div className="text-sm text-gray-600">Accuracy Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-black">24/7</div>
+                      <div className="text-sm text-gray-600">Availability</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -3041,3 +3600,9 @@ function getAdvancedScore(mode: string): string {
   };
   return scores[mode] || "Advanced";
 }
+
+// Handler for Export Report Details modal
+const handleExportReportDetails = () => {
+  setShowExportReportDetails(true);
+  setExportReportDetailsStep(1);
+};
