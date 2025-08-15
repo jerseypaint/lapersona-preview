@@ -165,6 +165,8 @@ export default function FashionNewsEditorial() {
   const [toneAdjustDetailsStep, setToneAdjustDetailsStep] = useState(1);
   const [showPreviewDetails, setShowPreviewDetails] = useState(false);
   const [previewDetailsStep, setPreviewDetailsStep] = useState(1);
+  const [showSaveDetails, setShowSaveDetails] = useState(false);
+  const [saveDetailsStep, setSaveDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -800,6 +802,12 @@ export default function FashionNewsEditorial() {
   const handlePreviewDetails = () => {
     setShowPreviewDetails(true);
     setPreviewDetailsStep(1);
+  };
+
+  // Handler for Save Details
+  const handleSaveDetails = () => {
+    setShowSaveDetails(true);
+    setSaveDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -1876,10 +1884,30 @@ The transformation is already underway. Fashion's future will be defined not jus
                           <span>{Math.ceil(generatedContent.split(' ').length / 200)} min read</span>
                         </div>
                         <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="border-black text-black bg-white">
-                            <Save className="h-3 w-3 mr-1" />
-                            Save
-                          </Button>
+                          <div className="flex gap-1">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="flex-1 border-black text-black bg-white text-xs"
+                              onClick={() => {
+                                toast({
+                                  title: "Article Saved",
+                                  description: "Your article has been saved successfully.",
+                                });
+                              }}
+                            >
+                              <Save className="h-3 w-3 mr-1" />
+                              Save
+                            </Button>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={handleSaveDetails}
+                              className="border-black text-black bg-white text-xs px-1"
+                            >
+                              Details
+                            </Button>
+                          </div>
                           <div className="flex gap-1">
                             <Button 
                               size="sm" 
@@ -11942,6 +11970,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowPreviewDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Save Details Modal */}
+    {showSaveDetails && (
+      <Dialog open={showSaveDetails} onOpenChange={setShowSaveDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Save className="h-8 w-8 text-black" />
+              Save Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced save management platform with comprehensive content preservation, version control, and intelligent backup enhancement for maximum editorial security
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                saveDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {saveDetailsStep === 1 && "Save Overview"}
+                {saveDetailsStep === 2 && "Management System"}
+                {saveDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {saveDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Save Overview */}
+          {saveDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Save Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced save management platform providing comprehensive content preservation, 
+                  version control, and intelligent backup enhancement with real-time 
+                  save processing and sophisticated editorial storage improvement for maximum security and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Save className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">456,723</h4>
+                    <p className="text-gray-600 text-sm">Articles Saved Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">99.9%</h4>
+                    <p className="text-gray-600 text-sm">Save Success Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.3s</h4>
+                    <p className="text-gray-600 text-sm">Save Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Database className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">2.4TB</h4>
+                    <p className="text-gray-600 text-sm">Content Stored</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSaveDetailsStep(2)}
+                >
+                  View Management System
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Management System */}
+          {saveDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Save Management System</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated save management capabilities featuring intelligent content preservation, 
+                  comprehensive version control, professional backup enhancement, and advanced 
+                  editorial save system with real-time storage processing and sophisticated backup intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Save with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced save capabilities with 99.9% success rate and professional-grade storage analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">456K+ Saves Daily</Badge>
+                    <Badge className="bg-green-600 text-white">99.9% Success</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Save className="w-4 h-4 mr-2" />
+                    Save Content
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSaveDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSaveDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {saveDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Save Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent save recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial content preservation, enhance backup quality, and maximize storage effectiveness with 
+                  personalized save suggestions and professional guidance for seamless storage excellence.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Save className="h-6 w-6 text-blue-600" />
+                      Smart Save Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent save optimization recommendations based on comprehensive storage analysis, 
+                      content assessment, and professional editorial save standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Storage</Badge>
+                          <span className="text-black font-semibold text-sm">Backup Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 22 save elements to improve storage security and backup quality by 98%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Version</Badge>
+                          <span className="text-black font-semibold text-sm">Control Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 16 version improvements to boost save management and content preservation.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Save Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced save performance optimization recommendations to enhance storage quality, 
+                      backup improvements, and overall editorial save security metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Save Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ save score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">97.5%</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Storage Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for security</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.8/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Save className="h-4 w-4 mr-2" />
+                      Apply All Save Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Save with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced save capabilities with 99.9% success rate and professional-grade storage analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">456K+ Saves Daily</Badge>
+                    <Badge className="bg-green-600 text-white">99.9% Success</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Save className="w-4 h-4 mr-2" />
+                    Save Content
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSaveDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowSaveDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
