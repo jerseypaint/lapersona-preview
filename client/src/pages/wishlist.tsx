@@ -105,6 +105,7 @@ export default function AdvancedWishlist() {
   
   // Modal States
   const [modals, setModals] = useState({
+    createWishlist: false,
     createCollection: false,
     editCollection: false,
     moveItems: false,
@@ -123,6 +124,25 @@ export default function AdvancedWishlist() {
   });
   
   // Form States
+  const [newWishlist, setNewWishlist] = useState({
+    name: "",
+    description: "",
+    category: "",
+    brand: "",
+    price: "",
+    originalPrice: "",
+    imageUrl: "",
+    retailer: "",
+    color: "",
+    size: "",
+    priority: "medium",
+    notes: "",
+    collection: "",
+    priceDropAlert: true,
+    tags: [] as string[],
+    occasionTags: [] as string[],
+    seasonTags: [] as string[]
+  });
   const [newCollection, setNewCollection] = useState({
     name: "",
     description: "",
@@ -465,6 +485,35 @@ export default function AdvancedWishlist() {
     setModals(prev => ({ ...prev, [modalName]: false }));
   };
 
+  const handleCreateWishlist = () => {
+    if (newWishlist.name.trim() && newWishlist.brand.trim()) {
+      toast({
+        title: "Item Added to Wishlist",
+        description: `"${newWishlist.name}" by ${newWishlist.brand} has been added to your wishlist.`,
+      });
+      setNewWishlist({
+        name: "",
+        description: "",
+        category: "",
+        brand: "",
+        price: "",
+        originalPrice: "",
+        imageUrl: "",
+        retailer: "",
+        color: "",
+        size: "",
+        priority: "medium",
+        notes: "",
+        collection: "",
+        priceDropAlert: true,
+        tags: [] as string[],
+        occasionTags: [] as string[],
+        seasonTags: [] as string[]
+      });
+      closeModal('createWishlist');
+    }
+  };
+
   const handleCreateCollection = () => {
     if (newCollection.name.trim()) {
       toast({
@@ -585,8 +634,15 @@ export default function AdvancedWishlist() {
               <div className="text-sm text-gray-600">Total Wishlist Value</div>
               <div className="flex gap-2">
                 <Button 
-                  onClick={() => openModal('createCollection')}
+                  onClick={() => openModal('createWishlist')}
                   className="bg-black text-white hover:bg-gray-800"
+                >
+                  <Heart className="h-4 w-4 mr-2" />
+                  Create Wishlist
+                </Button>
+                <Button 
+                  onClick={() => openModal('createCollection')}
+                  className="bg-white text-black border border-black hover:bg-gray-50"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   New Collection
@@ -1873,6 +1929,272 @@ export default function AdvancedWishlist() {
                 className="bg-black text-white hover:bg-gray-800"
               >
                 Apply Changes
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Wishlist Dialog */}
+      <Dialog open={modals.createWishlist} onOpenChange={() => closeModal('createWishlist')}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center">
+              <Heart className="h-6 w-6 mr-2 text-red-500" />
+              Create New Wishlist Item
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="mt-6 space-y-6">
+            {/* Basic Information */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Item Name*</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Hermès Birkin 35 Togo Leather"
+                  value={newWishlist.name}
+                  onChange={(e) => setNewWishlist({...newWishlist, name: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Brand*</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Hermès"
+                  value={newWishlist.brand}
+                  onChange={(e) => setNewWishlist({...newWishlist, brand: e.target.value})}
+                />
+              </div>
+            </div>
+
+            {/* Category and Price */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <Label className="text-base font-medium">Category</Label>
+                <Select value={newWishlist.category} onValueChange={(value) => setNewWishlist({...newWishlist, category: value})}>
+                  <SelectTrigger className="bg-white border-2 border-black mt-2">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="handbags">Handbags</SelectItem>
+                    <SelectItem value="shoes">Shoes</SelectItem>
+                    <SelectItem value="clothing">Clothing</SelectItem>
+                    <SelectItem value="jewelry">Jewelry</SelectItem>
+                    <SelectItem value="accessories">Accessories</SelectItem>
+                    <SelectItem value="beauty">Beauty</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label className="text-base font-medium">Current Price</Label>
+                <Input 
+                  type="number"
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="0"
+                  value={newWishlist.price}
+                  onChange={(e) => setNewWishlist({...newWishlist, price: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Original Price</Label>
+                <Input 
+                  type="number"
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="0"
+                  value={newWishlist.originalPrice}
+                  onChange={(e) => setNewWishlist({...newWishlist, originalPrice: e.target.value})}
+                />
+              </div>
+            </div>
+
+            {/* Product Details */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <Label className="text-base font-medium">Retailer</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Hermès Boutique"
+                  value={newWishlist.retailer}
+                  onChange={(e) => setNewWishlist({...newWishlist, retailer: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Color</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., Étoupe"
+                  value={newWishlist.color}
+                  onChange={(e) => setNewWishlist({...newWishlist, color: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Size</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="e.g., 35cm"
+                  value={newWishlist.size}
+                  onChange={(e) => setNewWishlist({...newWishlist, size: e.target.value})}
+                />
+              </div>
+            </div>
+
+            {/* Priority and Collection */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Priority Level</Label>
+                <Select value={newWishlist.priority} onValueChange={(value) => setNewWishlist({...newWishlist, priority: value})}>
+                  <SelectTrigger className="bg-white border-2 border-black mt-2">
+                    <SelectValue placeholder="Select priority" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="high">High Priority</SelectItem>
+                    <SelectItem value="medium">Medium Priority</SelectItem>
+                    <SelectItem value="low">Low Priority</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label className="text-base font-medium">Add to Collection</Label>
+                <Select value={newWishlist.collection} onValueChange={(value) => setNewWishlist({...newWishlist, collection: value})}>
+                  <SelectTrigger className="bg-white border-2 border-black mt-2">
+                    <SelectValue placeholder="Select collection" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="">No Collection</SelectItem>
+                    <SelectItem value="Luxury Investments">Luxury Investments</SelectItem>
+                    <SelectItem value="Timeless Classics">Timeless Classics</SelectItem>
+                    <SelectItem value="Seasonal Favorites">Seasonal Favorites</SelectItem>
+                    <SelectItem value="Designer Shoes">Designer Shoes</SelectItem>
+                    <SelectItem value="Statement Jewelry">Statement Jewelry</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+
+            {/* Image URL and Description */}
+            <div className="space-y-4">
+              <div>
+                <Label className="text-base font-medium">Image URL</Label>
+                <Input 
+                  className="bg-white border-2 border-black text-black mt-2" 
+                  placeholder="https://example.com/product-image.jpg"
+                  value={newWishlist.imageUrl}
+                  onChange={(e) => setNewWishlist({...newWishlist, imageUrl: e.target.value})}
+                />
+              </div>
+              <div>
+                <Label className="text-base font-medium">Description & Notes</Label>
+                <Textarea
+                  placeholder="Add your personal notes, styling ideas, or special details about this item..."
+                  className="bg-white border-2 border-black text-black mt-2"
+                  rows={4}
+                  value={newWishlist.notes}
+                  onChange={(e) => setNewWishlist({...newWishlist, notes: e.target.value})}
+                />
+              </div>
+            </div>
+
+            {/* Occasions and Seasons */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="text-base font-medium">Occasions</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  {["Business", "Evening", "Travel", "Casual", "Formal", "Weekend"].map((occasion) => (
+                    <div key={occasion} className="flex items-center space-x-2">
+                      <Checkbox 
+                        id={`occasion-${occasion}`}
+                        checked={newWishlist.occasionTags.includes(occasion)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setNewWishlist({...newWishlist, occasionTags: [...newWishlist.occasionTags, occasion]});
+                          } else {
+                            setNewWishlist({...newWishlist, occasionTags: newWishlist.occasionTags.filter(t => t !== occasion)});
+                          }
+                        }}
+                      />
+                      <Label htmlFor={`occasion-${occasion}`} className="text-sm">{occasion}</Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <Label className="text-base font-medium">Seasons</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  {["Spring", "Summer", "Fall", "Winter", "All Season"].map((season) => (
+                    <div key={season} className="flex items-center space-x-2">
+                      <Checkbox 
+                        id={`season-${season}`}
+                        checked={newWishlist.seasonTags.includes(season)}
+                        onCheckedChange={(checked) => {
+                          if (checked) {
+                            setNewWishlist({...newWishlist, seasonTags: [...newWishlist.seasonTags, season]});
+                          } else {
+                            setNewWishlist({...newWishlist, seasonTags: newWishlist.seasonTags.filter(t => t !== season)});
+                          }
+                        }}
+                      />
+                      <Label htmlFor={`season-${season}`} className="text-sm">{season}</Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Preferences */}
+            <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+              <h4 className="font-medium text-black mb-3">Notification Preferences</h4>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-medium text-black">Price Drop Alerts</p>
+                  <p className="text-sm text-gray-600">Get notified when the price drops</p>
+                </div>
+                <Switch 
+                  checked={newWishlist.priceDropAlert}
+                  onCheckedChange={(checked) => setNewWishlist({...newWishlist, priceDropAlert: checked})}
+                />
+              </div>
+            </div>
+
+            {/* Preview */}
+            {(newWishlist.name || newWishlist.brand) && (
+              <div className="bg-gradient-to-r from-blue-50 to-purple-50 p-4 rounded-lg border-2 border-blue-200">
+                <h4 className="font-medium text-blue-800 mb-2">Preview</h4>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                    {newWishlist.imageUrl ? (
+                      <img src={newWishlist.imageUrl} alt="Preview" className="w-full h-full object-cover rounded-lg" />
+                    ) : (
+                      <Heart className="h-6 w-6 text-gray-400" />
+                    )}
+                  </div>
+                  <div>
+                    <div className="font-medium text-blue-900">{newWishlist.name || "Item Name"}</div>
+                    <div className="text-sm text-blue-700">{newWishlist.brand || "Brand"}</div>
+                    {newWishlist.price && (
+                      <div className="text-sm font-bold text-blue-800">${parseFloat(newWishlist.price).toLocaleString()}</div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="flex justify-end gap-2 pt-4 border-t border-gray-200">
+              <Button 
+                variant="outline" 
+                onClick={() => closeModal('createWishlist')} 
+                className="border-2 border-black text-black hover:bg-gray-50"
+              >
+                Cancel
+              </Button>
+              <Button 
+                onClick={handleCreateWishlist}
+                disabled={!newWishlist.name.trim() || !newWishlist.brand.trim()}
+                className="bg-black hover:bg-gray-800 text-white"
+              >
+                <Heart className="h-4 w-4 mr-2" />
+                Add to Wishlist
               </Button>
             </div>
           </div>
