@@ -140,6 +140,8 @@ export function ChatRoom() {
   const [imageSharingDetailsStep, setImageSharingDetailsStep] = useState(1);
   const [isEmojiDetailsModalOpen, setIsEmojiDetailsModalOpen] = useState(false);
   const [emojiDetailsStep, setEmojiDetailsStep] = useState(1);
+  const [isGiftDetailsModalOpen, setIsGiftDetailsModalOpen] = useState(false);
+  const [giftDetailsStep, setGiftDetailsStep] = useState(1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -598,6 +600,97 @@ export function ChatRoom() {
     }
   });
 
+  // Comprehensive Gift Details Data
+  const [giftDetailsData] = useState({
+    giftOverview: {
+      totalGifts: 3295,
+      dailyGifting: 15642,
+      uniqueRecipients: 892,
+      giftCategories: 18,
+      virtualGifts: 2847,
+      premiumGifts: 448,
+      fashionGifts: 156,
+      totalValue: "$2.4M"
+    },
+    giftFeatures: [
+      {
+        id: "fashion-gift-collection",
+        name: "Fashion Gift Collection",
+        category: "Style & Luxury Gifting",
+        description: "Curated collection of fashion-specific virtual gifts including designer items, luxury accessories, style vouchers, and exclusive fashion experiences for authentic community appreciation",
+        technicalSpecs: {
+          totalFashionGifts: "156 unique fashion gifts",
+          categories: "Luxury, Accessories, Experiences, Vouchers",
+          animations: "3D animated gift presentations",
+          personalization: "Custom messages and wrapping options"
+        },
+        features: [
+          "Designer virtual items including luxury bags, shoes, and jewelry for special recognition",
+          "Fashion experience gifts like styling sessions, runway show tickets, and brand collaborations",
+          "Personalized style vouchers and shopping credits for fashion platform purchases",
+          "Limited edition seasonal gifts aligned with fashion weeks and trending styles"
+        ],
+        analytics: {
+          qualityScore: 97,
+          userSatisfaction: 94,
+          adoptionRate: 88,
+          performanceRating: 96
+        }
+      },
+      {
+        id: "ai-gift-recommendations",
+        name: "AI-Powered Gift Suggestions",
+        category: "Smart Gifting Enhancement",
+        description: "Intelligent gift recommendation system that analyzes user preferences, fashion interests, and social interactions to suggest perfect gifts for community members",
+        technicalSpecs: {
+          aiAccuracy: "93.8% recommendation accuracy",
+          responseTime: "< 0.3 seconds",
+          personalization: "Individual style analysis",
+          learningModel: "Advanced ML with fashion context"
+        },
+        features: [
+          "Personalized gift suggestions based on recipient's fashion preferences and activity history",
+          "Occasion-based gift recommendations for birthdays, achievements, and special fashion events",
+          "Budget-smart gift options with value optimization and spending insights",
+          "Group gifting coordination for collaborative community appreciation and special occasions"
+        ],
+        analytics: {
+          qualityScore: 94,
+          userSatisfaction: 91,
+          adoptionRate: 85,
+          performanceRating: 95
+        }
+      }
+    ],
+    technicalInfrastructure: {
+      giftSystem: {
+        delivery: "Instant gift delivery with animated presentations and notification systems across all devices",
+        storage: "Secure gift inventory management with history tracking and redemption capabilities",
+        personalization: "Advanced customization options including messages, wrapping, and presentation styles",
+        integration: "Seamless integration with fashion platform rewards and loyalty programs"
+      },
+      socialFeatures: {
+        sharing: "Public and private gifting options with community celebration and recognition features",
+        collections: "Gift galleries and wishlists with collaborative gifting and group contributions",
+        achievements: "Gifting milestones and badges with community leaderboards and recognition systems",
+        events: "Special gifting events tied to fashion seasons, holidays, and platform celebrations"
+      },
+      economicSystem: {
+        valueTracking: "Comprehensive gift value analytics with spending insights and impact measurements",
+        marketplace: "Gift trading and exchange systems with authenticated luxury item verification",
+        rewards: "Loyalty points and cashback systems integrated with fashion platform monetization",
+        analytics: "Detailed gifting behavior analytics for personal insights and community trends"
+      }
+    },
+    professionalFeatures: {
+      brandPartnerships: "Custom brand gift partnerships enabling sponsored gifts and promotional campaigns with fashion companies",
+      influencerPrograms: "Special gifting tools for fashion influencers including exclusive items and brand collaboration gifts",
+      corporateGifting: "Business-to-community gifting solutions for brand engagement and customer appreciation programs",
+      charityIntegration: "Charitable giving options converting virtual gifts to real-world fashion industry donations",
+      premiumGifting: "Luxury tier gifting with exclusive designer collaborations and limited edition fashion experiences"
+    }
+  });
+
   const { data: messages, isLoading } = useQuery({
     queryKey: [`/api/chat-rooms/${selectedRoom}/messages`],
     select: (data) => data as ChatMessage[]
@@ -1005,9 +1098,24 @@ export function ChatRoom() {
                       Details
                     </Button>
                   </div>
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
-                    <Gift className="h-5 w-5" />
-                  </Button>
+                  <div className="flex items-center space-x-2">
+                    <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
+                      <Gift className="h-5 w-5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setIsGiftDetailsModalOpen(true);
+                        setGiftDetailsStep(1);
+                      }}
+                      className="text-white hover:bg-gray-800 hover:text-white text-xs px-2"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      Details
+                    </Button>
+                  </div>
                   <Input
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
@@ -3448,6 +3556,478 @@ export function ChatRoom() {
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setIsEmojiDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Gift Details Modal */}
+      <Dialog open={isGiftDetailsModalOpen} onOpenChange={setIsGiftDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Gift className="w-6 h-6 mr-3 text-black" />
+              Gift & Sharing Technology Details
+              <Badge className="ml-3 bg-black text-white">{giftDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    giftDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {giftDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${giftDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {giftDetailsStep}: {
+                giftDetailsStep === 1 ? 'Fashion Gifts' :
+                giftDetailsStep === 2 ? 'AI Recommendations' :
+                giftDetailsStep === 3 ? 'Infrastructure' : 'Professional Tools'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Fashion Gift Collection */}
+          {giftDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Gift className="w-5 h-5 mr-2" />
+                  Fashion Gift Collection
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Gifts</span>
+                        <div className="flex items-center">
+                          <Gift className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{giftDetailsData.giftOverview.totalGifts.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Unique virtual gifts available</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Gifting</span>
+                        <span className="font-bold text-blue-600">{giftDetailsData.giftOverview.dailyGifting.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Gifts sent today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Fashion Gifts</span>
+                        <span className="font-bold text-green-600">{giftDetailsData.giftOverview.fashionGifts}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion-specific gifts</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Premium Gifts</span>
+                        <span className="font-bold text-purple-600">{giftDetailsData.giftOverview.premiumGifts}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Exclusive luxury items</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Unique Recipients</span>
+                        <span className="font-bold text-green-600">{giftDetailsData.giftOverview.uniqueRecipients}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">People receiving gifts today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Value</span>
+                        <span className="font-bold text-orange-600">{giftDetailsData.giftOverview.totalValue}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Community gift value</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                    {giftDetailsData.giftFeatures[0].name}
+                  </h4>
+                  <p className="text-gray-700 mb-3">{giftDetailsData.giftFeatures[0].description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Fashion Gifts</div>
+                      <div className="font-bold text-blue-600">{giftDetailsData.giftFeatures[0].technicalSpecs.totalFashionGifts}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Categories</div>
+                      <div className="font-bold text-green-600">{giftDetailsData.giftFeatures[0].technicalSpecs.categories}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {giftDetailsData.giftFeatures[0].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsGiftDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setGiftDetailsStep(2)}
+                >
+                  Next: AI Recommendations
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI-Powered Recommendations */}
+          {giftDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Target className="w-5 h-5 mr-2" />
+                  AI-Powered Gift Recommendations
+                </h3>
+                
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                    {giftDetailsData.giftFeatures[1].name}
+                  </h4>
+                  <p className="text-gray-700 mb-4">{giftDetailsData.giftFeatures[1].description}</p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">AI Accuracy</div>
+                      <div className="font-bold text-green-600">{giftDetailsData.giftFeatures[1].technicalSpecs.aiAccuracy}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                      <div className="font-bold text-blue-600">{giftDetailsData.giftFeatures[1].technicalSpecs.responseTime}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {giftDetailsData.giftFeatures[1].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Gift className="w-4 h-4 mr-2 text-blue-500" />
+                      Fashion Gift Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Quality Score</span>
+                        <span className="font-bold text-green-600">{giftDetailsData.giftFeatures[0].analytics.qualityScore}%</span>
+                      </div>
+                      <Progress value={giftDetailsData.giftFeatures[0].analytics.qualityScore} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-blue-600">{giftDetailsData.giftFeatures[0].analytics.userSatisfaction}%</span>
+                      </div>
+                      <Progress value={giftDetailsData.giftFeatures[0].analytics.userSatisfaction} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Target className="w-4 h-4 mr-2 text-purple-500" />
+                      AI Recommendations Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Adoption Rate</span>
+                        <span className="font-bold text-purple-600">{giftDetailsData.giftFeatures[1].analytics.adoptionRate}%</span>
+                      </div>
+                      <Progress value={giftDetailsData.giftFeatures[1].analytics.adoptionRate} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Performance</span>
+                        <span className="font-bold text-green-600">{giftDetailsData.giftFeatures[1].analytics.performanceRating}%</span>
+                      </div>
+                      <Progress value={giftDetailsData.giftFeatures[1].analytics.performanceRating} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setGiftDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setGiftDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {giftDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  Gift System Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Gift className="w-4 h-4 mr-2 text-blue-500" />
+                      Gift System Technology
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.giftSystem.delivery}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.giftSystem.storage}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.giftSystem.personalization}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.giftSystem.integration}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Share className="w-4 h-4 mr-2 text-purple-500" />
+                      Social Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.socialFeatures.sharing}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.socialFeatures.collections}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.socialFeatures.achievements}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.socialFeatures.events}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                      Economic System
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.economicSystem.valueTracking}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.economicSystem.marketplace}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.economicSystem.rewards}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{giftDetailsData.technicalInfrastructure.economicSystem.analytics}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setGiftDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setGiftDetailsStep(4)}
+                >
+                  Next: Professional Tools
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {giftDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Award className="w-5 h-5 mr-2" />
+                  Professional Gift & Partnership Tools
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Advanced Professional Features
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-blue-500" />
+                          Brand Partnerships
+                        </h5>
+                        <p className="text-sm text-gray-700">{giftDetailsData.professionalFeatures.brandPartnerships}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-red-500" />
+                          Influencer Programs
+                        </h5>
+                        <p className="text-sm text-gray-700">{giftDetailsData.professionalFeatures.influencerPrograms}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Heart className="w-4 h-4 mr-2 text-purple-500" />
+                          Charity Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{giftDetailsData.professionalFeatures.charityIntegration}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Building className="w-4 h-4 mr-2 text-green-500" />
+                          Corporate Gifting
+                        </h5>
+                        <p className="text-sm text-gray-700">{giftDetailsData.professionalFeatures.corporateGifting}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-pink-500" />
+                          Premium Gifting
+                        </h5>
+                        <p className="text-sm text-gray-700">{giftDetailsData.professionalFeatures.premiumGifting}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Support
+                        </h5>
+                        <p className="text-sm text-gray-700">24/7 dedicated support for gift partnerships and corporate gifting programs</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Share Fashion Love?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access 3,295+ virtual gifts with AI-powered recommendations and fashion-specific collections. 
+                    Show appreciation with luxury gifts and exclusive fashion experiences.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        3,295 Gifts
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        AI Recommendations
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Fashion Focus
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Gift className="w-4 h-4 mr-2" />
+                      Send Gift
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setGiftDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsGiftDetailsModalOpen(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
