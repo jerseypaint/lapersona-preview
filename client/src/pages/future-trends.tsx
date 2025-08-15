@@ -50,6 +50,9 @@ export default function FutureTrends() {
   const [isTrendDetailsModalOpen, setIsTrendDetailsModalOpen] = useState(false);
   const [trendDetailsStep, setTrendDetailsStep] = useState(1);
   const [selectedTrendDetails, setSelectedTrendDetails] = useState<any>(null);
+  const [isPresaleDetailsModalOpen, setIsPresaleDetailsModalOpen] = useState(false);
+  const [presaleDetailsStep, setPresaleDetailsStep] = useState(1);
+  const [selectedPresaleDetails, setSelectedPresaleDetails] = useState<any>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -343,6 +346,150 @@ export default function FutureTrends() {
     }
   });
 
+  const [presaleDetailsData, setPresaleDetailsData] = useState({
+    presaleOverview: {
+      totalPresales: 12,
+      successRate: "96.4%",
+      avgDiscount: "30%",
+      totalValue: "$24.8M",
+      activeSlots: 247,
+      reservationRate: "89.2%",
+      celebrityEndorsements: 34,
+      launchSuccess: "94.7%"
+    },
+    presaleCollections: [
+      {
+        id: "holographic-silk",
+        name: "Holographic Silk Collection",
+        brand: "AURORA LABS",
+        category: "Ultra-Rare Luxury",
+        originalPrice: 2400,
+        presalePrice: 1680,
+        discount: 30,
+        availableSlots: 18,
+        totalSlots: 50,
+        launchDate: "Dec 15, 2024",
+        celebrities: ["Zendaya", "Bella Hadid"],
+        successRate: 94,
+        description: "Revolutionary holographic silk technology creating iridescent fabrics that shift colors with movement and light",
+        exclusiveFeatures: [
+          "Patented photonic crystal integration for color-shifting effects",
+          "Limited to 50 pieces worldwide with blockchain authentication",
+          "Personal styling session with Aurora Labs design team",
+          "Lifetime fabric maintenance and care service"
+        ],
+        marketAnalysis: {
+          trendScore: 96,
+          viralPotential: 92,
+          investmentGrade: "A+",
+          riskLevel: "Low",
+          roi: "340%",
+          timeToROI: "3-4 months"
+        },
+        presaleBenefits: [
+          {
+            benefit: "Exclusive First Access",
+            description: "Be among the first 50 people globally to own this revolutionary technology",
+            value: "$800"
+          },
+          {
+            benefit: "Celebrity Styling Session",
+            description: "One-on-one styling consultation with Zendaya's personal stylist",
+            value: "$1,200"
+          },
+          {
+            benefit: "Authentication Certificate",
+            description: "Blockchain-verified certificate of authenticity and ownership",
+            value: "$300"
+          },
+          {
+            benefit: "Lifetime Maintenance",
+            description: "Professional care and maintenance service for the fabric technology",
+            value: "$600"
+          }
+        ]
+      },
+      {
+        id: "biomimetic-streetwear",
+        name: "Biomimetic Streetwear",
+        brand: "NATURE TECH",
+        category: "Limited Tech Fashion",
+        originalPrice: 800,
+        presalePrice: 560,
+        discount: 30,
+        availableSlots: 55,
+        totalSlots: 200,
+        launchDate: "Jan 20, 2025",
+        celebrities: ["Grimes", "ASAP Rocky"],
+        successRate: 89,
+        description: "Nature-inspired streetwear with biomimetic patterns and sustainable tech fabrics",
+        exclusiveFeatures: [
+          "Bio-inspired camouflage patterns that adapt to urban environments",
+          "Sustainable materials made from lab-grown mycelium and algae",
+          "Integrated climate-responsive fibers for temperature regulation",
+          "Collaborative design with leading biomimetics researchers"
+        ],
+        marketAnalysis: {
+          trendScore: 91,
+          viralPotential: 88,
+          investmentGrade: "A",
+          riskLevel: "Medium-Low",
+          roi: "280%",
+          timeToROI: "4-6 months"
+        },
+        presaleBenefits: [
+          {
+            benefit: "Early Access Pricing",
+            description: "Lock in 30% discount before public release pricing",
+            value: "$240"
+          },
+          {
+            benefit: "Sustainability Report",
+            description: "Detailed environmental impact report of your purchase",
+            value: "$150"
+          },
+          {
+            benefit: "Tech Innovation Access",
+            description: "First access to future biomimetic fashion releases",
+            value: "$400"
+          },
+          {
+            benefit: "Artist Collaboration",
+            description: "Behind-the-scenes access to Grimes' design process",
+            value: "$350"
+          }
+        ]
+      }
+    ],
+    aiTechnology: {
+      presalePrediction: {
+        algorithm: "Advanced machine learning models trained on 10 years of fashion presale data",
+        accuracyRate: "96.4% success rate in predicting presale performance",
+        dataPoints: "Real-time analysis of 500+ luxury fashion presales",
+        riskAssessment: "Comprehensive risk analysis using market volatility indicators"
+      },
+      marketIntelligence: {
+        demandForecasting: "AI-powered demand prediction with 94% accuracy",
+        priceOptimization: "Dynamic pricing models maximizing presale conversion",
+        competitorAnalysis: "Real-time monitoring of competing presale offerings",
+        trendCorrelation: "Integration with main trend prediction engine"
+      },
+      celebrityImpact: {
+        influenceScoring: "Quantitative analysis of celebrity fashion influence",
+        socialListening: "Real-time monitoring of celebrity fashion mentions",
+        endorsementValue: "AI-calculated monetary value of celebrity endorsements",
+        viralPrediction: "Predictive modeling for viral fashion moments"
+      }
+    },
+    professionalFeatures: {
+      expertValidation: "All presale opportunities validated by luxury fashion industry experts",
+      riskManagement: "Comprehensive risk assessment and buyer protection protocols",
+      investmentGuidance: "Professional investment advice for fashion collectors",
+      exclusiveAccess: "VIP access to limited collections and designer collaborations",
+      authenticationServices: "Blockchain-based authentication and provenance tracking"
+    }
+  });
+
   const displayPredictions: TrendPrediction[] = (trendPredictions as TrendPrediction[]) || mockPredictions;
 
   return (
@@ -618,7 +765,14 @@ export default function FutureTrends() {
                     </div>
                   </div>
 
-                  <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Button 
+                    className="w-full bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setSelectedPresaleDetails(presaleDetailsData.presaleCollections[0]);
+                      setIsPresaleDetailsModalOpen(true);
+                      setPresaleDetailsStep(1);
+                    }}
+                  >
                     <Lock className="w-4 h-4 mr-2" />
                     Reserve Presale Slot
                   </Button>
@@ -663,7 +817,14 @@ export default function FutureTrends() {
                     </div>
                   </div>
 
-                  <Button className="w-full bg-black text-white hover:bg-gray-800">
+                  <Button 
+                    className="w-full bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setSelectedPresaleDetails(presaleDetailsData.presaleCollections[1]);
+                      setIsPresaleDetailsModalOpen(true);
+                      setPresaleDetailsStep(1);
+                    }}
+                  >
                     <Lock className="w-4 h-4 mr-2" />
                     Reserve Presale Slot
                   </Button>
@@ -2331,6 +2492,549 @@ export default function FutureTrends() {
                     <>
                       <Target className="h-4 w-4 mr-2" />
                       Complete Analysis
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Presale Details Modal */}
+      <Dialog open={isPresaleDetailsModalOpen} onOpenChange={() => setIsPresaleDetailsModalOpen(false)}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Lock className="h-6 w-6" />
+              Exclusive Presale Analysis
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  presaleDetailsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${presaleDetailsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Collection Details
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${presaleDetailsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  presaleDetailsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${presaleDetailsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Investment Analysis
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${presaleDetailsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  presaleDetailsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${presaleDetailsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  AI Technology
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${presaleDetailsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  presaleDetailsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${presaleDetailsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Reservation Process
+                </span>
+              </div>
+            </div>
+
+            {/* Presale Overview Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-purple-50 to-blue-50 border-purple-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">
+                    Sophia AI Presale Intelligence
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {presaleDetailsData.presaleOverview.totalPresales} active presales • {presaleDetailsData.presaleOverview.successRate} success rate • {presaleDetailsData.presaleOverview.avgDiscount} average discount
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">
+                    <Crown className="h-3 w-3 mr-1" />
+                    {presaleDetailsData.presaleOverview.activeSlots} Slots
+                  </Badge>
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <DollarSign className="h-3 w-3 mr-1" />
+                    {presaleDetailsData.presaleOverview.totalValue} Value
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Reservation Rate</span>
+                  <span className="font-medium text-green-600">{presaleDetailsData.presaleOverview.reservationRate}</span>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-gray-600">Celebrity Endorsements: <span className="font-medium text-purple-600">{presaleDetailsData.presaleOverview.celebrityEndorsements}</span></span>
+                  <span className="text-gray-600">Launch Success: <span className="font-medium text-blue-600">{presaleDetailsData.presaleOverview.launchSuccess}</span></span>
+                </div>
+              </div>
+            </div>
+
+            {selectedPresaleDetails && (
+              <>
+                {/* Step 1: Collection Details */}
+                {presaleDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Exclusive Collection Details</h3>
+                    
+                    {/* Selected Collection Overview */}
+                    <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h4 className="font-semibold text-black text-xl">{selectedPresaleDetails.name}</h4>
+                          <p className="text-gray-600 text-sm">by {selectedPresaleDetails.brand}</p>
+                          <Badge className="bg-purple-100 text-purple-800 mt-1">{selectedPresaleDetails.category}</Badge>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-2xl font-bold text-green-600 mb-1">${selectedPresaleDetails.presalePrice}</div>
+                          <div className="text-lg font-medium line-through text-gray-400">${selectedPresaleDetails.originalPrice}</div>
+                          <div className="text-sm text-green-600 font-medium">{selectedPresaleDetails.discount}% OFF</div>
+                        </div>
+                      </div>
+
+                      <p className="text-gray-700 mb-6">{selectedPresaleDetails.description}</p>
+
+                      <div className="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                          <h5 className="font-medium text-black mb-3">✨ Exclusive Features</h5>
+                          <div className="space-y-2">
+                            {selectedPresaleDetails.exclusiveFeatures.map((feature, index) => (
+                              <div key={index} className="flex items-start gap-2">
+                                <div className="w-1.5 h-1.5 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">👥 Celebrity Endorsements</h5>
+                          <div className="space-y-2">
+                            {selectedPresaleDetails.celebrities.map((celebrity, index) => (
+                              <div key={index} className="flex items-center gap-2">
+                                <div className="w-8 h-8 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                                  {celebrity.split(' ').map(n => n[0]).join('')}
+                                </div>
+                                <span className="text-sm text-gray-700">{celebrity}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Collection Stats */}
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <h6 className="font-medium text-blue-800 mb-3">📊 Collection Statistics</h6>
+                        <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedPresaleDetails.availableSlots}/{selectedPresaleDetails.totalSlots}</div>
+                            <div className="text-xs text-blue-700">Available Slots</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedPresaleDetails.successRate}%</div>
+                            <div className="text-xs text-blue-700">Success Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">{selectedPresaleDetails.launchDate}</div>
+                            <div className="text-xs text-blue-700">Launch Date</div>
+                          </div>
+                          <div>
+                            <div className="text-lg font-bold text-black">${selectedPresaleDetails.presalePrice - selectedPresaleDetails.originalPrice}</div>
+                            <div className="text-xs text-blue-700">Savings</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Investment Analysis */}
+                {presaleDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Investment Analysis & Market Potential</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                          <BarChart3 className="h-5 w-5 mr-2" />
+                          Market Analysis
+                        </h4>
+                        
+                        <div className="space-y-4">
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="font-medium text-black">Trend Score</span>
+                              <span className="text-lg font-bold text-green-600">{selectedPresaleDetails.marketAnalysis.trendScore}/100</span>
+                            </div>
+                            <Progress value={selectedPresaleDetails.marketAnalysis.trendScore} className="h-2" />
+                          </div>
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="font-medium text-black">Viral Potential</span>
+                              <span className="text-lg font-bold text-purple-600">{selectedPresaleDetails.marketAnalysis.viralPotential}/100</span>
+                            </div>
+                            <Progress value={selectedPresaleDetails.marketAnalysis.viralPotential} className="h-2" />
+                          </div>
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex justify-between">
+                              <span className="font-medium text-black">Investment Grade:</span>
+                              <Badge className="bg-green-100 text-green-800">{selectedPresaleDetails.marketAnalysis.investmentGrade}</Badge>
+                            </div>
+                          </div>
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <div className="flex justify-between">
+                              <span className="font-medium text-black">Risk Level:</span>
+                              <Badge className="bg-yellow-100 text-yellow-800">{selectedPresaleDetails.marketAnalysis.riskLevel}</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                        <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                          <DollarSign className="h-5 w-5 mr-2" />
+                          ROI Projection
+                        </h4>
+                        
+                        <div className="space-y-4">
+                          <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                            <div className="text-3xl font-bold text-green-600 mb-1">{selectedPresaleDetails.marketAnalysis.roi}</div>
+                            <div className="text-sm text-green-700">Expected ROI</div>
+                          </div>
+                          <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                            <div className="text-xl font-bold text-blue-600 mb-1">{selectedPresaleDetails.marketAnalysis.timeToROI}</div>
+                            <div className="text-sm text-blue-700">Time to ROI</div>
+                          </div>
+                          <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                            <h5 className="font-medium text-purple-800 mb-2">Investment Summary</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Initial Investment:</span>
+                                <span className="font-bold text-black">${selectedPresaleDetails.presalePrice}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Estimated Value in 6 months:</span>
+                                <span className="font-bold text-green-600">${Math.round(selectedPresaleDetails.presalePrice * (1 + parseInt(selectedPresaleDetails.marketAnalysis.roi) / 100))}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-purple-700">Total Profit Potential:</span>
+                                <span className="font-bold text-green-600">${Math.round(selectedPresaleDetails.presalePrice * parseInt(selectedPresaleDetails.marketAnalysis.roi) / 100)}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Presale Benefits */}
+                    <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4">🎁 Exclusive Presale Benefits</h4>
+                      <div className="grid md:grid-cols-2 gap-4">
+                        {selectedPresaleDetails.presaleBenefits.map((benefit, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                            <div className="flex justify-between items-start mb-2">
+                              <h5 className="font-medium text-black">{benefit.benefit}</h5>
+                              <Badge className="bg-green-100 text-green-800">{benefit.value}</Badge>
+                            </div>
+                            <p className="text-sm text-gray-600">{benefit.description}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: AI Technology */}
+                {presaleDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Advanced AI Technology</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Brain className="h-5 w-5 mr-2" />
+                            Presale Prediction Engine
+                          </h4>
+                          
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Algorithm</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.presalePrediction.algorithm}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Accuracy Rate</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.presalePrediction.accuracyRate}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Data Analysis</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.presalePrediction.dataPoints}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Risk Assessment</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.presalePrediction.riskAssessment}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                          <h5 className="font-medium text-purple-800 mb-3">🎯 Market Intelligence</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Demand Forecasting:</span>
+                              <span className="font-medium text-black">{presaleDetailsData.aiTechnology.marketIntelligence.demandForecasting}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Price Optimization:</span>
+                              <span className="font-medium text-black">{presaleDetailsData.aiTechnology.marketIntelligence.priceOptimization}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Competitor Analysis:</span>
+                              <span className="font-medium text-black">{presaleDetailsData.aiTechnology.marketIntelligence.competitorAnalysis}</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded text-sm">
+                              <span className="text-purple-700">Trend Correlation:</span>
+                              <span className="font-medium text-black">{presaleDetailsData.aiTechnology.marketIntelligence.trendCorrelation}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Star className="h-5 w-5 mr-2" />
+                            Celebrity Impact Analysis
+                          </h4>
+                          
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Influence Scoring</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.celebrityImpact.influenceScoring}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Social Listening</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.celebrityImpact.socialListening}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Endorsement Value</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.celebrityImpact.endorsementValue}</div>
+                            </div>
+                            <div className="p-3 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-1">Viral Prediction</div>
+                              <div className="text-sm text-gray-700">{presaleDetailsData.aiTechnology.celebrityImpact.viralPrediction}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <h5 className="font-medium text-green-800 mb-3">📊 AI Performance</h5>
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-2xl font-bold text-black">{presaleDetailsData.presaleOverview.successRate}</div>
+                              <div className="text-xs text-green-700">Success Rate</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{presaleDetailsData.presaleOverview.reservationRate}</div>
+                              <div className="text-xs text-green-700">Reservation Rate</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{presaleDetailsData.presaleOverview.totalPresales}</div>
+                              <div className="text-xs text-green-700">Active Presales</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold text-black">{presaleDetailsData.presaleOverview.celebrityEndorsements}</div>
+                              <div className="text-xs text-green-700">Celebrity Endorsements</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Reservation Process */}
+                {presaleDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Secure Reservation Process</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Crown className="h-5 w-5 mr-2 text-purple-600" />
+                            Professional Features
+                          </h4>
+                          
+                          <div className="space-y-4">
+                            <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                              <div className="font-medium text-purple-800 mb-2">Expert Validation</div>
+                              <div className="text-sm text-purple-700">
+                                {presaleDetailsData.professionalFeatures.expertValidation}
+                              </div>
+                            </div>
+                            <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                              <div className="font-medium text-blue-800 mb-2">Risk Management</div>
+                              <div className="text-sm text-blue-700">
+                                {presaleDetailsData.professionalFeatures.riskManagement}
+                              </div>
+                            </div>
+                            <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                              <div className="font-medium text-green-800 mb-2">Investment Guidance</div>
+                              <div className="text-sm text-green-700">
+                                {presaleDetailsData.professionalFeatures.investmentGuidance}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-gray-50 border border-gray-200 rounded-lg">
+                          <h5 className="font-medium text-black mb-3">🔒 Authentication Services</h5>
+                          <div className="space-y-3 text-sm">
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Blockchain-based authentication and provenance tracking</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Digital certificate of authenticity</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">VIP access to future collections</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              <span className="text-gray-700">Exclusive designer collaborations</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="p-6 bg-white border border-gray-200 rounded-lg">
+                          <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                            <Lock className="h-5 w-5 mr-2 text-green-500" />
+                            Reservation Summary
+                          </h4>
+                          
+                          <div className="space-y-4">
+                            <div className="p-4 bg-gray-50 rounded-lg">
+                              <div className="font-medium text-black mb-2">Collection: {selectedPresaleDetails.name}</div>
+                              <div className="text-sm text-gray-600">by {selectedPresaleDetails.brand}</div>
+                            </div>
+                            <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                              <div className="font-medium text-green-800 mb-2">Presale Price</div>
+                              <div className="text-2xl font-bold text-green-600">${selectedPresaleDetails.presalePrice}</div>
+                              <div className="text-sm text-green-700">Save ${selectedPresaleDetails.originalPrice - selectedPresaleDetails.presalePrice} ({selectedPresaleDetails.discount}% off)</div>
+                            </div>
+                            <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                              <div className="font-medium text-blue-800 mb-2">Expected ROI</div>
+                              <div className="text-xl font-bold text-blue-600">{selectedPresaleDetails.marketAnalysis.roi}</div>
+                              <div className="text-sm text-blue-700">in {selectedPresaleDetails.marketAnalysis.timeToROI}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-black text-white rounded-lg">
+                          <h5 className="font-medium mb-4">🚀 Presale Analysis Summary</h5>
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-2xl font-bold">{selectedPresaleDetails.availableSlots}</div>
+                              <div className="text-sm text-gray-300">Available Slots</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{selectedPresaleDetails.successRate}%</div>
+                              <div className="text-sm text-gray-300">Success Rate</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{selectedPresaleDetails.marketAnalysis.investmentGrade}</div>
+                              <div className="text-sm text-gray-300">Investment Grade</div>
+                            </div>
+                            <div>
+                              <div className="text-2xl font-bold">{selectedPresaleDetails.celebrities.length}</div>
+                              <div className="text-sm text-gray-300">Celebrity Endorsements</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {presaleDetailsStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setPresaleDetailsStep(presaleDetailsStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {presaleDetailsStep === 4 && selectedPresaleDetails && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to secure your exclusive slot?</div>
+                    <div className="text-lg font-bold text-black">${selectedPresaleDetails.presalePrice} • {selectedPresaleDetails.availableSlots} slots remaining</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (presaleDetailsStep < 4) {
+                      setPresaleDetailsStep(presaleDetailsStep + 1);
+                    } else {
+                      // Complete presale reservation
+                      toast({
+                        title: "Presale Slot Reserved!",
+                        description: `Your exclusive slot for ${selectedPresaleDetails?.name} has been secured. Expected ROI: ${selectedPresaleDetails?.marketAnalysis.roi} in ${selectedPresaleDetails?.marketAnalysis.timeToROI}.`,
+                      });
+                      setIsPresaleDetailsModalOpen(false);
+                      setPresaleDetailsStep(1);
+                    }
+                  }}
+                >
+                  {presaleDetailsStep === 4 ? (
+                    <>
+                      <Lock className="h-4 w-4 mr-2" />
+                      Reserve Slot
                     </>
                   ) : (
                     <>
