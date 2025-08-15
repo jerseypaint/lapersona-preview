@@ -96,6 +96,401 @@ export default function FashionJobs() {
   const [isRecording, setIsRecording] = useState(false);
   const [showSalaryCalculator, setShowSalaryCalculator] = useState(false);
   const [showCareerAnalytics, setShowCareerAnalytics] = useState(false);
+  
+  // Learn Skill Modal States
+  const [isLearnSkillModalOpen, setIsLearnSkillModalOpen] = useState(false);
+  const [learnSkillStep, setLearnSkillStep] = useState(1);
+  const [selectedLearnSkillData, setSelectedLearnSkillData] = useState<any>(null);
+  const [skillLearningData, setSkillLearningData] = useState({
+    learningPaths: {
+      "AI/ML": {
+        title: "AI/ML in Fashion",
+        description: "Master artificial intelligence and machine learning applications in fashion design, trend prediction, and personalization",
+        currentLevel: "Beginner",
+        targetLevel: "Advanced",
+        completionTime: "12-16 weeks",
+        difficulty: "Advanced",
+        prerequisites: ["Basic Programming", "Statistics", "Design Fundamentals"],
+        learningModules: [
+          {
+            module: "Fashion AI Fundamentals",
+            duration: "3 weeks",
+            topics: ["Introduction to AI in Fashion", "Machine Learning Basics", "Computer Vision for Style", "Pattern Recognition"],
+            practicalProjects: ["Build Style Classifier", "Color Palette Generator", "Trend Detection Algorithm"],
+            completed: false,
+            progress: 0,
+            skills: ["Python", "TensorFlow", "Fashion Analytics"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Advanced Fashion ML",
+            duration: "4 weeks", 
+            topics: ["Deep Learning for Design", "Generative Models", "Recommendation Systems", "Predictive Analytics"],
+            practicalProjects: ["Design Generation AI", "Personal Style Recommender", "Sales Forecasting Model"],
+            completed: false,
+            progress: 0,
+            skills: ["PyTorch", "GANs", "Recommendation Engines"],
+            difficulty: "Advanced"
+          },
+          {
+            module: "AI-Driven Design Tools",
+            duration: "3 weeks",
+            topics: ["3D Design Automation", "Virtual Try-On Technology", "Size Prediction", "Fabric Analysis"],
+            practicalProjects: ["Virtual Fitting Room", "Size Chart AI", "Fabric Classification System"],
+            completed: false,
+            progress: 0,
+            skills: ["3D Modeling", "Computer Vision", "UI/UX Design"],
+            difficulty: "Advanced"
+          },
+          {
+            module: "Industry Applications",
+            duration: "3 weeks",
+            topics: ["Fashion Supply Chain AI", "Customer Behavior Analysis", "Inventory Optimization", "Price Intelligence"],
+            practicalProjects: ["Supply Chain Dashboard", "Customer Journey Mapper", "Dynamic Pricing Tool"],
+            completed: false,
+            progress: 0,
+            skills: ["Business Intelligence", "Data Analytics", "Dashboard Development"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Portfolio & Career Preparation",
+            duration: "3 weeks",
+            topics: ["Building AI Fashion Portfolio", "Industry Case Studies", "Interview Preparation", "Career Networking"],
+            practicalProjects: ["Complete Portfolio Website", "Case Study Presentations", "Mock Interviews"],
+            completed: false,
+            progress: 0,
+            skills: ["Portfolio Development", "Presentation", "Professional Networking"],
+            difficulty: "Beginner"
+          }
+        ],
+        careerOutcomes: [
+          {
+            role: "AI Fashion Designer",
+            averageSalary: "$140K - $180K",
+            growthRate: "22%",
+            companies: ["Nike", "Adidas", "H&M", "Zara", "LAPERSONA"],
+            jobOpenings: 157,
+            demandLevel: "Very High"
+          },
+          {
+            role: "Fashion Data Scientist", 
+            averageSalary: "$110K - $150K",
+            growthRate: "18%",
+            companies: ["Amazon Fashion", "Stitch Fix", "Farfetch", "ASOS"],
+            jobOpenings: 89,
+            demandLevel: "High"
+          },
+          {
+            role: "ML Fashion Consultant",
+            averageSalary: "$95K - $130K",
+            growthRate: "25%",
+            companies: ["McKinsey", "BCG", "Deloitte", "PwC"],
+            jobOpenings: 76,
+            demandLevel: "Growing"
+          }
+        ],
+        certifications: [
+          {
+            name: "Google AI for Fashion",
+            provider: "Google",
+            duration: "6 months",
+            cost: "$49/month",
+            recognitionLevel: "Industry Standard",
+            completionRate: 76
+          },
+          {
+            name: "AWS Fashion ML Specialty",
+            provider: "Amazon",
+            duration: "4 months", 
+            cost: "$150 exam fee",
+            recognitionLevel: "Professional",
+            completionRate: 68
+          },
+          {
+            name: "Facebook Fashion AI Certificate",
+            provider: "Meta",
+            duration: "8 weeks",
+            cost: "Free",
+            recognitionLevel: "Entry Level",
+            completionRate: 89
+          }
+        ],
+        mentorship: {
+          available: true,
+          mentors: [
+            {
+              name: "Dr. Sarah Chen",
+              title: "Head of AI at LAPERSONA",
+              experience: "12 years",
+              specialties: ["Computer Vision", "Fashion Tech", "Startup Leadership"],
+              rating: 4.9,
+              sessions: 247,
+              responseTime: "< 4 hours",
+              rate: "$150/hour",
+              availability: "Weekends"
+            },
+            {
+              name: "Marcus AI Johnson",
+              title: "Principal Data Scientist at Nike",
+              experience: "8 years", 
+              specialties: ["Machine Learning", "Product Analytics", "Sports Fashion"],
+              rating: 4.7,
+              sessions: 189,
+              responseTime: "< 6 hours",
+              rate: "$120/hour",
+              availability: "Evenings"
+            }
+          ],
+          groupSessions: {
+            available: true,
+            nextSession: "Feb 18, 2025",
+            topic: "Building Your First Fashion AI Model",
+            participants: 23,
+            duration: "2 hours",
+            cost: "$25"
+          }
+        },
+        community: {
+          totalMembers: 2847,
+          activeDiscussions: 156,
+          weeklyEvents: 4,
+          jobPlacements: 89,
+          averageSalaryIncrease: "34%",
+          topChannels: ["#ai-fashion-projects", "#career-advice", "#daily-updates", "#mentorship"]
+        },
+        resources: {
+          courses: 47,
+          tutorials: 234,
+          projects: 89,
+          datasets: 23,
+          tools: ["TensorFlow", "PyTorch", "Jupyter", "Fashion-MNIST", "OpenCV"],
+          libraries: ["scikit-learn", "pandas", "matplotlib", "seaborn", "plotly"],
+          platforms: ["Google Colab", "AWS SageMaker", "Azure ML", "Databricks"]
+        }
+      },
+      "Sustainability": {
+        title: "Sustainable Fashion Practices",
+        description: "Learn eco-friendly design principles, circular economy models, and sustainable material innovation",
+        currentLevel: "Beginner",
+        targetLevel: "Expert",
+        completionTime: "10-12 weeks",
+        difficulty: "Intermediate",
+        prerequisites: ["Fashion Fundamentals", "Material Science Basics"],
+        learningModules: [
+          {
+            module: "Sustainability Fundamentals",
+            duration: "2 weeks",
+            topics: ["Circular Economy", "Life Cycle Assessment", "Environmental Impact", "Sustainable Materials"],
+            practicalProjects: ["Sustainability Audit", "Material Database", "Impact Calculator"],
+            completed: false,
+            progress: 0,
+            skills: ["Environmental Analysis", "Material Research", "Impact Assessment"],
+            difficulty: "Beginner"
+          },
+          {
+            module: "Eco-Design Principles",
+            duration: "3 weeks",
+            topics: ["Zero Waste Design", "Upcycling Techniques", "Biodegradable Materials", "Renewable Resources"],
+            practicalProjects: ["Zero Waste Pattern", "Upcycled Collection", "Bio-Material Experiment"],
+            completed: false,
+            progress: 0,
+            skills: ["Eco-Design", "Pattern Making", "Material Innovation"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Supply Chain Sustainability",
+            duration: "3 weeks",
+            topics: ["Ethical Manufacturing", "Fair Trade", "Carbon Footprint", "Transparent Sourcing"],
+            practicalProjects: ["Supply Chain Map", "Carbon Calculator", "Supplier Assessment Tool"],
+            completed: false,
+            progress: 0,
+            skills: ["Supply Chain Analysis", "Vendor Management", "Compliance"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Consumer Education",
+            duration: "2 weeks",
+            topics: ["Sustainable Marketing", "Consumer Behavior", "Brand Storytelling", "Impact Communication"],
+            practicalProjects: ["Sustainability Campaign", "Consumer Survey", "Impact Report"],
+            completed: false,
+            progress: 0,
+            skills: ["Marketing", "Communication", "Research"],
+            difficulty: "Beginner"
+          },
+          {
+            module: "Innovation & Future",
+            duration: "2 weeks",
+            topics: ["Emerging Technologies", "Lab-Grown Materials", "Recycling Innovation", "Future Trends"],
+            practicalProjects: ["Innovation Prototype", "Trend Forecast", "Patent Research"],
+            completed: false,
+            progress: 0,
+            skills: ["Innovation", "Research", "Prototyping"],
+            difficulty: "Advanced"
+          }
+        ],
+        careerOutcomes: [
+          {
+            role: "Sustainability Consultant",
+            averageSalary: "$85K - $120K",
+            growthRate: "20%",
+            companies: ["Patagonia", "Eileen Fisher", "Reformation", "Everlane"],
+            jobOpenings: 94,
+            demandLevel: "Growing"
+          },
+          {
+            role: "Circular Design Specialist",
+            averageSalary: "$75K - $105K",
+            growthRate: "28%",
+            companies: ["Stella McCartney", "Gabriela Hearst", "Kotn"],
+            jobOpenings: 67,
+            demandLevel: "High"
+          }
+        ],
+        certifications: [
+          {
+            name: "Sustainable Fashion Certificate",
+            provider: "Fashion Institute of Technology",
+            duration: "6 months",
+            cost: "$2,400",
+            recognitionLevel: "Professional",
+            completionRate: 82
+          },
+          {
+            name: "Circular Economy in Fashion",
+            provider: "Ellen MacArthur Foundation", 
+            duration: "4 weeks",
+            cost: "Free",
+            recognitionLevel: "Industry Recognition",
+            completionRate: 91
+          }
+        ]
+      },
+      "Digital Marketing": {
+        title: "Digital Fashion Marketing",
+        description: "Master social media strategy, influencer marketing, and data-driven campaign optimization for fashion brands",
+        currentLevel: "Beginner",
+        targetLevel: "Expert",
+        completionTime: "8-10 weeks",
+        difficulty: "Intermediate",
+        prerequisites: ["Marketing Basics", "Social Media Familiarity"],
+        learningModules: [
+          {
+            module: "Fashion Social Media Strategy",
+            duration: "2 weeks",
+            topics: ["Platform Selection", "Content Planning", "Visual Storytelling", "Brand Voice Development"],
+            practicalProjects: ["Social Media Audit", "Content Calendar", "Brand Style Guide"],
+            completed: false,
+            progress: 0,
+            skills: ["Social Media Strategy", "Content Creation", "Brand Development"],
+            difficulty: "Beginner"
+          },
+          {
+            module: "Influencer Marketing",
+            duration: "3 weeks",
+            topics: ["Influencer Selection", "Campaign Management", "ROI Measurement", "Legal Compliance"],
+            practicalProjects: ["Influencer Campaign", "Performance Dashboard", "Contract Templates"],
+            completed: false,
+            progress: 0,
+            skills: ["Influencer Relations", "Campaign Management", "Analytics"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Fashion E-commerce Marketing",
+            duration: "2 weeks", 
+            topics: ["Product Photography", "SEO Optimization", "Conversion Optimization", "Email Marketing"],
+            practicalProjects: ["Product Photoshoot", "SEO Audit", "Email Campaign"],
+            completed: false,
+            progress: 0,
+            skills: ["E-commerce", "SEO", "Email Marketing"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Data Analytics & Insights",
+            duration: "2 weeks",
+            topics: ["Marketing Analytics", "Customer Segmentation", "A/B Testing", "Performance Tracking"],
+            practicalProjects: ["Analytics Dashboard", "Customer Analysis", "Campaign Optimization"],
+            completed: false,
+            progress: 0,
+            skills: ["Data Analysis", "Google Analytics", "Performance Optimization"],
+            difficulty: "Intermediate"
+          },
+          {
+            module: "Emerging Trends & Technologies",
+            duration: "1 week",
+            topics: ["AR/VR Marketing", "AI-Powered Personalization", "Voice Search", "Social Commerce"],
+            practicalProjects: ["AR Filter Creation", "Personalization Strategy", "Voice Optimization"],
+            completed: false,
+            progress: 0,
+            skills: ["Emerging Technologies", "Innovation", "Future Planning"],
+            difficulty: "Advanced"
+          }
+        ],
+        careerOutcomes: [
+          {
+            role: "Digital Marketing Manager",
+            averageSalary: "$70K - $100K",
+            growthRate: "15%",
+            companies: ["Fashion brands", "Marketing agencies", "E-commerce platforms"],
+            jobOpenings: 156,
+            demandLevel: "High"
+          },
+          {
+            role: "Social Media Strategist",
+            averageSalary: "$55K - $85K",
+            growthRate: "18%",
+            companies: ["Social media agencies", "Fashion brands", "Influencer platforms"],
+            jobOpenings: 203,
+            demandLevel: "Very High"
+          }
+        ]
+      }
+    },
+    skillAssessment: {
+      totalQuestions: 45,
+      estimatedTime: "15 minutes",
+      categories: ["Technical Skills", "Creative Ability", "Industry Knowledge", "Problem Solving", "Communication"],
+      previousScore: 76,
+      improvementAreas: ["Advanced Analytics", "Emerging Technologies", "Leadership Skills"],
+      strengths: ["Creative Thinking", "Project Management", "Team Collaboration"]
+    },
+    personalizedPlan: {
+      goalSetting: {
+        currentRole: "Fashion Designer",
+        targetRole: "Senior AI Fashion Designer", 
+        timeline: "12 months",
+        salaryTarget: "$140K",
+        skillGaps: ["AI/ML", "Data Analytics", "3D Design"],
+        prioritySkills: ["AI/ML", "Sustainability"]
+      },
+      weeklyPlan: {
+        hoursPerWeek: 8,
+        studySchedule: ["Monday: 2hrs AI Theory", "Wednesday: 2hrs Practical Projects", "Friday: 2hrs Sustainability", "Saturday: 2hrs Portfolio Work"],
+        milestones: [
+          { week: 4, goal: "Complete AI Fundamentals", status: "upcoming" },
+          { week: 8, goal: "Build First AI Model", status: "upcoming" },
+          { week: 12, goal: "Complete Sustainability Module", status: "upcoming" },
+          { week: 16, goal: "Portfolio Review & Career Prep", status: "upcoming" }
+        ]
+      }
+    },
+    progressTracking: {
+      overallProgress: 23,
+      completedModules: 2,
+      totalModules: 13,
+      hoursCompleted: 34,
+      totalHours: 120,
+      certificatesEarned: 0,
+      projectsCompleted: 3,
+      skillsImproved: ["Basic AI Concepts", "Design Thinking"],
+      nextMilestone: {
+        name: "Complete Fashion AI Fundamentals",
+        dueDate: "March 15, 2025",
+        progress: 45,
+        remainingTasks: 3
+      }
+    }
+  });
+  
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -353,6 +748,12 @@ export default function FashionJobs() {
   const handleConnectToProfessional = (professional: any) => {
     setSelectedProfessional(professional);
     setShowProfessionalProfileModal(true);
+  };
+
+  const handleLearnSkill = (skillData: any) => {
+    setSelectedLearnSkillData(skillData);
+    setIsLearnSkillModalOpen(true);
+    setLearnSkillStep(1);
   };
 
   const filteredJobs = fashionJobs.filter(job => {
@@ -853,7 +1254,12 @@ export default function FashionJobs() {
                           }`} />
                           <span className="text-black">{skill}</span>
                         </div>
-                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                        <Button size="sm" variant="outline" className="border-black text-black bg-white" onClick={() => handleLearnSkill({
+                          skill: skill,
+                          priority: index + 1,
+                          currentLevel: "Beginner",
+                          targetLevel: "Advanced"
+                        })}>
                           Learn
                         </Button>
                       </div>
@@ -2923,6 +3329,860 @@ export default function FashionJobs() {
           </DialogContent>
         </Dialog>
       )}
+
+      {/* Comprehensive Learn Skill Modal */}
+      <Dialog open={isLearnSkillModalOpen} onOpenChange={() => setIsLearnSkillModalOpen(false)}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Brain className="h-6 w-6" />
+              Fashion Skills Academy
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  learnSkillStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${learnSkillStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Skill Overview
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${learnSkillStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  learnSkillStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${learnSkillStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Learning Path
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${learnSkillStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  learnSkillStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${learnSkillStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Mentorship & Community
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${learnSkillStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  learnSkillStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${learnSkillStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Career Outcomes
+                </span>
+              </div>
+            </div>
+
+            {/* Current Progress Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-purple-50 to-blue-50 border-purple-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">Your Learning Progress</h4>
+                  <p className="text-sm text-gray-600">{skillLearningData.progressTracking.hoursCompleted} hours completed • {skillLearningData.progressTracking.completedModules} of {skillLearningData.progressTracking.totalModules} modules</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-purple-100 text-purple-800">
+                    <Trophy className="h-3 w-3 mr-1" />
+                    {skillLearningData.progressTracking.certificatesEarned} Certificates
+                  </Badge>
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <Activity className="h-3 w-3 mr-1" />
+                    {skillLearningData.progressTracking.overallProgress}% Complete
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Overall Progress</span>
+                  <span className="font-medium text-purple-600">{skillLearningData.progressTracking.overallProgress}%</span>
+                </div>
+                <Progress value={skillLearningData.progressTracking.overallProgress} className="h-3" />
+              </div>
+            </div>
+
+            {selectedLearnSkillData && (
+              <>
+                {/* Step 1: Skill Overview */}
+                {learnSkillStep === 1 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Skill Learning Overview</h3>
+                    
+                    {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths] && (
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <h4 className="font-semibold text-black text-lg mb-3">
+                              {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].title}
+                            </h4>
+                            <p className="text-gray-600 mb-4">
+                              {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].description}
+                            </p>
+                            
+                            <div className="space-y-3">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Current Level:</span>
+                                <span className="font-medium text-black">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].currentLevel}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Target Level:</span>
+                                <span className="font-medium text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].targetLevel}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Completion Time:</span>
+                                <span className="font-medium text-blue-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].completionTime}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Difficulty:</span>
+                                <Badge className={`${
+                                  skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].difficulty === 'Advanced' ? 'bg-red-100 text-red-800' :
+                                  skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].difficulty === 'Intermediate' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-green-100 text-green-800'
+                                }`}>
+                                  {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].difficulty}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-3">📚 Prerequisites</h5>
+                            <div className="space-y-2">
+                              {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].prerequisites.map((prereq, index) => (
+                                <div key={index} className="flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4 text-yellow-600" />
+                                  <span className="text-yellow-700 text-sm">{prereq}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">🎯 Learning Benefits</h5>
+                            <div className="space-y-2 text-sm text-green-700">
+                              <div>• Master cutting-edge industry skills</div>
+                              <div>• Increase your market value significantly</div>
+                              <div>• Access to exclusive job opportunities</div>
+                              <div>• Build a portfolio of practical projects</div>
+                              <div>• Connect with industry professionals</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black">What You'll Learn</h4>
+                          
+                          <div className="space-y-3">
+                            {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].learningModules.slice(0, 3).map((module, index) => (
+                              <div key={index} className="p-3 bg-white border border-gray-200 rounded-lg">
+                                <div className="flex items-center justify-between mb-2">
+                                  <h5 className="font-medium text-black">{module.module}</h5>
+                                  <Badge className="bg-gray-100 text-gray-700 text-xs">{module.duration}</Badge>
+                                </div>
+                                <p className="text-sm text-gray-600 mb-2">Key topics:</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {module.topics.slice(0, 2).map((topic, topicIndex) => (
+                                    <span key={topicIndex} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                      {topic}
+                                    </span>
+                                  ))}
+                                  {module.topics.length > 2 && (
+                                    <span className="px-2 py-1 bg-gray-200 text-gray-600 text-xs rounded">
+                                      +{module.topics.length - 2} more
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">💼 Career Impact</h5>
+                            <div className="space-y-2 text-sm text-blue-700">
+                              <div className="flex justify-between">
+                                <span>Salary Increase Potential:</span>
+                                <span className="font-medium">+25-40%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Job Opportunities:</span>
+                                <span className="font-medium">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].careerOutcomes[0].jobOpenings}+ openings</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Market Demand:</span>
+                                <span className="font-medium">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].careerOutcomes[0].demandLevel}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">🏆 Success Metrics</h5>
+                            <div className="grid grid-cols-2 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-purple-700">89%</div>
+                                <div className="text-xs text-purple-600">Job Placement Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-700">34%</div>
+                                <div className="text-xs text-purple-600">Avg Salary Increase</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-700">4.8★</div>
+                                <div className="text-xs text-purple-600">Course Rating</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-700">2,847</div>
+                                <div className="text-xs text-purple-600">Alumni Network</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Step 2: Learning Path */}
+                {learnSkillStep === 2 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Comprehensive Learning Path</h3>
+                    
+                    {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths] && (
+                      <div className="space-y-4">
+                        {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].learningModules.map((module, index) => (
+                          <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <div className="flex items-center justify-between mb-4">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-sm font-medium">
+                                  {index + 1}
+                                </div>
+                                <div>
+                                  <h4 className="font-semibold text-black text-lg">{module.module}</h4>
+                                  <p className="text-gray-600 text-sm">{module.duration} • {module.difficulty} Level</p>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <Badge className="bg-gray-100 text-gray-700">
+                                  {module.topics.length} Topics
+                                </Badge>
+                                <div className="text-sm text-gray-600 mt-1">{module.practicalProjects.length} Projects</div>
+                              </div>
+                            </div>
+
+                            <div className="grid md:grid-cols-3 gap-4">
+                              <div>
+                                <h5 className="font-medium text-black mb-2">📚 Key Topics</h5>
+                                <div className="space-y-1">
+                                  {module.topics.map((topic, topicIndex) => (
+                                    <div key={topicIndex} className="flex items-start gap-2 text-sm">
+                                      <CheckCircle className="h-3 w-3 text-green-500 mt-1 flex-shrink-0" />
+                                      <span className="text-gray-700">{topic}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div>
+                                <h5 className="font-medium text-black mb-2">🛠️ Practical Projects</h5>
+                                <div className="space-y-1">
+                                  {module.practicalProjects.map((project, projectIndex) => (
+                                    <div key={projectIndex} className="flex items-start gap-2 text-sm">
+                                      <Rocket className="h-3 w-3 text-blue-500 mt-1 flex-shrink-0" />
+                                      <span className="text-gray-700">{project}</span>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div>
+                                <h5 className="font-medium text-black mb-2">🎯 Skills Gained</h5>
+                                <div className="flex flex-wrap gap-1">
+                                  {module.skills.map((skill, skillIndex) => (
+                                    <span key={skillIndex} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                      {skill}
+                                    </span>
+                                  ))}
+                                </div>
+                                <div className="mt-3">
+                                  <div className="text-xs text-gray-600 mb-1">Progress</div>
+                                  <Progress value={module.progress} className="h-2" />
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mt-4 flex items-center justify-between">
+                              <div className="flex items-center gap-4 text-sm text-gray-600">
+                                <span>Status: {module.completed ? "✅ Completed" : "📚 Available"}</span>
+                                <span>Progress: {module.progress}%</span>
+                              </div>
+                              <Button size="sm" className={`${
+                                module.completed ? 'bg-green-100 text-green-800' : 'bg-black text-white'
+                              }`}>
+                                {module.completed ? "Review Module" : "Start Learning"}
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+
+                        {/* Skill Assessment */}
+                        <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-4">
+                            <div>
+                              <h4 className="font-semibold text-black text-lg">📊 Skill Assessment</h4>
+                              <p className="text-gray-600">Evaluate your current knowledge level</p>
+                            </div>
+                            <Badge className="bg-purple-100 text-purple-800">
+                              {skillLearningData.skillAssessment.totalQuestions} Questions
+                            </Badge>
+                          </div>
+
+                          <div className="grid md:grid-cols-2 gap-4">
+                            <div>
+                              <div className="space-y-2">
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Assessment Areas:</span>
+                                  <span className="font-medium text-black">{skillLearningData.skillAssessment.categories.length} Categories</span>
+                                </div>
+                                <div className="flex flex-wrap gap-1">
+                                  {skillLearningData.skillAssessment.categories.map((category, index) => (
+                                    <span key={index} className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded">
+                                      {category}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div>
+                              <div className="space-y-2">
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Previous Score:</span>
+                                  <span className="font-medium text-blue-600">{skillLearningData.skillAssessment.previousScore}%</span>
+                                </div>
+                                <div className="flex justify-between text-sm">
+                                  <span className="text-gray-600">Estimated Time:</span>
+                                  <span className="font-medium text-black">{skillLearningData.skillAssessment.estimatedTime}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mt-4">
+                            <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                              <Target className="h-4 w-4 mr-2" />
+                              Take Skill Assessment
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Step 3: Mentorship & Community */}
+                {learnSkillStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Mentorship & Learning Community</h3>
+                    
+                    {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths] && 
+                     skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship && (
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black">Expert Mentors</h4>
+                          
+                          <div className="space-y-4">
+                            {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.mentors.map((mentor, index) => (
+                              <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                                <div className="flex items-start gap-3 mb-3">
+                                  <div className="w-12 h-12 rounded-full bg-black text-white flex items-center justify-center font-bold">
+                                    {mentor.name.split(' ').map(n => n[0]).join('')}
+                                  </div>
+                                  <div className="flex-1">
+                                    <h5 className="font-semibold text-black">{mentor.name}</h5>
+                                    <p className="text-gray-600 text-sm">{mentor.title}</p>
+                                    <div className="flex items-center gap-2 mt-1">
+                                      <div className="flex items-center gap-1">
+                                        <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                        <span className="text-xs text-gray-600">{mentor.rating}</span>
+                                      </div>
+                                      <div className="text-xs text-gray-500">•</div>
+                                      <div className="text-xs text-gray-600">{mentor.sessions} sessions</div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-2 gap-4 text-sm mb-3">
+                                  <div>
+                                    <span className="text-gray-600">Experience:</span>
+                                    <div className="font-medium text-black">{mentor.experience}</div>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-600">Response Time:</span>
+                                    <div className="font-medium text-green-600">{mentor.responseTime}</div>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-600">Rate:</span>
+                                    <div className="font-medium text-blue-600">{mentor.rate}</div>
+                                  </div>
+                                  <div>
+                                    <span className="text-gray-600">Available:</span>
+                                    <div className="font-medium text-purple-600">{mentor.availability}</div>
+                                  </div>
+                                </div>
+
+                                <div className="mb-3">
+                                  <p className="text-gray-600 text-xs mb-2">Specialties:</p>
+                                  <div className="flex flex-wrap gap-1">
+                                    {mentor.specialties.map((specialty, specIndex) => (
+                                      <span key={specIndex} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                        {specialty}
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <Button size="sm" className="w-full bg-black text-white">
+                                  <Users className="h-4 w-4 mr-2" />
+                                  Book Session
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">📅 Group Learning Sessions</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Next Session:</span>
+                                <span className="font-medium text-black">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.groupSessions.nextSession}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Topic:</span>
+                                <span className="font-medium text-black">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.groupSessions.topic}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Participants:</span>
+                                <span className="font-medium text-blue-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.groupSessions.participants} registered</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Duration:</span>
+                                <span className="font-medium text-black">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.groupSessions.duration}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Cost:</span>
+                                <span className="font-medium text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].mentorship.groupSessions.cost}</span>
+                              </div>
+                            </div>
+                            <Button size="sm" className="w-full mt-3 bg-blue-600 text-white">
+                              <Calendar className="h-4 w-4 mr-2" />
+                              Join Group Session
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black">Learning Community</h4>
+                          
+                          <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <h5 className="font-semibold text-black mb-3">👥 Community Stats</h5>
+                            <div className="grid grid-cols-2 gap-4 text-center mb-4">
+                              <div>
+                                <div className="text-xl font-bold text-black">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.totalMembers}</div>
+                                <div className="text-xs text-gray-600">Total Members</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-blue-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.activeDiscussions}</div>
+                                <div className="text-xs text-gray-600">Active Discussions</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.weeklyEvents}</div>
+                                <div className="text-xs text-gray-600">Weekly Events</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-purple-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.jobPlacements}</div>
+                                <div className="text-xs text-gray-600">Job Placements</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-gray-600">Avg Salary Increase:</span>
+                                <span className="font-medium text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.averageSalaryIncrease}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-3">💬 Top Community Channels</h5>
+                            <div className="space-y-2">
+                              {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].community?.topChannels.map((channel, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-white rounded border">
+                                  <span className="text-sm font-mono text-gray-700">{channel}</span>
+                                  <Badge className="bg-gray-100 text-gray-600 text-xs">
+                                    {Math.floor(Math.random() * 50) + 10} online
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h5 className="font-medium text-yellow-800 mb-3">🏆 Certifications Available</h5>
+                            <div className="space-y-3">
+                              {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].certifications?.map((cert, index) => (
+                                <div key={index} className="p-3 bg-white rounded border">
+                                  <div className="flex items-start justify-between mb-2">
+                                    <div>
+                                      <h6 className="font-medium text-black text-sm">{cert.name}</h6>
+                                      <p className="text-gray-600 text-xs">by {cert.provider}</p>
+                                    </div>
+                                    <Badge className="bg-yellow-100 text-yellow-800 text-xs">
+                                      {cert.recognitionLevel}
+                                    </Badge>
+                                  </div>
+                                  <div className="grid grid-cols-2 gap-2 text-xs">
+                                    <div>
+                                      <span className="text-gray-600">Duration:</span>
+                                      <div className="font-medium text-black">{cert.duration}</div>
+                                    </div>
+                                    <div>
+                                      <span className="text-gray-600">Cost:</span>
+                                      <div className="font-medium text-green-600">{cert.cost}</div>
+                                    </div>
+                                  </div>
+                                  <div className="mt-2">
+                                    <div className="flex items-center justify-between text-xs">
+                                      <span className="text-gray-600">Completion Rate</span>
+                                      <span className="font-medium text-blue-600">{cert.completionRate}%</span>
+                                    </div>
+                                    <Progress value={cert.completionRate} className="h-1 mt-1" />
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <Button className="w-full bg-black text-white">
+                            <Users className="h-4 w-4 mr-2" />
+                            Join Learning Community
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Step 4: Career Outcomes */}
+                {learnSkillStep === 4 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Career Outcomes & Opportunities</h3>
+                    
+                    {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths] && (
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black">Career Opportunities</h4>
+                          
+                          <div className="space-y-4">
+                            {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].careerOutcomes.map((outcome, index) => (
+                              <div key={index} className="p-4 bg-white border border-gray-200 rounded-lg">
+                                <div className="flex items-start justify-between mb-3">
+                                  <div>
+                                    <h5 className="font-semibold text-black text-lg">{outcome.role}</h5>
+                                    <p className="text-gray-600 text-sm">Average Salary: {outcome.averageSalary}</p>
+                                  </div>
+                                  <div className="text-right">
+                                    <Badge className={`${
+                                      outcome.demandLevel === 'Very High' ? 'bg-green-100 text-green-800' :
+                                      outcome.demandLevel === 'High' ? 'bg-blue-100 text-blue-800' :
+                                      'bg-yellow-100 text-yellow-800'
+                                    }`}>
+                                      {outcome.demandLevel}
+                                    </Badge>
+                                    <div className="text-sm text-gray-600 mt-1">{outcome.jobOpenings} openings</div>
+                                  </div>
+                                </div>
+
+                                <div className="space-y-3">
+                                  <div className="flex justify-between text-sm">
+                                    <span className="text-gray-600">Growth Rate:</span>
+                                    <span className="font-medium text-green-600">{outcome.growthRate} YoY</span>
+                                  </div>
+
+                                  <div>
+                                    <p className="text-gray-600 text-sm mb-2">Hiring Companies:</p>
+                                    <div className="flex flex-wrap gap-1">
+                                      {outcome.companies.map((company, companyIndex) => (
+                                        <span key={companyIndex} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                          {company}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <Button size="sm" className="w-full mt-3 bg-black text-white">
+                                  <Search className="h-4 w-4 mr-2" />
+                                  View {outcome.jobOpenings} Job Openings
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <h5 className="font-medium text-green-800 mb-3">🎯 Your Personalized Career Plan</h5>
+                            <div className="space-y-3 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Current Role:</span>
+                                <span className="font-medium text-black">{skillLearningData.personalizedPlan.goalSetting.currentRole}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Target Role:</span>
+                                <span className="font-medium text-black">{skillLearningData.personalizedPlan.goalSetting.targetRole}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Timeline:</span>
+                                <span className="font-medium text-blue-600">{skillLearningData.personalizedPlan.goalSetting.timeline}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-green-700">Salary Target:</span>
+                                <span className="font-medium text-green-600">{skillLearningData.personalizedPlan.goalSetting.salaryTarget}</span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3">
+                              <p className="text-green-700 text-xs mb-2">Priority Skills to Master:</p>
+                              <div className="flex flex-wrap gap-1">
+                                {skillLearningData.personalizedPlan.goalSetting.prioritySkills.map((skill, skillIndex) => (
+                                  <span key={skillIndex} className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">
+                                    {skill}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <h4 className="font-semibold text-black">Learning Resources</h4>
+                          
+                          <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                            <h5 className="font-semibold text-black mb-3">📚 Available Resources</h5>
+                            <div className="grid grid-cols-2 gap-4 text-center mb-4">
+                              <div>
+                                <div className="text-xl font-bold text-blue-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.courses}</div>
+                                <div className="text-xs text-gray-600">Courses</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.tutorials}</div>
+                                <div className="text-xs text-gray-600">Tutorials</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-purple-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.projects}</div>
+                                <div className="text-xs text-gray-600">Projects</div>
+                              </div>
+                              <div>
+                                <div className="text-xl font-bold text-yellow-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.datasets}</div>
+                                <div className="text-xs text-gray-600">Datasets</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <div>
+                                <p className="text-gray-600 text-sm mb-2">Development Tools:</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.tools.slice(0, 3).map((tool, toolIndex) => (
+                                    <span key={toolIndex} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                      {tool}
+                                    </span>
+                                  ))}
+                                  <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
+                                    +{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.tools.length! - 3} more
+                                  </span>
+                                </div>
+                              </div>
+
+                              <div>
+                                <p className="text-gray-600 text-sm mb-2">Learning Platforms:</p>
+                                <div className="flex flex-wrap gap-1">
+                                  {skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.platforms.slice(0, 2).map((platform, platformIndex) => (
+                                    <span key={platformIndex} className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
+                                      {platform}
+                                    </span>
+                                  ))}
+                                  <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">
+                                    +{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].resources?.platforms.length! - 2} more
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h5 className="font-medium text-blue-800 mb-3">📅 Weekly Learning Schedule</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-blue-700">Time Commitment:</span>
+                                <span className="font-medium text-black">{skillLearningData.personalizedPlan.weeklyPlan.hoursPerWeek} hours/week</span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3">
+                              <p className="text-blue-700 text-xs mb-2">Suggested Schedule:</p>
+                              <div className="space-y-1">
+                                {skillLearningData.personalizedPlan.weeklyPlan.studySchedule.map((schedule, scheduleIndex) => (
+                                  <div key={scheduleIndex} className="text-xs text-blue-600 bg-blue-100 p-2 rounded">
+                                    {schedule}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h5 className="font-medium text-purple-800 mb-3">🎯 Learning Milestones</h5>
+                            <div className="space-y-2">
+                              {skillLearningData.personalizedPlan.weeklyPlan.milestones.map((milestone, milestoneIndex) => (
+                                <div key={milestoneIndex} className="flex items-center justify-between p-2 bg-white rounded border">
+                                  <div>
+                                    <div className="text-sm font-medium text-black">Week {milestone.week}</div>
+                                    <div className="text-xs text-gray-600">{milestone.goal}</div>
+                                  </div>
+                                  <Badge className={`text-xs ${
+                                    milestone.status === 'upcoming' ? 'bg-purple-100 text-purple-800' :
+                                    milestone.status === 'completed' ? 'bg-green-100 text-green-800' :
+                                    'bg-yellow-100 text-yellow-800'
+                                  }`}>
+                                    {milestone.status}
+                                  </Badge>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                            <h5 className="font-medium text-black mb-3">📊 Next Milestone</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Goal:</span>
+                                <span className="font-medium text-black">{skillLearningData.progressTracking.nextMilestone.name}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Due Date:</span>
+                                <span className="font-medium text-blue-600">{skillLearningData.progressTracking.nextMilestone.dueDate}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Tasks Remaining:</span>
+                                <span className="font-medium text-yellow-600">{skillLearningData.progressTracking.nextMilestone.remainingTasks}</span>
+                              </div>
+                            </div>
+                            <div className="mt-3">
+                              <div className="flex items-center justify-between text-sm mb-1">
+                                <span className="text-gray-600">Progress</span>
+                                <span className="font-medium text-black">{skillLearningData.progressTracking.nextMilestone.progress}%</span>
+                              </div>
+                              <Progress value={skillLearningData.progressTracking.nextMilestone.progress} className="h-2" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Final Action Summary */}
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">🚀 Ready to Start Learning?</h4>
+                      <div className="grid md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-black">{skillLearningData.progressTracking.totalModules}</div>
+                          <div className="text-sm text-gray-600">Learning Modules</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">{skillLearningData.progressTracking.totalHours}</div>
+                          <div className="text-sm text-gray-600">Total Hours</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">{skillLearningData.learningPaths[selectedLearnSkillData.skill as keyof typeof skillLearningData.learningPaths].careerOutcomes[0].jobOpenings}+</div>
+                          <div className="text-sm text-gray-600">Job Opportunities</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">34%</div>
+                          <div className="text-sm text-gray-600">Avg Salary Increase</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {learnSkillStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setLearnSkillStep(learnSkillStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {learnSkillStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to begin your journey?</div>
+                    <div className="text-xl font-bold text-black">{skillLearningData.personalizedPlan.goalSetting.timeline} to success</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (learnSkillStep < 4) {
+                      setLearnSkillStep(learnSkillStep + 1);
+                    } else {
+                      // Start learning process
+                      toast({
+                        title: "Learning Path Started!",
+                        description: `Your ${selectedLearnSkillData?.skill} learning journey has begun. Check your dashboard for progress tracking.`,
+                      });
+                      setIsLearnSkillModalOpen(false);
+                      setLearnSkillStep(1);
+                    }
+                  }}
+                >
+                  {learnSkillStep === 4 ? (
+                    <>
+                      <Rocket className="h-4 w-4 mr-2" />
+                      Start Learning Path
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
