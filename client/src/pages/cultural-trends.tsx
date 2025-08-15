@@ -50,7 +50,8 @@ import {
   TrendingDown,
   Upload,
   Save,
-  Bell
+  Bell,
+  Settings
 } from "lucide-react";
 
 export default function CulturalTrends() {
