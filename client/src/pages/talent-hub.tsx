@@ -75,6 +75,22 @@ interface Challenge {
   status: 'active' | 'upcoming' | 'completed';
 }
 
+interface Notification {
+  id: string;
+  type: 'challenge' | 'collaboration' | 'message' | 'system' | 'achievement';
+  title: string;
+  message: string;
+  timestamp: string;
+  read: boolean;
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  actionUrl?: string;
+  metadata?: {
+    challengeId?: string;
+    userId?: string;
+    amount?: number;
+  };
+}
+
 export default function TalentHub() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('discover');
@@ -87,6 +103,7 @@ export default function TalentHub() {
   // Modal states
   const [isJoinChallengeModalOpen, setIsJoinChallengeModalOpen] = useState(false);
   const [isChallengeDetailsModalOpen, setIsChallengeDetailsModalOpen] = useState(false);
+  const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
 
@@ -179,6 +196,68 @@ export default function TalentHub() {
     }
   ]);
 
+  const [notifications, setNotifications] = useState<Notification[]>([
+    {
+      id: '1',
+      type: 'challenge',
+      title: 'New Challenge Available',
+      message: 'The Sustainable Fashion Innovation Challenge is now open for submissions. Prize pool: $25,000',
+      timestamp: '2 hours ago',
+      read: false,
+      priority: 'high',
+      actionUrl: '/talent-hub?tab=challenges',
+      metadata: { challengeId: '1' }
+    },
+    {
+      id: '2',
+      type: 'collaboration',
+      title: 'Collaboration Request',
+      message: 'Maya Rodriguez wants to collaborate on your upcoming fashion photography project',
+      timestamp: '4 hours ago',
+      read: false,
+      priority: 'medium',
+      metadata: { userId: '2' }
+    },
+    {
+      id: '3',
+      type: 'achievement',
+      title: 'Portfolio Milestone',
+      message: 'Congratulations! Your portfolio has reached 1,000 views this month',
+      timestamp: '1 day ago',
+      read: false,
+      priority: 'low'
+    },
+    {
+      id: '4',
+      type: 'system',
+      title: 'Platform Update',
+      message: 'New features added: Advanced portfolio analytics and AI-powered style recommendations',
+      timestamp: '2 days ago',
+      read: true,
+      priority: 'medium'
+    },
+    {
+      id: '5',
+      type: 'message',
+      title: 'New Message from Zara Chen',
+      message: 'Hi! I loved your recent fashion editorial work. Would you like to discuss a potential collaboration?',
+      timestamp: '3 days ago',
+      read: true,
+      priority: 'medium',
+      metadata: { userId: '1' }
+    },
+    {
+      id: '6',
+      type: 'challenge',
+      title: 'Challenge Submission Deadline',
+      message: 'Reminder: Street Style Photography Contest submissions due in 5 days',
+      timestamp: '5 days ago',
+      read: true,
+      priority: 'urgent',
+      metadata: { challengeId: '2' }
+    }
+  ]);
+
   const handleJoinChallenge = (challengeId: string) => {
     setIsJoinChallengeModalOpen(true);
     setJoinChallengeStep(1);
@@ -199,6 +278,24 @@ export default function TalentHub() {
     setSelectedChallengeForDetails(challenge);
     setIsChallengeDetailsModalOpen(true);
   };
+
+  const handleMarkAsRead = (notificationId: string) => {
+    setNotifications(prev => 
+      prev.map(notification => 
+        notification.id === notificationId 
+          ? { ...notification, read: true }
+          : notification
+      )
+    );
+  };
+
+  const handleMarkAllAsRead = () => {
+    setNotifications(prev => 
+      prev.map(notification => ({ ...notification, read: true }))
+    );
+  };
+
+  const unreadCount = notifications.filter(n => !n.read).length;
 
   const filteredProfiles = profiles.filter(profile => {
     const matchesSearch = profile.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -300,11 +397,30 @@ export default function TalentHub() {
       <div className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="py-8">
-            <div className="text-center mb-8">
-              <h1 className="text-4xl font-bold text-black mb-4">Advanced Talent Hub</h1>
-              <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-                Connect with top fashion professionals, discover exciting challenges, and build your creative network
-              </p>
+            <div className="flex items-center justify-between mb-8">
+              <div className="text-center flex-1">
+                <h1 className="text-4xl font-bold text-black mb-4">Advanced Talent Hub</h1>
+                <p className="text-xl text-gray-700 max-w-3xl mx-auto">
+                  Connect with top fashion professionals, discover exciting challenges, and build your creative network
+                </p>
+              </div>
+              
+              <div className="relative">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-gray-300 hover:border-black relative"
+                  onClick={() => setIsNotificationsModalOpen(true)}
+                >
+                  <Bell className="h-4 w-4 mr-2" />
+                  Notifications
+                  {unreadCount > 0 && (
+                    <Badge className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1.5 py-0.5 min-w-[20px] h-5 rounded-full flex items-center justify-center">
+                      {unreadCount}
+                    </Badge>
+                  )}
+                </Button>
+              </div>
             </div>
 
             {/* Navigation Tabs */}
@@ -893,6 +1009,272 @@ export default function TalentHub() {
                 }}
               >
                 {joinChallengeStep === 4 ? 'Submit Application' : 'Next'}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Notifications Modal */}
+      <Dialog open={isNotificationsModalOpen} onOpenChange={setIsNotificationsModalOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <div className="flex items-center justify-between">
+              <DialogTitle className="text-2xl font-bold text-black">Notifications</DialogTitle>
+              <div className="flex items-center gap-2">
+                {unreadCount > 0 && (
+                  <Badge className="bg-red-500 text-white">
+                    {unreadCount} unread
+                  </Badge>
+                )}
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={handleMarkAllAsRead}
+                  className="border-gray-300 hover:border-black text-xs"
+                  disabled={unreadCount === 0}
+                >
+                  Mark All Read
+                </Button>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="space-y-4 mt-6">
+            {notifications.length === 0 ? (
+              <div className="text-center py-12">
+                <Bell className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold text-black mb-2">No notifications</h3>
+                <p className="text-gray-600">You're all caught up! Check back later for updates.</p>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {notifications.map((notification) => (
+                  <div
+                    key={notification.id}
+                    className={`border rounded-lg p-4 transition-colors cursor-pointer ${
+                      notification.read 
+                        ? 'border-gray-200 bg-white hover:bg-gray-50' 
+                        : 'border-blue-200 bg-blue-50 hover:bg-blue-100'
+                    }`}
+                    onClick={() => handleMarkAsRead(notification.id)}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3 flex-1">
+                        {/* Notification Icon */}
+                        <div className={`p-2 rounded-full ${
+                          notification.type === 'challenge' ? 'bg-yellow-100' :
+                          notification.type === 'collaboration' ? 'bg-green-100' :
+                          notification.type === 'message' ? 'bg-blue-100' :
+                          notification.type === 'achievement' ? 'bg-purple-100' :
+                          'bg-gray-100'
+                        }`}>
+                          {notification.type === 'challenge' && <Trophy className="h-4 w-4 text-yellow-600" />}
+                          {notification.type === 'collaboration' && <Users className="h-4 w-4 text-green-600" />}
+                          {notification.type === 'message' && <MessageCircle className="h-4 w-4 text-blue-600" />}
+                          {notification.type === 'achievement' && <Award className="h-4 w-4 text-purple-600" />}
+                          {notification.type === 'system' && <Settings className="h-4 w-4 text-gray-600" />}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h4 className={`font-semibold ${notification.read ? 'text-gray-800' : 'text-black'}`}>
+                              {notification.title}
+                            </h4>
+                            {!notification.read && (
+                              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                            )}
+                          </div>
+                          
+                          <p className={`text-sm leading-relaxed ${notification.read ? 'text-gray-600' : 'text-gray-700'}`}>
+                            {notification.message}
+                          </p>
+                          
+                          <div className="flex items-center gap-4 mt-3">
+                            <span className="text-xs text-gray-500">{notification.timestamp}</span>
+                            
+                            <Badge variant="outline" className={`text-xs ${
+                              notification.priority === 'urgent' ? 'border-red-500 text-red-700' :
+                              notification.priority === 'high' ? 'border-orange-500 text-orange-700' :
+                              notification.priority === 'medium' ? 'border-blue-500 text-blue-700' :
+                              'border-gray-300 text-gray-600'
+                            }`}>
+                              {notification.priority}
+                            </Badge>
+
+                            <Badge variant="outline" className="border-gray-300 text-gray-600 text-xs capitalize">
+                              {notification.type}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Action Button */}
+                      {notification.actionUrl && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="border-gray-300 hover:border-black text-xs"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (notification.type === 'challenge' && notification.metadata?.challengeId) {
+                              setActiveTab('challenges');
+                              setIsNotificationsModalOpen(false);
+                            }
+                            handleMarkAsRead(notification.id);
+                          }}
+                        >
+                          <ExternalLink className="h-3 w-3 mr-1" />
+                          View
+                        </Button>
+                      )}
+                    </div>
+
+                    {/* Additional metadata for specific notification types */}
+                    {notification.type === 'challenge' && notification.metadata?.challengeId && (
+                      <div className="mt-3 pt-3 border-t border-gray-100">
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <Trophy className="h-4 w-4" />
+                          <span>Challenge ID: {notification.metadata.challengeId}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {notification.type === 'collaboration' && notification.metadata?.userId && (
+                      <div className="mt-3 pt-3 border-t border-gray-100">
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <User className="h-4 w-4" />
+                          <span>User ID: {notification.metadata.userId}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {notification.type === 'achievement' && notification.metadata?.amount && (
+                      <div className="mt-3 pt-3 border-t border-gray-100">
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <Award className="h-4 w-4" />
+                          <span>Achievement Value: ${notification.metadata.amount.toLocaleString()}</span>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Notification Settings */}
+            <div className="border-t border-gray-200 pt-6 mt-6">
+              <h4 className="font-semibold text-black mb-4">Notification Preferences</h4>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Challenge Updates</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Enabled
+                    </Button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Collaboration Requests</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Enabled
+                    </Button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Direct Messages</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Enabled
+                    </Button>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">System Updates</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Enabled
+                    </Button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Achievement Alerts</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Enabled
+                    </Button>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-gray-700">Email Notifications</span>
+                    <Button size="sm" variant="outline" className="text-xs border-gray-300">
+                      Disabled
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Notification Statistics */}
+            <div className="bg-gray-50 rounded-lg p-4 mt-6">
+              <h4 className="font-semibold text-black mb-3">Notification Summary</h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div>
+                  <div className="text-xl font-bold text-black">{notifications.length}</div>
+                  <div className="text-xs text-gray-600">Total</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-blue-600">{unreadCount}</div>
+                  <div className="text-xs text-gray-600">Unread</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-green-600">
+                    {notifications.filter(n => n.type === 'challenge').length}
+                  </div>
+                  <div className="text-xs text-gray-600">Challenges</div>
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-purple-600">
+                    {notifications.filter(n => n.priority === 'high' || n.priority === 'urgent').length}
+                  </div>
+                  <div className="text-xs text-gray-600">Priority</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex items-center justify-between pt-6 border-t border-gray-100 mt-6">
+            <Button 
+              variant="outline" 
+              onClick={() => setIsNotificationsModalOpen(false)}
+              className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+            >
+              Close
+            </Button>
+
+            <div className="flex gap-3">
+              <Button 
+                variant="outline"
+                className="border-gray-300 hover:border-black"
+                onClick={() => {
+                  toast({
+                    title: "Settings Updated",
+                    description: "Your notification preferences have been saved.",
+                  });
+                }}
+              >
+                <Settings className="h-4 w-4 mr-2" />
+                Notification Settings
+              </Button>
+              
+              <Button 
+                className="bg-black text-white hover:bg-gray-800"
+                onClick={() => {
+                  handleMarkAllAsRead();
+                  toast({
+                    title: "All Notifications Read",
+                    description: "All notifications have been marked as read.",
+                  });
+                }}
+                disabled={unreadCount === 0}
+              >
+                <CheckCircle className="h-4 w-4 mr-2" />
+                Mark All Read
               </Button>
             </div>
           </div>
