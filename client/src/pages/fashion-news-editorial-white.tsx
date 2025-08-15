@@ -57,7 +57,26 @@ import {
   Shield,
   Star,
   Network,
-  Workflow
+  Workflow,
+  Palette,
+  MessageSquare,
+  ArrowRight,
+  Crop,
+  Sun,
+  Contrast,
+  Maximize,
+  Droplets,
+  Info,
+  Sliders,
+  Maximize2,
+  Bold,
+  Italic,
+  Underline,
+  Shapes,
+  Square,
+  Circle,
+  Triangle,
+  Bell
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
@@ -88,7 +107,7 @@ export default function FashionNewsEditorial() {
   const [filters, setFilters] = useState({
     dateRange: 'all',
     author: 'all',
-    tags: [],
+    tags: [] as string[],
     contentType: 'all',
     status: 'all',
     wordCount: 'all',
@@ -97,7 +116,7 @@ export default function FashionNewsEditorial() {
   });
   const [showAIWritingModal, setShowAIWritingModal] = useState(false);
   const [writingText, setWritingText] = useState('');
-  const [aiSuggestions, setAiSuggestions] = useState([]);
+  const [aiSuggestions, setAiSuggestions] = useState<Array<{type: string, text: string}>>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [showPhotoEditorModal, setShowPhotoEditorModal] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -111,7 +130,6 @@ export default function FashionNewsEditorial() {
   const [seoOptimizerStep, setSeoOptimizerStep] = useState(1);
   const [showAIWritingAssistantModal, setShowAIWritingAssistantModal] = useState(false);
   const [aiWritingAssistantStep, setAiWritingAssistantStep] = useState(1);
-  const [showPhotoEditorModal, setShowPhotoEditorModal] = useState(false);
   const [photoEditorStep, setPhotoEditorStep] = useState(1);
   const [showAnalyticsStudioModal, setShowAnalyticsStudioModal] = useState(false);
   const [analyticsStudioStep, setAnalyticsStudioStep] = useState(1);
@@ -2686,12 +2704,14 @@ The transformation is already underway. Fashion's future will be defined not jus
                               input.type = 'file';
                               input.accept = 'image/*';
                               input.onchange = (e) => {
-                                const file = e.target.files[0];
+                                const target = e.target as HTMLInputElement;
+                                const file = target?.files?.[0];
                                 if (file) {
                                   const reader = new FileReader();
                                   reader.onload = (e) => {
-                                    setSelectedImage(e.target.result);
-                                    setEditedImage(e.target.result);
+                                    const result = (e.target as FileReader)?.result;
+                                    setSelectedImage(result as any);
+                                    setEditedImage(result as any);
                                   };
                                   reader.readAsDataURL(file);
                                 }
@@ -2829,7 +2849,7 @@ The transformation is already underway. Fashion's future will be defined not jus
                         </div>
                       ) : (
                         <div className="text-center py-8">
-                          <Image className="h-8 w-8 text-gray-400 mx-auto mb-3" />
+                          <ImageIcon className="h-8 w-8 text-gray-400 mx-auto mb-3" />
                           <p className="text-gray-600">No image selected</p>
                         </div>
                       )}
