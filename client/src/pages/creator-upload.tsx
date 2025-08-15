@@ -501,17 +501,17 @@ export default function CreatorUpload() {
   );
 
   const CreateModal = () => (
-    <div className="fixed inset-0 bg-black/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-black border border-white/10 rounded-2xl p-6 max-w-6xl w-full max-h-[95vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-white/95 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white border border-black rounded-2xl p-6 max-w-6xl w-full max-h-[95vh] overflow-y-auto">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-bold bg-gradient-to-r from-white via-purple-300 to-pink-300 bg-clip-text text-transparent">
+          <h2 className="text-3xl font-bold text-black">
             Fashion Content Studio
           </h2>
           <Button
             variant="ghost"
             size="sm"
             onClick={() => setShowCreateModal(false)}
-            className="text-white hover:bg-white/10"
+            className="text-black hover:bg-black/10"
           >
             <X className="h-5 w-5" />
           </Button>
@@ -523,47 +523,47 @@ export default function CreatorUpload() {
             
             {/* Upload Progress */}
             {processingStage !== 'idle' && processingStage !== 'complete' && (
-              <Card className="bg-black border-white/10">
+              <Card className="bg-white border-black">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <Loader className="h-5 w-5 text-purple-400 animate-spin" />
-                    <span className="text-white font-medium">
+                    <Loader className="h-5 w-5 text-black animate-spin" />
+                    <span className="text-black font-medium">
                       {processingStage === 'uploading' && 'Uploading content...'}
                       {processingStage === 'processing' && 'Processing with AI...'}
                       {processingStage === 'analyzing' && 'Analyzing fashion elements...'}
                     </span>
                   </div>
                   <Progress value={uploadProgress} className="mb-2" />
-                  <p className="text-sm text-gray-300">{Math.round(uploadProgress)}% complete</p>
+                  <p className="text-sm text-gray-600">{Math.round(uploadProgress)}% complete</p>
                 </CardContent>
               </Card>
             )}
 
             {/* AI Analysis Results */}
             {processingStage === 'complete' && (
-              <Card className="bg-gradient-to-br from-purple-900/30 to-pink-900/30 border-purple-500/30">
+              <Card className="bg-white border-black">
                 <CardHeader>
-                  <CardTitle className="text-white flex items-center gap-2">
-                    <Brain className="h-5 w-5 text-purple-400" />
+                  <CardTitle className="text-black flex items-center gap-2">
+                    <Brain className="h-5 w-5 text-black" />
                     AI Fashion Analysis
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-3 gap-4 mb-4">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-400">{fashionScore}</div>
-                      <div className="text-xs text-gray-400">Fashion Score</div>
+                      <div className="text-2xl font-bold text-black">{fashionScore}</div>
+                      <div className="text-xs text-gray-600">Fashion Score</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-blue-400">{trendScore}</div>
-                      <div className="text-xs text-gray-400">Trend Score</div>
+                      <div className="text-2xl font-bold text-black">{trendScore}</div>
+                      <div className="text-xs text-gray-600">Trend Score</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-green-400">{monetizationScore}</div>
-                      <div className="text-xs text-gray-400">Monetization</div>
+                      <div className="text-2xl font-bold text-black">{monetizationScore}</div>
+                      <div className="text-xs text-gray-600">Monetization</div>
                     </div>
                   </div>
-                  <div className="space-y-2 text-sm text-gray-300">
+                  <div className="space-y-2 text-sm text-gray-700">
                     <p>• Detected: High-fashion evening wear, luxury accessories</p>
                     <p>• Trending elements: Y2K revival, metallic textures, bold silhouettes</p>
                     <p>• Monetization potential: Premium brand partnerships, luxury collaborations</p>
@@ -574,7 +574,7 @@ export default function CreatorUpload() {
 
             {/* Enhanced Content Type Selector */}
             <div>
-              <Label className="text-white mb-3 block">Content Type</Label>
+              <Label className="text-black mb-3 block">Content Type</Label>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                 {[
                   { type: 'fashion-video', icon: Video, label: 'Fashion Video', desc: 'Styling tutorials, outfit videos' },
@@ -592,13 +592,13 @@ export default function CreatorUpload() {
                     onClick={() => setContentType(type)}
                     className={`flex flex-col items-center p-4 h-auto text-left ${
                       contentType === type 
-                        ? 'bg-black text-white border-purple-500' 
-                        : 'border-gray-600 text-gray-300 hover:bg-gray-800'
+                        ? 'bg-black text-white border-black' 
+                        : 'border-gray-400 text-gray-700 hover:bg-gray-100'
                     }`}
                   >
                     <Icon className="h-5 w-5 mb-2" />
                     <span className="text-xs font-medium">{label}</span>
-                    <span className="text-xs text-gray-400 mt-1 leading-tight">{desc}</span>
+                    <span className="text-xs text-gray-600 mt-1 leading-tight">{desc}</span>
                   </Button>
                 ))}
               </div>
@@ -606,13 +606,13 @@ export default function CreatorUpload() {
 
             {/* Advanced Editing Tools */}
             <div>
-              <Label className="text-white mb-3 block">Fashion Creator Tools</Label>
+              <Label className="text-black mb-3 block">Fashion Creator Tools</Label>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                 {creatorTools.map(({ id, name, icon: Icon, description }) => (
                   <Button
                     key={id}
                     variant="outline"
-                    className="border-gray-600 text-gray-300 hover:bg-gray-800 flex flex-col items-center p-3 h-auto"
+                    className="border-gray-400 text-gray-700 hover:bg-gray-100 flex flex-col items-center p-3 h-auto"
                   >
                     <Icon className="h-4 w-4 mb-1" />
                     <span className="text-xs text-center">{name}</span>
@@ -622,7 +622,7 @@ export default function CreatorUpload() {
             </div>
 
             {/* Advanced Upload Area */}
-            <div className="border-2 border-dashed border-purple-500/30 rounded-lg p-8 text-center hover:border-purple-400 transition-colors">
+            <div className="border-2 border-dashed border-black/30 rounded-lg p-8 text-center hover:border-black transition-colors">
               <input
                 ref={fileInputRef}
                 type="file"
@@ -632,25 +632,25 @@ export default function CreatorUpload() {
               />
               {uploadedFile ? (
                 <div className="space-y-4">
-                  <Video className="h-16 w-16 text-green-400 mx-auto" />
+                  <Video className="h-16 w-16 text-black mx-auto" />
                   <div>
-                    <p className="font-medium text-green-400 text-lg">{uploadedFile.name}</p>
-                    <p className="text-sm text-gray-400">Ready for AI-powered editing</p>
+                    <p className="font-medium text-black text-lg">{uploadedFile.name}</p>
+                    <p className="text-sm text-gray-600">Ready for AI-powered editing</p>
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                    <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                    <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
                       <Scissors className="h-4 w-4 mr-2" />
                       Trim
                     </Button>
-                    <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+                    <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
                       <Palette className="h-4 w-4 mr-2" />
                       Filter
                     </Button>
-                    <Button size="sm" className="bg-green-600 hover:bg-green-700">
+                    <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
                       <Music className="h-4 w-4 mr-2" />
                       Audio
                     </Button>
-                    <Button size="sm" className="bg-pink-600 hover:bg-pink-700">
+                    <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
                       <Sparkles className="h-4 w-4 mr-2" />
                       Effects
                     </Button>
@@ -658,10 +658,10 @@ export default function CreatorUpload() {
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <Upload className="h-16 w-16 text-purple-400 mx-auto" />
+                  <Upload className="h-16 w-16 text-black mx-auto" />
                   <div>
-                    <p className="font-medium text-white mb-2 text-lg">Upload Fashion Content</p>
-                    <p className="text-sm text-gray-400 mb-4">
+                    <p className="font-medium text-black mb-2 text-lg">Upload Fashion Content</p>
+                    <p className="text-sm text-gray-600 mb-4">
                       Upload videos, images, or fashion content. AI will analyze and optimize automatically.
                     </p>
                     <Button 
@@ -682,41 +682,41 @@ export default function CreatorUpload() {
             {/* Title & Description */}
             <div className="space-y-4">
               <div>
-                <Label htmlFor="title" className="text-white">Title</Label>
+                <Label htmlFor="title" className="text-black">Title</Label>
                 <Input
                   id="title"
                   placeholder="Create an engaging fashion title..."
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
-                  className="bg-gray-800 border-gray-600 text-white mt-1"
+                  className="bg-white border-gray-400 text-black mt-1"
                 />
               </div>
 
               <div>
-                <Label htmlFor="description" className="text-white">Description</Label>
+                <Label htmlFor="description" className="text-black">Description</Label>
                 <Textarea
                   id="description"
                   placeholder="Describe your fashion content, styling tips, or inspiration..."
-                  className="bg-gray-800 border-gray-600 text-white mt-1"
+                  className="bg-white border-gray-400 text-black mt-1"
                   rows={4}
                 />
               </div>
 
               <div>
-                <Label htmlFor="hashtags" className="text-white">Fashion Tags</Label>
+                <Label htmlFor="hashtags" className="text-black">Fashion Tags</Label>
                 <Input
                   id="hashtags"
                   placeholder="#fashion #style #ootd #designer #luxury"
                   value={hashtags}
                   onChange={(e) => setHashtags(e.target.value)}
-                  className="bg-gray-800 border-gray-600 text-white mt-1"
+                  className="bg-white border-gray-400 text-black mt-1"
                 />
               </div>
             </div>
 
             {/* Fashion Category */}
             <div>
-              <Label htmlFor="category" className="text-white mb-2 block">Fashion Category</Label>
+              <Label htmlFor="category" className="text-black mb-2 block">Fashion Category</Label>
               <div className="grid grid-cols-2 gap-2">
                 {fashionCategories.slice(0, 6).map(({ id, name, icon: Icon, color }) => (
                   <Button
@@ -726,7 +726,7 @@ export default function CreatorUpload() {
                     className={`flex items-center gap-2 text-xs ${
                       contentCategory === id 
                         ? 'bg-black text-white' 
-                        : 'border-gray-600 text-gray-300 hover:bg-gray-800'
+                        : 'border-gray-400 text-gray-700 hover:bg-gray-100'
                     }`}
                   >
                     <Icon className="h-3 w-3" />
@@ -737,23 +737,23 @@ export default function CreatorUpload() {
             </div>
 
             {/* AI Enhancement Toggle */}
-            <div className="bg-gray-800 rounded-lg p-4">
+            <div className="bg-gray-100 border border-gray-300 rounded-lg p-4">
               <div className="flex items-center justify-between mb-3">
-                <Label htmlFor="ai-analysis" className="text-white font-medium">AI Enhancement</Label>
+                <Label htmlFor="ai-analysis" className="text-black font-medium">AI Enhancement</Label>
                 <Switch
                   id="ai-analysis"
                   checked={aiAnalysisEnabled}
                   onCheckedChange={setAiAnalysisEnabled}
                 />
               </div>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-600">
                 Enable AI-powered fashion analysis, trend detection, and monetization optimization
               </p>
             </div>
 
             {/* Cross-Platform Publishing */}
             <div>
-              <Label className="text-white mb-3 block">Publish To</Label>
+              <Label className="text-black mb-3 block">Publish To</Label>
               <div className="grid grid-cols-2 gap-2">
                 {Object.entries(crossPost).map(([platform, enabled]) => (
                   <Button
@@ -763,7 +763,7 @@ export default function CreatorUpload() {
                     className={`flex items-center gap-2 ${
                       enabled 
                         ? 'bg-black text-white' 
-                        : 'border-gray-600 text-gray-300 hover:bg-gray-800'
+                        : 'border-gray-400 text-gray-700 hover:bg-gray-100'
                     }`}
                   >
                     <span className="capitalize">{platform}</span>
@@ -775,21 +775,21 @@ export default function CreatorUpload() {
 
             {/* Advanced Options */}
             <div className="space-y-3">
-              <Label className="text-white">Advanced Features</Label>
+              <Label className="text-black">Advanced Features</Label>
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm">
+                <Button variant="outline" className="border-gray-400 text-gray-700 hover:bg-gray-100 text-sm">
                   <Calendar className="h-4 w-4 mr-2" />
                   Schedule
                 </Button>
-                <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm">
+                <Button variant="outline" className="border-gray-400 text-gray-700 hover:bg-gray-100 text-sm">
                   <Users2 className="h-4 w-4 mr-2" />
                   Collaborate
                 </Button>
-                <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm">
+                <Button variant="outline" className="border-gray-400 text-gray-700 hover:bg-gray-100 text-sm">
                   <Target className="h-4 w-4 mr-2" />
                   Target Audience
                 </Button>
-                <Button variant="outline" className="border-gray-600 text-gray-300 hover:bg-gray-800 text-sm">
+                <Button variant="outline" className="border-gray-400 text-gray-700 hover:bg-gray-100 text-sm">
                   <Rocket className="h-4 w-4 mr-2" />
                   Boost
                 </Button>
@@ -801,7 +801,7 @@ export default function CreatorUpload() {
               <Button
                 onClick={() => setShowCreateModal(false)}
                 variant="outline"
-                className="flex-1 border-gray-600 text-white hover:bg-gray-800"
+                className="flex-1 border-gray-400 text-black hover:bg-gray-100"
               >
                 Save Draft
               </Button>
