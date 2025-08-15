@@ -157,6 +157,8 @@ export default function FashionNewsEditorial() {
   const [useTemplateDetailsStep, setUseTemplateDetailsStep] = useState(1);
   const [showSaveDraftDetails, setShowSaveDraftDetails] = useState(false);
   const [saveDraftDetailsStep, setSaveDraftDetailsStep] = useState(1);
+  const [showImproveGrammarDetails, setShowImproveGrammarDetails] = useState(false);
+  const [improveGrammarDetailsStep, setImproveGrammarDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -768,6 +770,12 @@ export default function FashionNewsEditorial() {
   const handleSaveDraftDetails = () => {
     setShowSaveDraftDetails(true);
     setSaveDraftDetailsStep(1);
+  };
+
+  // Handler for Improve Grammar Details
+  const handleImproveGrammarDetails = () => {
+    setShowImproveGrammarDetails(true);
+    setImproveGrammarDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -1865,10 +1873,31 @@ The transformation is already underway. Fashion's future will be defined not jus
                       <CardTitle className="text-black text-sm">Writing Assistant</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-2">
-                      <Button size="sm" className="w-full bg-black text-white text-xs">
-                        <Zap className="h-3 w-3 mr-1" />
-                        Improve Grammar
-                      </Button>
+                      <div className="space-y-1">
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            className="flex-1 bg-black text-white text-xs"
+                            onClick={() => {
+                              toast({
+                                title: "Grammar Improvement Started",
+                                description: "AI analyzing and improving grammar...",
+                              });
+                            }}
+                          >
+                            <Zap className="h-3 w-3 mr-1" />
+                            Improve Grammar
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={handleImproveGrammarDetails}
+                            className="border-black text-black bg-white text-xs px-1"
+                          >
+                            Details
+                          </Button>
+                        </div>
+                      </div>
                       <Button size="sm" variant="outline" className="w-full border-black text-black bg-white text-xs">
                         <Target className="h-3 w-3 mr-1" />
                         SEO Optimize
@@ -10682,6 +10711,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowSaveDraftDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Improve Grammar Details Modal */}
+    {showImproveGrammarDetails && (
+      <Dialog open={showImproveGrammarDetails} onOpenChange={setShowImproveGrammarDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Zap className="h-8 w-8 text-black" />
+              Grammar Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced grammar optimization platform with comprehensive linguistic analysis, writing enhancement, and intelligent grammar correction for maximum editorial quality
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                improveGrammarDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                improveGrammarDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                improveGrammarDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {improveGrammarDetailsStep === 1 && "Grammar Overview"}
+                {improveGrammarDetailsStep === 2 && "Enhancement System"}
+                {improveGrammarDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {improveGrammarDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Grammar Overview */}
+          {improveGrammarDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Grammar Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced grammar optimization platform providing comprehensive linguistic analysis, 
+                  writing enhancement, and intelligent grammar correction with real-time 
+                  language processing and sophisticated editorial grammar improvement for maximum writing quality and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">34,891</h4>
+                    <p className="text-gray-600 text-sm">Grammar Checks Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">98.6%</h4>
+                    <p className="text-gray-600 text-sm">Accuracy Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">1.8s</h4>
+                    <p className="text-gray-600 text-sm">Processing Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <BookOpen className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">721K</h4>
+                    <p className="text-gray-600 text-sm">Errors Corrected</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setImproveGrammarDetailsStep(2)}
+                >
+                  View Enhancement System
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Enhancement System */}
+          {improveGrammarDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Grammar Enhancement System</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated grammar enhancement capabilities featuring intelligent linguistic analysis, 
+                  comprehensive error detection, professional writing optimization, and advanced 
+                  editorial grammar system with real-time language processing and sophisticated writing intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Grammar with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced grammar capabilities with 98.6% accuracy rate and professional-grade linguistic analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">34K+ Checks Daily</Badge>
+                    <Badge className="bg-green-600 text-white">98.6% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Improve Grammar
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImproveGrammarDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setImproveGrammarDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {improveGrammarDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Grammar Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent grammar recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial writing effectiveness, enhance linguistic quality, and maximize professional standards with 
+                  personalized grammar suggestions and professional guidance for seamless writing optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Zap className="h-6 w-6 text-blue-600" />
+                      Smart Grammar Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent grammar optimization recommendations based on comprehensive linguistic analysis, 
+                      writing assessment, and professional editorial grammar standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Grammar</Badge>
+                          <span className="text-black font-semibold text-sm">Language Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Fix 23 grammar issues to improve writing clarity and professional quality by 95%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Style</Badge>
+                          <span className="text-black font-semibold text-sm">Writing Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 14 style improvements to boost editorial quality and professional readability.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Grammar Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced grammar performance optimization recommendations to enhance writing quality, 
+                      language improvements, and overall editorial grammar quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Grammar Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ grammar score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">88.3%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Writing Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for professional</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.1/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Apply All Grammar Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Grammar with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced grammar capabilities with 98.6% accuracy rate and professional-grade linguistic analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">34K+ Checks Daily</Badge>
+                    <Badge className="bg-green-600 text-white">98.6% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Improve Grammar
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImproveGrammarDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowImproveGrammarDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
