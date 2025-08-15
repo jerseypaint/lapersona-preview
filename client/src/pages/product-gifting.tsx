@@ -1359,6 +1359,372 @@ export default function ProductGifting() {
     setExportStep(1);
   };
 
+  // Set Alerts Modal States
+  const [isSetAlertsModalOpen, setIsSetAlertsModalOpen] = useState(false);
+  const [alertsStep, setAlertsStep] = useState(1);
+  const [selectedAlertsData, setSelectedAlertsData] = useState<any>(null);
+  const [alertsSystemData, setAlertsSystemData] = useState({
+    currentAlerts: {
+      activeAlerts: 8,
+      totalNotifications: 156,
+      lastNotification: "2 hours ago",
+      notificationChannels: ["Email", "SMS", "Push", "In-App"],
+      alertTypes: ["New Campaigns", "Price Drops", "Deadlines", "Status Updates"],
+      response: "Within 5 minutes",
+      successRate: 94
+    },
+    alertCategories: [
+      {
+        category: "Campaign Matching",
+        description: "Get notified when new campaigns match your profile",
+        alertTypes: [
+          {
+            type: "Perfect Match",
+            description: "95%+ match score campaigns",
+            enabled: true,
+            frequency: "Immediate",
+            lastTriggered: "2 hours ago",
+            totalTriggers: 12,
+            priority: "High"
+          },
+          {
+            type: "Good Match", 
+            description: "80-94% match score campaigns",
+            enabled: true,
+            frequency: "Daily digest",
+            lastTriggered: "Yesterday",
+            totalTriggers: 34,
+            priority: "Medium"
+          },
+          {
+            type: "Brand-Specific",
+            description: "New campaigns from your preferred brands",
+            enabled: false,
+            frequency: "Immediate",
+            lastTriggered: "3 days ago",
+            totalTriggers: 8,
+            priority: "Medium"
+          },
+          {
+            type: "Category Alerts",
+            description: "Campaigns in your top categories (Beauty, Fashion)",
+            enabled: true,
+            frequency: "Twice daily",
+            lastTriggered: "4 hours ago",
+            totalTriggers: 45,
+            priority: "Low"
+          }
+        ]
+      },
+      {
+        category: "Application Updates",
+        description: "Track the status of your submitted applications",
+        alertTypes: [
+          {
+            type: "Status Changes",
+            description: "Application approved, rejected, or under review",
+            enabled: true,
+            frequency: "Immediate",
+            lastTriggered: "6 hours ago",
+            totalTriggers: 23,
+            priority: "High"
+          },
+          {
+            type: "Shipping Updates",
+            description: "Package shipped, out for delivery, delivered",
+            enabled: true,
+            frequency: "Real-time",
+            lastTriggered: "1 day ago",
+            totalTriggers: 18,
+            priority: "High"
+          },
+          {
+            type: "Content Deadlines",
+            description: "Reminders for content posting requirements",
+            enabled: true,
+            frequency: "24h & 48h before",
+            lastTriggered: "2 days ago",
+            totalTriggers: 15,
+            priority: "Medium"
+          },
+          {
+            type: "Brand Communication",
+            description: "Messages or feedback from brand partners",
+            enabled: false,
+            frequency: "Immediate",
+            lastTriggered: "1 week ago",
+            totalTriggers: 7,
+            priority: "Medium"
+          }
+        ]
+      },
+      {
+        category: "Performance & Analytics",
+        description: "Insights about your campaign performance",
+        alertTypes: [
+          {
+            type: "Engagement Milestones",
+            description: "When your content hits engagement goals",
+            enabled: false,
+            frequency: "Daily",
+            lastTriggered: "3 days ago",
+            totalTriggers: 9,
+            priority: "Low"
+          },
+          {
+            type: "Monthly Reports",
+            description: "Comprehensive performance summaries",
+            enabled: true,
+            frequency: "Monthly",
+            lastTriggered: "Feb 1, 2025",
+            totalTriggers: 3,
+            priority: "Low"
+          },
+          {
+            type: "Achievement Unlocks",
+            description: "New badges or milestone achievements",
+            enabled: true,
+            frequency: "When earned",
+            lastTriggered: "1 week ago",
+            totalTriggers: 5,
+            priority: "Low"
+          }
+        ]
+      },
+      {
+        category: "Market Intelligence",
+        description: "Industry trends and opportunities",
+        alertTypes: [
+          {
+            type: "Trending Brands",
+            description: "New brands joining the platform",
+            enabled: false,
+            frequency: "Weekly",
+            lastTriggered: "1 week ago",
+            totalTriggers: 4,
+            priority: "Low"
+          },
+          {
+            type: "Price Changes",
+            description: "Product value increases or special offers",
+            enabled: true,
+            frequency: "When detected",
+            lastTriggered: "5 days ago",
+            totalTriggers: 11,
+            priority: "Medium"
+          },
+          {
+            type: "Competitor Activity",
+            description: "Insights from similar creators' successes",
+            enabled: false,
+            frequency: "Weekly digest",
+            lastTriggered: "Never",
+            totalTriggers: 0,
+            priority: "Low"
+          }
+        ]
+      }
+    ],
+    notificationChannels: [
+      {
+        channel: "Email",
+        enabled: true,
+        address: "your.email@example.com",
+        frequency: "Immediate + Daily digest",
+        lastSent: "2 hours ago",
+        totalSent: 89,
+        openRate: 76,
+        preferences: {
+          htmlFormat: true,
+          includeSummary: true,
+          attachAnalytics: false,
+          groupSimilar: true
+        }
+      },
+      {
+        channel: "SMS",
+        enabled: true,
+        number: "+1 (555) 123-4567",
+        frequency: "High priority only",
+        lastSent: "Yesterday",
+        totalSent: 23,
+        deliveryRate: 98,
+        preferences: {
+          quietHours: "10 PM - 8 AM",
+          weekendsOnly: false,
+          emergencyOverride: true,
+          shortFormat: true
+        }
+      },
+      {
+        channel: "Push Notifications",
+        enabled: true,
+        device: "iPhone, Desktop Chrome",
+        frequency: "All alerts",
+        lastSent: "3 hours ago",
+        totalSent: 156,
+        clickThrough: 34,
+        preferences: {
+          showPreview: true,
+          soundEnabled: true,
+          badgeCount: true,
+          quietHours: "11 PM - 7 AM"
+        }
+      },
+      {
+        channel: "In-App Notifications",
+        enabled: true,
+        location: "Dashboard bell icon",
+        frequency: "All activity",
+        lastSeen: "1 hour ago",
+        totalReceived: 203,
+        readRate: 89,
+        preferences: {
+          autoMarkRead: false,
+          groupByType: true,
+          showTimestamp: true,
+          persistDuration: "30 days"
+        }
+      }
+    ],
+    smartFeatures: {
+      aiOptimization: {
+        enabled: true,
+        description: "AI learns your preferences and optimizes alert timing",
+        features: [
+          "Optimal notification timing based on your activity patterns",
+          "Priority scoring based on your past engagement",
+          "Duplicate alert prevention and smart grouping",
+          "Predictive alerts for campaigns likely to interest you"
+        ],
+        performance: {
+          accuracyRate: 91,
+          falsePositiveRate: 4,
+          engagementImprovement: 23,
+          timesSaved: "~15 minutes daily"
+        }
+      },
+      batchProcessing: {
+        enabled: false,
+        description: "Group related alerts into digestible batches",
+        options: [
+          "Hourly batches (max 5 alerts per batch)",
+          "Morning & Evening summaries",
+          "Weekend batch delivery",
+          "Priority-based batching"
+        ]
+      },
+      contextualFiltering: {
+        enabled: true,
+        description: "Filter alerts based on your current activity and availability",
+        filters: [
+          "Don't notify during content creation hours",
+          "Reduce alerts during high application periods",
+          "Pause non-urgent alerts during vacations",
+          "Prioritize deadline alerts during busy periods"
+        ]
+      }
+    },
+    analytics: {
+      alertEffectiveness: {
+        totalAlertsReceived: 1247,
+        alertsActedUpon: 834,
+        actionRate: 67,
+        averageResponseTime: "12 minutes",
+        mostEffectiveType: "Perfect Match Campaigns",
+        leastEffectiveType: "Competitor Activity",
+        peakActivityHours: "9 AM - 11 AM, 2 PM - 4 PM"
+      },
+      recentActivity: [
+        {
+          date: "Feb 12, 2025",
+          time: "2:15 PM",
+          alert: "Perfect Match Campaign",
+          brand: "Fenty Beauty",
+          action: "Applied",
+          status: "Approved",
+          value: "$210"
+        },
+        {
+          date: "Feb 12, 2025", 
+          time: "10:30 AM",
+          alert: "Shipping Update",
+          brand: "Sephora",
+          action: "Package delivered",
+          status: "Content pending",
+          value: "$185"
+        },
+        {
+          date: "Feb 11, 2025",
+          time: "4:45 PM",
+          alert: "Application Status",
+          brand: "Glossier",
+          action: "Viewed",
+          status: "Under review",
+          value: "$150"
+        },
+        {
+          date: "Feb 11, 2025",
+          time: "9:20 AM",
+          alert: "Content Deadline",
+          brand: "Summer Fridays",
+          action: "Content posted",
+          status: "Completed",
+          value: "$125"
+        }
+      ],
+      optimizationSuggestions: [
+        "Enable brand-specific alerts for your top 5 preferred brands",
+        "Consider batching low-priority alerts to reduce notification fatigue",
+        "Your engagement is highest with immediate notifications - keep current settings",
+        "Weekend alerts have 45% lower action rate - consider pausing non-urgent alerts"
+      ]
+    },
+    automation: {
+      autoActions: {
+        available: true,
+        enabled: false,
+        actions: [
+          {
+            trigger: "Perfect match campaign (95%+ score)",
+            action: "Auto-apply with saved preferences",
+            enabled: false,
+            safetyCheck: "Require manual review for campaigns over $200"
+          },
+          {
+            trigger: "Content deadline approaching (24h)",
+            action: "Create content reminder with brand guidelines",
+            enabled: true,
+            safetyCheck: "None"
+          },
+          {
+            trigger: "Package delivered",
+            action: "Set content creation reminder for tomorrow",
+            enabled: true,
+            safetyCheck: "Only for approved applications"
+          }
+        ]
+      },
+      smartScheduling: {
+        available: true,
+        enabled: true,
+        description: "Automatically schedule notifications for optimal times",
+        features: [
+          "Learn from your interaction patterns",
+          "Avoid notification during focus time",
+          "Cluster related alerts together",
+          "Respect Do Not Disturb periods"
+        ]
+      }
+    }
+  });
+
+  const handleSetAlerts = (alertsData: any) => {
+    setSelectedAlertsData(alertsData);
+    setIsSetAlertsModalOpen(true);
+    setAlertsStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -1953,7 +2319,11 @@ export default function ProductGifting() {
                     <span className="font-medium">Export Applications</span>
                     <span className="text-xs text-gray-600 text-center">Download your application history as CSV</span>
                   </Button>
-                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                  <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col" onClick={() => handleSetAlerts({
+                    type: "alerts",
+                    currentAlerts: 3,
+                    activeNotifications: true
+                  })}>
                     <Bell className="h-5 w-5" />
                     <span className="font-medium">Set Alerts</span>
                     <span className="text-xs text-gray-600 text-center">Get notified when new campaigns match your profile</span>
@@ -7909,6 +8279,698 @@ export default function ProductGifting() {
                       <>
                         <Download className="h-4 w-4 mr-2" />
                         Download Export
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Set Alerts Modal */}
+        <Dialog open={isSetAlertsModalOpen} onOpenChange={() => setIsSetAlertsModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <Bell className="h-6 w-6" />
+                Smart Alert Management
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    alertsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${alertsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Alert Overview
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${alertsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    alertsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${alertsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Configure Alerts
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${alertsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    alertsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${alertsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Channels & Smart Features
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${alertsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    alertsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${alertsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Analytics & Automation
+                  </span>
+                </div>
+              </div>
+
+              {/* Alert System Status Banner */}
+              <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-blue-50 to-purple-50 border-blue-500">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{alertsSystemData.currentAlerts.activeAlerts} Active Alert Types</h4>
+                    <p className="text-sm text-gray-600">{alertsSystemData.currentAlerts.totalNotifications} notifications sent • Last: {alertsSystemData.currentAlerts.lastNotification}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-blue-100 text-blue-800">
+                      <Bell className="h-3 w-3 mr-1" />
+                      {alertsSystemData.currentAlerts.activeAlerts} Active
+                    </Badge>
+                    <Badge className="bg-green-100 text-green-800">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      {alertsSystemData.currentAlerts.successRate}% Success
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Alert Response Rate</span>
+                    <span className="font-medium text-blue-600">{alertsSystemData.currentAlerts.response}</span>
+                  </div>
+                  <Progress value={alertsSystemData.currentAlerts.successRate} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Alert Overview */}
+              {alertsStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Current Alert System Overview</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">System Status</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Active Alerts:</span>
+                            <span className="font-medium text-black">{alertsSystemData.currentAlerts.activeAlerts}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Total Notifications:</span>
+                            <span className="font-medium text-black">{alertsSystemData.currentAlerts.totalNotifications}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Response Time:</span>
+                            <span className="font-medium text-green-600">{alertsSystemData.currentAlerts.response}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Success Rate:</span>
+                            <span className="font-medium text-blue-600">{alertsSystemData.currentAlerts.successRate}%</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Last Notification:</span>
+                            <span className="font-medium text-purple-600">{alertsSystemData.currentAlerts.lastNotification}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📱 Notification Channels</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {alertsSystemData.currentAlerts.notificationChannels.map((channel, index) => (
+                            <span key={index} className="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">
+                              {channel}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">🔔 Alert Types</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {alertsSystemData.currentAlerts.alertTypes.map((type, index) => (
+                            <span key={index} className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">
+                              {type}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Alert Benefits</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">🎯 Why Use Smart Alerts</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Never miss high-value campaign opportunities</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Track application status changes in real-time</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Get reminded about content deadlines</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Receive shipping and delivery updates</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">Stay informed about market trends</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">💡 Smart Features</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• AI-optimized timing based on your activity</div>
+                          <div>• Contextual filtering to reduce noise</div>
+                          <div>• Batch processing for better focus</div>
+                          <div>• Multi-channel delivery options</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h5 className="font-medium text-purple-800 mb-3">⚙️ Automation Available</h5>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <div>• Auto-apply to perfect match campaigns</div>
+                          <div>• Smart scheduling based on your patterns</div>
+                          <div>• Content deadline reminders</div>
+                          <div>• Performance milestone notifications</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Configure Alerts */}
+              {alertsStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Configure Alert Categories</h3>
+                  
+                  <div className="space-y-6">
+                    {alertsSystemData.alertCategories.map((category, catIndex) => (
+                      <div key={catIndex} className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="mb-4">
+                          <h4 className="font-semibold text-black text-lg">{category.category}</h4>
+                          <p className="text-sm text-gray-600">{category.description}</p>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          {category.alertTypes.map((alert, alertIndex) => (
+                            <div key={alertIndex} className={`p-3 border rounded-lg ${
+                              alert.enabled ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50'
+                            }`}>
+                              <div className="flex items-start justify-between mb-2">
+                                <div className="flex items-center gap-3">
+                                  <input 
+                                    type="checkbox" 
+                                    checked={alert.enabled}
+                                    className="text-black mt-1" 
+                                  />
+                                  <div>
+                                    <h5 className="font-medium text-black">{alert.type}</h5>
+                                    <p className="text-sm text-gray-600">{alert.description}</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <Badge className={`${
+                                    alert.priority === 'High' ? 'bg-red-100 text-red-800' :
+                                    alert.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                    'bg-gray-100 text-gray-800'
+                                  }`}>
+                                    {alert.priority}
+                                  </Badge>
+                                </div>
+                              </div>
+                              
+                              <div className="grid md:grid-cols-4 gap-4 text-sm">
+                                <div>
+                                  <span className="text-gray-500">Frequency:</span>
+                                  <div className="font-medium text-black">{alert.frequency}</div>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Last Triggered:</span>
+                                  <div className="font-medium text-black">{alert.lastTriggered}</div>
+                                </div>
+                                <div>
+                                  <span className="text-gray-500">Total Triggers:</span>
+                                  <div className="font-medium text-black">{alert.totalTriggers}</div>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  {alert.enabled ? (
+                                    <Badge className="bg-green-100 text-green-800">Active</Badge>
+                                  ) : (
+                                    <Badge className="bg-gray-100 text-gray-600">Disabled</Badge>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Quick Configuration Presets */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">⚡ Quick Presets</h4>
+                    <div className="grid md:grid-cols-4 gap-4">
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Zap className="h-5 w-5" />
+                        <span className="font-medium">High Priority Only</span>
+                        <span className="text-xs text-gray-600 text-center">Perfect matches & deadlines</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Clock className="h-5 w-5" />
+                        <span className="font-medium">Balanced Alerts</span>
+                        <span className="text-xs text-gray-600 text-center">Recommended settings</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Maximize className="h-5 w-5" />
+                        <span className="font-medium">Everything</span>
+                        <span className="text-xs text-gray-600 text-center">All available alerts</span>
+                      </Button>
+                      <Button variant="outline" className="border-black text-black flex items-center gap-2 h-auto p-4 flex-col">
+                        <Minimize className="h-5 w-5" />
+                        <span className="font-medium">Minimal</span>
+                        <span className="text-xs text-gray-600 text-center">Only critical alerts</span>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Channels & Smart Features */}
+              {alertsStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Notification Channels & Smart Features</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Notification Channels</h4>
+                      
+                      <div className="space-y-4">
+                        {alertsSystemData.notificationChannels.map((channel, index) => (
+                          <div key={index} className={`p-4 border rounded-lg ${
+                            channel.enabled ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50'
+                          }`}>
+                            <div className="flex items-start justify-between mb-3">
+                              <div className="flex items-center gap-3">
+                                <input 
+                                  type="checkbox" 
+                                  checked={channel.enabled}
+                                  className="text-black mt-1" 
+                                />
+                                <div>
+                                  <h5 className="font-semibold text-black">{channel.channel}</h5>
+                                  <p className="text-sm text-gray-600">{
+                                    channel.channel === 'Email' ? channel.address :
+                                    channel.channel === 'SMS' ? channel.number :
+                                    channel.channel === 'Push Notifications' ? channel.device :
+                                    channel.location
+                                  }</p>
+                                </div>
+                              </div>
+                              {channel.enabled && (
+                                <Badge className="bg-green-100 text-green-800">Active</Badge>
+                              )}
+                            </div>
+                            
+                            <div className="grid grid-cols-2 gap-4 text-sm mb-3">
+                              <div>
+                                <span className="text-gray-500">Frequency:</span>
+                                <div className="font-medium text-black">{channel.frequency}</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Last Sent:</span>
+                                <div className="font-medium text-black">{channel.lastSent}</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Total Sent:</span>
+                                <div className="font-medium text-black">{channel.totalSent}</div>
+                              </div>
+                              <div>
+                                <span className="text-gray-500">Performance:</span>
+                                <div className="font-medium text-black">
+                                  {channel.openRate ? `${channel.openRate}% open` :
+                                   channel.deliveryRate ? `${channel.deliveryRate}% delivery` :
+                                   channel.clickThrough ? `${channel.clickThrough}% CTR` :
+                                   `${channel.readRate}% read`}
+                                </div>
+                              </div>
+                            </div>
+
+                            <Button variant="outline" className="w-full border-gray-300 text-gray-700 text-sm">
+                              <Settings className="h-4 w-4 mr-2" />
+                              Configure {channel.channel} Settings
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Smart Features</h4>
+                      
+                      <div className="space-y-4">
+                        <div className={`p-4 border rounded-lg ${
+                          alertsSystemData.smartFeatures.aiOptimization.enabled ? 'border-blue-200 bg-blue-50' : 'border-gray-200 bg-gray-50'
+                        }`}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <input 
+                                type="checkbox" 
+                                checked={alertsSystemData.smartFeatures.aiOptimization.enabled}
+                                className="text-black" 
+                              />
+                              <div>
+                                <h5 className="font-semibold text-black">AI Optimization</h5>
+                                <p className="text-sm text-gray-600">{alertsSystemData.smartFeatures.aiOptimization.description}</p>
+                              </div>
+                            </div>
+                            <Badge className="bg-purple-100 text-purple-800">
+                              <Brain className="h-3 w-3 mr-1" />
+                              AI Powered
+                            </Badge>
+                          </div>
+
+                          <div className="space-y-2 mb-3">
+                            {alertsSystemData.smartFeatures.aiOptimization.features.map((feature, idx) => (
+                              <div key={idx} className="flex items-start gap-2 text-sm text-blue-700">
+                                <CheckCircle className="h-3 w-3 mt-1 flex-shrink-0" />
+                                <span>{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <span className="text-gray-500">Accuracy:</span>
+                              <div className="font-medium text-blue-600">{alertsSystemData.smartFeatures.aiOptimization.performance.accuracyRate}%</div>
+                            </div>
+                            <div>
+                              <span className="text-gray-500">Time Saved:</span>
+                              <div className="font-medium text-green-600">{alertsSystemData.smartFeatures.aiOptimization.performance.timesSaved}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className={`p-4 border rounded-lg ${
+                          alertsSystemData.smartFeatures.batchProcessing.enabled ? 'border-yellow-200 bg-yellow-50' : 'border-gray-200 bg-gray-50'
+                        }`}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <input 
+                                type="checkbox" 
+                                checked={alertsSystemData.smartFeatures.batchProcessing.enabled}
+                                className="text-black" 
+                              />
+                              <div>
+                                <h5 className="font-semibold text-black">Batch Processing</h5>
+                                <p className="text-sm text-gray-600">{alertsSystemData.smartFeatures.batchProcessing.description}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-1">
+                            {alertsSystemData.smartFeatures.batchProcessing.options.map((option, idx) => (
+                              <div key={idx} className="flex items-center gap-2 text-sm">
+                                <input type="radio" name="batchOption" className="text-black" />
+                                <span className="text-gray-700">{option}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={`p-4 border rounded-lg ${
+                          alertsSystemData.smartFeatures.contextualFiltering.enabled ? 'border-green-200 bg-green-50' : 'border-gray-200 bg-gray-50'
+                        }`}>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <input 
+                                type="checkbox" 
+                                checked={alertsSystemData.smartFeatures.contextualFiltering.enabled}
+                                className="text-black" 
+                              />
+                              <div>
+                                <h5 className="font-semibold text-black">Contextual Filtering</h5>
+                                <p className="text-sm text-gray-600">{alertsSystemData.smartFeatures.contextualFiltering.description}</p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {alertsSystemData.smartFeatures.contextualFiltering.filters.map((filter, idx) => (
+                              <div key={idx} className="flex items-start gap-2 text-sm text-green-700">
+                                <CheckCircle className="h-3 w-3 mt-1 flex-shrink-0" />
+                                <span>{filter}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Analytics & Automation */}
+              {alertsStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Alert Analytics & Automation</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Performance Analytics</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📊 Alert Effectiveness</h5>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Total Received:</span>
+                            <span className="font-medium text-black">{alertsSystemData.analytics.alertEffectiveness.totalAlertsReceived}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Acted Upon:</span>
+                            <span className="font-medium text-green-600">{alertsSystemData.analytics.alertEffectiveness.alertsActedUpon}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Action Rate:</span>
+                            <span className="font-medium text-blue-600">{alertsSystemData.analytics.alertEffectiveness.actionRate}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Response Time:</span>
+                            <span className="font-medium text-purple-600">{alertsSystemData.analytics.alertEffectiveness.averageResponseTime}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">🏆 Most Effective</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div><strong>Best Type:</strong> {alertsSystemData.analytics.alertEffectiveness.mostEffectiveType}</div>
+                          <div><strong>Peak Hours:</strong> {alertsSystemData.analytics.alertEffectiveness.peakActivityHours}</div>
+                          <div><strong>Least Effective:</strong> {alertsSystemData.analytics.alertEffectiveness.leastEffectiveType}</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📈 Recent Activity</h5>
+                        <div className="space-y-3 max-h-64 overflow-y-auto">
+                          {alertsSystemData.analytics.recentActivity.map((activity, index) => (
+                            <div key={index} className="p-2 bg-gray-50 rounded border">
+                              <div className="flex items-center justify-between mb-1">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs font-medium text-gray-600">{activity.date}</span>
+                                  <span className="text-xs text-gray-500">{activity.time}</span>
+                                </div>
+                                <Badge className="text-xs bg-gray-100 text-gray-700">{activity.value}</Badge>
+                              </div>
+                              <div className="text-sm">
+                                <strong>{activity.alert}:</strong> {activity.brand}
+                              </div>
+                              <div className="flex items-center justify-between text-xs text-gray-600">
+                                <span>Action: {activity.action}</span>
+                                <Badge className={`text-xs ${
+                                  activity.status.includes('Approved') ? 'bg-green-100 text-green-800' :
+                                  activity.status.includes('pending') ? 'bg-yellow-100 text-yellow-800' :
+                                  activity.status.includes('Completed') ? 'bg-blue-100 text-blue-800' :
+                                  'bg-gray-100 text-gray-700'
+                                }`}>
+                                  {activity.status}
+                                </Badge>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Automation Settings</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-3">
+                          <h5 className="font-medium text-black">Auto Actions</h5>
+                          <Badge className={`${
+                            alertsSystemData.automation.autoActions.enabled ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'
+                          }`}>
+                            {alertsSystemData.automation.autoActions.enabled ? 'Enabled' : 'Disabled'}
+                          </Badge>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          {alertsSystemData.automation.autoActions.actions.map((action, index) => (
+                            <div key={index} className="p-3 bg-gray-50 rounded border">
+                              <div className="flex items-start justify-between mb-2">
+                                <div className="flex items-center gap-2">
+                                  <input 
+                                    type="checkbox" 
+                                    checked={action.enabled}
+                                    className="text-black mt-1" 
+                                  />
+                                  <div className="flex-1">
+                                    <div className="font-medium text-black text-sm">When: {action.trigger}</div>
+                                    <div className="text-sm text-gray-600">Do: {action.action}</div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-gray-500 mt-2">
+                                <strong>Safety:</strong> {action.safetyCheck}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-3">
+                          <input 
+                            type="checkbox" 
+                            checked={alertsSystemData.automation.smartScheduling.enabled}
+                            className="text-black" 
+                          />
+                          <h5 className="font-medium text-purple-800">Smart Scheduling</h5>
+                        </div>
+                        <p className="text-sm text-purple-700 mb-3">{alertsSystemData.automation.smartScheduling.description}</p>
+                        <div className="space-y-1">
+                          {alertsSystemData.automation.smartScheduling.features.map((feature, idx) => (
+                            <div key={idx} className="flex items-start gap-2 text-sm text-purple-700">
+                              <CheckCircle className="h-3 w-3 mt-1 flex-shrink-0" />
+                              <span>{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">💡 Optimization Suggestions</h5>
+                        <div className="space-y-2">
+                          {alertsSystemData.analytics.optimizationSuggestions.map((suggestion, index) => (
+                            <div key={index} className="flex items-start gap-2 text-sm text-yellow-700">
+                              <Lightbulb className="h-3 w-3 mt-1 flex-shrink-0" />
+                              <span>{suggestion}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Configuration Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">🎯 Alert System Summary</h4>
+                    <div className="grid md:grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">{alertsSystemData.currentAlerts.activeAlerts}</div>
+                        <div className="text-sm text-gray-600">Active Alert Types</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">4</div>
+                        <div className="text-sm text-gray-600">Notification Channels</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">{alertsSystemData.currentAlerts.successRate}%</div>
+                        <div className="text-sm text-gray-600">Success Rate</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-purple-600">{alertsSystemData.analytics.alertEffectiveness.actionRate}%</div>
+                        <div className="text-sm text-gray-600">Action Rate</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {alertsStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setAlertsStep(alertsStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {alertsStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Alert system configured</div>
+                      <div className="text-xl font-bold text-black">{alertsSystemData.currentAlerts.activeAlerts} active alerts</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (alertsStep < 4) {
+                        setAlertsStep(alertsStep + 1);
+                      } else {
+                        // Complete alert setup and show success
+                        toast({
+                          title: "Alert System Updated!",
+                          description: `Configured ${alertsSystemData.currentAlerts.activeAlerts} alert types with smart features enabled.`,
+                        });
+                        setIsSetAlertsModalOpen(false);
+                        setAlertsStep(1);
+                      }
+                    }}
+                  >
+                    {alertsStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Save Alert Settings
                       </>
                     ) : (
                       <>
