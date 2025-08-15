@@ -161,6 +161,8 @@ export default function FashionNewsEditorial() {
   const [improveGrammarDetailsStep, setImproveGrammarDetailsStep] = useState(1);
   const [showSeoOptimizeDetails, setShowSeoOptimizeDetails] = useState(false);
   const [seoOptimizeDetailsStep, setSeoOptimizeDetailsStep] = useState(1);
+  const [showToneAdjustDetails, setShowToneAdjustDetails] = useState(false);
+  const [toneAdjustDetailsStep, setToneAdjustDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -784,6 +786,12 @@ export default function FashionNewsEditorial() {
   const handleSeoOptimizeDetails = () => {
     setShowSeoOptimizeDetails(true);
     setSeoOptimizeDetailsStep(1);
+  };
+
+  // Handler for Tone Adjust Details
+  const handleToneAdjustDetails = () => {
+    setShowToneAdjustDetails(true);
+    setToneAdjustDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -1932,10 +1940,32 @@ The transformation is already underway. Fashion's future will be defined not jus
                           </Button>
                         </div>
                       </div>
-                      <Button size="sm" variant="outline" className="w-full border-black text-black bg-white text-xs">
-                        <Type className="h-3 w-3 mr-1" />
-                        Tone Adjust
-                      </Button>
+                      <div className="space-y-1">
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="flex-1 border-black text-black bg-white text-xs"
+                            onClick={() => {
+                              toast({
+                                title: "Tone Adjustment Started",
+                                description: "AI analyzing and adjusting writing tone...",
+                              });
+                            }}
+                          >
+                            <Type className="h-3 w-3 mr-1" />
+                            Tone Adjust
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={handleToneAdjustDetails}
+                            className="border-black text-black bg-white text-xs px-1"
+                          >
+                            Details
+                          </Button>
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
 
@@ -11313,6 +11343,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowSeoOptimizeDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Tone Adjust Details Modal */}
+    {showToneAdjustDetails && (
+      <Dialog open={showToneAdjustDetails} onOpenChange={setShowToneAdjustDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Type className="h-8 w-8 text-black" />
+              Tone Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced tone adjustment platform with comprehensive writing style analysis, voice optimization, and intelligent tone enhancement for maximum editorial personality
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                toneAdjustDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                toneAdjustDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                toneAdjustDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {toneAdjustDetailsStep === 1 && "Tone Overview"}
+                {toneAdjustDetailsStep === 2 && "Adjustment System"}
+                {toneAdjustDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {toneAdjustDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Tone Overview */}
+          {toneAdjustDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Tone Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced tone adjustment platform providing comprehensive writing style analysis, 
+                  voice optimization, and intelligent tone enhancement with real-time 
+                  language processing and sophisticated editorial tone improvement for maximum personality and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Type className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">127,563</h4>
+                    <p className="text-gray-600 text-sm">Tone Adjustments Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">96.1%</h4>
+                    <p className="text-gray-600 text-sm">Style Accuracy</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">1.4s</h4>
+                    <p className="text-gray-600 text-sm">Processing Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Sparkles className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">584K</h4>
+                    <p className="text-gray-600 text-sm">Tones Enhanced</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setToneAdjustDetailsStep(2)}
+                >
+                  View Adjustment System
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Adjustment System */}
+          {toneAdjustDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Tone Adjustment System</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated tone adjustment capabilities featuring intelligent writing style analysis, 
+                  comprehensive voice optimization, professional personality enhancement, and advanced 
+                  editorial tone system with real-time style processing and sophisticated writing intelligence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Tone with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced tone capabilities with 96.1% style accuracy and professional-grade writing analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">127K+ Adjustments Daily</Badge>
+                    <Badge className="bg-green-600 text-white">96.1% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Type className="w-4 h-4 mr-2" />
+                    Adjust Tone
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setToneAdjustDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setToneAdjustDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {toneAdjustDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Tone Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent tone recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial writing voice, enhance personality quality, and maximize style effectiveness with 
+                  personalized tone suggestions and professional guidance for seamless voice optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Type className="h-6 w-6 text-blue-600" />
+                      Smart Tone Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent tone optimization recommendations based on comprehensive style analysis, 
+                      voice assessment, and professional editorial tone standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Voice</Badge>
+                          <span className="text-black font-semibold text-sm">Style Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Adjust 19 tone elements to improve writing personality and professional voice by 94%.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Mood</Badge>
+                          <span className="text-black font-semibold text-sm">Personality Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 12 personality improvements to boost editorial tone and writing engagement.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Tone Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced tone performance optimization recommendations to enhance writing style, 
+                      voice improvements, and overall editorial tone quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Voice Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ tone score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">91.7%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Style Quality</h5>
+                          <p className="text-gray-600 text-xs">Optimize for personality</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">8.9/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Type className="h-4 w-4 mr-2" />
+                      Apply All Tone Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Tone with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced tone capabilities with 96.1% style accuracy and professional-grade writing analysis.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">127K+ Adjustments Daily</Badge>
+                    <Badge className="bg-green-600 text-white">96.1% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Type className="w-4 h-4 mr-2" />
+                    Adjust Tone
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setToneAdjustDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowToneAdjustDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
