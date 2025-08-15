@@ -620,6 +620,127 @@ export default function ProductGifting() {
     setSimilarCampaignsStep(1);
   };
 
+  // Upload Content Modal States
+  const [isUploadContentModalOpen, setIsUploadContentModalOpen] = useState(false);
+  const [uploadContentStep, setUploadContentStep] = useState(1);
+  const [selectedApplicationForUpload, setSelectedApplicationForUpload] = useState<any>(null);
+  const [uploadContentData, setUploadContentData] = useState({
+    campaign: {
+      brandName: "Sephora",
+      productName: "Holiday Beauty Box",
+      productValue: "$185",
+      contentRequirements: "One Instagram Story mentioning @sephora within 7 days",
+      brandTags: ["#SephoraPartner", "#HolidayBeauty"],
+      dueDate: "Feb 19, 2025",
+      status: "Delivered",
+      tracking: "#1Z999AA1234567890"
+    },
+    contentGuidelines: {
+      platforms: ["Instagram Story", "Instagram Post"],
+      format: ["Photo", "Video", "Carousel"],
+      timing: "Within 7 days of delivery",
+      hashtags: ["#SephoraPartner", "#HolidayBeauty", "#Gifted"],
+      mentions: ["@sephora"],
+      disclosure: "#ad or #gifted required by FTC",
+      quality: "High-resolution images, good lighting",
+      style: "Authentic, lifestyle-focused content"
+    },
+    uploadProgress: {
+      currentStep: "Content Creation",
+      totalSteps: 4,
+      completed: ["Product Received", "Unboxing Photos"],
+      pending: ["Content Creation", "Post Scheduling"],
+      timeline: "2 days remaining"
+    },
+    contentLibrary: [
+      {
+        id: "CL-001",
+        type: "Unboxing Video",
+        platform: "Instagram Story",
+        status: "Draft",
+        thumbnail: "📱",
+        duration: "45 seconds",
+        created: "Feb 11, 2025",
+        likes: 0,
+        engagement: "0%",
+        compliance: "Pending Review"
+      },
+      {
+        id: "CL-002", 
+        type: "Product Showcase",
+        platform: "Instagram Post",
+        status: "Ready to Post",
+        thumbnail: "📸",
+        dimensions: "1080x1080",
+        created: "Feb 12, 2025",
+        likes: 0,
+        engagement: "0%",
+        compliance: "Approved"
+      },
+      {
+        id: "CL-003",
+        type: "Tutorial Video",
+        platform: "Instagram Reel",
+        status: "In Progress",
+        thumbnail: "🎬",
+        duration: "30 seconds",
+        created: "Feb 13, 2025",
+        likes: 0,
+        engagement: "0%",
+        compliance: "Not Submitted"
+      }
+    ],
+    analytics: {
+      totalUploads: 12,
+      successRate: 94,
+      avgEngagement: 4.2,
+      topPerforming: "Tutorial Videos",
+      brandSatisfaction: 98,
+      complianceRate: 100,
+      responseRate: "Within 24 hours"
+    },
+    submissionTracking: {
+      requirementsMet: 75,
+      deadlineStatus: "On Track", 
+      brandApproval: "Pending",
+      paymentStatus: "Scheduled",
+      nextSteps: [
+        "Complete final content piece",
+        "Submit for brand review",
+        "Schedule content posting",
+        "Track engagement metrics"
+      ]
+    },
+    brandFeedback: {
+      previousCampaigns: [
+        {
+          campaign: "Summer Collection",
+          rating: 5,
+          feedback: "Excellent content quality and authentic storytelling",
+          date: "Jan 2025"
+        },
+        {
+          campaign: "Black Friday Sale",
+          rating: 4.8,
+          feedback: "Great engagement rates and professional photography",
+          date: "Nov 2024"
+        }
+      ],
+      currentPreferences: [
+        "Natural lighting preferred",
+        "Include product details in caption",
+        "Show real-world usage scenarios",
+        "Maintain authentic voice and style"
+      ]
+    }
+  });
+
+  const handleUploadContent = (applicationData: any) => {
+    setSelectedApplicationForUpload(applicationData);
+    setIsUploadContentModalOpen(true);
+    setUploadContentStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -1146,7 +1267,11 @@ export default function ProductGifting() {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Button size="sm" className="bg-black text-white">
+                      <Button size="sm" className="bg-black text-white" onClick={() => handleUploadContent({
+                        campaign: "Sephora - Holiday Beauty Box",
+                        status: "Delivered",
+                        productValue: "$185"
+                      })}>
                         <Camera className="h-4 w-4 mr-2" />
                         Upload Content
                       </Button>
@@ -4571,6 +4696,738 @@ export default function ProductGifting() {
                       <>
                         <CheckCircle className="h-4 w-4 mr-2" />
                         Start Applying
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Upload Content Modal */}
+        <Dialog open={isUploadContentModalOpen} onOpenChange={() => setIsUploadContentModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <Camera className="h-6 w-6" />
+                Content Upload Management: {selectedApplicationForUpload?.campaign}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    uploadContentStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${uploadContentStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Guidelines & Requirements
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${uploadContentStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    uploadContentStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${uploadContentStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Content Library
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${uploadContentStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    uploadContentStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${uploadContentStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Analytics & Tracking
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${uploadContentStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    uploadContentStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${uploadContentStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Submission & Review
+                  </span>
+                </div>
+              </div>
+
+              {/* Campaign Status Banner */}
+              <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-green-50 to-blue-50 border-green-500">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{uploadContentData.campaign.status}</h4>
+                    <p className="text-sm text-gray-600">Content creation for: {uploadContentData.campaign.brandName} - {uploadContentData.campaign.productName}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-green-100 text-green-800">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      {uploadContentData.campaign.status}
+                    </Badge>
+                    <Badge className="bg-blue-100 text-blue-800">
+                      <Clock className="h-3 w-3 mr-1" />
+                      Due: {uploadContentData.campaign.dueDate}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Content Progress</span>
+                    <span className="font-medium text-blue-600">{uploadContentData.submissionTracking.requirementsMet}% Complete</span>
+                  </div>
+                  <Progress value={uploadContentData.submissionTracking.requirementsMet} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Guidelines & Requirements */}
+              {uploadContentStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Content Guidelines & Requirements</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Campaign Details</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Brand:</span>
+                            <span className="font-medium text-black">{uploadContentData.campaign.brandName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Product:</span>
+                            <span className="font-medium text-black">{uploadContentData.campaign.productName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Value:</span>
+                            <span className="font-medium text-green-600">{uploadContentData.campaign.productValue}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Due Date:</span>
+                            <span className="font-medium text-red-600">{uploadContentData.campaign.dueDate}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Tracking:</span>
+                            <span className="font-medium text-blue-600">{uploadContentData.campaign.tracking}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">📋 Content Requirements</h5>
+                        <div className="text-sm text-blue-700">
+                          <strong>Required:</strong> {uploadContentData.campaign.contentRequirements}
+                        </div>
+                        <div className="mt-2 space-y-1 text-xs text-blue-600">
+                          {uploadContentData.campaign.brandTags.map((tag, index) => (
+                            <span key={index} className="inline-block mr-2 px-2 py-1 bg-blue-100 rounded">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">⚠️ Timeline Status</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div><strong>Current:</strong> {uploadContentData.uploadProgress.currentStep}</div>
+                          <div><strong>Remaining:</strong> {uploadContentData.uploadProgress.timeline}</div>
+                          <div><strong>Progress:</strong> {uploadContentData.uploadProgress.completed.length}/{uploadContentData.uploadProgress.totalSteps} steps</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Content Guidelines</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📱 Platform Requirements</h5>
+                        <div className="space-y-3 text-sm">
+                          <div>
+                            <span className="text-gray-600">Platforms:</span>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {uploadContentData.contentGuidelines.platforms.map((platform, index) => (
+                                <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                  {platform}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Formats:</span>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {uploadContentData.contentGuidelines.format.map((format, index) => (
+                                <span key={index} className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+                                  {format}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Timing:</span>
+                            <span className="font-medium text-black ml-2">{uploadContentData.contentGuidelines.timing}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">🏷️ Required Elements</h5>
+                        <div className="space-y-3 text-sm">
+                          <div>
+                            <span className="text-gray-600">Hashtags:</span>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {uploadContentData.contentGuidelines.hashtags.map((hashtag, index) => (
+                                <span key={index} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                  {hashtag}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Mentions:</span>
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {uploadContentData.contentGuidelines.mentions.map((mention, index) => (
+                                <span key={index} className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
+                                  {mention}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Disclosure:</span>
+                            <span className="font-medium text-red-600 ml-2">{uploadContentData.contentGuidelines.disclosure}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">✨ Quality Standards</h5>
+                        <div className="space-y-1 text-sm text-green-700">
+                          <div>• {uploadContentData.contentGuidelines.quality}</div>
+                          <div>• {uploadContentData.contentGuidelines.style}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Brand Preferences */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">💡 Brand Preferences & Past Feedback</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-medium text-gray-700 mb-2">Current Preferences:</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          {uploadContentData.brandFeedback.currentPreferences.map((pref, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                              <span>{pref}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-medium text-gray-700 mb-2">Previous Campaign Feedback:</h5>
+                        <div className="space-y-2">
+                          {uploadContentData.brandFeedback.previousCampaigns.map((campaign, index) => (
+                            <div key={index} className="p-2 bg-white rounded border">
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="text-xs font-medium text-gray-700">{campaign.campaign}</span>
+                                <div className="flex items-center gap-1">
+                                  <Star className="h-3 w-3 text-yellow-500" />
+                                  <span className="text-xs text-yellow-600">{campaign.rating}</span>
+                                </div>
+                              </div>
+                              <p className="text-xs text-gray-600">{campaign.feedback}</p>
+                              <span className="text-xs text-gray-400">{campaign.date}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Content Library */}
+              {uploadContentStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Content Library & Management</h3>
+                  
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-4">
+                      <Button className="bg-black text-white">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Upload New Content
+                      </Button>
+                      <Button variant="outline" className="border-black text-black">
+                        <FolderOpen className="h-4 w-4 mr-2" />
+                        Organize Library
+                      </Button>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Select defaultValue="all">
+                        <SelectTrigger className="w-32 border-black">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Content</SelectItem>
+                          <SelectItem value="draft">Drafts</SelectItem>
+                          <SelectItem value="ready">Ready to Post</SelectItem>
+                          <SelectItem value="progress">In Progress</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    {uploadContentData.contentLibrary.map((content, index) => (
+                      <div key={content.id} className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-start gap-4">
+                            <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center text-2xl">
+                              {content.thumbnail}
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-2">
+                                <h4 className="font-semibold text-black text-lg">{content.type}</h4>
+                                <Badge className={
+                                  content.status === 'Ready to Post' ? 'bg-green-100 text-green-800' :
+                                  content.status === 'Draft' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-blue-100 text-blue-800'
+                                }>
+                                  {content.status}
+                                </Badge>
+                                <Badge variant="outline" className="border-purple-300 text-purple-600">
+                                  {content.platform}
+                                </Badge>
+                              </div>
+                              
+                              <div className="grid md:grid-cols-2 gap-4 mb-3">
+                                <div className="space-y-2 text-sm text-gray-600">
+                                  <div className="flex items-center gap-2">
+                                    <Calendar className="h-4 w-4" />
+                                    <span>Created: {content.created}</span>
+                                  </div>
+                                  {content.duration && (
+                                    <div className="flex items-center gap-2">
+                                      <Clock className="h-4 w-4" />
+                                      <span>Duration: {content.duration}</span>
+                                    </div>
+                                  )}
+                                  {content.dimensions && (
+                                    <div className="flex items-center gap-2">
+                                      <Image className="h-4 w-4" />
+                                      <span>Size: {content.dimensions}</span>
+                                    </div>
+                                  )}
+                                </div>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Likes:</span>
+                                    <span className="font-medium text-black">{content.likes}</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Engagement:</span>
+                                    <span className="font-medium text-black">{content.engagement}</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Compliance:</span>
+                                    <span className={`font-medium ${
+                                      content.compliance === 'Approved' ? 'text-green-600' :
+                                      content.compliance === 'Pending Review' ? 'text-yellow-600' :
+                                      'text-red-600'
+                                    }`}>{content.compliance}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="flex flex-col gap-2">
+                            <Button size="sm" className="bg-black text-white">
+                              <Edit className="h-4 w-4 mr-2" />
+                              Edit Content
+                            </Button>
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Eye className="h-4 w-4 mr-2" />
+                              Preview
+                            </Button>
+                            {content.status === 'Ready to Post' && (
+                              <Button size="sm" className="bg-green-600 text-white">
+                                <Send className="h-4 w-4 mr-2" />
+                                Schedule Post
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                        
+                        {content.status === 'Ready to Post' && (
+                          <div className="mt-4 pt-4 border-t border-gray-200">
+                            <div className="flex items-center justify-between text-sm">
+                              <span className="text-gray-600">Ready for publication</span>
+                              <span className="text-green-600 font-medium">All requirements met</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                              <div className="bg-green-500 h-2 rounded-full" style={{width: '100%'}}></div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Content Creation Tips */}
+                  <div className="bg-blue-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-blue-800 mb-3">💡 Content Creation Tips</h4>
+                    <div className="grid md:grid-cols-2 gap-4 text-sm text-blue-700">
+                      <div>
+                        <h5 className="font-medium mb-2">Photography Tips:</h5>
+                        <ul className="space-y-1">
+                          <li>• Use natural lighting when possible</li>
+                          <li>• Show products in real-use scenarios</li>
+                          <li>• Include lifestyle context</li>
+                          <li>• Maintain consistent aesthetic</li>
+                        </ul>
+                      </div>
+                      <div>
+                        <h5 className="font-medium mb-2">Video Tips:</h5>
+                        <ul className="space-y-1">
+                          <li>• Keep videos under 30 seconds for Stories</li>
+                          <li>• Use captions for accessibility</li>
+                          <li>• Show product features clearly</li>
+                          <li>• Add trending audio for Reels</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Analytics & Tracking */}
+              {uploadContentStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Performance Analytics & Tracking</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Campaign Performance</h4>
+                      
+                      <div className="grid grid-cols-2 gap-4">
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-black">{uploadContentData.analytics.totalUploads}</div>
+                            <div className="text-sm text-gray-600">Total Uploads</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-green-600">{uploadContentData.analytics.successRate}%</div>
+                            <div className="text-sm text-gray-600">Success Rate</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-blue-600">{uploadContentData.analytics.avgEngagement}%</div>
+                            <div className="text-sm text-gray-600">Avg Engagement</div>
+                          </CardContent>
+                        </Card>
+                        <Card className="border-2 border-black">
+                          <CardContent className="p-4 text-center">
+                            <div className="text-2xl font-bold text-purple-600">{uploadContentData.analytics.brandSatisfaction}%</div>
+                            <div className="text-sm text-gray-600">Brand Satisfaction</div>
+                          </CardContent>
+                        </Card>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📊 Performance Insights</h5>
+                        <div className="space-y-3 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Top Performing:</span>
+                            <span className="font-medium text-black">{uploadContentData.analytics.topPerforming}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Compliance Rate:</span>
+                            <span className="font-medium text-green-600">{uploadContentData.analytics.complianceRate}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Response Rate:</span>
+                            <span className="font-medium text-blue-600">{uploadContentData.analytics.responseRate}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">🎯 Optimization Recommendations</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div>• Tutorial videos perform 32% better than static posts</div>
+                          <div>• Natural lighting increases engagement by 18%</div>
+                          <div>• Stories posted 11AM-2PM get highest reach</div>
+                          <div>• Adding product details boosts conversion</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Content Timeline</h4>
+                      
+                      <div className="space-y-3">
+                        {uploadContentData.uploadProgress.completed.map((step, index) => (
+                          <div key={index} className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                            <CheckCircle className="h-5 w-5 text-green-600" />
+                            <div>
+                              <span className="font-medium text-green-800">{step}</span>
+                              <div className="text-xs text-green-600">Completed</div>
+                            </div>
+                          </div>
+                        ))}
+                        
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Clock className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <span className="font-medium text-blue-800">{uploadContentData.uploadProgress.currentStep}</span>
+                            <div className="text-xs text-blue-600">In Progress</div>
+                          </div>
+                        </div>
+                        
+                        {uploadContentData.uploadProgress.pending.map((step, index) => (
+                          <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <Clock className="h-5 w-5 text-gray-400" />
+                            <div>
+                              <span className="font-medium text-gray-700">{step}</span>
+                              <div className="text-xs text-gray-500">Pending</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">⏰ Engagement Timeline</h5>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Best Posting Times:</span>
+                            <span className="font-medium text-black">Tue-Thu 11AM-2PM</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Peak Engagement:</span>
+                            <span className="font-medium text-black">Weekends 9AM-12PM</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Story Views Peak:</span>
+                            <span className="font-medium text-black">Mon-Wed 7PM-9PM</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">🚨 Deadline Tracking</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div><strong>Due Date:</strong> {uploadContentData.campaign.dueDate}</div>
+                          <div><strong>Time Remaining:</strong> {uploadContentData.uploadProgress.timeline}</div>
+                          <div><strong>Status:</strong> {uploadContentData.submissionTracking.deadlineStatus}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Submission & Review */}
+              {uploadContentStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Submission & Review Management</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Submission Status</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📋 Requirements Checklist</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-sm text-gray-700">Product received and unboxed</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-sm text-gray-700">Initial content created</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm text-gray-700">Final content piece (in progress)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Circle className="h-4 w-4 text-gray-400" />
+                            <span className="text-sm text-gray-700">Content scheduled for posting</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Circle className="h-4 w-4 text-gray-400" />
+                            <span className="text-sm text-gray-700">Engagement tracking enabled</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">🔄 Next Steps</h5>
+                        <div className="space-y-2">
+                          {uploadContentData.submissionTracking.nextSteps.map((step, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <div className="w-5 h-5 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs font-bold mt-0.5">
+                                {index + 1}
+                              </div>
+                              <span className="text-sm text-blue-700">{step}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h5 className="font-medium text-green-800 mb-3">💰 Payment Tracking</h5>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <div><strong>Status:</strong> {uploadContentData.submissionTracking.paymentStatus}</div>
+                          <div><strong>Campaign Value:</strong> {uploadContentData.campaign.productValue}</div>
+                          <div><strong>Expected Date:</strong> Within 7 days of completion</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Review & Approval</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">👁️ Brand Review Status</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Current Status:</span>
+                            <Badge className="bg-yellow-100 text-yellow-800">
+                              {uploadContentData.submissionTracking.brandApproval}
+                            </Badge>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Review Time:</span>
+                            <span className="font-medium text-black">24-48 hours</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Compliance Rate:</span>
+                            <span className="font-medium text-green-600">{uploadContentData.analytics.complianceRate}%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">🎬 Content Actions</h5>
+                        <div className="space-y-3">
+                          <Button className="w-full bg-black text-white">
+                            <Upload className="h-4 w-4 mr-2" />
+                            Submit Final Content
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black">
+                            <Eye className="h-4 w-4 mr-2" />
+                            Preview All Content
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black">
+                            <Calendar className="h-4 w-4 mr-2" />
+                            Schedule Posts
+                          </Button>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h5 className="font-medium text-purple-800 mb-3">📈 Success Metrics</h5>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <div>• Content uploaded on time: 94% success rate</div>
+                          <div>• Brand approval rate: 98% for your content</div>
+                          <div>• Average engagement: 4.2% above platform average</div>
+                          <div>• Repeat collaboration rate: 87%</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">🎉 Content Upload Summary</h4>
+                    <div className="grid md:grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">{uploadContentData.contentLibrary.length}</div>
+                        <div className="text-sm text-gray-600">Content Pieces</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">{uploadContentData.submissionTracking.requirementsMet}%</div>
+                        <div className="text-sm text-gray-600">Requirements Met</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">2</div>
+                        <div className="text-sm text-gray-600">Days Remaining</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-purple-600">{uploadContentData.campaign.productValue}</div>
+                        <div className="text-sm text-gray-600">Campaign Value</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {uploadContentStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setUploadContentStep(uploadContentStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {uploadContentStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Ready to complete submission</div>
+                      <div className="text-xl font-bold text-black">{uploadContentData.submissionTracking.requirementsMet}% Complete</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (uploadContentStep < 4) {
+                        setUploadContentStep(uploadContentStep + 1);
+                      } else {
+                        // Complete upload management and show success
+                        toast({
+                          title: "Content Upload Complete!",
+                          description: "All content has been uploaded and submitted for brand review. Tracking and analytics are now active.",
+                        });
+                        setIsUploadContentModalOpen(false);
+                        setUploadContentStep(1);
+                      }
+                    }}
+                  >
+                    {uploadContentStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Complete Upload
                       </>
                     ) : (
                       <>
