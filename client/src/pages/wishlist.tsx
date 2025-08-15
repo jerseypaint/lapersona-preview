@@ -137,7 +137,7 @@ export default function AdvancedWishlist() {
     size: "",
     priority: "medium",
     notes: "",
-    collection: "",
+    collection: "none",
     priceDropAlert: true,
     tags: [] as string[],
     occasionTags: [] as string[],
@@ -153,7 +153,7 @@ export default function AdvancedWishlist() {
   const [selectedProduct, setSelectedProduct] = useState<WishlistItem | null>(null);
   const [bulkEditData, setBulkEditData] = useState({
     action: "",
-    collection: "",
+    collection: "none",
     priority: "",
     notes: ""
   });
@@ -504,7 +504,7 @@ export default function AdvancedWishlist() {
         size: "",
         priority: "medium",
         notes: "",
-        collection: "",
+        collection: "none",
         priceDropAlert: true,
         tags: [] as string[],
         occasionTags: [] as string[],
@@ -532,7 +532,7 @@ export default function AdvancedWishlist() {
         description: `Applied ${bulkEditData.action} to ${selectedItems.length} items.`,
       });
       setSelectedItems([]);
-      setBulkEditData({ action: "", collection: "", priority: "", notes: "" });
+      setBulkEditData({ action: "", collection: "none", priority: "", notes: "" });
       closeModal('bulkEdit');
     }
   };
@@ -2061,7 +2061,7 @@ export default function AdvancedWishlist() {
                     <SelectValue placeholder="Select collection" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">No Collection</SelectItem>
+                    <SelectItem value="none">No Collection</SelectItem>
                     <SelectItem value="Luxury Investments">Luxury Investments</SelectItem>
                     <SelectItem value="Timeless Classics">Timeless Classics</SelectItem>
                     <SelectItem value="Seasonal Favorites">Seasonal Favorites</SelectItem>
