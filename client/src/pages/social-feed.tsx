@@ -489,9 +489,14 @@ export default function SocialFeed() {
   };
 
   const handleShopLookDetails = (outfit: any) => {
+    console.log("Opening Shop Look Details for outfit:", outfit);
     setSelectedOutfit(outfit);
     setShopLookDetailsOpen(true);
     setShopLookDetailsStep(1);
+    toast({
+      title: "Shop Look Details",
+      description: "Opening Fashion Shopping Intelligence Hub...",
+    });
   };
 
   if (isLoading) {
@@ -2076,7 +2081,7 @@ export default function SocialFeed() {
           {/* Shop Look Details Modal */}
           {shopLookDetailsOpen && selectedOutfit && (
             <Dialog open={shopLookDetailsOpen} onOpenChange={setShopLookDetailsOpen}>
-              <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+              <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto z-50">
                 <DialogHeader>
                   <DialogTitle className="flex items-center gap-3 text-black text-2xl">
                     <ShoppingBag className="h-8 w-8 text-purple-600" />
