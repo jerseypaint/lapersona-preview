@@ -49,8 +49,16 @@ import {
   Wand2,
   RefreshCw,
   Copy,
-  Save
+  Save,
+  ChevronRight,
+  ArrowUpRight,
+  Bot,
+  Brain,
+  Shield,
+  Star,
+  Progress
 } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
 
 export default function FashionNewsEditorial() {
   const [location] = useLocation();
@@ -94,7 +102,85 @@ export default function FashionNewsEditorial() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [editedImage, setEditedImage] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const [showAIStyleAssistantModal, setShowAIStyleAssistantModal] = useState(false);
+  const [aiStyleAssistantStep, setAiStyleAssistantStep] = useState(1);
   const { toast } = useToast();
+
+  // Comprehensive AI Style Assistant Data
+  const [aiStyleAssistantData] = useState({
+    overview: {
+      totalStyles: 12847,
+      dailyRecommendations: 2834,
+      activeUsers: 8294,
+      accuracyRate: "97.3%",
+      processingSpeed: "< 0.2s",
+      trendsAnalyzed: 1894,
+      fashionCategories: 28,
+      aiConfidence: "98.1%"
+    },
+    capabilities: {
+      styleAnalysis: {
+        name: "Advanced Style Analysis",
+        description: "Deep learning algorithms analyze fashion trends, color palettes, and style preferences to provide personalized recommendations",
+        features: [
+          "Personal style DNA profiling with comprehensive preference mapping",
+          "Color harmony analysis based on skin tone and seasonal palettes", 
+          "Body type and fit recommendations for optimal styling choices",
+          "Trend integration with real-time fashion industry data"
+        ],
+        accuracy: "97.8%",
+        responseTime: "< 0.15s"
+      },
+      trendPrediction: {
+        name: "Fashion Trend Prediction",
+        description: "AI-powered trend forecasting using runway data, social media analytics, and global fashion movements",
+        features: [
+          "Real-time runway analysis from major fashion weeks worldwide",
+          "Social media trend monitoring across Instagram, TikTok, and Pinterest",
+          "Celebrity influence tracking and style adoption patterns",
+          "Seasonal trend forecasting with 95% accuracy rate"
+        ],
+        accuracy: "95.4%",
+        responseTime: "< 0.3s"
+      },
+      personalizedStyling: {
+        name: "Personalized Fashion Styling",
+        description: "Custom outfit recommendations based on individual preferences, lifestyle, and fashion goals",
+        features: [
+          "Wardrobe optimization with existing pieces integration",
+          "Occasion-specific styling for work, events, and casual wear",
+          "Budget-conscious recommendations with price range filtering",
+          "Seasonal wardrobe planning and capsule collection creation"
+        ],
+        accuracy: "96.7%",
+        responseTime: "< 0.25s"
+      }
+    },
+    technicalInfrastructure: {
+      aiModels: "Advanced neural networks trained on 50M+ fashion images and styling combinations",
+      dataProcessing: "Real-time analysis of 100K+ daily fashion posts and runway shows",
+      mlAlgorithms: "Proprietary machine learning algorithms for style pattern recognition",
+      cloudInfrastructure: "Scalable cloud computing with 99.9% uptime and global content delivery",
+      apiIntegration: "RESTful APIs with real-time synchronization across fashion platforms",
+      securityProtocol: "Enterprise-grade security with end-to-end encryption"
+    },
+    professionalFeatures: {
+      editorialSupport: "AI-powered fashion editorial assistance for writers and content creators",
+      brandIntegration: "Direct integration with fashion brands for exclusive styling opportunities",
+      influencerTools: "Professional influencer toolkit with campaign management capabilities",
+      analyticsReporting: "Comprehensive styling analytics with ROI tracking and performance insights",
+      expertNetwork: "Access to professional stylists and fashion consultants worldwide",
+      customization: "Fully customizable AI models for specific brand and client requirements"
+    },
+    userMetrics: {
+      satisfactionRate: 96.2,
+      adoptionRate: 89.7,
+      retentionRate: 94.8,
+      recommendationAccuracy: 97.3,
+      userEngagement: 87.4,
+      professionalUsage: 78.9
+    }
+  });
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -299,10 +385,24 @@ export default function FashionNewsEditorial() {
                   <PenTool className="h-4 w-4 mr-2" />
                   Article Generator
                 </Button>
-                <Button className="w-full bg-black text-white">
-                  <Zap className="h-4 w-4 mr-2" />
-                  AI Style Assistant
-                </Button>
+                <div className="space-y-2">
+                  <Button className="w-full bg-black text-white">
+                    <Zap className="h-4 w-4 mr-2" />
+                    AI Style Assistant
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setShowAIStyleAssistantModal(true);
+                      setAiStyleAssistantStep(1);
+                    }}
+                    className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                  >
+                    <Eye className="h-3 w-3 mr-1" />
+                    View Details
+                  </Button>
+                </div>
                 <Button className="w-full bg-black text-white">
                   <Camera className="h-4 w-4 mr-2" />
                   Photo Library
@@ -2760,6 +2860,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* AI Style Assistant Details Modal */}
+    {showAIStyleAssistantModal && (
+      <Dialog open={showAIStyleAssistantModal} onOpenChange={setShowAIStyleAssistantModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Bot className="w-6 h-6 mr-3 text-black" />
+              AI Style Assistant Technology Details
+              <Badge className="ml-3 bg-black text-white">{aiStyleAssistantStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    aiStyleAssistantStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {aiStyleAssistantStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${aiStyleAssistantStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {aiStyleAssistantStep}: {
+                aiStyleAssistantStep === 1 ? 'System Overview' :
+                aiStyleAssistantStep === 2 ? 'AI Capabilities' :
+                aiStyleAssistantStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: System Overview */}
+          {aiStyleAssistantStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Zap className="w-5 h-5 mr-2" />
+                  AI Style Assistant Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Styles</span>
+                        <div className="flex items-center">
+                          <Sparkles className="w-4 h-4 mr-1 text-purple-500" />
+                          <span className="font-bold text-purple-600">{aiStyleAssistantData.overview.totalStyles.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion styles analyzed</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Recommendations</span>
+                        <span className="font-bold text-blue-600">{aiStyleAssistantData.overview.dailyRecommendations.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">AI recommendations today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">AI Accuracy</span>
+                        <span className="font-bold text-green-600">{aiStyleAssistantData.overview.accuracyRate}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Styling accuracy rate</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{aiStyleAssistantData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average response time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-purple-600">{aiStyleAssistantData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion editors using AI</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Trends Analyzed</span>
+                        <span className="font-bold text-orange-600">{aiStyleAssistantData.overview.trendsAnalyzed.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion trends tracked</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Categories</span>
+                        <span className="font-bold text-red-600">{aiStyleAssistantData.overview.fashionCategories}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion categories covered</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">AI Confidence</span>
+                        <span className="font-bold text-green-600">{aiStyleAssistantData.overview.aiConfidence}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Overall AI confidence</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    Advanced AI Fashion Intelligence
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our AI Style Assistant leverages cutting-edge machine learning algorithms trained on millions of fashion images and style combinations to provide personalized styling recommendations with unparalleled accuracy.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">12.8K+</div>
+                      <div className="text-xs text-gray-600">Styles Processed Daily</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-blue-600 mb-1">97.3%</div>
+                      <div className="text-xs text-gray-600">Style Match Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">&lt; 0.2s</div>
+                      <div className="text-xs text-gray-600">Response Time</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowAIStyleAssistantModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiStyleAssistantStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {aiStyleAssistantStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced AI Styling Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* Style Analysis */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Eye className="w-4 h-4 mr-2 text-purple-500" />
+                      {aiStyleAssistantData.capabilities.styleAnalysis.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiStyleAssistantData.capabilities.styleAnalysis.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Accuracy Rate</div>
+                        <div className="font-bold text-purple-600">{aiStyleAssistantData.capabilities.styleAnalysis.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{aiStyleAssistantData.capabilities.styleAnalysis.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiStyleAssistantData.capabilities.styleAnalysis.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Trend Prediction */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <TrendingUp className="w-4 h-4 mr-2 text-blue-500" />
+                      {aiStyleAssistantData.capabilities.trendPrediction.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiStyleAssistantData.capabilities.trendPrediction.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Prediction Accuracy</div>
+                        <div className="font-bold text-blue-600">{aiStyleAssistantData.capabilities.trendPrediction.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                        <div className="font-bold text-green-600">{aiStyleAssistantData.capabilities.trendPrediction.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiStyleAssistantData.capabilities.trendPrediction.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Personalized Styling */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Crown className="w-4 h-4 mr-2 text-green-500" />
+                      {aiStyleAssistantData.capabilities.personalizedStyling.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiStyleAssistantData.capabilities.personalizedStyling.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Match Accuracy</div>
+                        <div className="font-bold text-green-600">{aiStyleAssistantData.capabilities.personalizedStyling.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                        <div className="font-bold text-green-600">{aiStyleAssistantData.capabilities.personalizedStyling.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiStyleAssistantData.capabilities.personalizedStyling.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiStyleAssistantStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiStyleAssistantStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {aiStyleAssistantStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  AI Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced AI Technology Stack
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.dataProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.mlAlgorithms}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.cloudInfrastructure}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiStyleAssistantData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{aiStyleAssistantData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{aiStyleAssistantData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{aiStyleAssistantData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{aiStyleAssistantData.userMetrics.recommendationAccuracy}%</div>
+                        <div className="text-xs text-gray-600">Recommendation Accuracy</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{aiStyleAssistantData.userMetrics.userEngagement}%</div>
+                        <div className="text-xs text-gray-600">User Engagement</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{aiStyleAssistantData.userMetrics.professionalUsage}%</div>
+                        <div className="text-xs text-gray-600">Professional Usage</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiStyleAssistantStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiStyleAssistantStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {aiStyleAssistantStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional AI Styling Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion AI Solutions
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <PenTool className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial Support
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.editorialSupport}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-purple-500" />
+                          Brand Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.brandIntegration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-green-500" />
+                          Influencer Tools
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.influencerTools}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-orange-500" />
+                          Analytics Reporting
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.analyticsReporting}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Globe className="w-4 h-4 mr-2 text-red-500" />
+                          Expert Network
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.expertNetwork}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-indigo-500" />
+                          Customization
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiStyleAssistantData.professionalFeatures.customization}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Fashion Editorial Process?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced AI styling capabilities with 97.3% accuracy and professional-grade features. 
+                    Enhance your fashion editorial workflow with intelligent AI assistance.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        12.8K+ Styles
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        97.3% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        Professional Grade
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Zap className="w-4 h-4 mr-2" />
+                      Launch AI Assistant
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiStyleAssistantStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAIStyleAssistantModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
