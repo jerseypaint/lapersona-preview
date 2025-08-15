@@ -22,7 +22,8 @@ import {
   Headphones, Mic2, Video, Cast, Wifi, Bluetooth, PlayCircle, Share2,
   Trophy, Flame, Shield, CheckCircle, Award, Briefcase, BookOpen,
   TrendingDown, PieChart, Activity, Layers3, Code, Hash, Coins,
-  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook, User, FileText
+  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook, User, FileText,
+  Folder, BookmarkCheck, AlertCircle
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -131,6 +132,9 @@ export default function UltimateFashionPlatform() {
   const [showWishlistItemDetails, setShowWishlistItemDetails] = useState(false);
   const [wishlistItemDetailsStep, setWishlistItemDetailsStep] = useState(1);
   const [selectedWishlistItem, setSelectedWishlistItem] = useState<any>(null);
+  const [showHeartDetails, setShowHeartDetails] = useState(false);
+  const [heartDetailsStep, setHeartDetailsStep] = useState(1);
+  const [selectedHeartItem, setSelectedHeartItem] = useState<any>(null);
 
   // Top Influencer Data
   const topInfluencers = [
@@ -1596,7 +1600,10 @@ export default function UltimateFashionPlatform() {
                         >
                           {item.inStock ? 'Buy Now - Details' : 'Notify - Details'}
                         </Button>
-                        <Button className="bg-white text-black border border-black rounded px-2 py-1 text-xs">
+                        <Button 
+                          onClick={() => handleHeartDetails(item)}
+                          className="bg-white text-black border border-black rounded px-2 py-1 text-xs"
+                        >
                           <Heart className="w-3 h-3" />
                         </Button>
                         <Button className="bg-white text-black border border-black rounded px-2 py-1 text-xs">
@@ -5895,6 +5902,615 @@ export default function UltimateFashionPlatform() {
           )}
         </DialogContent>
       </Dialog>
+
+      {/* Heart Details Modal */}
+      <Dialog open={showHeartDetails} onOpenChange={setShowHeartDetails}>
+        <DialogContent className="bg-white max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <Heart className="h-7 w-7" />
+              Wishlist Management Details System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">
+              Comprehensive wishlist management with collection organization, priority optimization, and advanced favorite tracking
+            </p>
+          </DialogHeader>
+
+          {selectedHeartItem && (
+            <div className="space-y-6">
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                <div className="flex space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div
+                      key={step}
+                      className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                        heartDetailsStep >= step
+                          ? 'bg-black text-white border-black'
+                          : 'bg-white text-black border-gray-300'
+                      }`}
+                    >
+                      <span className="font-bold">{step}</span>
+                    </div>
+                  ))}
+                </div>
+                <Badge className="bg-black text-white px-4 py-2">
+                  Step {heartDetailsStep} of 4
+                </Badge>
+              </div>
+
+              {/* Step 1: Wishlist Overview */}
+              {heartDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Wishlist Management Overview</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced wishlist management for {selectedHeartItem.name} by {selectedHeartItem.brand} with comprehensive 
+                      collection organization, priority optimization, and intelligent favorite tracking across your fashion portfolio.
+                    </p>
+                    <div className="grid grid-cols-3 gap-6 mb-6">
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Heart className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Collection Management</h4>
+                        <p className="text-sm text-gray-600">Organize items into curated collections</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Star className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Priority Optimization</h4>
+                        <p className="text-sm text-gray-600">Smart priority ranking and recommendations</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <BookmarkCheck className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Smart Tracking</h4>
+                        <p className="text-sm text-gray-600">Advanced favorite tracking and insights</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Heart className="h-5 w-5" />
+                        Item Status
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-4">
+                          <img 
+                            src={selectedHeartItem.imageUrl}
+                            alt={selectedHeartItem.name}
+                            className="w-16 h-16 object-cover rounded-lg border border-black"
+                          />
+                          <div>
+                            <div className="font-bold text-black">{selectedHeartItem.name}</div>
+                            <div className="text-gray-600">{selectedHeartItem.brand}</div>
+                            <Badge className={`px-2 py-1 text-xs ${
+                              selectedHeartItem.priority === 'high' ? 'bg-red-100 text-red-800' :
+                              selectedHeartItem.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                              'bg-green-100 text-green-800'
+                            }`}>
+                              {selectedHeartItem.priority.toUpperCase()} PRIORITY
+                            </Badge>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="p-3 bg-gray-50 rounded-lg text-center">
+                            <div className="font-bold text-black">{selectedHeartItem.daysSinceAdded}</div>
+                            <div className="text-sm text-gray-600">Days in Wishlist</div>
+                          </div>
+                          <div className="p-3 bg-gray-50 rounded-lg text-center">
+                            <div className="font-bold text-black">
+                              {selectedHeartItem.inStock ? 'Available' : 'Out of Stock'}
+                            </div>
+                            <div className="text-sm text-gray-600">Current Status</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Settings className="h-5 w-5" />
+                        Wishlist Settings
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Price Alerts</span>
+                          <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Stock Notifications</span>
+                          <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Collection</span>
+                          <Badge className="bg-gray-100 text-gray-700">Summer 2025</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Priority Level</span>
+                          <Badge className={`${
+                            selectedHeartItem.priority === 'high' ? 'bg-red-100 text-red-800' :
+                            selectedHeartItem.priority === 'medium' ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-green-100 text-green-800'
+                          }`}>
+                            {selectedHeartItem.priority.toUpperCase()}
+                          </Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button onClick={() => setHeartDetailsStep(2)} className="bg-black text-white px-8 py-2">
+                      View Collection Management
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Collection Management */}
+              {heartDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Advanced Collection Management</h3>
+                    <p className="text-gray-600 mb-6">
+                      Sophisticated collection organization with themed groupings, seasonal categorization, 
+                      and intelligent curation for optimal wishlist management and discovery.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Folder className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">My Collections</h4>
+                      <div className="text-2xl font-bold text-black mb-1">8</div>
+                      <div className="text-xs text-gray-600">Active Collections</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Heart className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Total Items</h4>
+                      <div className="text-2xl font-bold text-black mb-1">47</div>
+                      <div className="text-xs text-gray-600">Wishlist Items</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Calendar className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">This Month</h4>
+                      <div className="text-2xl font-bold text-black mb-1">12</div>
+                      <div className="text-xs text-gray-600">Items Added</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Star className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">High Priority</h4>
+                      <div className="text-2xl font-bold text-black mb-1">6</div>
+                      <div className="text-xs text-gray-600">Must-Have Items</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Folder className="h-5 w-5" />
+                        Collection Categories
+                      </h4>
+                      <div className="space-y-4">
+                        {[
+                          { name: 'Summer 2025', items: 12, color: 'bg-blue-100 text-blue-800' },
+                          { name: 'Work Essentials', items: 8, color: 'bg-gray-100 text-gray-800' },
+                          { name: 'Evening Wear', items: 6, color: 'bg-purple-100 text-purple-800' },
+                          { name: 'Investment Pieces', items: 15, color: 'bg-green-100 text-green-800' },
+                          { name: 'Sale Watching', items: 6, color: 'bg-red-100 text-red-800' }
+                        ].map((collection, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                <Folder className="h-5 w-5 text-gray-600" />
+                                <div>
+                                  <div className="font-medium text-black">{collection.name}</div>
+                                  <div className="text-sm text-gray-600">{collection.items} items</div>
+                                </div>
+                              </div>
+                              <Badge className={collection.color}>{collection.name === 'Summer 2025' ? 'CURRENT' : 'ACTIVE'}</Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Settings className="h-5 w-5" />
+                        Collection Management
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="font-medium text-black mb-2">Move to Collection</div>
+                          <div className="grid grid-cols-2 gap-2">
+                            {['Work Essentials', 'Investment Pieces', 'Evening Wear', 'Sale Watching'].map((collection) => (
+                              <Button key={collection} size="sm" variant="outline" className="text-xs">
+                                {collection}
+                              </Button>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="font-medium text-black mb-2">Quick Actions</div>
+                          <div className="space-y-2">
+                            <Button className="w-full bg-black text-white text-xs py-2">
+                              <Star className="w-3 h-3 mr-2" />
+                              Mark as Favorite
+                            </Button>
+                            <Button variant="outline" className="w-full text-xs py-2">
+                              <Calendar className="w-3 h-3 mr-2" />
+                              Set Reminder
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setHeartDetailsStep(1)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Overview
+                    </Button>
+                    <Button onClick={() => setHeartDetailsStep(3)} className="bg-black text-white px-8 py-2">
+                      View Priority Optimization
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Priority Optimization */}
+              {heartDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Priority Optimization System</h3>
+                    <p className="text-gray-600 mb-6">
+                      Intelligent priority management with AI-powered ranking, seasonal optimization, 
+                      and strategic purchase planning for maximum value and satisfaction.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <Star className="h-5 w-5" />
+                      Priority Analysis
+                    </h4>
+                    <div className="grid grid-cols-3 gap-6">
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-center">
+                        <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <AlertCircle className="h-8 w-8 text-white" />
+                        </div>
+                        <h5 className="font-bold text-black mb-2">High Priority</h5>
+                        <div className="text-2xl font-bold text-red-600 mb-1">6</div>
+                        <div className="text-sm text-gray-600">Must-have items</div>
+                      </div>
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg text-center">
+                        <div className="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <Clock className="h-8 w-8 text-white" />
+                        </div>
+                        <h5 className="font-bold text-black mb-2">Medium Priority</h5>
+                        <div className="text-2xl font-bold text-yellow-600 mb-1">23</div>
+                        <div className="text-sm text-gray-600">Consider later</div>
+                      </div>
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg text-center">
+                        <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                          <CheckCircle className="h-8 w-8 text-white" />
+                        </div>
+                        <h5 className="font-bold text-black mb-2">Low Priority</h5>
+                        <div className="text-2xl font-bold text-green-600 mb-1">18</div>
+                        <div className="text-sm text-gray-600">Future wishlist</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <TrendingUp className="h-5 w-5" />
+                        Priority Factors
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Investment Score</span>
+                            <span className="text-black font-bold">{selectedHeartItem.investmentScore}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: `${selectedHeartItem.investmentScore}%`}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Trend Relevance</span>
+                            <span className="text-black font-bold">{selectedHeartItem.trendScore}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: `${selectedHeartItem.trendScore}%`}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Personal Style Match</span>
+                            <span className="text-black font-bold">92%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '92%'}}></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Optimization Recommendations
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-start gap-3">
+                            <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Upgrade Priority</div>
+                              <div className="text-sm text-gray-600">Consider moving to high priority based on investment potential</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-start gap-3">
+                            <Calendar className="h-5 w-5 text-blue-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Seasonal Timing</div>
+                              <div className="text-sm text-gray-600">Best purchase window: Fall 2025 for maximum savings</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                          <div className="flex items-start gap-3">
+                            <Bell className="h-5 w-5 text-yellow-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Price Monitoring</div>
+                              <div className="text-sm text-gray-600">Enable alerts for 15% discount threshold</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setHeartDetailsStep(2)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Collection Management
+                    </Button>
+                    <Button onClick={() => setHeartDetailsStep(4)} className="bg-black text-white px-8 py-2">
+                      View Smart Tracking
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Smart Tracking */}
+              {heartDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Smart Tracking Intelligence</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced tracking system with behavioral analytics, preference learning, 
+                      and intelligent recommendations for optimal wishlist management and discovery.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Brain className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Behavioral Analytics</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• View pattern analysis</li>
+                        <li>• Purchase behavior tracking</li>
+                        <li>• Preference evolution monitoring</li>
+                        <li>• Seasonal trend detection</li>
+                        <li>• Brand loyalty insights</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Rocket className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Smart Recommendations</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Personalized suggestions</li>
+                        <li>• Similar item discovery</li>
+                        <li>• Complementary piece matching</li>
+                        <li>• Budget optimization alerts</li>
+                        <li>• Trend forecasting updates</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Zap className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Automated Actions</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Auto-priority adjustments</li>
+                        <li>• Smart price alerts</li>
+                        <li>• Stock notifications</li>
+                        <li>• Collection organization</li>
+                        <li>• Reminder scheduling</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Activity className="h-5 w-5" />
+                        Tracking Analytics
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Engagement Patterns</div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Most Viewed</div>
+                              <div className="font-medium text-black">Evening wear items</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Peak Activity</div>
+                              <div className="font-medium text-black">Weekend mornings</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Avg. Time</div>
+                              <div className="font-medium text-black">3.2 min per item</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Return Rate</div>
+                              <div className="font-medium text-black">67% revisit items</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Purchase Predictions</div>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Next 30 days</span>
+                              <span className="font-medium text-green-600">High likelihood</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Seasonal window</span>
+                              <span className="font-medium text-black">Fall 2025</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Budget alignment</span>
+                              <span className="font-medium text-green-600">94% match</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Settings className="h-5 w-5" />
+                        Tracking Preferences
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <div className="font-medium text-black">Smart Notifications</div>
+                            <Badge className="bg-green-100 text-green-800 text-xs">Enabled</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Get intelligent alerts for price drops and restocks</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <div className="font-medium text-black">Behavioral Learning</div>
+                            <Badge className="bg-green-100 text-green-800 text-xs">Active</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">AI learns from your browsing and purchase patterns</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <div className="font-medium text-black">Auto-Organization</div>
+                            <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Automatically organize items by season and style</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center pt-6">
+                    <Button onClick={() => setHeartDetailsStep(3)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Priority Optimization
+                    </Button>
+                    <div className="flex gap-4">
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Wishlist Settings Updated",
+                            description: "Advanced tracking and priority settings have been optimized for this item.",
+                          });
+                          setShowHeartDetails(false);
+                        }} 
+                        className="bg-black text-white px-8 py-2"
+                      >
+                        <Heart className="w-4 h-4 mr-2" />
+                        Apply Settings
+                      </Button>
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Wishlist Report Generated",
+                            description: "Comprehensive tracking analytics and management insights report created.",
+                          });
+                          setShowHeartDetails(false);
+                        }} 
+                        className="bg-white text-black border border-black px-8 py-2"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Export Analytics
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Management Summary */}
+                  <div className="bg-gray-50 p-6 rounded-lg">
+                    <h4 className="font-bold text-black mb-3 flex items-center gap-2">
+                      <BookmarkCheck className="h-5 w-5" />
+                      Wishlist Management Summary
+                    </h4>
+                    <div className="grid grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold text-black">{selectedHeartItem.priority.toUpperCase()}</div>
+                        <div className="text-sm text-gray-600">Priority Level</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">8</div>
+                        <div className="text-sm text-gray-600">Collections</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">92%</div>
+                        <div className="text-sm text-gray-600">Style Match</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">A+</div>
+                        <div className="text-sm text-gray-600">Management Grade</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -6012,4 +6628,11 @@ const handleWishlistItemDetails = (item: any) => {
   setSelectedWishlistItem(item);
   setShowWishlistItemDetails(true);
   setWishlistItemDetailsStep(1);
+};
+
+// Handler for Heart Details modal
+const handleHeartDetails = (item: any) => {
+  setSelectedHeartItem(item);
+  setShowHeartDetails(true);
+  setHeartDetailsStep(1);
 };
