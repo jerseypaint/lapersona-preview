@@ -88,6 +88,8 @@ export default function SocialImpactFashion() {
   const [donationDetailsStep, setDonationDetailsStep] = useState(1);
   const [showSocialShareDetailsModal, setShowSocialShareDetailsModal] = useState(false);
   const [socialShareDetailsStep, setSocialShareDetailsStep] = useState(1);
+  const [showRewardsDetailsModal, setShowRewardsDetailsModal] = useState(false);
+  const [rewardsDetailsStep, setRewardsDetailsStep] = useState(1);
   const [donationAmount, setDonationAmount] = useState("");
   const [selectedChallenge, setSelectedChallenge] = useState<any>(null);
   const [selectedCampaign, setSelectedCampaign] = useState<any>(null);
@@ -297,6 +299,82 @@ export default function SocialImpactFashion() {
       audienceGrowth: 156.2,
       contentQuality: 94.5,
       platformReach: 91.8
+    }
+  });
+
+  // Comprehensive Rewards Platform Data
+  const [rewardsPlatformData] = useState({
+    overview: {
+      totalRewards: 47890,
+      activeUsers: 234570,
+      rewardsSuccess: "96.8%",
+      averageEarnings: "$127.45",
+      categoriesAvailable: 15,
+      partnersConnected: 847,
+      totalValue: "$2.8M distributed",
+      levelProgression: "12 achievement tiers"
+    },
+    capabilities: {
+      gamificationEngine: {
+        name: "Advanced Gamification & Achievement System",
+        description: "Sophisticated reward mechanism that motivates sustainable fashion choices through dynamic challenges, achievement unlocks, and peer competition",
+        features: [
+          "Multi-tier achievement system with bronze, silver, gold, and platinum level rewards for sustainable shopping",
+          "Dynamic challenge generation based on user behavior, preferences, and impact goals with personalized difficulty scaling",
+          "Social leaderboards with weekly, monthly, and seasonal competitions among fashion activists and sustainable shoppers",
+          "Streak tracking with bonus multipliers for consistent sustainable choices and community engagement activities"
+        ],
+        accuracy: "96.8%",
+        responseTime: "< 0.8s"
+      },
+      rewardDistribution: {
+        name: "Intelligent Reward Distribution Network",
+        description: "AI-powered system for optimizing reward allocation based on user impact, engagement patterns, and sustainable behavior analysis",
+        features: [
+          "Smart point allocation algorithm that considers purchase sustainability score, brand ethics rating, and community impact",
+          "Instant reward processing with automated verification of sustainable fashion purchases and activism activities",
+          "Personalized reward recommendations based on user preferences, shopping history, and impact goals",
+          "Cross-platform integration with fashion retailers, sustainability brands, and ethical marketplace partnerships"
+        ],
+        accuracy: "98.2%",
+        responseTime: "< 0.5s"
+      },
+      impactTracking: {
+        name: "Comprehensive Impact-Based Rewards Analytics",
+        description: "Advanced analytics platform tracking the correlation between rewards earned and real-world environmental and social impact",
+        features: [
+          "Real-time impact scoring with carbon footprint reduction, waste prevention, and artisan support measurements",
+          "Detailed progress analytics with monthly impact reports, goal tracking, and achievement milestone celebrations",
+          "Community impact visualization showing collective results, group achievements, and global sustainability contributions",
+          "Predictive modeling for reward optimization and user engagement enhancement through behavioral pattern analysis"
+        ],
+        accuracy: "94.7%",
+        responseTime: "< 1.2s"
+      }
+    },
+    technicalInfrastructure: {
+      rewardProcessing: "Advanced blockchain-based reward processing system with instant verification, fraud prevention, and secure transaction management",
+      achievementEngine: "AI-powered achievement recognition engine with computer vision for purchase verification and behavioral pattern analysis",
+      partnerIntegration: "Comprehensive partner API ecosystem with real-time data synchronization, reward redemption, and loyalty program integration",
+      securityFramework: "Enterprise-grade security infrastructure with multi-factor authentication, encrypted reward storage, and fraud detection algorithms",
+      scalabilitySystem: "Global reward distribution network with high-performance processing, load balancing, and multi-currency support",
+      analyticsInfrastructure: "Real-time analytics platform with user behavior tracking, reward optimization, and engagement pattern recognition"
+    },
+    professionalFeatures: {
+      rewardsDashboard: "Professional rewards management dashboard with achievement tracking, goal setting, progress visualization, and earning optimization tools",
+      achievementStudio: "Advanced achievement creation platform with custom challenge design, milestone setting, and community competition management",
+      partnerNetwork: "Extensive partner relationship management with brand collaborations, exclusive offers, and sustainable retailer partnerships",
+      impactReporting: "Comprehensive impact reporting suite with detailed analytics, sustainability metrics, and social contribution tracking",
+      loyaltyPrograms: "Multi-tier loyalty program management with VIP access, exclusive rewards, and premium community features",
+      redemptionCenter: "Complete redemption platform with diverse reward options, instant processing, and personalized recommendation engine"
+    },
+    userMetrics: {
+      rewardSuccess: 96.8,
+      userSatisfaction: 93.2,
+      engagementRate: 87.5,
+      retentionScore: 91.8,
+      impactCorrelation: 89.4,
+      redemptionRate: 94.6
     }
   });
 
@@ -935,11 +1013,25 @@ export default function SocialImpactFashion() {
                       </Button>
                     </div>
 
-                    <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4">
-                      <Trophy className="h-6 w-6" />
-                      <span className="text-sm font-medium text-center">View Rewards</span>
-                      <span className="text-xs text-gray-600 text-center">Unlock achievements</span>
-                    </Button>
+                    <div className="space-y-2">
+                      <Button variant="outline" className="border-black text-black h-20 flex flex-col items-center justify-center space-y-1 p-4 w-full">
+                        <Trophy className="h-6 w-6" />
+                        <span className="text-sm font-medium text-center">View Rewards</span>
+                        <span className="text-xs text-gray-600 text-center">Unlock achievements</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                        onClick={() => {
+                          setShowRewardsDetailsModal(true);
+                          setRewardsDetailsStep(1);
+                        }}
+                      >
+                        <Eye className="w-3 h-3 mr-1" />
+                        Details
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -2846,6 +2938,493 @@ export default function SocialImpactFashion() {
             )}
           </DialogContent>
         </Dialog>
+
+        {/* Rewards Details Modal */}
+        {showRewardsDetailsModal && (
+          <Dialog open={showRewardsDetailsModal} onOpenChange={setShowRewardsDetailsModal}>
+            <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                  <Trophy className="w-6 h-6 mr-3 text-black" />
+                  Rewards Platform Details
+                  <Badge className="ml-3 bg-black text-white">{rewardsDetailsStep} of 4</Badge>
+                </DialogTitle>
+              </DialogHeader>
+
+              {/* Step Progress Indicator */}
+              <div className="flex items-center justify-between mb-6">
+                <div className="flex items-center space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div key={step} className="flex items-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                        rewardsDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                      }`}>
+                        {rewardsDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                      </div>
+                      {step < 4 && <div className={`w-12 h-1 ${rewardsDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                    </div>
+                  ))}
+                </div>
+                <div className="text-sm text-gray-600">
+                  Step {rewardsDetailsStep}: {
+                    rewardsDetailsStep === 1 ? 'Rewards Overview' :
+                    rewardsDetailsStep === 2 ? 'Platform Capabilities' :
+                    rewardsDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                  }
+                </div>
+              </div>
+
+              {/* Step 1: Rewards Overview */}
+              {rewardsDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Trophy className="w-5 h-5 mr-2" />
+                      Advanced Rewards & Achievement Platform
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Total Rewards</span>
+                            <div className="flex items-center">
+                              <Trophy className="w-4 h-4 mr-1 text-yellow-500" />
+                              <span className="font-bold text-yellow-600">{rewardsPlatformData.overview.totalRewards.toLocaleString()}</span>
+                            </div>
+                          </div>
+                          <div className="text-xs text-gray-500">Achievements unlocked globally</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Active Users</span>
+                            <span className="font-bold text-green-600">{rewardsPlatformData.overview.activeUsers.toLocaleString()}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Users earning rewards</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Rewards Success</span>
+                            <span className="font-bold text-purple-600">{rewardsPlatformData.overview.rewardsSuccess}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Successful reward redemption</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Avg Earnings</span>
+                            <span className="font-bold text-orange-600">{rewardsPlatformData.overview.averageEarnings}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Average user earnings</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Categories</span>
+                            <span className="font-bold text-green-600">{rewardsPlatformData.overview.categoriesAvailable}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Reward categories available</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Partners</span>
+                            <span className="font-bold text-indigo-600">{rewardsPlatformData.overview.partnersConnected}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Brand partners connected</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Total Value</span>
+                            <span className="font-bold text-red-600">{rewardsPlatformData.overview.totalValue}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Rewards value distributed</div>
+                        </div>
+                        
+                        <div className="bg-white rounded-lg p-4 border">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="text-sm font-medium text-gray-600">Achievement Levels</span>
+                            <span className="font-bold text-teal-600">{rewardsPlatformData.overview.levelProgression}</span>
+                          </div>
+                          <div className="text-xs text-gray-500">Progression tiers available</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <TrendingUp className="w-4 h-4 mr-2 text-yellow-500" />
+                        Advanced Achievement & Rewards Ecosystem
+                      </h4>
+                      <p className="text-gray-700 mb-4">
+                        Our rewards platform gamifies sustainable fashion choices, offering meaningful achievements and valuable rewards for every positive impact you make in the fashion industry.
+                      </p>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-yellow-600 mb-1">47K+</div>
+                          <div className="text-xs text-gray-600">Total Rewards</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-purple-600 mb-1">96.8%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div className="bg-white rounded-lg p-3 border text-center">
+                          <div className="text-2xl font-bold text-green-600 mb-1">$2.8M</div>
+                          <div className="text-xs text-gray-600">Value Distributed</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setShowRewardsDetailsModal(false)}>
+                      Close
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setRewardsDetailsStep(2)}
+                    >
+                      Next: Platform Capabilities
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Platform Capabilities */}
+              {rewardsDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Zap className="w-5 h-5 mr-2" />
+                      Advanced Rewards Capabilities
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      {/* Gamification Engine */}
+                      <div className="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg p-4 border border-yellow-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Trophy className="w-4 h-4 mr-2 text-yellow-500" />
+                          {rewardsPlatformData.capabilities.gamificationEngine.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{rewardsPlatformData.capabilities.gamificationEngine.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Gamification Accuracy</div>
+                            <div className="font-bold text-yellow-600">{rewardsPlatformData.capabilities.gamificationEngine.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                            <div className="font-bold text-green-600">{rewardsPlatformData.capabilities.gamificationEngine.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {rewardsPlatformData.capabilities.gamificationEngine.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Reward Distribution */}
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <DollarSign className="w-4 h-4 mr-2 text-green-500" />
+                          {rewardsPlatformData.capabilities.rewardDistribution.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{rewardsPlatformData.capabilities.rewardDistribution.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Distribution Accuracy</div>
+                            <div className="font-bold text-green-600">{rewardsPlatformData.capabilities.rewardDistribution.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                            <div className="font-bold text-green-600">{rewardsPlatformData.capabilities.rewardDistribution.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {rewardsPlatformData.capabilities.rewardDistribution.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Impact Tracking */}
+                      <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-blue-500" />
+                          {rewardsPlatformData.capabilities.impactTracking.name}
+                        </h4>
+                        <p className="text-gray-700 mb-4">{rewardsPlatformData.capabilities.impactTracking.description}</p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Tracking Accuracy</div>
+                            <div className="font-bold text-blue-600">{rewardsPlatformData.capabilities.impactTracking.accuracy}</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                            <div className="font-bold text-green-600">{rewardsPlatformData.capabilities.impactTracking.responseTime}</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2">
+                          {rewardsPlatformData.capabilities.impactTracking.features.map((feature, index) => (
+                            <div key={index} className="flex items-start space-x-2">
+                              <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{feature}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setRewardsDetailsStep(1)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setRewardsDetailsStep(3)}
+                    >
+                      Next: Technical Infrastructure
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Technical Infrastructure */}
+              {rewardsDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Settings className="w-5 h-5 mr-2" />
+                      Rewards Infrastructure & Performance
+                    </h3>
+                    
+                    <div className="grid grid-cols-1 gap-6">
+                      <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Globe className="w-4 h-4 mr-2 text-blue-500" />
+                          Advanced Rewards Technology Stack
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex items-start space-x-2">
+                            <DollarSign className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.rewardProcessing}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Trophy className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.achievementEngine}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Globe className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.partnerIntegration}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <Shield className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.securityFramework}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <TrendingUp className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.scalabilitySystem}</span>
+                          </div>
+                          <div className="flex items-start space-x-2">
+                            <BarChart3 className="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-gray-700">{rewardsPlatformData.technicalInfrastructure.analyticsInfrastructure}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                          Rewards Platform Performance Metrics
+                        </h4>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-yellow-600 mb-1">{rewardsPlatformData.userMetrics.rewardSuccess}%</div>
+                            <div className="text-xs text-gray-600">Reward Success</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-blue-600 mb-1">{rewardsPlatformData.userMetrics.userSatisfaction}%</div>
+                            <div className="text-xs text-gray-600">User Satisfaction</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-green-600 mb-1">{rewardsPlatformData.userMetrics.engagementRate}%</div>
+                            <div className="text-xs text-gray-600">Engagement Rate</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-orange-600 mb-1">{rewardsPlatformData.userMetrics.retentionScore}%</div>
+                            <div className="text-xs text-gray-600">Retention Score</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-red-600 mb-1">{rewardsPlatformData.userMetrics.impactCorrelation}%</div>
+                            <div className="text-xs text-gray-600">Impact Correlation</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-lg font-bold text-indigo-600 mb-1">{rewardsPlatformData.userMetrics.redemptionRate}%</div>
+                            <div className="text-xs text-gray-600">Redemption Rate</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setRewardsDetailsStep(2)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setRewardsDetailsStep(4)}
+                    >
+                      Next: Professional Features
+                      <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Professional Features */}
+              {rewardsDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                      <Crown className="w-5 h-5 mr-2" />
+                      Professional Rewards Solutions
+                    </h3>
+                    
+                    <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                      <h4 className="font-bold text-black mb-4 flex items-center">
+                        <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                        Enterprise Achievement & Rewards Management
+                      </h4>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <BarChart3 className="w-4 h-4 mr-2 text-blue-500" />
+                              Rewards Dashboard
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.rewardsDashboard}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Trophy className="w-4 h-4 mr-2 text-yellow-500" />
+                              Achievement Studio
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.achievementStudio}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Users className="w-4 h-4 mr-2 text-green-500" />
+                              Partner Network
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.partnerNetwork}</p>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <FileText className="w-4 h-4 mr-2 text-purple-500" />
+                              Impact Reporting
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.impactReporting}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Star className="w-4 h-4 mr-2 text-orange-500" />
+                              Loyalty Programs
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.loyaltyPrograms}</p>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <h5 className="font-semibold text-black mb-2 flex items-center">
+                              <Gift className="w-4 h-4 mr-2 text-red-500" />
+                              Redemption Center
+                            </h5>
+                            <p className="text-sm text-gray-700">{rewardsPlatformData.professionalFeatures.redemptionCenter}</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-black text-white rounded-lg p-6">
+                      <h4 className="font-bold text-white mb-3 flex items-center">
+                        <TrendingUp className="w-4 h-4 mr-2 text-yellow-400" />
+                        Ready to Unlock Your Rewards?
+                      </h4>
+                      <p className="text-gray-300 mb-4">
+                        Access professional rewards platform with 96.8% success rate and comprehensive achievement tracking. 
+                        Turn your sustainable fashion choices into valuable rewards and meaningful achievements.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge className="bg-yellow-600 text-white">
+                            47K+ Rewards
+                          </Badge>
+                          <Badge className="bg-green-600 text-white">
+                            96.8% Success
+                          </Badge>
+                          <Badge className="bg-purple-600 text-white">
+                            $2.8M Distributed
+                          </Badge>
+                        </div>
+                        <Button 
+                          className="bg-white text-black hover:bg-gray-100"
+                        >
+                          <Trophy className="w-4 h-4 mr-2" />
+                          View My Rewards
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setRewardsDetailsStep(3)}>
+                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setShowRewardsDetailsModal(false)}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Complete
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
+        )}
 
         {/* Social Share Details Modal */}
         {showSocialShareDetailsModal && (
