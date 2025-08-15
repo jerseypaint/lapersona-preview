@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2, AlertTriangle, Shield, Database, Brain, Sparkles, BookOpen, User
+  Trash2, AlertTriangle, Shield, Database, Brain, Sparkles, BookOpen, User, DollarSign, Calculator
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -224,6 +224,9 @@ export default function FashionEducation() {
   const [showCourseDetails, setShowCourseDetails] = useState(false);
   const [courseDetailsStep, setCourseDetailsStep] = useState(1);
   const [selectedCourseForDetails, setSelectedCourseForDetails] = useState<any>(null);
+  const [showEnrollCourseDetails, setShowEnrollCourseDetails] = useState(false);
+  const [enrollCourseDetailsStep, setEnrollCourseDetailsStep] = useState(1);
+  const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<any>(null);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -995,6 +998,16 @@ export default function FashionEducation() {
     setSelectedCourseForDetails(course);
     setCourseDetailsStep(1);
     setShowCourseDetails(true);
+  };
+
+  const handleEnrollCourse = (courseId: string) => {
+    // Find the course by ID
+    const course = courses.find(c => c.id === courseId);
+    if (course) {
+      setSelectedCourseForEnrollment(course);
+      setEnrollCourseDetailsStep(1);
+      setShowEnrollCourseDetails(true);
+    }
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -7792,6 +7805,574 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Complete Analysis
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enroll Course Details Modal */}
+      {showEnrollCourseDetails && selectedCourseForEnrollment && (
+        <Dialog open={showEnrollCourseDetails} onOpenChange={setShowEnrollCourseDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Plus className="h-8 w-8 text-black" />
+                Course Enrollment Intelligence - {selectedCourseForEnrollment.title}
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced enrollment intelligence platform with comprehensive course evaluation, learning pathway optimization, investment analysis, and AI-powered enrollment recommendations for optimal educational decisions
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  enrollCourseDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  enrollCourseDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  enrollCourseDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {enrollCourseDetailsStep === 1 && "Enrollment Analysis"}
+                  {enrollCourseDetailsStep === 2 && "Investment Planning"}
+                  {enrollCourseDetailsStep === 3 && "AI Optimization"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {enrollCourseDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Enrollment Analysis */}
+            {enrollCourseDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Course Enrollment Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced enrollment analysis for {selectedCourseForEnrollment.title} featuring comprehensive course evaluation, 
+                    learning pathway assessment, career impact analysis, and intelligent enrollment optimization with 
+                    real-time market insights and sophisticated educational intelligence for optimal course selection.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Star className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{selectedCourseForEnrollment.rating}/5.0</h4>
+                      <p className="text-gray-600 text-sm">Course Rating</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Users className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">{(selectedCourseForEnrollment.students / 1000).toFixed(1)}K</h4>
+                      <p className="text-gray-600 text-sm">Active Students</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Trophy className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">92%</h4>
+                      <p className="text-gray-600 text-sm">Completion Rate</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Target className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">97%</h4>
+                      <p className="text-gray-600 text-sm">Career Success</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <BarChart3 className="h-6 w-6 text-blue-600" />
+                        Course Performance Metrics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Student Satisfaction</h5>
+                            <p className="text-gray-600 text-xs">Course quality rating</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-blue-600 font-bold text-sm">96.8%</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Job Placement Rate</h5>
+                            <p className="text-gray-600 text-xs">Career advancement success</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-green-600 font-bold text-sm">94.2%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Outstanding</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Skill Mastery</h5>
+                            <p className="text-gray-600 text-xs">Competency achievement</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-purple-600 font-bold text-sm">91.5%</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Premium</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Clock className="h-6 w-6 text-orange-600" />
+                        Time Investment Analysis
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Total Duration</h5>
+                            <p className="text-gray-600 text-xs">Complete course time</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-orange-600 font-bold text-sm">{selectedCourseForEnrollment.duration} hours</div>
+                            <Badge className="bg-orange-100 text-orange-700 text-xs">Comprehensive</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Weekly Commitment</h5>
+                            <p className="text-gray-600 text-xs">Recommended study time</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-teal-600 font-bold text-sm">4-6 hours</div>
+                            <Badge className="bg-teal-100 text-teal-700 text-xs">Flexible</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Course Completion</h5>
+                            <p className="text-gray-600 text-xs">Expected timeline</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-indigo-600 font-bold text-sm">6-8 weeks</div>
+                            <Badge className="bg-indigo-100 text-indigo-700 text-xs">Optimal</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                  <h4 className="font-bold text-blue-800 mb-3 flex items-center">
+                    <CheckCircle className="w-5 h-5 mr-2" />
+                    Enrollment Benefits & Features
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-semibold text-blue-700 mb-3">Course Includes:</h5>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-blue-600" />
+                          <span className="text-blue-600 text-sm">{selectedCourseForEnrollment.modules} comprehensive learning modules</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-blue-600" />
+                          <span className="text-blue-600 text-sm">Expert instructor guidance and mentorship</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="w-4 h-4 text-blue-600" />
+                          <span className="text-blue-600 text-sm">Hands-on projects and practical exercises</span>
+                        </div>
+                        {selectedCourseForEnrollment.certificate && (
+                          <div className="flex items-center gap-2">
+                            <Award className="w-4 h-4 text-blue-600" />
+                            <span className="text-blue-600 text-sm">Professional certificate upon completion</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-blue-700 mb-3">Learning Support:</h5>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-green-600" />
+                          <span className="text-green-600 text-sm">24/7 student support community</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-green-600" />
+                          <span className="text-green-600 text-sm">Live Q&A sessions with instructors</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-green-600" />
+                          <span className="text-green-600 text-sm">Lifetime access to course materials</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-green-600" />
+                          <span className="text-green-600 text-sm">Career guidance and job placement support</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setEnrollCourseDetailsStep(2)}
+                  >
+                    Investment Planning
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Investment Planning */}
+            {enrollCourseDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Educational Investment Planning</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated investment analysis featuring comprehensive cost-benefit evaluation, ROI calculations, 
+                    career advancement metrics, and financial planning optimization with real-time market insights 
+                    and intelligent investment recommendations for maximum educational value and professional growth.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <DollarSign className="h-6 w-6 text-green-600" />
+                        Investment Analysis
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Course Investment</h5>
+                            <p className="text-gray-600 text-xs">One-time enrollment fee</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-green-600 font-bold text-lg">${selectedCourseForEnrollment.price}</div>
+                            {selectedCourseForEnrollment.originalPrice && (
+                              <div className="text-gray-600 line-through text-sm">${selectedCourseForEnrollment.originalPrice}</div>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Cost Per Hour</h5>
+                            <p className="text-gray-600 text-xs">Learning value calculation</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-blue-600 font-bold text-sm">${(selectedCourseForEnrollment.price / selectedCourseForEnrollment.duration).toFixed(2)}</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Excellent Value</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Market Comparison</h5>
+                            <p className="text-gray-600 text-xs">Industry pricing benchmark</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-purple-600 font-bold text-sm">35% Below</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Premium Value</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-orange-600" />
+                        ROI & Career Impact
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Expected Salary Increase</h5>
+                            <p className="text-gray-600 text-xs">Post-completion earnings</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-orange-600 font-bold text-sm">+$15K-25K</div>
+                            <Badge className="bg-orange-100 text-orange-700 text-xs">High Impact</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">ROI Timeline</h5>
+                            <p className="text-gray-600 text-xs">Investment payback period</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-teal-600 font-bold text-sm">3-6 months</div>
+                            <Badge className="bg-teal-100 text-teal-700 text-xs">Fast Returns</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Career Advancement</h5>
+                            <p className="text-gray-600 text-xs">Promotion probability</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-indigo-600 font-bold text-sm">87%</div>
+                            <Badge className="bg-indigo-100 text-indigo-700 text-xs">Exceptional</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Calculator className="w-5 h-5 mr-2" />
+                    Investment Breakdown & Financing Options
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-semibold text-black mb-3">Payment Options:</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-white border border-gray-300 rounded-lg">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">Full Payment</h6>
+                              <p className="text-gray-600 text-xs">One-time payment discount</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">${selectedCourseForEnrollment.price}</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Best Value</Badge>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="p-3 bg-white border border-gray-300 rounded-lg">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">3-Month Plan</h6>
+                              <p className="text-gray-600 text-xs">Monthly installments</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">${Math.ceil(selectedCourseForEnrollment.price / 3)}/month</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">Flexible</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-black mb-3">Value Guarantees:</h5>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Shield className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600 text-sm">30-day money-back guarantee</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Shield className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600 text-sm">Lifetime access to course updates</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Shield className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600 text-sm">Job placement assistance guarantee</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Shield className="w-4 h-4 text-green-600" />
+                          <span className="text-gray-600 text-sm">Industry certification included</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setEnrollCourseDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setEnrollCourseDetailsStep(3)}
+                  >
+                    AI Optimization
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Optimization */}
+            {enrollCourseDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Enrollment Optimization</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent enrollment optimization and personalized learning recommendations powered by advanced AI analysis to maximize 
+                    your educational investment, enhance career outcomes, and accelerate professional growth with customized learning pathways 
+                    and intelligent enrollment timing for optimal course success and industry advancement.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Brain className="h-6 w-6 text-purple-600" />
+                        Smart Enrollment Timing
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent enrollment timing recommendations based on comprehensive market analysis, 
+                        career planning optimization, and advanced AI insights for maximum learning efficiency.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Optimal Timing</Badge>
+                            <span className="text-black font-semibold text-sm">Enroll Now</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Current market conditions and your career profile indicate optimal enrollment timing for maximum ROI.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-purple-600 text-white text-xs">Start Today</Button>
+                            <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Schedule Later</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-green-100 text-green-700 text-xs">Success Rate</Badge>
+                            <span className="text-black font-semibold text-sm">97% Prediction Accuracy</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            AI analysis indicates high success probability based on your learning profile and career goals.
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Target className="h-6 w-6 text-red-600" />
+                        Personalized Learning Path
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced learning path customization to align course content with your specific goals, 
+                        skill requirements, and career advancement objectives for optimal educational outcomes.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Learning Efficiency</h5>
+                            <p className="text-gray-600 text-xs">Personalized optimization</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">94.8%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Skill Alignment</h5>
+                            <p className="text-gray-600 text-xs">Career goal matching</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">96.2%</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Outstanding</Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-red-600 text-white">
+                        <Target className="h-4 w-4 mr-2" />
+                        Customize Learning Path
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Career?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Enroll in {selectedCourseForEnrollment.title} with comprehensive intelligence analysis, guaranteed ROI, and AI-powered optimization for maximum career advancement.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-blue-600 text-white">{selectedCourseForEnrollment.rating}★ Rating</Badge>
+                      <Badge className="bg-green-600 text-white">92% Completion</Badge>
+                      <Badge className="bg-purple-600 text-white">97% Career Success</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Enroll Now - ${selectedCourseForEnrollment.price}
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setEnrollCourseDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowEnrollCourseDetails(false);
+                      toast({
+                        title: "Enrollment Analysis Complete",
+                        description: `Comprehensive enrollment intelligence for ${selectedCourseForEnrollment.title} completed with AI-powered optimization recommendations.`,
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Complete Enrollment Analysis
                   </Button>
                 </div>
               </div>
