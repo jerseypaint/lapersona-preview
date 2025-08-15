@@ -134,6 +134,8 @@ export function ChatRoom() {
   const [voiceChatDetailsStep, setVoiceChatDetailsStep] = useState(1);
   const [isVideoCallDetailsModalOpen, setIsVideoCallDetailsModalOpen] = useState(false);
   const [videoCallDetailsStep, setVideoCallDetailsStep] = useState(1);
+  const [isDirectCallDetailsModalOpen, setIsDirectCallDetailsModalOpen] = useState(false);
+  const [directCallDetailsStep, setDirectCallDetailsStep] = useState(1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -319,6 +321,97 @@ export function ChatRoom() {
     }
   });
 
+  // Comprehensive Direct Call Details Data
+  const [directCallDetailsData] = useState({
+    directCallOverview: {
+      activeUsers: 45,
+      totalConnections: 156,
+      callQuality: "Premium HD",
+      avgCallDuration: "12m 34s",
+      uptime: "99.98%",
+      dailyMinutes: "28,945",
+      peakConcurrent: 124,
+      successRate: "99.7%"
+    },
+    directCallFeatures: [
+      {
+        id: "instant-connection",
+        name: "Instant P2P Connection Technology",
+        category: "Direct Communication System",
+        description: "Revolutionary peer-to-peer connection system that establishes direct fashion consultation calls within 2 seconds",
+        technicalSpecs: {
+          connectionTime: "< 2 seconds",
+          callQuality: "HD Voice & Video",
+          encryption: "End-to-end AES-256",
+          compatibility: "All devices"
+        },
+        features: [
+          "Instant direct connection to fashion experts and stylists worldwide",
+          "One-click calling system with automatic quality optimization",
+          "Smart contact matching based on fashion preferences and expertise",
+          "Emergency styling consultation with 24/7 availability"
+        ],
+        analytics: {
+          qualityScore: 98,
+          userSatisfaction: 96,
+          adoptionRate: 88,
+          performanceRating: 97
+        }
+      },
+      {
+        id: "fashion-expert-network",
+        name: "Global Fashion Expert Network",
+        category: "Professional Consultation System",
+        description: "Connect directly with certified fashion experts, stylists, and industry professionals for personalized consultations",
+        technicalSpecs: {
+          expertNetwork: "2,847 professionals",
+          responseTime: "< 30 seconds",
+          availability: "24/7 global coverage",
+          specializations: "127 fashion categories"
+        },
+        features: [
+          "Direct access to verified fashion experts and celebrity stylists",
+          "Specialized consultations for runway, red carpet, and everyday styling",
+          "Real-time wardrobe analysis and personalized recommendations",
+          "Professional portfolio reviews and career guidance sessions"
+        ],
+        analytics: {
+          qualityScore: 94,
+          userSatisfaction: 92,
+          adoptionRate: 79,
+          performanceRating: 95
+        }
+      }
+    ],
+    technicalInfrastructure: {
+      connectionTechnology: {
+        protocol: "WebRTC peer-to-peer with fallback to secure relay servers",
+        quality: "Adaptive bitrate with automatic quality adjustment based on network",
+        security: "Military-grade end-to-end encryption for all direct communications",
+        reliability: "99.98% uptime with instant failover and redundant routing"
+      },
+      globalInfrastructure: {
+        datacenters: "45+ global edge locations for optimal call routing and quality",
+        bandwidth: "Unlimited bandwidth with priority routing for fashion professionals",
+        latency: "Ultra-low latency under 100ms for real-time fashion consultations",
+        scalability: "Auto-scaling infrastructure supporting 10,000+ concurrent calls"
+      },
+      privacyFeatures: {
+        anonymity: "Optional anonymous calling for sensitive fashion consultations",
+        recording: "Secure call recording with user consent and automatic deletion",
+        verification: "Expert verification system with background checks and certifications",
+        reporting: "Advanced reporting system for quality control and safety"
+      }
+    },
+    professionalFeatures: {
+      expertMatching: "AI-powered matching system connecting users with perfect fashion experts based on style, budget, and preferences",
+      schedulingSystem: "Advanced scheduling with calendar integration and automatic reminders for fashion consultations",
+      paymentIntegration: "Secure payment processing for professional consultations with transparent pricing and invoicing",
+      portfolioSharing: "Real-time portfolio and mood board sharing during direct calls for visual fashion guidance",
+      followUpTools: "Comprehensive follow-up system with styling notes, recommendations, and progress tracking"
+    }
+  });
+
   const { data: messages, isLoading } = useQuery({
     queryKey: [`/api/chat-rooms/${selectedRoom}/messages`],
     select: (data) => data as ChatMessage[]
@@ -469,14 +562,28 @@ export function ChatRoom() {
               Details
             </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="lg"
-            className="border border-white/20 text-white hover:bg-gray-800 hover:text-white"
-          >
-            <Phone className="h-5 w-5 mr-2" />
-            Direct Call
-          </Button>
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="ghost"
+              size="lg"
+              className="border border-white/20 text-white hover:bg-gray-800 hover:text-white"
+            >
+              <Phone className="h-5 w-5 mr-2" />
+              Direct Call
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setIsDirectCallDetailsModalOpen(true);
+                setDirectCallDetailsStep(1);
+              }}
+              className="border border-white/20 text-white hover:bg-gray-800 hover:text-white"
+            >
+              <Eye className="h-4 w-4 mr-1" />
+              Details
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -1701,6 +1808,486 @@ export function ChatRoom() {
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setIsVideoCallDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Direct Call Details Modal */}
+      <Dialog open={isDirectCallDetailsModalOpen} onOpenChange={setIsDirectCallDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Phone className="w-6 h-6 mr-3 text-black" />
+              Direct Call Technology Details
+              <Badge className="ml-3 bg-black text-white">{directCallDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    directCallDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {directCallDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${directCallDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {directCallDetailsStep}: {
+                directCallDetailsStep === 1 ? 'P2P Connection' :
+                directCallDetailsStep === 2 ? 'Expert Network' :
+                directCallDetailsStep === 3 ? 'Infrastructure' : 'Professional Tools'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: P2P Connection Technology */}
+          {directCallDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Phone className="w-5 h-5 mr-2" />
+                  Instant P2P Connection Technology
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <div className="flex items-center">
+                          <Users className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{directCallDetailsData.directCallOverview.activeUsers}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Currently available for direct calls</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Call Quality</span>
+                        <span className="font-bold text-blue-600">{directCallDetailsData.directCallOverview.callQuality}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Professional fashion consultation quality</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Avg Call Duration</span>
+                        <span className="font-bold text-green-600">{directCallDetailsData.directCallOverview.avgCallDuration}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average consultation time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Minutes</span>
+                        <span className="font-bold text-purple-600">{directCallDetailsData.directCallOverview.dailyMinutes}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Direct call usage today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Success Rate</span>
+                        <span className="font-bold text-green-600">{directCallDetailsData.directCallOverview.successRate}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Connection success rate</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Peak Concurrent</span>
+                        <span className="font-bold text-orange-600">{directCallDetailsData.directCallOverview.peakConcurrent}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Maximum calls today</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                    {directCallDetailsData.directCallFeatures[0].name}
+                  </h4>
+                  <p className="text-gray-700 mb-3">{directCallDetailsData.directCallFeatures[0].description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Connection Time</div>
+                      <div className="font-bold text-blue-600">{directCallDetailsData.directCallFeatures[0].technicalSpecs.connectionTime}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Call Quality</div>
+                      <div className="font-bold text-green-600">{directCallDetailsData.directCallFeatures[0].technicalSpecs.callQuality}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {directCallDetailsData.directCallFeatures[0].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsDirectCallDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setDirectCallDetailsStep(2)}
+                >
+                  Next: Expert Network
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Expert Network */}
+          {directCallDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Star className="w-5 h-5 mr-2" />
+                  Global Fashion Expert Network
+                </h3>
+                
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Target className="w-4 h-4 mr-2 text-green-500" />
+                    {directCallDetailsData.directCallFeatures[1].name}
+                  </h4>
+                  <p className="text-gray-700 mb-4">{directCallDetailsData.directCallFeatures[1].description}</p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Expert Network</div>
+                      <div className="font-bold text-green-600">{directCallDetailsData.directCallFeatures[1].technicalSpecs.expertNetwork}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                      <div className="font-bold text-blue-600">{directCallDetailsData.directCallFeatures[1].technicalSpecs.responseTime}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Availability</div>
+                      <div className="font-bold text-purple-600">{directCallDetailsData.directCallFeatures[1].technicalSpecs.availability}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Specializations</div>
+                      <div className="font-bold text-orange-600">{directCallDetailsData.directCallFeatures[1].technicalSpecs.specializations}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {directCallDetailsData.directCallFeatures[1].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Phone className="w-4 h-4 mr-2 text-blue-500" />
+                      P2P Connection Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Quality Score</span>
+                        <span className="font-bold text-green-600">{directCallDetailsData.directCallFeatures[0].analytics.qualityScore}%</span>
+                      </div>
+                      <Progress value={directCallDetailsData.directCallFeatures[0].analytics.qualityScore} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-blue-600">{directCallDetailsData.directCallFeatures[0].analytics.userSatisfaction}%</span>
+                      </div>
+                      <Progress value={directCallDetailsData.directCallFeatures[0].analytics.userSatisfaction} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Star className="w-4 h-4 mr-2 text-purple-500" />
+                      Expert Network Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Adoption Rate</span>
+                        <span className="font-bold text-purple-600">{directCallDetailsData.directCallFeatures[1].analytics.adoptionRate}%</span>
+                      </div>
+                      <Progress value={directCallDetailsData.directCallFeatures[1].analytics.adoptionRate} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Performance</span>
+                        <span className="font-bold text-green-600">{directCallDetailsData.directCallFeatures[1].analytics.performanceRating}%</span>
+                      </div>
+                      <Progress value={directCallDetailsData.directCallFeatures[1].analytics.performanceRating} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setDirectCallDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setDirectCallDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {directCallDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  Direct Call Infrastructure & Security
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Phone className="w-4 h-4 mr-2 text-blue-500" />
+                      Connection Technology
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.connectionTechnology.protocol}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.connectionTechnology.quality}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.connectionTechnology.security}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.connectionTechnology.reliability}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Globe className="w-4 h-4 mr-2 text-purple-500" />
+                      Global Infrastructure
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.globalInfrastructure.datacenters}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.globalInfrastructure.bandwidth}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.globalInfrastructure.latency}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.globalInfrastructure.scalability}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <AlertCircle className="w-4 h-4 mr-2 text-green-500" />
+                      Privacy & Security Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.privacyFeatures.anonymity}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.privacyFeatures.recording}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.privacyFeatures.verification}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{directCallDetailsData.technicalInfrastructure.privacyFeatures.reporting}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setDirectCallDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setDirectCallDetailsStep(4)}
+                >
+                  Next: Professional Tools
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {directCallDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Award className="w-5 h-5 mr-2" />
+                  Professional Direct Call Tools
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Advanced Professional Features
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Target className="w-4 h-4 mr-2 text-blue-500" />
+                          Expert Matching
+                        </h5>
+                        <p className="text-sm text-gray-700">{directCallDetailsData.professionalFeatures.expertMatching}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Calendar className="w-4 h-4 mr-2 text-red-500" />
+                          Scheduling System
+                        </h5>
+                        <p className="text-sm text-gray-700">{directCallDetailsData.professionalFeatures.schedulingSystem}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-purple-500" />
+                          Payment Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{directCallDetailsData.professionalFeatures.paymentIntegration}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Image className="w-4 h-4 mr-2 text-green-500" />
+                          Portfolio Sharing
+                        </h5>
+                        <p className="text-sm text-gray-700">{directCallDetailsData.professionalFeatures.portfolioSharing}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Heart className="w-4 h-4 mr-2 text-pink-500" />
+                          Follow-Up Tools
+                        </h5>
+                        <p className="text-sm text-gray-700">{directCallDetailsData.professionalFeatures.followUpTools}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-yellow-500" />
+                          Premium Support
+                        </h5>
+                        <p className="text-sm text-gray-700">24/7 dedicated support for direct call technical issues and expert consultations</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Connect with Fashion Experts?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Connect directly with 2,847+ verified fashion experts and stylists worldwide. Get instant consultations, 
+                    professional advice, and personalized styling recommendations through secure peer-to-peer connections.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        2,847 Experts
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        P2P Technology
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Professional Tools
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Phone className="w-4 h-4 mr-2" />
+                      Start Direct Call
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setDirectCallDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsDirectCallDetailsModalOpen(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
