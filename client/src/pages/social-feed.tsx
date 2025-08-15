@@ -764,11 +764,11 @@ export default function SocialFeed() {
                                 <Button 
                                   size="sm" 
                                   variant="secondary" 
-                                  className="text-white bg-purple-600 border-2 border-purple-700 hover:bg-purple-700 font-bold shadow-lg pulse"
+                                  className="text-white bg-purple-600 border-4 border-yellow-400 hover:bg-purple-700 font-bold shadow-xl animate-pulse"
                                   onClick={() => handleShopLookDetails(post.outfit)}
                                 >
-                                  <ShoppingBag className="h-4 w-4 mr-1" />
-                                  🛍️ SHOP DETAILS
+                                  <ShoppingBag className="h-5 w-5 mr-1" />
+                                  🛍️🛍️ SHOP DETAILS 🛍️🛍️
                                 </Button>
                                 <Button size="sm" variant="secondary" className="text-black">
                                   <Wand2 className="h-3 w-3 mr-1" />
@@ -1046,7 +1046,7 @@ export default function SocialFeed() {
                       </Button>
                       <Button 
                         variant="outline" 
-                        className="w-full border-2 border-purple-500 text-purple-700 hover:bg-purple-50 font-semibold"
+                        className="w-full border-4 border-purple-500 bg-purple-100 text-purple-900 hover:bg-purple-200 font-bold shadow-lg animate-pulse"
                         onClick={() => handleShopLookDetails({
                           totalValue: "$2,847",
                           sustainabilityScore: 85,
@@ -1058,8 +1058,8 @@ export default function SocialFeed() {
                           ]
                         })}
                       >
-                        <ShoppingBag className="h-4 w-4 mr-2" />
-                        🛍️ Shop The Look Details
+                        <ShoppingBag className="h-5 w-5 mr-2" />
+                        🛍️🛍️ SHOP THE LOOK DETAILS 🛍️🛍️
                       </Button>
                     </CardContent>
                   </Card>
