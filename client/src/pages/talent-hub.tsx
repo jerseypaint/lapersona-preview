@@ -186,6 +186,7 @@ export default function TalentHub() {
   const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
   const [isTalentDetailsModalOpen, setIsTalentDetailsModalOpen] = useState(false);
   const [isAddProjectModalOpen, setIsAddProjectModalOpen] = useState(false);
+  const [isUploadProjectModalOpen, setIsUploadProjectModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
@@ -197,6 +198,7 @@ export default function TalentHub() {
   const [bookingStep, setBookingStep] = useState(1);
   const [quoteStep, setQuoteStep] = useState(1);
   const [addProjectStep, setAddProjectStep] = useState(1);
+  const [uploadProjectStep, setUploadProjectStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -267,6 +269,42 @@ export default function TalentHub() {
     priority: 'medium',
     visibility: 'public',
     notes: ''
+  });
+
+  const [uploadForm, setUploadForm] = useState({
+    title: '',
+    description: '',
+    category: 'photography',
+    files: [] as File[],
+    projectType: 'portfolio',
+    tags: [] as string[],
+    visibility: 'public',
+    thumbnailIndex: 0,
+    metadata: {
+      camera: '',
+      lens: '',
+      settings: '',
+      location: '',
+      date: '',
+      client: '',
+      software: '',
+      techniques: [] as string[]
+    },
+    dimensions: {
+      width: 0,
+      height: 0,
+      resolution: ''
+    },
+    licensing: {
+      type: 'all-rights-reserved',
+      usage: 'portfolio',
+      commercial: false
+    },
+    collaboration: {
+      teamMembers: [] as string[],
+      roles: [] as string[],
+      credits: ''
+    }
   });
 
   const [conversations] = useState<Conversation[]>([
@@ -988,13 +1026,23 @@ export default function TalentHub() {
                       <h2 className="text-2xl font-bold text-black mb-2">Portfolio Manager</h2>
                       <p className="text-gray-600">Showcase your work and manage your professional portfolio</p>
                     </div>
-                    <Button 
-                      className="bg-black text-white hover:bg-gray-800"
-                      onClick={() => setIsAddProjectModalOpen(true)}
-                    >
-                      <Plus className="h-4 w-4 mr-2" />
-                      Add Project
-                    </Button>
+                    <div className="flex gap-3">
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setIsAddProjectModalOpen(true)}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Project
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => setIsUploadProjectModalOpen(true)}
+                      >
+                        <Upload className="h-4 w-4 mr-2" />
+                        Upload New Project
+                      </Button>
+                    </div>
                   </div>
                 </div>
 
@@ -4835,6 +4883,910 @@ export default function TalentHub() {
                     <>
                       <CheckCircle className="h-4 w-4 mr-2" />
                       Create Project
+                    </>
+                  ) : (
+                    'Next'
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Upload Project Modal */}
+      <Dialog open={isUploadProjectModalOpen} onOpenChange={setIsUploadProjectModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Upload className="h-6 w-6" />
+              Upload New Project
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  uploadProjectStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${uploadProjectStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Files & Info
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${uploadProjectStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  uploadProjectStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${uploadProjectStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Metadata
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${uploadProjectStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  uploadProjectStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${uploadProjectStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Licensing
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${uploadProjectStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  uploadProjectStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${uploadProjectStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Review
+                </span>
+              </div>
+            </div>
+
+            {/* Step 1: Files & Basic Info */}
+            {uploadProjectStep === 1 && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Project Files & Basic Information</h3>
+                  
+                  {/* File Upload Area */}
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-black transition-colors">
+                    <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                    <h4 className="text-lg font-medium text-black mb-2">Upload Project Files</h4>
+                    <p className="text-sm text-gray-600 mb-4">
+                      Drag and drop files here, or click to browse. Supports images, videos, documents, and design files.
+                    </p>
+                    <div className="flex items-center justify-center gap-4 text-xs text-gray-500">
+                      <span>• Max file size: 50MB</span>
+                      <span>• Formats: JPG, PNG, MP4, PDF, AI, PSD</span>
+                      <span>• Up to 20 files</span>
+                    </div>
+                    <Button 
+                      className="mt-4 bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        const input = document.createElement('input');
+                        input.type = 'file';
+                        input.multiple = true;
+                        input.accept = 'image/*,video/*,.pdf,.ai,.psd,.sketch';
+                        input.onchange = (e) => {
+                          const files = Array.from((e.target as HTMLInputElement).files || []);
+                          setUploadForm(prev => ({
+                            ...prev,
+                            files: [...prev.files, ...files].slice(0, 20)
+                          }));
+                        };
+                        input.click();
+                      }}
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Choose Files
+                    </Button>
+                  </div>
+
+                  {/* Uploaded Files Preview */}
+                  {uploadForm.files.length > 0 && (
+                    <div className="mt-6">
+                      <h4 className="font-semibold text-black mb-3">Uploaded Files ({uploadForm.files.length})</h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {uploadForm.files.map((file, index) => (
+                          <div key={index} className={`relative border-2 rounded-lg p-2 cursor-pointer transition-colors ${
+                            uploadForm.thumbnailIndex === index ? 'border-black bg-gray-50' : 'border-gray-200 hover:border-gray-400'
+                          }`}
+                          onClick={() => setUploadForm(prev => ({ ...prev, thumbnailIndex: index }))}
+                          >
+                            <div className="aspect-square bg-gray-100 rounded flex items-center justify-center mb-2">
+                              {file.type.startsWith('image/') ? (
+                                <Image className="h-8 w-8 text-gray-400" />
+                              ) : file.type.startsWith('video/') ? (
+                                <Video className="h-8 w-8 text-gray-400" />
+                              ) : (
+                                <FileText className="h-8 w-8 text-gray-400" />
+                              )}
+                            </div>
+                            <p className="text-xs text-gray-700 truncate">{file.name}</p>
+                            <p className="text-xs text-gray-500">{(file.size / 1024 / 1024).toFixed(1)} MB</p>
+                            {uploadForm.thumbnailIndex === index && (
+                              <Badge className="absolute -top-2 -right-2 bg-black text-white text-xs">
+                                Cover
+                              </Badge>
+                            )}
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="absolute top-1 right-1 h-6 w-6 p-0 text-gray-500 hover:text-red-600"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setUploadForm(prev => ({
+                                  ...prev,
+                                  files: prev.files.filter((_, i) => i !== index),
+                                  thumbnailIndex: prev.thumbnailIndex === index ? 0 : 
+                                    prev.thumbnailIndex > index ? prev.thumbnailIndex - 1 : prev.thumbnailIndex
+                                }));
+                              }}
+                            >
+                              ×
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Title *</label>
+                      <Input
+                        value={uploadForm.title}
+                        onChange={(e) => setUploadForm(prev => ({...prev, title: e.target.value}))}
+                        placeholder="Enter project title"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Category *</label>
+                      <Select 
+                        value={uploadForm.category} 
+                        onValueChange={(value) => setUploadForm(prev => ({...prev, category: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="photography">Photography</SelectItem>
+                          <SelectItem value="design">Graphic Design</SelectItem>
+                          <SelectItem value="fashion-design">Fashion Design</SelectItem>
+                          <SelectItem value="video">Video Production</SelectItem>
+                          <SelectItem value="illustration">Illustration</SelectItem>
+                          <SelectItem value="branding">Branding</SelectItem>
+                          <SelectItem value="web-design">Web Design</SelectItem>
+                          <SelectItem value="product-design">Product Design</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Type</label>
+                      <Select 
+                        value={uploadForm.projectType} 
+                        onValueChange={(value) => setUploadForm(prev => ({...prev, projectType: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="portfolio">Portfolio Piece</SelectItem>
+                          <SelectItem value="client-work">Client Work</SelectItem>
+                          <SelectItem value="personal">Personal Project</SelectItem>
+                          <SelectItem value="collaboration">Collaboration</SelectItem>
+                          <SelectItem value="concept">Concept Work</SelectItem>
+                          <SelectItem value="case-study">Case Study</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Description *</label>
+                      <Textarea
+                        value={uploadForm.description}
+                        onChange={(e) => setUploadForm(prev => ({...prev, description: e.target.value}))}
+                        placeholder="Describe your project..."
+                        rows={4}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Visibility</label>
+                      <Select 
+                        value={uploadForm.visibility} 
+                        onValueChange={(value) => setUploadForm(prev => ({...prev, visibility: value}))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="public">Public</SelectItem>
+                          <SelectItem value="private">Private</SelectItem>
+                          <SelectItem value="unlisted">Unlisted</SelectItem>
+                          <SelectItem value="portfolio-only">Portfolio Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Tags</label>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add tags (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !uploadForm.tags.includes(value)) {
+                            setUploadForm(prev => ({
+                              ...prev, 
+                              tags: [...prev.tags, value]
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      {uploadForm.tags.map((tag, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                          {tag}
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-4 w-4 p-0 ml-1"
+                            onClick={() => {
+                              setUploadForm(prev => ({
+                                ...prev,
+                                tags: prev.tags.filter((_, i) => i !== index)
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Technical Metadata */}
+            {uploadProjectStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Technical Details & Metadata</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Equipment & Technical Info</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Camera/Device</label>
+                      <Input
+                        value={uploadForm.metadata.camera}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, camera: e.target.value }
+                        }))}
+                        placeholder="e.g., Canon EOS R5, iPhone 14 Pro"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Lens/Equipment</label>
+                      <Input
+                        value={uploadForm.metadata.lens}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, lens: e.target.value }
+                        }))}
+                        placeholder="e.g., 24-70mm f/2.8, Studio strobes"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Camera Settings</label>
+                      <Input
+                        value={uploadForm.metadata.settings}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, settings: e.target.value }
+                        }))}
+                        placeholder="e.g., f/2.8, 1/125s, ISO 400"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Software Used</label>
+                      <Input
+                        value={uploadForm.metadata.software}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, software: e.target.value }
+                        }))}
+                        placeholder="e.g., Adobe Photoshop, Lightroom, Figma"
+                        className="border-gray-300"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Location & Context</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Location</label>
+                      <Input
+                        value={uploadForm.metadata.location}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, location: e.target.value }
+                        }))}
+                        placeholder="e.g., Studio, New York, Milan Fashion Week"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Date</label>
+                      <Input
+                        type="date"
+                        value={uploadForm.metadata.date}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, date: e.target.value }
+                        }))}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Client/Brand</label>
+                      <Input
+                        value={uploadForm.metadata.client}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          metadata: { ...prev.metadata, client: e.target.value }
+                        }))}
+                        placeholder="e.g., Gucci, Personal project"
+                        className="border-gray-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="font-semibold text-black mb-3">Techniques & Methods</h4>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add technique (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !uploadForm.metadata.techniques.includes(value)) {
+                            setUploadForm(prev => ({
+                              ...prev, 
+                              metadata: {
+                                ...prev.metadata,
+                                techniques: [...prev.metadata.techniques, value]
+                              }
+                            }));
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      {uploadForm.metadata.techniques.map((technique, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                          {technique}
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-4 w-4 p-0 ml-1"
+                            onClick={() => {
+                              setUploadForm(prev => ({
+                                ...prev,
+                                metadata: {
+                                  ...prev.metadata,
+                                  techniques: prev.metadata.techniques.filter((_, i) => i !== index)
+                                }
+                              }));
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dimensions and Resolution */}
+                <div>
+                  <h4 className="font-semibold text-black mb-3">Dimensions & Resolution</h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Width (px)</label>
+                      <Input
+                        type="number"
+                        value={uploadForm.dimensions.width}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          dimensions: { ...prev.dimensions, width: parseInt(e.target.value) || 0 }
+                        }))}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Height (px)</label>
+                      <Input
+                        type="number"
+                        value={uploadForm.dimensions.height}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          dimensions: { ...prev.dimensions, height: parseInt(e.target.value) || 0 }
+                        }))}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Resolution</label>
+                      <Select 
+                        value={uploadForm.dimensions.resolution} 
+                        onValueChange={(value) => setUploadForm(prev => ({
+                          ...prev, 
+                          dimensions: { ...prev.dimensions, resolution: value }
+                        }))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue placeholder="Select resolution" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="72dpi">72 DPI (Web)</SelectItem>
+                          <SelectItem value="150dpi">150 DPI (Medium)</SelectItem>
+                          <SelectItem value="300dpi">300 DPI (Print)</SelectItem>
+                          <SelectItem value="600dpi">600 DPI (High Print)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Licensing & Collaboration */}
+            {uploadProjectStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Licensing & Collaboration</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Licensing Information</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">License Type</label>
+                      <Select 
+                        value={uploadForm.licensing.type} 
+                        onValueChange={(value) => setUploadForm(prev => ({
+                          ...prev, 
+                          licensing: { ...prev.licensing, type: value }
+                        }))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all-rights-reserved">All Rights Reserved</SelectItem>
+                          <SelectItem value="creative-commons">Creative Commons</SelectItem>
+                          <SelectItem value="royalty-free">Royalty Free</SelectItem>
+                          <SelectItem value="exclusive">Exclusive License</SelectItem>
+                          <SelectItem value="limited">Limited License</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Usage Rights</label>
+                      <Select 
+                        value={uploadForm.licensing.usage} 
+                        onValueChange={(value) => setUploadForm(prev => ({
+                          ...prev, 
+                          licensing: { ...prev.licensing, usage: value }
+                        }))}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="portfolio">Portfolio Only</SelectItem>
+                          <SelectItem value="editorial">Editorial Use</SelectItem>
+                          <SelectItem value="commercial">Commercial Use</SelectItem>
+                          <SelectItem value="educational">Educational Use</SelectItem>
+                          <SelectItem value="personal">Personal Use</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id="commercial"
+                        checked={uploadForm.licensing.commercial}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev,
+                          licensing: { ...prev.licensing, commercial: e.target.checked }
+                        }))}
+                        className="rounded border-gray-300"
+                      />
+                      <label htmlFor="commercial" className="text-sm text-gray-700">
+                        Available for commercial licensing
+                      </label>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Team Collaboration</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Team Members</label>
+                      <div className="space-y-3">
+                        <Input
+                          placeholder="Add team member (press Enter to add)"
+                          className="border-gray-300"
+                          onKeyPress={(e) => {
+                            if (e.key === 'Enter') {
+                              const value = e.currentTarget.value.trim();
+                              if (value && !uploadForm.collaboration.teamMembers.includes(value)) {
+                                setUploadForm(prev => ({
+                                  ...prev, 
+                                  collaboration: {
+                                    ...prev.collaboration,
+                                    teamMembers: [...prev.collaboration.teamMembers, value]
+                                  }
+                                }));
+                                e.currentTarget.value = '';
+                              }
+                            }
+                          }}
+                        />
+                        <div className="space-y-2">
+                          {uploadForm.collaboration.teamMembers.map((member, index) => (
+                            <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                              <User className="h-4 w-4 text-gray-400" />
+                              <span className="flex-1 text-sm text-black">{member}</span>
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="h-6 w-6 p-0"
+                                onClick={() => {
+                                  setUploadForm(prev => ({
+                                    ...prev,
+                                    collaboration: {
+                                      ...prev.collaboration,
+                                      teamMembers: prev.collaboration.teamMembers.filter((_, i) => i !== index)
+                                    }
+                                  }));
+                                }}
+                              >
+                                ×
+                              </Button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Roles & Responsibilities</label>
+                      <div className="space-y-3">
+                        <Input
+                          placeholder="Add role (press Enter to add)"
+                          className="border-gray-300"
+                          onKeyPress={(e) => {
+                            if (e.key === 'Enter') {
+                              const value = e.currentTarget.value.trim();
+                              if (value && !uploadForm.collaboration.roles.includes(value)) {
+                                setUploadForm(prev => ({
+                                  ...prev, 
+                                  collaboration: {
+                                    ...prev.collaboration,
+                                    roles: [...prev.collaboration.roles, value]
+                                  }
+                                }));
+                                e.currentTarget.value = '';
+                              }
+                            }
+                          }}
+                        />
+                        <div className="flex flex-wrap gap-2">
+                          {uploadForm.collaboration.roles.map((role, index) => (
+                            <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                              {role}
+                              <Button 
+                                size="sm" 
+                                variant="ghost" 
+                                className="h-4 w-4 p-0 ml-1"
+                                onClick={() => {
+                                  setUploadForm(prev => ({
+                                    ...prev,
+                                    collaboration: {
+                                      ...prev.collaboration,
+                                      roles: prev.collaboration.roles.filter((_, i) => i !== index)
+                                    }
+                                  }));
+                                }}
+                              >
+                                ×
+                              </Button>
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Credits & Attribution</label>
+                      <Textarea
+                        value={uploadForm.collaboration.credits}
+                        onChange={(e) => setUploadForm(prev => ({
+                          ...prev, 
+                          collaboration: { ...prev.collaboration, credits: e.target.value }
+                        }))}
+                        placeholder="Additional credits, attributions, or acknowledgments..."
+                        rows={3}
+                        className="border-gray-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Review & Upload */}
+            {uploadProjectStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Review & Upload Project</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Project Information</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Title:</span>
+                          <span className="font-medium text-black">{uploadForm.title}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Category:</span>
+                          <span className="font-medium text-black capitalize">{uploadForm.category}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Type:</span>
+                          <span className="font-medium text-black capitalize">{uploadForm.projectType.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Visibility:</span>
+                          <span className="font-medium text-black capitalize">{uploadForm.visibility}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Files:</span>
+                          <span className="font-medium text-black">{uploadForm.files.length} files</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Technical Details</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Camera:</span>
+                          <span className="font-medium text-black">{uploadForm.metadata.camera || 'Not specified'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Software:</span>
+                          <span className="font-medium text-black">{uploadForm.metadata.software || 'Not specified'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Resolution:</span>
+                          <span className="font-medium text-black">{uploadForm.dimensions.resolution || 'Not specified'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Dimensions:</span>
+                          <span className="font-medium text-black">
+                            {uploadForm.dimensions.width && uploadForm.dimensions.height 
+                              ? `${uploadForm.dimensions.width} × ${uploadForm.dimensions.height}px`
+                              : 'Not specified'
+                            }
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Licensing & Rights</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">License:</span>
+                          <span className="font-medium text-black capitalize">{uploadForm.licensing.type.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Usage:</span>
+                          <span className="font-medium text-black capitalize">{uploadForm.licensing.usage.replace('-', ' ')}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Commercial:</span>
+                          <span className={`font-medium ${uploadForm.licensing.commercial ? 'text-green-600' : 'text-red-600'}`}>
+                            {uploadForm.licensing.commercial ? 'Available' : 'Not Available'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Collaboration</h4>
+                      <div className="space-y-2 text-sm">
+                        <div>
+                          <span className="text-gray-600">Team Members:</span>
+                          <div className="mt-1">
+                            {uploadForm.collaboration.teamMembers.length > 0 ? (
+                              <div className="text-xs text-gray-700">
+                                {uploadForm.collaboration.teamMembers.length} member(s) involved
+                              </div>
+                            ) : <span className="text-gray-400">Solo project</span>}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Roles:</span>
+                          <div className="mt-1">
+                            {uploadForm.collaboration.roles.length > 0 ? (
+                              <div className="text-xs text-gray-700">
+                                {uploadForm.collaboration.roles.length} role(s) defined
+                              </div>
+                            ) : <span className="text-gray-400">No specific roles</span>}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {uploadForm.description && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Project Description</h4>
+                    <p className="text-sm text-gray-700 leading-relaxed">{uploadForm.description}</p>
+                  </div>
+                )}
+
+                {uploadForm.tags.length > 0 && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Tags</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {uploadForm.tags.map((tag, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Upload Progress Simulation */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Upload Status</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Files ready for upload:</span>
+                      <span className="font-medium text-green-600">{uploadForm.files.length} files</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Total size:</span>
+                      <span className="font-medium text-black">
+                        {(uploadForm.files.reduce((acc, file) => acc + file.size, 0) / 1024 / 1024).toFixed(1)} MB
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-600">Estimated upload time:</span>
+                      <span className="font-medium text-black">~2-5 minutes</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {uploadProjectStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setUploadProjectStep(uploadProjectStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {uploadProjectStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to upload</div>
+                    <div className="text-xl font-bold text-black">{uploadForm.title || 'Untitled Project'}</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (uploadProjectStep < 4) {
+                      setUploadProjectStep(uploadProjectStep + 1);
+                    } else {
+                      // Upload the project
+                      toast({
+                        title: "Project Uploaded!",
+                        description: `${uploadForm.title} has been successfully uploaded to your portfolio.`,
+                      });
+                      setIsUploadProjectModalOpen(false);
+                      setUploadProjectStep(1);
+                      // Reset form
+                      setUploadForm({
+                        title: '',
+                        description: '',
+                        category: 'photography',
+                        files: [],
+                        projectType: 'portfolio',
+                        tags: [],
+                        visibility: 'public',
+                        thumbnailIndex: 0,
+                        metadata: {
+                          camera: '',
+                          lens: '',
+                          settings: '',
+                          location: '',
+                          date: '',
+                          client: '',
+                          software: '',
+                          techniques: []
+                        },
+                        dimensions: {
+                          width: 0,
+                          height: 0,
+                          resolution: ''
+                        },
+                        licensing: {
+                          type: 'all-rights-reserved',
+                          usage: 'portfolio',
+                          commercial: false
+                        },
+                        collaboration: {
+                          teamMembers: [],
+                          roles: [],
+                          credits: ''
+                        }
+                      });
+                    }
+                  }}
+                  disabled={uploadProjectStep === 1 && uploadForm.files.length === 0}
+                >
+                  {uploadProjectStep === 4 ? (
+                    <>
+                      <Upload className="h-4 w-4 mr-2" />
+                      Upload Project
                     </>
                   ) : (
                     'Next'
