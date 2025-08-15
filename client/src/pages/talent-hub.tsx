@@ -345,6 +345,8 @@ export default function TalentHub() {
   const [selectedTutorialForDetails, setSelectedTutorialForDetails] = useState<any>(null);
   const [isEditTutorialModalOpen, setIsEditTutorialModalOpen] = useState(false);
   const [selectedTutorialForEdit, setSelectedTutorialForEdit] = useState<any>(null);
+  const [isSharePortfolioModalOpen, setIsSharePortfolioModalOpen] = useState(false);
+  const [sharePortfolioStep, setSharePortfolioStep] = useState(1);
 
   const [conversations] = useState<Conversation[]>([
     {
@@ -1080,6 +1082,14 @@ export default function TalentHub() {
                       >
                         <Upload className="h-4 w-4 mr-2" />
                         Upload New Project
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => setIsSharePortfolioModalOpen(true)}
+                      >
+                        <Share2 className="h-4 w-4 mr-2" />
+                        Share Portfolio
                       </Button>
                     </div>
                   </div>
@@ -8117,6 +8127,660 @@ export default function TalentHub() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Share Portfolio Modal */}
+      <Dialog open={isSharePortfolioModalOpen} onOpenChange={setIsSharePortfolioModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Share2 className="h-6 w-6" />
+              Share Your Portfolio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  sharePortfolioStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${sharePortfolioStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Portfolio Selection
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${sharePortfolioStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  sharePortfolioStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${sharePortfolioStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Sharing Options
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${sharePortfolioStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  sharePortfolioStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${sharePortfolioStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Customization
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${sharePortfolioStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  sharePortfolioStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${sharePortfolioStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Generate & Share
+                </span>
+              </div>
+            </div>
+
+            {/* Portfolio Overview Banner */}
+            <div className="bg-gray-50 rounded-lg p-4 border-l-4 border-black">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black">Your Professional Portfolio</h4>
+                  <p className="text-sm text-gray-600">12 projects • 2.4K views • 4.8⭐ average rating</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">Active</Badge>
+                  <Badge variant="outline" className="border-gray-300 text-gray-600">Public</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 1: Portfolio Selection */}
+            {sharePortfolioStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Select Portfolio Content</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Portfolio Sections</h4>
+                    <div className="space-y-3">
+                      {[
+                        { name: "All Projects", count: 12, checked: true },
+                        { name: "Featured Projects", count: 5, checked: true },
+                        { name: "Photography", count: 8, checked: true },
+                        { name: "Fashion Design", count: 3, checked: false },
+                        { name: "Branding", count: 2, checked: true },
+                        { name: "Testimonials", count: 15, checked: true }
+                      ].map((section, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="checkbox"
+                              defaultChecked={section.checked}
+                              className="rounded border-gray-300"
+                            />
+                            <div>
+                              <div className="font-medium text-black">{section.name}</div>
+                              <div className="text-xs text-gray-600">{section.count} items</div>
+                            </div>
+                          </div>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            Include
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Portfolio Analytics</h4>
+                    <div className="space-y-3">
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm text-gray-600">Total Views</span>
+                          <span className="font-semibold text-black">2,437</span>
+                        </div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="text-sm text-gray-600">This Month</span>
+                          <span className="font-semibold text-green-600">+312 (+14%)</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-600">Avg. Rating</span>
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                            <span className="font-semibold text-black">4.8</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Popular Projects</h5>
+                        <div className="space-y-2">
+                          {[
+                            "Luxury Brand Campaign",
+                            "Sustainable Fashion Design",
+                            "Brand Identity Design"
+                          ].map((project, index) => (
+                            <div key={index} className="flex items-center justify-between text-sm">
+                              <span className="text-gray-700">{project}</span>
+                              <span className="text-gray-500">{450 - index * 50} views</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Portfolio Preview */}
+                <div>
+                  <h4 className="font-semibold text-black mb-3">Portfolio Preview</h4>
+                  <div className="border border-gray-200 rounded-lg p-4">
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
+                        <User className="h-8 w-8 text-gray-400" />
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-black">Sarah Chen</h5>
+                        <p className="text-sm text-gray-600">Fashion Photographer & Creative Director</p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Photography</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Fashion</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {[1, 2, 3, 4, 5, 6].map((i) => (
+                        <div key={i} className="aspect-square bg-gray-100 rounded flex items-center justify-center">
+                          <Camera className="h-6 w-6 text-gray-400" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Sharing Options */}
+            {sharePortfolioStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Sharing Options & Channels</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Sharing Channels</h4>
+                    <div className="space-y-3">
+                      {[
+                        { platform: "LinkedIn", icon: "💼", description: "Professional network sharing", enabled: true },
+                        { platform: "Instagram", icon: "📸", description: "Visual portfolio showcase", enabled: true },
+                        { platform: "Behance", icon: "🎨", description: "Creative portfolio platform", enabled: false },
+                        { platform: "Email", icon: "📧", description: "Direct email sharing", enabled: true },
+                        { platform: "WhatsApp", icon: "💬", description: "Quick messaging share", enabled: false },
+                        { platform: "Twitter/X", icon: "🐦", description: "Social media announcement", enabled: true }
+                      ].map((channel, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <div className="text-xl">{channel.icon}</div>
+                            <div>
+                              <div className="font-medium text-black">{channel.platform}</div>
+                              <div className="text-xs text-gray-600">{channel.description}</div>
+                            </div>
+                          </div>
+                          <input
+                            type="checkbox"
+                            defaultChecked={channel.enabled}
+                            className="rounded border-gray-300"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Access Settings</h4>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Portfolio Visibility</label>
+                        <Select defaultValue="public">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="public">Public - Anyone can view</SelectItem>
+                            <SelectItem value="unlisted">Unlisted - Only with link</SelectItem>
+                            <SelectItem value="private">Private - Invitation only</SelectItem>
+                            <SelectItem value="password">Password Protected</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Download Permissions</label>
+                        <Select defaultValue="view-only">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="view-only">View Only</SelectItem>
+                            <SelectItem value="download-low">Low-res Download</SelectItem>
+                            <SelectItem value="download-high">High-res Download</SelectItem>
+                            <SelectItem value="no-download">No Downloads</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Contact Preferences</label>
+                        <div className="space-y-2">
+                          {["Show contact information", "Allow direct messages", "Display booking calendar", "Enable collaboration requests"].map((option, index) => (
+                            <div key={index} className="flex items-center justify-between">
+                              <span className="text-sm text-gray-700">{option}</span>
+                              <input
+                                type="checkbox"
+                                defaultChecked={index < 2}
+                                className="rounded border-gray-300"
+                              />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Link Generation */}
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Portfolio Links</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-1">Public Portfolio URL</label>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          defaultValue="https://fashionsense.com/portfolio/sarah-chen"
+                          className="border-gray-300 bg-gray-50"
+                          readOnly
+                        />
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black">
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-1">Custom Short URL</label>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          placeholder="fashionsense.com/sarah"
+                          className="border-gray-300"
+                        />
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black">
+                          Generate
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Customization */}
+            {sharePortfolioStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Portfolio Customization</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Visual Customization</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Cover Image</label>
+                      <div className="aspect-video bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center">
+                        <div className="text-center">
+                          <Image className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                          <p className="text-sm text-gray-500">Upload cover image</p>
+                          <Button size="sm" variant="outline" className="mt-2 border-gray-300">
+                            Choose Image
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Color Theme</label>
+                      <div className="grid grid-cols-4 gap-2">
+                        {[
+                          { name: "Classic", color: "bg-black" },
+                          { name: "Minimal", color: "bg-gray-600" },
+                          { name: "Elegant", color: "bg-blue-600" },
+                          { name: "Creative", color: "bg-purple-600" }
+                        ].map((theme, index) => (
+                          <div key={index} className="text-center">
+                            <div className={`w-full h-12 ${theme.color} rounded border-2 border-gray-300 mb-1`}></div>
+                            <span className="text-xs text-gray-600">{theme.name}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Layout Style</label>
+                      <Select defaultValue="grid">
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="grid">Grid Layout</SelectItem>
+                          <SelectItem value="masonry">Masonry Layout</SelectItem>
+                          <SelectItem value="carousel">Carousel View</SelectItem>
+                          <SelectItem value="list">List View</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Content Customization</h4>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Portfolio Title</label>
+                      <Input
+                        defaultValue="Creative Fashion Portfolio"
+                        className="border-gray-300"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Bio/Description</label>
+                      <Textarea
+                        defaultValue="Passionate fashion photographer and creative director with 8+ years of experience. Specializing in luxury brand campaigns, editorial shoots, and sustainable fashion storytelling."
+                        rows={4}
+                        className="border-gray-300"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Contact Information</label>
+                      <div className="space-y-2">
+                        <Input
+                          placeholder="Email address"
+                          defaultValue="sarah@fashionphotography.com"
+                          className="border-gray-300"
+                        />
+                        <Input
+                          placeholder="Phone number"
+                          defaultValue="+1 (555) 123-4567"
+                          className="border-gray-300"
+                        />
+                        <Input
+                          placeholder="Website URL"
+                          defaultValue="www.sarahchenphotography.com"
+                          className="border-gray-300"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Social Media Links</label>
+                      <div className="space-y-2">
+                        <Input
+                          placeholder="Instagram (@username)"
+                          defaultValue="@sarahchen_photo"
+                          className="border-gray-300"
+                        />
+                        <Input
+                          placeholder="LinkedIn profile"
+                          defaultValue="linkedin.com/in/sarahchen"
+                          className="border-gray-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Advanced Options */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Advanced Options</h4>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Enable portfolio analytics</span>
+                        <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Allow comments and feedback</span>
+                        <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Show view count</span>
+                        <input type="checkbox" defaultChecked={false} className="rounded border-gray-300" />
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Enable SEO optimization</span>
+                        <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Mobile responsive layout</span>
+                        <input type="checkbox" defaultChecked className="rounded border-gray-300" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Password protection</span>
+                        <input type="checkbox" defaultChecked={false} className="rounded border-gray-300" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Generate & Share */}
+            {sharePortfolioStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Generate & Share Portfolio</h3>
+                
+                {/* Final Preview */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Portfolio Preview</h4>
+                    <div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                      <div className="aspect-video bg-white rounded border-2 border-dashed border-gray-300 flex items-center justify-center mb-4">
+                        <div className="text-center">
+                          <Monitor className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                          <span className="text-sm text-gray-500">Portfolio Preview</span>
+                        </div>
+                      </div>
+                      <div className="text-center mb-3">
+                        <h5 className="font-semibold text-black">Creative Fashion Portfolio</h5>
+                        <p className="text-sm text-gray-600">Sarah Chen • Fashion Photographer</p>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {[1, 2, 3, 4, 5, 6].map((i) => (
+                          <div key={i} className="aspect-square bg-gray-200 rounded">
+                            <Camera className="h-full w-full p-2 text-gray-400" />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Sharing Summary</h4>
+                    <div className="space-y-4">
+                      <div className="bg-white border border-gray-200 rounded-lg p-4">
+                        <h5 className="font-medium text-black mb-2">Selected Content</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>• 10 featured projects</div>
+                          <div>• 15 client testimonials</div>
+                          <div>• Professional bio & contact info</div>
+                          <div>• Photography & branding portfolios</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-white border border-gray-200 rounded-lg p-4">
+                        <h5 className="font-medium text-black mb-2">Sharing Channels</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {["LinkedIn", "Instagram", "Email", "Twitter/X"].map((platform, index) => (
+                            <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                              {platform}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="bg-white border border-gray-200 rounded-lg p-4">
+                        <h5 className="font-medium text-black mb-2">Access Settings</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>• Public visibility</div>
+                          <div>• Contact information shown</div>
+                          <div>• Analytics enabled</div>
+                          <div>• Mobile responsive</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Generated Links */}
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-green-800 mb-3">🎉 Portfolio Ready to Share!</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block text-sm font-medium text-green-800 mb-1">Your Portfolio URL</label>
+                      <div className="flex items-center gap-2">
+                        <Input
+                          value="https://fashionsense.com/portfolio/sarah-chen"
+                          className="border-green-300 bg-white"
+                          readOnly
+                        />
+                        <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                          <Copy className="h-4 w-4 mr-1" />
+                          Copy
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-green-800 mb-1">QR Code for Easy Sharing</label>
+                      <div className="w-24 h-24 bg-white border-2 border-green-300 rounded flex items-center justify-center">
+                        <QrCode className="h-12 w-12 text-green-600" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sharing Actions */}
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Quick Share</h4>
+                    <div className="space-y-2">
+                      {[
+                        { platform: "LinkedIn", action: "Post to LinkedIn", color: "bg-blue-600" },
+                        { platform: "Instagram", action: "Share to Story", color: "bg-pink-600" },
+                        { platform: "Email", action: "Send via Email", color: "bg-gray-600" },
+                        { platform: "WhatsApp", action: "Share on WhatsApp", color: "bg-green-600" }
+                      ].map((share, index) => (
+                        <Button key={index} className={`w-full ${share.color} text-white hover:opacity-90`}>
+                          <Share2 className="h-4 w-4 mr-2" />
+                          {share.action}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Portfolio Analytics</h4>
+                    <div className="bg-white border border-gray-200 rounded-lg p-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-600">Expected reach</span>
+                          <span className="font-medium text-black">1,200+ people</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-600">Portfolio score</span>
+                          <span className="font-medium text-green-600">8.7/10</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-600">SEO rating</span>
+                          <span className="font-medium text-blue-600">Excellent</span>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-2">
+                          💡 Tip: Share during peak hours (9-11 AM) for better engagement
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Success Tracking */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-blue-800 mb-2">📊 Track Your Success</h4>
+                  <p className="text-sm text-blue-700 mb-3">
+                    We'll track how your portfolio performs and send you weekly insights via email.
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <input type="checkbox" defaultChecked className="rounded border-blue-300" />
+                    <span className="text-sm text-blue-700">Send me weekly portfolio analytics</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {sharePortfolioStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setSharePortfolioStep(sharePortfolioStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {sharePortfolioStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to share</div>
+                    <div className="text-xl font-bold text-black">Your Professional Portfolio</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (sharePortfolioStep < 4) {
+                      setSharePortfolioStep(sharePortfolioStep + 1);
+                    } else {
+                      // Share the portfolio
+                      toast({
+                        title: "Portfolio Shared Successfully!",
+                        description: "Your portfolio has been shared across selected platforms and is now live.",
+                      });
+                      setIsSharePortfolioModalOpen(false);
+                      setSharePortfolioStep(1);
+                    }
+                  }}
+                >
+                  {sharePortfolioStep === 4 ? (
+                    <>
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Portfolio
+                    </>
+                  ) : (
+                    'Next'
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
