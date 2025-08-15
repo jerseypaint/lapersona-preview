@@ -86,6 +86,9 @@ export default function SocialFeed() {
   const [liveStreamDetailsOpen, setLiveStreamDetailsOpen] = useState(false);
   const [selectedLiveStream, setSelectedLiveStream] = useState<any>(null);
   const [liveStreamDetailsStep, setLiveStreamDetailsStep] = useState(1);
+  const [shopLookDetailsOpen, setShopLookDetailsOpen] = useState(false);
+  const [selectedOutfit, setSelectedOutfit] = useState<any>(null);
+  const [shopLookDetailsStep, setShopLookDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -482,6 +485,12 @@ export default function SocialFeed() {
     setLiveStreamDetailsStep(1);
   };
 
+  const handleShopLookDetails = (outfit: any) => {
+    setSelectedOutfit(outfit);
+    setShopLookDetailsOpen(true);
+    setShopLookDetailsStep(1);
+  };
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50">
@@ -729,7 +738,12 @@ export default function SocialFeed() {
                                 </div>
                               </div>
                               <div className="flex space-x-2">
-                                <Button size="sm" variant="secondary" className="text-black">
+                                <Button 
+                                  size="sm" 
+                                  variant="secondary" 
+                                  className="text-black"
+                                  onClick={() => handleShopLookDetails(post.outfit)}
+                                >
                                   <ShoppingBag className="h-3 w-3 mr-1" />
                                   Shop Look
                                 </Button>
@@ -2048,6 +2062,722 @@ export default function SocialFeed() {
                       >
                         <Eye className="w-4 h-4 mr-2" />
                         Complete Review
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Shop Look Details Modal */}
+          {shopLookDetailsOpen && selectedOutfit && (
+            <Dialog open={shopLookDetailsOpen} onOpenChange={setShopLookDetailsOpen}>
+              <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                    <ShoppingBag className="h-8 w-8 text-purple-600" />
+                    Fashion Shopping Intelligence Hub
+                  </DialogTitle>
+                  <div className="text-gray-600 text-lg">
+                    Comprehensive shopping platform featuring advanced outfit analysis, smart purchasing insights, 
+                    AI-powered style coordination, and intelligent price optimization for seamless fashion discovery 
+                    and sophisticated wardrobe investment planning with real-time trend analysis.
+                  </div>
+                </DialogHeader>
+
+                {/* Step Navigation */}
+                <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                  <div className="flex items-center space-x-4">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      shopLookDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      1
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      shopLookDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      2
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      shopLookDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      3
+                    </div>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      shopLookDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                    }`}>
+                      4
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-black font-semibold">
+                      {shopLookDetailsStep === 1 && "Outfit Analysis"}
+                      {shopLookDetailsStep === 2 && "Smart Shopping"}
+                      {shopLookDetailsStep === 3 && "Style Coordination"}
+                      {shopLookDetailsStep === 4 && "Purchase Optimization"}
+                    </div>
+                    <div className="text-gray-600 text-sm">Step {shopLookDetailsStep} of 4</div>
+                  </div>
+                </div>
+
+                {/* Step 1: Outfit Analysis */}
+                {shopLookDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Comprehensive Outfit Analysis</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced fashion intelligence featuring detailed outfit breakdown, sustainability scoring, 
+                        trend analysis, and AI-powered style assessment for informed fashion decisions and 
+                        sophisticated wardrobe curation with professional styling insights and cost optimization.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <ShoppingBag className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">{selectedOutfit.items?.length || 5}</h4>
+                          <p className="text-gray-600 text-sm">Total Pieces</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Coins className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">{selectedOutfit.totalValue || '$1,247'}</h4>
+                          <p className="text-gray-600 text-sm">Total Value</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <Trophy className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">{selectedOutfit.sustainabilityScore || 85}/100</h4>
+                          <p className="text-gray-600 text-sm">Sustainability Score</p>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-white border-gray-300">
+                        <CardContent className="p-6 text-center">
+                          <TrendingUp className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                          <h4 className="font-bold text-black text-lg mb-2">94%</h4>
+                          <p className="text-gray-600 text-sm">Trend Relevance</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Award className="h-6 w-6 text-blue-600" />
+                            Outfit Breakdown
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Designer Blazer</h5>
+                                <p className="text-gray-600 text-xs">Premium wool blend</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-blue-600 font-bold text-sm">$485</div>
+                                <Badge className="bg-blue-100 border border-blue-600 text-blue-700 text-xs">Available</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Silk Blouse</h5>
+                                <p className="text-gray-600 text-xs">Sustainable silk</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-green-600 font-bold text-sm">$198</div>
+                                <Badge className="bg-green-100 border border-green-600 text-green-700 text-xs">Eco-Friendly</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Tailored Trousers</h5>
+                                <p className="text-gray-600 text-xs">Italian wool</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-purple-600 font-bold text-sm">$340</div>
+                                <Badge className="bg-purple-100 border border-purple-600 text-purple-700 text-xs">Luxury</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Sparkles className="h-6 w-6 text-yellow-600" />
+                            Style Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Style Category</h5>
+                                <p className="text-gray-600 text-xs">Fashion classification</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-yellow-600 font-bold text-sm">Business Chic</div>
+                                <Badge className="bg-yellow-100 border border-yellow-600 text-yellow-700 text-xs">Professional</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Versatility Score</h5>
+                                <p className="text-gray-600 text-xs">Styling flexibility</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-orange-600 font-bold text-sm">92/100</div>
+                                <Badge className="bg-orange-100 border border-orange-600 text-orange-700 text-xs">Versatile</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Season Fit</h5>
+                                <p className="text-gray-600 text-xs">Seasonal appropriateness</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-teal-600 font-bold text-sm">All-Season</div>
+                                <Badge className="bg-teal-100 border border-teal-600 text-teal-700 text-xs">Timeless</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <Eye className="w-5 h-5 mr-2" />
+                        AI Style Insights
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Styling Strengths:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Perfect color harmony and coordination</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Professional sophistication with modern edge</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="w-4 h-4 text-green-600" />
+                              <span className="text-gray-600 text-sm">Sustainable and ethical fashion choices</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Enhancement Opportunities:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Lightbulb className="w-4 h-4 text-orange-600" />
+                              <span className="text-gray-600 text-sm">Consider statement jewelry for evening wear</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Lightbulb className="w-4 h-4 text-orange-600" />
+                              <span className="text-gray-600 text-sm">Add textural contrast with accessories</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Lightbulb className="w-4 h-4 text-orange-600" />
+                              <span className="text-gray-600 text-sm">Experiment with bold footwear options</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end">
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setShopLookDetailsStep(2)}
+                      >
+                        Smart Shopping
+                        <ShoppingBag className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Smart Shopping */}
+                {shopLookDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Intelligent Shopping Experience</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced shopping intelligence featuring real-time price tracking, exclusive discount discovery, 
+                        size availability monitoring, and AI-powered purchase timing recommendations for optimal 
+                        shopping decisions and maximum value optimization across premium fashion retailers.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <TrendingUp className="h-6 w-6 text-green-600" />
+                            Price Intelligence
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Real-time price monitoring across multiple retailers with historical trend analysis, 
+                            discount alerts, and optimal purchase timing recommendations.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-green-100 text-green-700 text-xs">Best Price</Badge>
+                                <span className="text-black font-semibold text-sm">Save $127</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Current offer at Nordstrom with additional 15% off for new customers.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-green-600 text-white text-xs">Shop Now</Button>
+                                <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Price Alert</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Price Prediction</Badge>
+                                <span className="text-black font-semibold text-sm">-20% Expected</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                AI predicts 20% price drop in the next 2-3 weeks based on seasonal trends.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-blue-600 text-white text-xs">Set Reminder</Button>
+                                <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">View Trend</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Globe className="h-6 w-6 text-purple-600" />
+                            Multi-Retailer Availability
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Comprehensive availability tracking across premium retailers with size monitoring, 
+                            shipping options, and exclusive member benefits comparison.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">Nordstrom</Badge>
+                                <span className="text-black font-semibold text-sm">In Stock</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Full size range available with free 2-day shipping and easy returns.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-purple-600 text-white text-xs">View Item</Button>
+                                <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Size Guide</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-orange-100 text-orange-700 text-xs">Net-a-Porter</Badge>
+                                <span className="text-black font-semibold text-sm">Limited Stock</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Selected sizes only with expedited delivery and complimentary styling.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-orange-600 text-white text-xs">Check Sizes</Button>
+                                <Button size="sm" variant="outline" className="border-orange-300 text-orange-700 text-xs">Styling Service</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+                      <h4 className="font-bold text-yellow-800 mb-3 flex items-center">
+                        <Coins className="w-5 h-5 mr-2" />
+                        Smart Purchase Recommendations
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Gift className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Bundle Savings</h5>
+                          <p className="text-yellow-700 text-sm">Save 12% when buying complete outfit</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">View Bundle</Button>
+                        </div>
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Trophy className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Member Benefits</h5>
+                          <p className="text-yellow-700 text-sm">Exclusive access to early sales and previews</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">Join Program</Button>
+                        </div>
+                        <div className="text-center p-4 bg-white rounded-lg border border-yellow-300">
+                          <Clock className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                          <h5 className="font-semibold text-yellow-800 mb-1">Timing Optimizer</h5>
+                          <p className="text-yellow-700 text-sm">Best time to buy based on price history</p>
+                          <Button size="sm" className="bg-yellow-600 text-white mt-2">Get Timing</Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShopLookDetailsStep(1)}>
+                        <ShoppingBag className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setShopLookDetailsStep(3)}
+                      >
+                        Style Coordination
+                        <Sparkles className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Style Coordination */}
+                {shopLookDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">AI Style Coordination Intelligence</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced styling intelligence featuring personalized coordination suggestions, seasonal adaptation recommendations, 
+                        occasion-specific styling variations, and AI-powered wardrobe integration for comprehensive style optimization 
+                        and sophisticated fashion coordination with professional styling insights.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Wand2 className="h-6 w-6 text-purple-600" />
+                            Style Variations
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Intelligent styling variations for different occasions, seasons, and personal preferences 
+                            with AI-powered coordination recommendations.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Office Professional</h5>
+                                <p className="text-gray-600 text-xs">Business meeting ready</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-purple-600 font-bold text-sm">97% Match</div>
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">Perfect</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Evening Elegant</h5>
+                                <p className="text-gray-600 text-xs">Dinner or event styling</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-blue-600 font-bold text-sm">94% Match</div>
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Excellent</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Weekend Chic</h5>
+                                <p className="text-gray-600 text-xs">Casual sophistication</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-green-600 font-bold text-sm">89% Match</div>
+                                <Badge className="bg-green-100 text-green-700 text-xs">Great</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Palette className="h-6 w-6 text-orange-600" />
+                            Accessory Coordination
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Comprehensive accessory recommendations with color harmony analysis, 
+                            style compatibility scoring, and seasonal appropriateness assessment.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Statement Jewelry</h5>
+                                <p className="text-gray-600 text-xs">Gold tone recommendations</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-orange-600 font-bold text-sm">96% Harmony</div>
+                                <Badge className="bg-orange-100 text-orange-700 text-xs">Recommended</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Designer Handbag</h5>
+                                <p className="text-gray-600 text-xs">Structured leather options</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-teal-600 font-bold text-sm">92% Compatibility</div>
+                                <Badge className="bg-teal-100 text-teal-700 text-xs">Perfect Fit</Badge>
+                              </div>
+                            </div>
+                            
+                            <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">Premium Footwear</h5>
+                                <p className="text-gray-600 text-xs">Classic pump styles</p>
+                              </div>
+                              <div className="text-right">
+                                <div className="text-indigo-600 font-bold text-sm">98% Style Match</div>
+                                <Badge className="bg-indigo-100 text-indigo-700 text-xs">Ideal</Badge>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                      <h4 className="font-bold text-black mb-3 flex items-center">
+                        <Target className="w-5 h-5 mr-2" />
+                        Wardrobe Integration Analysis
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Existing Wardrobe Synergy:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Heart className="w-4 h-4 text-red-600" />
+                              <span className="text-gray-600 text-sm">Pairs perfectly with 12 existing pieces</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Heart className="w-4 h-4 text-red-600" />
+                              <span className="text-gray-600 text-sm">Fills gap in professional wardrobe</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Heart className="w-4 h-4 text-red-600" />
+                              <span className="text-gray-600 text-sm">Increases outfit combinations by 40%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-semibold text-black mb-3">Styling Recommendations:</h5>
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-purple-600" />
+                              <span className="text-gray-600 text-sm">Layer with existing cashmere pieces</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-purple-600" />
+                              <span className="text-gray-600 text-sm">Mix textures for visual interest</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Sparkles className="w-4 h-4 text-purple-600" />
+                              <span className="text-gray-600 text-sm">Consider monochromatic styling</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShopLookDetailsStep(2)}>
+                        <ShoppingBag className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white"
+                        onClick={() => setShopLookDetailsStep(4)}
+                      >
+                        Purchase Optimization
+                        <Coins className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Purchase Optimization */}
+                {shopLookDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-2xl font-bold text-black mb-4">Smart Purchase Optimization</h3>
+                      <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                        Advanced purchase intelligence featuring cost-per-wear analysis, investment value assessment, 
+                        financing options evaluation, and comprehensive return policy comparison for optimal fashion 
+                        investment decisions with professional guidance and long-term wardrobe planning strategies.
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <TrendingUp className="h-6 w-6 text-green-600" />
+                            Investment Analysis
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Comprehensive investment analysis with cost-per-wear calculations, quality assessment, 
+                            and long-term value projections for informed fashion investments.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-green-100 text-green-700 text-xs">Cost-Per-Wear</Badge>
+                                <span className="text-black font-semibold text-sm">$8.42</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Based on projected 148 wears over 3 years with professional versatility.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-green-600 text-white text-xs">View Breakdown</Button>
+                                <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Usage Tips</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-blue-100 text-blue-700 text-xs">Quality Score</Badge>
+                                <span className="text-black font-semibold text-sm">9.6/10</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Premium materials and construction ensure longevity and maintained appearance.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-blue-600 text-white text-xs">Material Details</Button>
+                                <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Care Guide</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="bg-white border-gray-300">
+                        <CardHeader>
+                          <CardTitle className="text-black flex items-center gap-2">
+                            <Shield className="h-6 w-6 text-purple-600" />
+                            Purchase Protection
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <p className="text-gray-600">
+                            Comprehensive purchase protection with return policies, warranty information, 
+                            and customer service ratings across different retailers.
+                          </p>
+                          <div className="space-y-3">
+                            <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-purple-100 text-purple-700 text-xs">Return Policy</Badge>
+                                <span className="text-black font-semibold text-sm">365 Days</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Extended return window with free shipping and easy online processing.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-purple-600 text-white text-xs">Policy Details</Button>
+                                <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Start Return</Button>
+                              </div>
+                            </div>
+                            
+                            <div className="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Badge className="bg-orange-100 text-orange-700 text-xs">Warranty</Badge>
+                                <span className="text-black font-semibold text-sm">3 Years</span>
+                              </div>
+                              <p className="text-gray-600 text-sm">
+                                Comprehensive coverage for manufacturing defects and quality issues.
+                              </p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" className="bg-orange-600 text-white text-xs">Warranty Info</Button>
+                                <Button size="sm" variant="outline" className="border-orange-300 text-orange-700 text-xs">Register Item</Button>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="bg-black text-white rounded-lg p-6">
+                      <h4 className="font-bold text-white mb-3 flex items-center">
+                        <ShoppingBag className="w-5 h-5 mr-2 text-purple-400" />
+                        Ready to Complete Your Purchase?
+                      </h4>
+                      <p className="text-gray-300 mb-4">
+                        Complete outfit analysis shows excellent investment potential with {selectedOutfit.sustainabilityScore || 85}/100 sustainability score, 
+                        $8.42 cost-per-wear, and 97% style compatibility. This professional ensemble offers exceptional value 
+                        and wardrobe versatility for sophisticated fashion investment.
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4">
+                          <Badge className="bg-purple-600 text-white">Premium Quality</Badge>
+                          <Badge className="bg-green-600 text-white">Sustainable Choice</Badge>
+                          <Badge className="bg-blue-600 text-white">Best Price Available</Badge>
+                        </div>
+                        <Button 
+                          className="bg-white text-black hover:bg-gray-100"
+                          onClick={() => {
+                            setShopLookDetailsOpen(false);
+                            toast({
+                              title: "Redirecting to Purchase",
+                              description: "Opening retailer page with optimized pricing and your size preferences.",
+                            });
+                          }}
+                        >
+                          <ShoppingBag className="w-4 h-4 mr-2" />
+                          Shop Complete Look
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShopLookDetailsStep(3)}>
+                        <Sparkles className="w-4 h-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => {
+                          setShopLookDetailsOpen(false);
+                          toast({
+                            title: "Shopping Analysis Complete",
+                            description: `Comprehensive shopping intelligence analysis completed for ${selectedOutfit.totalValue || '$1,247'} outfit with optimization recommendations.`,
+                          });
+                        }}
+                      >
+                        <CheckCircle className="w-4 h-4 mr-2" />
+                        Complete Analysis
                       </Button>
                     </div>
                   </div>
