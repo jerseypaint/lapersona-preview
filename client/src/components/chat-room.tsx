@@ -132,6 +132,8 @@ export function ChatRoom() {
   const [searchQuery, setSearchQuery] = useState('');
   const [isVoiceChatDetailsModalOpen, setIsVoiceChatDetailsModalOpen] = useState(false);
   const [voiceChatDetailsStep, setVoiceChatDetailsStep] = useState(1);
+  const [isVideoCallDetailsModalOpen, setIsVideoCallDetailsModalOpen] = useState(false);
+  const [videoCallDetailsStep, setVideoCallDetailsStep] = useState(1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -223,6 +225,97 @@ export function ChatRoom() {
       analytics: "Detailed voice chat analytics and engagement metrics",
       integration: "Seamless integration with fashion shows and live events",
       accessibility: "Full accessibility support with hearing assistance features"
+    }
+  });
+
+  // Comprehensive Video Call Details Data
+  const [videoCallDetailsData] = useState({
+    videoCallOverview: {
+      activeUsers: 23,
+      totalRooms: 8,
+      videoQuality: "4K Ultra HD",
+      frameRate: "60fps",
+      uptime: "99.9%",
+      dailyMinutes: "18,742",
+      peakConcurrent: 89,
+      screenSharing: "Available"
+    },
+    videoCallFeatures: [
+      {
+        id: "hd-streaming",
+        name: "4K Ultra HD Video Streaming",
+        category: "Advanced Video Processing",
+        description: "Professional-grade 4K Ultra HD video streaming with advanced compression and real-time optimization for fashion discussions",
+        technicalSpecs: {
+          resolution: "3840×2160",
+          frameRate: "60fps",
+          bitRate: "15Mbps",
+          encoding: "H.265/HEVC"
+        },
+        features: [
+          "Real-time 4K video streaming with crystal-clear fashion detail visibility",
+          "Advanced background blur and virtual backgrounds for professional appearance",
+          "Smart auto-framing that follows speaker movement during fashion presentations",
+          "Professional lighting adjustment and color correction for optimal video quality"
+        ],
+        analytics: {
+          qualityScore: 96,
+          userSatisfaction: 94,
+          adoptionRate: 91,
+          performanceRating: 95
+        }
+      },
+      {
+        id: "ar-fashion-overlay",
+        name: "AR Fashion Overlay System",
+        category: "Augmented Reality Integration",
+        description: "Revolutionary AR technology that overlays fashion information, styling tips, and product details directly onto video calls",
+        technicalSpecs: {
+          trackingAccuracy: "99.2%",
+          renderingLatency: "16ms",
+          supportedDevices: "iOS/Android",
+          arFramework: "ARCore/ARKit"
+        },
+        features: [
+          "Real-time outfit analysis and styling suggestions during video calls",
+          "Virtual try-on capabilities allowing users to preview fashion items",
+          "Product information overlay when discussing specific fashion pieces",
+          "Interactive fashion mood boards and style sharing in video conversations"
+        ],
+        analytics: {
+          qualityScore: 93,
+          userSatisfaction: 89,
+          adoptionRate: 76,
+          performanceRating: 91
+        }
+      }
+    ],
+    technicalInfrastructure: {
+      videoProcessing: {
+        codecs: "H.265, H.264, VP9 support for maximum compatibility and quality",
+        compression: "Advanced AI-powered compression reducing bandwidth by 50%",
+        optimization: "Real-time quality adaptation based on network conditions",
+        rendering: "Hardware-accelerated video processing with GPU optimization"
+      },
+      networkInfrastructure: {
+        globalCDN: "200+ edge servers worldwide for optimal video delivery",
+        bandwidth: "Adaptive bitrate streaming from 500kbps to 50Mbps",
+        latency: "Ultra-low latency under 150ms globally",
+        reliability: "99.9% uptime with automatic failover systems"
+      },
+      securityFeatures: {
+        encryption: "End-to-end AES-256 encryption for all video communications",
+        privacy: "No video recording or storage without explicit consent",
+        authentication: "Verified user system with multi-factor authentication",
+        moderation: "AI-powered content moderation for community safety"
+      }
+    },
+    professionalFeatures: {
+      screenSharing: "High-resolution screen sharing for fashion presentations and portfolio reviews",
+      recording: "Professional video recording with cloud storage and export options",
+      multiCamera: "Multi-camera support for comprehensive fashion showcase presentations",
+      integration: "Seamless integration with fashion shows, virtual runways, and styling sessions",
+      accessibility: "Full accessibility features including closed captions and sign language support"
     }
   });
 
@@ -353,15 +446,29 @@ export function ChatRoom() {
               Details
             </Button>
           </div>
-          <Button
-            variant="ghost"
-            size="lg"
-            onClick={() => setIsVideoConnected(!isVideoConnected)}
-            className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700 border border-green-600" : "border border-white/20 text-white hover:bg-gray-800 hover:text-white"}
-          >
-            {isVideoConnected ? <Video className="h-5 w-5 mr-2" /> : <VideoOff className="h-5 w-5 mr-2" />}
-            Video Call
-          </Button>
+          <div className="flex items-center space-x-2">
+            <Button
+              variant="ghost"
+              size="lg"
+              onClick={() => setIsVideoConnected(!isVideoConnected)}
+              className={isVideoConnected ? "bg-green-600 text-white hover:bg-green-700 border border-green-600" : "border border-white/20 text-white hover:bg-gray-800 hover:text-white"}
+            >
+              {isVideoConnected ? <Video className="h-5 w-5 mr-2" /> : <VideoOff className="h-5 w-5 mr-2" />}
+              Video Call
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setIsVideoCallDetailsModalOpen(true);
+                setVideoCallDetailsStep(1);
+              }}
+              className="border border-white/20 text-white hover:bg-gray-800 hover:text-white"
+            >
+              <Eye className="h-4 w-4 mr-1" />
+              Details
+            </Button>
+          </div>
           <Button
             variant="ghost"
             size="lg"
@@ -1110,6 +1217,490 @@ export function ChatRoom() {
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setIsVoiceChatDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Video Call Details Modal */}
+      <Dialog open={isVideoCallDetailsModalOpen} onOpenChange={setIsVideoCallDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Video className="w-6 h-6 mr-3 text-black" />
+              Video Call Technology Details
+              <Badge className="ml-3 bg-black text-white">{videoCallDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    videoCallDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {videoCallDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${videoCallDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {videoCallDetailsStep}: {
+                videoCallDetailsStep === 1 ? 'Video Technology' :
+                videoCallDetailsStep === 2 ? 'AR Features' :
+                videoCallDetailsStep === 3 ? 'Infrastructure' : 'Professional Tools'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Video Technology Overview */}
+          {videoCallDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Video className="w-5 h-5 mr-2" />
+                  4K Ultra HD Video Technology
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <div className="flex items-center">
+                          <Users className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{videoCallDetailsData.videoCallOverview.activeUsers}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Currently in video calls</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Video Quality</span>
+                        <span className="font-bold text-blue-600">{videoCallDetailsData.videoCallOverview.videoQuality}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Professional fashion showcase quality</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Frame Rate</span>
+                        <span className="font-bold text-green-600">{videoCallDetailsData.videoCallOverview.frameRate}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Smooth motion capture</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Minutes</span>
+                        <span className="font-bold text-purple-600">{videoCallDetailsData.videoCallOverview.dailyMinutes}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Video call usage today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Uptime</span>
+                        <span className="font-bold text-green-600">{videoCallDetailsData.videoCallOverview.uptime}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Service reliability</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Peak Concurrent</span>
+                        <span className="font-bold text-orange-600">{videoCallDetailsData.videoCallOverview.peakConcurrent}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Maximum users today</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                    {videoCallDetailsData.videoCallFeatures[0].name}
+                  </h4>
+                  <p className="text-gray-700 mb-3">{videoCallDetailsData.videoCallFeatures[0].description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Resolution</div>
+                      <div className="font-bold text-blue-600">{videoCallDetailsData.videoCallFeatures[0].technicalSpecs.resolution}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Frame Rate</div>
+                      <div className="font-bold text-green-600">{videoCallDetailsData.videoCallFeatures[0].technicalSpecs.frameRate}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {videoCallDetailsData.videoCallFeatures[0].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsVideoCallDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setVideoCallDetailsStep(2)}
+                >
+                  Next: AR Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AR Features */}
+          {videoCallDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Sparkles className="w-5 h-5 mr-2" />
+                  AR Fashion Overlay System
+                </h3>
+                
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Target className="w-4 h-4 mr-2 text-green-500" />
+                    {videoCallDetailsData.videoCallFeatures[1].name}
+                  </h4>
+                  <p className="text-gray-700 mb-4">{videoCallDetailsData.videoCallFeatures[1].description}</p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Tracking Accuracy</div>
+                      <div className="font-bold text-green-600">{videoCallDetailsData.videoCallFeatures[1].technicalSpecs.trackingAccuracy}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Render Latency</div>
+                      <div className="font-bold text-blue-600">{videoCallDetailsData.videoCallFeatures[1].technicalSpecs.renderingLatency}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Device Support</div>
+                      <div className="font-bold text-purple-600">{videoCallDetailsData.videoCallFeatures[1].technicalSpecs.supportedDevices}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">AR Framework</div>
+                      <div className="font-bold text-orange-600">{videoCallDetailsData.videoCallFeatures[1].technicalSpecs.arFramework}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {videoCallDetailsData.videoCallFeatures[1].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Video className="w-4 h-4 mr-2 text-blue-500" />
+                      4K HD Streaming Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Quality Score</span>
+                        <span className="font-bold text-green-600">{videoCallDetailsData.videoCallFeatures[0].analytics.qualityScore}%</span>
+                      </div>
+                      <Progress value={videoCallDetailsData.videoCallFeatures[0].analytics.qualityScore} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-blue-600">{videoCallDetailsData.videoCallFeatures[0].analytics.userSatisfaction}%</span>
+                      </div>
+                      <Progress value={videoCallDetailsData.videoCallFeatures[0].analytics.userSatisfaction} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                      AR Fashion Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Adoption Rate</span>
+                        <span className="font-bold text-purple-600">{videoCallDetailsData.videoCallFeatures[1].analytics.adoptionRate}%</span>
+                      </div>
+                      <Progress value={videoCallDetailsData.videoCallFeatures[1].analytics.adoptionRate} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Performance</span>
+                        <span className="font-bold text-green-600">{videoCallDetailsData.videoCallFeatures[1].analytics.performanceRating}%</span>
+                      </div>
+                      <Progress value={videoCallDetailsData.videoCallFeatures[1].analytics.performanceRating} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setVideoCallDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setVideoCallDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {videoCallDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  Video Infrastructure & Security
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Video className="w-4 h-4 mr-2 text-blue-500" />
+                      Video Processing Engine
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.videoProcessing.codecs}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.videoProcessing.compression}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.videoProcessing.optimization}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.videoProcessing.rendering}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Globe className="w-4 h-4 mr-2 text-purple-500" />
+                      Global Network Infrastructure
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.networkInfrastructure.globalCDN}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.networkInfrastructure.bandwidth}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.networkInfrastructure.latency}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.networkInfrastructure.reliability}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <AlertCircle className="w-4 h-4 mr-2 text-green-500" />
+                      Security & Privacy Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.securityFeatures.encryption}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.securityFeatures.privacy}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.securityFeatures.authentication}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{videoCallDetailsData.technicalInfrastructure.securityFeatures.moderation}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setVideoCallDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setVideoCallDetailsStep(4)}
+                >
+                  Next: Professional Tools
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {videoCallDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Award className="w-5 h-5 mr-2" />
+                  Professional Video Call Tools
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Advanced Professional Features
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Video className="w-4 h-4 mr-2 text-blue-500" />
+                          Screen Sharing
+                        </h5>
+                        <p className="text-sm text-gray-700">{videoCallDetailsData.professionalFeatures.screenSharing}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-red-500" />
+                          Video Recording
+                        </h5>
+                        <p className="text-sm text-gray-700">{videoCallDetailsData.professionalFeatures.recording}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Eye className="w-4 h-4 mr-2 text-purple-500" />
+                          Multi-Camera Support
+                        </h5>
+                        <p className="text-sm text-gray-700">{videoCallDetailsData.professionalFeatures.multiCamera}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Zap className="w-4 h-4 mr-2 text-green-500" />
+                          Fashion Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{videoCallDetailsData.professionalFeatures.integration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Heart className="w-4 h-4 mr-2 text-pink-500" />
+                          Accessibility
+                        </h5>
+                        <p className="text-sm text-gray-700">{videoCallDetailsData.professionalFeatures.accessibility}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-yellow-500" />
+                          Premium Support
+                        </h5>
+                        <p className="text-sm text-gray-700">24/7 dedicated support for video call technical issues and AR fashion features</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Experience 4K Fashion Video Calls?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Join the most advanced fashion community video platform with 4K Ultra HD streaming, AR fashion overlays, 
+                    professional recording capabilities, and comprehensive fashion integration tools.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        4K Ultra HD
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        AR Fashion
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Professional Tools
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                      onClick={() => {
+                        setIsVideoConnected(true);
+                        setIsVideoCallDetailsModalOpen(false);
+                      }}
+                    >
+                      <Video className="w-4 h-4 mr-2" />
+                      Start Video Call
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setVideoCallDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsVideoCallDetailsModalOpen(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
