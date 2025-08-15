@@ -114,6 +114,8 @@ export default function FashionNewsEditorial() {
   const [aiWritingAssistantStep, setAiWritingAssistantStep] = useState(1);
   const [showPhotoEditorModal, setShowPhotoEditorModal] = useState(false);
   const [photoEditorStep, setPhotoEditorStep] = useState(1);
+  const [showAnalyticsStudioModal, setShowAnalyticsStudioModal] = useState(false);
+  const [analyticsStudioStep, setAnalyticsStudioStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -493,6 +495,82 @@ export default function FashionNewsEditorial() {
       editingEfficiency: 88.9,
       qualityImprovement: 92.3,
       timeReduction: 74.6
+    }
+  });
+
+  // Comprehensive Analytics Studio Data
+  const [analyticsStudioData] = useState({
+    overview: {
+      totalMetrics: 156789,
+      dailyAnalyses: 8392,
+      activeUsers: 4567,
+      averageInsightTime: "2.1min",
+      processingSpeed: "< 0.7s",
+      dataVisualizationsCreated: 23456,
+      reportTypesAvailable: 34,
+      analyticsAccuracy: "98.9%"
+    },
+    capabilities: {
+      dataAnalytics: {
+        name: "Advanced Data Analytics Engine",
+        description: "Comprehensive data analytics platform with real-time fashion industry insights and predictive analytics capabilities",
+        features: [
+          "Real-time fashion trend analysis with sentiment tracking across 50K+ fashion publications",
+          "Engagement metrics analysis with reader behavior patterns and content performance optimization",
+          "Revenue attribution modeling with affiliate tracking and conversion optimization insights",
+          "Competitive analysis dashboards with market positioning and performance benchmarking tools"
+        ],
+        accuracy: "98.9%",
+        responseTime: "< 0.5s"
+      },
+      visualizations: {
+        name: "Interactive Data Visualizations",
+        description: "Professional-grade data visualization tools for creating compelling fashion industry reports and presentations",
+        features: [
+          "Interactive dashboard creation with drag-and-drop fashion-specific chart components",
+          "Customizable report templates optimized for fashion editorial and business intelligence",
+          "Real-time chart updates with live fashion data feeds and trending topic integration",
+          "Export capabilities for presentations, social media, and editorial content distribution"
+        ],
+        accuracy: "97.8%",
+        responseTime: "< 0.8s"
+      },
+      predictiveAnalytics: {
+        name: "Predictive Fashion Intelligence",
+        description: "AI-powered predictive analytics for fashion trend forecasting and content performance optimization",
+        features: [
+          "Fashion trend prediction with 6-month forecasting accuracy and seasonal analysis",
+          "Content performance prediction with engagement scoring and viral potential assessment",
+          "Reader preference modeling with personalized content recommendation algorithms",
+          "Market opportunity analysis with emerging trend identification and timing optimization"
+        ],
+        accuracy: "96.4%",
+        responseTime: "< 1.2s"
+      }
+    },
+    technicalInfrastructure: {
+      dataProcessing: "High-performance data processing engines with real-time fashion industry data streams",
+      aiModels: "Advanced machine learning models trained on 5M+ fashion articles and engagement patterns",
+      cloudInfrastructure: "Scalable cloud analytics platform with 99.9% uptime and global data synchronization",
+      apiIntegration: "Direct integration with major fashion platforms, social media APIs, and industry data providers",
+      securityProtocol: "Enterprise-grade data security with encrypted analytics and privacy-compliant reporting",
+      realTimeProcessing: "Real-time analytics processing with sub-second response times for live dashboard updates"
+    },
+    professionalFeatures: {
+      editorialAnalytics: "Comprehensive editorial analytics with writer performance tracking and content optimization recommendations",
+      businessIntelligence: "Advanced business intelligence tools with revenue forecasting and growth optimization insights",
+      customReporting: "Fully customizable reporting system with automated scheduling and stakeholder distribution",
+      teamCollaboration: "Real-time collaboration features for editorial teams with shared dashboards and insights",
+      dataExport: "Professional data export capabilities with API access and integration with external BI platforms",
+      alertSystem: "Intelligent alert system with threshold monitoring and automated notifications for key metrics"
+    },
+    userMetrics: {
+      satisfactionRate: 97.2,
+      adoptionRate: 94.1,
+      retentionRate: 96.5,
+      insightAccuracy: 93.7,
+      timeToInsights: 81.4,
+      decisionImpact: 88.9
     }
   });
 
@@ -1070,10 +1148,24 @@ export default function FashionNewsEditorial() {
                       View Details
                     </Button>
                   </div>
-                  <Button size="sm" className="w-full bg-black text-white text-sm">
-                    <BarChart3 className="h-4 w-4 mr-2" />
-                    Analytics Studio
-                  </Button>
+                  <div className="space-y-2">
+                    <Button size="sm" className="w-full bg-black text-white text-sm">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Analytics Studio
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setShowAnalyticsStudioModal(true);
+                        setAnalyticsStudioStep(1);
+                      }}
+                      className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      View Details
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
@@ -3230,6 +3322,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Analytics Studio Details Modal */}
+    {showAnalyticsStudioModal && (
+      <Dialog open={showAnalyticsStudioModal} onOpenChange={setShowAnalyticsStudioModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <BarChart3 className="w-6 h-6 mr-3 text-black" />
+              Analytics Studio Technology Details
+              <Badge className="ml-3 bg-black text-white">{analyticsStudioStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    analyticsStudioStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {analyticsStudioStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${analyticsStudioStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {analyticsStudioStep}: {
+                analyticsStudioStep === 1 ? 'System Overview' :
+                analyticsStudioStep === 2 ? 'AI Capabilities' :
+                analyticsStudioStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: System Overview */}
+          {analyticsStudioStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <BarChart3 className="w-5 h-5 mr-2" />
+                  Analytics Intelligence Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Metrics</span>
+                        <div className="flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{analyticsStudioData.overview.totalMetrics.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Analytics metrics tracked</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Analyses</span>
+                        <span className="font-bold text-blue-600">{analyticsStudioData.overview.dailyAnalyses.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Analysis reports generated today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Analytics Accuracy</span>
+                        <span className="font-bold text-purple-600">{analyticsStudioData.overview.analyticsAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Data analysis accuracy rate</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{analyticsStudioData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average analysis processing time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-orange-600">{analyticsStudioData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion editors using analytics</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Insight Time</span>
+                        <span className="font-bold text-red-600">{analyticsStudioData.overview.averageInsightTime}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Time to actionable insights</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Visualizations Created</span>
+                        <span className="font-bold text-indigo-600">{analyticsStudioData.overview.dataVisualizationsCreated.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Data visualizations generated</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Report Types</span>
+                        <span className="font-bold text-teal-600">{analyticsStudioData.overview.reportTypesAvailable}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Available report templates</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    AI-Powered Fashion Analytics Intelligence
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our Analytics Studio leverages advanced machine learning and data science algorithms specifically trained on fashion industry data to deliver comprehensive insights and predictive analytics capabilities.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">156K+</div>
+                      <div className="text-xs text-gray-600">Metrics Tracked</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">98.9%</div>
+                      <div className="text-xs text-gray-600">Analytics Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-red-600 mb-1">2.1min</div>
+                      <div className="text-xs text-gray-600">Avg Insight Time</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowAnalyticsStudioModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAnalyticsStudioStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {analyticsStudioStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced Analytics Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* Data Analytics */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <TrendingUp className="w-4 h-4 mr-2 text-green-500" />
+                      {analyticsStudioData.capabilities.dataAnalytics.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{analyticsStudioData.capabilities.dataAnalytics.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Analytics Accuracy</div>
+                        <div className="font-bold text-green-600">{analyticsStudioData.capabilities.dataAnalytics.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{analyticsStudioData.capabilities.dataAnalytics.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {analyticsStudioData.capabilities.dataAnalytics.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Visualizations */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-blue-500" />
+                      {analyticsStudioData.capabilities.visualizations.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{analyticsStudioData.capabilities.visualizations.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Visualization Accuracy</div>
+                        <div className="font-bold text-blue-600">{analyticsStudioData.capabilities.visualizations.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Render Time</div>
+                        <div className="font-bold text-green-600">{analyticsStudioData.capabilities.visualizations.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {analyticsStudioData.capabilities.visualizations.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Predictive Analytics */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                      {analyticsStudioData.capabilities.predictiveAnalytics.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{analyticsStudioData.capabilities.predictiveAnalytics.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Prediction Accuracy</div>
+                        <div className="font-bold text-purple-600">{analyticsStudioData.capabilities.predictiveAnalytics.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                        <div className="font-bold text-green-600">{analyticsStudioData.capabilities.predictiveAnalytics.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {analyticsStudioData.capabilities.predictiveAnalytics.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAnalyticsStudioStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {analyticsStudioStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  Analytics Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced Analytics Technology Stack
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.dataProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.cloudInfrastructure}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Zap className="w-4 h-4 text-yellow-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{analyticsStudioData.technicalInfrastructure.realTimeProcessing}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{analyticsStudioData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{analyticsStudioData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{analyticsStudioData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{analyticsStudioData.userMetrics.insightAccuracy}%</div>
+                        <div className="text-xs text-gray-600">Insight Accuracy</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{analyticsStudioData.userMetrics.timeToInsights}%</div>
+                        <div className="text-xs text-gray-600">Time to Insights</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{analyticsStudioData.userMetrics.decisionImpact}%</div>
+                        <div className="text-xs text-gray-600">Decision Impact</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAnalyticsStudioStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {analyticsStudioStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional Analytics Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion Analytics Management
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <PenTool className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial Analytics
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.editorialAnalytics}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-purple-500" />
+                          Business Intelligence
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.businessIntelligence}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <FileText className="w-4 h-4 mr-2 text-green-500" />
+                          Custom Reporting
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.customReporting}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-orange-500" />
+                          Team Collaboration
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.teamCollaboration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Download className="w-4 h-4 mr-2 text-red-500" />
+                          Data Export
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.dataExport}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Bell className="w-4 h-4 mr-2 text-indigo-500" />
+                          Alert System
+                        </h5>
+                        <p className="text-sm text-gray-700">{analyticsStudioData.professionalFeatures.alertSystem}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Fashion Analytics?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced analytics with 98.9% accuracy and professional-grade insights. 
+                    Transform your fashion editorial strategy with intelligent data-driven decisions.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        156K+ Metrics
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        98.9% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        2.1min Insights
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <BarChart3 className="w-4 h-4 mr-2" />
+                      Launch Analytics Studio
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyticsStudioStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAnalyticsStudioModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
