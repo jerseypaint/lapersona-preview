@@ -2475,35 +2475,35 @@ export default function FashionEducation() {
 
           {/* Instructors Tab */}
           <TabsContent value="instructors" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Users className="h-6 w-6 mr-2 text-blue-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Users className="h-6 w-6 mr-2 text-black" />
                   World-Class Instructors
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {instructors.map((instructor) => (
-                    <Card key={instructor.id} className="bg-gray-800/50 border-gray-700">
+                    <Card key={instructor.id} className="bg-white border-black">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4 mb-4">
                           <Avatar className="h-20 w-20">
-                            <AvatarFallback className="bg-purple-600 text-white text-lg">
+                            <AvatarFallback className="bg-black text-white text-lg">
                               {instructor.name.split(' ').map(n => n[0]).join('')}
                             </AvatarFallback>
                           </Avatar>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <h3 className="text-white font-bold text-xl">{instructor.name}</h3>
+                              <h3 className="text-black font-bold text-xl">{instructor.name}</h3>
                               {instructor.verified && (
-                                <CheckCircle className="h-5 w-5 text-blue-400" />
+                                <CheckCircle className="h-5 w-5 text-black" />
                               )}
                             </div>
-                            <p className="text-purple-400 font-medium">{instructor.title}</p>
-                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-400">
+                            <p className="text-black font-medium">{instructor.title}</p>
+                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
                               <div className="flex items-center gap-1">
-                                <Star className="h-3 w-3 text-yellow-400" />
+                                <Star className="h-3 w-3 text-black" />
                                 <span>{instructor.rating}</span>
                               </div>
                               <div className="flex items-center gap-1">
@@ -2518,14 +2518,14 @@ export default function FashionEducation() {
                           </div>
                         </div>
 
-                        <p className="text-gray-300 text-sm mb-4 line-clamp-3">{instructor.bio}</p>
+                        <p className="text-gray-600 text-sm mb-4 line-clamp-3">{instructor.bio}</p>
 
                         <div className="space-y-3 mb-4">
                           <div>
-                            <p className="text-gray-400 text-xs mb-1">Specialties</p>
+                            <p className="text-gray-600 text-xs mb-1">Specialties</p>
                             <div className="flex flex-wrap gap-1">
                               {instructor.specialties.map((specialty, index) => (
-                                <Badge key={index} className="bg-blue-500/20 text-blue-400 text-xs">
+                                <Badge key={index} className="bg-gray-100 border border-black text-black text-xs">
                                   {specialty}
                                 </Badge>
                               ))}
@@ -2533,12 +2533,12 @@ export default function FashionEducation() {
                           </div>
 
                           <div>
-                            <p className="text-gray-400 text-xs mb-1">Achievements</p>
+                            <p className="text-gray-600 text-xs mb-1">Achievements</p>
                             <div className="space-y-1">
                               {instructor.achievements.slice(0, 2).map((achievement, index) => (
                                 <div key={index} className="flex items-center gap-2">
-                                  <Award className="h-3 w-3 text-yellow-400" />
-                                  <span className="text-gray-300 text-xs">{achievement}</span>
+                                  <Award className="h-3 w-3 text-black" />
+                                  <span className="text-gray-600 text-xs">{achievement}</span>
                                 </div>
                               ))}
                             </div>
@@ -2548,22 +2548,22 @@ export default function FashionEducation() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <div className="text-center">
-                              <p className="text-gray-400 text-xs">Instagram</p>
-                              <p className="text-white text-sm font-semibold">{(instructor.socialFollowing.instagram / 1000).toFixed(0)}K</p>
+                              <p className="text-gray-600 text-xs">Instagram</p>
+                              <p className="text-black text-sm font-semibold">{(instructor.socialFollowing.instagram / 1000).toFixed(0)}K</p>
                             </div>
                             <div className="text-center">
-                              <p className="text-gray-400 text-xs">LinkedIn</p>
-                              <p className="text-white text-sm font-semibold">{(instructor.socialFollowing.linkedin / 1000).toFixed(0)}K</p>
+                              <p className="text-gray-600 text-xs">LinkedIn</p>
+                              <p className="text-black text-sm font-semibold">{(instructor.socialFollowing.linkedin / 1000).toFixed(0)}K</p>
                             </div>
                             <div className="text-center">
-                              <p className="text-gray-400 text-xs">YouTube</p>
-                              <p className="text-white text-sm font-semibold">{(instructor.socialFollowing.youtube / 1000).toFixed(0)}K</p>
+                              <p className="text-gray-600 text-xs">YouTube</p>
+                              <p className="text-black text-sm font-semibold">{(instructor.socialFollowing.youtube / 1000).toFixed(0)}K</p>
                             </div>
                           </div>
                           <Button 
                             size="sm" 
                             variant="outline" 
-                            className="border-gray-600"
+                            className="border-black text-black hover:bg-black hover:text-white"
                             onClick={() => handleInstructorDetails(instructor)}
                           >
                             View Profile
