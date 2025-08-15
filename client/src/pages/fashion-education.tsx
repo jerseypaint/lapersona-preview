@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2, AlertTriangle, Shield, Database
+  Trash2, AlertTriangle, Shield, Database, Brain
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -212,6 +212,8 @@ export default function FashionEducation() {
   const [selectedCertificateForSharing, setSelectedCertificateForSharing] = useState<any>(null);
   const [showDataExportDetails, setShowDataExportDetails] = useState(false);
   const [dataExportDetailsStep, setDataExportDetailsStep] = useState(1);
+  const [showProgressResetDetails, setShowProgressResetDetails] = useState(false);
+  const [progressResetDetailsStep, setProgressResetDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -956,6 +958,11 @@ export default function FashionEducation() {
   const handleDataExportDetails = () => {
     setDataExportDetailsStep(1);
     setShowDataExportDetails(true);
+  };
+
+  const handleProgressResetDetails = () => {
+    setProgressResetDetailsStep(1);
+    setShowProgressResetDetails(true);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -3122,14 +3129,10 @@ export default function FashionEducation() {
                       <Button 
                         variant="outline" 
                         className="w-full border-black text-black hover:bg-black hover:text-white"
-                        onClick={() => toast({
-                          title: "Progress Reset Confirmation",
-                          description: "This action cannot be undone. Are you sure you want to reset all progress?",
-                          variant: "destructive"
-                        })}
+                        onClick={handleProgressResetDetails}
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
-                        Reset Progress
+                        Details
                       </Button>
                       <Button 
                         variant="destructive" 
@@ -5870,6 +5873,405 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Export Now
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Progress Reset Details Modal */}
+      {showProgressResetDetails && (
+        <Dialog open={showProgressResetDetails} onOpenChange={setShowProgressResetDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Trash2 className="h-8 w-8 text-black" />
+                Progress Reset Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced progress reset platform with comprehensive data impact analysis, reset analytics, and intelligent progress management for secure educational data handling
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  progressResetDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  progressResetDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  progressResetDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {progressResetDetailsStep === 1 && "Reset Overview"}
+                  {progressResetDetailsStep === 2 && "Data Impact Analysis"}
+                  {progressResetDetailsStep === 3 && "AI Reset Management"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {progressResetDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Reset Overview */}
+            {progressResetDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Progress Reset Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced progress reset platform providing comprehensive data impact analysis, 
+                    intelligent reset capabilities, and secure progress management with comprehensive 
+                    educational data protection and sophisticated reset intelligence for complete learning data management.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Trash2 className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">847</h4>
+                      <p className="text-gray-600 text-sm">Resets Processed Daily</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Shield className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">99.9%</h4>
+                      <p className="text-gray-600 text-sm">Data Safety Score</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">1.2sec</h4>
+                      <p className="text-gray-600 text-sm">Avg Reset Time</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Database className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">72.4MB</h4>
+                      <p className="text-gray-600 text-sm">Your Progress Data</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+                  <h4 className="font-bold text-red-800 mb-3 flex items-center">
+                    <AlertTriangle className="w-5 h-5 mr-2" />
+                    Important: Progress Reset Impact Assessment
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <h5 className="font-semibold text-red-700 mb-2">Data to be Reset:</h5>
+                      <ul className="space-y-1 text-red-600">
+                        <li>• 24 completed courses</li>
+                        <li>• 147 learning activities</li>
+                        <li>• 8 certificates earned</li>
+                        <li>• 342 hours study time</li>
+                        <li>• Achievement badges</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-red-700 mb-2">Data Preserved:</h5>
+                      <ul className="space-y-1 text-green-600">
+                        <li>• Account information</li>
+                        <li>• Payment history</li>
+                        <li>• Course enrollments</li>
+                        <li>• Settings preferences</li>
+                        <li>• Social connections</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setProgressResetDetailsStep(2)}
+                  >
+                    View Data Impact Analysis
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Data Impact Analysis */}
+            {progressResetDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Data Impact Analysis</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated data impact assessment featuring intelligent progress analysis, 
+                    comprehensive reset implications, secure data processing, and advanced 
+                    impact management system with real-time progress tracking and sophisticated data impact intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-red-600" />
+                        Progress Impact Assessment
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Learning Progress</h5>
+                            <p className="text-gray-600 text-xs">342 hours completed</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-red-600 font-bold text-sm">Will Reset</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">High Impact</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Certificates</h5>
+                            <p className="text-gray-600 text-xs">8 verified certificates</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-red-600 font-bold text-sm">Will Reset</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">Critical</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Account Data</h5>
+                            <p className="text-gray-600 text-xs">Profile & settings</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-green-600 font-bold text-sm">Preserved</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Safe</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Clock className="h-6 w-6 text-blue-600" />
+                        Recovery Timeline
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Restart Time</h5>
+                            <p className="text-gray-600 text-xs">From beginner level</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">~280 hrs</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Estimate</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Skill Recovery</h5>
+                            <p className="text-gray-600 text-xs">To current level</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">6-8 months</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Intensive</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Reset Process</h5>
+                            <p className="text-gray-600 text-xs">Complete data removal</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">1.2sec</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Instant</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setProgressResetDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setProgressResetDetailsStep(3)}
+                  >
+                    View AI Reset Management
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Reset Management */}
+            {progressResetDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Reset Management</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent reset management recommendations and actionable insights powered by advanced AI analysis to optimize 
+                    your reset decision, assess data impact, and provide professional guidance with 
+                    personalized reset insights and comprehensive data protection for informed reset decisions.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Brain className="h-6 w-6 text-purple-600" />
+                        Smart Reset Recommendations
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent reset recommendations based on comprehensive progress analysis, 
+                        learning patterns, and professional educational reset management standards.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-yellow-100 text-yellow-700 text-xs">Alternative</Badge>
+                            <span className="text-black font-semibold text-sm">Selective Reset</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Reset only specific courses while preserving certificates and core progress data.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-yellow-600 text-white text-xs">Explore Option</Button>
+                            <Button size="sm" variant="outline" className="border-yellow-300 text-yellow-700 text-xs">Learn More</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Backup</Badge>
+                            <span className="text-black font-semibold text-sm">Progress Backup</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Create complete data backup before reset for potential future restoration.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-blue-600 text-white text-xs">Create Backup</Button>
+                            <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Download</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Shield className="h-6 w-6 text-green-600" />
+                        Reset Safety Analysis
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced reset safety assessment with comprehensive data protection analysis, 
+                        risk evaluation, and security impact metrics.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Data Safety</h5>
+                            <p className="text-gray-600 text-xs">Account protection level</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">99.9%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Maximum</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Recovery Risk</h5>
+                            <p className="text-gray-600 text-xs">Data restoration possibility</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">None</div>
+                            <Badge className="bg-red-100 text-red-700 text-xs">Irreversible</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Reset Confidence</h5>
+                            <p className="text-gray-600 text-xs">System reliability score</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">99.9%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Reliable</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-red-600 text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <AlertTriangle className="w-4 h-4 mr-2 text-yellow-400" />
+                    Final Confirmation: Reset All Learning Progress?
+                  </h4>
+                  <p className="text-gray-200 mb-4">
+                    This action will permanently delete 342 hours of progress, 8 certificates, and 24 completed courses. This cannot be undone.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-red-800 text-white">High Impact</Badge>
+                      <Badge className="bg-yellow-600 text-white">Irreversible</Badge>
+                    </div>
+                    <Button className="bg-white text-red-600 hover:bg-gray-100 font-semibold">
+                      <Trash2 className="w-4 h-4 mr-2" />
+                      Confirm Reset
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setProgressResetDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowProgressResetDetails(false);
+                      toast({
+                        title: "Progress Reset Cancelled",
+                        description: "Your learning progress and certificates remain safe and intact.",
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Cancel Reset
                   </Button>
                 </div>
               </div>
