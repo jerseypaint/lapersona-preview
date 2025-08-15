@@ -147,6 +147,8 @@ export default function FashionNewsEditorial() {
   const [analyticsStudioDetailsStep, setAnalyticsStudioDetailsStep] = useState(1);
   const [showSeoOptimizerDetails, setShowSeoOptimizerDetails] = useState(false);
   const [seoOptimizerDetailsStep, setSeoOptimizerDetailsStep] = useState(1);
+  const [showAiStyleAssistantDetails, setShowAiStyleAssistantDetails] = useState(false);
+  const [aiStyleAssistantDetailsStep, setAiStyleAssistantDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -730,6 +732,12 @@ export default function FashionNewsEditorial() {
     setSeoOptimizerDetailsStep(1);
   };
 
+  // Handler for AI Style Assistant Details
+  const handleAiStyleAssistantDetails = () => {
+    setShowAiStyleAssistantDetails(true);
+    setAiStyleAssistantDetailsStep(1);
+  };
+
   const renderMainContent = () => {
     if (isWriting) {
       return (
@@ -851,10 +859,28 @@ export default function FashionNewsEditorial() {
                   Article Generator
                 </Button>
                 <div className="space-y-2">
-                  <Button className="w-full bg-black text-white">
-                    <Zap className="h-4 w-4 mr-2" />
-                    AI Style Assistant
-                  </Button>
+                  <div className="flex gap-1">
+                    <Button 
+                      className="flex-1 bg-black text-white"
+                      onClick={() => {
+                        toast({
+                          title: "AI Style Assistant Launched",
+                          description: "Opening comprehensive AI styling tools...",
+                        });
+                      }}
+                    >
+                      <Zap className="h-4 w-4 mr-2" />
+                      AI Style Assistant
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleAiStyleAssistantDetails}
+                      className="border-black text-black bg-white text-xs px-2"
+                    >
+                      Details
+                    </Button>
+                  </div>
                   <Button
                     variant="outline"
                     size="sm"
@@ -9064,6 +9090,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowSeoOptimizerDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* AI Style Assistant Details Modal */}
+    {showAiStyleAssistantDetails && (
+      <Dialog open={showAiStyleAssistantDetails} onOpenChange={setShowAiStyleAssistantDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Zap className="h-8 w-8 text-black" />
+              AI Style Assistant Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered style assistant platform with comprehensive fashion analysis, styling recommendations, and intelligent content creation for editorial excellence
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                aiStyleAssistantDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                aiStyleAssistantDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                aiStyleAssistantDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {aiStyleAssistantDetailsStep === 1 && "AI Style Assistant Overview"}
+                {aiStyleAssistantDetailsStep === 2 && "Styling Capabilities"}
+                {aiStyleAssistantDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {aiStyleAssistantDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: AI Style Assistant Overview */}
+          {aiStyleAssistantDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI Style Assistant Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered style assistant platform providing comprehensive fashion analysis, 
+                  styling recommendations, and intelligent content creation with real-time trend monitoring 
+                  and sophisticated editorial styling optimization for maximum fashion expertise and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">82,356</h4>
+                    <p className="text-gray-600 text-sm">Style Recommendations Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-pink-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">94.7%</h4>
+                    <p className="text-gray-600 text-sm">Styling Accuracy Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Palette className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">1.8s</h4>
+                    <p className="text-gray-600 text-sm">Average Response Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Sparkles className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">56.1K</h4>
+                    <p className="text-gray-600 text-sm">Fashion Insights Generated</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAiStyleAssistantDetailsStep(2)}
+                >
+                  View Styling Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Styling Capabilities */}
+          {aiStyleAssistantDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced AI Styling Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered styling capabilities featuring intelligent fashion analysis, 
+                  trend prediction, comprehensive style recommendations, and professional 
+                  editorial styling tools with real-time fashion insights and advanced style optimization.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Styling with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI styling capabilities with 94.7% accuracy rate and professional-grade fashion tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">82K+ Style Recommendations</Badge>
+                    <Badge className="bg-pink-600 text-white">94.7% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Start AI Style Assistant
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiStyleAssistantDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAiStyleAssistantDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {aiStyleAssistantDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Style Assistant Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent style assistant recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial styling effectiveness, enhance fashion content, and maximize style impact with 
+                  personalized styling suggestions and professional guidance for seamless fashion optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Zap className="h-6 w-6 text-blue-600" />
+                      Smart Style Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent style optimization recommendations based on comprehensive fashion analysis, 
+                      trend assessment, and professional editorial styling standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Trends</Badge>
+                          <span className="text-black font-semibold text-sm">Fashion Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 12 style elements to improve fashion score from 8.6 to 9.8.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-pink-50 border border-pink-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-pink-100 text-pink-700 text-xs">Style</Badge>
+                          <span className="text-black font-semibold text-sm">Editorial Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 16 styling improvements to boost editorial impact and reader engagement.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-pink-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-pink-300 text-pink-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Style Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced style performance optimization recommendations to enhance fashion effectiveness, 
+                      styling improvements, and overall editorial style quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Style Impact Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 90%+ impact score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">85.2%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Fashion Relevance</h5>
+                          <p className="text-gray-600 text-xs">Optimize for trends</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.1/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Apply All Style Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial Styling with AI Intelligence?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI styling capabilities with 94.7% accuracy rate and professional-grade fashion tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">82K+ Style Recommendations</Badge>
+                    <Badge className="bg-pink-600 text-white">94.7% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Zap className="w-4 h-4 mr-2" />
+                    Start AI Style Assistant
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiStyleAssistantDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAiStyleAssistantDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
