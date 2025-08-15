@@ -135,6 +135,8 @@ export default function FashionNewsEditorial() {
   const [analyticsStudioStep, setAnalyticsStudioStep] = useState(1);
   const [showAnalyzeTextDetails, setShowAnalyzeTextDetails] = useState(false);
   const [analyzeTextDetailsStep, setAnalyzeTextDetailsStep] = useState(1);
+  const [showImproveFlowDetails, setShowImproveFlowDetails] = useState(false);
+  const [improveFlowDetailsStep, setImproveFlowDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -680,6 +682,12 @@ export default function FashionNewsEditorial() {
   const handleAnalyzeTextDetails = () => {
     setShowAnalyzeTextDetails(true);
     setAnalyzeTextDetailsStep(1);
+  };
+
+  // Handler for Improve Flow Details
+  const handleImproveFlowDetails = () => {
+    setShowImproveFlowDetails(true);
+    setImproveFlowDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -2240,10 +2248,30 @@ The transformation is already underway. Fashion's future will be defined not jus
                             Details
                           </Button>
                         </div>
-                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
-                          <Lightbulb className="h-3 w-3 mr-1" />
-                          Improve Flow
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs flex-1"
+                            onClick={() => {
+                              toast({
+                                title: "Flow Analysis Started",
+                                description: "Analyzing text flow patterns...",
+                              });
+                            }}
+                          >
+                            <Lightbulb className="h-3 w-3 mr-1" />
+                            Improve Flow
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs px-2"
+                            onClick={handleImproveFlowDetails}
+                          >
+                            Details
+                          </Button>
+                        </div>
                         <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
                           <Target className="h-3 w-3 mr-1" />
                           Enhance Clarity
@@ -7201,6 +7229,146 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowAnalyzeTextDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+
+    {/* Improve Flow Details Modal */}
+    {showImproveFlowDetails && (
+      <Dialog open={showImproveFlowDetails} onOpenChange={setShowImproveFlowDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Lightbulb className="h-8 w-8 text-black" />
+              AI Flow Enhancement Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered content flow analysis and optimization system with intelligent transition enhancement, coherence improvement, and professional writing flow refinement capabilities
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                improveFlowDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                improveFlowDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {improveFlowDetailsStep === 1 && "Flow Analysis Overview"}
+                {improveFlowDetailsStep === 2 && "Enhancement Capabilities"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {improveFlowDetailsStep} of 2</div>
+            </div>
+          </div>
+
+          {/* Step 1: Flow Analysis Overview */}
+          {improveFlowDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI Flow Enhancement Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered content flow analysis system providing comprehensive transition enhancement, 
+                  coherence optimization, and professional writing flow refinement with intelligent pattern recognition 
+                  and sophisticated editorial guidance for seamless content progression.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Lightbulb className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">32,847</h4>
+                    <p className="text-gray-600 text-sm">Flow Analyses Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Network className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">96.7%</h4>
+                    <p className="text-gray-600 text-sm">Flow Improvement Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.4s</h4>
+                    <p className="text-gray-600 text-sm">Analysis Speed</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">24.3K</h4>
+                    <p className="text-gray-600 text-sm">Flow Enhancements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setImproveFlowDetailsStep(2)}
+                >
+                  View Enhancement Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Enhancement Capabilities */}
+          {improveFlowDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Flow Enhancement Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered flow enhancement capabilities featuring intelligent transition analysis, 
+                  coherence optimization, rhythm enhancement, and professional writing flow refinement with 
+                  real-time pattern recognition and comprehensive readability improvement.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Content Flow with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI flow enhancement capabilities with 96.7% accuracy and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">32K+ Flow Analyses</Badge>
+                    <Badge className="bg-green-600 text-white">96.7% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Lightbulb className="w-4 h-4 mr-2" />
+                    Start Flow Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImproveFlowDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowImproveFlowDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
