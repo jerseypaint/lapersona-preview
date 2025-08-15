@@ -53,6 +53,7 @@ export default function FutureTrends() {
   const [isPresaleDetailsModalOpen, setIsPresaleDetailsModalOpen] = useState(false);
   const [presaleDetailsStep, setPresaleDetailsStep] = useState(1);
   const [selectedPresaleDetails, setSelectedPresaleDetails] = useState<any>(null);
+  const [activeFilters, setActiveFilters] = useState<string[]>([]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -490,7 +491,39 @@ export default function FutureTrends() {
     }
   });
 
-  const displayPredictions: TrendPrediction[] = (trendPredictions as TrendPrediction[]) || mockPredictions;
+  const toggleFilter = (filter: string) => {
+    setActiveFilters(prev => 
+      prev.includes(filter) 
+        ? prev.filter(f => f !== filter)
+        : [...prev, filter]
+    );
+  };
+
+  const filteredPredictions = ((trendPredictions as TrendPrediction[]) || mockPredictions).filter(prediction => {
+    if (activeFilters.length === 0) return true;
+    
+    return activeFilters.every(filter => {
+      switch (filter) {
+        case 'luxury':
+          return prediction.category.toLowerCase().includes('luxury') || 
+                 prediction.priceEstimate.min >= 800 ||
+                 prediction.exclusivityLevel === 'ultra-rare';
+        case 'high-confidence':
+          return prediction.confidence >= 90;
+        case 'short-term':
+          return prediction.timeToTrend.includes('1-2') || 
+                 prediction.timeToTrend.includes('2-3');
+        case 'viral':
+          return prediction.aiAnalysis.virality >= 85;
+        case 'ultra-rare':
+          return prediction.exclusivityLevel === 'ultra-rare';
+        default:
+          return true;
+      }
+    });
+  });
+
+  const displayPredictions: TrendPrediction[] = filteredPredictions;
 
   return (
     <div className="min-h-screen bg-white">
@@ -543,27 +576,82 @@ export default function FutureTrends() {
                   <Filter className="w-4 h-4 text-gray-500" />
                   <span className="text-sm font-medium text-gray-700">Filter by:</span>
                 </div>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant={activeFilters.includes('luxury') ? "default" : "outline"} 
+                  size="sm" 
+                  className={`text-xs ${activeFilters.includes('luxury') ? 'bg-black text-white hover:bg-gray-800' : ''}`}
+                  onClick={() => toggleFilter('luxury')}
+                >
                   <Crown className="w-3 h-3 mr-1" />
                   Luxury Only
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant={activeFilters.includes('high-confidence') ? "default" : "outline"} 
+                  size="sm" 
+                  className={`text-xs ${activeFilters.includes('high-confidence') ? 'bg-black text-white hover:bg-gray-800' : ''}`}
+                  onClick={() => toggleFilter('high-confidence')}
+                >
                   <TrendingUp className="w-3 h-3 mr-1" />
                   High Confidence (90%+)
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant={activeFilters.includes('short-term') ? "default" : "outline"} 
+                  size="sm" 
+                  className={`text-xs ${activeFilters.includes('short-term') ? 'bg-black text-white hover:bg-gray-800' : ''}`}
+                  onClick={() => toggleFilter('short-term')}
+                >
                   <Timer className="w-3 h-3 mr-1" />
                   Short Term (0-3 months)
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant={activeFilters.includes('viral') ? "default" : "outline"} 
+                  size="sm" 
+                  className={`text-xs ${activeFilters.includes('viral') ? 'bg-black text-white hover:bg-gray-800' : ''}`}
+                  onClick={() => toggleFilter('viral')}
+                >
                   <Flame className="w-3 h-3 mr-1" />
                   Viral Potential
                 </Button>
-                <Button variant="outline" size="sm" className="text-xs">
+                <Button 
+                  variant={activeFilters.includes('ultra-rare') ? "default" : "outline"} 
+                  size="sm" 
+                  className={`text-xs ${activeFilters.includes('ultra-rare') ? 'bg-black text-white hover:bg-gray-800' : ''}`}
+                  onClick={() => toggleFilter('ultra-rare')}
+                >
                   <Diamond className="w-3 h-3 mr-1" />
                   Ultra-Rare
                 </Button>
+                {activeFilters.length > 0 && (
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="text-xs text-gray-500 hover:text-gray-700"
+                    onClick={() => setActiveFilters([])}
+                  >
+                    Clear All ({activeFilters.length})
+                  </Button>
+                )}
               </div>
+              
+              {/* Filter Results Summary */}
+              {activeFilters.length > 0 && (
+                <div className="flex items-center justify-between mt-4 p-3 bg-gray-50 rounded-lg">
+                  <div className="flex items-center space-x-2">
+                    <Search className="w-4 h-4 text-gray-500" />
+                    <span className="text-sm text-gray-700">
+                      Showing {filteredPredictions.length} of {((trendPredictions as TrendPrediction[]) || mockPredictions).length} predictions
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <span className="text-xs text-gray-500">Active filters:</span>
+                    {activeFilters.map(filter => (
+                      <Badge key={filter} variant="secondary" className="text-xs">
+                        {filter.replace('-', ' ')}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+              )}
               
               {/* AI Summary Dashboard */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
