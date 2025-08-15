@@ -2579,18 +2579,18 @@ export default function FashionEducation() {
 
           {/* Achievements Tab */}
           <TabsContent value="achievements" className="space-y-6">
-            <Card className="bg-gray-900/50 border-gray-800">
+            <Card className="bg-white border-black">
               <CardHeader>
-                <CardTitle className="text-white flex items-center">
-                  <Award className="h-6 w-6 mr-2 text-yellow-400" />
+                <CardTitle className="text-black flex items-center">
+                  <Award className="h-6 w-6 mr-2 text-black" />
                   Your Achievements
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {achievements.map((achievement) => (
-                    <Card key={achievement.id} className={`border-gray-700 ${
-                      achievement.earned ? 'bg-gray-800/50' : 'bg-gray-800/20 opacity-60'
+                    <Card key={achievement.id} className={`border-black ${
+                      achievement.earned ? 'bg-white' : 'bg-gray-50 opacity-60'
                     }`}>
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4 mb-4">
@@ -2602,43 +2602,43 @@ export default function FashionEducation() {
                             <achievement.icon className="h-6 w-6 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-white font-bold">{achievement.title}</h3>
-                            <p className="text-gray-400 text-sm">{achievement.description}</p>
+                            <h3 className="text-black font-bold">{achievement.title}</h3>
+                            <p className="text-gray-600 text-sm">{achievement.description}</p>
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between mb-3">
                           <Badge className={`text-xs ${
-                            achievement.rarity === 'common' ? 'bg-gray-500/20 text-gray-400' :
-                            achievement.rarity === 'rare' ? 'bg-blue-500/20 text-blue-400' :
-                            achievement.rarity === 'epic' ? 'bg-purple-500/20 text-purple-400' :
-                            'bg-yellow-500/20 text-yellow-400'
+                            achievement.rarity === 'common' ? 'bg-gray-100 border border-black text-black' :
+                            achievement.rarity === 'rare' ? 'bg-blue-100 border border-blue-600 text-blue-600' :
+                            achievement.rarity === 'epic' ? 'bg-purple-100 border border-purple-600 text-purple-600' :
+                            'bg-yellow-100 border border-yellow-600 text-yellow-600'
                           }`}>
                             {achievement.rarity.toUpperCase()}
                           </Badge>
-                          <span className="text-white font-bold">{achievement.points} XP</span>
+                          <span className="text-black font-bold">{achievement.points} XP</span>
                         </div>
 
                         {achievement.earned ? (
                           <div className="flex items-center justify-between">
-                            <span className="text-green-400 text-sm font-medium">Completed!</span>
-                            <span className="text-gray-400 text-xs">{achievement.earnedDate}</span>
+                            <span className="text-black text-sm font-medium">Completed!</span>
+                            <span className="text-gray-600 text-xs">{achievement.earnedDate}</span>
                           </div>
                         ) : achievement.progress !== undefined ? (
                           <div className="space-y-2">
                             <div className="flex items-center justify-between text-sm">
-                              <span className="text-gray-400">Progress</span>
-                              <span className="text-white">{achievement.progress}%</span>
+                              <span className="text-gray-600">Progress</span>
+                              <span className="text-black">{achievement.progress}%</span>
                             </div>
                             <Progress value={achievement.progress} className="h-2" />
                           </div>
                         ) : (
                           <div className="space-y-1">
-                            <p className="text-gray-400 text-xs">Requirements:</p>
+                            <p className="text-gray-600 text-xs">Requirements:</p>
                             {achievement.requirements.map((req, index) => (
                               <div key={index} className="flex items-center gap-2">
-                                <div className="w-1 h-1 bg-gray-500 rounded-full" />
-                                <span className="text-gray-500 text-xs">{req}</span>
+                                <div className="w-1 h-1 bg-black rounded-full" />
+                                <span className="text-gray-600 text-xs">{req}</span>
                               </div>
                             ))}
                           </div>
