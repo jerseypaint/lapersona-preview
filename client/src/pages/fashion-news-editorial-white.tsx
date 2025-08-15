@@ -106,6 +106,8 @@ export default function FashionNewsEditorial() {
   const [aiStyleAssistantStep, setAiStyleAssistantStep] = useState(1);
   const [showPhotoLibraryModal, setShowPhotoLibraryModal] = useState(false);
   const [photoLibraryStep, setPhotoLibraryStep] = useState(1);
+  const [showSeoOptimizerModal, setShowSeoOptimizerModal] = useState(false);
+  const [seoOptimizerStep, setSeoOptimizerStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -257,6 +259,82 @@ export default function FashionNewsEditorial() {
       searchAccuracy: 96.4,
       userProductivity: 89.7,
       editorialEfficiency: 84.6
+    }
+  });
+
+  // Comprehensive SEO Optimizer Data
+  const [seoOptimizerData] = useState({
+    overview: {
+      totalOptimizations: 23847,
+      dailyAnalyzes: 3294,
+      activeUsers: 7683,
+      averageRanking: "#4.2",
+      processingSpeed: "< 0.3s",
+      keywordsTracked: 15943,
+      contentCategories: 31,
+      optimizationAccuracy: "97.8%"
+    },
+    capabilities: {
+      contentAnalysis: {
+        name: "AI-Powered Content Analysis",
+        description: "Advanced natural language processing algorithms analyze fashion content for SEO opportunities and optimization potential",
+        features: [
+          "Keyword density analysis with fashion-specific terminology recognition",
+          "Content readability scoring optimized for fashion editorial standards",
+          "Semantic keyword suggestions based on trending fashion topics",
+          "Content structure optimization for maximum search engine visibility"
+        ],
+        accuracy: "97.8%",
+        responseTime: "< 0.2s"
+      },
+      keywordOptimization: {
+        name: "Smart Keyword Optimization",
+        description: "Intelligent keyword research and optimization specifically designed for fashion industry content and trends",
+        features: [
+          "Real-time fashion keyword trend analysis and recommendations",
+          "Long-tail keyword discovery for niche fashion categories",
+          "Competitor keyword analysis and gap identification",
+          "Seasonal keyword optimization for fashion content planning"
+        ],
+        accuracy: "96.1%",
+        responseTime: "< 0.5s"
+      },
+      technicalSeo: {
+        name: "Technical SEO Optimization",
+        description: "Comprehensive technical SEO analysis and optimization for fashion editorial websites and content platforms",
+        features: [
+          "Page speed optimization recommendations for image-heavy fashion content",
+          "Meta tag optimization with fashion-specific best practices",
+          "Schema markup implementation for fashion articles and products",
+          "Mobile-first optimization for fashion content consumption patterns"
+        ],
+        accuracy: "98.4%",
+        responseTime: "< 0.4s"
+      }
+    },
+    technicalInfrastructure: {
+      aiModels: "Advanced NLP models trained on 100M+ fashion articles and SEO data",
+      dataProcessing: "Real-time analysis of search trends, SERP positions, and content performance",
+      algorithmUpdates: "Continuous adaptation to Google algorithm changes and fashion industry trends",
+      cloudInfrastructure: "Scalable cloud computing with global SEO data centers for optimal performance",
+      apiIntegration: "Direct integration with major search engines and fashion industry analytics platforms",
+      securityProtocol: "Enterprise-grade security with secure API connections and data encryption"
+    },
+    professionalFeatures: {
+      editorialSeoWorkflows: "Integrated SEO workflows for fashion editors with real-time optimization suggestions",
+      competitorAnalysis: "Advanced competitor analysis tools for fashion industry SEO benchmarking",
+      rankingTracking: "Comprehensive ranking tracking for fashion keywords and content performance",
+      contentPlanning: "AI-powered content planning based on SEO opportunities and fashion trends",
+      reportingAnalytics: "Detailed SEO performance reports with fashion industry-specific metrics",
+      customization: "Fully customizable SEO strategies and optimization rules for specific fashion niches"
+    },
+    userMetrics: {
+      satisfactionRate: 96.7,
+      adoptionRate: 88.9,
+      retentionRate: 94.2,
+      optimizationSuccess: 89.4,
+      rankingImprovement: 76.8,
+      trafficIncrease: 82.3
     }
   });
 
@@ -499,10 +577,24 @@ export default function FashionNewsEditorial() {
                     View Details
                   </Button>
                 </div>
-                <Button className="w-full bg-black text-white">
-                  <BarChart3 className="h-4 w-4 mr-2" />
-                  SEO Optimizer
-                </Button>
+                <div className="space-y-2">
+                  <Button className="w-full bg-black text-white">
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    SEO Optimizer
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setShowSeoOptimizerModal(true);
+                      setSeoOptimizerStep(1);
+                    }}
+                    className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                  >
+                    <Eye className="h-3 w-3 mr-1" />
+                    View Details
+                  </Button>
+                </div>
               </CardContent>
             </Card>
 
@@ -2952,6 +3044,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* SEO Optimizer Details Modal */}
+    {showSeoOptimizerModal && (
+      <Dialog open={showSeoOptimizerModal} onOpenChange={setShowSeoOptimizerModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <BarChart3 className="w-6 h-6 mr-3 text-black" />
+              SEO Optimizer Technology Details
+              <Badge className="ml-3 bg-black text-white">{seoOptimizerStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    seoOptimizerStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {seoOptimizerStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${seoOptimizerStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {seoOptimizerStep}: {
+                seoOptimizerStep === 1 ? 'System Overview' :
+                seoOptimizerStep === 2 ? 'AI Capabilities' :
+                seoOptimizerStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: System Overview */}
+          {seoOptimizerStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <BarChart3 className="w-5 h-5 mr-2" />
+                  SEO Optimization Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Optimizations</span>
+                        <div className="flex items-center">
+                          <Search className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{seoOptimizerData.overview.totalOptimizations.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">SEO optimizations performed</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Analyses</span>
+                        <span className="font-bold text-blue-600">{seoOptimizerData.overview.dailyAnalyzes.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Content analyses today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Optimization Accuracy</span>
+                        <span className="font-bold text-purple-600">{seoOptimizerData.overview.optimizationAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">SEO recommendation accuracy</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{seoOptimizerData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average analysis time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-orange-600">{seoOptimizerData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion editors optimizing</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Average Ranking</span>
+                        <span className="font-bold text-red-600">{seoOptimizerData.overview.averageRanking}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">SERP position achieved</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Keywords Tracked</span>
+                        <span className="font-bold text-indigo-600">{seoOptimizerData.overview.keywordsTracked.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion keywords monitored</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Content Categories</span>
+                        <span className="font-bold text-teal-600">{seoOptimizerData.overview.contentCategories}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion categories optimized</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    AI-Powered SEO Intelligence
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our SEO Optimizer leverages advanced natural language processing and machine learning algorithms trained specifically on fashion content to deliver industry-leading optimization recommendations.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">23.8K+</div>
+                      <div className="text-xs text-gray-600">Optimizations Performed</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">97.8%</div>
+                      <div className="text-xs text-gray-600">Optimization Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-red-600 mb-1">#4.2</div>
+                      <div className="text-xs text-gray-600">Average SERP Position</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowSeoOptimizerModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setSeoOptimizerStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {seoOptimizerStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced SEO Optimization Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* Content Analysis */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <FileText className="w-4 h-4 mr-2 text-green-500" />
+                      {seoOptimizerData.capabilities.contentAnalysis.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{seoOptimizerData.capabilities.contentAnalysis.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Analysis Accuracy</div>
+                        <div className="font-bold text-green-600">{seoOptimizerData.capabilities.contentAnalysis.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{seoOptimizerData.capabilities.contentAnalysis.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {seoOptimizerData.capabilities.contentAnalysis.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Keyword Optimization */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Search className="w-4 h-4 mr-2 text-blue-500" />
+                      {seoOptimizerData.capabilities.keywordOptimization.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{seoOptimizerData.capabilities.keywordOptimization.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Keyword Accuracy</div>
+                        <div className="font-bold text-blue-600">{seoOptimizerData.capabilities.keywordOptimization.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Research Time</div>
+                        <div className="font-bold text-green-600">{seoOptimizerData.capabilities.keywordOptimization.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {seoOptimizerData.capabilities.keywordOptimization.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Technical SEO */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Settings className="w-4 h-4 mr-2 text-purple-500" />
+                      {seoOptimizerData.capabilities.technicalSeo.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{seoOptimizerData.capabilities.technicalSeo.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Technical Accuracy</div>
+                        <div className="font-bold text-purple-600">{seoOptimizerData.capabilities.technicalSeo.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Analysis Time</div>
+                        <div className="font-bold text-green-600">{seoOptimizerData.capabilities.technicalSeo.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {seoOptimizerData.capabilities.technicalSeo.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSeoOptimizerStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setSeoOptimizerStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {seoOptimizerStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  SEO Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced SEO Technology Stack
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.dataProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.algorithmUpdates}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.cloudInfrastructure}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{seoOptimizerData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{seoOptimizerData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{seoOptimizerData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{seoOptimizerData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{seoOptimizerData.userMetrics.optimizationSuccess}%</div>
+                        <div className="text-xs text-gray-600">Optimization Success</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{seoOptimizerData.userMetrics.rankingImprovement}%</div>
+                        <div className="text-xs text-gray-600">Ranking Improvement</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{seoOptimizerData.userMetrics.trafficIncrease}%</div>
+                        <div className="text-xs text-gray-600">Traffic Increase</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSeoOptimizerStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setSeoOptimizerStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {seoOptimizerStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional SEO Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion SEO Management
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <PenTool className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial SEO Workflows
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.editorialSeoWorkflows}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-purple-500" />
+                          Competitor Analysis
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.competitorAnalysis}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-green-500" />
+                          Ranking Tracking
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.rankingTracking}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Lightbulb className="w-4 h-4 mr-2 text-orange-500" />
+                          Content Planning
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.contentPlanning}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-red-500" />
+                          Reporting Analytics
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.reportingAnalytics}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-indigo-500" />
+                          Customization
+                        </h5>
+                        <p className="text-sm text-gray-700">{seoOptimizerData.professionalFeatures.customization}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Dominate Fashion Search Rankings?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced SEO optimization with 97.8% accuracy and professional-grade analytics. 
+                    Transform your fashion content strategy with intelligent SEO insights.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        23.8K+ Optimizations
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        97.8% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        #4.2 Average Ranking
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <BarChart3 className="w-4 h-4 mr-2" />
+                      Launch SEO Optimizer
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSeoOptimizerStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowSeoOptimizerModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
