@@ -123,8 +123,10 @@ export default function TalentHub() {
   const [isChallengeDetailsModalOpen, setIsChallengeDetailsModalOpen] = useState(false);
   const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
+  const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
 
@@ -353,6 +355,11 @@ export default function TalentHub() {
     });
   };
 
+  const handleViewProfile = (talent: TalentProfile) => {
+    setSelectedTalentForProfile(talent);
+    setIsProfileModalOpen(true);
+  };
+
   const calculateBookingCost = () => {
     if (!selectedTalentForBooking) return 0;
     
@@ -444,18 +451,30 @@ export default function TalentHub() {
             )}
           </div>
 
-          <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-            <div className="text-sm">
-              <span className="font-semibold text-black">${profile.hourlyRate}/hr</span>
-              <span className="text-gray-600 ml-2">• {profile.completedProjects} projects</span>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <div className="text-sm">
+                <span className="font-semibold text-black">${profile.hourlyRate}/hr</span>
+                <span className="text-gray-600 ml-2">• {profile.completedProjects} projects</span>
+              </div>
             </div>
-            <Button 
-              size="sm" 
-              className="bg-black text-white hover:bg-gray-800"
-              onClick={() => handleBookSession(profile)}
-            >
-              Book Now
-            </Button>
+            <div className="flex gap-2">
+              <Button 
+                size="sm" 
+                variant="outline"
+                className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                onClick={() => handleViewProfile(profile)}
+              >
+                View Profile
+              </Button>
+              <Button 
+                size="sm" 
+                className="flex-1 bg-black text-white hover:bg-gray-800"
+                onClick={() => handleBookSession(profile)}
+              >
+                Book Now
+              </Button>
+            </div>
           </div>
         </div>
       </CardContent>
@@ -1759,6 +1778,349 @@ export default function TalentHub() {
                     }}
                   >
                     {bookingStep === 4 ? 'Confirm Booking' : 'Next'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Profile Details Modal */}
+      <Dialog open={isProfileModalOpen} onOpenChange={setIsProfileModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Talent Profile
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTalentForProfile && (
+            <div className="space-y-6">
+              {/* Profile Header */}
+              <div className="bg-gray-50 rounded-lg p-6">
+                <div className="flex items-start gap-6">
+                  <img 
+                    src={selectedTalentForProfile.avatar} 
+                    alt={selectedTalentForProfile.name}
+                    className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-lg"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-start justify-between mb-4">
+                      <div>
+                        <div className="flex items-center gap-3 mb-2">
+                          <h2 className="text-3xl font-bold text-black">{selectedTalentForProfile.name}</h2>
+                          {selectedTalentForProfile.verified && (
+                            <Badge className="bg-blue-100 text-blue-800 flex items-center gap-1">
+                              <Verified className="h-3 w-3" />
+                              Verified
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-xl text-gray-600 mb-2">{selectedTalentForProfile.specialty}</p>
+                        <div className="flex items-center gap-2 text-gray-600">
+                          <MapPin className="h-4 w-4" />
+                          <span>{selectedTalentForProfile.location}</span>
+                        </div>
+                      </div>
+                      <Badge className={`text-sm px-3 py-1 ${
+                        selectedTalentForProfile.availability === 'Available' ? 'bg-green-100 text-green-800' :
+                        selectedTalentForProfile.availability === 'Busy' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {selectedTalentForProfile.availability}
+                      </Badge>
+                    </div>
+
+                    {/* Key Metrics */}
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="flex items-center justify-center gap-1 mb-1">
+                          <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                          <span className="font-bold text-black text-lg">{selectedTalentForProfile.rating}</span>
+                        </div>
+                        <p className="text-xs text-gray-600">Rating</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black text-lg">${selectedTalentForProfile.hourlyRate}</div>
+                        <p className="text-xs text-gray-600">Per Hour</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black text-lg">{selectedTalentForProfile.completedProjects}</div>
+                        <p className="text-xs text-gray-600">Projects</p>
+                      </div>
+                      <div className="text-center p-3 bg-white rounded-lg border">
+                        <div className="font-bold text-black text-lg">{(selectedTalentForProfile.followers / 1000).toFixed(1)}K</div>
+                        <p className="text-xs text-gray-600">Followers</p>
+                      </div>
+                    </div>
+
+                    {/* Quick Actions */}
+                    <div className="flex gap-3">
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => {
+                          setIsProfileModalOpen(false);
+                          handleBookSession(selectedTalentForProfile);
+                        }}
+                      >
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Book Session
+                      </Button>
+                      <Button variant="outline" className="border-gray-300 hover:border-black">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Send Message
+                      </Button>
+                      <Button variant="outline" className="border-gray-300 hover:border-black">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Follow
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Detailed Information Tabs */}
+              <div className="grid md:grid-cols-3 gap-6">
+                {/* About & Skills */}
+                <div className="md:col-span-2 space-y-6">
+                  {/* About Section */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">About</h3>
+                    <p className="text-gray-700 leading-relaxed mb-4">
+                      {selectedTalentForProfile.name} is a highly experienced {selectedTalentForProfile.specialty.toLowerCase()} with over {Math.floor(selectedTalentForProfile.completedProjects / 10)} years in the fashion industry. Known for innovative approaches and exceptional attention to detail, they have worked with leading brands and emerging designers alike.
+                    </p>
+                    <p className="text-gray-700 leading-relaxed">
+                      Specializing in cutting-edge fashion technology and sustainable design practices, {selectedTalentForProfile.name} brings both creative vision and technical expertise to every project. Their collaborative approach ensures client satisfaction while pushing creative boundaries.
+                    </p>
+                  </div>
+
+                  {/* Skills & Expertise */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Skills & Expertise</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedTalentForProfile.skills.map((skill, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-3 py-1">
+                          {skill}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Portfolio Highlights */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Portfolio Highlights</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      {[1, 2, 3, 4].map((item) => (
+                        <div key={item} className="bg-gray-100 aspect-square rounded-lg flex items-center justify-center">
+                          <div className="text-center text-gray-500">
+                            <Camera className="h-8 w-8 mx-auto mb-2" />
+                            <p className="text-sm">Portfolio Item {item}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sidebar Information */}
+                <div className="space-y-6">
+                  {/* Professional Info */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Professional Details</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <Briefcase className="h-4 w-4 text-gray-500" />
+                        <div>
+                          <p className="text-sm text-gray-600">Experience</p>
+                          <p className="text-black font-medium">{Math.floor(selectedTalentForProfile.completedProjects / 10)}+ years</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Clock className="h-4 w-4 text-gray-500" />
+                        <div>
+                          <p className="text-sm text-gray-600">Response Time</p>
+                          <p className="text-black font-medium">Within 2 hours</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Globe className="h-4 w-4 text-gray-500" />
+                        <div>
+                          <p className="text-sm text-gray-600">Languages</p>
+                          <p className="text-black font-medium">English, French, Spanish</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Award className="h-4 w-4 text-gray-500" />
+                        <div>
+                          <p className="text-sm text-gray-600">Certifications</p>
+                          <p className="text-black font-medium">Fashion Design, Digital Marketing</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Availability Calendar */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Working Hours</h3>
+                    <div className="space-y-2">
+                      {[
+                        { day: 'Monday', hours: '9:00 AM - 6:00 PM' },
+                        { day: 'Tuesday', hours: '9:00 AM - 6:00 PM' },
+                        { day: 'Wednesday', hours: '9:00 AM - 6:00 PM' },
+                        { day: 'Thursday', hours: '9:00 AM - 6:00 PM' },
+                        { day: 'Friday', hours: '9:00 AM - 5:00 PM' },
+                        { day: 'Saturday', hours: 'By appointment' },
+                        { day: 'Sunday', hours: 'Closed' }
+                      ].map((schedule, index) => (
+                        <div key={index} className="flex justify-between text-sm">
+                          <span className="text-gray-600">{schedule.day}</span>
+                          <span className="text-black">{schedule.hours}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Earnings Overview */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Earnings Overview</h3>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Earned</span>
+                        <span className="text-black font-medium">${(selectedTalentForProfile.hourlyRate * selectedTalentForProfile.completedProjects * 3).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">This Month</span>
+                        <span className="text-black font-medium">${(selectedTalentForProfile.hourlyRate * 15).toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Average/Project</span>
+                        <span className="text-black font-medium">${(selectedTalentForProfile.hourlyRate * 3).toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Social Media Links */}
+                  <div className="bg-white border border-gray-200 rounded-lg p-6">
+                    <h3 className="text-lg font-semibold text-black mb-4">Social Media</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
+                          <span className="text-pink-600 text-xs font-bold">IG</span>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-black font-medium">@{selectedTalentForProfile.name.toLowerCase().replace(' ', '_')}</p>
+                          <p className="text-sm text-gray-600">{(selectedTalentForProfile.followers / 1000).toFixed(1)}K followers</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                          <span className="text-blue-600 text-xs font-bold">TT</span>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-black font-medium">@{selectedTalentForProfile.name.toLowerCase().replace(' ', '_')}</p>
+                          <p className="text-sm text-gray-600">{Math.floor(selectedTalentForProfile.followers * 0.7 / 1000)}K followers</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                          <span className="text-red-600 text-xs font-bold">YT</span>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-black font-medium">{selectedTalentForProfile.name}</p>
+                          <p className="text-sm text-gray-600">{Math.floor(selectedTalentForProfile.followers * 0.3 / 1000)}K subscribers</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Reviews Section */}
+              <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Client Reviews</h3>
+                <div className="space-y-4">
+                  {[
+                    {
+                      name: "Sarah Johnson",
+                      rating: 5,
+                      comment: "Absolutely incredible work! Professional, creative, and delivered exactly what we envisioned. Highly recommend!",
+                      project: "Brand Campaign Photoshoot",
+                      date: "2 weeks ago"
+                    },
+                    {
+                      name: "Michael Chen",
+                      rating: 5,
+                      comment: "Outstanding attention to detail and excellent communication throughout the project. Will definitely work together again.",
+                      project: "Product Design Consultation",
+                      date: "1 month ago"
+                    },
+                    {
+                      name: "Emma Rodriguez",
+                      rating: 4,
+                      comment: "Great creative vision and professional approach. Delivered high-quality results on time and within budget.",
+                      project: "Fashion Portfolio Review",
+                      date: "2 months ago"
+                    }
+                  ].map((review, index) => (
+                    <div key={index} className="border-b border-gray-100 pb-4 last:border-b-0">
+                      <div className="flex items-start justify-between mb-2">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="font-medium text-black">{review.name}</span>
+                            <div className="flex items-center gap-1">
+                              {[...Array(5)].map((_, i) => (
+                                <Star 
+                                  key={i} 
+                                  className={`h-3 w-3 ${i < review.rating ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} 
+                                />
+                              ))}
+                            </div>
+                          </div>
+                          <p className="text-sm text-gray-600">{review.project}</p>
+                        </div>
+                        <span className="text-sm text-gray-500">{review.date}</span>
+                      </div>
+                      <p className="text-gray-700 text-sm">{review.comment}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setIsProfileModalOpen(false)}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  Close Profile
+                </Button>
+
+                <div className="flex gap-3">
+                  <Button 
+                    variant="outline"
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      toast({
+                        title: "Message Sent",
+                        description: `Your message has been sent to ${selectedTalentForProfile.name}.`,
+                      });
+                    }}
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setIsProfileModalOpen(false);
+                      handleBookSession(selectedTalentForProfile);
+                    }}
+                  >
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Book Session Now
                   </Button>
                 </div>
               </div>
