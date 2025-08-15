@@ -214,6 +214,8 @@ export default function FashionVideos() {
   const [uploadDetailsStep, setUploadDetailsStep] = useState(1);
   const [showSeriesDetailsModal, setShowSeriesDetailsModal] = useState(false);
   const [seriesDetailsStep, setSeriesDetailsStep] = useState(1);
+  const [showSubscriptionDetailsModal, setShowSubscriptionDetailsModal] = useState(false);
+  const [subscriptionDetailsStep, setSubscriptionDetailsStep] = useState(1);
   const [watchHistory, setWatchHistory] = useState<string[]>([]);
   const [subscriptions, setSubscriptions] = useState<string[]>([]);
   const [likedVideos, setLikedVideos] = useState<string[]>([]);
@@ -539,6 +541,82 @@ export default function FashionVideos() {
       contentQuality: 96.1,
       platformReliability: 98.7,
       audienceGrowth: 156.8
+    }
+  });
+
+  // Comprehensive Subscription Platform Data
+  const [subscriptionPlatformData] = useState({
+    overview: {
+      totalSubscribers: 2847650,
+      activeSubscriptions: 1893420,
+      subscriptionRate: "87.3%",
+      averageRetention: "14.2 months",
+      monthlyGrowth: "+23.4%",
+      premiumTiers: 5,
+      contentHours: "2.8M",
+      exclusiveContent: "15K+"
+    },
+    capabilities: {
+      subscriptionManagement: {
+        name: "Advanced Subscription Management Engine",
+        description: "Comprehensive subscription platform with intelligent tier management, automated billing, and personalized content delivery",
+        features: [
+          "Multi-tier subscription management with flexible pricing models and promotional campaigns",
+          "Automated billing and payment processing with global payment method support and tax compliance",
+          "Personalized content recommendations based on subscription history and fashion preferences",
+          "Advanced subscriber analytics with churn prediction, engagement tracking, and retention optimization"
+        ],
+        accuracy: "98.1%",
+        responseTime: "< 0.8s"
+      },
+      contentAccess: {
+        name: "Premium Content Access Control",
+        description: "Sophisticated content access management with tiered permissions, exclusive releases, and subscriber benefits",
+        features: [
+          "Granular content access control with tier-based permissions and exclusive subscriber content",
+          "Early access features with priority viewing for premium subscribers and beta content testing",
+          "Seamless content streaming with adaptive quality and offline download capabilities",
+          "Interactive subscriber features with live Q&A sessions, behind-scenes access, and creator meetups"
+        ],
+        accuracy: "99.4%",
+        responseTime: "< 0.5s"
+      },
+      engagementPlatform: {
+        name: "Subscriber Engagement & Community Hub",
+        description: "Advanced subscriber engagement platform with community features, exclusive events, and loyalty programs",
+        features: [
+          "Exclusive subscriber community with private forums, fashion discussions, and networking opportunities",
+          "VIP events and experiences with fashion shows, designer meetups, and exclusive shopping access",
+          "Loyalty rewards program with points accumulation, exclusive merchandise, and subscription discounts",
+          "Personalized subscriber journey with customized content paths and achievement tracking systems"
+        ],
+        accuracy: "96.8%",
+        responseTime: "< 1.2s"
+      }
+    },
+    technicalInfrastructure: {
+      subscriptionTechnology: "Advanced subscription management with automated billing cycles, payment security, and subscription analytics",
+      accessControl: "Enterprise-grade access control system with real-time permission validation and content protection",
+      paymentProcessing: "Global payment processing infrastructure with multi-currency support and fraud protection",
+      analyticsEngine: "Comprehensive subscriber analytics with behavior tracking, engagement metrics, and revenue optimization",
+      contentDelivery: "Premium content delivery network with exclusive subscriber content and adaptive streaming technology",
+      securityProtocol: "Advanced security measures with subscriber data protection, payment encryption, and content piracy prevention"
+    },
+    professionalFeatures: {
+      subscriptionStudio: "Complete subscription management studio with tier configuration, pricing optimization, and campaign management tools",
+      subscriberInsights: "Advanced subscriber analytics with demographic analysis, engagement patterns, and lifetime value tracking",
+      contentCuration: "AI-powered content curation for subscribers with personalized recommendations and exclusive content discovery",
+      revenueOptimization: "Revenue optimization tools with pricing strategies, retention campaigns, and subscription upgrade pathways",
+      communityManagement: "Professional community management with moderation tools, engagement campaigns, and subscriber support systems",
+      businessIntelligence: "Comprehensive business intelligence with subscription metrics, growth forecasting, and competitive analysis"
+    },
+    userMetrics: {
+      subscriptionSuccess: 87.3,
+      subscriberSatisfaction: 94.6,
+      retentionRate: 89.7,
+      contentEngagement: 92.4,
+      platformReliability: 99.1,
+      revenueGrowth: 234.5
     }
   });
 
@@ -3478,10 +3556,24 @@ export default function FashionVideos() {
                               <Bookmark className="w-4 h-4 mr-1" />
                               Save
                             </Button>
-                            <Button size="sm" className="bg-black text-white">
-                              <UserPlus className="w-4 h-4 mr-1" />
-                              Subscribe
-                            </Button>
+                            <div className="flex flex-col space-y-1">
+                              <Button size="sm" className="bg-black text-white">
+                                <UserPlus className="w-4 h-4 mr-1" />
+                                Subscribe
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                className="text-xs border-gray-300 text-gray-600 hover:bg-gray-100"
+                                onClick={() => {
+                                  setShowSubscriptionDetailsModal(true);
+                                  setSubscriptionDetailsStep(1);
+                                }}
+                              >
+                                <Eye className="w-3 h-3 mr-1" />
+                                Details
+                              </Button>
+                            </div>
                           </div>
                         </div>
 
@@ -6748,6 +6840,493 @@ export default function FashionVideos() {
                       <Button 
                         className="bg-black text-white hover:bg-gray-800"
                         onClick={() => setShowSeriesDetailsModal(false)}
+                      >
+                        <Check className="w-4 h-4 mr-2" />
+                        Complete
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Subscription Details Modal */}
+          {showSubscriptionDetailsModal && (
+            <Dialog open={showSubscriptionDetailsModal} onOpenChange={setShowSubscriptionDetailsModal}>
+              <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold flex items-center text-black">
+                    <UserPlus className="w-6 h-6 mr-3 text-black" />
+                    Fashion Subscription Platform Details
+                    <Badge className="ml-3 bg-black text-white">{subscriptionDetailsStep} of 4</Badge>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {/* Step Progress Indicator */}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                          subscriptionDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {subscriptionDetailsStep > step ? <Check className="w-5 h-5" /> : step}
+                        </div>
+                        {step < 4 && <div className={`w-12 h-1 ${subscriptionDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Step {subscriptionDetailsStep}: {
+                      subscriptionDetailsStep === 1 ? 'Subscription Overview' :
+                      subscriptionDetailsStep === 2 ? 'Platform Capabilities' :
+                      subscriptionDetailsStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+                    }
+                  </div>
+                </div>
+
+                {/* Step 1: Subscription Overview */}
+                {subscriptionDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <UserPlus className="w-5 h-5 mr-2" />
+                        Fashion Subscription Platform
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Total Subscribers</span>
+                              <div className="flex items-center">
+                                <Users className="w-4 h-4 mr-1 text-blue-500" />
+                                <span className="font-bold text-blue-600">{subscriptionPlatformData.overview.totalSubscribers.toLocaleString()}</span>
+                              </div>
+                            </div>
+                            <div className="text-xs text-gray-500">Fashion platform subscribers</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Active Subscriptions</span>
+                              <span className="font-bold text-green-600">{subscriptionPlatformData.overview.activeSubscriptions.toLocaleString()}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Currently active subscriptions</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Subscription Rate</span>
+                              <span className="font-bold text-purple-600">{subscriptionPlatformData.overview.subscriptionRate}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Conversion rate to subscriptions</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Average Retention</span>
+                              <span className="font-bold text-orange-600">{subscriptionPlatformData.overview.averageRetention}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Average subscriber retention</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Monthly Growth</span>
+                              <span className="font-bold text-green-600">{subscriptionPlatformData.overview.monthlyGrowth}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Month-over-month growth</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Premium Tiers</span>
+                              <span className="font-bold text-indigo-600">{subscriptionPlatformData.overview.premiumTiers}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Subscription tier options</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Content Hours</span>
+                              <span className="font-bold text-red-600">{subscriptionPlatformData.overview.contentHours}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Total premium content hours</div>
+                          </div>
+                          
+                          <div className="bg-white rounded-lg p-4 border">
+                            <div className="flex items-center justify-between mb-2">
+                              <span className="text-sm font-medium text-gray-600">Exclusive Content</span>
+                              <span className="font-bold text-teal-600">{subscriptionPlatformData.overview.exclusiveContent}</span>
+                            </div>
+                            <div className="text-xs text-gray-500">Subscriber-only content pieces</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                        <h4 className="font-bold text-black mb-3 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-blue-500" />
+                          Premium Fashion Subscription Network
+                        </h4>
+                        <p className="text-gray-700 mb-4">
+                          Our subscription platform delivers exclusive fashion content with premium access to designer insights, early releases, and VIP community features.
+                        </p>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-blue-600 mb-1">2.8M</div>
+                            <div className="text-xs text-gray-600">Total Subscribers</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-purple-600 mb-1">87.3%</div>
+                            <div className="text-xs text-gray-600">Subscription Rate</div>
+                          </div>
+                          <div className="bg-white rounded-lg p-3 border text-center">
+                            <div className="text-2xl font-bold text-green-600 mb-1">14.2</div>
+                            <div className="text-xs text-gray-600">Avg Retention (months)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setShowSubscriptionDetailsModal(false)}>
+                        Close
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSubscriptionDetailsStep(2)}
+                      >
+                        Next: Platform Capabilities
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Platform Capabilities */}
+                {subscriptionDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Sparkles className="w-5 h-5 mr-2" />
+                        Advanced Subscription Capabilities
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        {/* Subscription Management */}
+                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Settings className="w-4 h-4 mr-2 text-green-500" />
+                            {subscriptionPlatformData.capabilities.subscriptionManagement.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{subscriptionPlatformData.capabilities.subscriptionManagement.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Management Accuracy</div>
+                              <div className="font-bold text-green-600">{subscriptionPlatformData.capabilities.subscriptionManagement.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{subscriptionPlatformData.capabilities.subscriptionManagement.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {subscriptionPlatformData.capabilities.subscriptionManagement.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Content Access */}
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Shield className="w-4 h-4 mr-2 text-purple-500" />
+                            {subscriptionPlatformData.capabilities.contentAccess.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{subscriptionPlatformData.capabilities.contentAccess.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Access Control Accuracy</div>
+                              <div className="font-bold text-purple-600">{subscriptionPlatformData.capabilities.contentAccess.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Access Time</div>
+                              <div className="font-bold text-green-600">{subscriptionPlatformData.capabilities.contentAccess.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {subscriptionPlatformData.capabilities.contentAccess.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Engagement Platform */}
+                        <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Users className="w-4 h-4 mr-2 text-blue-500" />
+                            {subscriptionPlatformData.capabilities.engagementPlatform.name}
+                          </h4>
+                          <p className="text-gray-700 mb-4">{subscriptionPlatformData.capabilities.engagementPlatform.description}</p>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Engagement Accuracy</div>
+                              <div className="font-bold text-blue-600">{subscriptionPlatformData.capabilities.engagementPlatform.accuracy}</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                              <div className="font-bold text-green-600">{subscriptionPlatformData.capabilities.engagementPlatform.responseTime}</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-2">
+                            {subscriptionPlatformData.capabilities.engagementPlatform.features.map((feature, index) => (
+                              <div key={index} className="flex items-start space-x-2">
+                                <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{feature}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSubscriptionDetailsStep(1)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSubscriptionDetailsStep(3)}
+                      >
+                        Next: Technical Infrastructure
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Technical Infrastructure */}
+                {subscriptionDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Settings className="w-5 h-5 mr-2" />
+                        Subscription Infrastructure & Performance
+                      </h3>
+                      
+                      <div className="grid grid-cols-1 gap-6">
+                        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <HardDrive className="w-4 h-4 mr-2 text-blue-500" />
+                            Advanced Subscription Technology Stack
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex items-start space-x-2">
+                              <Check className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.subscriptionTechnology}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.accessControl}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <CreditCard className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.paymentProcessing}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <BarChart3 className="w-4 h-4 text-orange-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.analyticsEngine}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Globe className="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.contentDelivery}</span>
+                            </div>
+                            <div className="flex items-start space-x-2">
+                              <Lock className="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0" />
+                              <span className="text-sm text-gray-700">{subscriptionPlatformData.technicalInfrastructure.securityProtocol}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                          <h4 className="font-bold text-black mb-3 flex items-center">
+                            <Activity className="w-4 h-4 mr-2 text-purple-500" />
+                            Subscription Performance Metrics
+                          </h4>
+                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-purple-600 mb-1">{subscriptionPlatformData.userMetrics.subscriptionSuccess}%</div>
+                              <div className="text-xs text-gray-600">Subscription Success</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-blue-600 mb-1">{subscriptionPlatformData.userMetrics.subscriberSatisfaction}%</div>
+                              <div className="text-xs text-gray-600">Subscriber Satisfaction</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-green-600 mb-1">{subscriptionPlatformData.userMetrics.retentionRate}%</div>
+                              <div className="text-xs text-gray-600">Retention Rate</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-orange-600 mb-1">{subscriptionPlatformData.userMetrics.contentEngagement}%</div>
+                              <div className="text-xs text-gray-600">Content Engagement</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-red-600 mb-1">{subscriptionPlatformData.userMetrics.platformReliability}%</div>
+                              <div className="text-xs text-gray-600">Platform Reliability</div>
+                            </div>
+                            <div className="bg-white rounded-lg p-3 border text-center">
+                              <div className="text-lg font-bold text-indigo-600 mb-1">{subscriptionPlatformData.userMetrics.revenueGrowth}%</div>
+                              <div className="text-xs text-gray-600">Revenue Growth</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSubscriptionDetailsStep(2)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setSubscriptionDetailsStep(4)}
+                      >
+                        Next: Professional Features
+                        <ChevronRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Features */}
+                {subscriptionDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="bg-gray-50 rounded-lg p-6">
+                      <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                        <Crown className="w-5 h-5 mr-2" />
+                        Professional Subscription Solutions
+                      </h3>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                        <h4 className="font-bold text-black mb-4 flex items-center">
+                          <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                          Enterprise Fashion Subscription Management
+                        </h4>
+                        
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Settings className="w-4 h-4 mr-2 text-blue-500" />
+                                Subscription Studio
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.subscriptionStudio}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                                Subscriber Insights
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.subscriberInsights}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                                Content Curation
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.contentCuration}</p>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-4">
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <DollarSign className="w-4 h-4 mr-2 text-red-500" />
+                                Revenue Optimization
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.revenueOptimization}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Users className="w-4 h-4 mr-2 text-orange-500" />
+                                Community Management
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.communityManagement}</p>
+                            </div>
+                            
+                            <div className="bg-white rounded-lg p-4 border">
+                              <h5 className="font-semibold text-black mb-2 flex items-center">
+                                <Brain className="w-4 h-4 mr-2 text-indigo-500" />
+                                Business Intelligence
+                              </h5>
+                              <p className="text-sm text-gray-700">{subscriptionPlatformData.professionalFeatures.businessIntelligence}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="bg-black text-white rounded-lg p-6">
+                        <h4 className="font-bold text-white mb-3 flex items-center">
+                          <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                          Ready to Transform Your Fashion Subscription Strategy?
+                        </h4>
+                        <p className="text-gray-300 mb-4">
+                          Access advanced subscription management with 87.3% success rate and professional-grade subscriber analytics. 
+                          Transform your fashion content monetization with intelligent subscription platform capabilities.
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center space-x-4">
+                            <Badge className="bg-purple-600 text-white">
+                              2.8M Subscribers
+                            </Badge>
+                            <Badge className="bg-blue-600 text-white">
+                              87.3% Success
+                            </Badge>
+                            <Badge className="bg-green-600 text-white">
+                              14.2 Mo Retention
+                            </Badge>
+                          </div>
+                          <Button 
+                            className="bg-white text-black hover:bg-gray-100"
+                          >
+                            <UserPlus className="w-4 h-4 mr-2" />
+                            Launch Subscription Studio
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex justify-between">
+                      <Button variant="outline" onClick={() => setSubscriptionDetailsStep(3)}>
+                        <ArrowLeft className="w-4 h-4 mr-2" />
+                        Previous
+                      </Button>
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => setShowSubscriptionDetailsModal(false)}
                       >
                         <Check className="w-4 h-4 mr-2" />
                         Complete
