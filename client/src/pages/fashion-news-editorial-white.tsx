@@ -145,6 +145,8 @@ export default function FashionNewsEditorial() {
   const [launchPhotoEditorDetailsStep, setLaunchPhotoEditorDetailsStep] = useState(1);
   const [showAnalyticsStudioDetails, setShowAnalyticsStudioDetails] = useState(false);
   const [analyticsStudioDetailsStep, setAnalyticsStudioDetailsStep] = useState(1);
+  const [showSeoOptimizerDetails, setShowSeoOptimizerDetails] = useState(false);
+  const [seoOptimizerDetailsStep, setSeoOptimizerDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -722,6 +724,12 @@ export default function FashionNewsEditorial() {
     setAnalyticsStudioDetailsStep(1);
   };
 
+  // Handler for SEO Optimizer Details
+  const handleSeoOptimizerDetails = () => {
+    setShowSeoOptimizerDetails(true);
+    setSeoOptimizerDetailsStep(1);
+  };
+
   const renderMainContent = () => {
     if (isWriting) {
       return (
@@ -879,10 +887,28 @@ export default function FashionNewsEditorial() {
                   </Button>
                 </div>
                 <div className="space-y-2">
-                  <Button className="w-full bg-black text-white">
-                    <BarChart3 className="h-4 w-4 mr-2" />
-                    SEO Optimizer
-                  </Button>
+                  <div className="flex gap-1">
+                    <Button 
+                      className="flex-1 bg-black text-white"
+                      onClick={() => {
+                        toast({
+                          title: "SEO Optimizer Launched",
+                          description: "Opening comprehensive SEO optimization tools...",
+                        });
+                      }}
+                    >
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      SEO Optimizer
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={handleSeoOptimizerDetails}
+                      className="border-black text-black bg-white text-xs px-2"
+                    >
+                      Details
+                    </Button>
+                  </div>
                   <Button
                     variant="outline"
                     size="sm"
@@ -8752,6 +8778,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowAnalyticsStudioDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* SEO Optimizer Details Modal */}
+    {showSeoOptimizerDetails && (
+      <Dialog open={showSeoOptimizerDetails} onOpenChange={setShowSeoOptimizerDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Search className="h-8 w-8 text-black" />
+              SEO Optimizer Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered SEO optimization platform with comprehensive search engine analysis, keyword optimization, and intelligent content enhancement for maximum editorial visibility
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                seoOptimizerDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                seoOptimizerDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                seoOptimizerDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {seoOptimizerDetailsStep === 1 && "SEO Optimizer Overview"}
+                {seoOptimizerDetailsStep === 2 && "Optimization Capabilities"}
+                {seoOptimizerDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {seoOptimizerDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: SEO Optimizer Overview */}
+          {seoOptimizerDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">SEO Optimizer Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered SEO optimization platform providing comprehensive search engine analysis, 
+                  keyword optimization, and intelligent content enhancement with real-time search ranking monitoring 
+                  and sophisticated editorial SEO optimization for maximum visibility and impact.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Search className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">94,672</h4>
+                    <p className="text-gray-600 text-sm">SEO Optimizations Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">96.8%</h4>
+                    <p className="text-gray-600 text-sm">Ranking Improvement Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">2.1s</h4>
+                    <p className="text-gray-600 text-sm">Average Optimization Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Target className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">62.4K</h4>
+                    <p className="text-gray-600 text-sm">Keywords Optimized</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSeoOptimizerDetailsStep(2)}
+                >
+                  View Optimization Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Optimization Capabilities */}
+          {seoOptimizerDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced SEO Optimization Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered SEO optimization capabilities featuring intelligent keyword analysis, 
+                  search engine ranking enhancement, comprehensive content optimization, and professional 
+                  editorial SEO tools with real-time performance tracking and advanced search visibility optimization.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial SEO with AI Optimization?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI SEO capabilities with 96.8% ranking improvement rate and professional-grade optimization tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">94K+ SEO Optimizations</Badge>
+                    <Badge className="bg-green-600 text-white">96.8% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Search className="w-4 h-4 mr-2" />
+                    Start SEO Optimization
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSeoOptimizerDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setSeoOptimizerDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {seoOptimizerDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered SEO Optimization Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent SEO optimization recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your editorial search visibility effectiveness, enhance content rankings, and maximize search engine impact with 
+                  personalized SEO suggestions and professional guidance for seamless search optimization.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Search className="h-6 w-6 text-blue-600" />
+                      Smart SEO Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent SEO optimization recommendations based on comprehensive search analysis, 
+                      keyword assessment, and professional search engine optimization standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Keywords</Badge>
+                          <span className="text-black font-semibold text-sm">Keyword Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 18 keywords to improve search ranking score from 7.1 to 9.4.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Content</Badge>
+                          <span className="text-black font-semibold text-sm">Content Optimization</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 14 SEO enhancements to boost content visibility and search performance.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      SEO Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced SEO performance optimization recommendations to enhance search visibility, 
+                      ranking improvements, and overall editorial search engine optimization metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Search Ranking Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 95%+ ranking score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">88.4%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Content Optimization</h5>
+                          <p className="text-gray-600 text-xs">Optimize for search engines</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.3/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Search className="h-4 w-4 mr-2" />
+                      Apply All SEO Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Editorial SEO with AI Optimization?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI SEO capabilities with 96.8% ranking improvement rate and professional-grade optimization tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">94K+ SEO Optimizations</Badge>
+                    <Badge className="bg-green-600 text-white">96.8% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Search className="w-4 h-4 mr-2" />
+                    Start SEO Optimization
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setSeoOptimizerDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowSeoOptimizerDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
