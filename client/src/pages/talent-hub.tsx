@@ -91,6 +91,24 @@ interface Notification {
   };
 }
 
+interface BookingSession {
+  id: string;
+  talentId: string;
+  clientName: string;
+  clientEmail: string;
+  sessionType: 'consultation' | 'photoshoot' | 'design' | 'styling' | 'portfolio-review';
+  date: string;
+  time: string;
+  duration: number; // in hours
+  hourlyRate: number;
+  totalCost: number;
+  location: 'remote' | 'studio' | 'on-location';
+  specialRequests: string;
+  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  equipment?: string[];
+  additionalServices?: string[];
+}
+
 export default function TalentHub() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('discover');
@@ -104,8 +122,11 @@ export default function TalentHub() {
   const [isJoinChallengeModalOpen, setIsJoinChallengeModalOpen] = useState(false);
   const [isChallengeDetailsModalOpen, setIsChallengeDetailsModalOpen] = useState(false);
   const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
+  const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
+  const [bookingStep, setBookingStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -118,6 +139,21 @@ export default function TalentHub() {
     concept: '',
     timeline: '',
     resources: ''
+  });
+
+  const [bookingForm, setBookingForm] = useState({
+    clientName: '',
+    clientEmail: '',
+    clientPhone: '',
+    sessionType: '',
+    date: '',
+    time: '',
+    duration: 1,
+    location: 'remote',
+    specialRequests: '',
+    equipment: [] as string[],
+    additionalServices: [] as string[],
+    totalCost: 0
   });
 
   const [profiles] = useState<TalentProfile[]>([
@@ -297,6 +333,37 @@ export default function TalentHub() {
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
+  const handleBookSession = (talent: TalentProfile) => {
+    setSelectedTalentForBooking(talent);
+    setIsBookingModalOpen(true);
+    setBookingStep(1);
+    setBookingForm({
+      clientName: '',
+      clientEmail: '',
+      clientPhone: '',
+      sessionType: '',
+      date: '',
+      time: '',
+      duration: 1,
+      location: 'remote',
+      specialRequests: '',
+      equipment: [],
+      additionalServices: [],
+      totalCost: talent.hourlyRate
+    });
+  };
+
+  const calculateBookingCost = () => {
+    if (!selectedTalentForBooking) return 0;
+    
+    const baseCost = selectedTalentForBooking.hourlyRate * bookingForm.duration;
+    const equipmentCost = bookingForm.equipment.length * 50; // $50 per equipment item
+    const servicesCost = bookingForm.additionalServices.length * 100; // $100 per additional service
+    const locationMultiplier = bookingForm.location === 'on-location' ? 1.5 : 1;
+    
+    return Math.round((baseCost + equipmentCost + servicesCost) * locationMultiplier);
+  };
+
   const filteredProfiles = profiles.filter(profile => {
     const matchesSearch = profile.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          profile.specialty.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -382,7 +449,11 @@ export default function TalentHub() {
               <span className="font-semibold text-black">${profile.hourlyRate}/hr</span>
               <span className="text-gray-600 ml-2">• {profile.completedProjects} projects</span>
             </div>
-            <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+            <Button 
+              size="sm" 
+              className="bg-black text-white hover:bg-gray-800"
+              onClick={() => handleBookSession(profile)}
+            >
               Book Now
             </Button>
           </div>
@@ -1278,6 +1349,421 @@ export default function TalentHub() {
               </Button>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Booking Session Modal */}
+      <Dialog open={isBookingModalOpen} onOpenChange={setIsBookingModalOpen}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Book Session with {selectedTalentForBooking?.name}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTalentForBooking && (
+            <div className="space-y-6">
+              {/* Talent Summary */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <div className="flex items-center gap-4">
+                  <img 
+                    src={selectedTalentForBooking.avatar} 
+                    alt={selectedTalentForBooking.name}
+                    className="w-16 h-16 rounded-full object-cover"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-black">{selectedTalentForBooking.name}</h3>
+                      {selectedTalentForBooking.verified && <Verified className="h-4 w-4 text-blue-500" />}
+                    </div>
+                    <p className="text-sm text-gray-600">{selectedTalentForBooking.specialty}</p>
+                    <div className="flex items-center gap-4 mt-2">
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                        <span className="text-sm font-medium text-black">{selectedTalentForBooking.rating}</span>
+                      </div>
+                      <span className="text-sm text-gray-600">${selectedTalentForBooking.hourlyRate}/hr</span>
+                      <Badge className={`text-xs ${
+                        selectedTalentForBooking.availability === 'Available' ? 'bg-green-100 text-green-800' :
+                        selectedTalentForBooking.availability === 'Busy' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {selectedTalentForBooking.availability}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Step Indicator */}
+              <div className="flex items-center justify-center space-x-4 mb-6">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className={`flex items-center ${step < 4 ? 'flex-1' : ''}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= bookingStep 
+                        ? 'bg-black text-white' 
+                        : 'bg-gray-200 text-gray-500'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`flex-1 h-0.5 mx-2 ${
+                        step < bookingStep ? 'bg-black' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Step Content */}
+              {bookingStep === 1 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Contact Information</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Full Name</label>
+                      <Input
+                        value={bookingForm.clientName}
+                        onChange={(e) => setBookingForm({...bookingForm, clientName: e.target.value})}
+                        placeholder="Enter your full name"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Email Address</label>
+                      <Input
+                        type="email"
+                        value={bookingForm.clientEmail}
+                        onChange={(e) => setBookingForm({...bookingForm, clientEmail: e.target.value})}
+                        placeholder="Enter your email"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Phone Number</label>
+                    <Input
+                      value={bookingForm.clientPhone}
+                      onChange={(e) => setBookingForm({...bookingForm, clientPhone: e.target.value})}
+                      placeholder="Enter your phone number"
+                      className="border-gray-300 focus:border-black"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {bookingStep === 2 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Session Details</h3>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Session Type</label>
+                    <Select value={bookingForm.sessionType} onValueChange={(value) => setBookingForm({...bookingForm, sessionType: value})}>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue placeholder="Select session type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="consultation">Creative Consultation</SelectItem>
+                        <SelectItem value="photoshoot">Photo Shoot</SelectItem>
+                        <SelectItem value="design">Fashion Design Session</SelectItem>
+                        <SelectItem value="styling">Personal Styling</SelectItem>
+                        <SelectItem value="portfolio-review">Portfolio Review</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Date</label>
+                      <Input
+                        type="date"
+                        value={bookingForm.date}
+                        onChange={(e) => setBookingForm({...bookingForm, date: e.target.value})}
+                        className="border-gray-300 focus:border-black"
+                        min={new Date().toISOString().split('T')[0]}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Time</label>
+                      <Input
+                        type="time"
+                        value={bookingForm.time}
+                        onChange={(e) => setBookingForm({...bookingForm, time: e.target.value})}
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Duration (hours)</label>
+                      <Select 
+                        value={bookingForm.duration.toString()} 
+                        onValueChange={(value) => setBookingForm({...bookingForm, duration: parseInt(value)})}
+                      >
+                        <SelectTrigger className="bg-white border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 hour</SelectItem>
+                          <SelectItem value="2">2 hours</SelectItem>
+                          <SelectItem value="3">3 hours</SelectItem>
+                          <SelectItem value="4">4 hours</SelectItem>
+                          <SelectItem value="6">6 hours</SelectItem>
+                          <SelectItem value="8">8 hours</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Location</label>
+                    <Select value={bookingForm.location} onValueChange={(value: any) => setBookingForm({...bookingForm, location: value})}>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="remote">Remote/Virtual Session</SelectItem>
+                        <SelectItem value="studio">Studio Session</SelectItem>
+                        <SelectItem value="on-location">On-Location (+50% fee)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              )}
+
+              {bookingStep === 3 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Additional Services & Equipment</h3>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-3">Equipment Needed (+$50 each)</label>
+                    <div className="grid md:grid-cols-2 gap-3">
+                      {['Professional Camera', 'Lighting Kit', 'Backdrop', 'Props Set', 'Audio Equipment', 'Makeup Kit'].map((item) => (
+                        <div key={item} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={item}
+                            checked={bookingForm.equipment.includes(item)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setBookingForm({...bookingForm, equipment: [...bookingForm.equipment, item]});
+                              } else {
+                                setBookingForm({...bookingForm, equipment: bookingForm.equipment.filter(eq => eq !== item)});
+                              }
+                            }}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor={item} className="text-sm text-gray-700">{item}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-3">Additional Services (+$100 each)</label>
+                    <div className="grid md:grid-cols-2 gap-3">
+                      {['Rush Delivery', 'Extra Revisions', 'Photo Editing', 'Concept Development', 'Style Consultation', 'Travel Coordination'].map((service) => (
+                        <div key={service} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={service}
+                            checked={bookingForm.additionalServices.includes(service)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setBookingForm({...bookingForm, additionalServices: [...bookingForm.additionalServices, service]});
+                              } else {
+                                setBookingForm({...bookingForm, additionalServices: bookingForm.additionalServices.filter(s => s !== service)});
+                              }
+                            }}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor={service} className="text-sm text-gray-700">{service}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Special Requests</label>
+                    <Textarea
+                      value={bookingForm.specialRequests}
+                      onChange={(e) => setBookingForm({...bookingForm, specialRequests: e.target.value})}
+                      placeholder="Any specific requirements, style preferences, or special instructions..."
+                      className="border-gray-300 focus:border-black min-h-[80px]"
+                    />
+                  </div>
+                </div>
+              )}
+
+              {bookingStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black">Booking Summary & Payment</h3>
+                  
+                  {/* Booking Details Summary */}
+                  <div className="bg-gray-50 rounded-lg p-6 space-y-4">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Session Details</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Client:</span>
+                            <span className="text-black">{bookingForm.clientName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Session Type:</span>
+                            <span className="text-black capitalize">{bookingForm.sessionType}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Date & Time:</span>
+                            <span className="text-black">{bookingForm.date} at {bookingForm.time}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Duration:</span>
+                            <span className="text-black">{bookingForm.duration} hour{bookingForm.duration > 1 ? 's' : ''}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Location:</span>
+                            <span className="text-black capitalize">{bookingForm.location.replace('-', ' ')}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Cost Breakdown</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Base Rate ({bookingForm.duration}h):</span>
+                            <span className="text-black">${(selectedTalentForBooking.hourlyRate * bookingForm.duration).toLocaleString()}</span>
+                          </div>
+                          {bookingForm.equipment.length > 0 && (
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Equipment ({bookingForm.equipment.length} items):</span>
+                              <span className="text-black">${(bookingForm.equipment.length * 50).toLocaleString()}</span>
+                            </div>
+                          )}
+                          {bookingForm.additionalServices.length > 0 && (
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Additional Services ({bookingForm.additionalServices.length}):</span>
+                              <span className="text-black">${(bookingForm.additionalServices.length * 100).toLocaleString()}</span>
+                            </div>
+                          )}
+                          {bookingForm.location === 'on-location' && (
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">On-Location Fee (50%):</span>
+                              <span className="text-black">${Math.round((selectedTalentForBooking.hourlyRate * bookingForm.duration) * 0.5).toLocaleString()}</span>
+                            </div>
+                          )}
+                          <div className="border-t border-gray-200 pt-2 mt-3">
+                            <div className="flex justify-between font-semibold">
+                              <span className="text-black">Total Cost:</span>
+                              <span className="text-black text-lg">${calculateBookingCost().toLocaleString()}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Selected Services */}
+                    {(bookingForm.equipment.length > 0 || bookingForm.additionalServices.length > 0) && (
+                      <div className="border-t border-gray-200 pt-4">
+                        {bookingForm.equipment.length > 0 && (
+                          <div className="mb-3">
+                            <h5 className="font-medium text-black mb-2">Equipment:</h5>
+                            <div className="flex flex-wrap gap-2">
+                              {bookingForm.equipment.map((item, index) => (
+                                <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                                  {item}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                        {bookingForm.additionalServices.length > 0 && (
+                          <div>
+                            <h5 className="font-medium text-black mb-2">Additional Services:</h5>
+                            <div className="flex flex-wrap gap-2">
+                              {bookingForm.additionalServices.map((service, index) => (
+                                <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                                  {service}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {bookingForm.specialRequests && (
+                      <div className="border-t border-gray-200 pt-4">
+                        <h5 className="font-medium text-black mb-2">Special Requests:</h5>
+                        <p className="text-sm text-gray-600 bg-white p-3 rounded border">
+                          {bookingForm.specialRequests}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Payment Information */}
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <CreditCard className="h-5 w-5 text-blue-600" />
+                      Payment & Booking Terms
+                    </h4>
+                    <ul className="text-sm text-blue-800 space-y-1">
+                      <li>• 50% deposit required to confirm booking</li>
+                      <li>• Remaining balance due on session day</li>
+                      <li>• 24-hour cancellation policy applies</li>
+                      <li>• Rescheduling available up to 48 hours in advance</li>
+                      <li>• All sessions include basic consultation and planning</li>
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Navigation Buttons */}
+              <div className="flex justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => {
+                    if (bookingStep > 1) {
+                      setBookingStep(bookingStep - 1);
+                    } else {
+                      setIsBookingModalOpen(false);
+                    }
+                  }}
+                  className="border-gray-300 hover:border-black"
+                >
+                  {bookingStep === 1 ? 'Cancel' : 'Previous'}
+                </Button>
+
+                <div className="flex items-center gap-4">
+                  {bookingStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Total Cost</div>
+                      <div className="text-xl font-bold text-black">${calculateBookingCost().toLocaleString()}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (bookingStep < 4) {
+                        setBookingStep(bookingStep + 1);
+                      } else {
+                        // Submit the booking
+                        toast({
+                          title: "Booking Confirmed!",
+                          description: `Your session with ${selectedTalentForBooking.name} has been booked. You'll receive a confirmation email shortly.`,
+                        });
+                        setIsBookingModalOpen(false);
+                        setBookingStep(1);
+                      }
+                    }}
+                  >
+                    {bookingStep === 4 ? 'Confirm Booking' : 'Next'}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
