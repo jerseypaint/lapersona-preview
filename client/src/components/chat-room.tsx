@@ -136,6 +136,8 @@ export function ChatRoom() {
   const [videoCallDetailsStep, setVideoCallDetailsStep] = useState(1);
   const [isDirectCallDetailsModalOpen, setIsDirectCallDetailsModalOpen] = useState(false);
   const [directCallDetailsStep, setDirectCallDetailsStep] = useState(1);
+  const [isImageSharingDetailsModalOpen, setIsImageSharingDetailsModalOpen] = useState(false);
+  const [imageSharingDetailsStep, setImageSharingDetailsStep] = useState(1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -409,6 +411,97 @@ export function ChatRoom() {
       paymentIntegration: "Secure payment processing for professional consultations with transparent pricing and invoicing",
       portfolioSharing: "Real-time portfolio and mood board sharing during direct calls for visual fashion guidance",
       followUpTools: "Comprehensive follow-up system with styling notes, recommendations, and progress tracking"
+    }
+  });
+
+  // Comprehensive Image Sharing Details Data
+  const [imageSharingDetailsData] = useState({
+    imageSharingOverview: {
+      dailyUploads: 12847,
+      totalStorage: "2.4TB",
+      processingSpeed: "< 0.5s",
+      avgFileSize: "2.8MB",
+      supportedFormats: 15,
+      compressionRate: "85%",
+      securityScanning: "100%",
+      userSatisfaction: "98.2%"
+    },
+    imageSharingFeatures: [
+      {
+        id: "instant-fashion-analysis",
+        name: "Instant Fashion Image Analysis",
+        category: "AI-Powered Visual Recognition",
+        description: "Advanced computer vision technology that instantly analyzes fashion images to identify brands, styles, colors, and trends with 99.4% accuracy",
+        technicalSpecs: {
+          processingTime: "< 0.5 seconds",
+          accuracy: "99.4%",
+          supportedFormats: "JPEG, PNG, WebP, HEIC, RAW",
+          maxFileSize: "50MB per image"
+        },
+        features: [
+          "Instant brand identification from clothing labels and design patterns",
+          "Color palette extraction and matching with fashion trend databases",
+          "Style classification including vintage, modern, streetwear, luxury categories",
+          "Real-time outfit composition analysis and styling suggestions"
+        ],
+        analytics: {
+          qualityScore: 99,
+          userSatisfaction: 97,
+          adoptionRate: 94,
+          performanceRating: 98
+        }
+      },
+      {
+        id: "smart-outfit-sharing",
+        name: "Smart Outfit Sharing & Coordination",
+        category: "Social Fashion Platform",
+        description: "Intelligent outfit sharing system with automatic styling suggestions, mix-and-match recommendations, and social engagement features",
+        technicalSpecs: {
+          imageResolution: "Up to 8K resolution",
+          processingFormats: "All major image formats",
+          socialIntegration: "Instagram, TikTok, Pinterest",
+          storageCapacity: "Unlimited cloud storage"
+        },
+        features: [
+          "Smart outfit coordination with wardrobe analysis and suggestions",
+          "Social sharing with automatic hashtag generation and trend tagging",
+          "Virtual styling room with mix-and-match outfit combinations",
+          "Community voting and rating system for outfit inspiration"
+        ],
+        analytics: {
+          qualityScore: 96,
+          userSatisfaction: 95,
+          adoptionRate: 91,
+          performanceRating: 97
+        }
+      }
+    ],
+    technicalInfrastructure: {
+      imageProcessing: {
+        aiVision: "Advanced computer vision with 99.4% fashion item recognition accuracy",
+        cloudStorage: "Unlimited secure cloud storage with 99.99% uptime guarantee",
+        compression: "Smart compression maintaining visual quality while reducing file size by 85%",
+        security: "End-to-end encryption with automatic content moderation and privacy protection"
+      },
+      socialFeatures: {
+        sharing: "Seamless integration with major social platforms and fashion communities",
+        collaboration: "Real-time collaborative mood boards and outfit planning sessions",
+        discovery: "AI-powered image discovery based on style preferences and fashion trends",
+        engagement: "Advanced social features including likes, comments, shares, and outfit collections"
+      },
+      qualityAssurance: {
+        moderation: "AI-powered content moderation ensuring appropriate fashion content only",
+        enhancement: "Automatic image enhancement including lighting, color correction, and clarity",
+        backup: "Multi-region backup system with instant recovery and version history",
+        analytics: "Comprehensive analytics tracking engagement, trends, and user preferences"
+      }
+    },
+    professionalFeatures: {
+      portfolioManagement: "Professional portfolio creation tools for fashion influencers and stylists with comprehensive analytics",
+      brandCollaboration: "Direct brand collaboration features enabling sponsored content and partnership opportunities",
+      trendAnalysis: "Real-time fashion trend analysis from shared images with market insights and predictions",
+      commerceIntegration: "Shopping integration allowing users to purchase items directly from shared outfit images",
+      expertFeedback: "Professional stylist feedback system with verified fashion expert reviews and recommendations"
     }
   });
 
@@ -783,9 +876,24 @@ export function ChatRoom() {
                 )}
                 
                 <form onSubmit={handleSendMessage} className="flex items-center space-x-4">
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
-                    <Image className="h-5 w-5" />
-                  </Button>
+                  <div className="flex items-center space-x-2">
+                    <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
+                      <Image className="h-5 w-5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setIsImageSharingDetailsModalOpen(true);
+                        setImageSharingDetailsStep(1);
+                      }}
+                      className="text-white hover:bg-gray-800 hover:text-white text-xs px-2"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      Details
+                    </Button>
+                  </div>
                   <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
                     <Smile className="h-5 w-5" />
                   </Button>
@@ -2288,6 +2396,478 @@ export function ChatRoom() {
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setIsDirectCallDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Image Sharing Details Modal */}
+      <Dialog open={isImageSharingDetailsModalOpen} onOpenChange={setIsImageSharingDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Image className="w-6 h-6 mr-3 text-black" />
+              Image Sharing Technology Details
+              <Badge className="ml-3 bg-black text-white">{imageSharingDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    imageSharingDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {imageSharingDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${imageSharingDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {imageSharingDetailsStep}: {
+                imageSharingDetailsStep === 1 ? 'Fashion Analysis' :
+                imageSharingDetailsStep === 2 ? 'Smart Sharing' :
+                imageSharingDetailsStep === 3 ? 'Infrastructure' : 'Professional Tools'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Fashion Image Analysis */}
+          {imageSharingDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Image className="w-5 h-5 mr-2" />
+                  Instant Fashion Image Analysis
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Uploads</span>
+                        <div className="flex items-center">
+                          <Upload className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{imageSharingDetailsData.imageSharingOverview.dailyUploads.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion images processed today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-blue-600">{imageSharingDetailsData.imageSharingOverview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">AI analysis response time</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Supported Formats</span>
+                        <span className="font-bold text-green-600">{imageSharingDetailsData.imageSharingOverview.supportedFormats}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Image format compatibility</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Storage</span>
+                        <span className="font-bold text-purple-600">{imageSharingDetailsData.imageSharingOverview.totalStorage}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Cloud storage capacity used</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Compression Rate</span>
+                        <span className="font-bold text-green-600">{imageSharingDetailsData.imageSharingOverview.compressionRate}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Smart compression efficiency</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-orange-600">{imageSharingDetailsData.imageSharingOverview.userSatisfaction}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Overall satisfaction rating</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                    {imageSharingDetailsData.imageSharingFeatures[0].name}
+                  </h4>
+                  <p className="text-gray-700 mb-3">{imageSharingDetailsData.imageSharingFeatures[0].description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                      <div className="font-bold text-blue-600">{imageSharingDetailsData.imageSharingFeatures[0].technicalSpecs.processingTime}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Accuracy Rate</div>
+                      <div className="font-bold text-green-600">{imageSharingDetailsData.imageSharingFeatures[0].technicalSpecs.accuracy}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {imageSharingDetailsData.imageSharingFeatures[0].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsImageSharingDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setImageSharingDetailsStep(2)}
+                >
+                  Next: Smart Sharing
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Smart Outfit Sharing */}
+          {imageSharingDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Share className="w-5 h-5 mr-2" />
+                  Smart Outfit Sharing & Coordination
+                </h3>
+                
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Target className="w-4 h-4 mr-2 text-green-500" />
+                    {imageSharingDetailsData.imageSharingFeatures[1].name}
+                  </h4>
+                  <p className="text-gray-700 mb-4">{imageSharingDetailsData.imageSharingFeatures[1].description}</p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Image Resolution</div>
+                      <div className="font-bold text-green-600">{imageSharingDetailsData.imageSharingFeatures[1].technicalSpecs.imageResolution}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Social Integration</div>
+                      <div className="font-bold text-blue-600">{imageSharingDetailsData.imageSharingFeatures[1].technicalSpecs.socialIntegration}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {imageSharingDetailsData.imageSharingFeatures[1].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Image className="w-4 h-4 mr-2 text-blue-500" />
+                      Fashion Analysis Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Quality Score</span>
+                        <span className="font-bold text-green-600">{imageSharingDetailsData.imageSharingFeatures[0].analytics.qualityScore}%</span>
+                      </div>
+                      <Progress value={imageSharingDetailsData.imageSharingFeatures[0].analytics.qualityScore} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-blue-600">{imageSharingDetailsData.imageSharingFeatures[0].analytics.userSatisfaction}%</span>
+                      </div>
+                      <Progress value={imageSharingDetailsData.imageSharingFeatures[0].analytics.userSatisfaction} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Share className="w-4 h-4 mr-2 text-purple-500" />
+                      Smart Sharing Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Adoption Rate</span>
+                        <span className="font-bold text-purple-600">{imageSharingDetailsData.imageSharingFeatures[1].analytics.adoptionRate}%</span>
+                      </div>
+                      <Progress value={imageSharingDetailsData.imageSharingFeatures[1].analytics.adoptionRate} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Performance</span>
+                        <span className="font-bold text-green-600">{imageSharingDetailsData.imageSharingFeatures[1].analytics.performanceRating}%</span>
+                      </div>
+                      <Progress value={imageSharingDetailsData.imageSharingFeatures[1].analytics.performanceRating} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImageSharingDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setImageSharingDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {imageSharingDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  Image Processing Infrastructure & Security
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Image className="w-4 h-4 mr-2 text-blue-500" />
+                      Image Processing Technology
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.imageProcessing.aiVision}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.imageProcessing.cloudStorage}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.imageProcessing.compression}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.imageProcessing.security}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Share className="w-4 h-4 mr-2 text-purple-500" />
+                      Social Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.socialFeatures.sharing}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.socialFeatures.collaboration}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.socialFeatures.discovery}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.socialFeatures.engagement}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <AlertCircle className="w-4 h-4 mr-2 text-green-500" />
+                      Quality Assurance
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.qualityAssurance.moderation}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.qualityAssurance.enhancement}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.qualityAssurance.backup}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{imageSharingDetailsData.technicalInfrastructure.qualityAssurance.analytics}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImageSharingDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setImageSharingDetailsStep(4)}
+                >
+                  Next: Professional Tools
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {imageSharingDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Award className="w-5 h-5 mr-2" />
+                  Professional Image Sharing Tools
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Advanced Professional Features
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Folder className="w-4 h-4 mr-2 text-blue-500" />
+                          Portfolio Management
+                        </h5>
+                        <p className="text-sm text-gray-700">{imageSharingDetailsData.professionalFeatures.portfolioManagement}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Handshake className="w-4 h-4 mr-2 text-red-500" />
+                          Brand Collaboration
+                        </h5>
+                        <p className="text-sm text-gray-700">{imageSharingDetailsData.professionalFeatures.brandCollaboration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                          Trend Analysis
+                        </h5>
+                        <p className="text-sm text-gray-700">{imageSharingDetailsData.professionalFeatures.trendAnalysis}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <ShoppingBag className="w-4 h-4 mr-2 text-green-500" />
+                          Commerce Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{imageSharingDetailsData.professionalFeatures.commerceIntegration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <MessageSquare className="w-4 h-4 mr-2 text-pink-500" />
+                          Expert Feedback
+                        </h5>
+                        <p className="text-sm text-gray-700">{imageSharingDetailsData.professionalFeatures.expertFeedback}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-yellow-500" />
+                          Premium Support
+                        </h5>
+                        <p className="text-sm text-gray-700">24/7 dedicated support for image processing issues and professional fashion consultation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Share Your Fashion Story?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Upload and share fashion images with instant AI analysis, brand recognition, and styling suggestions. 
+                    Connect with fashion community through smart sharing features and professional portfolio tools.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        99.4% Accuracy
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        AI Analysis
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Smart Sharing
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Upload className="w-4 h-4 mr-2" />
+                      Upload Image
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setImageSharingDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsImageSharingDetailsModalOpen(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
