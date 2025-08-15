@@ -432,6 +432,194 @@ export default function ProductGifting() {
     setFollowUpStep(1);
   };
 
+  // Similar Campaigns Modal States
+  const [isSimilarCampaignsModalOpen, setIsSimilarCampaignsModalOpen] = useState(false);
+  const [similarCampaignsStep, setSimilarCampaignsStep] = useState(1);
+  const [selectedApplicationForSimilar, setSelectedApplicationForSimilar] = useState<any>(null);
+  const [similarCampaignsData, setSimilarCampaignsData] = useState({
+    originalApplication: {
+      campaign: "Away - Carry-On Travel Set",
+      brandName: "Away",
+      category: "Lifestyle",
+      productValue: "$445",
+      status: "Rejected",
+      appliedDate: "Feb 5, 2025",
+      rejectionReason: "High competition - 1,247 applications for 15 spots",
+      feedback: "Great profile! This campaign was highly competitive. We encourage you to apply for future Away campaigns."
+    },
+    matchingCriteria: {
+      category: "Lifestyle",
+      priceRange: "$300-500",
+      audienceSize: "10K-25K followers",
+      engagementRate: "4.5-6%",
+      demographics: "Young professionals, travel enthusiasts",
+      contentStyle: "Minimal, authentic lifestyle content"
+    },
+    similarCampaigns: [
+      {
+        id: "SC-001",
+        brandName: "Calpak",
+        brandLogo: "C",
+        productName: "Travel Pro Collection",
+        productImage: "🧳",
+        productValue: "$399",
+        category: "Lifestyle",
+        minFollowers: 8000,
+        minEngagement: 4.2,
+        availableUnits: 35,
+        applicants: 234,
+        matchScore: 95,
+        deadline: "Feb 28, 2025",
+        description: "Professional travel gear for the modern traveler - luggage, packing cubes, and accessories",
+        requiresPost: true,
+        postRequirements: "1 Instagram post + 2 Stories showcasing travel setup",
+        brandTags: ["#CalPakTravel", "#TravelInStyle"],
+        estimatedApprovalChance: 78,
+        competitionLevel: "Medium",
+        averageResponseTime: "3-5 days",
+        verified: true,
+        reasons: ["Same lifestyle category", "Similar price point", "Travel theme match", "Comparable follower requirements"]
+      },
+      {
+        id: "SC-002",
+        brandName: "Monos",
+        brandLogo: "M",
+        productName: "Metro Collection Luggage",
+        productImage: "✈️",
+        productValue: "$425",
+        category: "Lifestyle",
+        minFollowers: 12000,
+        minEngagement: 4.8,
+        availableUnits: 20,
+        applicants: 445,
+        matchScore: 92,
+        deadline: "Mar 5, 2025",
+        description: "Sleek, durable luggage designed for urban travelers with a focus on style and functionality",
+        requiresPost: true,
+        postRequirements: "1 Instagram post + 1 Reel showing luggage features",
+        brandTags: ["#MonosTravel", "#UrbanTravel"],
+        estimatedApprovalChance: 65,
+        competitionLevel: "High",
+        averageResponseTime: "2-4 days",
+        verified: true,
+        reasons: ["Premium travel category", "Similar demographics", "Urban lifestyle focus", "Quality brand match"]
+      },
+      {
+        id: "SC-003",
+        brandName: "Béis",
+        brandLogo: "B",
+        productName: "The Weekender Set",
+        productImage: "👜",
+        productValue: "$385",
+        category: "Lifestyle",
+        minFollowers: 15000,
+        minEngagement: 5.2,
+        availableUnits: 28,
+        applicants: 567,
+        matchScore: 89,
+        deadline: "Mar 10, 2025",
+        description: "Stylish travel accessories and bags perfect for weekend getaways and everyday use",
+        requiresPost: true,
+        postRequirements: "2 Instagram posts showing different use cases",
+        brandTags: ["#BéisTravel", "#WeekendVibes"],
+        estimatedApprovalChance: 72,
+        competitionLevel: "Medium-High",
+        averageResponseTime: "1-3 days",
+        verified: true,
+        reasons: ["Travel accessories focus", "Weekend lifestyle", "Similar engagement needs", "Style-focused content"]
+      },
+      {
+        id: "SC-004",
+        brandName: "Paravel",
+        brandLogo: "P",
+        productName: "Sustainable Travel Collection",
+        productImage: "🌱",
+        productValue: "$350",
+        category: "Lifestyle",
+        minFollowers: 10000,
+        minEngagement: 4.5,
+        availableUnits: 42,
+        applicants: 312,
+        matchScore: 87,
+        deadline: "Mar 15, 2025",
+        description: "Eco-friendly travel gear made from recycled materials - perfect for conscious travelers",
+        requiresPost: true,
+        postRequirements: "1 Instagram post highlighting sustainability",
+        brandTags: ["#ParavelTravel", "#SustainableTravel"],
+        estimatedApprovalChance: 81,
+        competitionLevel: "Medium",
+        averageResponseTime: "2-4 days",
+        verified: true,
+        reasons: ["Sustainable focus", "Travel category", "Lower competition", "Growing brand awareness"]
+      },
+      {
+        id: "SC-005",
+        brandName: "July",
+        brandLogo: "J",
+        productName: "Smart Luggage Line",
+        productImage: "📱",
+        productValue: "$475",
+        category: "Lifestyle",
+        minFollowers: 18000,
+        minEngagement: 5.5,
+        availableUnits: 15,
+        applicants: 892,
+        matchScore: 85,
+        deadline: "Feb 25, 2025",
+        description: "Tech-enabled luggage with GPS tracking, built-in scale, and USB charging",
+        requiresPost: true,
+        postRequirements: "1 Instagram Reel demonstrating smart features",
+        brandTags: ["#JulyLuggage", "#SmartTravel"],
+        estimatedApprovalChance: 58,
+        competitionLevel: "Very High",
+        averageResponseTime: "5-7 days",
+        verified: true,
+        reasons: ["Premium tech luggage", "Innovation focus", "Higher value point", "Tech-savvy audience"]
+      }
+    ],
+    algorithms: {
+      matchingFactors: [
+        { factor: "Product Category", weight: 25, score: 100 },
+        { factor: "Price Range", weight: 20, score: 95 },
+        { factor: "Audience Demographics", weight: 20, score: 88 },
+        { factor: "Content Requirements", weight: 15, score: 82 },
+        { factor: "Brand Aesthetic", weight: 10, score: 76 },
+        { factor: "Engagement Rate", weight: 10, score: 91 }
+      ],
+      personalizedScoring: {
+        previousApprovals: ["Beauty: 78%", "Fashion: 65%", "Lifestyle: 72%"],
+        contentStyle: "Minimal, authentic, lifestyle-focused",
+        audienceInsights: "25-35 years, urban professionals, travel interested",
+        engagementPatterns: "High story engagement, moderate post likes",
+        optimalPostingTimes: "Tue-Thu 11AM-2PM, Weekends 9AM-12PM"
+      }
+    },
+    actionPlan: {
+      immediateActions: [
+        "Apply to Paravel (81% approval chance, lower competition)",
+        "Apply to Calpak (78% approval chance, good match)",
+        "Save Béis for next week (currently high volume)"
+      ],
+      strategicTiming: [
+        "Calpak: Apply within 3 days (peak review period)",
+        "Paravel: Apply by end of week (sustainability trend peak)",
+        "Monos: Wait 1 week (let current wave of applications settle)"
+      ],
+      contentPreparation: [
+        "Create travel mood board for applications",
+        "Prepare lifestyle travel content examples", 
+        "Update bio to highlight travel content focus",
+        "Gather metrics for travel-related posts"
+      ]
+    }
+  });
+
+  const handleSimilarCampaigns = (applicationData: any) => {
+    setSelectedApplicationForSimilar(applicationData);
+    setIsSimilarCampaignsModalOpen(true);
+    setSimilarCampaignsStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -901,7 +1089,11 @@ export default function ProductGifting() {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Button variant="outline" size="sm" className="border-black text-black">
+                      <Button variant="outline" size="sm" className="border-black text-black" onClick={() => handleSimilarCampaigns({
+                        campaign: "Away - Carry-On Travel Set",
+                        status: "Rejected",
+                        brandName: "Away"
+                      })}>
                         <Search className="h-4 w-4 mr-2" />
                         Similar Campaigns
                       </Button>
@@ -3749,6 +3941,636 @@ export default function ProductGifting() {
                       <>
                         <Send className="h-4 w-4 mr-2" />
                         Send Follow-Up
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Comprehensive Similar Campaigns Modal */}
+        <Dialog open={isSimilarCampaignsModalOpen} onOpenChange={() => setIsSimilarCampaignsModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <Search className="h-6 w-6" />
+                Similar Campaigns Discovery: {selectedApplicationForSimilar?.campaign}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    similarCampaignsStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${similarCampaignsStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Matching Analysis
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${similarCampaignsStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    similarCampaignsStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${similarCampaignsStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Campaign Results
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${similarCampaignsStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    similarCampaignsStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${similarCampaignsStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    AI Recommendations
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${similarCampaignsStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    similarCampaignsStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${similarCampaignsStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Action Plan
+                  </span>
+                </div>
+              </div>
+
+              {/* Original Application Banner */}
+              <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-red-50 to-gray-50 border-red-500">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{similarCampaignsData.originalApplication.status}</h4>
+                    <p className="text-sm text-gray-600">Finding better opportunities based on: {similarCampaignsData.originalApplication.campaign}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-red-100 text-red-800">
+                      <X className="h-3 w-3 mr-1" />
+                      {similarCampaignsData.originalApplication.status}
+                    </Badge>
+                    <Badge className="bg-purple-100 text-purple-800">
+                      <Search className="h-3 w-3 mr-1" />
+                      5 matches found
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Match Success Potential</span>
+                    <span className="font-medium text-green-600">High - Up to 81% approval chance</span>
+                  </div>
+                  <Progress value={81} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Matching Analysis */}
+              {similarCampaignsStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">AI-Powered Matching Analysis</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Original Application Profile</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Campaign:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.originalApplication.campaign}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Brand:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.originalApplication.brandName}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Category:</span>
+                            <span className="font-medium text-blue-600">{similarCampaignsData.originalApplication.category}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Value:</span>
+                            <span className="font-medium text-green-600">{similarCampaignsData.originalApplication.productValue}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Applied:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.originalApplication.appliedDate}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h5 className="font-medium text-red-800 mb-3">❌ Rejection Analysis</h5>
+                        <div className="space-y-2 text-sm text-red-700">
+                          <div><strong>Reason:</strong> {similarCampaignsData.originalApplication.rejectionReason}</div>
+                          <div><strong>Feedback:</strong> {similarCampaignsData.originalApplication.feedback}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Matching Criteria</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Category:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.category}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Price Range:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.priceRange}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Audience Size:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.audienceSize}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Engagement:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.engagementRate}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Demographics:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.demographics}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Content Style:</span>
+                            <span className="font-medium text-black">{similarCampaignsData.matchingCriteria.contentStyle}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">🎯 Algorithm Factors</h5>
+                        <div className="space-y-3">
+                          {similarCampaignsData.algorithms.matchingFactors.map((factor, index) => (
+                            <div key={index} className="space-y-1">
+                              <div className="flex justify-between text-sm">
+                                <span className="text-blue-700">{factor.factor} ({factor.weight}%)</span>
+                                <span className="font-medium text-blue-800">{factor.score}/100</span>
+                              </div>
+                              <Progress value={factor.score} className="h-2" />
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Personalized Insights */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">📊 Your Personal Performance Data</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <h5 className="font-medium text-gray-700 mb-2">Category Success Rates:</h5>
+                        <div className="space-y-1 text-sm">
+                          {similarCampaignsData.algorithms.personalizedScoring.previousApprovals.map((rate, index) => (
+                            <div key={index} className="flex justify-between">
+                              <span className="text-gray-600">{rate.split(':')[0]}:</span>
+                              <span className="font-medium text-green-600">{rate.split(':')[1]}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-medium text-gray-700 mb-2">Content Insights:</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>Style: {similarCampaignsData.algorithms.personalizedScoring.contentStyle}</div>
+                          <div>Audience: {similarCampaignsData.algorithms.personalizedScoring.audienceInsights}</div>
+                          <div>Patterns: {similarCampaignsData.algorithms.personalizedScoring.engagementPatterns}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Campaign Results */}
+              {similarCampaignsStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Similar Campaign Opportunities</h3>
+                  
+                  <div className="space-y-4">
+                    {similarCampaignsData.similarCampaigns.map((campaign, index) => (
+                      <div key={campaign.id} className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-start justify-between">
+                          <div className="flex items-start gap-4">
+                            <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                              {campaign.brandLogo}
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center gap-3 mb-2">
+                                <h4 className="font-semibold text-black text-lg">{campaign.brandName} - {campaign.productName}</h4>
+                                <Badge className="bg-green-100 text-green-800">
+                                  <Star className="h-3 w-3 mr-1" />
+                                  {campaign.matchScore}% match
+                                </Badge>
+                                {campaign.verified && (
+                                  <Badge variant="outline" className="border-blue-300 text-blue-600">
+                                    <Verified className="h-3 w-3 mr-1" />
+                                    Verified
+                                  </Badge>
+                                )}
+                              </div>
+                              
+                              <div className="grid md:grid-cols-2 gap-4 mb-3">
+                                <div className="space-y-2 text-sm text-gray-600">
+                                  <div className="flex items-center gap-2">
+                                    <DollarSign className="h-4 w-4" />
+                                    <span className="font-bold text-green-600">{campaign.productValue} Value</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <Users className="h-4 w-4" />
+                                    <span>Min {campaign.minFollowers.toLocaleString()} followers</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <Heart className="h-4 w-4" />
+                                    <span>{campaign.minEngagement}% min engagement</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <Clock className="h-4 w-4" />
+                                    <span>Apply by {campaign.deadline}</span>
+                                  </div>
+                                </div>
+                                <div className="space-y-2 text-sm">
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Available:</span>
+                                    <span className="font-medium text-green-600">{campaign.availableUnits} units</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Applicants:</span>
+                                    <span className="font-medium text-blue-600">{campaign.applicants}</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Competition:</span>
+                                    <span className={`font-medium ${
+                                      campaign.competitionLevel === 'Low' ? 'text-green-600' :
+                                      campaign.competitionLevel === 'Medium' ? 'text-yellow-600' : 'text-red-600'
+                                    }`}>{campaign.competitionLevel}</span>
+                                  </div>
+                                  <div className="flex justify-between">
+                                    <span className="text-gray-600">Approval Chance:</span>
+                                    <span className="font-medium text-purple-600">{campaign.estimatedApprovalChance}%</span>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <p className="text-sm text-gray-600 mb-3">{campaign.description}</p>
+                              
+                              {campaign.requiresPost && (
+                                <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 mb-3">
+                                  <div className="flex items-start gap-2">
+                                    <Camera className="h-4 w-4 text-blue-600 mt-0.5" />
+                                    <div>
+                                      <p className="text-sm font-medium text-blue-900">Content Required</p>
+                                      <p className="text-xs text-blue-700">{campaign.postRequirements}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
+                              
+                              <div className="p-3 bg-gray-50 rounded-lg">
+                                <h6 className="font-medium text-gray-800 mb-2">Why This Matches:</h6>
+                                <div className="flex flex-wrap gap-1">
+                                  {campaign.reasons.map((reason, reasonIndex) => (
+                                    <span key={reasonIndex} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                      {reason}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="flex flex-col gap-2">
+                            <Button size="sm" className="bg-black text-white">
+                              <Plus className="h-4 w-4 mr-2" />
+                              Apply Now
+                            </Button>
+                            <Button variant="outline" size="sm" className="border-black text-black">
+                              <Bookmark className="h-4 w-4 mr-2" />
+                              Save for Later
+                            </Button>
+                          </div>
+                        </div>
+                        
+                        <div className="mt-4 pt-4 border-t border-gray-200">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Estimated Approval Chance</span>
+                            <span className={`font-medium ${
+                              campaign.estimatedApprovalChance >= 70 ? 'text-green-600' :
+                              campaign.estimatedApprovalChance >= 50 ? 'text-yellow-600' : 'text-red-600'
+                            }`}>{campaign.estimatedApprovalChance}%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div 
+                              className={`h-2 rounded-full ${
+                                campaign.estimatedApprovalChance >= 70 ? 'bg-green-500' :
+                                campaign.estimatedApprovalChance >= 50 ? 'bg-yellow-500' : 'bg-red-500'
+                              }`}
+                              style={{width: `${campaign.estimatedApprovalChance}%`}}
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: AI Recommendations */}
+              {similarCampaignsStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">AI-Powered Strategic Recommendations</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Priority Recommendations</h4>
+                      
+                      <div className="space-y-3">
+                        {similarCampaignsData.similarCampaigns.slice(0, 3).map((campaign, index) => (
+                          <div key={campaign.id} className={`p-4 rounded-lg border ${
+                            index === 0 ? 'bg-green-50 border-green-200' :
+                            index === 1 ? 'bg-blue-50 border-blue-200' :
+                            'bg-yellow-50 border-yellow-200'
+                          }`}>
+                            <div className="flex items-center justify-between mb-2">
+                              <h5 className="font-medium text-black">#{index + 1} {campaign.brandName}</h5>
+                              <Badge className={
+                                index === 0 ? 'bg-green-100 text-green-800' :
+                                index === 1 ? 'bg-blue-100 text-blue-800' :
+                                'bg-yellow-100 text-yellow-800'
+                              }>
+                                {campaign.estimatedApprovalChance}% chance
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-gray-600 mb-2">{campaign.productName}</p>
+                            <div className="text-xs space-y-1">
+                              <div className="font-medium text-gray-700">
+                                {index === 0 ? '🎯 Best Match:' :
+                                 index === 1 ? '⚡ Quick Win:' :
+                                 '🔥 Trending:'} {campaign.matchScore}% algorithm match
+                              </div>
+                              <div className="text-gray-600">
+                                Competition: {campaign.competitionLevel} • Response: {campaign.averageResponseTime}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h5 className="font-medium text-purple-800 mb-3">🧠 AI Strategy Insights</h5>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <div>• Lifestyle category shows 72% success rate for your profile</div>
+                          <div>• Apply within 48 hours for optimal review timing</div>
+                          <div>• Travel content performs best Tue-Thu 11AM-2PM</div>
+                          <div>• Sustainable brands align with your audience values</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Success Optimization</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📈 Approval Rate Boosters</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                            <div className="text-sm">
+                              <div className="font-medium text-black">Content Portfolio Match</div>
+                              <div className="text-gray-600">Highlight your travel and lifestyle content</div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                            <div className="text-sm">
+                              <div className="font-medium text-black">Engagement Quality</div>
+                              <div className="text-gray-600">Your story engagement rate is above average</div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                            <div className="text-sm">
+                              <div className="font-medium text-black">Audience Demographics</div>
+                              <div className="text-gray-600">Perfect match for urban professional targeting</div>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600 mt-0.5" />
+                            <div className="text-sm">
+                              <div className="font-medium text-black">Application Timing</div>
+                              <div className="text-gray-600">Apply during brand's peak review windows</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">⚠️ Risk Factors</h5>
+                        <div className="space-y-2 text-sm text-gray-600">
+                          <div>• High competition brands: July, Monos</div>
+                          <div>• Seasonal timing affects travel campaigns</div>
+                          <div>• Content quality expectations vary by brand</div>
+                          <div>• Response rates slower for luxury brands</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">🎨 Content Strategy Tips</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div>• Focus on authentic travel lifestyle</div>
+                          <div>• Show products in real-use scenarios</div>
+                          <div>• Highlight sustainability when applicable</div>
+                          <div>• Maintain consistent brand aesthetic</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Action Plan */}
+              {similarCampaignsStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Strategic Action Plan</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Immediate Actions (Today)</h4>
+                      
+                      <div className="space-y-3">
+                        {similarCampaignsData.actionPlan.immediateActions.map((action, index) => (
+                          <div key={index} className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                            <div className="flex items-start gap-2">
+                              <div className="w-6 h-6 bg-green-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
+                                {index + 1}
+                              </div>
+                              <div className="flex-1">
+                                <p className="text-sm font-medium text-green-900">{action}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">📋 Application Checklist</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm text-gray-600">Review brand guidelines and aesthetics</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm text-gray-600">Prepare relevant content examples</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm text-gray-600">Update metrics and follower counts</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm text-gray-600">Craft personalized application message</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm text-gray-600">Set calendar reminders for deadlines</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Strategic Timing</h4>
+                      
+                      <div className="space-y-3">
+                        {similarCampaignsData.actionPlan.strategicTiming.map((timing, index) => (
+                          <div key={index} className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div className="flex items-start gap-2">
+                              <Clock className="h-4 w-4 text-blue-600 mt-0.5" />
+                              <div className="text-sm text-blue-800">{timing}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h5 className="font-medium text-yellow-800 mb-3">📅 Content Preparation</h5>
+                        <div className="space-y-2">
+                          {similarCampaignsData.actionPlan.contentPreparation.map((prep, index) => (
+                            <div key={index} className="flex items-start gap-2">
+                              <div className="w-4 h-4 bg-yellow-500 rounded-full mt-1"></div>
+                              <span className="text-sm text-yellow-700">{prep}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">🎯 Success Tracking</h5>
+                        <div className="space-y-3">
+                          <Button size="sm" className="w-full bg-black text-white">
+                            <Calendar className="h-4 w-4 mr-2" />
+                            Set Application Reminders
+                          </Button>
+                          <Button variant="outline" size="sm" className="w-full border-black text-black">
+                            <Bell className="h-4 w-4 mr-2" />
+                            Enable Success Notifications
+                          </Button>
+                          <Button variant="outline" size="sm" className="w-full border-black text-black">
+                            <Download className="h-4 w-4 mr-2" />
+                            Export Action Plan
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">🎉 Campaign Discovery Summary</h4>
+                    <div className="grid md:grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">5</div>
+                        <div className="text-sm text-gray-600">Similar Campaigns</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">81%</div>
+                        <div className="text-sm text-gray-600">Best Approval Rate</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">95%</div>
+                        <div className="text-sm text-gray-600">Top Match Score</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-purple-600">$2,084</div>
+                        <div className="text-sm text-gray-600">Total Potential Value</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {similarCampaignsStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setSimilarCampaignsStep(similarCampaignsStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {similarCampaignsStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Ready to apply to top matches</div>
+                      <div className="text-xl font-bold text-black">Up to 81% Success Rate</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (similarCampaignsStep < 4) {
+                        setSimilarCampaignsStep(similarCampaignsStep + 1);
+                      } else {
+                        // Complete discovery and show success
+                        toast({
+                          title: "Campaign Discovery Complete!",
+                          description: "Found 5 similar campaigns with up to 81% approval chance. Action plan created with strategic timing recommendations.",
+                        });
+                        setIsSimilarCampaignsModalOpen(false);
+                        setSimilarCampaignsStep(1);
+                      }
+                    }}
+                  >
+                    {similarCampaignsStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Start Applying
                       </>
                     ) : (
                       <>
