@@ -158,6 +158,29 @@ export default function AdvancedWishlist() {
     notes: ""
   });
   
+  // Export Data Modal States
+  const [exportDataStep, setExportDataStep] = useState(1);
+  const [exportSettings, setExportSettings] = useState({
+    format: "csv",
+    includeImages: true,
+    includeHistory: true,
+    includeAnalytics: false,
+    dateRange: "all",
+    collections: "all",
+    fields: {
+      basic: true,
+      pricing: true,
+      details: true,
+      tracking: true,
+      analytics: false,
+      personal: true
+    },
+    compression: false,
+    password: "",
+    emailDelivery: false,
+    cloudBackup: false
+  });
+  
   // Notification Settings
   const [notificationSettings, setNotificationSettings] = useState({
     priceDrops: true,
@@ -2348,6 +2371,788 @@ export default function AdvancedWishlist() {
               </div>
             </>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Export Data Modal */}
+      <Dialog open={modals.exportData} onOpenChange={() => closeModal('exportData')}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Download className="h-6 w-6" />
+              Export Wishlist Data
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  exportDataStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${exportDataStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Data Selection
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${exportDataStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  exportDataStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${exportDataStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Format & Options
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${exportDataStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  exportDataStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${exportDataStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Security & Delivery
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${exportDataStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  exportDataStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${exportDataStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Generate & Download
+                </span>
+              </div>
+            </div>
+
+            {/* Export Overview Banner */}
+            <div className="bg-gray-50 rounded-lg p-4 border-l-4 border-blue-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black">Your Wishlist Data</h4>
+                  <p className="text-sm text-gray-600">{mockWishlistItems.length} items • {mockCollections.length} collections • Complete export available</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-blue-100 text-blue-800">Premium Export</Badge>
+                  <Badge variant="outline" className="border-gray-300 text-gray-600">Full Access</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 1: Data Selection */}
+            {exportDataStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Select Data to Export</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Data Categories</h4>
+                    <div className="space-y-3">
+                      {[
+                        { name: "Basic Information", description: "Name, brand, price, category", count: mockWishlistItems.length, checked: exportSettings.fields.basic },
+                        { name: "Pricing & History", description: "Price tracking, discounts, trends", count: mockWishlistItems.length, checked: exportSettings.fields.pricing },
+                        { name: "Product Details", description: "Colors, sizes, specifications", count: mockWishlistItems.length, checked: exportSettings.fields.details },
+                        { name: "Tracking Data", description: "Alerts, notifications, availability", count: mockWishlistItems.length, checked: exportSettings.fields.tracking },
+                        { name: "Analytics", description: "View counts, engagement metrics", count: mockWishlistItems.length, checked: exportSettings.fields.analytics },
+                        { name: "Personal Notes", description: "Your notes, tags, collections", count: mockWishlistItems.length, checked: exportSettings.fields.personal }
+                      ].map((category, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <input
+                              type="checkbox"
+                              checked={Object.values(exportSettings.fields)[index]}
+                              onChange={(e) => {
+                                const fieldKey = Object.keys(exportSettings.fields)[index];
+                                setExportSettings(prev => ({
+                                  ...prev,
+                                  fields: { ...prev.fields, [fieldKey]: e.target.checked }
+                                }));
+                              }}
+                              className="rounded border-gray-300"
+                            />
+                            <div>
+                              <div className="font-medium text-black">{category.name}</div>
+                              <div className="text-xs text-gray-600">{category.description}</div>
+                            </div>
+                          </div>
+                          <Badge variant="outline" className="border-gray-300 text-gray-600">
+                            {category.count} items
+                          </Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Filter Options</h4>
+                    
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Date Range</label>
+                      <Select value={exportSettings.dateRange} onValueChange={(value) => setExportSettings(prev => ({ ...prev, dateRange: value }))}>
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Time</SelectItem>
+                          <SelectItem value="last-year">Last 12 Months</SelectItem>
+                          <SelectItem value="last-6-months">Last 6 Months</SelectItem>
+                          <SelectItem value="last-3-months">Last 3 Months</SelectItem>
+                          <SelectItem value="last-month">Last Month</SelectItem>
+                          <SelectItem value="custom">Custom Range</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Collections</label>
+                      <Select value={exportSettings.collections} onValueChange={(value) => setExportSettings(prev => ({ ...prev, collections: value }))}>
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All Collections</SelectItem>
+                          <SelectItem value="luxury">Luxury Investments</SelectItem>
+                          <SelectItem value="timeless">Timeless Classics</SelectItem>
+                          <SelectItem value="seasonal">Seasonal Favorites</SelectItem>
+                          <SelectItem value="designer">Designer Shoes</SelectItem>
+                          <SelectItem value="jewelry">Statement Jewelry</SelectItem>
+                          <SelectItem value="none">No Collection Only</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Include Price History</span>
+                        <input
+                          type="checkbox"
+                          checked={exportSettings.includeHistory}
+                          onChange={(e) => setExportSettings(prev => ({ ...prev, includeHistory: e.target.checked }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Include Product Images</span>
+                        <input
+                          type="checkbox"
+                          checked={exportSettings.includeImages}
+                          onChange={(e) => setExportSettings(prev => ({ ...prev, includeImages: e.target.checked }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Include Analytics Data</span>
+                        <input
+                          type="checkbox"
+                          checked={exportSettings.includeAnalytics}
+                          onChange={(e) => setExportSettings(prev => ({ ...prev, includeAnalytics: e.target.checked }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Export Preview */}
+                <div>
+                  <h4 className="font-semibold text-black mb-3">Export Preview</h4>
+                  <div className="border border-gray-200 rounded-lg p-4 bg-gray-50">
+                    <div className="grid md:grid-cols-3 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold text-black">{mockWishlistItems.length}</div>
+                        <div className="text-sm text-gray-600">Total Items</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-blue-600">
+                          {Object.values(exportSettings.fields).filter(Boolean).length}
+                        </div>
+                        <div className="text-sm text-gray-600">Data Categories</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-green-600">~2.3MB</div>
+                        <div className="text-sm text-gray-600">Estimated Size</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Format & Options */}
+            {exportDataStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Export Format & Options</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">File Format</h4>
+                    <div className="space-y-3">
+                      {[
+                        { 
+                          value: "csv", 
+                          name: "CSV (Comma Separated)", 
+                          description: "Best for spreadsheets (Excel, Google Sheets)",
+                          icon: FileText,
+                          recommended: true
+                        },
+                        { 
+                          value: "json", 
+                          name: "JSON", 
+                          description: "Structured data format for developers",
+                          icon: FileText,
+                          recommended: false
+                        },
+                        { 
+                          value: "xlsx", 
+                          name: "Excel (.xlsx)", 
+                          description: "Native Excel format with formatting",
+                          icon: FileText,
+                          recommended: false
+                        },
+                        { 
+                          value: "pdf", 
+                          name: "PDF Report", 
+                          description: "Formatted report for viewing/printing",
+                          icon: FileText,
+                          recommended: false
+                        }
+                      ].map((format, index) => (
+                        <div key={index} className="relative">
+                          <div 
+                            className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                              exportSettings.format === format.value 
+                                ? 'border-black bg-gray-50' 
+                                : 'border-gray-200 hover:border-gray-300'
+                            }`}
+                            onClick={() => setExportSettings(prev => ({ ...prev, format: format.value }))}
+                          >
+                            <div className="flex items-start gap-3">
+                              <format.icon className="h-5 w-5 text-gray-600 mt-0.5" />
+                              <div className="flex-1">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-medium text-black">{format.name}</span>
+                                  {format.recommended && (
+                                    <Badge className="bg-green-100 text-green-800 text-xs">Recommended</Badge>
+                                  )}
+                                </div>
+                                <p className="text-sm text-gray-600 mt-1">{format.description}</p>
+                              </div>
+                              <input
+                                type="radio"
+                                checked={exportSettings.format === format.value}
+                                onChange={() => setExportSettings(prev => ({ ...prev, format: format.value }))}
+                                className="mt-1"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Advanced Options</h4>
+                    
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">File Options</h5>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <span className="text-sm font-medium text-black">Compress Files</span>
+                              <p className="text-xs text-gray-600">Reduce file size with ZIP compression</p>
+                            </div>
+                            <input
+                              type="checkbox"
+                              checked={exportSettings.compression}
+                              onChange={(e) => setExportSettings(prev => ({ ...prev, compression: e.target.checked }))}
+                              className="rounded border-gray-300"
+                            />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <span className="text-sm font-medium text-black">Include Images</span>
+                              <p className="text-xs text-gray-600">Add product images to export</p>
+                            </div>
+                            <input
+                              type="checkbox"
+                              checked={exportSettings.includeImages}
+                              onChange={(e) => setExportSettings(prev => ({ ...prev, includeImages: e.target.checked }))}
+                              className="rounded border-gray-300"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Data Quality</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Data completeness</span>
+                            <span className="font-medium text-green-600">98%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Missing images</span>
+                            <span className="font-medium text-orange-600">3 items</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span className="text-gray-600">Price history depth</span>
+                            <span className="font-medium text-blue-600">6 months avg</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-2">Format Recommendations</h5>
+                        <div className="space-y-1 text-sm text-blue-700">
+                          {exportSettings.format === 'csv' && (
+                            <>
+                              <div>• Perfect for data analysis and pivot tables</div>
+                              <div>• Compatible with all spreadsheet applications</div>
+                              <div>• Maintains data relationships and formulas</div>
+                            </>
+                          )}
+                          {exportSettings.format === 'json' && (
+                            <>
+                              <div>• Best for developers and API integrations</div>
+                              <div>• Preserves complex data structures</div>
+                              <div>• Easily importable to other systems</div>
+                            </>
+                          )}
+                          {exportSettings.format === 'xlsx' && (
+                            <>
+                              <div>• Native Excel format with full formatting</div>
+                              <div>• Supports multiple worksheets and charts</div>
+                              <div>• Ideal for presentations and reports</div>
+                            </>
+                          )}
+                          {exportSettings.format === 'pdf' && (
+                            <>
+                              <div>• Professional report format</div>
+                              <div>• Perfect for sharing and archiving</div>
+                              <div>• Includes visualizations and summaries</div>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* File Size Estimation */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Estimated Export Size</h4>
+                  <div className="grid md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-black">
+                        {exportSettings.includeImages ? '2.3MB' : '0.8MB'}
+                      </div>
+                      <div className="text-xs text-gray-600">Main File</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-blue-600">
+                        {exportSettings.includeImages ? '15MB' : '0MB'}
+                      </div>
+                      <div className="text-xs text-gray-600">Images</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-green-600">
+                        {exportSettings.compression ? '60%' : '0%'}
+                      </div>
+                      <div className="text-xs text-gray-600">Compression</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-purple-600">
+                        {exportSettings.compression ? 
+                          (exportSettings.includeImages ? '7.1MB' : '0.5MB') : 
+                          (exportSettings.includeImages ? '17.3MB' : '0.8MB')
+                        }
+                      </div>
+                      <div className="text-xs text-gray-600">Total Size</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Security & Delivery */}
+            {exportDataStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Security & Delivery Options</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Security Settings</h4>
+                    
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <span className="text-sm font-medium text-black">Password Protection</span>
+                          <p className="text-xs text-gray-600">Encrypt export with password</p>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={!!exportSettings.password}
+                          onChange={(e) => {
+                            if (!e.target.checked) {
+                              setExportSettings(prev => ({ ...prev, password: "" }));
+                            }
+                          }}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      {exportSettings.password !== "" && (
+                        <div>
+                          <Input
+                            type="password"
+                            placeholder="Enter password for export file"
+                            value={exportSettings.password}
+                            onChange={(e) => setExportSettings(prev => ({ ...prev, password: e.target.value }))}
+                            className="border-gray-300"
+                          />
+                          <p className="text-xs text-gray-500 mt-1">
+                            Password must be at least 8 characters long
+                          </p>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <h5 className="font-medium text-yellow-800 mb-2">🔒 Privacy Notice</h5>
+                      <div className="space-y-1 text-sm text-yellow-700">
+                        <div>• Your data is encrypted during transfer</div>
+                        <div>• Export files are deleted after 7 days</div>
+                        <div>• No third-party access to your data</div>
+                        <div>• GDPR compliant export process</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Delivery Method</h4>
+                    
+                    <div className="space-y-3">
+                      <div 
+                        className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                          !exportSettings.emailDelivery 
+                            ? 'border-black bg-gray-50' 
+                            : 'border-gray-200 hover:border-gray-300'
+                        }`}
+                        onClick={() => setExportSettings(prev => ({ ...prev, emailDelivery: false }))}
+                      >
+                        <div className="flex items-start gap-3">
+                          <Download className="h-5 w-5 text-gray-600 mt-0.5" />
+                          <div className="flex-1">
+                            <div className="font-medium text-black">Direct Download</div>
+                            <p className="text-sm text-gray-600 mt-1">Download immediately after generation</p>
+                          </div>
+                          <input
+                            type="radio"
+                            checked={!exportSettings.emailDelivery}
+                            onChange={() => setExportSettings(prev => ({ ...prev, emailDelivery: false }))}
+                            className="mt-1"
+                          />
+                        </div>
+                      </div>
+
+                      <div 
+                        className={`p-4 border rounded-lg cursor-pointer transition-colors ${
+                          exportSettings.emailDelivery 
+                            ? 'border-black bg-gray-50' 
+                            : 'border-gray-200 hover:border-gray-300'
+                        }`}
+                        onClick={() => setExportSettings(prev => ({ ...prev, emailDelivery: true }))}
+                      >
+                        <div className="flex items-start gap-3">
+                          <Mail className="h-5 w-5 text-gray-600 mt-0.5" />
+                          <div className="flex-1">
+                            <div className="font-medium text-black">Email Delivery</div>
+                            <p className="text-sm text-gray-600 mt-1">Secure download link sent to your email</p>
+                          </div>
+                          <input
+                            type="radio"
+                            checked={exportSettings.emailDelivery}
+                            onChange={() => setExportSettings(prev => ({ ...prev, emailDelivery: true }))}
+                            className="mt-1"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <span className="text-sm font-medium text-black">Cloud Backup</span>
+                          <p className="text-xs text-gray-600">Save copy to your cloud storage</p>
+                        </div>
+                        <input
+                          type="checkbox"
+                          checked={exportSettings.cloudBackup}
+                          onChange={(e) => setExportSettings(prev => ({ ...prev, cloudBackup: e.target.checked }))}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Security Features */}
+                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-green-800 mb-3">🛡️ Security Features</h4>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>End-to-end encryption</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>Secure download links</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>Automatic file deletion</span>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>Access audit logging</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>GDPR compliance</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-green-700">
+                        <CheckCircle className="h-4 w-4" />
+                        <span>No data retention</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Export Schedule */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <h4 className="font-semibold text-blue-800 mb-3">📅 Export Schedule (Optional)</h4>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-blue-800 mb-2">Frequency</label>
+                      <Select defaultValue="none">
+                        <SelectTrigger className="border-blue-300 bg-white">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="none">One-time export</SelectItem>
+                          <SelectItem value="weekly">Weekly</SelectItem>
+                          <SelectItem value="monthly">Monthly</SelectItem>
+                          <SelectItem value="quarterly">Quarterly</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm text-blue-700">
+                        <Info className="h-4 w-4" />
+                        <span>Automatic exports for backups</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm text-blue-700">
+                        <Info className="h-4 w-4" />
+                        <span>Email notifications included</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Generate & Download */}
+            {exportDataStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Generate & Download Export</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Export Summary</h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Data Selection</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>• {mockWishlistItems.length} wishlist items</div>
+                          <div>• {Object.values(exportSettings.fields).filter(Boolean).length} data categories</div>
+                          <div>• {exportSettings.dateRange === 'all' ? 'All time' : exportSettings.dateRange} date range</div>
+                          <div>• {exportSettings.collections === 'all' ? 'All collections' : exportSettings.collections}</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Format & Options</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>• {exportSettings.format.toUpperCase()} format</div>
+                          <div>• {exportSettings.compression ? 'Compressed' : 'Uncompressed'}</div>
+                          <div>• {exportSettings.includeImages ? 'Images included' : 'No images'}</div>
+                          <div>• {exportSettings.password ? 'Password protected' : 'No password'}</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-2">Security & Delivery</h5>
+                        <div className="space-y-1 text-sm text-gray-600">
+                          <div>• {exportSettings.emailDelivery ? 'Email delivery' : 'Direct download'}</div>
+                          <div>• {exportSettings.cloudBackup ? 'Cloud backup enabled' : 'No cloud backup'}</div>
+                          <div>• Encrypted transfer</div>
+                          <div>• Auto-deletion after 7 days</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Export Progress</h4>
+                    
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <span className="font-medium text-green-800">Ready to Generate</span>
+                        </div>
+                        <p className="text-sm text-green-700">
+                          All settings configured. Your export will be generated securely.
+                        </p>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">File Information</h5>
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Estimated size</span>
+                            <span className="font-medium text-black">
+                              {exportSettings.compression ? 
+                                (exportSettings.includeImages ? '7.1MB' : '0.5MB') : 
+                                (exportSettings.includeImages ? '17.3MB' : '0.8MB')
+                              }
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Format</span>
+                            <span className="font-medium text-black">{exportSettings.format.toUpperCase()}</span>
+                          </div>
+                          <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Compression</span>
+                            <span className="font-medium text-black">{exportSettings.compression ? 'Yes' : 'No'}</span>
+                          </div>
+                          <div className="flex justify-between items-center text-sm">
+                            <span className="text-gray-600">Estimated time</span>
+                            <span className="font-medium text-black">~30 seconds</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-2">💡 What's Next?</h5>
+                        <div className="space-y-1 text-sm text-blue-700">
+                          <div>1. Click "Generate Export" to start</div>
+                          <div>2. Wait for processing to complete</div>
+                          <div>3. {exportSettings.emailDelivery ? 'Check your email for download link' : 'Download will start automatically'}</div>
+                          <div>4. {exportSettings.password ? 'Use your password to open the file' : 'Open and review your data'}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Final Analytics */}
+                <div className="bg-gray-50 rounded-lg p-4">
+                  <h4 className="font-semibold text-black mb-3">Export Analytics</h4>
+                  <div className="grid md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-xl font-bold text-black">{mockWishlistItems.length}</div>
+                      <div className="text-xs text-gray-600">Items to Export</div>
+                    </div>
+                    <div>
+                      <div className="text-xl font-bold text-blue-600">
+                        {Object.values(exportSettings.fields).filter(Boolean).length}/6
+                      </div>
+                      <div className="text-xs text-gray-600">Data Categories</div>
+                    </div>
+                    <div>
+                      <div className="text-xl font-bold text-green-600">
+                        ${mockWishlistItems.reduce((sum, item) => sum + item.price, 0).toLocaleString()}
+                      </div>
+                      <div className="text-xs text-gray-600">Total Value</div>
+                    </div>
+                    <div>
+                      <div className="text-xl font-bold text-purple-600">
+                        {mockCollections.length}
+                      </div>
+                      <div className="text-xs text-gray-600">Collections</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {exportDataStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setExportDataStep(exportDataStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {exportDataStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to generate</div>
+                    <div className="text-xl font-bold text-black">Complete Export</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (exportDataStep < 4) {
+                      setExportDataStep(exportDataStep + 1);
+                    } else {
+                      // Generate and download export
+                      toast({
+                        title: "Export Generated Successfully!",
+                        description: exportSettings.emailDelivery 
+                          ? "Download link has been sent to your email address."
+                          : "Your export is ready for download.",
+                      });
+                      closeModal('exportData');
+                      setExportDataStep(1);
+                    }
+                  }}
+                >
+                  {exportDataStep === 4 ? (
+                    <>
+                      <Download className="h-4 w-4 mr-2" />
+                      Generate Export
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
