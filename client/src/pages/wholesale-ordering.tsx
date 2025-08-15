@@ -12,7 +12,8 @@ import {
   BarChart3, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw,
   PlusCircle, MinusCircle, Activity, Zap, AlertCircle, Target,
   Catalog, ArrowRight, Grid, List, ShoppingBag, Palette,
-  Layers, Award, Globe, Leaf, Calendar, Info
+  Layers, Award, Globe, Leaf, Calendar, Info, FileText,
+  Calculator, TrendingDown, MessageSquare, Phone, Mail, Video
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
@@ -261,6 +262,327 @@ export default function WholesaleOrdering() {
   const [isViewCatalogModalOpen, setIsViewCatalogModalOpen] = useState(false);
   const [catalogStep, setCatalogStep] = useState(1);
   const [selectedCatalogData, setSelectedCatalogData] = useState<any>(null);
+  
+  // Request Quote Modal States
+  const [isRequestQuoteModalOpen, setIsRequestQuoteModalOpen] = useState(false);
+  const [quoteStep, setQuoteStep] = useState(1);
+  const [selectedQuoteData, setSelectedQuoteData] = useState<any>(null);
+  const [quoteSystemData, setQuoteSystemData] = useState({
+    quoteProcess: {
+      totalQuotes: 1847,
+      activeRequests: 23,
+      averageResponseTime: "4-6 hours",
+      successRate: "94.8%",
+      volumeDiscount: "15-25%",
+      seasonalPromotions: 4,
+      customizationOptions: 12,
+      approvedSuppliers: 156
+    },
+    requestCategories: [
+      {
+        category: "Bulk Order Quotes",
+        description: "Large quantity orders for retail distribution",
+        averageOrderValue: 15600,
+        minimumQuantity: 500,
+        discountRange: "20-30%",
+        processingTime: "2-4 business days",
+        specifications: [
+          {
+            specification: "Product Selection",
+            description: "Choose from comprehensive catalog of 1,247 products",
+            options: ["Single product bulk", "Mixed product assortment", "Seasonal collections", "Custom bundles"],
+            pricing: "Volume-based tiered pricing",
+            leadTime: "7-21 days depending on product mix"
+          },
+          {
+            specification: "Customization Services",
+            description: "Brand-specific modifications and personalization",
+            options: ["Private labeling", "Custom packaging", "Color modifications", "Size adjustments"],
+            pricing: "10-25% additional cost",
+            leadTime: "14-35 days for custom orders"
+          },
+          {
+            specification: "Quality Assurance",
+            description: "Comprehensive quality control and inspection",
+            options: ["Pre-production samples", "In-line quality checks", "Final inspection", "Compliance certification"],
+            pricing: "Included in base pricing",
+            leadTime: "Built into production timeline"
+          },
+          {
+            specification: "Shipping & Logistics",
+            description: "Flexible delivery options worldwide",
+            options: ["Standard ground shipping", "Express delivery", "International freight", "White glove service"],
+            pricing: "Calculated based on destination",
+            leadTime: "5-21 days depending on method"
+          }
+        ],
+        sampleQuotes: [
+          {
+            id: "BQ001",
+            productType: "Premium Blazer Collection",
+            quantity: 750,
+            unitPrice: 147.50,
+            totalValue: 110625,
+            customizations: ["Private label", "Custom packaging"],
+            leadTime: "28 days",
+            volumeDiscount: "22%",
+            estimatedSavings: 30600,
+            validUntil: "30 days from quote date"
+          },
+          {
+            id: "BQ002", 
+            productType: "Casual Streetwear Mix",
+            quantity: 1200,
+            unitPrice: 52.75,
+            totalValue: 63300,
+            customizations: ["Color modifications", "Size range expansion"],
+            leadTime: "21 days",
+            volumeDiscount: "25%",
+            estimatedSavings: 21100,
+            validUntil: "45 days from quote date"
+          },
+          {
+            id: "BQ003",
+            productType: "Sustainable Fashion Line",
+            quantity: 500,
+            unitPrice: 97.50,
+            totalValue: 48750,
+            customizations: ["Organic certification", "Custom tags"],
+            leadTime: "35 days",
+            volumeDiscount: "18%",
+            estimatedSavings: 10575,
+            validUntil: "60 days from quote date"
+          }
+        ]
+      },
+      {
+        category: "Sample Orders",
+        description: "Product samples for quality evaluation and testing",
+        averageOrderValue: 450,
+        minimumQuantity: 5,
+        discountRange: "Standard pricing",
+        processingTime: "24-48 hours",
+        specifications: [
+          {
+            specification: "Sample Selection",
+            description: "Choose representative products from any category",
+            options: ["Individual samples", "Category samplers", "Bestseller collections", "New arrival previews"],
+            pricing: "Wholesale pricing + shipping",
+            leadTime: "3-7 days for standard samples"
+          },
+          {
+            specification: "Evaluation Kit",
+            description: "Comprehensive product assessment materials",
+            options: ["Material swatches", "Size charts", "Care instructions", "Quality certificates"],
+            pricing: "Complimentary with sample orders",
+            leadTime: "Included with sample shipment"
+          },
+          {
+            specification: "Virtual Consultation",
+            description: "Expert guidance and product recommendations",
+            options: ["Video product walkthrough", "Style consultation", "Market trend briefing", "Customization options review"],
+            pricing: "Free 30-minute session",
+            leadTime: "Scheduled within 48 hours"
+          },
+          {
+            specification: "Follow-up Support",
+            description: "Post-sample evaluation assistance",
+            options: ["Bulk order planning", "Customization quotes", "Production timeline", "Market entry strategy"],
+            pricing: "Included in sample service",
+            leadTime: "Available immediately after evaluation"
+          }
+        ],
+        sampleQuotes: [
+          {
+            id: "SQ001",
+            productType: "Executive Apparel Sampler",
+            quantity: 12,
+            unitPrice: 98.50,
+            totalValue: 1182,
+            customizations: ["Size variety", "Color range"],
+            leadTime: "5 days",
+            volumeDiscount: "Sample pricing",
+            estimatedSavings: 0,
+            validUntil: "14 days from quote date"
+          },
+          {
+            id: "SQ002",
+            productType: "Sustainable Materials Kit",
+            quantity: 8,
+            unitPrice: 76.25,
+            totalValue: 610,
+            customizations: ["Material samples", "Certification docs"],
+            leadTime: "7 days",
+            volumeDiscount: "Sample pricing",
+            estimatedSavings: 0,
+            validUntil: "21 days from quote date"
+          },
+          {
+            id: "SQ003",
+            productType: "Accessories Collection Preview",
+            quantity: 15,
+            unitPrice: 45.80,
+            totalValue: 687,
+            customizations: ["Full color range", "Packaging samples"],
+            leadTime: "4 days",
+            volumeDiscount: "Sample pricing",
+            estimatedSavings: 0,
+            validUntil: "30 days from quote date"
+          }
+        ]
+      },
+      {
+        category: "Custom Manufacturing",
+        description: "Made-to-order products with specific requirements",
+        averageOrderValue: 28500,
+        minimumQuantity: 200,
+        discountRange: "10-20%",
+        processingTime: "5-7 business days",
+        specifications: [
+          {
+            specification: "Design Development",
+            description: "From concept to production-ready specifications",
+            options: ["Tech pack creation", "Pattern development", "Prototype production", "Design iterations"],
+            pricing: "$500-2000 development fee",
+            leadTime: "14-28 days for design phase"
+          },
+          {
+            specification: "Material Sourcing",
+            description: "Custom fabric and component procurement",
+            options: ["Premium fabrics", "Sustainable materials", "Specialty components", "Exclusive colorways"],
+            pricing: "Market rate + 10-15%",
+            leadTime: "21-45 days for sourcing"
+          },
+          {
+            specification: "Production Planning",
+            description: "Manufacturing timeline and capacity allocation",
+            options: ["Rush production", "Standard timeline", "Pre-season delivery", "Flexible scheduling"],
+            pricing: "Rush orders +25% premium",
+            leadTime: "30-90 days depending on complexity"
+          },
+          {
+            specification: "Quality Control",
+            description: "Comprehensive testing and approval process",
+            options: ["Pre-production approval", "First article inspection", "Random quality audits", "Final shipment approval"],
+            pricing: "Included in production cost",
+            leadTime: "Built into production timeline"
+          }
+        ],
+        sampleQuotes: [
+          {
+            id: "CM001",
+            productType: "Custom Branded Outerwear",
+            quantity: 300,
+            unitPrice: 165.00,
+            totalValue: 49500,
+            customizations: ["Brand embroidery", "Custom lining", "Specialty zippers"],
+            leadTime: "45 days",
+            volumeDiscount: "12%",
+            estimatedSavings: 7128,
+            validUntil: "14 days from quote date"
+          },
+          {
+            id: "CM002",
+            productType: "Exclusive Fabric Collection",
+            quantity: 500,
+            unitPrice: 89.50,
+            totalValue: 44750,
+            customizations: ["Custom textile", "Unique pattern", "Sustainable materials"],
+            leadTime: "60 days",
+            volumeDiscount: "15%",
+            estimatedSavings: 9712,
+            validUntil: "21 days from quote date"
+          },
+          {
+            id: "CM003",
+            productType: "Limited Edition Accessories",
+            quantity: 200,
+            unitPrice: 125.75,
+            totalValue: 25150,
+            customizations: ["Exclusive design", "Premium materials", "Numbered pieces"],
+            leadTime: "35 days",
+            volumeDiscount: "10%",
+            estimatedSavings: 2794,
+            validUntil: "7 days from quote date"
+          }
+        ]
+      }
+    ],
+    pricingStructure: {
+      baseDiscount: "15% off retail pricing",
+      volumeTiers: [
+        { minQuantity: 100, maxQuantity: 499, discount: "15%", additionalBenefits: ["Standard shipping included"] },
+        { minQuantity: 500, maxQuantity: 999, discount: "20%", additionalBenefits: ["Priority processing", "Account manager assigned"] },
+        { minQuantity: 1000, maxQuantity: 2499, discount: "25%", additionalBenefits: ["Express shipping included", "Custom packaging options"] },
+        { minQuantity: 2500, maxQuantity: 4999, discount: "30%", additionalBenefits: ["Dedicated support line", "Flexible payment terms"] },
+        { minQuantity: 5000, maxQuantity: null, discount: "35%+", additionalBenefits: ["VIP treatment", "Custom development services"] }
+      ],
+      seasonalPromotions: [
+        { season: "Spring 2025", discount: "Additional 5%", validProducts: "New arrivals and seasonal items", duration: "March 1 - May 31" },
+        { season: "Summer 2025", discount: "Additional 8%", validProducts: "Athletic and casual wear", duration: "June 1 - August 31" },
+        { season: "Fall 2025", discount: "Additional 6%", validProducts: "Outerwear and layering pieces", duration: "September 1 - November 30" },
+        { season: "Winter 2025", discount: "Additional 10%", validProducts: "Cold weather essentials", duration: "December 1 - February 28" }
+      ],
+      paymentOptions: [
+        { method: "Net 30", description: "30 days from invoice date", eligibility: "Established accounts", interestRate: "0%" },
+        { method: "Net 45", description: "45 days from invoice date", eligibility: "VIP partners", interestRate: "0%" },
+        { method: "2/10 Net 30", description: "2% discount if paid within 10 days", eligibility: "All accounts", interestRate: "0%" },
+        { method: "Credit Terms", description: "Extended payment arrangements", eligibility: "Large volume customers", interestRate: "Prime + 2%" }
+      ]
+    },
+    negotiationSupport: {
+      expertNegotiators: [
+        {
+          name: "Sarah Mitchell",
+          title: "Senior Account Director",
+          specialization: "Large volume negotiations",
+          experience: "12 years",
+          languages: ["English", "Spanish", "Portuguese"],
+          availability: "Monday-Friday 8AM-6PM EST",
+          contactMethod: "Direct phone line and video calls"
+        },
+        {
+          name: "David Chen",
+          title: "Custom Manufacturing Specialist", 
+          specialization: "Made-to-order and customization",
+          experience: "15 years",
+          languages: ["English", "Mandarin", "Cantonese"],
+          availability: "Monday-Friday 6AM-4PM PST",
+          contactMethod: "In-person and virtual meetings"
+        },
+        {
+          name: "Maria Rodriguez",
+          title: "International Trade Manager",
+          specialization: "Cross-border transactions",
+          experience: "10 years",
+          languages: ["English", "Spanish", "French"],
+          availability: "Monday-Friday 9AM-7PM EST",
+          contactMethod: "Multi-language support available"
+        }
+      ],
+      negotiationProcess: [
+        "Initial quote request and requirements gathering",
+        "Preliminary pricing proposal with volume calculations", 
+        "Negotiation session with assigned specialist",
+        "Revised quote with customizations and terms",
+        "Final approval and contract preparation",
+        "Production planning and timeline confirmation"
+      ],
+      successMetrics: {
+        averageSavingsAchieved: "18-27%",
+        negotiationSuccessRate: "92%",
+        customerSatisfactionScore: "4.8/5.0",
+        averageNegotiationTime: "3-5 business days"
+      }
+    },
+    qualityGuarantees: {
+      productWarranty: "12 months manufacturing defect coverage",
+      qualityStandards: ["ISO 9001:2015", "OEKO-TEX Standard 100", "CPSIA Compliant"],
+      inspectionProcess: "Multi-stage quality control with photographic documentation",
+      defectHandling: "Full replacement or credit for defective items",
+      customerProtection: "Satisfaction guarantee with 30-day return policy"
+    }
+  });
   const [catalogSystemData, setCatalogSystemData] = useState({
     brandPortfolio: {
       totalProducts: 1247,
@@ -716,6 +1038,12 @@ export default function WholesaleOrdering() {
     setCatalogStep(1);
   };
 
+  const handleRequestQuote = (quoteData: any) => {
+    setSelectedQuoteData(quoteData);
+    setIsRequestQuoteModalOpen(true);
+    setQuoteStep(1);
+  };
+
   const filteredBrands = mockBrands.filter(brand => {
     const matchesSearch = brand.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          brand.category.toLowerCase().includes(searchQuery.toLowerCase());
@@ -808,7 +1136,13 @@ export default function WholesaleOrdering() {
                       <Button 
                         size="sm" 
                         className="flex-1 bg-black text-white"
-                        onClick={() => handlePlaceOrder(brand.id)}
+                        onClick={() => handleRequestQuote({
+                          brandId: brand.id,
+                          brandName: brand.name,
+                          category: brand.category,
+                          minimumOrder: brand.minimumOrder,
+                          rating: brand.rating
+                        })}
                       >
                         <ShoppingCart className="h-4 w-4 mr-1" />
                         Request Quote
@@ -1920,6 +2254,758 @@ export default function WholesaleOrdering() {
                     <>
                       <ShoppingBag className="h-4 w-4 mr-2" />
                       Start Wholesale Order
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Request Quote Modal */}
+      <Dialog open={isRequestQuoteModalOpen} onOpenChange={() => setIsRequestQuoteModalOpen(false)}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <FileText className="h-6 w-6" />
+              Wholesale Quote Request System
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  quoteStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${quoteStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Quote Categories
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${quoteStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  quoteStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${quoteStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Pricing & Terms
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${quoteStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  quoteStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${quoteStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Negotiation Support
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${quoteStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  quoteStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${quoteStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Quality & Guarantees
+                </span>
+              </div>
+            </div>
+
+            {/* Current Quote Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-green-50 to-blue-50 border-green-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">
+                    {selectedQuoteData?.brandName} Quote Request
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    {quoteSystemData.quoteProcess.totalQuotes} total quotes • {quoteSystemData.quoteProcess.activeRequests} active requests • {quoteSystemData.quoteProcess.successRate} success rate
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">
+                    <Clock className="h-3 w-3 mr-1" />
+                    {quoteSystemData.quoteProcess.averageResponseTime}
+                  </Badge>
+                  <Badge className="bg-blue-100 text-blue-800">
+                    <Calculator className="h-3 w-3 mr-1" />
+                    {quoteSystemData.quoteProcess.volumeDiscount} Volume Discount
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Approved Suppliers</span>
+                  <span className="font-medium text-green-600">{quoteSystemData.quoteProcess.approvedSuppliers}</span>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-gray-600">Customization Options: <span className="font-medium text-blue-600">{quoteSystemData.quoteProcess.customizationOptions}</span></span>
+                  <span className="text-gray-600">Seasonal Promotions: <span className="font-medium text-purple-600">{quoteSystemData.quoteProcess.seasonalPromotions}</span></span>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 1: Quote Categories */}
+            {quoteStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Quote Request Categories</h3>
+                
+                <div className="space-y-6">
+                  {quoteSystemData.requestCategories.map((category, categoryIndex) => (
+                    <div key={categoryIndex} className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h4 className="font-semibold text-black text-xl">{category.category}</h4>
+                          <p className="text-gray-600 text-sm">{category.description}</p>
+                        </div>
+                        <div className="text-right">
+                          <Badge className="bg-blue-100 text-blue-800 mb-1">
+                            ${category.averageOrderValue.toLocaleString()} Avg
+                          </Badge>
+                          <div className="text-sm text-gray-600">Min: {category.minimumQuantity} units</div>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-4 gap-4 mb-6">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-black">{category.discountRange}</div>
+                          <div className="text-xs text-gray-600">Discount Range</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-600">{category.processingTime}</div>
+                          <div className="text-xs text-gray-600">Processing Time</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-blue-600">{category.specifications.length}</div>
+                          <div className="text-xs text-gray-600">Specifications</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-purple-600">{category.sampleQuotes.length}</div>
+                          <div className="text-xs text-gray-600">Sample Quotes</div>
+                        </div>
+                      </div>
+
+                      {/* Specifications */}
+                      <h5 className="font-semibold text-black mb-3">Detailed Specifications</h5>
+                      <div className="grid md:grid-cols-2 gap-4 mb-6">
+                        {category.specifications.map((spec, specIndex) => (
+                          <div key={specIndex} className="p-4 bg-gray-50 rounded-lg border">
+                            <div className="flex items-start justify-between mb-3">
+                              <div>
+                                <h6 className="font-medium text-black text-sm">{spec.specification}</h6>
+                                <p className="text-xs text-gray-600">{spec.description}</p>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-800 text-xs">
+                                {spec.leadTime}
+                              </Badge>
+                            </div>
+
+                            <div className="space-y-2 text-xs">
+                              <div>
+                                <span className="text-gray-600">Options:</span>
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {spec.options.slice(0, 2).map((option, optionIndex) => (
+                                    <span key={optionIndex} className="px-2 py-1 bg-blue-100 text-blue-700 rounded">
+                                      {option}
+                                    </span>
+                                  ))}
+                                  {spec.options.length > 2 && (
+                                    <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded">
+                                      +{spec.options.length - 2} more
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Pricing:</span>
+                                <span className="font-medium text-green-600">{spec.pricing}</span>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Sample Quotes */}
+                      <h5 className="font-semibold text-black mb-3">Sample Quotes</h5>
+                      <div className="grid md:grid-cols-3 gap-4 mb-4">
+                        {category.sampleQuotes.map((quote, quoteIndex) => (
+                          <div key={quoteIndex} className="p-4 bg-white rounded-lg border">
+                            <div className="flex items-start justify-between mb-3">
+                              <div>
+                                <h6 className="font-medium text-black text-sm">{quote.productType}</h6>
+                                <p className="text-xs text-gray-600 mb-1">ID: {quote.id}</p>
+                                <div className="text-xs text-blue-600">Valid: {quote.validUntil}</div>
+                              </div>
+                              <Badge className={`text-xs ${
+                                quote.volumeDiscount !== "Sample pricing" ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-700'
+                              }`}>
+                                {quote.volumeDiscount}
+                              </Badge>
+                            </div>
+
+                            <div className="space-y-2 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Quantity:</span>
+                                <span className="font-medium text-black">{quote.quantity} units</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Unit Price:</span>
+                                <span className="font-medium text-black">${quote.unitPrice}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Total Value:</span>
+                                <span className="font-medium text-green-600">${quote.totalValue.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Lead Time:</span>
+                                <span className="font-medium text-blue-600">{quote.leadTime}</span>
+                              </div>
+                              {quote.estimatedSavings > 0 && (
+                                <div className="flex justify-between">
+                                  <span className="text-gray-600">Savings:</span>
+                                  <span className="font-medium text-green-600">${quote.estimatedSavings.toLocaleString()}</span>
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="mt-3">
+                              <div className="text-xs text-gray-600 mb-1">Customizations:</div>
+                              <div className="flex flex-wrap gap-1">
+                                {quote.customizations.map((custom, customIndex) => (
+                                  <span key={customIndex} className="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded">
+                                    {custom}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <div className="text-sm text-gray-600">
+                          <span className="font-medium text-black">Category:</span> {category.category}
+                        </div>
+                        <Button size="sm" className="bg-black text-white">
+                          <FileText className="h-4 w-4 mr-2" />
+                          Request {category.category} Quote
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Pricing & Terms */}
+            {quoteStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Pricing Structure & Terms</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <TrendingDown className="h-5 w-5 mr-2" />
+                        Volume Discount Tiers
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        {quoteSystemData.pricingStructure.volumeTiers.map((tier, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border">
+                            <div className="flex items-center justify-between mb-2">
+                              <div>
+                                <div className="font-medium text-black text-sm">
+                                  {tier.minQuantity.toLocaleString()} - {tier.maxQuantity?.toLocaleString() || "∞"} units
+                                </div>
+                                <div className="text-xs text-gray-600">Volume Range</div>
+                              </div>
+                              <Badge className={`${
+                                index >= 3 ? 'bg-purple-100 text-purple-800' :
+                                index >= 2 ? 'bg-blue-100 text-blue-800' :
+                                index >= 1 ? 'bg-green-100 text-green-800' :
+                                'bg-yellow-100 text-yellow-800'
+                              }`}>
+                                {tier.discount} Off
+                              </Badge>
+                            </div>
+                            
+                            <div className="text-xs text-gray-600 mb-2">Additional Benefits:</div>
+                            <div className="flex flex-wrap gap-1">
+                              {tier.additionalBenefits.map((benefit, benefitIndex) => (
+                                <span key={benefitIndex} className="px-2 py-1 bg-white text-gray-700 text-xs rounded border">
+                                  {benefit}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="text-sm font-medium text-blue-800">Base Discount</div>
+                        <div className="text-lg font-bold text-blue-700">{quoteSystemData.pricingStructure.baseDiscount}</div>
+                        <div className="text-xs text-blue-600">Applied to all wholesale orders</div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3 flex items-center">
+                        <Leaf className="h-4 w-4 mr-2" />
+                        Seasonal Promotions
+                      </h5>
+                      <div className="space-y-3">
+                        {quoteSystemData.pricingStructure.seasonalPromotions.map((promo, index) => (
+                          <div key={index} className="p-3 bg-white rounded border">
+                            <div className="flex justify-between items-start mb-2">
+                              <h6 className="font-medium text-black text-sm">{promo.season}</h6>
+                              <Badge className="bg-green-100 text-green-800 text-xs">{promo.discount}</Badge>
+                            </div>
+                            <div className="text-xs text-gray-600 mb-1">{promo.validProducts}</div>
+                            <div className="text-xs text-green-700">{promo.duration}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Calendar className="h-5 w-5 mr-2" />
+                        Payment Options
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        {quoteSystemData.pricingStructure.paymentOptions.map((option, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border">
+                            <div className="flex justify-between items-start mb-2">
+                              <div>
+                                <h5 className="font-medium text-black text-sm">{option.method}</h5>
+                                <p className="text-xs text-gray-600">{option.description}</p>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-800 text-xs">
+                                {option.interestRate}
+                              </Badge>
+                            </div>
+                            <div className="text-xs text-gray-700">
+                              Eligibility: {option.eligibility}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h5 className="font-medium text-purple-800 mb-3 flex items-center">
+                        <Calculator className="h-4 w-4 mr-2" />
+                        Pricing Calculator Example
+                      </h5>
+                      <div className="space-y-3 text-sm">
+                        <div className="p-3 bg-white rounded border">
+                          <div className="font-medium text-black mb-2">Sample Order: 1,000 units</div>
+                          <div className="space-y-1 text-xs">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Retail Price:</span>
+                              <span className="text-black">$100.00 each</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Base Wholesale (15% off):</span>
+                              <span className="text-black">$85.00 each</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Volume Discount (25% off):</span>
+                              <span className="text-green-600">$75.00 each</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Seasonal Promo (5% additional):</span>
+                              <span className="text-green-600">$71.25 each</span>
+                            </div>
+                            <div className="border-t pt-2 mt-2">
+                              <div className="flex justify-between font-medium">
+                                <span className="text-black">Total Order Value:</span>
+                                <span className="text-green-600">$71,250</span>
+                              </div>
+                              <div className="flex justify-between text-purple-600">
+                                <span>Total Savings:</span>
+                                <span>$28,750</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <h5 className="font-medium text-yellow-800 mb-3">💡 Pricing Tips</h5>
+                      <div className="space-y-2 text-sm text-yellow-700">
+                        <div>• Volume discounts increase significantly at 1,000+ units</div>
+                        <div>• Seasonal promotions can be combined with volume discounts</div>
+                        <div>• Early payment discounts (2/10 Net 30) provide additional savings</div>
+                        <div>• Custom manufacturing may qualify for special pricing</div>
+                        <div>• Multi-season orders receive priority pricing consideration</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Negotiation Support */}
+            {quoteStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Expert Negotiation Support</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Users className="h-5 w-5 mr-2" />
+                        Expert Negotiation Team
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        {quoteSystemData.negotiationSupport.expertNegotiators.map((expert, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg border">
+                            <div className="flex items-start gap-3 mb-3">
+                              <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center font-bold text-sm">
+                                {expert.name.split(' ').map(n => n[0]).join('')}
+                              </div>
+                              <div className="flex-1">
+                                <h5 className="font-medium text-black">{expert.name}</h5>
+                                <p className="text-gray-600 text-sm">{expert.title}</p>
+                                <div className="text-xs text-blue-600 mt-1">{expert.experience} experience</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Specialization:</span>
+                                <span className="font-medium text-black text-xs">{expert.specialization}</span>
+                              </div>
+                              <div>
+                                <span className="text-gray-600 text-xs">Languages:</span>
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {expert.languages.map((lang, langIndex) => (
+                                    <span key={langIndex} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                                      {lang}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Availability:</span>
+                                <span className="font-medium text-green-600 text-xs">{expert.availability}</span>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 flex gap-2">
+                              <Button size="sm" className="bg-black text-white flex-1">
+                                <Phone className="h-3 w-3 mr-1" />
+                                Call
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-black text-black flex-1">
+                                <Video className="h-3 w-3 mr-1" />
+                                Video
+                              </Button>
+                              <Button size="sm" variant="outline" className="border-gray-300 flex-1">
+                                <Mail className="h-3 w-3 mr-1" />
+                                Email
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3">🎯 Success Metrics</h5>
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">{quoteSystemData.negotiationSupport.successMetrics.averageSavingsAchieved}</div>
+                          <div className="text-xs text-blue-600">Avg Savings</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">{quoteSystemData.negotiationSupport.successMetrics.negotiationSuccessRate}</div>
+                          <div className="text-xs text-blue-600">Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">{quoteSystemData.negotiationSupport.successMetrics.customerSatisfactionScore}</div>
+                          <div className="text-xs text-blue-600">Satisfaction</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">{quoteSystemData.negotiationSupport.successMetrics.averageNegotiationTime}</div>
+                          <div className="text-xs text-blue-600">Avg Time</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <MessageSquare className="h-5 w-5 mr-2" />
+                        Negotiation Process
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        {quoteSystemData.negotiationSupport.negotiationProcess.map((step, index) => (
+                          <div key={index} className="flex items-start gap-3">
+                            <div className="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center text-xs font-medium flex-shrink-0 mt-1">
+                              {index + 1}
+                            </div>
+                            <div className="flex-1">
+                              <p className="text-sm text-gray-700">{step}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3">✨ Negotiation Benefits</h5>
+                      <div className="space-y-2 text-sm text-green-700">
+                        <div>• Expert advocacy for your specific requirements</div>
+                        <div>• Access to exclusive pricing not available online</div>
+                        <div>• Flexible payment terms negotiation</div>
+                        <div>• Custom delivery and logistics arrangements</div>
+                        <div>• Multi-language support for international deals</div>
+                        <div>• Long-term partnership development opportunities</div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h5 className="font-medium text-purple-800 mb-3">📞 Contact Preferences</h5>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white rounded border">
+                          <div className="flex items-center gap-2">
+                            <Phone className="h-4 w-4 text-gray-600" />
+                            <span className="text-sm text-black">Phone Call</span>
+                          </div>
+                          <span className="text-xs text-gray-600">Immediate response</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white rounded border">
+                          <div className="flex items-center gap-2">
+                            <Video className="h-4 w-4 text-gray-600" />
+                            <span className="text-sm text-black">Video Meeting</span>
+                          </div>
+                          <span className="text-xs text-gray-600">Screen sharing available</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white rounded border">
+                          <div className="flex items-center gap-2">
+                            <Mail className="h-4 w-4 text-gray-600" />
+                            <span className="text-sm text-black">Email Exchange</span>
+                          </div>
+                          <span className="text-xs text-gray-600">Detailed documentation</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white rounded border">
+                          <div className="flex items-center gap-2">
+                            <MessageSquare className="h-4 w-4 text-gray-600" />
+                            <span className="text-sm text-black">Live Chat</span>
+                          </div>
+                          <span className="text-xs text-gray-600">Real-time support</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Quality & Guarantees */}
+            {quoteStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Quality Assurance & Guarantees</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Award className="h-5 w-5 mr-2" />
+                        Quality Guarantees
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                          <h5 className="font-medium text-green-800 mb-2">Product Warranty</h5>
+                          <p className="text-sm text-green-700">{quoteSystemData.qualityGuarantees.productWarranty}</p>
+                        </div>
+
+                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <h5 className="font-medium text-blue-800 mb-2">Quality Standards</h5>
+                          <div className="flex flex-wrap gap-2">
+                            {quoteSystemData.qualityGuarantees.qualityStandards.map((standard, index) => (
+                              <Badge key={index} className="bg-blue-100 text-blue-800 border border-blue-300">
+                                <CheckCircle className="h-3 w-3 mr-1" />
+                                {standard}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                          <h5 className="font-medium text-yellow-800 mb-2">Inspection Process</h5>
+                          <p className="text-sm text-yellow-700">{quoteSystemData.qualityGuarantees.inspectionProcess}</p>
+                        </div>
+
+                        <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <h5 className="font-medium text-purple-800 mb-2">Defect Handling</h5>
+                          <p className="text-sm text-purple-700">{quoteSystemData.qualityGuarantees.defectHandling}</p>
+                        </div>
+
+                        <div className="p-3 bg-red-50 rounded-lg border border-red-200">
+                          <h5 className="font-medium text-red-800 mb-2">Customer Protection</h5>
+                          <p className="text-sm text-red-700">{quoteSystemData.qualityGuarantees.customerProtection}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <h5 className="font-medium text-black mb-3">🔍 Quality Control Process</h5>
+                      <div className="space-y-2 text-sm text-gray-700">
+                        <div>• Pre-production material verification and approval</div>
+                        <div>• In-line quality checks during manufacturing</div>
+                        <div>• Random sampling and testing protocols</div>
+                        <div>• Final inspection before shipment</div>
+                        <div>• Photographic documentation of all processes</div>
+                        <div>• Third-party compliance certification when required</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4">Quote Request Summary</h4>
+                      
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Supplier:</div>
+                              <div className="font-medium text-black">{selectedQuoteData?.brandName}</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Category:</div>
+                              <div className="font-medium text-black">{selectedQuoteData?.category}</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Min. Order:</div>
+                              <div className="font-medium text-black">{selectedQuoteData?.minimumOrder} units</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Supplier Rating:</div>
+                              <div className="flex items-center gap-1">
+                                <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                                <span className="font-medium text-black">{selectedQuoteData?.rating}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="text-blue-800 font-medium mb-2">Expected Outcomes</div>
+                          <div className="space-y-1 text-sm text-blue-700">
+                            <div>• Comprehensive quote within {quoteSystemData.quoteProcess.averageResponseTime}</div>
+                            <div>• Volume discounts of {quoteSystemData.quoteProcess.volumeDiscount}</div>
+                            <div>• Quality assurance with {quoteSystemData.quoteProcess.successRate} success rate</div>
+                            <div>• Expert negotiation support included</div>
+                            <div>• Flexible payment terms available</div>
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="text-green-800 font-medium mb-2">Next Steps</div>
+                          <div className="space-y-1 text-sm text-green-700">
+                            <div>1. Submit detailed quote request with specifications</div>
+                            <div>2. Receive preliminary quote within 24-48 hours</div>
+                            <div>3. Schedule negotiation session if needed</div>
+                            <div>4. Finalize terms and begin production planning</div>
+                            <div>5. Quality assurance and delivery coordination</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <h5 className="font-medium text-yellow-800 mb-3">⚡ Quick Quote Options</h5>
+                      <div className="space-y-2">
+                        <Button size="sm" className="w-full bg-black text-white">
+                          <FileText className="h-4 w-4 mr-2" />
+                          Request Detailed Quote
+                        </Button>
+                        <Button size="sm" variant="outline" className="w-full border-blue-600 text-blue-600">
+                          <Calculator className="h-4 w-4 mr-2" />
+                          Get Pricing Estimate
+                        </Button>
+                        <Button size="sm" variant="outline" className="w-full border-green-600 text-green-600">
+                          <ShoppingBag className="h-4 w-4 mr-2" />
+                          Sample Order First
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {quoteStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setQuoteStep(quoteStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {quoteStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to get your quote?</div>
+                    <div className="text-xl font-bold text-black">{quoteSystemData.quoteProcess.averageResponseTime} average response</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (quoteStep < 4) {
+                      setQuoteStep(quoteStep + 1);
+                    } else {
+                      // Submit quote request
+                      toast({
+                        title: "Quote Request Submitted!",
+                        description: `Your wholesale quote request for ${selectedQuoteData?.brandName} has been submitted. Expect a response within ${quoteSystemData.quoteProcess.averageResponseTime}.`,
+                      });
+                      setIsRequestQuoteModalOpen(false);
+                      setQuoteStep(1);
+                    }
+                  }}
+                >
+                  {quoteStep === 4 ? (
+                    <>
+                      <FileText className="h-4 w-4 mr-2" />
+                      Submit Quote Request
                     </>
                   ) : (
                     <>
