@@ -91,6 +91,8 @@ export default function CulturalTrends() {
   });
   const [selectedCommunity, setSelectedCommunity] = useState<any>(null);
   const [selectedAnalyticsTab, setSelectedAnalyticsTab] = useState("overview");
+  const [showTrendRadarDetails, setShowTrendRadarDetails] = useState(false);
+  const [trendRadarDetailsStep, setTrendRadarDetailsStep] = useState(1);
 
   // Simulate real-time data updates
   useEffect(() => {
@@ -445,6 +447,11 @@ export default function CulturalTrends() {
     setShowAnalyticsModal(true);
   };
 
+  const handleOpenTrendRadarDetails = () => {
+    setShowTrendRadarDetails(true);
+    setTrendRadarDetailsStep(1);
+  };
+
 
 
   const handleShowLeaderboard = () => {
@@ -711,7 +718,10 @@ export default function CulturalTrends() {
                 <Filter className="h-4 w-4 mr-2" />
                 Advanced Filters
               </Button>
-              <Button className="bg-black text-white min-w-fit">
+              <Button 
+                className="bg-black text-white min-w-fit"
+                onClick={handleOpenTrendRadarDetails}
+              >
                 <Rocket className="h-4 w-4 mr-2" />
                 Trend Radar
               </Button>
@@ -5027,6 +5037,558 @@ export default function CulturalTrends() {
                         Set Alerts
                       </Button>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Trend Radar Details Modal */}
+        {showTrendRadarDetails && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl max-w-6xl w-full max-h-[95vh] overflow-y-auto">
+              <div className="p-6">
+                {/* Modal Header */}
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">Trend Radar Intelligence System</h2>
+                    <p className="text-gray-600">
+                      Advanced AI-powered trend detection and analysis platform providing real-time fashion intelligence
+                    </p>
+                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={() => setShowTrendRadarDetails(false)}
+                  >
+                    ✕
+                  </Button>
+                </div>
+
+                {/* Progress Indicator */}
+                <div className="mb-8">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-4">
+                      {[1, 2, 3, 4].map((step) => (
+                        <div key={step} className="flex items-center">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                            step <= trendRadarDetailsStep 
+                              ? 'bg-black text-white' 
+                              : 'bg-gray-200 text-gray-600'
+                          }`}>
+                            {step}
+                          </div>
+                          {step < 4 && (
+                            <div className={`w-16 h-1 mx-2 ${
+                              step < trendRadarDetailsStep ? 'bg-black' : 'bg-gray-200'
+                            }`} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      Step {trendRadarDetailsStep} of 4
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    {trendRadarDetailsStep === 1 && "System Overview & Capabilities"}
+                    {trendRadarDetailsStep === 2 && "Real-Time Detection Features"}
+                    {trendRadarDetailsStep === 3 && "AI Intelligence Infrastructure"}
+                    {trendRadarDetailsStep === 4 && "Professional Analytics Platform"}
+                  </div>
+                </div>
+
+                {/* Step 1: System Overview */}
+                {trendRadarDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Rocket className="w-5 h-5 mr-2 text-black" />
+                            System Overview
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Core Capabilities</h4>
+                            <div className="space-y-3">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-700">Real-time Detection</span>
+                                <span className="text-black font-bold">99.7% Accuracy</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-700">Global Coverage</span>
+                                <span className="text-black font-bold">195 Countries</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-700">Platform Integration</span>
+                                <span className="text-black font-bold">127 Sources</span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-700">Processing Speed</span>
+                                <span className="text-black font-bold">4.2 Seconds</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-gray-50 border border-gray-300 rounded">
+                            <h4 className="font-medium text-black mb-3">Monitoring Sources</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              {['TikTok', 'Instagram', 'Pinterest', 'Twitter', 'YouTube', 'Reddit', 'Discord', 'WeChat'].map((platform, index) => (
+                                <Badge key={index} className="bg-white border border-black text-black text-xs">
+                                  {platform}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <BarChart3 className="w-5 h-5 mr-2 text-black" />
+                            Performance Metrics
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                              <div className="text-2xl font-bold text-black">847</div>
+                              <div className="text-xs text-gray-600">Trends Tracked</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                              <div className="text-2xl font-bold text-black">23.4M</div>
+                              <div className="text-xs text-gray-600">Data Points</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                              <div className="text-2xl font-bold text-black">98.7%</div>
+                              <div className="text-xs text-gray-600">Accuracy Rate</div>
+                            </div>
+                            <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                              <div className="text-2xl font-bold text-black">156K</div>
+                              <div className="text-xs text-gray-600">Active Users</div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Success Metrics</h4>
+                            <div className="space-y-2">
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Prediction Accuracy</span>
+                                  <span className="text-black font-bold">94%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '94%'}}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Early Detection</span>
+                                  <span className="text-black font-bold">87%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '87%'}}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Global Coverage</span>
+                                  <span className="text-black font-bold">91%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '91%'}}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Real-Time Detection Features */}
+                {trendRadarDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Activity className="w-5 h-5 mr-2 text-black" />
+                            Live Detection
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Current Trends</h4>
+                            <div className="space-y-2">
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Y2K Revival</div>
+                                <div className="text-xs text-gray-600">+347% growth</div>
+                              </div>
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Sustainable Tech</div>
+                                <div className="text-xs text-gray-600">+289% growth</div>
+                              </div>
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Gender-Fluid Fashion</div>
+                                <div className="text-xs text-gray-600">+234% growth</div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Velocity Tracking</h4>
+                            <div className="text-center">
+                              <div className="text-3xl font-bold text-black">4.2s</div>
+                              <div className="text-xs text-gray-600">Average Detection Time</div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Globe className="w-5 h-5 mr-2 text-black" />
+                            Global Monitoring
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Regional Hotspots</h4>
+                            <div className="space-y-2">
+                              {[
+                                { region: 'Seoul', trend: 'K-Fashion', growth: '+156%' },
+                                { region: 'Tokyo', trend: 'Harajuku Revival', growth: '+234%' },
+                                { region: 'Milan', trend: 'Neo-Classic', growth: '+189%' },
+                                { region: 'New York', trend: 'Street Luxe', growth: '+267%' }
+                              ].map((hotspot, index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 border border-gray-300 rounded">
+                                  <div>
+                                    <div className="font-medium text-black">{hotspot.region}</div>
+                                    <div className="text-xs text-gray-600">{hotspot.trend}</div>
+                                  </div>
+                                  <div className="text-black font-bold text-sm">{hotspot.growth}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Zap className="w-5 h-5 mr-2 text-black" />
+                            Viral Prediction
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">AI Predictions</h4>
+                            <div className="space-y-3">
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Viral Probability</span>
+                                  <span className="text-black font-bold">94%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '94%'}}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Growth Potential</span>
+                                  <span className="text-black font-bold">87%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '87%'}}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Next Viral Trend</h4>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">2-3 Days</div>
+                              <div className="text-xs text-gray-600">Estimated Time to Viral</div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: AI Intelligence Infrastructure */}
+                {trendRadarDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Target className="w-5 h-5 mr-2 text-black" />
+                            AI Processing Engine
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Machine Learning Models</h4>
+                            <div className="space-y-3">
+                              {[
+                                { model: 'Computer Vision', accuracy: '97%', status: 'Active' },
+                                { model: 'Natural Language Processing', accuracy: '94%', status: 'Active' },
+                                { model: 'Predictive Analytics', accuracy: '91%', status: 'Active' },
+                                { model: 'Sentiment Analysis', accuracy: '89%', status: 'Active' }
+                              ].map((model, index) => (
+                                <div key={index} className="p-3 bg-gray-50 border border-gray-300 rounded">
+                                  <div className="flex items-center justify-between mb-2">
+                                    <span className="font-medium text-black">{model.model}</span>
+                                    <Badge className="bg-white border border-black text-black text-xs">
+                                      {model.status}
+                                    </Badge>
+                                  </div>
+                                  <div className="flex items-center justify-between">
+                                    <span className="text-sm text-gray-700">Accuracy</span>
+                                    <span className="text-black font-bold">{model.accuracy}</span>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="p-3 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-2">Processing Power</h4>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-black">847</div>
+                                <div className="text-xs text-gray-600">GPU Cores</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="text-2xl font-bold text-black">2.3TB</div>
+                                <div className="text-xs text-gray-600">Memory</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Lightbulb className="w-5 h-5 mr-2 text-black" />
+                            Intelligence Features
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Advanced Capabilities</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-black rounded-full"></div>
+                                <span className="text-sm text-gray-700">Pattern Recognition</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-black rounded-full"></div>
+                                <span className="text-sm text-gray-700">Anomaly Detection</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-black rounded-full"></div>
+                                <span className="text-sm text-gray-700">Trend Correlation</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-black rounded-full"></div>
+                                <span className="text-sm text-gray-700">Behavioral Analysis</span>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <div className="w-2 h-2 bg-black rounded-full"></div>
+                                <span className="text-sm text-gray-700">Predictive Modeling</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="p-4 bg-gray-50 border border-gray-300 rounded">
+                            <h4 className="font-medium text-black mb-3">Data Processing</h4>
+                            <div className="grid grid-cols-2 gap-3 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-black">23.4M</div>
+                                <div className="text-xs text-gray-600">Posts/Day</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-black">847K</div>
+                                <div className="text-xs text-gray-600">Images/Hour</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-black">156</div>
+                                <div className="text-xs text-gray-600">Languages</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-black">99.7%</div>
+                                <div className="text-xs text-gray-600">Uptime</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Professional Analytics Platform */}
+                {trendRadarDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <BarChart3 className="w-5 h-5 mr-2 text-black" />
+                            Analytics Dashboard
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Key Metrics</h4>
+                            <div className="space-y-3">
+                              <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="text-xl font-bold text-black">94.8%</div>
+                                <div className="text-xs text-gray-600">Success Rate</div>
+                              </div>
+                              <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="text-xl font-bold text-black">2.3M</div>
+                                <div className="text-xs text-gray-600">Users Served</div>
+                              </div>
+                              <div className="text-center p-3 bg-gray-50 border border-gray-300 rounded">
+                                <div className="text-xl font-bold text-black">847K</div>
+                                <div className="text-xs text-gray-600">Predictions Made</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Users className="w-5 h-5 mr-2 text-black" />
+                            User Insights
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">User Engagement</h4>
+                            <div className="space-y-2">
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Daily Active Users</span>
+                                  <span className="text-black font-bold">89%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '89%'}}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Feature Adoption</span>
+                                  <span className="text-black font-bold">76%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '76%'}}></div>
+                                </div>
+                              </div>
+                              <div>
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-sm text-gray-700">Satisfaction Score</span>
+                                  <span className="text-black font-bold">92%</span>
+                                </div>
+                                <div className="w-full bg-gray-200 rounded-full h-2">
+                                  <div className="bg-black h-2 rounded-full" style={{width: '92%'}}></div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      <Card className="border-2 border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center">
+                            <Star className="w-5 h-5 mr-2 text-black" />
+                            Platform Impact
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="p-4 bg-white border-2 border-black rounded">
+                            <h4 className="font-medium text-black mb-3">Business Outcomes</h4>
+                            <div className="space-y-2">
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Revenue Growth</div>
+                                <div className="text-xs text-gray-600">+234% increase</div>
+                              </div>
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Market Prediction</div>
+                                <div className="text-xs text-gray-600">94% accuracy</div>
+                              </div>
+                              <div className="p-2 bg-gray-50 border border-gray-300 rounded">
+                                <div className="font-medium text-black">Time to Market</div>
+                                <div className="text-xs text-gray-600">67% reduction</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    <div className="mt-6 p-6 bg-white border-2 border-black rounded">
+                      <h3 className="text-xl font-bold text-black mb-4">Ready to Launch Advanced Trend Detection</h3>
+                      <p className="text-gray-600 mb-4">
+                        Experience the power of AI-driven fashion intelligence with real-time trend detection, 
+                        predictive analytics, and comprehensive market insights.
+                      </p>
+                      <div className="flex gap-3">
+                        <Button className="bg-black text-white">
+                          <Rocket className="h-4 w-4 mr-2" />
+                          Activate Trend Radar
+                        </Button>
+                        <Button variant="outline" className="border-black text-black">
+                          <Download className="h-4 w-4 mr-2" />
+                          Download Report
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Navigation Buttons */}
+                <div className="mt-8 pt-6 border-t flex justify-between">
+                  <Button 
+                    variant="outline" 
+                    onClick={() => trendRadarDetailsStep > 1 && setTrendRadarDetailsStep(trendRadarDetailsStep - 1)}
+                    disabled={trendRadarDetailsStep === 1}
+                    className="border-black text-black"
+                  >
+                    Previous Step
+                  </Button>
+                  <div className="flex gap-3">
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setShowTrendRadarDetails(false)}
+                      className="border-black text-black"
+                    >
+                      Close
+                    </Button>
+                    <Button 
+                      onClick={() => trendRadarDetailsStep < 4 && setTrendRadarDetailsStep(trendRadarDetailsStep + 1)}
+                      disabled={trendRadarDetailsStep === 4}
+                      className="bg-black text-white"
+                    >
+                      {trendRadarDetailsStep === 4 ? 'Complete' : 'Next Step'}
+                    </Button>
                   </div>
                 </div>
               </div>
