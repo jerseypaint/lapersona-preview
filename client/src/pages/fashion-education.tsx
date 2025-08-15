@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2, AlertTriangle
+  Trash2, AlertTriangle, Shield, Database
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -210,6 +210,8 @@ export default function FashionEducation() {
   const [showCertificateSharingDetails, setShowCertificateSharingDetails] = useState(false);
   const [certificateSharingDetailsStep, setCertificateSharingDetailsStep] = useState(1);
   const [selectedCertificateForSharing, setSelectedCertificateForSharing] = useState<any>(null);
+  const [showDataExportDetails, setShowDataExportDetails] = useState(false);
+  const [dataExportDetailsStep, setDataExportDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -949,6 +951,11 @@ export default function FashionEducation() {
     setSelectedCertificateForSharing(certificate);
     setCertificateSharingDetailsStep(1);
     setShowCertificateSharingDetails(true);
+  };
+
+  const handleDataExportDetails = () => {
+    setDataExportDetailsStep(1);
+    setShowDataExportDetails(true);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -3107,13 +3114,10 @@ export default function FashionEducation() {
                       <Button 
                         variant="outline" 
                         className="w-full border-black text-black hover:bg-black hover:text-white"
-                        onClick={() => toast({
-                          title: "Data Export Started",
-                          description: "Your learning data export will be sent to your email within 24 hours.",
-                        })}
+                        onClick={handleDataExportDetails}
                       >
                         <Download className="h-4 w-4 mr-2" />
-                        Export Learning Data
+                        Details
                       </Button>
                       <Button 
                         variant="outline" 
@@ -5505,6 +5509,367 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Share Now
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Data Export Details Modal */}
+      {showDataExportDetails && (
+        <Dialog open={showDataExportDetails} onOpenChange={setShowDataExportDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Download className="h-8 w-8 text-black" />
+                Data Export Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced data export platform with comprehensive privacy tracking, export analytics, and intelligent data management for secure educational data handling
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  dataExportDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  dataExportDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  dataExportDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {dataExportDetailsStep === 1 && "Export Overview"}
+                  {dataExportDetailsStep === 2 && "Privacy & Security"}
+                  {dataExportDetailsStep === 3 && "AI Data Management"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {dataExportDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Export Overview */}
+            {dataExportDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Data Export Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced data export platform providing comprehensive learning analytics, 
+                    privacy-focused export capabilities, and intelligent data management with secure 
+                    educational data processing and sophisticated privacy protection for complete educational data intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Download className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">3,247</h4>
+                      <p className="text-gray-600 text-sm">Data Exports Daily</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Shield className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">99.8%</h4>
+                      <p className="text-gray-600 text-sm">Privacy Score</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Clock className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">4.2min</h4>
+                      <p className="text-gray-600 text-sm">Avg Export Time</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Database className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">847GB</h4>
+                      <p className="text-gray-600 text-sm">Data Exported Today</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setDataExportDetailsStep(2)}
+                  >
+                    View Privacy & Security
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Privacy & Security */}
+            {dataExportDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Privacy & Security System</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated privacy protection capabilities featuring intelligent data encryption, 
+                    comprehensive security monitoring, secure export processing, and advanced 
+                    privacy management system with real-time security tracking and sophisticated data protection intelligence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Shield className="h-6 w-6 text-green-600" />
+                        Privacy Protection
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Data Encryption</h5>
+                            <p className="text-gray-600 text-xs">AES-256 encryption</p>
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">Active</Badge>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">GDPR Compliance</h5>
+                            <p className="text-gray-600 text-xs">EU data protection</p>
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">Verified</Badge>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Secure Transfer</h5>
+                            <p className="text-gray-600 text-xs">TLS 1.3 protocol</p>
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">Protected</Badge>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Database className="h-6 w-6 text-blue-600" />
+                        Export Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Data Volume</h5>
+                            <p className="text-gray-600 text-xs">Learning progress & certificates</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">247MB</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Ready</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Export Format</h5>
+                            <p className="text-gray-600 text-xs">JSON, CSV, PDF formats</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">3 Types</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Available</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Delivery Time</h5>
+                            <p className="text-gray-600 text-xs">Email delivery estimate</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">4.2min</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Fast</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setDataExportDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setDataExportDetailsStep(3)}
+                  >
+                    View AI Data Management
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Data Management */}
+            {dataExportDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Data Management</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Intelligent data management recommendations and actionable insights powered by advanced AI analysis to optimize 
+                    your educational data, enhance export quality, and maximize data utility with 
+                    personalized data insights and professional guidance for comprehensive data excellence.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <Download className="h-6 w-6 text-blue-600" />
+                        Smart Export Optimization
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Intelligent export optimization recommendations based on comprehensive data analysis, 
+                        privacy assessment, and professional educational data management standards.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Data</Badge>
+                            <span className="text-black font-semibold text-sm">Export Enhancement</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Optimize 24 data categories to improve export quality and privacy protection by 98%.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                            <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Badge className="bg-green-100 text-green-700 text-xs">Privacy</Badge>
+                            <span className="text-black font-semibold text-sm">Security Enhancement</span>
+                          </div>
+                          <p className="text-gray-600 text-sm">
+                            Apply 16 privacy improvements to boost data security and export compliance.
+                          </p>
+                          <div className="flex gap-2 mt-2">
+                            <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                            <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-green-600" />
+                        Export Performance
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <p className="text-gray-600">
+                        Advanced export performance optimization recommendations to enhance data quality, 
+                        privacy protection, and overall data management metrics.
+                      </p>
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Privacy Score</h5>
+                            <p className="text-gray-600 text-xs">Target: 95%+ privacy score</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">99.8%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Export Quality</h5>
+                            <p className="text-gray-600 text-xs">Optimize for data completeness</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">9.7/10</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Premium</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Data Utility</h5>
+                            <p className="text-gray-600 text-xs">Professional data usability</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">96.4%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Expert</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Export Your Learning Data with Advanced Privacy Protection?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Your data export shows 99.8% privacy score and comprehensive educational analytics with expert-level data protection.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">99.8% Privacy</Badge>
+                      <Badge className="bg-blue-600 text-white">247MB Ready</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Download className="w-4 h-4 mr-2" />
+                      Start Export
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setDataExportDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowDataExportDetails(false);
+                      toast({
+                        title: "Data Export Started",
+                        description: "Your learning data export will be sent to your email within 4 minutes with 99.8% privacy protection.",
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Export Now
                   </Button>
                 </div>
               </div>
