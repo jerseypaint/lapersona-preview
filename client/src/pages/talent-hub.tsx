@@ -109,6 +109,32 @@ interface BookingSession {
   additionalServices?: string[];
 }
 
+interface Message {
+  id: string;
+  senderId: string;
+  recipientId: string;
+  content: string;
+  timestamp: string;
+  read: boolean;
+  messageType: 'text' | 'image' | 'file' | 'booking-request' | 'collaboration';
+  attachments?: {
+    url: string;
+    type: string;
+    name: string;
+  }[];
+}
+
+interface Conversation {
+  id: string;
+  participantId: string;
+  participantName: string;
+  participantAvatar: string;
+  lastMessage: string;
+  lastMessageTime: string;
+  unreadCount: number;
+  status: 'online' | 'offline' | 'away';
+}
+
 export default function TalentHub() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('discover');
@@ -124,9 +150,11 @@ export default function TalentHub() {
   const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isMessagingModalOpen, setIsMessagingModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
+  const [selectedTalentForMessaging, setSelectedTalentForMessaging] = useState<TalentProfile | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
 
@@ -157,6 +185,76 @@ export default function TalentHub() {
     additionalServices: [] as string[],
     totalCost: 0
   });
+
+  const [messageForm, setMessageForm] = useState({
+    subject: '',
+    content: '',
+    messageType: 'text' as 'text' | 'booking-request' | 'collaboration',
+    priority: 'normal' as 'low' | 'normal' | 'high' | 'urgent'
+  });
+
+  const [conversations] = useState<Conversation[]>([
+    {
+      id: '1',
+      participantId: 'elena-rodriguez',
+      participantName: 'Elena Rodriguez',
+      participantAvatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b789?w=150&h=150&fit=crop&crop=face',
+      lastMessage: 'Thanks for the collaboration proposal! I\'d love to discuss this further.',
+      lastMessageTime: '2 hours ago',
+      unreadCount: 2,
+      status: 'online'
+    },
+    {
+      id: '2',
+      participantId: 'marcus-kim',
+      participantName: 'Marcus Kim',
+      participantAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
+      lastMessage: 'The portfolio review session was incredibly helpful. Thank you!',
+      lastMessageTime: '1 day ago',
+      unreadCount: 0,
+      status: 'away'
+    },
+    {
+      id: '3',
+      participantId: 'sophia-chen',
+      participantName: 'Sophia Chen',
+      participantAvatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
+      lastMessage: 'I\'m available for the photoshoot next week. Let me know the details.',
+      lastMessageTime: '3 days ago',
+      unreadCount: 1,
+      status: 'offline'
+    }
+  ]);
+
+  const [currentMessages] = useState<Message[]>([
+    {
+      id: '1',
+      senderId: 'user',
+      recipientId: 'elena-rodriguez',
+      content: 'Hi Elena! I love your work and would like to collaborate on an upcoming fashion campaign.',
+      timestamp: '2025-01-15T10:30:00Z',
+      read: true,
+      messageType: 'text'
+    },
+    {
+      id: '2',
+      senderId: 'elena-rodriguez',
+      recipientId: 'user',
+      content: 'Thank you so much! I\'d be delighted to work with you. Could you share more details about the campaign concept?',
+      timestamp: '2025-01-15T11:15:00Z',
+      read: true,
+      messageType: 'text'
+    },
+    {
+      id: '3',
+      senderId: 'elena-rodriguez',
+      recipientId: 'user',
+      content: 'Thanks for the collaboration proposal! I\'d love to discuss this further.',
+      timestamp: '2025-01-15T12:45:00Z',
+      read: false,
+      messageType: 'text'
+    }
+  ]);
 
   const [profiles] = useState<TalentProfile[]>([
     {
@@ -358,6 +456,17 @@ export default function TalentHub() {
   const handleViewProfile = (talent: TalentProfile) => {
     setSelectedTalentForProfile(talent);
     setIsProfileModalOpen(true);
+  };
+
+  const handleSendMessage = (talent: TalentProfile) => {
+    setSelectedTalentForMessaging(talent);
+    setIsMessagingModalOpen(true);
+    setMessageForm({
+      subject: '',
+      content: '',
+      messageType: 'text',
+      priority: 'normal'
+    });
   };
 
   const calculateBookingCost = () => {
@@ -1867,7 +1976,11 @@ export default function TalentHub() {
                         <Calendar className="h-4 w-4 mr-2" />
                         Book Session
                       </Button>
-                      <Button variant="outline" className="border-gray-300 hover:border-black">
+                      <Button 
+                        variant="outline" 
+                        className="border-gray-300 hover:border-black"
+                        onClick={() => handleSendMessage(selectedTalentForProfile)}
+                      >
                         <MessageCircle className="h-4 w-4 mr-2" />
                         Send Message
                       </Button>
@@ -2101,12 +2214,7 @@ export default function TalentHub() {
                   <Button 
                     variant="outline"
                     className="border-gray-300 hover:border-black"
-                    onClick={() => {
-                      toast({
-                        title: "Message Sent",
-                        description: `Your message has been sent to ${selectedTalentForProfile.name}.`,
-                      });
-                    }}
+                    onClick={() => handleSendMessage(selectedTalentForProfile)}
                   >
                     <MessageCircle className="h-4 w-4 mr-2" />
                     Send Message
@@ -2126,6 +2234,332 @@ export default function TalentHub() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Messaging Platform Modal */}
+      <Dialog open={isMessagingModalOpen} onOpenChange={setIsMessagingModalOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-hidden bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Professional Messaging Center
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="flex h-[75vh] bg-white border border-gray-200 rounded-lg overflow-hidden">
+            {/* Conversations Sidebar */}
+            <div className="w-1/3 border-r border-gray-200 flex flex-col">
+              {/* Search and New Message */}
+              <div className="p-4 border-b border-gray-200">
+                <Input
+                  placeholder="Search conversations..."
+                  className="mb-3 border-gray-300 focus:border-black"
+                />
+                <Button 
+                  className="w-full bg-black text-white hover:bg-gray-800"
+                  onClick={() => selectedTalentForMessaging && handleSendMessage(selectedTalentForMessaging)}
+                >
+                  <Plus className="h-4 w-4 mr-2" />
+                  New Message
+                </Button>
+              </div>
+
+              {/* Conversations List */}
+              <div className="flex-1 overflow-y-auto">
+                {conversations.map((conversation) => (
+                  <div key={conversation.id} className="border-b border-gray-100 p-4 hover:bg-gray-50 cursor-pointer">
+                    <div className="flex items-start gap-3">
+                      <div className="relative">
+                        <img 
+                          src={conversation.participantAvatar} 
+                          alt={conversation.participantName}
+                          className="w-12 h-12 rounded-full object-cover"
+                        />
+                        <div className={`absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-white ${
+                          conversation.status === 'online' ? 'bg-green-500' :
+                          conversation.status === 'away' ? 'bg-yellow-500' : 'bg-gray-400'
+                        }`} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between mb-1">
+                          <h4 className="font-semibold text-black truncate">{conversation.participantName}</h4>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs text-gray-500">{conversation.lastMessageTime}</span>
+                            {conversation.unreadCount > 0 && (
+                              <Badge className="bg-red-500 text-white text-xs px-1.5 py-0.5 min-w-[20px] h-5 rounded-full">
+                                {conversation.unreadCount}
+                              </Badge>
+                            )}
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-600 truncate">{conversation.lastMessage}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Chat Area */}
+            <div className="flex-1 flex flex-col">
+              {selectedTalentForMessaging ? (
+                <>
+                  {/* Chat Header */}
+                  <div className="p-4 border-b border-gray-200 bg-gray-50">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <img 
+                          src={selectedTalentForMessaging.avatar} 
+                          alt={selectedTalentForMessaging.name}
+                          className="w-10 h-10 rounded-full object-cover"
+                        />
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-semibold text-black">{selectedTalentForMessaging.name}</h3>
+                            {selectedTalentForMessaging.verified && <Verified className="h-4 w-4 text-blue-500" />}
+                          </div>
+                          <p className="text-sm text-gray-600">{selectedTalentForMessaging.specialty}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Badge className="bg-green-100 text-green-800">Online</Badge>
+                        <Button variant="outline" size="sm" className="border-gray-300 hover:border-black">
+                          <Phone className="h-4 w-4" />
+                        </Button>
+                        <Button variant="outline" size="sm" className="border-gray-300 hover:border-black">
+                          <Video className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Message History */}
+                  <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                    {currentMessages.map((message) => (
+                      <div key={message.id} className={`flex ${message.senderId === 'user' ? 'justify-end' : 'justify-start'}`}>
+                        <div className={`max-w-[70%] ${message.senderId === 'user' ? 'order-2' : 'order-1'}`}>
+                          <div className={`p-3 rounded-lg ${
+                            message.senderId === 'user' 
+                              ? 'bg-black text-white' 
+                              : 'bg-gray-100 text-gray-900'
+                          }`}>
+                            <p className="text-sm">{message.content}</p>
+                          </div>
+                          <p className={`text-xs text-gray-500 mt-1 ${message.senderId === 'user' ? 'text-right' : 'text-left'}`}>
+                            {new Date(message.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Message Composer */}
+                  <div className="p-4 border-t border-gray-200 bg-gray-50">
+                    <div className="space-y-3">
+                      {/* Message Type and Priority */}
+                      <div className="flex gap-4">
+                        <div className="flex-1">
+                          <label className="block text-sm font-medium text-black mb-1">Message Type</label>
+                          <Select value={messageForm.messageType} onValueChange={(value: any) => setMessageForm({...messageForm, messageType: value})}>
+                            <SelectTrigger className="bg-white border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="text">General Message</SelectItem>
+                              <SelectItem value="booking-request">Booking Request</SelectItem>
+                              <SelectItem value="collaboration">Collaboration Proposal</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="flex-1">
+                          <label className="block text-sm font-medium text-black mb-1">Priority</label>
+                          <Select value={messageForm.priority} onValueChange={(value: any) => setMessageForm({...messageForm, priority: value})}>
+                            <SelectTrigger className="bg-white border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="low">Low Priority</SelectItem>
+                              <SelectItem value="normal">Normal</SelectItem>
+                              <SelectItem value="high">High Priority</SelectItem>
+                              <SelectItem value="urgent">Urgent</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      {/* Subject Line */}
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-1">Subject</label>
+                        <Input
+                          value={messageForm.subject}
+                          onChange={(e) => setMessageForm({...messageForm, subject: e.target.value})}
+                          placeholder="Enter message subject..."
+                          className="border-gray-300 focus:border-black bg-white"
+                        />
+                      </div>
+
+                      {/* Message Content */}
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-1">Message</label>
+                        <Textarea
+                          value={messageForm.content}
+                          onChange={(e) => setMessageForm({...messageForm, content: e.target.value})}
+                          placeholder="Type your message here..."
+                          className="border-gray-300 focus:border-black min-h-[100px] bg-white"
+                        />
+                      </div>
+
+                      {/* Message Templates */}
+                      <div className="flex flex-wrap gap-2">
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="border-gray-300 hover:border-black text-xs"
+                          onClick={() => setMessageForm({
+                            ...messageForm, 
+                            subject: 'Collaboration Opportunity',
+                            content: `Hi ${selectedTalentForMessaging.name},\n\nI hope this message finds you well. I've been following your work and I'm impressed by your talent in ${selectedTalentForMessaging.specialty.toLowerCase()}.\n\nI have an exciting collaboration opportunity that I believe would be perfect for your skills. Would you be interested in discussing this further?\n\nLooking forward to hearing from you.\n\nBest regards`,
+                            messageType: 'collaboration'
+                          })}
+                        >
+                          Collaboration Template
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="border-gray-300 hover:border-black text-xs"
+                          onClick={() => setMessageForm({
+                            ...messageForm,
+                            subject: 'Booking Inquiry',
+                            content: `Hello ${selectedTalentForMessaging.name},\n\nI'm interested in booking your services for an upcoming project. Could we schedule a consultation to discuss the details?\n\nProject type: [Please specify]\nTimeline: [Please specify]\nBudget range: $${selectedTalentForMessaging.hourlyRate}-${selectedTalentForMessaging.hourlyRate * 5}\n\nPlease let me know your availability.\n\nThank you!`,
+                            messageType: 'booking-request'
+                          })}
+                        >
+                          Booking Template
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          className="border-gray-300 hover:border-black text-xs"
+                          onClick={() => setMessageForm({
+                            ...messageForm,
+                            subject: 'Quick Question',
+                            content: `Hi ${selectedTalentForMessaging.name},\n\nI have a quick question about your work process. Would you mind sharing some insights?\n\nThanks in advance!`,
+                            messageType: 'text'
+                          })}
+                        >
+                          General Inquiry
+                        </Button>
+                      </div>
+
+                      {/* Send Actions */}
+                      <div className="flex items-center justify-between pt-2">
+                        <div className="flex items-center gap-2">
+                          <Button variant="outline" size="sm" className="border-gray-300 hover:border-black">
+                            <Paperclip className="h-4 w-4" />
+                            Attach
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-gray-300 hover:border-black">
+                            <Image className="h-4 w-4" />
+                            Image
+                          </Button>
+                          <Button variant="outline" size="sm" className="border-gray-300 hover:border-black">
+                            <Smile className="h-4 w-4" />
+                            Emoji
+                          </Button>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            className="border-gray-300 hover:border-black"
+                            onClick={() => {
+                              toast({
+                                title: "Draft Saved",
+                                description: "Your message has been saved as a draft.",
+                              });
+                            }}
+                          >
+                            Save Draft
+                          </Button>
+                          <Button 
+                            className="bg-black text-white hover:bg-gray-800"
+                            onClick={() => {
+                              if (messageForm.content.trim()) {
+                                toast({
+                                  title: "Message Sent!",
+                                  description: `Your message has been sent to ${selectedTalentForMessaging.name}.`,
+                                });
+                                setMessageForm({
+                                  subject: '',
+                                  content: '',
+                                  messageType: 'text',
+                                  priority: 'normal'
+                                });
+                                setIsMessagingModalOpen(false);
+                              }
+                            }}
+                            disabled={!messageForm.content.trim()}
+                          >
+                            <Send className="h-4 w-4 mr-2" />
+                            Send Message
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="text-center text-gray-500">
+                    <MessageCircle className="h-16 w-16 mx-auto mb-4 text-gray-300" />
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">Start a Conversation</h3>
+                    <p className="text-gray-600">Select a talent profile to begin messaging</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Modal Actions */}
+          <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+            <Button 
+              variant="outline" 
+              onClick={() => setIsMessagingModalOpen(false)}
+              className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+            >
+              Close Messaging
+            </Button>
+
+            <div className="flex gap-3">
+              <Button 
+                variant="outline"
+                className="border-gray-300 hover:border-black"
+                onClick={() => {
+                  toast({
+                    title: "Conversation Archived",
+                    description: "This conversation has been moved to your archives.",
+                  });
+                }}
+              >
+                <Archive className="h-4 w-4 mr-2" />
+                Archive Chat
+              </Button>
+              
+              {selectedTalentForMessaging && (
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    setIsMessagingModalOpen(false);
+                    handleBookSession(selectedTalentForMessaging);
+                  }}
+                >
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Book Session
+                </Button>
+              )}
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

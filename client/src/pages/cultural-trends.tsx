@@ -445,23 +445,7 @@ export default function CulturalTrends() {
     setShowAnalyticsModal(true);
   };
 
-  const handleJoinChallenge = (challenge: any) => {
-    setSelectedChallenge(challenge);
-    setShowChallengeModal(true);
-  };
 
-  const confirmJoinChallenge = () => {
-    if (selectedChallenge) {
-      setJoinedChallenges(prev => [...prev, selectedChallenge.id]);
-      setShowChallengeModal(false);
-      
-      // Simulate participation growth
-      const newParticipants = selectedChallenge.participants.replace(/[^\d.]/g, '');
-      const numericParticipants = parseFloat(newParticipants);
-      const newCount = numericParticipants + 1;
-      selectedChallenge.participants = `${newCount}K`;
-    }
-  };
 
   const handleShowLeaderboard = () => {
     setShowLeaderboardModal(true);
@@ -517,26 +501,7 @@ export default function CulturalTrends() {
     });
   };
 
-  const handleJoinCommunity = (subculture: any) => {
-    setSelectedCommunity(subculture);
-    setShowCommunityModal(true);
-  };
 
-  const confirmJoinCommunity = () => {
-    if (selectedCommunity) {
-      setJoinedCommunities(prev => [...prev, selectedCommunity.name]);
-      setShowCommunityModal(false);
-      
-      // Simulate community growth
-      const currentSize = parseFloat(selectedCommunity.community.replace(/[^\d.]/g, ''));
-      const newSize = currentSize + 0.1;
-      selectedCommunity.community = `${newSize.toFixed(1)}K`;
-    }
-  };
-
-  const handleOpenAnalytics = () => {
-    setShowAnalyticsModal(true);
-  };
 
   const leaderboardData = {
     overall: [
@@ -636,30 +601,7 @@ export default function CulturalTrends() {
     }
   };
 
-  const challengeDetails = {
-    steps: [
-      "Choose your style inspiration from the current trend",
-      "Gather required items or find creative alternatives", 
-      "Create your unique interpretation of the trend",
-      "Take photos/videos showcasing your look",
-      "Upload content with the trending hashtag",
-      "Engage with other participants for maximum reach"
-    ],
-    rewards: [
-      "Featured on trending page",
-      "Chance to win $500 fashion voucher",
-      "Collaboration opportunities with brands",
-      "Access to exclusive styling workshops",
-      "Celebrity stylist feedback on your look"
-    ],
-    tips: [
-      "Post during peak engagement hours (7-9 PM)",
-      "Use natural lighting for best photo quality",
-      "Include trending music in video content", 
-      "Tag relevant fashion brands and influencers",
-      "Write engaging captions with call-to-action"
-    ]
-  };
+
 
   const uploadTips = {
     photoTips: [

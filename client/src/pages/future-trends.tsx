@@ -606,7 +606,7 @@ export default function FutureTrends() {
                       </div>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-sm">Emerging Trends (<80%)</span>
+                      <span className="text-sm">Emerging Trends (&lt;80%)</span>
                       <div className="flex items-center space-x-2">
                         <div className="w-16 h-2 bg-gray-200 rounded-full">
                           <div className="w-4 h-2 bg-gray-500 rounded-full"></div>
@@ -1492,7 +1492,7 @@ export default function FutureTrends() {
                       <span className="font-medium">61 predictions</span>
                     </div>
                     <div className="flex justify-between text-xs">
-                      <span>Learning (<80%)</span>
+                      <span>Learning (&lt;80%)</span>
                       <span className="font-medium">23 predictions</span>
                     </div>
                   </div>
