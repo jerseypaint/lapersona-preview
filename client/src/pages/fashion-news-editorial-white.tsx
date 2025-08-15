@@ -133,6 +133,8 @@ export default function FashionNewsEditorial() {
   const [photoEditorStep, setPhotoEditorStep] = useState(1);
   const [showAnalyticsStudioModal, setShowAnalyticsStudioModal] = useState(false);
   const [analyticsStudioStep, setAnalyticsStudioStep] = useState(1);
+  const [showAnalyzeTextDetails, setShowAnalyzeTextDetails] = useState(false);
+  const [analyzeTextDetailsStep, setAnalyzeTextDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -673,6 +675,12 @@ export default function FashionNewsEditorial() {
     setActiveTab(newTab);
     setSelectedCategory(newCategory);
   }, [location]);
+
+  // Handler for Analyze Text Details
+  const handleAnalyzeTextDetails = () => {
+    setShowAnalyzeTextDetails(true);
+    setAnalyzeTextDetailsStep(1);
+  };
 
   const renderMainContent = () => {
     if (isWriting) {
@@ -2199,29 +2207,39 @@ The transformation is already underway. Fashion's future will be defined not jus
                     </CardHeader>
                     <CardContent className="space-y-2">
                       <div className="grid grid-cols-2 gap-2">
-                        <Button 
-                          size="sm" 
-                          variant="outline" 
-                          className="border-black text-black bg-white text-xs"
-                          onClick={() => {
-                            setIsAnalyzing(true);
-                            setTimeout(() => {
-                              setAiSuggestions([
-                                { type: 'grammar', text: 'Consider using "fascinating" instead of "interesting" for stronger impact' },
-                                { type: 'style', text: 'This sentence could be more concise. Consider combining with the previous one.' },
-                                { type: 'clarity', text: 'Add a transition word here to improve flow' }
-                              ]);
-                              setIsAnalyzing(false);
-                              toast({
-                                title: "Analysis Complete",
-                                description: "AI suggestions are ready for review.",
-                              });
-                            }, 1500);
-                          }}
-                        >
-                          <Brain className="h-3 w-3 mr-1" />
-                          Analyze Text
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs flex-1"
+                            onClick={() => {
+                              setIsAnalyzing(true);
+                              setTimeout(() => {
+                                setAiSuggestions([
+                                  { type: 'grammar', text: 'Consider using "fascinating" instead of "interesting" for stronger impact' },
+                                  { type: 'style', text: 'This sentence could be more concise. Consider combining with the previous one.' },
+                                  { type: 'clarity', text: 'Add a transition word here to improve flow' }
+                                ]);
+                                setIsAnalyzing(false);
+                                toast({
+                                  title: "Analysis Complete",
+                                  description: "AI suggestions are ready for review.",
+                                });
+                              }, 1500);
+                            }}
+                          >
+                            <Brain className="h-3 w-3 mr-1" />
+                            Analyze Text
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs px-2"
+                            onClick={handleAnalyzeTextDetails}
+                          >
+                            Details
+                          </Button>
+                        </div>
                         <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
                           <Lightbulb className="h-3 w-3 mr-1" />
                           Improve Flow
@@ -6256,6 +6274,933 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowAIStyleAssistantModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Analyze Text Details Modal */}
+    {showAnalyzeTextDetails && (
+      <Dialog open={showAnalyzeTextDetails} onOpenChange={setShowAnalyzeTextDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Brain className="h-8 w-8 text-black" />
+              AI Text Analysis Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Comprehensive AI-powered text analysis and optimization capabilities with advanced linguistic intelligence and professional writing enhancement features
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyzeTextDetailsStep === 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyzeTextDetailsStep === 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyzeTextDetailsStep === 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+              }`}>
+                3
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                analyzeTextDetailsStep === 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+              }`}>
+                4
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {analyzeTextDetailsStep === 1 && "Analysis Overview"}
+                {analyzeTextDetailsStep === 2 && "AI Capabilities"}
+                {analyzeTextDetailsStep === 3 && "Technical Infrastructure"}
+                {analyzeTextDetailsStep === 4 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {analyzeTextDetailsStep} of 4</div>
+            </div>
+          </div>
+
+          {/* Step 1: Analysis Overview */}
+          {analyzeTextDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI Text Analysis Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered text analysis system providing comprehensive linguistic intelligence, 
+                  grammar optimization, style enhancement, and professional writing assistance with real-time 
+                  content optimization and sophisticated editorial guidance.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Brain className="h-12 w-12 text-black mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">47,239</h4>
+                    <p className="text-gray-600 text-sm">Texts Analyzed Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <CheckCircle className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">98.3%</h4>
+                    <p className="text-gray-600 text-sm">Analysis Accuracy</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.3s</h4>
+                    <p className="text-gray-600 text-sm">Average Processing Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Target className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">15.7K</h4>
+                    <p className="text-gray-600 text-sm">Editorial Improvements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Lightbulb className="h-6 w-6 text-yellow-600" />
+                      Smart Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 mb-4">
+                      Comprehensive text analysis with grammar checking, style optimization, 
+                      and readability enhancement powered by advanced AI models.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Grammar Analysis:</span>
+                        <Badge className="bg-green-100 text-green-700">97.8% Accuracy</Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Style Enhancement:</span>
+                        <Badge className="bg-blue-100 text-blue-700">Advanced</Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Content Optimization:</span>
+                        <Badge className="bg-purple-100 text-purple-700">Professional</Badge>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <BarChart3 className="h-6 w-6 text-blue-600" />
+                      Performance Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 mb-4">
+                      Real-time analysis performance with comprehensive metrics tracking 
+                      and continuous optimization for maximum writing effectiveness.
+                    </p>
+                    <div className="space-y-3">
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-black">Processing Speed</span>
+                          <span className="text-gray-600">97%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-green-500 h-2 rounded-full" style={{ width: '97%' }}></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-black">Suggestion Quality</span>
+                          <span className="text-gray-600">94%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-blue-500 h-2 rounded-full" style={{ width: '94%' }}></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-black">User Satisfaction</span>
+                          <span className="text-gray-600">96%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-purple-500 h-2 rounded-full" style={{ width: '96%' }}></div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Crown className="h-6 w-6 text-yellow-600" />
+                      Professional Features
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 mb-4">
+                      Enterprise-grade text analysis capabilities designed for professional 
+                      writers, editors, and content creators with advanced workflow integration.
+                    </p>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-black text-sm">Real-time Analysis</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-black text-sm">Multi-language Support</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-black text-sm">Style Guidelines</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-black text-sm">SEO Optimization</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-black text-sm">Custom Dictionaries</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyzeTextDetailsStep(2)}
+                >
+                  View AI Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {analyzeTextDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced AI Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered text analysis capabilities featuring advanced natural language processing, 
+                  intelligent grammar correction, style enhancement, and professional writing optimization with 
+                  real-time linguistic intelligence and comprehensive editorial assistance.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Brain className="h-6 w-6 text-purple-600" />
+                      Language Processing Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced natural language processing with deep semantic understanding, 
+                      contextual analysis, and intelligent text comprehension capabilities.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Semantic Analysis</h5>
+                          <p className="text-gray-600 text-sm">Deep understanding of text meaning and context with 97.8% accuracy</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Grammar Intelligence</h5>
+                          <p className="text-gray-600 text-sm">Advanced grammar checking with contextual error detection and correction</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Style Analysis</h5>
+                          <p className="text-gray-600 text-sm">Comprehensive style assessment with tone and voice optimization</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Sparkles className="h-6 w-6 text-yellow-600" />
+                      Content Enhancement
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent content improvement with readability optimization, 
+                      clarity enhancement, and professional writing assistance features.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Readability Optimization</h5>
+                          <p className="text-gray-600 text-sm">Automatic readability scoring and improvement suggestions</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Clarity Enhancement</h5>
+                          <p className="text-gray-600 text-sm">Intelligent clarity analysis with sentence structure optimization</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Flow Improvement</h5>
+                          <p className="text-gray-600 text-sm">Advanced flow analysis with transition and coherence optimization</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Target className="h-6 w-6 text-blue-600" />
+                      Professional Writing Tools
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Enterprise-grade writing tools with professional style guides, 
+                      industry-specific terminology, and advanced editorial assistance.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Style Guides</h5>
+                          <p className="text-gray-600 text-sm">Industry-specific style guides for fashion, journalism, and editorial writing</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Terminology Analysis</h5>
+                          <p className="text-gray-600 text-sm">Fashion industry terminology validation and consistency checking</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                        <div>
+                          <h5 className="text-black font-semibold">Editorial Assistance</h5>
+                          <p className="text-gray-600 text-sm">Professional editorial feedback with publication-ready optimization</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Performance Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Comprehensive performance analytics with detailed metrics tracking, 
+                      improvement suggestions, and content optimization insights.
+                    </p>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">8.7/10</div>
+                        <div className="text-gray-600 text-xs">Writing Quality Score</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">92%</div>
+                        <div className="text-gray-600 text-xs">Grammar Accuracy</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">7.2</div>
+                        <div className="text-gray-600 text-xs">Reading Level</div>
+                      </div>
+                      <div className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="text-2xl font-bold text-black">4.2min</div>
+                        <div className="text-gray-600 text-xs">Average Read Time</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyzeTextDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyzeTextDetailsStep(3)}
+                >
+                  View Technical Infrastructure
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {analyzeTextDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Technical Infrastructure</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Enterprise-grade technical infrastructure powering advanced AI text analysis with high-performance 
+                  natural language processing engines, scalable cloud architecture, and real-time linguistic intelligence 
+                  with comprehensive security and reliability features.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Brain className="h-6 w-6 text-purple-600" />
+                      AI Processing Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      Advanced neural networks trained on 50M+ fashion articles and editorial content 
+                      with specialized linguistic models for professional writing analysis.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Model Architecture:</span>
+                        <span className="text-black font-semibold">Transformer-Based</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Training Data:</span>
+                        <span className="text-black font-semibold">50M+ Articles</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Speed:</span>
+                        <span className="text-black font-semibold">< 0.3s</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Accuracy Rate:</span>
+                        <span className="text-black font-semibold">98.3%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Network className="h-6 w-6 text-blue-600" />
+                      Cloud Architecture
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      Scalable cloud infrastructure with global distribution, auto-scaling capabilities, 
+                      and 99.9% uptime guarantee for reliable text analysis services.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Global Regions:</span>
+                        <span className="text-black font-semibold">12 Locations</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Uptime SLA:</span>
+                        <span className="text-black font-semibold">99.9%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Auto-scaling:</span>
+                        <span className="text-black font-semibold">Enabled</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Load Balancing:</span>
+                        <span className="text-black font-semibold">Advanced</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Shield className="h-6 w-6 text-green-600" />
+                      Security & Privacy
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      Enterprise-grade security with end-to-end encryption, privacy compliance, 
+                      and secure data handling for professional content analysis.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Encryption:</span>
+                        <span className="text-black font-semibold">AES-256</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Privacy Compliance:</span>
+                        <span className="text-black font-semibold">GDPR/CCPA</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Data Retention:</span>
+                        <span className="text-black font-semibold">User Controlled</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Access Control:</span>
+                        <span className="text-black font-semibold">Role-Based</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Zap className="h-6 w-6 text-yellow-600" />
+                      Performance Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      High-performance optimization with intelligent caching, real-time processing, 
+                      and advanced algorithms for maximum analysis speed and accuracy.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Cache Hit Rate:</span>
+                        <span className="text-black font-semibold">94.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Response Time:</span>
+                        <span className="text-black font-semibold">< 250ms</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Throughput:</span>
+                        <span className="text-black font-semibold">10K+ req/min</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Optimization:</span>
+                        <span className="text-black font-semibold">Real-time</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <Settings className="h-6 w-6 text-gray-600" />
+                      API Integration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      Comprehensive API integration with RESTful services, webhook support, 
+                      and extensive customization options for seamless workflow integration.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">API Version:</span>
+                        <span className="text-black font-semibold">v2.1</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Rate Limit:</span>
+                        <span className="text-black font-semibold">1000/min</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Webhooks:</span>
+                        <span className="text-black font-semibold">Supported</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">SDK Languages:</span>
+                        <span className="text-black font-semibold">8+</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2 text-lg">
+                      <BarChart3 className="h-6 w-6 text-indigo-600" />
+                      Analytics & Monitoring
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <p className="text-gray-600 text-sm">
+                      Advanced analytics and monitoring with real-time metrics, performance tracking, 
+                      and comprehensive reporting for optimal system visibility.
+                    </p>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Metrics Tracking:</span>
+                        <span className="text-black font-semibold">Real-time</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Alert System:</span>
+                        <span className="text-black font-semibold">24/7</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Data Retention:</span>
+                        <span className="text-black font-semibold">365 days</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Custom Reports:</span>
+                        <span className="text-black font-semibold">Available</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <h4 className="text-black font-bold text-lg mb-3 flex items-center gap-2">
+                  <Info className="h-5 w-5 text-blue-600" />
+                  System Architecture Overview
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Processing Pipeline</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Text preprocessing and tokenization</li>
+                      <li>• Semantic analysis and entity recognition</li>
+                      <li>• Grammar and syntax validation</li>
+                      <li>• Style and tone assessment</li>
+                      <li>• Readability and clarity scoring</li>
+                      <li>• Professional feedback generation</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Quality Assurance</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Multi-model ensemble validation</li>
+                      <li>• Human expert review integration</li>
+                      <li>• Continuous learning and improvement</li>
+                      <li>• A/B testing for algorithm optimization</li>
+                      <li>• Quality metrics monitoring</li>
+                      <li>• User feedback incorporation</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyzeTextDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setAnalyzeTextDetailsStep(4)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: AI Recommendations */}
+          {analyzeTextDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your writing effectiveness, enhance content quality, and maximize editorial impact with 
+                  personalized suggestions and professional guidance.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Lightbulb className="h-6 w-6 text-yellow-600" />
+                      Smart Optimization Suggestions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent optimization recommendations based on comprehensive text analysis, 
+                      readability assessment, and professional writing standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Style</Badge>
+                          <span className="text-black font-semibold text-sm">Active Voice Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Convert 3 passive voice instances to active voice for stronger impact and better readability.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Clarity</Badge>
+                          <span className="text-black font-semibold text-sm">Sentence Structure</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Simplify 2 complex sentences to improve readability score from 7.2 to 8.5.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+
+                      <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-purple-100 text-purple-700 text-xs">Flow</Badge>
+                          <span className="text-black font-semibold text-sm">Transition Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Add 4 transition phrases to improve content flow and paragraph connections.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-purple-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Performance Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced performance optimization recommendations to enhance content effectiveness, 
+                      SEO performance, and reader engagement metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Reading Time Optimization</h5>
+                          <p className="text-gray-600 text-xs">Target: 6-8 minute read time</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">4.2 min</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Expandable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">SEO Score Enhancement</h5>
+                          <p className="text-gray-600 text-xs">Add 3 relevant keywords</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">72%</div>
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Engagement Potential</h5>
+                          <p className="text-gray-600 text-xs">Add 2 compelling hooks</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">8.3/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Apply All Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Target className="h-6 w-6 text-blue-600" />
+                      Personalized Insights
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Personalized writing insights and recommendations based on your unique writing style, 
+                      industry preferences, and content objectives.
+                    </p>
+                    <div className="space-y-4">
+                      <div>
+                        <h5 className="text-black font-semibold text-sm mb-2">Writing Style Profile</h5>
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Professional Tone</span>
+                            <span className="text-black font-semibold">87%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-2 mt-3">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Fashion Expertise</span>
+                            <span className="text-black font-semibold">93%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{ width: '93%' }}></div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-2 mt-3">
+                          <div className="flex justify-between text-sm">
+                            <span className="text-gray-600">Engagement Level</span>
+                            <span className="text-black font-semibold">81%</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{ width: '81%' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <h5 className="text-black font-semibold text-sm mb-2">Recommended Improvements</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 text-sm">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-black">Add more fashion industry data points</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-black">Include trending fashion terminology</span>
+                          </div>
+                          <div className="flex items-center gap-2 text-sm">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-black">Enhance with seasonal references</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Sparkles className="h-6 w-6 text-purple-600" />
+                      Advanced Features
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Access advanced AI-powered features and tools to maximize your content potential 
+                      and achieve professional editorial standards.
+                    </p>
+                    <div className="space-y-3">
+                      <Button className="w-full justify-start bg-purple-50 border border-purple-200 text-purple-700 hover:bg-purple-100">
+                        <Brain className="h-4 w-4 mr-2" />
+                        AI Content Expansion
+                      </Button>
+                      <Button className="w-full justify-start bg-blue-50 border border-blue-200 text-blue-700 hover:bg-blue-100">
+                        <Target className="h-4 w-4 mr-2" />
+                        Style Guide Customization
+                      </Button>
+                      <Button className="w-full justify-start bg-green-50 border border-green-200 text-green-700 hover:bg-green-100">
+                        <TrendingUp className="h-4 w-4 mr-2" />
+                        Performance Tracking
+                      </Button>
+                      <Button className="w-full justify-start bg-yellow-50 border border-yellow-200 text-yellow-700 hover:bg-yellow-100">
+                        <Lightbulb className="h-4 w-4 mr-2" />
+                        Creative Suggestions
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Writing with AI Analysis?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI text analysis capabilities with 98.3% accuracy and professional-grade features. 
+                  Enhance your writing with intelligent AI assistance and comprehensive optimization tools.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-purple-600 text-white">
+                      47K+ Texts
+                    </Badge>
+                    <Badge className="bg-blue-600 text-white">
+                      98.3% Accuracy
+                    </Badge>
+                    <Badge className="bg-green-600 text-white">
+                      Professional Grade
+                    </Badge>
+                  </div>
+                  <Button 
+                    className="bg-white text-black hover:bg-gray-100"
+                  >
+                    <Zap className="w-4 h-4 mr-2" />
+                    Start Analysis
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAnalyzeTextDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAnalyzeTextDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
