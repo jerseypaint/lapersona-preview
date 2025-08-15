@@ -112,6 +112,8 @@ export default function FashionNewsEditorial() {
   const [seoOptimizerStep, setSeoOptimizerStep] = useState(1);
   const [showAIWritingAssistantModal, setShowAIWritingAssistantModal] = useState(false);
   const [aiWritingAssistantStep, setAiWritingAssistantStep] = useState(1);
+  const [showPhotoEditorModal, setShowPhotoEditorModal] = useState(false);
+  const [photoEditorStep, setPhotoEditorStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -415,6 +417,82 @@ export default function FashionNewsEditorial() {
       contentQuality: 91.3,
       timeEfficiency: 87.9,
       editorialApproval: 89.6
+    }
+  });
+
+  // Comprehensive Photo Editor Data
+  const [photoEditorData] = useState({
+    overview: {
+      totalEdits: 89234,
+      dailyProcessing: 5472,
+      activeUsers: 6841,
+      averageEditTime: "3.2min",
+      processingSpeed: "< 1.4s",
+      filtersAvailable: 147,
+      formatSupport: 23,
+      editingAccuracy: "99.1%"
+    },
+    capabilities: {
+      aiEnhancement: {
+        name: "AI-Powered Image Enhancement",
+        description: "Advanced machine learning algorithms for automated fashion photo enhancement and professional-grade image optimization",
+        features: [
+          "Smart color correction with fashion-specific color palette optimization",
+          "Automatic lighting adjustment for runway and editorial photography",
+          "AI-powered background removal and replacement with studio-quality results",
+          "Intelligent skin tone enhancement and fabric texture preservation"
+        ],
+        accuracy: "99.1%",
+        responseTime: "< 1.2s"
+      },
+      professionalEditing: {
+        name: "Professional Fashion Editing Tools",
+        description: "Comprehensive suite of professional editing tools specifically designed for fashion photography and editorial content",
+        features: [
+          "Advanced retouching tools for fashion model photography and product shots",
+          "Precise color grading with industry-standard fashion color profiles",
+          "Professional filters and presets created by top fashion photographers",
+          "Batch processing capabilities for fashion shoot workflows and editorial deadlines"
+        ],
+        accuracy: "98.7%",
+        responseTime: "< 0.9s"
+      },
+      creativeEffects: {
+        name: "Creative Visual Effects Studio",
+        description: "Innovative creative effects and artistic tools for unique fashion editorial visuals and social media content",
+        features: [
+          "Fashion-specific artistic filters and vintage effects for editorial styling",
+          "Advanced compositing tools for creative fashion campaigns and lookbooks",
+          "Text overlay capabilities with fashion typography and branding elements",
+          "Social media optimization with platform-specific sizing and enhancement"
+        ],
+        accuracy: "97.3%",
+        responseTime: "< 1.6s"
+      }
+    },
+    technicalInfrastructure: {
+      imageProcessing: "Advanced GPU-accelerated processing with support for RAW fashion photography files",
+      aiModels: "Specialized computer vision models trained on 500K+ fashion images and editorial photographs",
+      cloudStorage: "Secure cloud storage with automatic backup and version control for fashion editorial workflows",
+      formatSupport: "Universal format support including RAW, TIFF, PNG, JPEG with professional color profiles",
+      apiIntegration: "Direct integration with major photography platforms and fashion editorial management systems",
+      securityProtocol: "Enterprise-grade image security with watermarking and copyright protection features"
+    },
+    professionalFeatures: {
+      editorialWorkflows: "Streamlined editorial workflows with deadline management and collaborative editing for fashion teams",
+      batchProcessing: "Advanced batch processing capabilities for fashion shoots and editorial production schedules",
+      colorManagement: "Professional color management with fashion industry-standard color profiles and calibration",
+      qualityControl: "Multi-layer quality control with automated checks for print and digital fashion publication standards",
+      teamCollaboration: "Real-time collaboration tools for fashion editors, photographers, and creative directors",
+      assetManagement: "Comprehensive asset management with tagging, categorization, and searchable fashion image libraries"
+    },
+    userMetrics: {
+      satisfactionRate: 96.8,
+      adoptionRate: 91.4,
+      retentionRate: 94.7,
+      editingEfficiency: 88.9,
+      qualityImprovement: 92.3,
+      timeReduction: 74.6
     }
   });
 
@@ -969,15 +1047,29 @@ export default function FashionNewsEditorial() {
                       View Details
                     </Button>
                   </div>
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
-                    className="w-full border-black text-black text-sm"
-                    onClick={() => setShowPhotoEditorModal(true)}
-                  >
-                    <Camera className="h-4 w-4 mr-2" />
-                    Photo Editor
-                  </Button>
+                  <div className="space-y-2">
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="w-full border-black text-black text-sm"
+                      onClick={() => setShowPhotoEditorModal(true)}
+                    >
+                      <Camera className="h-4 w-4 mr-2" />
+                      Photo Editor
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setShowPhotoEditorModal(true);
+                        setPhotoEditorStep(1);
+                      }}
+                      className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      View Details
+                    </Button>
+                  </div>
                   <Button size="sm" className="w-full bg-black text-white text-sm">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Analytics Studio
@@ -3138,6 +3230,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Photo Editor Details Modal */}
+    {showPhotoEditorModal && (
+      <Dialog open={showPhotoEditorModal} onOpenChange={setShowPhotoEditorModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Camera className="w-6 h-6 mr-3 text-black" />
+              Photo Editor Technology Details
+              <Badge className="ml-3 bg-black text-white">{photoEditorStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    photoEditorStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {photoEditorStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${photoEditorStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {photoEditorStep}: {
+                photoEditorStep === 1 ? 'System Overview' :
+                photoEditorStep === 2 ? 'AI Capabilities' :
+                photoEditorStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: System Overview */}
+          {photoEditorStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Camera className="w-5 h-5 mr-2" />
+                  Photo Editing Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Edits</span>
+                        <div className="flex items-center">
+                          <ImageIcon className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{photoEditorData.overview.totalEdits.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Images edited with AI assistance</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Processing</span>
+                        <span className="font-bold text-blue-600">{photoEditorData.overview.dailyProcessing.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Images processed today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Editing Accuracy</span>
+                        <span className="font-bold text-purple-600">{photoEditorData.overview.editingAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">AI enhancement accuracy</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{photoEditorData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average processing time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-orange-600">{photoEditorData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion editors editing photos</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Average Edit Time</span>
+                        <span className="font-bold text-red-600">{photoEditorData.overview.averageEditTime}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Time per photo edit</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Filters Available</span>
+                        <span className="font-bold text-indigo-600">{photoEditorData.overview.filtersAvailable}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Professional filters and effects</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Format Support</span>
+                        <span className="font-bold text-teal-600">{photoEditorData.overview.formatSupport}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Supported file formats</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    AI-Powered Fashion Photo Intelligence
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our Photo Editor leverages advanced computer vision and machine learning algorithms specifically trained on fashion photography to deliver professional-grade editing capabilities and creative enhancement tools.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">89.2K+</div>
+                      <div className="text-xs text-gray-600">Photos Edited</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">99.1%</div>
+                      <div className="text-xs text-gray-600">Enhancement Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-red-600 mb-1">3.2min</div>
+                      <div className="text-xs text-gray-600">Avg Edit Time</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowPhotoEditorModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoEditorStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {photoEditorStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced Photo Editing Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* AI Enhancement */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                      {photoEditorData.capabilities.aiEnhancement.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoEditorData.capabilities.aiEnhancement.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Enhancement Accuracy</div>
+                        <div className="font-bold text-green-600">{photoEditorData.capabilities.aiEnhancement.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{photoEditorData.capabilities.aiEnhancement.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoEditorData.capabilities.aiEnhancement.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Professional Editing */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Crown className="w-4 h-4 mr-2 text-blue-500" />
+                      {photoEditorData.capabilities.professionalEditing.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoEditorData.capabilities.professionalEditing.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Professional Accuracy</div>
+                        <div className="font-bold text-blue-600">{photoEditorData.capabilities.professionalEditing.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Processing Time</div>
+                        <div className="font-bold text-green-600">{photoEditorData.capabilities.professionalEditing.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoEditorData.capabilities.professionalEditing.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Creative Effects */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Wand2 className="w-4 h-4 mr-2 text-purple-500" />
+                      {photoEditorData.capabilities.creativeEffects.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{photoEditorData.capabilities.creativeEffects.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Creative Accuracy</div>
+                        <div className="font-bold text-purple-600">{photoEditorData.capabilities.creativeEffects.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Effect Time</div>
+                        <div className="font-bold text-green-600">{photoEditorData.capabilities.creativeEffects.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {photoEditorData.capabilities.creativeEffects.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoEditorStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoEditorStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {photoEditorStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  Photo Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced Photo Technology Stack
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.imageProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.cloudStorage}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.formatSupport}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{photoEditorData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{photoEditorData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{photoEditorData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{photoEditorData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{photoEditorData.userMetrics.editingEfficiency}%</div>
+                        <div className="text-xs text-gray-600">Editing Efficiency</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{photoEditorData.userMetrics.qualityImprovement}%</div>
+                        <div className="text-xs text-gray-600">Quality Improvement</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{photoEditorData.userMetrics.timeReduction}%</div>
+                        <div className="text-xs text-gray-600">Time Reduction</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoEditorStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setPhotoEditorStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {photoEditorStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional Photo Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion Photo Management
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Workflow className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial Workflows
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.editorialWorkflows}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <RefreshCw className="w-4 h-4 mr-2 text-purple-500" />
+                          Batch Processing
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.batchProcessing}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Palette className="w-4 h-4 mr-2 text-green-500" />
+                          Color Management
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.colorManagement}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Shield className="w-4 h-4 mr-2 text-orange-500" />
+                          Quality Control
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.qualityControl}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-red-500" />
+                          Team Collaboration
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.teamCollaboration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Archive className="w-4 h-4 mr-2 text-indigo-500" />
+                          Asset Management
+                        </h5>
+                        <p className="text-sm text-gray-700">{photoEditorData.professionalFeatures.assetManagement}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Fashion Photography?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced photo editing with 99.1% accuracy and professional-grade enhancement tools. 
+                    Transform your fashion photography workflow with AI-powered editing capabilities.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        89.2K+ Photos
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        99.1% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        3.2min Avg Edit
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Camera className="w-4 h-4 mr-2" />
+                      Launch Photo Editor
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setPhotoEditorStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowPhotoEditorModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
