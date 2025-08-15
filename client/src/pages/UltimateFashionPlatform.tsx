@@ -22,7 +22,7 @@ import {
   Headphones, Mic2, Video, Cast, Wifi, Bluetooth, PlayCircle, Share2,
   Trophy, Flame, Shield, CheckCircle, Award, Briefcase, BookOpen,
   TrendingDown, PieChart, Activity, Layers3, Code, Hash, Coins,
-  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook
+  Megaphone, Lightbulb, Compass, Mountain, Gamepad2, Webhook, User
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -120,6 +120,9 @@ export default function UltimateFashionPlatform() {
   });
   const [showExportReportDetails, setShowExportReportDetails] = useState(false);
   const [exportReportDetailsStep, setExportReportDetailsStep] = useState(1);
+  const [showShoppablePostDetails, setShowShoppablePostDetails] = useState(false);
+  const [shoppablePostDetailsStep, setShoppablePostDetailsStep] = useState(1);
+  const [selectedShoppablePost, setSelectedShoppablePost] = useState<any>(null);
 
   // Top Influencer Data
   const topInfluencers = [
@@ -1264,7 +1267,10 @@ export default function UltimateFashionPlatform() {
                       
                       {/* Action Buttons */}
                       <div className="flex items-center gap-2 mt-4">
-                        <Button className="bg-black text-white rounded px-3 py-1 text-xs flex-1">
+                        <Button 
+                          onClick={() => handleShoppablePostDetails(post)}
+                          className="bg-black text-white rounded px-3 py-1 text-xs flex-1"
+                        >
                           View Details
                         </Button>
                         <Button className="bg-white text-black border border-black rounded px-3 py-1 text-xs">
@@ -3515,6 +3521,614 @@ export default function UltimateFashionPlatform() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* Shoppable Post Details Modal */}
+      <Dialog open={showShoppablePostDetails} onOpenChange={setShowShoppablePostDetails}>
+        <DialogContent className="bg-white max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <Eye className="h-7 w-7" />
+              Shoppable Post Details System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">
+              Comprehensive shoppable post analytics with performance metrics, product tracking, and revenue optimization
+            </p>
+          </DialogHeader>
+
+          {selectedShoppablePost && (
+            <div className="space-y-6">
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                <div className="flex space-x-4">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div
+                      key={step}
+                      className={`flex items-center justify-center w-10 h-10 rounded-full border-2 ${
+                        shoppablePostDetailsStep >= step
+                          ? 'bg-black text-white border-black'
+                          : 'bg-white text-black border-gray-300'
+                      }`}
+                    >
+                      <span className="font-bold">{step}</span>
+                    </div>
+                  ))}
+                </div>
+                <Badge className="bg-black text-white px-4 py-2">
+                  Step {shoppablePostDetailsStep} of 4
+                </Badge>
+              </div>
+
+              {/* Step 1: Post Overview */}
+              {shoppablePostDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Shoppable Post Intelligence Overview</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced analytics for {selectedShoppablePost.influencer}'s shoppable content with AI-powered 
+                      performance insights, product tracking, and revenue optimization recommendations.
+                    </p>
+                    <div className="grid grid-cols-3 gap-6 mb-6">
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <TrendingUp className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Performance Tracking</h4>
+                        <p className="text-sm text-gray-600">Real-time engagement and conversion analytics</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <DollarSign className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Revenue Intelligence</h4>
+                        <p className="text-sm text-gray-600">Advanced revenue tracking and optimization</p>
+                      </div>
+                      <div className="bg-white p-6 rounded-lg border border-black">
+                        <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                          <ShoppingBag className="h-8 w-8 text-white" />
+                        </div>
+                        <h4 className="font-bold text-black mb-2">Product Analysis</h4>
+                        <p className="text-sm text-gray-600">Comprehensive product performance insights</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <User className="h-5 w-5" />
+                        Influencer Profile
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-4">
+                          <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center">
+                            <span className="text-white font-bold text-lg">
+                              {selectedShoppablePost.influencer.split(' ').map((n: string) => n[0]).join('')}
+                            </span>
+                          </div>
+                          <div>
+                            <div className="font-bold text-black">{selectedShoppablePost.influencer}</div>
+                            <div className="text-gray-600">{selectedShoppablePost.handle}</div>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="p-3 bg-gray-50 rounded-lg text-center">
+                            <div className="font-bold text-black">{selectedShoppablePost.engagementRate}</div>
+                            <div className="text-sm text-gray-600">Engagement Rate</div>
+                          </div>
+                          <div className="p-3 bg-gray-50 rounded-lg text-center">
+                            <div className="font-bold text-black">{selectedShoppablePost.conversionRate}</div>
+                            <div className="text-sm text-gray-600">Conversion Rate</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <BarChart3 className="h-5 w-5" />
+                        Post Performance
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Total Revenue</span>
+                          <Badge className="bg-black text-white">${selectedShoppablePost.totalRevenue.toLocaleString()}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Product Clicks</span>
+                          <Badge className="bg-gray-100 text-gray-700">{(selectedShoppablePost.likes / 1000).toFixed(0)}K</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Engagement Score</span>
+                          <Badge className="bg-gray-100 text-gray-700">{selectedShoppablePost.engagementRate}</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-black">Products Featured</span>
+                          <Badge className="bg-gray-100 text-gray-700">{selectedShoppablePost.products.length} items</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button onClick={() => setShoppablePostDetailsStep(2)} className="bg-black text-white px-8 py-2">
+                      View Analytics Dashboard
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Analytics Dashboard */}
+              {shoppablePostDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Advanced Analytics Dashboard</h3>
+                    <p className="text-gray-600 mb-6">
+                      Real-time performance metrics with AI-powered insights, audience demographics, 
+                      engagement patterns, and comprehensive revenue attribution analysis.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Heart className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Engagement</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(selectedShoppablePost.likes / 1000).toFixed(1)}K</div>
+                      <div className="text-xs text-gray-600">Total Interactions</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Eye className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Reach</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{(selectedShoppablePost.likes * 2.4 / 1000).toFixed(0)}K</div>
+                      <div className="text-xs text-gray-600">Unique Views</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <TrendingUp className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">CTR</h4>
+                      <div className="text-2xl font-bold text-black mb-1">{selectedShoppablePost.clickThroughRate}</div>
+                      <div className="text-xs text-gray-600">Click Through Rate</div>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black text-center">
+                      <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <DollarSign className="h-6 w-6 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-2">Revenue</h4>
+                      <div className="text-2xl font-bold text-black mb-1">${(selectedShoppablePost.totalRevenue / 1000).toFixed(0)}K</div>
+                      <div className="text-xs text-gray-600">Generated Sales</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Users className="h-5 w-5" />
+                        Audience Insights
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Demographics</div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Age Range</div>
+                              <div className="font-medium text-black">18-34 (67%)</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Gender</div>
+                              <div className="font-medium text-black">Female (74%)</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Location</div>
+                              <div className="font-medium text-black">US (45%), EU (32%)</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Income</div>
+                              <div className="font-medium text-black">$50K+ (83%)</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Engagement Patterns</div>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Peak Activity</span>
+                              <span className="font-medium text-black">7-9 PM EST</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Best Day</span>
+                              <span className="font-medium text-black">Saturday</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Device</span>
+                              <span className="font-medium text-black">Mobile (89%)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Activity className="h-5 w-5" />
+                        Performance Metrics
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Engagement Rate</span>
+                            <span className="text-black font-bold">{selectedShoppablePost.engagementRate}</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '75%'}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Conversion Rate</span>
+                            <span className="text-black font-bold">{selectedShoppablePost.conversionRate}</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '60%'}}></div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-black font-medium">Click-Through Rate</span>
+                            <span className="text-black font-bold">{selectedShoppablePost.clickThroughRate}</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full" style={{width: '68%'}}></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setShoppablePostDetailsStep(1)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Overview
+                    </Button>
+                    <Button onClick={() => setShoppablePostDetailsStep(3)} className="bg-black text-white px-8 py-2">
+                      View Product Analytics
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Product Analytics */}
+              {shoppablePostDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">Product Performance Analytics</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced product-level insights with AI-powered trend analysis, inventory optimization, 
+                      price tracking, and comprehensive sales attribution modeling.
+                    </p>
+                  </div>
+
+                  <div className="bg-white p-6 rounded-lg border border-black">
+                    <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <ShoppingBag className="h-5 w-5" />
+                      Featured Products Performance
+                    </h4>
+                    <div className="space-y-4">
+                      {selectedShoppablePost.products.map((product: any, index: number) => (
+                        <div key={index} className="p-4 bg-gray-50 rounded-lg">
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
+                                <ShoppingBag className="h-6 w-6 text-white" />
+                              </div>
+                              <div>
+                                <div className="font-medium text-black">{product.name}</div>
+                                <div className="text-sm text-gray-600">{product.brand} • {product.category}</div>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="font-bold text-black">${product.price.toLocaleString()}</div>
+                              <div className="text-sm text-gray-600">{product.clicks} clicks</div>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-4 gap-4">
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">{product.conversions}</div>
+                              <div className="text-xs text-gray-600">Conversions</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">${product.revenue.toLocaleString()}</div>
+                              <div className="text-xs text-gray-600">Revenue</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">{product.conversionRate}%</div>
+                              <div className="text-xs text-gray-600">Conv. Rate</div>
+                            </div>
+                            <div className="text-center">
+                              <div className="text-lg font-bold text-black">{product.inventoryStatus}</div>
+                              <div className="text-xs text-gray-600">Stock Status</div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <TrendingUp className="h-5 w-5" />
+                        Price Intelligence
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Price Optimization Score</div>
+                          <div className="flex items-center justify-between">
+                            <div className="w-full bg-gray-200 rounded-full h-3 mr-3">
+                              <div className="bg-black h-3 rounded-full" style={{width: '87%'}}></div>
+                            </div>
+                            <span className="font-bold text-black">87%</span>
+                          </div>
+                          <div className="text-sm text-gray-600 mt-1">Excellent pricing strategy</div>
+                        </div>
+                        <div className="p-4 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Market Position</div>
+                          <div className="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                              <div className="text-gray-600">Vs. Competition</div>
+                              <div className="font-medium text-black">Premium (+15%)</div>
+                            </div>
+                            <div>
+                              <div className="text-gray-600">Price Elasticity</div>
+                              <div className="font-medium text-black">Low (-0.3)</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Sales Attribution
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Direct Attribution</span>
+                            <span className="font-bold text-black">74%</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">Sales directly from this post</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Assisted Attribution</span>
+                            <span className="font-bold text-black">18%</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">Influenced purchase decisions</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-black">Brand Awareness</span>
+                            <span className="font-bold text-black">8%</span>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-1">Long-term brand impact</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between">
+                    <Button onClick={() => setShoppablePostDetailsStep(2)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Analytics
+                    </Button>
+                    <Button onClick={() => setShoppablePostDetailsStep(4)} className="bg-black text-white px-8 py-2">
+                      View AI Recommendations
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: AI Recommendations */}
+              {shoppablePostDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center bg-gray-50 p-8 rounded-lg">
+                    <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Optimization Recommendations</h3>
+                    <p className="text-gray-600 mb-6">
+                      Advanced machine learning insights with personalized optimization strategies, 
+                      trend predictions, and automated performance enhancement recommendations.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Brain className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Content Optimization</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Optimal posting time: 7:30 PM EST</li>
+                        <li>• Best hashtags: #luxury #fashion</li>
+                        <li>• Caption length: 150-200 chars</li>
+                        <li>• Image style: Lifestyle focused</li>
+                        <li>• CTA placement: End of caption</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <TrendingUp className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Performance Boost</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Increase engagement by 23%</li>
+                        <li>• Boost CTR by 15%</li>
+                        <li>• Improve conversion by 18%</li>
+                        <li>• Enhance reach by 31%</li>
+                        <li>• Revenue uplift: +$12K</li>
+                      </ul>
+                    </div>
+                    
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                        <Zap className="h-8 w-8 text-white" />
+                      </div>
+                      <h4 className="font-bold text-black mb-3">Quick Wins</h4>
+                      <ul className="text-sm text-gray-600 space-y-2">
+                        <li>• Add product videos (+12% CTR)</li>
+                        <li>• Enable auto-tags (+8% reach)</li>
+                        <li>• Cross-platform sharing</li>
+                        <li>• A/B test captions</li>
+                        <li>• Optimize product placement</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Lightbulb className="h-5 w-5" />
+                        AI Strategic Insights
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">High-Performance Content</div>
+                              <div className="text-sm text-gray-600">This post type performs 47% above average for your audience</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <Lightbulb className="h-5 w-5 text-blue-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Optimization Opportunity</div>
+                              <div className="text-sm text-gray-600">Adding lifestyle context could increase conversions by 23%</div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                          <div className="flex items-start gap-3">
+                            <TrendingUp className="h-5 w-5 text-yellow-600 mt-0.5" />
+                            <div>
+                              <div className="font-medium text-black">Trending Products</div>
+                              <div className="text-sm text-gray-600">Featured products align with 3 trending fashion categories</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-black">
+                      <h4 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                        <Target className="h-5 w-5" />
+                        Actionable Recommendations
+                      </h4>
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Content Strategy</div>
+                            <Badge className="bg-green-100 text-green-800 text-xs">High Impact</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Post similar lifestyle content on Saturdays for 23% higher engagement</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Product Mix</div>
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">Medium Impact</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Include 2-3 mid-tier products alongside luxury items</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="flex justify-between items-start mb-2">
+                            <div className="font-medium text-black">Timing Optimization</div>
+                            <Badge className="bg-yellow-100 text-yellow-800 text-xs">Quick Win</Badge>
+                          </div>
+                          <div className="text-sm text-gray-600">Shift posting time to 7:30 PM EST for +15% reach</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex justify-between items-center pt-6">
+                    <Button onClick={() => setShoppablePostDetailsStep(3)} variant="outline" className="px-8 py-2 border-black">
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Back to Product Analytics
+                    </Button>
+                    <div className="flex gap-4">
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Optimization Applied",
+                            description: "AI recommendations have been applied to improve post performance.",
+                          });
+                          setShowShoppablePostDetails(false);
+                        }} 
+                        className="bg-black text-white px-8 py-2"
+                      >
+                        <Zap className="w-4 h-4 mr-2" />
+                        Apply Recommendations
+                      </Button>
+                      <Button 
+                        onClick={() => {
+                          toast({
+                            title: "Report Generated",
+                            description: "Comprehensive shoppable post analytics report has been created.",
+                          });
+                          setShowShoppablePostDetails(false);
+                        }} 
+                        className="bg-white text-black border border-black px-8 py-2"
+                      >
+                        <Download className="w-4 h-4 mr-2" />
+                        Export Report
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Performance Summary */}
+                  <div className="bg-gray-50 p-6 rounded-lg">
+                    <h4 className="font-bold text-black mb-3 flex items-center gap-2">
+                      <Award className="h-5 w-5" />
+                      Post Performance Summary
+                    </h4>
+                    <div className="grid grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-2xl font-bold text-black">{selectedShoppablePost.engagementRate}</div>
+                        <div className="text-sm text-gray-600">Engagement Rate</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">${(selectedShoppablePost.totalRevenue / 1000).toFixed(0)}K</div>
+                        <div className="text-sm text-gray-600">Revenue Generated</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">{selectedShoppablePost.conversionRate}</div>
+                        <div className="text-sm text-gray-600">Conversion Rate</div>
+                      </div>
+                      <div>
+                        <div className="text-2xl font-bold text-black">A+</div>
+                        <div className="text-sm text-gray-600">Performance Grade</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -3605,4 +4219,11 @@ function getAdvancedScore(mode: string): string {
 const handleExportReportDetails = () => {
   setShowExportReportDetails(true);
   setExportReportDetailsStep(1);
+};
+
+// Handler for Shoppable Post Details modal
+const handleShoppablePostDetails = (post: any) => {
+  setSelectedShoppablePost(post);
+  setShowShoppablePostDetails(true);
+  setShoppablePostDetailsStep(1);
 };
