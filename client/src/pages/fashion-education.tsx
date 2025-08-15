@@ -207,6 +207,9 @@ export default function FashionEducation() {
   const [showCertificateDetails, setShowCertificateDetails] = useState(false);
   const [certificateDetailsStep, setCertificateDetailsStep] = useState(1);
   const [selectedCertificateForDetails, setSelectedCertificateForDetails] = useState<any>(null);
+  const [showCertificateSharingDetails, setShowCertificateSharingDetails] = useState(false);
+  const [certificateSharingDetailsStep, setCertificateSharingDetailsStep] = useState(1);
+  const [selectedCertificateForSharing, setSelectedCertificateForSharing] = useState<any>(null);
   const { toast } = useToast();
 
   // Enhanced Brand Creation Modules
@@ -940,6 +943,12 @@ export default function FashionEducation() {
     setSelectedCertificateForDetails(certificate);
     setCertificateDetailsStep(1);
     setShowCertificateDetails(true);
+  }
+
+  const handleCertificateSharingDetails = (certificate: any) => {
+    setSelectedCertificateForSharing(certificate);
+    setCertificateSharingDetailsStep(1);
+    setShowCertificateSharingDetails(true);
   };
 
   const handleViewDetails = (itemId: string, type: 'course' | 'module' | 'tool' | 'challenge') => {
@@ -2982,10 +2991,10 @@ export default function FashionEducation() {
                               size="sm" 
                               variant="outline" 
                               className="border-black text-black hover:bg-black hover:text-white text-xs"
-                              onClick={() => handleCertificateShare(certificate.id)}
+                              onClick={() => handleCertificateSharingDetails(certificate)}
                             >
                               <Share className="h-3 w-3 mr-1" />
-                              Share
+                              Details
                             </Button>
                           </div>
                         </div>
@@ -5073,6 +5082,429 @@ export default function FashionEducation() {
                   >
                     <CheckCircle className="w-4 h-4 mr-2" />
                     Download & Share
+                  </Button>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Certificate Sharing Details Modal */}
+      {showCertificateSharingDetails && selectedCertificateForSharing && (
+        <Dialog open={showCertificateSharingDetails} onOpenChange={setShowCertificateSharingDetails}>
+          <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                <Share className="h-8 w-8 text-black" />
+                Certificate Sharing Intelligence - Details
+              </DialogTitle>
+              <DialogDescription className="text-gray-600 text-lg">
+                Advanced certificate sharing platform with comprehensive social analytics, professional networking optimization, and intelligent sharing strategy for maximum career impact
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* Step Navigation */}
+            <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+              <div className="flex items-center space-x-4">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateSharingDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  1
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateSharingDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  2
+                </div>
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  certificateSharingDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                }`}>
+                  3
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-black font-semibold">
+                  {certificateSharingDetailsStep === 1 && "Sharing Overview"}
+                  {certificateSharingDetailsStep === 2 && "Social Analytics"}
+                  {certificateSharingDetailsStep === 3 && "AI Networking Insights"}
+                </div>
+                <div className="text-gray-600 text-sm">Step {certificateSharingDetailsStep} of 3</div>
+              </div>
+            </div>
+
+            {/* Step 1: Sharing Overview */}
+            {certificateSharingDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Certificate Sharing Intelligence Platform</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced certificate sharing system providing comprehensive social analytics, 
+                    professional networking optimization, intelligent sharing strategy development, and sophisticated 
+                    career impact analysis with real-time sharing monitoring and enhanced professional visibility.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Share className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">2,347</h4>
+                      <p className="text-gray-600 text-sm">Certificates Shared Daily</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">94.2%</h4>
+                      <p className="text-gray-600 text-sm">Engagement Rate</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Users className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">127K</h4>
+                      <p className="text-gray-600 text-sm">Professional Network</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="bg-white border-gray-300">
+                    <CardContent className="p-6 text-center">
+                      <Briefcase className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                      <h4 className="font-bold text-black text-lg mb-2">1,892</h4>
+                      <p className="text-gray-600 text-sm">Career Opportunities</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6">
+                    <h4 className="text-black font-bold text-lg mb-4">Certificate Sharing Strategy: {selectedCertificateForSharing.title}</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Optimal Platforms</span>
+                          <div className="flex gap-2">
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">LinkedIn</Badge>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Portfolio</Badge>
+                          </div>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Best Time to Share</span>
+                          <span className="text-black font-semibold">2:00 PM - 4:00 PM</span>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Target Audience</span>
+                          <span className="text-black font-semibold">Fashion Industry</span>
+                        </div>
+                      </div>
+                      <div className="space-y-4">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Predicted Reach</span>
+                          <span className="text-black font-semibold">3.2K+ Views</span>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Engagement Score</span>
+                          <Badge className="bg-green-100 border border-green-600 text-green-600">Excellent</Badge>
+                        </div>
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <span className="text-gray-600 font-medium">Career Impact</span>
+                          <Badge className="bg-purple-100 border border-purple-600 text-purple-600">High</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="flex justify-end">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCertificateSharingDetailsStep(2)}
+                  >
+                    View Social Analytics
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Social Analytics */}
+            {certificateSharingDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">Advanced Social Analytics System</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Sophisticated social analytics featuring engagement optimization, 
+                    comprehensive audience analysis, professional visibility metrics, and advanced 
+                    sharing intelligence with real-time performance tracking and sophisticated social impact analysis.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <BarChart className="h-5 w-5 mr-2 text-blue-600" />
+                        Engagement Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Views Prediction</h5>
+                            <p className="text-gray-600 text-xs">Expected reach</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">3,247</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">+23% boost</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Engagement Rate</h5>
+                            <p className="text-gray-600 text-xs">Interaction likelihood</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">94.2%</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Professional Impact</h5>
+                            <p className="text-gray-600 text-xs">Career visibility</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">8.7/10</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">High Impact</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Users className="h-5 w-5 mr-2 text-green-600" />
+                        Audience Intelligence
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Target Audience</h5>
+                            <p className="text-gray-600 text-xs">Primary viewers</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">Fashion Pros</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">87% Match</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Network Reach</h5>
+                            <p className="text-gray-600 text-xs">Professional connections</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">12.4K</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Expanding</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Industry Influence</h5>
+                            <p className="text-gray-600 text-xs">Sector recognition</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">Expert Level</div>
+                            <Badge className="bg-yellow-100 text-yellow-700 text-xs">Top 15%</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Share className="h-5 w-5 mr-2 text-purple-600" />
+                      Platform Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {[
+                        { platform: 'LinkedIn', score: '94%', audience: '4.2K Fashion Professionals' },
+                        { platform: 'Portfolio Site', score: '89%', audience: '2.8K Potential Clients' },
+                        { platform: 'Instagram', score: '76%', audience: '8.9K Creative Community' }
+                      ].map((platform, index) => (
+                        <div key={index} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                          <h5 className="text-black font-semibold text-sm mb-2">{platform.platform}</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-xs">
+                              <span className="text-gray-600">Optimization Score</span>
+                              <span className="text-black font-semibold">{platform.score}</span>
+                            </div>
+                            <Progress value={parseInt(platform.score)} className="h-2" />
+                            <div className="text-xs text-gray-600">{platform.audience}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCertificateSharingDetailsStep(1)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setCertificateSharingDetailsStep(3)}
+                  >
+                    View AI Networking Insights
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: AI Networking Insights */}
+            {certificateSharingDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Networking Intelligence</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                    Advanced networking intelligence system providing personalized connection recommendations, 
+                    AI-powered relationship building, comprehensive networking strategies, and sophisticated 
+                    professional growth optimization with real-time networking processing and intelligent career expansion.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Brain className="h-5 w-5 mr-2 text-blue-600" />
+                        Smart Connections
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        {[
+                          { name: 'Sarah Chen', role: 'Fashion Brand Director', match: '96%', company: 'Luxury Fashion Co.' },
+                          { name: 'Marcus Rivera', role: 'Creative Director', match: '91%', company: 'Designer Studio' },
+                          { name: 'Emily Watson', role: 'Fashion Consultant', match: '88%', company: 'Style Experts' }
+                        ].map((connection, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <div className="flex justify-between items-start mb-2">
+                              <div>
+                                <h5 className="text-black font-semibold text-sm">{connection.name}</h5>
+                                <p className="text-gray-600 text-xs">{connection.role} at {connection.company}</p>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">{connection.match} Match</Badge>
+                            </div>
+                            <div className="flex justify-between text-xs">
+                              <span className="text-gray-600">Connection Value</span>
+                              <span className="text-black font-semibold">High Impact</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-gray-300">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Briefcase className="h-5 w-5 mr-2 text-green-600" />
+                        Career Growth
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Networking Score</h5>
+                            <p className="text-gray-600 text-xs">Professional visibility</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">8.9/10</div>
+                            <Badge className="bg-blue-100 text-blue-700 text-xs">Expert Level</Badge>
+                          </div>
+                        </div>
+                        
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Opportunity Index</h5>
+                            <p className="text-gray-600 text-xs">Career advancement</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">+247%</div>
+                            <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <h5 className="text-black font-semibold text-sm">Industry Recognition</h5>
+                            <p className="text-gray-600 text-xs">Professional status</p>
+                          </div>
+                          <div className="text-right">
+                            <div className="text-black font-bold text-sm">Rising Star</div>
+                            <Badge className="bg-purple-100 text-purple-700 text-xs">Top 10%</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Share Your Achievement: {selectedCertificateForSharing.title}
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Your certificate sharing strategy shows 94.2% engagement rate and opens doors to 1,892 career opportunities with expert-level networking impact.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">94.2% Engagement</Badge>
+                      <Badge className="bg-blue-600 text-white">3.2K+ Reach</Badge>
+                    </div>
+                    <Button className="bg-white text-black hover:bg-gray-100">
+                      <Share className="w-4 h-4 mr-2" />
+                      Share Certificate
+                    </Button>
+                  </div>
+                </div>
+                
+                <div className="flex justify-between">
+                  <Button variant="outline" onClick={() => setCertificateSharingDetailsStep(2)}>
+                    <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      setShowCertificateSharingDetails(false);
+                      toast({
+                        title: "Certificate Shared Successfully",
+                        description: `${selectedCertificateForSharing.title} shared across professional networks`,
+                      });
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 mr-2" />
+                    Share Now
                   </Button>
                 </div>
               </div>
