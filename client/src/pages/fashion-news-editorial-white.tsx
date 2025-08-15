@@ -56,7 +56,6 @@ import {
   Brain,
   Shield,
   Star,
-  Progress,
   Network,
   Workflow
 } from "lucide-react";
