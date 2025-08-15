@@ -966,10 +966,7 @@ export default function FashionNewsEditorial() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => {
-                      setShowAIStyleAssistantModal(true);
-                      setAiStyleAssistantStep(1);
-                    }}
+                    onClick={handleAiStyleAssistantDetails}
                     className="w-full border-black text-black hover:bg-gray-100 text-xs"
                   >
                     <Eye className="h-3 w-3 mr-1" />
