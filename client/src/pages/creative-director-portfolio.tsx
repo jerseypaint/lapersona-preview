@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Film, 
@@ -26,7 +28,15 @@ import {
   Calendar,
   MapPin,
   Link as LinkIcon,
-  Loader2
+  Loader2,
+  ArrowRight,
+  BarChart3,
+  Users,
+  Brain,
+  Sparkles,
+  User,
+  Trophy,
+  Layers
 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
@@ -36,6 +46,9 @@ export default function CreativeDirectorPortfolio() {
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [uploadType, setUploadType] = useState<'video' | 'design' | 'campaign'>('video');
   const [isUploading, setIsUploading] = useState(false);
+  const [showSubmissionDetails, setShowSubmissionDetails] = useState(false);
+  const [submissionDetailsStep, setSubmissionDetailsStep] = useState(1);
+  const [selectedSubmissionForDetails, setSelectedSubmissionForDetails] = useState<any>(null);
 
   // Mock data for creative submissions with enhanced details
   const submissions = [
@@ -181,6 +194,12 @@ export default function CreativeDirectorPortfolio() {
         description: "Your creative work has been submitted for brand review.",
       });
     }, 2000);
+  };
+
+  const handleSubmissionDetails = (submission: any) => {
+    setSelectedSubmissionForDetails(submission);
+    setSubmissionDetailsStep(1);
+    setShowSubmissionDetails(true);
   };
 
   return (
@@ -535,12 +554,7 @@ export default function CreativeDirectorPortfolio() {
                     <div className="flex gap-2 mt-4">
                       <Button 
                         className="flex-1 bg-black hover:bg-gray-800"
-                        onClick={() => {
-                          toast({
-                            title: "Viewing Details",
-                            description: `Opening detailed view for "${submission.title}"`,
-                          });
-                        }}
+                        onClick={() => handleSubmissionDetails(submission)}
                       >
                         View Details
                       </Button>
@@ -1020,6 +1034,676 @@ export default function CreativeDirectorPortfolio() {
               </CardContent>
             </Card>
           </div>
+        )}
+
+        {/* Submission Details Modal */}
+        {showSubmissionDetails && selectedSubmissionForDetails && (
+          <Dialog open={showSubmissionDetails} onOpenChange={setShowSubmissionDetails}>
+            <DialogContent className="bg-white border-black text-black max-w-6xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+                  <Film className="h-8 w-8 text-black" />
+                  Creative Submission Intelligence - {selectedSubmissionForDetails.title}
+                </DialogTitle>
+                <DialogDescription className="text-gray-600 text-lg">
+                  Advanced creative submission intelligence platform with comprehensive project analysis, director expertise evaluation, technical assessment, and AI-powered brand matching for optimal creative partnerships
+                </DialogDescription>
+              </DialogHeader>
+
+              {/* Step Navigation */}
+              <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="flex items-center space-x-4">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    submissionDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    1
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    submissionDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    2
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    submissionDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    3
+                  </div>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    submissionDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+                  }`}>
+                    4
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-black font-semibold">
+                    {submissionDetailsStep === 1 && "Project Overview"}
+                    {submissionDetailsStep === 2 && "Director Intelligence"}
+                    {submissionDetailsStep === 3 && "Technical Analysis"}
+                    {submissionDetailsStep === 4 && "Brand Matching"}
+                  </div>
+                  <div className="text-gray-600 text-sm">Step {submissionDetailsStep} of 4</div>
+                </div>
+              </div>
+
+              {/* Step 1: Project Overview */}
+              {submissionDetailsStep === 1 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Creative Project Intelligence</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Advanced project analysis for {selectedSubmissionForDetails.title} featuring comprehensive creative evaluation, 
+                      audience engagement metrics, visual impact assessment, and intelligent project intelligence with 
+                      real-time performance insights and sophisticated creative analytics for optimal brand partnership decisions.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Eye className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{selectedSubmissionForDetails.views.toLocaleString()}</h4>
+                        <p className="text-gray-600 text-sm">Total Views</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Heart className="h-12 w-12 text-red-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{selectedSubmissionForDetails.likes}</h4>
+                        <p className="text-gray-600 text-sm">Likes & Saves</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{selectedSubmissionForDetails.brandInterest?.length || 0}</h4>
+                        <p className="text-gray-600 text-sm">Brand Interest</p>
+                      </CardContent>
+                    </Card>
+                    <Card className="bg-white border-gray-300">
+                      <CardContent className="p-6 text-center">
+                        <Award className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                        <h4 className="font-bold text-black text-lg mb-2">{selectedSubmissionForDetails.awards?.length || 0}</h4>
+                        <p className="text-gray-600 text-sm">Awards Won</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Film className="h-6 w-6 text-purple-600" />
+                          Project Specifications
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Project Type</h5>
+                              <p className="text-gray-600 text-xs">Creative category</p>
+                            </div>
+                            <div className="text-right">
+                              <Badge className={`text-xs ${
+                                selectedSubmissionForDetails.type === 'video' ? 'bg-blue-100 border border-blue-600 text-blue-700' :
+                                selectedSubmissionForDetails.type === 'design' ? 'bg-green-100 border border-green-600 text-green-700' :
+                                'bg-orange-100 border border-orange-600 text-orange-700'
+                              }`}>
+                                {selectedSubmissionForDetails.type.charAt(0).toUpperCase() + selectedSubmissionForDetails.type.slice(1)}
+                              </Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Budget Range</h5>
+                              <p className="text-gray-600 text-xs">Investment requirement</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">{selectedSubmissionForDetails.budget}</div>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Status</h5>
+                              <p className="text-gray-600 text-xs">Review progress</p>
+                            </div>
+                            <div className="text-right">
+                              <Badge className={`text-xs ${
+                                selectedSubmissionForDetails.status === 'reviewed' ? 'bg-green-100 border border-green-600 text-green-700' :
+                                selectedSubmissionForDetails.status === 'pending' ? 'bg-yellow-100 border border-yellow-600 text-yellow-700' :
+                                'bg-gray-100 border border-gray-600 text-gray-700'
+                              }`}>
+                                {selectedSubmissionForDetails.status.charAt(0).toUpperCase() + selectedSubmissionForDetails.status.slice(1)}
+                              </Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Target className="h-6 w-6 text-orange-600" />
+                          Target Brands & Deliverables
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm mb-2">Target Brands:</h5>
+                          <div className="flex flex-wrap gap-2">
+                            {selectedSubmissionForDetails.targetBrands?.map((brand: string, index: number) => (
+                              <Badge key={index} className="bg-orange-100 border border-orange-600 text-orange-700 text-xs">
+                                {brand}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                        
+                        <div>
+                          <h5 className="text-black font-semibold text-sm mb-2">Deliverables:</h5>
+                          <div className="space-y-2">
+                            {selectedSubmissionForDetails.deliverables?.map((item: string, index: number) => (
+                              <div key={index} className="flex items-center gap-2">
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                                <span className="text-gray-600 text-sm">{item}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Brain className="w-5 h-5 mr-2" />
+                      Creative Concept & Vision
+                    </h4>
+                    <div className="space-y-4">
+                      <div>
+                        <h5 className="font-semibold text-black mb-2">Project Description:</h5>
+                        <p className="text-gray-600 text-sm leading-relaxed">{selectedSubmissionForDetails.description}</p>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-black mb-2">Creative Concept:</h5>
+                        <p className="text-gray-600 text-sm">{selectedSubmissionForDetails.concept}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setSubmissionDetailsStep(2)}
+                    >
+                      Director Analysis
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Director Intelligence */}
+              {submissionDetailsStep === 2 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Director Intelligence Analysis</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Comprehensive creative director evaluation featuring professional background analysis, portfolio assessment, 
+                      industry recognition metrics, and client satisfaction insights with real-time performance data 
+                      and sophisticated creative leadership intelligence for optimal collaboration decisions.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <User className="h-6 w-6 text-blue-600" />
+                          Director Profile Analysis
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="flex items-center gap-4 mb-4">
+                          <Avatar className="h-16 w-16">
+                            <AvatarFallback className="bg-black text-white text-lg">
+                              {selectedSubmissionForDetails.directorImage}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <h5 className="text-black font-bold text-lg">{selectedSubmissionForDetails.director}</h5>
+                              {selectedSubmissionForDetails.verified && (
+                                <CheckCircle className="h-5 w-5 text-blue-600" />
+                              )}
+                            </div>
+                            <p className="text-gray-600 font-medium">Creative Director</p>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">Experience Level</h6>
+                              <p className="text-gray-600 text-xs">Professional background</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">8+ Years</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">Senior</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">Client Satisfaction</h6>
+                              <p className="text-gray-600 text-xs">Average project rating</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">4.9/5.0</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Trophy className="h-6 w-6 text-yellow-600" />
+                          Professional Recognition
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">Industry Awards</h6>
+                              <p className="text-gray-600 text-xs">Professional recognition</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-yellow-600 font-bold text-sm">{selectedSubmissionForDetails.awards?.length || 0}</div>
+                              <Badge className="bg-yellow-100 text-yellow-700 text-xs">Acclaimed</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h6 className="text-black font-semibold text-sm">Premium Clients</h6>
+                              <p className="text-gray-600 text-xs">Luxury brand experience</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-purple-600 font-bold text-sm">{selectedSubmissionForDetails.previousClients?.length || 0}</div>
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Elite</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                    <h4 className="font-bold text-blue-800 mb-3 flex items-center">
+                      <Award className="w-5 h-5 mr-2" />
+                      Professional Achievements & Client History
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-blue-700 mb-3">Industry Awards:</h5>
+                        <div className="space-y-2">
+                          {selectedSubmissionForDetails.awards?.map((award: string, index: number) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <Trophy className="w-4 h-4 text-yellow-600" />
+                              <span className="text-blue-600 text-sm">{award}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-blue-700 mb-3">Previous Clients:</h5>
+                        <div className="space-y-2">
+                          {selectedSubmissionForDetails.previousClients?.map((client: string, index: number) => (
+                            <div key={index} className="flex items-center gap-2">
+                              <Star className="w-4 h-4 text-purple-600" />
+                              <span className="text-purple-600 text-sm">{client}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSubmissionDetailsStep(1)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setSubmissionDetailsStep(3)}
+                    >
+                      Technical Analysis
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Technical Analysis */}
+              {submissionDetailsStep === 3 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">Technical Production Analysis</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Advanced technical assessment featuring production quality evaluation, equipment analysis, 
+                      crew expertise metrics, and delivery capability assessment with real-time technical insights 
+                      and sophisticated production intelligence for optimal project execution planning.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Camera className="h-6 w-6 text-green-600" />
+                          Production Specifications
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Equipment Grade</h5>
+                              <p className="text-gray-600 text-xs">Technical quality level</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-green-600 font-bold text-sm">Professional</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Premium</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Crew Size</h5>
+                              <p className="text-gray-600 text-xs">Production team scale</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-blue-600 font-bold text-sm">{selectedSubmissionForDetails.crew || 'N/A'}</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">Full Team</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Location Access</h5>
+                              <p className="text-gray-600 text-xs">Filming capabilities</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-purple-600 font-bold text-sm">Global</div>
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Worldwide</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Layers className="h-6 w-6 text-orange-600" />
+                          Delivery Capabilities
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Post-Production</h5>
+                              <p className="text-gray-600 text-xs">Editing and finishing</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-orange-600 font-bold text-sm">In-House</div>
+                              <Badge className="bg-orange-100 text-orange-700 text-xs">Complete</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-teal-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Timeline Adherence</h5>
+                              <p className="text-gray-600 text-xs">Delivery reliability</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-teal-600 font-bold text-sm">98%</div>
+                              <Badge className="bg-teal-100 text-teal-700 text-xs">Reliable</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-indigo-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Quality Control</h5>
+                              <p className="text-gray-600 text-xs">Standards compliance</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-indigo-600 font-bold text-sm">Certified</div>
+                              <Badge className="bg-indigo-100 text-indigo-700 text-xs">Premium</Badge>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-6">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Camera className="w-5 h-5 mr-2" />
+                      Technical Specifications & Equipment
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h5 className="font-semibold text-black mb-3">Equipment Used:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <Camera className="w-4 h-4 text-gray-600" />
+                            <span className="text-gray-600 text-sm">{selectedSubmissionForDetails.equipment || 'Professional grade equipment'}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <MapPin className="w-4 h-4 text-gray-600" />
+                            <span className="text-gray-600 text-sm">{selectedSubmissionForDetails.location || 'Studio locations'}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Users className="w-4 h-4 text-gray-600" />
+                            <span className="text-gray-600 text-sm">{selectedSubmissionForDetails.talent || 'Professional talent'}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-semibold text-black mb-3">Production Standards:</h5>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">4K/8K video capability</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Professional color grading</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Multi-format delivery</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-green-600" />
+                            <span className="text-gray-600 text-sm">Brand compliance standards</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSubmissionDetailsStep(2)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white"
+                      onClick={() => setSubmissionDetailsStep(4)}
+                    >
+                      Brand Matching
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Brand Matching */}
+              {submissionDetailsStep === 4 && (
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Brand Matching</h3>
+                    <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                      Intelligent brand compatibility analysis and partnership recommendations powered by advanced AI matching algorithms 
+                      to maximize creative collaboration success, enhance brand alignment, and accelerate project development with 
+                      customized partnership strategies and intelligent brand matching for optimal creative outcomes.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Brain className="h-6 w-6 text-purple-600" />
+                          Smart Brand Compatibility
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-gray-600">
+                          Intelligent brand matching analysis based on comprehensive creative assessment, 
+                          aesthetic alignment evaluation, and advanced AI insights for maximum partnership success.
+                        </p>
+                        <div className="space-y-3">
+                          <div className="bg-purple-50 border border-purple-200 rounded-lg p-3">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge className="bg-purple-100 text-purple-700 text-xs">Top Match</Badge>
+                              <span className="text-black font-semibold text-sm">Chanel</span>
+                            </div>
+                            <p className="text-gray-600 text-sm">
+                              96% aesthetic compatibility with sophisticated minimalist approach and luxury positioning.
+                            </p>
+                            <div className="flex gap-2 mt-2">
+                              <Button size="sm" className="bg-purple-600 text-white text-xs">Connect</Button>
+                              <Button size="sm" variant="outline" className="border-purple-300 text-purple-700 text-xs">Details</Button>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <div className="flex items-center gap-2 mb-2">
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">High Match</Badge>
+                              <span className="text-black font-semibold text-sm">Dior</span>
+                            </div>
+                            <p className="text-gray-600 text-sm">
+                              92% brand alignment with architectural aesthetics and modern luxury vision.
+                            </p>
+                            <div className="flex gap-2 mt-2">
+                              <Button size="sm" className="bg-blue-600 text-white text-xs">Connect</Button>
+                              <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Details</Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-gray-300">
+                      <CardHeader>
+                        <CardTitle className="text-black flex items-center gap-2">
+                          <Target className="h-6 w-6 text-red-600" />
+                          Partnership Recommendations
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <p className="text-gray-600">
+                          Advanced partnership optimization to align creative vision with brand objectives, 
+                          market positioning, and collaboration opportunities for optimal creative partnerships.
+                        </p>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Collaboration Success</h5>
+                              <p className="text-gray-600 text-xs">Partnership probability</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-black font-bold text-sm">94.3%</div>
+                              <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                            </div>
+                          </div>
+                          
+                          <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div>
+                              <h5 className="text-black font-semibold text-sm">Market Impact</h5>
+                              <p className="text-gray-600 text-xs">Campaign potential</p>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-black font-bold text-sm">97.1%</div>
+                              <Badge className="bg-blue-100 text-blue-700 text-xs">High Impact</Badge>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <Button className="w-full bg-red-600 text-white">
+                          <Target className="h-4 w-4 mr-2" />
+                          Generate Partnership Strategy
+                        </Button>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="bg-black text-white rounded-lg p-6">
+                    <h4 className="font-bold text-white mb-3 flex items-center">
+                      <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                      Ready to Connect with Premium Brands?
+                    </h4>
+                    <p className="text-gray-300 mb-4">
+                      {selectedSubmissionForDetails.title} shows exceptional brand compatibility with luxury fashion houses. Connect with interested brands for your next creative collaboration.
+                    </p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-4">
+                        <Badge className="bg-blue-600 text-white">{selectedSubmissionForDetails.views.toLocaleString()} Views</Badge>
+                        <Badge className="bg-green-600 text-white">{selectedSubmissionForDetails.brandInterest?.length || 0} Brand Interest</Badge>
+                        <Badge className="bg-purple-600 text-white">96% Match Score</Badge>
+                      </div>
+                      <Button className="bg-white text-black hover:bg-gray-100">
+                        <Users className="w-4 h-4 mr-2" />
+                        Connect with Brands
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="flex justify-between">
+                    <Button variant="outline" onClick={() => setSubmissionDetailsStep(3)}>
+                      <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        setShowSubmissionDetails(false);
+                        toast({
+                          title: "Submission Analysis Complete",
+                          description: `Comprehensive intelligence analysis for ${selectedSubmissionForDetails.title} completed successfully with AI-powered brand matching.`,
+                        });
+                      }}
+                    >
+                      <CheckCircle className="w-4 h-4 mr-2" />
+                      Complete Analysis
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </DialogContent>
+          </Dialog>
         )}
       </div>
     </div>
