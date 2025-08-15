@@ -22,7 +22,8 @@ import {
   Lock, Shield, Verified, AlertCircle, Info, HelpCircle,
   ThumbsUp, ThumbsDown, Flag, MoreHorizontal, X, Check,
   RefreshCw, Archive, Trash2, Edit, Copy, Link, QrCode,
-  Facebook, Twitter, Instagram, Youtube, Linkedin, Mail
+  Facebook, Twitter, Instagram, Youtube, Linkedin, Mail,
+  Calculator, Receipt, FileOutput, Paperclip, Smile
 } from 'lucide-react';
 
 interface TalentProfile {
@@ -124,6 +125,36 @@ interface Message {
   }[];
 }
 
+interface QuoteRequest {
+  id: string;
+  talentId: string;
+  clientName: string;
+  clientEmail: string;
+  clientPhone: string;
+  company?: string;
+  projectType: 'photography' | 'design' | 'styling' | 'consultation' | 'modeling' | 'video' | 'content-creation' | 'campaign' | 'event';
+  projectTitle: string;
+  projectDescription: string;
+  timeline: string;
+  budget: {
+    min: number;
+    max: number;
+    currency: 'USD';
+  };
+  deliverables: string[];
+  location: 'remote' | 'studio' | 'on-location' | 'flexible';
+  additionalRequirements: string;
+  urgency: 'standard' | 'rush' | 'urgent';
+  preferredContactMethod: 'email' | 'phone' | 'message';
+  attachments?: {
+    url: string;
+    type: string;
+    name: string;
+  }[];
+  status: 'pending' | 'sent' | 'reviewed' | 'quoted' | 'accepted' | 'declined';
+  submittedAt: string;
+}
+
 interface Conversation {
   id: string;
   participantId: string;
@@ -151,12 +182,15 @@ export default function TalentHub() {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isMessagingModalOpen, setIsMessagingModalOpen] = useState(false);
+  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
   const [selectedTalentForMessaging, setSelectedTalentForMessaging] = useState<TalentProfile | null>(null);
+  const [selectedTalentForQuote, setSelectedTalentForQuote] = useState<TalentProfile | null>(null);
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
+  const [quoteStep, setQuoteStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -191,6 +225,24 @@ export default function TalentHub() {
     content: '',
     messageType: 'text' as 'text' | 'booking-request' | 'collaboration',
     priority: 'normal' as 'low' | 'normal' | 'high' | 'urgent'
+  });
+
+  const [quoteForm, setQuoteForm] = useState({
+    clientName: '',
+    clientEmail: '',
+    clientPhone: '',
+    company: '',
+    projectType: 'photography' as 'photography' | 'design' | 'styling' | 'consultation' | 'modeling' | 'video' | 'content-creation' | 'campaign' | 'event',
+    projectTitle: '',
+    projectDescription: '',
+    timeline: '',
+    budgetMin: 0,
+    budgetMax: 0,
+    deliverables: [] as string[],
+    location: 'remote' as 'remote' | 'studio' | 'on-location' | 'flexible',
+    additionalRequirements: '',
+    urgency: 'standard' as 'standard' | 'rush' | 'urgent',
+    preferredContactMethod: 'email' as 'email' | 'phone' | 'message'
   });
 
   const [conversations] = useState<Conversation[]>([
@@ -469,6 +521,29 @@ export default function TalentHub() {
     });
   };
 
+  const handleRequestQuote = (talent: TalentProfile) => {
+    setSelectedTalentForQuote(talent);
+    setIsQuoteModalOpen(true);
+    setQuoteStep(1);
+    setQuoteForm({
+      clientName: '',
+      clientEmail: '',
+      clientPhone: '',
+      company: '',
+      projectType: 'photography',
+      projectTitle: '',
+      projectDescription: '',
+      timeline: '',
+      budgetMin: 0,
+      budgetMax: 0,
+      deliverables: [],
+      location: 'remote',
+      additionalRequirements: '',
+      urgency: 'standard',
+      preferredContactMethod: 'email'
+    });
+  };
+
   const calculateBookingCost = () => {
     if (!selectedTalentForBooking) return 0;
     
@@ -478,6 +553,42 @@ export default function TalentHub() {
     const locationMultiplier = bookingForm.location === 'on-location' ? 1.5 : 1;
     
     return Math.round((baseCost + equipmentCost + servicesCost) * locationMultiplier);
+  };
+
+  const calculateEstimatedQuoteCost = () => {
+    if (!selectedTalentForQuote) return 0;
+    
+    const baseCost = selectedTalentForQuote.hourlyRate * 40; // Estimate 40 hours for projects
+    const projectTypeMultiplier = {
+      'photography': 1.2,
+      'design': 1.0,
+      'styling': 1.1,
+      'consultation': 0.8,
+      'modeling': 1.3,
+      'video': 1.5,
+      'content-creation': 1.4,
+      'campaign': 1.8,
+      'event': 2.0
+    };
+    
+    const urgencyMultiplier = {
+      'standard': 1.0,
+      'rush': 1.3,
+      'urgent': 1.5
+    };
+    
+    const locationMultiplier = {
+      'remote': 1.0,
+      'studio': 1.2,
+      'on-location': 1.4,
+      'flexible': 1.1
+    };
+    
+    const multiplier = projectTypeMultiplier[quoteForm.projectType] * 
+                     urgencyMultiplier[quoteForm.urgency] * 
+                     locationMultiplier[quoteForm.location];
+    
+    return Math.round(baseCost * multiplier);
   };
 
   const filteredProfiles = profiles.filter(profile => {
@@ -567,22 +678,32 @@ export default function TalentHub() {
                 <span className="text-gray-600 ml-2">• {profile.completedProjects} projects</span>
               </div>
             </div>
-            <div className="flex gap-2">
+            <div className="space-y-2">
               <Button 
                 size="sm" 
                 variant="outline"
-                className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                className="w-full border-gray-300 text-gray-700 hover:border-black hover:text-black"
                 onClick={() => handleViewProfile(profile)}
               >
                 View Profile
               </Button>
-              <Button 
-                size="sm" 
-                className="flex-1 bg-black text-white hover:bg-gray-800"
-                onClick={() => handleBookSession(profile)}
-              >
-                Book Now
-              </Button>
+              <div className="flex gap-2">
+                <Button 
+                  size="sm" 
+                  className="flex-1 bg-black text-white hover:bg-gray-800"
+                  onClick={() => handleBookSession(profile)}
+                >
+                  Book Now
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline"
+                  className="flex-1 border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                  onClick={() => handleRequestQuote(profile)}
+                >
+                  Request Quote
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -2560,6 +2681,496 @@ export default function TalentHub() {
               )}
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Quote Request Modal */}
+      <Dialog open={isQuoteModalOpen} onOpenChange={setIsQuoteModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Calculator className="h-6 w-6" />
+              Request Professional Quote
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTalentForQuote && (
+            <div className="space-y-6">
+              {/* Talent Summary */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <div className="flex items-center gap-4">
+                  <img 
+                    src={selectedTalentForQuote.avatar} 
+                    alt={selectedTalentForQuote.name}
+                    className="w-16 h-16 rounded-full object-cover"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-black">{selectedTalentForQuote.name}</h3>
+                      {selectedTalentForQuote.verified && <Verified className="h-4 w-4 text-blue-500" />}
+                    </div>
+                    <p className="text-sm text-gray-600">{selectedTalentForQuote.specialty}</p>
+                    <div className="flex items-center gap-4 mt-2">
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                        <span className="text-sm font-medium text-black">{selectedTalentForQuote.rating}</span>
+                      </div>
+                      <span className="text-sm text-gray-600">${selectedTalentForQuote.hourlyRate}/hr base rate</span>
+                      <Badge className={`text-xs ${
+                        selectedTalentForQuote.availability === 'Available' ? 'bg-green-100 text-green-800' :
+                        selectedTalentForQuote.availability === 'Busy' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {selectedTalentForQuote.availability}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Step Indicator */}
+              <div className="flex items-center justify-center space-x-4 mb-6">
+                {[1, 2, 3, 4, 5].map((step) => (
+                  <div key={step} className={`flex items-center ${step < 5 ? 'flex-1' : ''}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= quoteStep 
+                        ? 'bg-black text-white' 
+                        : 'bg-gray-200 text-gray-500'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 5 && (
+                      <div className={`flex-1 h-0.5 mx-2 ${
+                        step < quoteStep ? 'bg-black' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Step Content */}
+              {quoteStep === 1 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Contact Information</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Full Name *</label>
+                      <Input
+                        value={quoteForm.clientName}
+                        onChange={(e) => setQuoteForm({...quoteForm, clientName: e.target.value})}
+                        placeholder="Enter your full name"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Email Address *</label>
+                      <Input
+                        type="email"
+                        value={quoteForm.clientEmail}
+                        onChange={(e) => setQuoteForm({...quoteForm, clientEmail: e.target.value})}
+                        placeholder="Enter your email"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Phone Number</label>
+                      <Input
+                        value={quoteForm.clientPhone}
+                        onChange={(e) => setQuoteForm({...quoteForm, clientPhone: e.target.value})}
+                        placeholder="Enter your phone number"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Company/Organization</label>
+                      <Input
+                        value={quoteForm.company}
+                        onChange={(e) => setQuoteForm({...quoteForm, company: e.target.value})}
+                        placeholder="Company name (optional)"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Preferred Contact Method</label>
+                    <Select value={quoteForm.preferredContactMethod} onValueChange={(value: any) => setQuoteForm({...quoteForm, preferredContactMethod: value})}>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue placeholder="Select preferred contact method" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="email">Email</SelectItem>
+                        <SelectItem value="phone">Phone Call</SelectItem>
+                        <SelectItem value="message">Platform Message</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              )}
+
+              {quoteStep === 2 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Project Overview</h3>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Project Type *</label>
+                    <Select value={quoteForm.projectType} onValueChange={(value: any) => setQuoteForm({...quoteForm, projectType: value})}>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue placeholder="Select project type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="photography">Photography Session</SelectItem>
+                        <SelectItem value="design">Fashion Design</SelectItem>
+                        <SelectItem value="styling">Personal/Editorial Styling</SelectItem>
+                        <SelectItem value="consultation">Style Consultation</SelectItem>
+                        <SelectItem value="modeling">Modeling Services</SelectItem>
+                        <SelectItem value="video">Video Production</SelectItem>
+                        <SelectItem value="content-creation">Content Creation</SelectItem>
+                        <SelectItem value="campaign">Marketing Campaign</SelectItem>
+                        <SelectItem value="event">Event/Show</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Project Title *</label>
+                    <Input
+                      value={quoteForm.projectTitle}
+                      onChange={(e) => setQuoteForm({...quoteForm, projectTitle: e.target.value})}
+                      placeholder="Enter a descriptive project title"
+                      className="border-gray-300 focus:border-black"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Project Description *</label>
+                    <Textarea
+                      value={quoteForm.projectDescription}
+                      onChange={(e) => setQuoteForm({...quoteForm, projectDescription: e.target.value})}
+                      placeholder="Describe your project in detail - vision, style, goals, target audience, specific requirements..."
+                      className="border-gray-300 focus:border-black min-h-[120px]"
+                    />
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Timeline *</label>
+                      <Input
+                        value={quoteForm.timeline}
+                        onChange={(e) => setQuoteForm({...quoteForm, timeline: e.target.value})}
+                        placeholder="e.g., 2 weeks, 1 month, by March 15th"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Urgency</label>
+                      <Select value={quoteForm.urgency} onValueChange={(value: any) => setQuoteForm({...quoteForm, urgency: value})}>
+                        <SelectTrigger className="bg-white border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="standard">Standard Timeline</SelectItem>
+                          <SelectItem value="rush">Rush Job (+30% fee)</SelectItem>
+                          <SelectItem value="urgent">Urgent (+50% fee)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {quoteStep === 3 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Budget & Requirements</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Minimum Budget (USD)</label>
+                      <Input
+                        type="number"
+                        value={quoteForm.budgetMin}
+                        onChange={(e) => setQuoteForm({...quoteForm, budgetMin: parseInt(e.target.value) || 0})}
+                        placeholder="0"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Maximum Budget (USD)</label>
+                      <Input
+                        type="number"
+                        value={quoteForm.budgetMax}
+                        onChange={(e) => setQuoteForm({...quoteForm, budgetMax: parseInt(e.target.value) || 0})}
+                        placeholder="0"
+                        className="border-gray-300 focus:border-black"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Location Requirements</label>
+                    <Select value={quoteForm.location} onValueChange={(value: any) => setQuoteForm({...quoteForm, location: value})}>
+                      <SelectTrigger className="bg-white border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="remote">Remote/Virtual</SelectItem>
+                        <SelectItem value="studio">Studio Session</SelectItem>
+                        <SelectItem value="on-location">On-Location (+40% fee)</SelectItem>
+                        <SelectItem value="flexible">Flexible/To Be Discussed</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-3">Expected Deliverables</label>
+                    <div className="grid md:grid-cols-2 gap-3">
+                      {[
+                        'High-res Photos', 'Edited Images', 'Raw Files', 'Video Content', 
+                        'Style Guide', 'Mood Board', 'Concept Development', 'Color Consultation',
+                        'Wardrobe Planning', 'Makeup/Hair Direction', 'Location Scouting', 'Post-Production'
+                      ].map((deliverable) => (
+                        <div key={deliverable} className="flex items-center space-x-2">
+                          <input
+                            type="checkbox"
+                            id={deliverable}
+                            checked={quoteForm.deliverables.includes(deliverable)}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setQuoteForm({...quoteForm, deliverables: [...quoteForm.deliverables, deliverable]});
+                              } else {
+                                setQuoteForm({...quoteForm, deliverables: quoteForm.deliverables.filter(d => d !== deliverable)});
+                              }
+                            }}
+                            className="rounded border-gray-300"
+                          />
+                          <label htmlFor={deliverable} className="text-sm text-gray-700">{deliverable}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {quoteStep === 4 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-semibold text-black">Additional Details</h3>
+                  
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Additional Requirements & Notes</label>
+                    <Textarea
+                      value={quoteForm.additionalRequirements}
+                      onChange={(e) => setQuoteForm({...quoteForm, additionalRequirements: e.target.value})}
+                      placeholder="Any specific technical requirements, brand guidelines, accessibility needs, special requests, or important details we should know about..."
+                      className="border-gray-300 focus:border-black min-h-[100px]"
+                    />
+                  </div>
+
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <Info className="h-5 w-5 text-blue-600" />
+                      Quote Process Information
+                    </h4>
+                    <ul className="text-sm text-blue-800 space-y-1">
+                      <li>• Professional quotes typically provided within 24-48 hours</li>
+                      <li>• Detailed project breakdown and timeline included</li>
+                      <li>• Revision rounds and additional services clearly outlined</li>
+                      <li>• Payment terms and project milestones specified</li>
+                      <li>• Free consultation call available before project start</li>
+                      <li>• All quotes valid for 30 days from issue date</li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Estimated Project Value</h4>
+                    <div className="text-center">
+                      <div className="text-3xl font-bold text-black mb-2">
+                        ${calculateEstimatedQuoteCost().toLocaleString()}
+                      </div>
+                      <p className="text-sm text-gray-600">
+                        *Preliminary estimate based on project scope and {selectedTalentForQuote.name}'s rates
+                      </p>
+                      <p className="text-xs text-gray-500 mt-2">
+                        Final quote may vary based on detailed requirements and consultation
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {quoteStep === 5 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black">Quote Request Summary</h3>
+                  
+                  {/* Project Summary */}
+                  <div className="bg-gray-50 rounded-lg p-6 space-y-4">
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Project Details</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Client:</span>
+                            <span className="text-black">{quoteForm.clientName}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Project:</span>
+                            <span className="text-black">{quoteForm.projectTitle}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Type:</span>
+                            <span className="text-black capitalize">{quoteForm.projectType.replace('-', ' ')}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Timeline:</span>
+                            <span className="text-black">{quoteForm.timeline}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Location:</span>
+                            <span className="text-black capitalize">{quoteForm.location.replace('-', ' ')}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Urgency:</span>
+                            <span className="text-black capitalize">{quoteForm.urgency}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Budget & Contact</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Budget Range:</span>
+                            <span className="text-black">
+                              ${quoteForm.budgetMin.toLocaleString()} - ${quoteForm.budgetMax.toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Contact Method:</span>
+                            <span className="text-black capitalize">{quoteForm.preferredContactMethod}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-600">Email:</span>
+                            <span className="text-black">{quoteForm.clientEmail}</span>
+                          </div>
+                          {quoteForm.clientPhone && (
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Phone:</span>
+                              <span className="text-black">{quoteForm.clientPhone}</span>
+                            </div>
+                          )}
+                          {quoteForm.company && (
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Company:</span>
+                              <span className="text-black">{quoteForm.company}</span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Project Description */}
+                    <div className="border-t border-gray-200 pt-4">
+                      <h5 className="font-medium text-black mb-2">Project Description:</h5>
+                      <p className="text-sm text-gray-600 bg-white p-3 rounded border">
+                        {quoteForm.projectDescription}
+                      </p>
+                    </div>
+
+                    {/* Deliverables */}
+                    {quoteForm.deliverables.length > 0 && (
+                      <div className="border-t border-gray-200 pt-4">
+                        <h5 className="font-medium text-black mb-2">Expected Deliverables:</h5>
+                        <div className="flex flex-wrap gap-2">
+                          {quoteForm.deliverables.map((deliverable, index) => (
+                            <Badge key={index} variant="outline" className="border-gray-300 text-gray-600">
+                              {deliverable}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Additional Requirements */}
+                    {quoteForm.additionalRequirements && (
+                      <div className="border-t border-gray-200 pt-4">
+                        <h5 className="font-medium text-black mb-2">Additional Requirements:</h5>
+                        <p className="text-sm text-gray-600 bg-white p-3 rounded border">
+                          {quoteForm.additionalRequirements}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Next Steps */}
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-2 flex items-center gap-2">
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      Next Steps
+                    </h4>
+                    <ul className="text-sm text-green-800 space-y-1">
+                      <li>• Your quote request will be sent directly to {selectedTalentForQuote.name}</li>
+                      <li>• You'll receive a detailed professional quote within 24-48 hours</li>
+                      <li>• The quote will include project breakdown, timeline, and payment terms</li>
+                      <li>• A consultation call will be scheduled to discuss details</li>
+                      <li>• You can request revisions or approve the quote to begin</li>
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {/* Navigation Buttons */}
+              <div className="flex justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={() => {
+                    if (quoteStep > 1) {
+                      setQuoteStep(quoteStep - 1);
+                    } else {
+                      setIsQuoteModalOpen(false);
+                    }
+                  }}
+                  className="border-gray-300 hover:border-black"
+                >
+                  {quoteStep === 1 ? 'Cancel' : 'Previous'}
+                </Button>
+
+                <div className="flex items-center gap-4">
+                  {quoteStep === 5 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Estimated Value</div>
+                      <div className="text-xl font-bold text-black">${calculateEstimatedQuoteCost().toLocaleString()}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (quoteStep < 5) {
+                        setQuoteStep(quoteStep + 1);
+                      } else {
+                        // Submit the quote request
+                        toast({
+                          title: "Quote Request Sent!",
+                          description: `Your quote request has been sent to ${selectedTalentForQuote.name}. You'll receive a professional quote within 24-48 hours.`,
+                        });
+                        setIsQuoteModalOpen(false);
+                        setQuoteStep(1);
+                      }
+                    }}
+                  >
+                    {quoteStep === 5 ? (
+                      <>
+                        <Send className="h-4 w-4 mr-2" />
+                        Send Quote Request
+                      </>
+                    ) : (
+                      'Next'
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
