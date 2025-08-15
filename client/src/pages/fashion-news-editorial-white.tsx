@@ -137,6 +137,8 @@ export default function FashionNewsEditorial() {
   const [analyzeTextDetailsStep, setAnalyzeTextDetailsStep] = useState(1);
   const [showImproveFlowDetails, setShowImproveFlowDetails] = useState(false);
   const [improveFlowDetailsStep, setImproveFlowDetailsStep] = useState(1);
+  const [showEnhanceClarityDetails, setShowEnhanceClarityDetails] = useState(false);
+  const [enhanceClarityDetailsStep, setEnhanceClarityDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -688,6 +690,12 @@ export default function FashionNewsEditorial() {
   const handleImproveFlowDetails = () => {
     setShowImproveFlowDetails(true);
     setImproveFlowDetailsStep(1);
+  };
+
+  // Handler for Enhance Clarity Details
+  const handleEnhanceClarityDetails = () => {
+    setShowEnhanceClarityDetails(true);
+    setEnhanceClarityDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -2272,10 +2280,30 @@ The transformation is already underway. Fashion's future will be defined not jus
                             Details
                           </Button>
                         </div>
-                        <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
-                          <Target className="h-3 w-3 mr-1" />
-                          Enhance Clarity
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs flex-1"
+                            onClick={() => {
+                              toast({
+                                title: "Clarity Enhancement Started",
+                                description: "Analyzing content clarity patterns...",
+                              });
+                            }}
+                          >
+                            <Target className="h-3 w-3 mr-1" />
+                            Enhance Clarity
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-black text-black bg-white text-xs px-2"
+                            onClick={handleEnhanceClarityDetails}
+                          >
+                            Details
+                          </Button>
+                        </div>
                         <Button size="sm" variant="outline" className="border-black text-black bg-white text-xs">
                           <Sparkles className="h-3 w-3 mr-1" />
                           Add Style
@@ -7382,3 +7410,354 @@ The transformation is already underway. Fashion's future will be defined not jus
     </>
   );
 }
+
+    {/* Enhance Clarity Details Modal */}
+    {showEnhanceClarityDetails && (
+      <Dialog open={showEnhanceClarityDetails} onOpenChange={setShowEnhanceClarityDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Target className="h-8 w-8 text-black" />
+              AI Clarity Enhancement Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered content clarity analysis and enhancement system with intelligent readability optimization, comprehension improvement, and professional clarity refinement capabilities
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                enhanceClarityDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                enhanceClarityDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                enhanceClarityDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                enhanceClarityDetailsStep === 4 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                4
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {enhanceClarityDetailsStep === 1 && "Clarity Analysis Overview"}
+                {enhanceClarityDetailsStep === 2 && "Enhancement Capabilities"}
+                {enhanceClarityDetailsStep === 3 && "Technical Infrastructure"}
+                {enhanceClarityDetailsStep === 4 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {enhanceClarityDetailsStep} of 4</div>
+            </div>
+          </div>
+
+          {/* Step 1: Clarity Analysis Overview */}
+          {enhanceClarityDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI Clarity Enhancement Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered content clarity analysis system providing comprehensive readability enhancement, 
+                  comprehension optimization, and professional clarity refinement with intelligent pattern recognition 
+                  and sophisticated editorial guidance for maximum content understanding.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Target className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">41,523</h4>
+                    <p className="text-gray-600 text-sm">Clarity Analyses Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Eye className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">94.8%</h4>
+                    <p className="text-gray-600 text-sm">Clarity Improvement Rate</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">0.2s</h4>
+                    <p className="text-gray-600 text-sm">Analysis Speed</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-purple-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">28.7K</h4>
+                    <p className="text-gray-600 text-sm">Clarity Enhancements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setEnhanceClarityDetailsStep(2)}
+                >
+                  View Enhancement Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Enhancement Capabilities */}
+          {enhanceClarityDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Clarity Enhancement Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered clarity enhancement capabilities featuring intelligent readability analysis, 
+                  comprehension optimization, sentence structure refinement, and professional clarity improvement with 
+                  real-time understanding metrics and comprehensive communication enhancement.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Content Clarity with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI clarity enhancement capabilities with 94.8% improvement rate and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">41K+ Clarity Analyses</Badge>
+                    <Badge className="bg-green-600 text-white">94.8% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Target className="w-4 h-4 mr-2" />
+                    Start Clarity Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEnhanceClarityDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setEnhanceClarityDetailsStep(3)}
+                >
+                  View Technical Infrastructure
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {enhanceClarityDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Technical Infrastructure</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Enterprise-grade technical infrastructure powering advanced AI clarity enhancement with high-performance 
+                  readability engines, scalable cloud architecture, and real-time comprehension analysis 
+                  with comprehensive security and reliability features for professional editorial workflows.
+                </p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                <h4 className="text-black font-bold text-lg mb-3 flex items-center gap-2">
+                  <Info className="h-5 w-5 text-blue-600" />
+                  Clarity Enhancement Architecture
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Processing Pipeline</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Content readability analysis and scoring</li>
+                      <li>• Sentence complexity evaluation and optimization</li>
+                      <li>• Comprehension level assessment and enhancement</li>
+                      <li>• Clarity optimization and refinement</li>
+                      <li>• Understanding metrics and validation</li>
+                      <li>• Professional clarity validation and testing</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h5 className="text-black font-semibold mb-2">Quality Assurance</h5>
+                    <ul className="space-y-1 text-gray-600">
+                      <li>• Multi-model clarity validation system</li>
+                      <li>• Editorial expert review integration</li>
+                      <li>• Continuous learning and improvement</li>
+                      <li>• A/B testing for clarity optimization</li>
+                      <li>• Quality metrics monitoring and enhancement</li>
+                      <li>• User feedback incorporation and analysis</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEnhanceClarityDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setEnhanceClarityDetailsStep(4)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: AI Recommendations */}
+          {enhanceClarityDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Clarity Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent clarity enhancement recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your content clarity effectiveness, enhance readability comprehension, and maximize editorial impact with 
+                  personalized clarity suggestions and professional guidance for seamless content understanding.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Target className="h-6 w-6 text-blue-600" />
+                      Smart Clarity Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent clarity optimization recommendations based on comprehensive readability analysis, 
+                      comprehension assessment, and professional editorial clarity standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Readability</Badge>
+                          <span className="text-black font-semibold text-sm">Sentence Simplification</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Simplify 3 complex sentences to improve readability score from 7.2 to 8.9.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-green-50 border border-green-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Comprehension</Badge>
+                          <span className="text-black font-semibold text-sm">Clarity Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Replace 5 ambiguous terms with clearer alternatives for better understanding.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-green-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-green-300 text-green-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Clarity Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced clarity performance optimization recommendations to enhance content effectiveness, 
+                      reader comprehension, and overall editorial clarity quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Readability Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 85%+ clarity score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">78.4%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Comprehension Level</h5>
+                          <p className="text-gray-600 text-xs">Optimize for clarity</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">8.7/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Target className="h-4 w-4 mr-2" />
+                      Apply All Clarity Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Content Clarity with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI clarity enhancement capabilities with 94.8% improvement rate and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">41K+ Clarity Analyses</Badge>
+                    <Badge className="bg-green-600 text-white">94.8% Improvement</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Target className="w-4 h-4 mr-2" />
+                    Start Clarity Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEnhanceClarityDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowEnhanceClarityDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
