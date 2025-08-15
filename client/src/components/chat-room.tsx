@@ -138,6 +138,8 @@ export function ChatRoom() {
   const [directCallDetailsStep, setDirectCallDetailsStep] = useState(1);
   const [isImageSharingDetailsModalOpen, setIsImageSharingDetailsModalOpen] = useState(false);
   const [imageSharingDetailsStep, setImageSharingDetailsStep] = useState(1);
+  const [isEmojiDetailsModalOpen, setIsEmojiDetailsModalOpen] = useState(false);
+  const [emojiDetailsStep, setEmojiDetailsStep] = useState(1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const queryClient = useQueryClient();
 
@@ -502,6 +504,97 @@ export function ChatRoom() {
       trendAnalysis: "Real-time fashion trend analysis from shared images with market insights and predictions",
       commerceIntegration: "Shopping integration allowing users to purchase items directly from shared outfit images",
       expertFeedback: "Professional stylist feedback system with verified fashion expert reviews and recommendations"
+    }
+  });
+
+  // Comprehensive Emoji Details Data
+  const [emojiDetailsData] = useState({
+    emojiOverview: {
+      totalEmojis: 4847,
+      dailyUsage: 28954,
+      uniqueReactions: 156,
+      popularCategories: 12,
+      customEmojis: 892,
+      animatedEmojis: 234,
+      fashionEmojis: 67,
+      engagementIncrease: "142%"
+    },
+    emojiFeatures: [
+      {
+        id: "fashion-emoji-collection",
+        name: "Fashion Emoji Collection",
+        category: "Style & Fashion Expression",
+        description: "Curated collection of fashion-specific emojis including designer brands, clothing items, accessories, and style expressions for authentic fashion communication",
+        technicalSpecs: {
+          totalFashionEmojis: "67 unique emojis",
+          categories: "Clothing, Accessories, Brands, Style",
+          resolution: "High-resolution vector graphics",
+          compatibility: "All devices and platforms"
+        },
+        features: [
+          "Designer brand logos and signature patterns for luxury fashion discussions",
+          "Clothing category emojis including dresses, shoes, bags, and jewelry",
+          "Style mood emojis for expressing fashion feelings and preferences",
+          "Seasonal fashion emojis for trending styles and weather-appropriate looks"
+        ],
+        analytics: {
+          qualityScore: 98,
+          userSatisfaction: 96,
+          adoptionRate: 89,
+          performanceRating: 97
+        }
+      },
+      {
+        id: "ai-emoji-suggestions",
+        name: "AI-Powered Emoji Suggestions",
+        category: "Smart Communication Enhancement",
+        description: "Intelligent emoji recommendation system that analyzes fashion conversations and suggests contextually relevant emojis for enhanced expression",
+        technicalSpecs: {
+          aiAccuracy: "94.6% contextual accuracy",
+          responseTime: "< 0.2 seconds",
+          languageSupport: "15 languages",
+          learningModel: "Advanced NLP with fashion context"
+        },
+        features: [
+          "Real-time emoji suggestions based on fashion conversation context",
+          "Sentiment analysis for mood-appropriate emoji recommendations",
+          "Trend-based emoji suggestions aligned with current fashion movements",
+          "Personal style learning system adapting to individual emoji preferences"
+        ],
+        analytics: {
+          qualityScore: 95,
+          userSatisfaction: 93,
+          adoptionRate: 87,
+          performanceRating: 96
+        }
+      }
+    ],
+    technicalInfrastructure: {
+      emojiSystem: {
+        storage: "Cloud-based emoji library with instant synchronization across all devices",
+        rendering: "High-performance emoji rendering with 60fps animations and smooth transitions",
+        customization: "Full customization support including color variations and personal emoji creation",
+        accessibility: "Screen reader compatibility with descriptive alt-text for all emoji expressions"
+      },
+      socialFeatures: {
+        reactions: "Advanced reaction system supporting multiple emoji combinations and sequences",
+        trending: "Real-time trending emoji analytics showing popular expressions in fashion community",
+        collections: "Personal emoji collections and favorites with smart organization features",
+        sharing: "Emoji sharing between users including custom fashion emoji creation and distribution"
+      },
+      performanceOptimization: {
+        caching: "Smart emoji caching system reducing load times by 85% for frequently used expressions",
+        compression: "Advanced emoji compression maintaining visual quality while minimizing bandwidth usage",
+        loading: "Progressive emoji loading with priority system for most-used fashion expressions",
+        analytics: "Comprehensive emoji usage analytics tracking engagement patterns and preferences"
+      }
+    },
+    professionalFeatures: {
+      brandEmojis: "Custom brand emoji creation service for fashion companies and influencers with professional design support",
+      campaignIntegration: "Fashion campaign emoji sets with seasonal updates and trend-aligned expressions",
+      analyticsInsights: "Professional emoji engagement analytics for fashion content creators and brands",
+      communityManagement: "Advanced moderation tools for emoji usage in fashion communities with content guidelines",
+      marketingTools: "Emoji marketing insights including engagement metrics and trending fashion expressions"
     }
   });
 
@@ -894,9 +987,24 @@ export function ChatRoom() {
                       Details
                     </Button>
                   </div>
-                  <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
-                    <Smile className="h-5 w-5" />
-                  </Button>
+                  <div className="flex items-center space-x-2">
+                    <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
+                      <Smile className="h-5 w-5" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setIsEmojiDetailsModalOpen(true);
+                        setEmojiDetailsStep(1);
+                      }}
+                      className="text-white hover:bg-gray-800 hover:text-white text-xs px-2"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      Details
+                    </Button>
+                  </div>
                   <Button type="button" variant="ghost" size="lg" className="text-white hover:bg-gray-800 hover:text-white">
                     <Gift className="h-5 w-5" />
                   </Button>
@@ -2868,6 +2976,478 @@ export function ChatRoom() {
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setIsImageSharingDetailsModalOpen(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Emoji Details Modal */}
+      <Dialog open={isEmojiDetailsModalOpen} onOpenChange={setIsEmojiDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white text-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Smile className="w-6 h-6 mr-3 text-black" />
+              Emoji & Reactions Technology Details
+              <Badge className="ml-3 bg-black text-white">{emojiDetailsStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    emojiDetailsStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {emojiDetailsStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${emojiDetailsStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {emojiDetailsStep}: {
+                emojiDetailsStep === 1 ? 'Fashion Emojis' :
+                emojiDetailsStep === 2 ? 'AI Suggestions' :
+                emojiDetailsStep === 3 ? 'Infrastructure' : 'Professional Tools'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: Fashion Emoji Collection */}
+          {emojiDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Smile className="w-5 h-5 mr-2" />
+                  Fashion Emoji Collection
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Emojis</span>
+                        <div className="flex items-center">
+                          <Smile className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{emojiDetailsData.emojiOverview.totalEmojis.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Complete emoji library available</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Usage</span>
+                        <span className="font-bold text-blue-600">{emojiDetailsData.emojiOverview.dailyUsage.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Emoji reactions sent today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Fashion Emojis</span>
+                        <span className="font-bold text-green-600">{emojiDetailsData.emojiOverview.fashionEmojis}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Specialized fashion expressions</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Custom Emojis</span>
+                        <span className="font-bold text-purple-600">{emojiDetailsData.emojiOverview.customEmojis}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">User-created expressions</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Animated Emojis</span>
+                        <span className="font-bold text-green-600">{emojiDetailsData.emojiOverview.animatedEmojis}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Dynamic animated expressions</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Engagement Increase</span>
+                        <span className="font-bold text-orange-600">{emojiDetailsData.emojiOverview.engagementIncrease}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Boost in user engagement</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-purple-500" />
+                    {emojiDetailsData.emojiFeatures[0].name}
+                  </h4>
+                  <p className="text-gray-700 mb-3">{emojiDetailsData.emojiFeatures[0].description}</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Fashion Emojis</div>
+                      <div className="font-bold text-blue-600">{emojiDetailsData.emojiFeatures[0].technicalSpecs.totalFashionEmojis}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border">
+                      <div className="text-xs text-gray-500 mb-1">Categories</div>
+                      <div className="font-bold text-green-600">{emojiDetailsData.emojiFeatures[0].technicalSpecs.categories}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {emojiDetailsData.emojiFeatures[0].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setIsEmojiDetailsModalOpen(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setEmojiDetailsStep(2)}
+                >
+                  Next: AI Suggestions
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI-Powered Suggestions */}
+          {emojiDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Target className="w-5 h-5 mr-2" />
+                  AI-Powered Emoji Suggestions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-green-50 to-blue-50 rounded-lg p-4 border border-green-200 mb-6">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-green-500" />
+                    {emojiDetailsData.emojiFeatures[1].name}
+                  </h4>
+                  <p className="text-gray-700 mb-4">{emojiDetailsData.emojiFeatures[1].description}</p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">AI Accuracy</div>
+                      <div className="font-bold text-green-600">{emojiDetailsData.emojiFeatures[1].technicalSpecs.aiAccuracy}</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                      <div className="font-bold text-blue-600">{emojiDetailsData.emojiFeatures[1].technicalSpecs.responseTime}</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    {emojiDetailsData.emojiFeatures[1].features.map((feature, index) => (
+                      <div key={index} className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Smile className="w-4 h-4 mr-2 text-blue-500" />
+                      Fashion Emoji Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Quality Score</span>
+                        <span className="font-bold text-green-600">{emojiDetailsData.emojiFeatures[0].analytics.qualityScore}%</span>
+                      </div>
+                      <Progress value={emojiDetailsData.emojiFeatures[0].analytics.qualityScore} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">User Satisfaction</span>
+                        <span className="font-bold text-blue-600">{emojiDetailsData.emojiFeatures[0].analytics.userSatisfaction}%</span>
+                      </div>
+                      <Progress value={emojiDetailsData.emojiFeatures[0].analytics.userSatisfaction} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="bg-white rounded-lg p-4 border">
+                    <h5 className="font-semibold text-black mb-3 flex items-center">
+                      <Target className="w-4 h-4 mr-2 text-purple-500" />
+                      AI Suggestions Analytics
+                    </h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Adoption Rate</span>
+                        <span className="font-bold text-purple-600">{emojiDetailsData.emojiFeatures[1].analytics.adoptionRate}%</span>
+                      </div>
+                      <Progress value={emojiDetailsData.emojiFeatures[1].analytics.adoptionRate} className="h-2" />
+                      <div className="flex justify-between">
+                        <span className="text-sm text-gray-600">Performance</span>
+                        <span className="font-bold text-green-600">{emojiDetailsData.emojiFeatures[1].analytics.performanceRating}%</span>
+                      </div>
+                      <Progress value={emojiDetailsData.emojiFeatures[1].analytics.performanceRating} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEmojiDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setEmojiDetailsStep(3)}
+                >
+                  Next: Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {emojiDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Globe className="w-5 h-5 mr-2" />
+                  Emoji System Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Smile className="w-4 h-4 mr-2 text-blue-500" />
+                      Emoji System Technology
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.emojiSystem.storage}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.emojiSystem.rendering}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.emojiSystem.customization}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.emojiSystem.accessibility}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Share className="w-4 h-4 mr-2 text-purple-500" />
+                      Social Features
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.socialFeatures.reactions}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.socialFeatures.trending}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.socialFeatures.collections}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.socialFeatures.sharing}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-green-500" />
+                      Performance Optimization
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.performanceOptimization.caching}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.performanceOptimization.compression}</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.performanceOptimization.loading}</span>
+                        </div>
+                        <div className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{emojiDetailsData.technicalInfrastructure.performanceOptimization.analytics}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEmojiDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setEmojiDetailsStep(4)}
+                >
+                  Next: Professional Tools
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {emojiDetailsStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Award className="w-5 h-5 mr-2" />
+                  Professional Emoji & Reaction Tools
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Advanced Professional Features
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Crown className="w-4 h-4 mr-2 text-blue-500" />
+                          Brand Emojis
+                        </h5>
+                        <p className="text-sm text-gray-700">{emojiDetailsData.professionalFeatures.brandEmojis}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Calendar className="w-4 h-4 mr-2 text-red-500" />
+                          Campaign Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{emojiDetailsData.professionalFeatures.campaignIntegration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                          Analytics Insights
+                        </h5>
+                        <p className="text-sm text-gray-700">{emojiDetailsData.professionalFeatures.analyticsInsights}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-green-500" />
+                          Community Management
+                        </h5>
+                        <p className="text-sm text-gray-700">{emojiDetailsData.professionalFeatures.communityManagement}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <TrendingUp className="w-4 h-4 mr-2 text-pink-500" />
+                          Marketing Tools
+                        </h5>
+                        <p className="text-sm text-gray-700">{emojiDetailsData.professionalFeatures.marketingTools}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-yellow-500" />
+                          Premium Support
+                        </h5>
+                        <p className="text-sm text-gray-700">24/7 dedicated support for emoji systems and custom brand expression creation</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Express Your Fashion Style?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access 4,847+ fashion emojis with AI-powered suggestions and custom brand expressions. 
+                    Enhance your fashion conversations with specialized emojis and professional analytics.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-green-600 text-white">
+                        4,847 Emojis
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        AI Suggestions
+                      </Badge>
+                      <Badge className="bg-purple-600 text-white">
+                        Fashion Focus
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Smile className="w-4 h-4 mr-2" />
+                      Open Emoji Panel
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setEmojiDetailsStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setIsEmojiDetailsModalOpen(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
