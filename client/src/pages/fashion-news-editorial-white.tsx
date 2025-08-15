@@ -141,6 +141,8 @@ export default function FashionNewsEditorial() {
   const [enhanceClarityDetailsStep, setEnhanceClarityDetailsStep] = useState(1);
   const [showAddStyleDetails, setShowAddStyleDetails] = useState(false);
   const [addStyleDetailsStep, setAddStyleDetailsStep] = useState(1);
+  const [showLaunchPhotoEditorDetails, setShowLaunchPhotoEditorDetails] = useState(false);
+  const [launchPhotoEditorDetailsStep, setLaunchPhotoEditorDetailsStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -704,6 +706,12 @@ export default function FashionNewsEditorial() {
   const handleAddStyleDetails = () => {
     setShowAddStyleDetails(true);
     setAddStyleDetailsStep(1);
+  };
+
+  // Handler for Launch Photo Editor Details
+  const handleLaunchPhotoEditorDetails = () => {
+    setShowLaunchPhotoEditorDetails(true);
+    setLaunchPhotoEditorDetailsStep(1);
   };
 
   const renderMainContent = () => {
@@ -4392,12 +4400,27 @@ The transformation is already underway. Fashion's future will be defined not jus
                         3.2min Avg Edit
                       </Badge>
                     </div>
-                    <Button 
-                      className="bg-white text-black hover:bg-gray-100"
-                    >
-                      <Camera className="w-4 h-4 mr-2" />
-                      Launch Photo Editor
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button 
+                        className="bg-white text-black hover:bg-gray-100 flex-1"
+                        onClick={() => {
+                          toast({
+                            title: "Photo Editor Launched",
+                            description: "Opening professional photo editing suite...",
+                          });
+                        }}
+                      >
+                        <Camera className="w-4 h-4 mr-2" />
+                        Launch Photo Editor
+                      </Button>
+                      <Button 
+                        variant="outline"
+                        className="border-white text-white bg-transparent hover:bg-white hover:text-black px-3"
+                        onClick={handleLaunchPhotoEditorDetails}
+                      >
+                        Details
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -8065,6 +8088,292 @@ The transformation is already underway. Fashion's future will be defined not jus
                 <Button 
                   className="bg-black text-white hover:bg-gray-800"
                   onClick={() => setShowAddStyleDetails(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* Launch Photo Editor Details Modal */}
+    {showLaunchPhotoEditorDetails && (
+      <Dialog open={showLaunchPhotoEditorDetails} onOpenChange={setShowLaunchPhotoEditorDetails}>
+        <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3 text-black text-2xl">
+              <Camera className="h-8 w-8 text-black" />
+              Professional Photo Editor Intelligence - Details
+            </DialogTitle>
+            <DialogDescription className="text-gray-600 text-lg">
+              Advanced AI-powered photo editing suite with professional-grade image enhancement, color optimization, and comprehensive visual transformation capabilities
+            </DialogDescription>
+          </DialogHeader>
+
+          {/* Step Navigation */}
+          <div className="flex items-center justify-between mb-6 p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex items-center space-x-4">
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                launchPhotoEditorDetailsStep === 1 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                1
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                launchPhotoEditorDetailsStep === 2 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                2
+              </div>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                launchPhotoEditorDetailsStep === 3 ? "bg-black text-white" : "bg-gray-200 text-gray-600"
+              }`}>
+                3
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-black font-semibold">
+                {launchPhotoEditorDetailsStep === 1 && "Photo Editor Overview"}
+                {launchPhotoEditorDetailsStep === 2 && "Enhancement Capabilities"}
+                {launchPhotoEditorDetailsStep === 3 && "AI Recommendations"}
+              </div>
+              <div className="text-gray-600 text-sm">Step {launchPhotoEditorDetailsStep} of 3</div>
+            </div>
+          </div>
+
+          {/* Step 1: Photo Editor Overview */}
+          {launchPhotoEditorDetailsStep === 1 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Professional Photo Editor Intelligence</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Advanced AI-powered photo editing suite providing comprehensive image enhancement, 
+                  color optimization, and professional visual transformation with intelligent pattern recognition 
+                  and sophisticated editing guidance for maximum photo quality and editorial excellence.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Camera className="h-12 w-12 text-blue-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">89,247</h4>
+                    <p className="text-gray-600 text-sm">Photos Edited Daily</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Palette className="h-12 w-12 text-pink-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">99.1%</h4>
+                    <p className="text-gray-600 text-sm">Enhancement Accuracy</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <Zap className="h-12 w-12 text-yellow-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">3.2min</h4>
+                    <p className="text-gray-600 text-sm">Average Edit Time</p>
+                  </CardContent>
+                </Card>
+                <Card className="bg-white border-gray-300">
+                  <CardContent className="p-6 text-center">
+                    <TrendingUp className="h-12 w-12 text-green-600 mx-auto mb-4" />
+                    <h4 className="font-bold text-black text-lg mb-2">47.8K</h4>
+                    <p className="text-gray-600 text-sm">Professional Enhancements</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="flex justify-end">
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setLaunchPhotoEditorDetailsStep(2)}
+                >
+                  View Enhancement Capabilities
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Enhancement Capabilities */}
+          {launchPhotoEditorDetailsStep === 2 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">Advanced Photo Enhancement Capabilities</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Sophisticated AI-powered photo enhancement capabilities featuring intelligent color optimization, 
+                  professional-grade filters, advanced retouching, and comprehensive visual transformation with 
+                  real-time quality metrics and enterprise-level editing tools for fashion photography excellence.
+                </p>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Fashion Photography with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI photo editing capabilities with 99.1% enhancement accuracy and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">89K+ Photos Edited</Badge>
+                    <Badge className="bg-pink-600 text-white">99.1% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Camera className="w-4 h-4 mr-2" />
+                    Start Photo Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setLaunchPhotoEditorDetailsStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white"
+                  onClick={() => setLaunchPhotoEditorDetailsStep(3)}
+                >
+                  View AI Recommendations
+                  <ArrowUpRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: AI Recommendations */}
+          {launchPhotoEditorDetailsStep === 3 && (
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-2xl font-bold text-black mb-4">AI-Powered Photo Enhancement Recommendations</h3>
+                <p className="text-gray-600 text-lg leading-relaxed max-w-4xl mx-auto">
+                  Intelligent photo enhancement recommendations and actionable insights powered by advanced AI analysis to optimize 
+                  your fashion photography effectiveness, enhance visual quality, and maximize editorial impact with 
+                  personalized editing suggestions and professional guidance for seamless photo transformation.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <Camera className="h-6 w-6 text-blue-600" />
+                      Smart Photo Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Intelligent photo optimization recommendations based on comprehensive color analysis, 
+                      lighting assessment, and professional photography quality standards.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-blue-100 text-blue-700 text-xs">Color</Badge>
+                          <span className="text-black font-semibold text-sm">Color Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Optimize 8 color channels to improve vibrancy score from 7.4 to 9.2.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-blue-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-blue-300 text-blue-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-pink-50 border border-pink-200 rounded-lg p-3">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Badge className="bg-pink-100 text-pink-700 text-xs">Quality</Badge>
+                          <span className="text-black font-semibold text-sm">Professional Enhancement</span>
+                        </div>
+                        <p className="text-gray-600 text-sm">
+                          Apply 12 professional filters to enhance photo quality and editorial appeal.
+                        </p>
+                        <div className="flex gap-2 mt-2">
+                          <Button size="sm" className="bg-pink-600 text-white text-xs">Apply All</Button>
+                          <Button size="sm" variant="outline" className="border-pink-300 text-pink-700 text-xs">Review</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-gray-300">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center gap-2">
+                      <TrendingUp className="h-6 w-6 text-green-600" />
+                      Photo Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-600">
+                      Advanced photo performance optimization recommendations to enhance visual effectiveness, 
+                      viewer engagement, and overall editorial photo quality metrics.
+                    </p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Visual Impact Score</h5>
+                          <p className="text-gray-600 text-xs">Target: 90%+ impact score</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">82.7%</div>
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Improvable</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <div>
+                          <h5 className="text-black font-semibold text-sm">Color Accuracy</h5>
+                          <p className="text-gray-600 text-xs">Optimize for fashion</p>
+                        </div>
+                        <div className="text-right">
+                          <div className="text-black font-bold text-sm">9.4/10</div>
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-green-600 text-white">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Apply All Photo Optimizations
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="bg-black text-white rounded-lg p-6">
+                <h4 className="font-bold text-white mb-3 flex items-center">
+                  <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                  Ready to Transform Your Fashion Photography with AI Enhancement?
+                </h4>
+                <p className="text-gray-300 mb-4">
+                  Access advanced AI photo editing capabilities with 99.1% enhancement accuracy and professional-grade features.
+                </p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center space-x-4">
+                    <Badge className="bg-blue-600 text-white">89K+ Photos Edited</Badge>
+                    <Badge className="bg-pink-600 text-white">99.1% Accuracy</Badge>
+                  </div>
+                  <Button className="bg-white text-black hover:bg-gray-100">
+                    <Camera className="w-4 h-4 mr-2" />
+                    Start Photo Enhancement
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setLaunchPhotoEditorDetailsStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowLaunchPhotoEditorDetails(false)}
                 >
                   <CheckCircle className="w-4 h-4 mr-2" />
                   Complete
