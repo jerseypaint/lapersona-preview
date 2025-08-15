@@ -202,6 +202,7 @@ export default function TalentHub() {
   const [addProjectStep, setAddProjectStep] = useState(1);
   const [uploadProjectStep, setUploadProjectStep] = useState(1);
   const [createTutorialStep, setCreateTutorialStep] = useState(1);
+  const [editTutorialStep, setEditTutorialStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -342,6 +343,8 @@ export default function TalentHub() {
   });
 
   const [selectedTutorialForDetails, setSelectedTutorialForDetails] = useState<any>(null);
+  const [isEditTutorialModalOpen, setIsEditTutorialModalOpen] = useState(false);
+  const [selectedTutorialForEdit, setSelectedTutorialForEdit] = useState<any>(null);
 
   const [conversations] = useState<Conversation[]>([
     {
@@ -1515,7 +1518,15 @@ export default function TalentHub() {
                               <Info className="h-3 w-3 mr-1" />
                               Details
                             </Button>
-                            <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="border-gray-300 hover:border-black text-xs"
+                              onClick={() => {
+                                setSelectedTutorialForEdit(tutorial);
+                                setIsEditTutorialModalOpen(true);
+                              }}
+                            >
                               <Edit className="h-3 w-3 mr-1" />
                               Edit
                             </Button>
@@ -7268,7 +7279,14 @@ export default function TalentHub() {
                 </Button>
 
                 <div className="flex gap-3">
-                  <Button variant="outline" className="border-gray-300 hover:border-black">
+                  <Button 
+                    variant="outline" 
+                    className="border-gray-300 hover:border-black"
+                    onClick={() => {
+                      setSelectedTutorialForEdit(selectedTutorialForDetails);
+                      setIsEditTutorialModalOpen(true);
+                    }}
+                  >
                     <Edit className="h-4 w-4 mr-2" />
                     Edit Tutorial
                   </Button>
@@ -7279,6 +7297,821 @@ export default function TalentHub() {
                   <Button className="bg-black text-white hover:bg-gray-800">
                     <Share className="h-4 w-4 mr-2" />
                     Share Tutorial
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Edit Tutorial Modal */}
+      <Dialog open={isEditTutorialModalOpen} onOpenChange={setIsEditTutorialModalOpen}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Edit className="h-6 w-6" />
+              Edit Tutorial: {selectedTutorialForEdit?.title}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTutorialForEdit && (
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    editTutorialStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${editTutorialStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Content Updates
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${editTutorialStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    editTutorialStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${editTutorialStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Media & Resources
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${editTutorialStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    editTutorialStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${editTutorialStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Settings & SEO
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${editTutorialStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    editTutorialStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${editTutorialStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Preview & Publish
+                  </span>
+                </div>
+              </div>
+
+              {/* Current Tutorial Info Banner */}
+              <div className="bg-gray-50 rounded-lg p-4 border-l-4 border-black">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black">Currently Editing</h4>
+                    <p className="text-sm text-gray-600">Published tutorial with {selectedTutorialForEdit.views?.toLocaleString() || 0} views</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className={`${
+                      selectedTutorialForEdit.status === 'published' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                    }`}>
+                      {selectedTutorialForEdit.status}
+                    </Badge>
+                    <Badge variant="outline" className="border-gray-300 text-gray-600">Photography</Badge>
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 1: Content Updates */}
+              {editTutorialStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Content Updates & Improvements</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Tutorial Title</label>
+                        <Input
+                          defaultValue={selectedTutorialForEdit.title}
+                          className="border-gray-300"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Category</label>
+                        <Select defaultValue="photography">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="photography">Photography</SelectItem>
+                            <SelectItem value="fashion-design">Fashion Design</SelectItem>
+                            <SelectItem value="styling">Styling</SelectItem>
+                            <SelectItem value="graphic-design">Graphic Design</SelectItem>
+                            <SelectItem value="video-editing">Video Editing</SelectItem>
+                            <SelectItem value="business">Business & Marketing</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Difficulty Level</label>
+                        <Select defaultValue="beginner">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="beginner">Beginner</SelectItem>
+                            <SelectItem value="intermediate">Intermediate</SelectItem>
+                            <SelectItem value="advanced">Advanced</SelectItem>
+                            <SelectItem value="expert">Expert</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Updated Description</label>
+                        <Textarea
+                          defaultValue="Learn the fundamental techniques of fashion photography lighting to create stunning professional images. This comprehensive tutorial covers studio setup, equipment selection, and advanced lighting patterns."
+                          rows={4}
+                          className="border-gray-300"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Duration</label>
+                        <Select defaultValue="25">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="15">15 minutes</SelectItem>
+                            <SelectItem value="25">25 minutes</SelectItem>
+                            <SelectItem value="30">30 minutes</SelectItem>
+                            <SelectItem value="45">45 minutes</SelectItem>
+                            <SelectItem value="60">1 hour</SelectItem>
+                            <SelectItem value="90">1.5 hours</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tutorial Outline Editor */}
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Tutorial Outline</label>
+                    <div className="space-y-4">
+                      {[
+                        { step: 1, title: "Introduction to Fashion Photography Lighting", description: "Overview of key concepts and equipment needed", duration: 3 },
+                        { step: 2, title: "Studio Setup and Equipment", description: "Setting up your studio space and choosing the right equipment", duration: 5 },
+                        { step: 3, title: "Basic Lighting Patterns", description: "Understanding and implementing fundamental lighting patterns", duration: 8 },
+                        { step: 4, title: "Advanced Techniques", description: "Professional tips for dramatic and creative lighting effects", duration: 6 },
+                        { step: 5, title: "Practical Demonstration", description: "Step-by-step walkthrough of a complete photo shoot", duration: 3 }
+                      ].map((step, index) => (
+                        <div key={index} className="border border-gray-200 rounded-lg p-4">
+                          <div className="flex items-center gap-3 mb-3">
+                            <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-medium">
+                              {step.step}
+                            </div>
+                            <Input
+                              defaultValue={step.title}
+                              className="flex-1 border-gray-300"
+                            />
+                            <Select defaultValue={step.duration.toString()}>
+                              <SelectTrigger className="w-24 border-gray-300">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="1">1min</SelectItem>
+                                <SelectItem value="3">3min</SelectItem>
+                                <SelectItem value="5">5min</SelectItem>
+                                <SelectItem value="8">8min</SelectItem>
+                                <SelectItem value="10">10min</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <Button 
+                              size="sm" 
+                              variant="ghost" 
+                              className="h-8 w-8 p-0 text-gray-500 hover:text-red-600"
+                            >
+                              ×
+                            </Button>
+                          </div>
+                          <Textarea
+                            defaultValue={step.description}
+                            className="border-gray-300"
+                            rows={2}
+                          />
+                        </div>
+                      ))}
+                      
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-gray-300 hover:border-black"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add New Step
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Learning Objectives Update */}
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Learning Objectives</label>
+                    <div className="space-y-2">
+                      {[
+                        "Master the fundamentals of fashion photography lighting",
+                        "Understand different lighting patterns and their applications",
+                        "Learn studio setup and equipment selection",
+                        "Apply advanced lighting techniques for creative effects"
+                      ].map((objective, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <Target className="h-4 w-4 text-gray-400" />
+                          <Input
+                            defaultValue={objective}
+                            className="flex-1 border-none bg-transparent text-sm"
+                          />
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="border-gray-300 hover:border-black"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Objective
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Media & Resources */}
+              {editTutorialStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Media & Resources Management</h3>
+                  
+                  {/* Current Media Files */}
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Current Video Files</label>
+                    <div className="space-y-3">
+                      {[
+                        { name: "intro-lighting-basics.mp4", size: "45.2 MB", duration: "3:24", status: "published" },
+                        { name: "studio-setup-demo.mp4", size: "78.9 MB", duration: "5:12", status: "published" },
+                        { name: "lighting-patterns-guide.mp4", size: "112.3 MB", duration: "8:45", status: "published" }
+                      ].map((file, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <Video className="h-5 w-5 text-gray-400" />
+                            <div>
+                              <div className="font-medium text-black text-sm">{file.name}</div>
+                              <div className="text-xs text-gray-600">{file.size} • {file.duration}</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-800 text-xs">{file.status}</Badge>
+                            <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Replace
+                            </Button>
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-red-600 h-6 w-6 p-0">
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Upload New Media */}
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Upload Additional Media</label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-black transition-colors">
+                      <Video className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <h4 className="text-lg font-medium text-black mb-2">Add New Video Content</h4>
+                      <p className="text-sm text-gray-600 mb-4">
+                        Upload additional video segments, updated content, or supplementary materials.
+                      </p>
+                      <Button variant="outline" className="border-gray-300 hover:border-black">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Choose Videos
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Thumbnail Management */}
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Current Thumbnail</label>
+                      <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center border border-gray-300">
+                        <div className="text-center">
+                          <Image className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                          <span className="text-sm text-gray-500">Current Thumbnail</span>
+                        </div>
+                      </div>
+                      <Button 
+                        variant="outline" 
+                        className="w-full mt-2 border-gray-300 hover:border-black"
+                      >
+                        <Edit className="h-4 w-4 mr-2" />
+                        Update Thumbnail
+                      </Button>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Thumbnail Analytics</label>
+                      <div className="space-y-3 p-4 bg-gray-50 rounded-lg">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Click-through Rate</span>
+                          <span className="font-medium text-black">12.4%</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Thumbnail Views</span>
+                          <span className="font-medium text-black">3,247</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Conversion Rate</span>
+                          <span className="font-medium text-black">89%</span>
+                        </div>
+                        <div className="text-xs text-gray-500 mt-2">
+                          💡 Tip: Thumbnails with faces get 30% more clicks
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Resources & Downloads */}
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Tutorial Resources</label>
+                    <div className="space-y-3">
+                      {[
+                        { name: "Lighting Setup Cheat Sheet", type: "pdf", downloads: 234 },
+                        { name: "Equipment Recommendations", type: "link", downloads: 156 },
+                        { name: "Color Temperature Guide", type: "pdf", downloads: 189 }
+                      ].map((resource, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <FileText className="h-5 w-5 text-gray-400" />
+                            <div>
+                              <div className="font-medium text-black text-sm">{resource.name}</div>
+                              <div className="text-xs text-gray-600">{resource.downloads} downloads</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">
+                              {resource.type}
+                            </Badge>
+                            <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Update
+                            </Button>
+                            <Button size="sm" variant="ghost" className="text-gray-500 hover:text-red-600 h-6 w-6 p-0">
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                      
+                      <Button 
+                        variant="outline" 
+                        className="w-full border-gray-300 hover:border-black"
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Resource
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Settings & SEO */}
+              {editTutorialStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Settings & SEO Optimization</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Publication Settings</h4>
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Visibility</label>
+                        <Select defaultValue="public">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="public">Public</SelectItem>
+                            <SelectItem value="unlisted">Unlisted</SelectItem>
+                            <SelectItem value="private">Private</SelectItem>
+                            <SelectItem value="members-only">Members Only</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Pricing Update</label>
+                        <Select defaultValue="free">
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="free">Keep Free</SelectItem>
+                            <SelectItem value="paid">Convert to Paid</SelectItem>
+                            <SelectItem value="subscription">Subscription Only</SelectItem>
+                            <SelectItem value="premium">Premium Content</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Allow Comments</span>
+                          <input
+                            type="checkbox"
+                            defaultChecked={true}
+                            className="rounded border-gray-300"
+                          />
+                        </div>
+                        
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Allow Ratings</span>
+                          <input
+                            type="checkbox"
+                            defaultChecked={true}
+                            className="rounded border-gray-300"
+                          />
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-700">Enable Downloads</span>
+                          <input
+                            type="checkbox"
+                            defaultChecked={true}
+                            className="rounded border-gray-300"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">SEO & Discovery</h4>
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">SEO Title</label>
+                        <Input
+                          defaultValue="Fashion Photography Lighting Basics - Professional Tutorial"
+                          className="border-gray-300"
+                        />
+                        <div className="text-xs text-gray-500 mt-1">
+                          60 characters recommended for search engines
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Meta Description</label>
+                        <Textarea
+                          defaultValue="Learn professional fashion photography lighting techniques. Master studio setup, equipment selection, and advanced lighting patterns in this comprehensive 25-minute tutorial."
+                          rows={3}
+                          className="border-gray-300"
+                        />
+                        <div className="text-xs text-gray-500 mt-1">
+                          155 characters recommended for search results
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Tags for Discovery</label>
+                        <div className="space-y-3">
+                          <Input
+                            placeholder="Add tags (press Enter to add)"
+                            className="border-gray-300"
+                          />
+                          <div className="flex flex-wrap gap-2">
+                            {["photography", "lighting", "fashion", "studio", "professional", "tutorial"].map((tag, index) => (
+                              <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                                {tag}
+                                <Button 
+                                  size="sm" 
+                                  variant="ghost" 
+                                  className="h-4 w-4 p-0 ml-1"
+                                >
+                                  ×
+                                </Button>
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Analytics Insights */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Performance Insights</h4>
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-black">12.4%</div>
+                        <div className="text-xs text-gray-600">Completion Rate</div>
+                        <div className="text-xs text-green-600 mt-1">+2.1% this month</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-black">4.7⭐</div>
+                        <div className="text-xs text-gray-600">Average Rating</div>
+                        <div className="text-xs text-green-600 mt-1">+0.2 this month</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-black">89%</div>
+                        <div className="text-xs text-gray-600">Engagement</div>
+                        <div className="text-xs text-green-600 mt-1">+5% this month</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Advanced Settings */}
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Advanced Settings</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Scheduled Update</label>
+                        <Input
+                          type="datetime-local"
+                          className="border-gray-300"
+                        />
+                        <div className="text-xs text-gray-500 mt-1">
+                          Schedule when updates go live (leave empty for immediate)
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">Version Notes</label>
+                        <Textarea
+                          placeholder="Describe what's changed in this update..."
+                          rows={3}
+                          className="border-gray-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Preview & Publish */}
+              {editTutorialStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Preview Changes & Publish Updates</h3>
+                  
+                  {/* Changes Summary */}
+                  <div className="bg-gray-50 rounded-lg p-6">
+                    <h4 className="font-semibold text-black mb-4">Summary of Changes</h4>
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-gray-700">Updated tutorial title and description</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-gray-700">Modified 2 tutorial steps</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-gray-700">Added 1 new learning objective</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-gray-700">Updated SEO metadata</span>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2">
+                          <Upload className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm text-gray-700">1 new video file added</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <FileText className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm text-gray-700">Updated 2 resource links</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Settings className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm text-gray-700">Modified visibility settings</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Tag className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm text-gray-700">Added 3 new tags</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Preview */}
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h4 className="font-semibold text-black mb-3">Tutorial Preview</h4>
+                      <div className="border border-gray-200 rounded-lg p-4">
+                        <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center mb-3">
+                          <div className="text-center">
+                            <Video className="h-8 w-8 text-gray-400 mx-auto mb-2" />
+                            <span className="text-sm text-gray-500">Updated Preview</span>
+                          </div>
+                        </div>
+                        <h5 className="font-medium text-black mb-1">{selectedTutorialForEdit.title}</h5>
+                        <div className="flex items-center gap-2 text-xs text-gray-600 mb-2">
+                          <Clock className="h-3 w-3" />
+                          <span>25 minutes</span>
+                          <Star className="h-3 w-3 text-yellow-500" />
+                          <span>4.7 (89 reviews)</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {["photography", "lighting", "fashion"].map((tag, index) => (
+                            <Badge key={index} variant="outline" className="text-xs border-gray-300 text-gray-600">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <h4 className="font-semibold text-black mb-3">Impact Analysis</h4>
+                      <div className="space-y-4">
+                        <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-green-600" />
+                            <span className="font-medium text-green-800">Positive Impact Expected</span>
+                          </div>
+                          <div className="text-sm text-green-700 space-y-1">
+                            <div>• Improved SEO should increase discoverability by ~15%</div>
+                            <div>• Enhanced content may boost completion rate</div>
+                            <div>• Updated resources provide better student value</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Info className="h-4 w-4 text-blue-600" />
+                            <span className="font-medium text-blue-800">Publishing Options</span>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex items-center space-x-2">
+                              <input
+                                type="radio"
+                                id="immediate"
+                                name="publish"
+                                value="immediate"
+                                defaultChecked
+                                className="border-gray-300"
+                              />
+                              <label htmlFor="immediate" className="text-sm text-blue-700">
+                                Publish immediately
+                              </label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input
+                                type="radio"
+                                id="scheduled"
+                                name="publish"
+                                value="scheduled"
+                                className="border-gray-300"
+                              />
+                              <label htmlFor="scheduled" className="text-sm text-blue-700">
+                                Schedule for later
+                              </label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <input
+                                type="radio"
+                                id="draft"
+                                name="publish"
+                                value="draft"
+                                className="border-gray-300"
+                              />
+                              <label htmlFor="draft" className="text-sm text-blue-700">
+                                Save as draft
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Notification Settings */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Update Notifications</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Notify existing students</span>
+                        <input
+                          type="checkbox"
+                          defaultChecked={true}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Send email to subscribers</span>
+                        <input
+                          type="checkbox"
+                          defaultChecked={false}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-700">Post update on social media</span>
+                        <input
+                          type="checkbox"
+                          defaultChecked={false}
+                          className="rounded border-gray-300"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Version Control */}
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Version History</h4>
+                    <div className="space-y-2">
+                      {[
+                        { version: "v2.1", date: "Today", status: "current-edit", changes: "Content updates, new resources" },
+                        { version: "v2.0", date: "2 weeks ago", status: "published", changes: "Major content revision, added advanced techniques" },
+                        { version: "v1.3", date: "1 month ago", status: "archived", changes: "Fixed audio issues, updated intro" },
+                        { version: "v1.2", date: "2 months ago", status: "archived", changes: "Added downloadable resources" }
+                      ].map((version, index) => (
+                        <div key={index} className="flex items-center justify-between p-2 bg-white rounded border border-gray-200">
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className={`text-xs ${
+                              version.status === 'current-edit' ? 'border-blue-500 text-blue-700' :
+                              version.status === 'published' ? 'border-green-500 text-green-700' :
+                              'border-gray-300 text-gray-600'
+                            }`}>
+                              {version.version}
+                            </Badge>
+                            <div>
+                              <div className="text-sm font-medium text-black">{version.changes}</div>
+                              <div className="text-xs text-gray-600">{version.date}</div>
+                            </div>
+                          </div>
+                          <Button size="sm" variant="ghost" className="text-xs text-gray-500">
+                            <History className="h-3 w-3 mr-1" />
+                            Revert
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {editTutorialStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setEditTutorialStep(editTutorialStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {editTutorialStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Ready to publish updates</div>
+                      <div className="text-xl font-bold text-black">{selectedTutorialForEdit.title}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (editTutorialStep < 4) {
+                        setEditTutorialStep(editTutorialStep + 1);
+                      } else {
+                        // Publish the updates
+                        toast({
+                          title: "Tutorial Updated!",
+                          description: `${selectedTutorialForEdit.title} has been successfully updated and published.`,
+                        });
+                        setIsEditTutorialModalOpen(false);
+                        setEditTutorialStep(1);
+                      }
+                    }}
+                  >
+                    {editTutorialStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Publish Updates
+                      </>
+                    ) : (
+                      'Next'
+                    )}
                   </Button>
                 </div>
               </div>
