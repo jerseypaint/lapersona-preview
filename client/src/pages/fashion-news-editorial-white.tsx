@@ -56,7 +56,9 @@ import {
   Brain,
   Shield,
   Star,
-  Progress
+  Progress,
+  Network,
+  Workflow
 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 
@@ -108,6 +110,8 @@ export default function FashionNewsEditorial() {
   const [photoLibraryStep, setPhotoLibraryStep] = useState(1);
   const [showSeoOptimizerModal, setShowSeoOptimizerModal] = useState(false);
   const [seoOptimizerStep, setSeoOptimizerStep] = useState(1);
+  const [showAIWritingAssistantModal, setShowAIWritingAssistantModal] = useState(false);
+  const [aiWritingAssistantStep, setAiWritingAssistantStep] = useState(1);
   const { toast } = useToast();
 
   // Comprehensive AI Style Assistant Data
@@ -335,6 +339,82 @@ export default function FashionNewsEditorial() {
       optimizationSuccess: 89.4,
       rankingImprovement: 76.8,
       trafficIncrease: 82.3
+    }
+  });
+
+  // Comprehensive AI Writing Assistant Data
+  const [aiWritingAssistantData] = useState({
+    overview: {
+      totalArticles: 67432,
+      dailyGenerations: 4387,
+      activeUsers: 8926,
+      averageWordCount: 1247,
+      processingSpeed: "< 0.8s",
+      languagesSupported: 42,
+      writingStyles: 28,
+      contentAccuracy: "98.2%"
+    },
+    capabilities: {
+      contentGeneration: {
+        name: "Advanced Content Generation",
+        description: "State-of-the-art natural language generation specifically trained on fashion editorial content and industry standards",
+        features: [
+          "Fashion-specific vocabulary and terminology integration with 50K+ fashion terms",
+          "Multi-style writing adaptation from luxury editorial to conversational blog posts",
+          "Trend-aware content that incorporates current fashion movements and seasonal themes",
+          "SEO-optimized content structure with keyword integration and readability optimization"
+        ],
+        accuracy: "98.2%",
+        responseTime: "< 0.6s"
+      },
+      editorialAssistance: {
+        name: "Professional Editorial Support",
+        description: "Comprehensive editorial assistance including research, fact-checking, and style guidance for fashion writers",
+        features: [
+          "Real-time fashion research integration with runway shows and trend databases",
+          "Style guide compliance checking for major fashion publications",
+          "Citation assistance with fashion industry sources and expert quotes",
+          "Brand voice adaptation for consistent editorial standards across publications"
+        ],
+        accuracy: "97.6%",
+        responseTime: "< 0.5s"
+      },
+      creativeWriting: {
+        name: "Creative Writing Enhancement",
+        description: "Advanced creative writing tools for compelling fashion narratives, profiles, and storytelling content",
+        features: [
+          "Narrative structure optimization for fashion features and designer profiles",
+          "Sensory description enhancement for runway reviews and product descriptions",
+          "Character development assistance for fashion personality pieces",
+          "Creative headline and hook generation optimized for fashion content engagement"
+        ],
+        accuracy: "96.8%",
+        responseTime: "< 0.7s"
+      }
+    },
+    technicalInfrastructure: {
+      aiModels: "GPT-4 enhanced models fine-tuned on 200M+ fashion articles and editorial content",
+      dataProcessing: "Real-time integration with fashion databases, trend analytics, and industry publications",
+      contentTraining: "Continuous learning from top fashion publications including Vogue, Harper's Bazaar, and Elle",
+      cloudInfrastructure: "Scalable cloud computing with 99.9% uptime and global content delivery networks",
+      apiIntegration: "Direct integration with major fashion databases, trend forecasting, and editorial platforms",
+      securityProtocol: "Enterprise-grade content security with plagiarism detection and originality verification"
+    },
+    professionalFeatures: {
+      editorialWorkflows: "Streamlined editorial workflows with deadline management and collaborative editing features",
+      industryIntegration: "Direct integration with fashion PR systems, brand communications, and press release databases",
+      expertNetwork: "Access to fashion industry expert network for quotes, insights, and trend validation",
+      qualityAssurance: "Multi-layer quality assurance with fact-checking, style verification, and editorial review",
+      customization: "Fully customizable writing styles, brand voices, and editorial standards for specific publications",
+      analytics: "Comprehensive writing analytics with engagement predictions and performance optimization"
+    },
+    userMetrics: {
+      satisfactionRate: 97.4,
+      adoptionRate: 92.7,
+      retentionRate: 95.8,
+      contentQuality: 91.3,
+      timeEfficiency: 87.9,
+      editorialApproval: 89.6
     }
   });
 
@@ -867,14 +947,28 @@ export default function FashionNewsEditorial() {
                   <CardTitle className="text-base text-black">Editor Tools</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  <Button 
-                    size="sm" 
-                    className="w-full bg-black text-white text-sm"
-                    onClick={() => setShowAIWritingModal(true)}
-                  >
-                    <Zap className="h-4 w-4 mr-2" />
-                    AI Writing Assistant
-                  </Button>
+                  <div className="space-y-2">
+                    <Button 
+                      size="sm" 
+                      className="w-full bg-black text-white text-sm"
+                      onClick={() => setShowAIWritingModal(true)}
+                    >
+                      <Zap className="h-4 w-4 mr-2" />
+                      AI Writing Assistant
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setShowAIWritingAssistantModal(true);
+                        setAiWritingAssistantStep(1);
+                      }}
+                      className="w-full border-black text-black hover:bg-gray-100 text-xs"
+                    >
+                      <Eye className="h-3 w-3 mr-1" />
+                      View Details
+                    </Button>
+                  </div>
                   <Button 
                     size="sm" 
                     variant="outline" 
@@ -3044,6 +3138,493 @@ The transformation is already underway. Fashion's future will be defined not jus
               Save to Library
             </Button>
           </div>
+        </DialogContent>
+      </Dialog>
+    )}
+
+    {/* AI Writing Assistant Details Modal */}
+    {showAIWritingAssistantModal && (
+      <Dialog open={showAIWritingAssistantModal} onOpenChange={setShowAIWritingAssistantModal}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center text-black">
+              <Zap className="w-6 h-6 mr-3 text-black" />
+              AI Writing Assistant Technology Details
+              <Badge className="ml-3 bg-black text-white">{aiWritingAssistantStep} of 4</Badge>
+            </DialogTitle>
+          </DialogHeader>
+
+          {/* Step Progress Indicator */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center space-x-4">
+              {[1, 2, 3, 4].map((step) => (
+                <div key={step} className="flex items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                    aiWritingAssistantStep >= step ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    {aiWritingAssistantStep > step ? <CheckCircle className="w-5 h-5" /> : step}
+                  </div>
+                  {step < 4 && <div className={`w-12 h-1 ${aiWritingAssistantStep > step ? 'bg-black' : 'bg-gray-200'}`} />}
+                </div>
+              ))}
+            </div>
+            <div className="text-sm text-gray-600">
+              Step {aiWritingAssistantStep}: {
+                aiWritingAssistantStep === 1 ? 'System Overview' :
+                aiWritingAssistantStep === 2 ? 'AI Capabilities' :
+                aiWritingAssistantStep === 3 ? 'Technical Infrastructure' : 'Professional Features'
+              }
+            </div>
+          </div>
+
+          {/* Step 1: System Overview */}
+          {aiWritingAssistantStep === 1 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Zap className="w-5 h-5 mr-2" />
+                  AI Writing Platform
+                </h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Total Articles Generated</span>
+                        <div className="flex items-center">
+                          <FileText className="w-4 h-4 mr-1 text-green-500" />
+                          <span className="font-bold text-green-600">{aiWritingAssistantData.overview.totalArticles.toLocaleString()}</span>
+                        </div>
+                      </div>
+                      <div className="text-xs text-gray-500">Articles created with AI assistance</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Daily Generations</span>
+                        <span className="font-bold text-blue-600">{aiWritingAssistantData.overview.dailyGenerations.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Content pieces generated today</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Content Accuracy</span>
+                        <span className="font-bold text-purple-600">{aiWritingAssistantData.overview.contentAccuracy}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">AI content accuracy rate</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Processing Speed</span>
+                        <span className="font-bold text-green-600">{aiWritingAssistantData.overview.processingSpeed}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Average content generation time</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Active Users</span>
+                        <span className="font-bold text-orange-600">{aiWritingAssistantData.overview.activeUsers.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Fashion writers using AI</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Average Word Count</span>
+                        <span className="font-bold text-red-600">{aiWritingAssistantData.overview.averageWordCount.toLocaleString()}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Words per generated article</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Languages Supported</span>
+                        <span className="font-bold text-indigo-600">{aiWritingAssistantData.overview.languagesSupported}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Supported content languages</div>
+                    </div>
+                    
+                    <div className="bg-white rounded-lg p-4 border">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium text-gray-600">Writing Styles</span>
+                        <span className="font-bold text-teal-600">{aiWritingAssistantData.overview.writingStyles}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">Available writing styles</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-4 border border-blue-200">
+                  <h4 className="font-bold text-black mb-3 flex items-center">
+                    <Brain className="w-4 h-4 mr-2 text-purple-500" />
+                    AI-Powered Fashion Writing Intelligence
+                  </h4>
+                  <p className="text-gray-700 mb-4">
+                    Our AI Writing Assistant leverages advanced natural language generation models specifically trained on fashion editorial content to deliver industry-leading writing assistance and content creation capabilities.
+                  </p>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-green-600 mb-1">67.4K+</div>
+                      <div className="text-xs text-gray-600">Articles Generated</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-purple-600 mb-1">98.2%</div>
+                      <div className="text-xs text-gray-600">Content Accuracy</div>
+                    </div>
+                    <div className="bg-white rounded-lg p-3 border text-center">
+                      <div className="text-2xl font-bold text-red-600 mb-1">1,247</div>
+                      <div className="text-xs text-gray-600">Avg Words Per Article</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setShowAIWritingAssistantModal(false)}>
+                  Close
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiWritingAssistantStep(2)}
+                >
+                  Next: AI Capabilities
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: AI Capabilities */}
+          {aiWritingAssistantStep === 2 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Brain className="w-5 h-5 mr-2" />
+                  Advanced Writing Capabilities
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  {/* Content Generation */}
+                  <div className="bg-gradient-to-r from-green-50 to-teal-50 rounded-lg p-4 border border-green-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <FileText className="w-4 h-4 mr-2 text-green-500" />
+                      {aiWritingAssistantData.capabilities.contentGeneration.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiWritingAssistantData.capabilities.contentGeneration.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Generation Accuracy</div>
+                        <div className="font-bold text-green-600">{aiWritingAssistantData.capabilities.contentGeneration.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Response Time</div>
+                        <div className="font-bold text-green-600">{aiWritingAssistantData.capabilities.contentGeneration.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiWritingAssistantData.capabilities.contentGeneration.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Editorial Assistance */}
+                  <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <PenTool className="w-4 h-4 mr-2 text-blue-500" />
+                      {aiWritingAssistantData.capabilities.editorialAssistance.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiWritingAssistantData.capabilities.editorialAssistance.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Editorial Accuracy</div>
+                        <div className="font-bold text-blue-600">{aiWritingAssistantData.capabilities.editorialAssistance.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Research Time</div>
+                        <div className="font-bold text-green-600">{aiWritingAssistantData.capabilities.editorialAssistance.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiWritingAssistantData.capabilities.editorialAssistance.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Creative Writing */}
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Lightbulb className="w-4 h-4 mr-2 text-purple-500" />
+                      {aiWritingAssistantData.capabilities.creativeWriting.name}
+                    </h4>
+                    <p className="text-gray-700 mb-4">{aiWritingAssistantData.capabilities.creativeWriting.description}</p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Creative Accuracy</div>
+                        <div className="font-bold text-purple-600">{aiWritingAssistantData.capabilities.creativeWriting.accuracy}</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-xs text-gray-500 mb-1">Creation Time</div>
+                        <div className="font-bold text-green-600">{aiWritingAssistantData.capabilities.creativeWriting.responseTime}</div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      {aiWritingAssistantData.capabilities.creativeWriting.features.map((feature, index) => (
+                        <div key={index} className="flex items-start space-x-2">
+                          <CheckCircle className="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0" />
+                          <span className="text-sm text-gray-700">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiWritingAssistantStep(1)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiWritingAssistantStep(3)}
+                >
+                  Next: Technical Infrastructure
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Technical Infrastructure */}
+          {aiWritingAssistantStep === 3 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Settings className="w-5 h-5 mr-2" />
+                  Writing Infrastructure & Performance
+                </h3>
+                
+                <div className="grid grid-cols-1 gap-6">
+                  <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-4 border border-gray-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <Bot className="w-4 h-4 mr-2 text-blue-500" />
+                      Advanced Writing Technology Stack
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.aiModels}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.dataProcessing}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.contentTraining}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.cloudInfrastructure}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.apiIntegration}</span>
+                      </div>
+                      <div className="flex items-start space-x-2">
+                        <Shield className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{aiWritingAssistantData.technicalInfrastructure.securityProtocol}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4 border border-purple-200">
+                    <h4 className="font-bold text-black mb-3 flex items-center">
+                      <BarChart3 className="w-4 h-4 mr-2 text-purple-500" />
+                      Performance Metrics
+                    </h4>
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-purple-600 mb-1">{aiWritingAssistantData.userMetrics.satisfactionRate}%</div>
+                        <div className="text-xs text-gray-600">User Satisfaction</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-blue-600 mb-1">{aiWritingAssistantData.userMetrics.adoptionRate}%</div>
+                        <div className="text-xs text-gray-600">Adoption Rate</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-green-600 mb-1">{aiWritingAssistantData.userMetrics.retentionRate}%</div>
+                        <div className="text-xs text-gray-600">User Retention</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-orange-600 mb-1">{aiWritingAssistantData.userMetrics.contentQuality}%</div>
+                        <div className="text-xs text-gray-600">Content Quality</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-red-600 mb-1">{aiWritingAssistantData.userMetrics.timeEfficiency}%</div>
+                        <div className="text-xs text-gray-600">Time Efficiency</div>
+                      </div>
+                      <div className="bg-white rounded-lg p-3 border text-center">
+                        <div className="text-lg font-bold text-indigo-600 mb-1">{aiWritingAssistantData.userMetrics.editorialApproval}%</div>
+                        <div className="text-xs text-gray-600">Editorial Approval</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiWritingAssistantStep(2)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setAiWritingAssistantStep(4)}
+                >
+                  Next: Professional Features
+                  <ChevronRight className="w-4 h-4 ml-2" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Step 4: Professional Features */}
+          {aiWritingAssistantStep === 4 && (
+            <div className="space-y-6">
+              <div className="bg-gray-50 rounded-lg p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center text-black">
+                  <Crown className="w-5 h-5 mr-2" />
+                  Professional Writing Solutions
+                </h3>
+                
+                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-4 border border-yellow-200 mb-6">
+                  <h4 className="font-bold text-black mb-4 flex items-center">
+                    <Star className="w-4 h-4 mr-2 text-yellow-500" />
+                    Enterprise Fashion Writing Management
+                  </h4>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Workflow className="w-4 h-4 mr-2 text-blue-500" />
+                          Editorial Workflows
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.editorialWorkflows}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Network className="w-4 h-4 mr-2 text-purple-500" />
+                          Industry Integration
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.industryIntegration}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Users className="w-4 h-4 mr-2 text-green-500" />
+                          Expert Network
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.expertNetwork}</p>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Shield className="w-4 h-4 mr-2 text-orange-500" />
+                          Quality Assurance
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.qualityAssurance}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <Settings className="w-4 h-4 mr-2 text-red-500" />
+                          Customization
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.customization}</p>
+                      </div>
+                      
+                      <div className="bg-white rounded-lg p-4 border">
+                        <h5 className="font-semibold text-black mb-2 flex items-center">
+                          <BarChart3 className="w-4 h-4 mr-2 text-indigo-500" />
+                          Analytics
+                        </h5>
+                        <p className="text-sm text-gray-700">{aiWritingAssistantData.professionalFeatures.analytics}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-black text-white rounded-lg p-6">
+                  <h4 className="font-bold text-white mb-3 flex items-center">
+                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    Ready to Transform Your Fashion Writing?
+                  </h4>
+                  <p className="text-gray-300 mb-4">
+                    Access advanced AI writing assistance with 98.2% accuracy and professional-grade content generation. 
+                    Transform your fashion editorial workflow with intelligent writing support.
+                  </p>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <Badge className="bg-purple-600 text-white">
+                        67.4K+ Articles
+                      </Badge>
+                      <Badge className="bg-blue-600 text-white">
+                        98.2% Accuracy
+                      </Badge>
+                      <Badge className="bg-green-600 text-white">
+                        1,247 Avg Words
+                      </Badge>
+                    </div>
+                    <Button 
+                      className="bg-white text-black hover:bg-gray-100"
+                    >
+                      <Zap className="w-4 h-4 mr-2" />
+                      Launch AI Writer
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex justify-between">
+                <Button variant="outline" onClick={() => setAiWritingAssistantStep(3)}>
+                  <ArrowUpRight className="w-4 h-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => setShowAIWritingAssistantModal(false)}
+                >
+                  <CheckCircle className="w-4 h-4 mr-2" />
+                  Complete
+                </Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     )}
