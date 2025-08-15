@@ -12,7 +12,7 @@ import {
   Search, Filter, Star, Users, TrendingUp, Award, Trophy, Calendar,
   MapPin, Clock, Eye, Heart, MessageCircle, Share2, Bookmark,
   Play, Camera, Video, Palette, Wand2, Crown, Target, Globe,
-  User, Settings, Bell, Plus, Grid, List, ChevronRight,
+  User, Settings, Bell, Plus, Grid, List, ChevronRight, ChevronDown,
   ArrowUp, ArrowDown, Zap, Gift, Building, Briefcase,
   GraduationCap, Handshake, Radio, CheckCircle, ExternalLink,
   Download, Upload, Send, Code, Layers, Scissors, Shirt,
@@ -185,6 +185,7 @@ export default function TalentHub() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
   const [isTalentDetailsModalOpen, setIsTalentDetailsModalOpen] = useState(false);
+  const [isAddProjectModalOpen, setIsAddProjectModalOpen] = useState(false);
   const [selectedChallengeForDetails, setSelectedChallengeForDetails] = useState<Challenge | null>(null);
   const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
   const [selectedTalentForProfile, setSelectedTalentForProfile] = useState<TalentProfile | null>(null);
@@ -195,6 +196,7 @@ export default function TalentHub() {
   const [joinChallengeStep, setJoinChallengeStep] = useState(1);
   const [bookingStep, setBookingStep] = useState(1);
   const [quoteStep, setQuoteStep] = useState(1);
+  const [addProjectStep, setAddProjectStep] = useState(1);
 
   // Form states
   const [challengeForm, setChallengeForm] = useState({
@@ -247,6 +249,24 @@ export default function TalentHub() {
     additionalRequirements: '',
     urgency: 'standard' as 'standard' | 'rush' | 'urgent',
     preferredContactMethod: 'email' as 'email' | 'phone' | 'message'
+  });
+
+  const [projectForm, setProjectForm] = useState({
+    title: '',
+    description: '',
+    category: 'photography',
+    status: 'planned',
+    startDate: '',
+    endDate: '',
+    budget: 0,
+    client: '',
+    clientEmail: '',
+    tags: [] as string[],
+    deliverables: [] as string[],
+    collaborators: [] as string[],
+    priority: 'medium',
+    visibility: 'public',
+    notes: ''
   });
 
   const [conversations] = useState<Conversation[]>([
@@ -961,12 +981,308 @@ export default function TalentHub() {
               </TabsContent>
 
               <TabsContent value="portfolio" className="space-y-6 mt-8">
-                <div className="text-center py-12">
-                  <Briefcase className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-xl font-semibold text-black mb-2">Portfolio Manager</h3>
-                  <p className="text-gray-600 max-w-md mx-auto">
-                    Showcase your work with our advanced portfolio management tools.
-                  </p>
+                {/* Portfolio Header */}
+                <div className="bg-gray-50 rounded-lg p-6">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="text-2xl font-bold text-black mb-2">Portfolio Manager</h2>
+                      <p className="text-gray-600">Showcase your work and manage your professional portfolio</p>
+                    </div>
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => setIsAddProjectModalOpen(true)}
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Project
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Portfolio Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-black mb-1">12</div>
+                    <div className="text-sm text-gray-600">Total Projects</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-green-600 mb-1">8</div>
+                    <div className="text-sm text-gray-600">Completed</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-blue-600 mb-1">3</div>
+                    <div className="text-sm text-gray-600">In Progress</div>
+                  </div>
+                  <div className="bg-white border border-gray-200 rounded-lg p-4 text-center">
+                    <div className="text-2xl font-bold text-purple-600 mb-1">4.8</div>
+                    <div className="text-sm text-gray-600">Avg Rating</div>
+                  </div>
+                </div>
+
+                {/* Project Filters */}
+                <div className="bg-white border border-gray-200 rounded-lg p-4">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex items-center gap-2">
+                      <Filter className="h-4 w-4 text-gray-500" />
+                      <span className="text-sm font-medium text-black">Filters:</span>
+                    </div>
+                    <Select defaultValue="all">
+                      <SelectTrigger className="w-32 bg-white border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">All Projects</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
+                        <SelectItem value="progress">In Progress</SelectItem>
+                        <SelectItem value="planned">Planned</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <Select defaultValue="recent">
+                      <SelectTrigger className="w-32 bg-white border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="recent">Most Recent</SelectItem>
+                        <SelectItem value="oldest">Oldest First</SelectItem>
+                        <SelectItem value="rating">Highest Rated</SelectItem>
+                        <SelectItem value="name">Name A-Z</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <div className="flex items-center gap-2 ml-auto">
+                      <Button variant="outline" size="sm" className="border-gray-300">
+                        <Grid className="h-4 w-4" />
+                      </Button>
+                      <Button variant="outline" size="sm" className="border-gray-300">
+                        <List className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Projects Grid */}
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {/* Project Card 1 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Camera className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Luxury Brand Campaign</h3>
+                        <Badge className="bg-green-100 text-green-800 text-xs">Completed</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        High-end fashion photography for luxury brand's spring collection
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Dec 2024</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                          <span>5.0</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Photography</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Luxury</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Eye className="h-3 w-3 mr-1" />
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Project Card 2 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Palette className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Sustainable Fashion Design</h3>
+                        <Badge className="bg-blue-100 text-blue-800 text-xs">In Progress</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Eco-friendly clothing line design with recycled materials
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Jan 2025</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          <span>75% Complete</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Design</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Sustainable</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Edit className="h-3 w-3 mr-1" />
+                          Edit
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Project Card 3 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Users className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Emerging Designer Mentorship</h3>
+                        <Badge className="bg-green-100 text-green-800 text-xs">Completed</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        3-month mentorship program for new fashion designers
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Nov 2024</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                          <span>4.9</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Mentorship</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Education</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Eye className="h-3 w-3 mr-1" />
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Project Card 4 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Video className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Fashion Week Coverage</h3>
+                        <Badge className="bg-yellow-100 text-yellow-800 text-xs">Planned</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Behind-the-scenes documentation of Paris Fashion Week 2025
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Mar 2025</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          <span>Not Started</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Video</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Events</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Edit className="h-3 w-3 mr-1" />
+                          Plan
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Project Card 5 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Smartphone className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Social Media Campaign</h3>
+                        <Badge className="bg-blue-100 text-blue-800 text-xs">In Progress</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Instagram and TikTok content creation for fashion brand
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Jan 2025</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="h-3 w-3" />
+                          <span>40% Complete</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Social Media</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Content</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Edit className="h-3 w-3 mr-1" />
+                          Edit
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Project Card 6 */}
+                  <div className="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                      <Briefcase className="h-8 w-8 text-gray-400" />
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-start justify-between mb-2">
+                        <h3 className="font-semibold text-black">Brand Identity Design</h3>
+                        <Badge className="bg-green-100 text-green-800 text-xs">Completed</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-3">
+                        Complete brand identity package for new fashion startup
+                      </p>
+                      <div className="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Calendar className="h-3 w-3" />
+                          <span>Oct 2024</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                          <span>4.8</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Branding</Badge>
+                          <Badge variant="outline" className="text-xs border-gray-300 text-gray-600">Design</Badge>
+                        </div>
+                        <Button size="sm" variant="outline" className="border-gray-300 hover:border-black text-xs">
+                          <Eye className="h-3 w-3 mr-1" />
+                          View
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Load More Button */}
+                <div className="text-center">
+                  <Button variant="outline" className="border-gray-300 hover:border-black">
+                    <ChevronDown className="h-4 w-4 mr-2" />
+                    Load More Projects
+                  </Button>
                 </div>
               </TabsContent>
 
@@ -3967,6 +4283,566 @@ export default function TalentHub() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Add Project Modal */}
+      <Dialog open={isAddProjectModalOpen} onOpenChange={setIsAddProjectModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Plus className="h-6 w-6" />
+              Add New Project
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  addProjectStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${addProjectStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Basic Info
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${addProjectStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  addProjectStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${addProjectStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Details
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${addProjectStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  addProjectStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${addProjectStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Settings
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${addProjectStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  addProjectStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${addProjectStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Review
+                </span>
+              </div>
+            </div>
+
+            {/* Step 1: Basic Information */}
+            {addProjectStep === 1 && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Project Basic Information</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Project Title *</label>
+                      <Input
+                        value={projectForm.title}
+                        onChange={(e) => setProjectForm({...projectForm, title: e.target.value})}
+                        placeholder="Enter project title"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Category *</label>
+                      <Select 
+                        value={projectForm.category} 
+                        onValueChange={(value) => setProjectForm({...projectForm, category: value})}
+                      >
+                        <SelectTrigger className="border-gray-300">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="photography">Photography</SelectItem>
+                          <SelectItem value="design">Design</SelectItem>
+                          <SelectItem value="styling">Styling</SelectItem>
+                          <SelectItem value="modeling">Modeling</SelectItem>
+                          <SelectItem value="video">Video Production</SelectItem>
+                          <SelectItem value="consulting">Consulting</SelectItem>
+                          <SelectItem value="marketing">Marketing</SelectItem>
+                          <SelectItem value="events">Events</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Project Description *</label>
+                  <Textarea
+                    value={projectForm.description}
+                    onChange={(e) => setProjectForm({...projectForm, description: e.target.value})}
+                    placeholder="Describe your project in detail..."
+                    rows={4}
+                    className="border-gray-300"
+                  />
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Status</label>
+                    <Select 
+                      value={projectForm.status} 
+                      onValueChange={(value) => setProjectForm({...projectForm, status: value})}
+                    >
+                      <SelectTrigger className="border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="planned">Planned</SelectItem>
+                        <SelectItem value="in-progress">In Progress</SelectItem>
+                        <SelectItem value="completed">Completed</SelectItem>
+                        <SelectItem value="on-hold">On Hold</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Priority</label>
+                    <Select 
+                      value={projectForm.priority} 
+                      onValueChange={(value) => setProjectForm({...projectForm, priority: value})}
+                    >
+                      <SelectTrigger className="border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="low">Low</SelectItem>
+                        <SelectItem value="medium">Medium</SelectItem>
+                        <SelectItem value="high">High</SelectItem>
+                        <SelectItem value="urgent">Urgent</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">Visibility</label>
+                    <Select 
+                      value={projectForm.visibility} 
+                      onValueChange={(value) => setProjectForm({...projectForm, visibility: value})}
+                    >
+                      <SelectTrigger className="border-gray-300">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="public">Public</SelectItem>
+                        <SelectItem value="private">Private</SelectItem>
+                        <SelectItem value="team">Team Only</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Project Details */}
+            {addProjectStep === 2 && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Project Timeline & Budget</h3>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Start Date</label>
+                      <Input
+                        type="date"
+                        value={projectForm.startDate}
+                        onChange={(e) => setProjectForm({...projectForm, startDate: e.target.value})}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">End Date</label>
+                      <Input
+                        type="date"
+                        value={projectForm.endDate}
+                        onChange={(e) => setProjectForm({...projectForm, endDate: e.target.value})}
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Budget ($)</label>
+                      <Input
+                        type="number"
+                        value={projectForm.budget}
+                        onChange={(e) => setProjectForm({...projectForm, budget: parseFloat(e.target.value) || 0})}
+                        placeholder="0.00"
+                        className="border-gray-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Client Information</h3>
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Client Name</label>
+                      <Input
+                        value={projectForm.client}
+                        onChange={(e) => setProjectForm({...projectForm, client: e.target.value})}
+                        placeholder="Client or company name"
+                        className="border-gray-300"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">Client Email</label>
+                      <Input
+                        type="email"
+                        value={projectForm.clientEmail}
+                        onChange={(e) => setProjectForm({...projectForm, clientEmail: e.target.value})}
+                        placeholder="client@example.com"
+                        className="border-gray-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Project Tags</h3>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add tags (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !projectForm.tags.includes(value)) {
+                            setProjectForm({
+                              ...projectForm, 
+                              tags: [...projectForm.tags, value]
+                            });
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="flex flex-wrap gap-2">
+                      {projectForm.tags.map((tag, index) => (
+                        <Badge key={index} variant="outline" className="border-gray-300 text-gray-700 px-2 py-1">
+                          {tag}
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-4 w-4 p-0 ml-1"
+                            onClick={() => {
+                              setProjectForm({
+                                ...projectForm,
+                                tags: projectForm.tags.filter((_, i) => i !== index)
+                              });
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Deliverables & Team */}
+            {addProjectStep === 3 && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Project Deliverables</h3>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add deliverable (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !projectForm.deliverables.includes(value)) {
+                            setProjectForm({
+                              ...projectForm, 
+                              deliverables: [...projectForm.deliverables, value]
+                            });
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="space-y-2">
+                      {projectForm.deliverables.map((deliverable, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <CheckCircle className="h-4 w-4 text-gray-400" />
+                          <span className="flex-1 text-sm text-black">{deliverable}</span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              setProjectForm({
+                                ...projectForm,
+                                deliverables: projectForm.deliverables.filter((_, i) => i !== index)
+                              });
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-semibold text-black mb-4">Team Collaborators</h3>
+                  <div className="space-y-3">
+                    <Input
+                      placeholder="Add collaborator email (press Enter to add)"
+                      className="border-gray-300"
+                      onKeyPress={(e) => {
+                        if (e.key === 'Enter') {
+                          const value = e.currentTarget.value.trim();
+                          if (value && !projectForm.collaborators.includes(value)) {
+                            setProjectForm({
+                              ...projectForm, 
+                              collaborators: [...projectForm.collaborators, value]
+                            });
+                            e.currentTarget.value = '';
+                          }
+                        }
+                      }}
+                    />
+                    <div className="space-y-2">
+                      {projectForm.collaborators.map((collaborator, index) => (
+                        <div key={index} className="flex items-center gap-2 p-2 bg-gray-50 rounded border border-gray-200">
+                          <User className="h-4 w-4 text-gray-400" />
+                          <span className="flex-1 text-sm text-black">{collaborator}</span>
+                          <Button 
+                            size="sm" 
+                            variant="ghost" 
+                            className="h-6 w-6 p-0"
+                            onClick={() => {
+                              setProjectForm({
+                                ...projectForm,
+                                collaborators: projectForm.collaborators.filter((_, i) => i !== index)
+                              });
+                            }}
+                          >
+                            ×
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-black mb-2">Additional Notes</label>
+                  <Textarea
+                    value={projectForm.notes}
+                    onChange={(e) => setProjectForm({...projectForm, notes: e.target.value})}
+                    placeholder="Any additional notes or requirements..."
+                    rows={3}
+                    className="border-gray-300"
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Review */}
+            {addProjectStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Review Project Details</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Basic Information</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Title:</span>
+                          <span className="font-medium text-black">{projectForm.title}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Category:</span>
+                          <span className="font-medium text-black capitalize">{projectForm.category}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Status:</span>
+                          <span className="font-medium text-black capitalize">{projectForm.status}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Priority:</span>
+                          <span className="font-medium text-black capitalize">{projectForm.priority}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Timeline & Budget</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Start Date:</span>
+                          <span className="font-medium text-black">{projectForm.startDate || 'Not set'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">End Date:</span>
+                          <span className="font-medium text-black">{projectForm.endDate || 'Not set'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Budget:</span>
+                          <span className="font-medium text-black">${projectForm.budget.toLocaleString()}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Client Information</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Client:</span>
+                          <span className="font-medium text-black">{projectForm.client || 'Not specified'}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Email:</span>
+                          <span className="font-medium text-black">{projectForm.clientEmail || 'Not specified'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-semibold text-black mb-3">Project Details</h4>
+                      <div className="space-y-2 text-sm">
+                        <div>
+                          <span className="text-gray-600">Tags:</span>
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {projectForm.tags.length > 0 ? projectForm.tags.map((tag, index) => (
+                              <Badge key={index} variant="outline" className="text-xs border-gray-300 text-gray-600">
+                                {tag}
+                              </Badge>
+                            )) : <span className="text-gray-400">No tags</span>}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Deliverables:</span>
+                          <div className="mt-1">
+                            {projectForm.deliverables.length > 0 ? (
+                              <div className="text-xs text-gray-700">
+                                {projectForm.deliverables.length} deliverable(s) defined
+                              </div>
+                            ) : <span className="text-gray-400">No deliverables</span>}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Collaborators:</span>
+                          <div className="mt-1">
+                            {projectForm.collaborators.length > 0 ? (
+                              <div className="text-xs text-gray-700">
+                                {projectForm.collaborators.length} collaborator(s) added
+                              </div>
+                            ) : <span className="text-gray-400">No collaborators</span>}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {projectForm.description && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Project Description</h4>
+                    <p className="text-sm text-gray-700 leading-relaxed">{projectForm.description}</p>
+                  </div>
+                )}
+
+                {projectForm.notes && (
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Additional Notes</h4>
+                    <p className="text-sm text-gray-700 leading-relaxed">{projectForm.notes}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {addProjectStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setAddProjectStep(addProjectStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {addProjectStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to create project</div>
+                    <div className="text-xl font-bold text-black">{projectForm.title || 'Untitled Project'}</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (addProjectStep < 4) {
+                      setAddProjectStep(addProjectStep + 1);
+                    } else {
+                      // Create the project
+                      toast({
+                        title: "Project Created!",
+                        description: `${projectForm.title} has been successfully added to your portfolio.`,
+                      });
+                      setIsAddProjectModalOpen(false);
+                      setAddProjectStep(1);
+                      // Reset form
+                      setProjectForm({
+                        title: '',
+                        description: '',
+                        category: 'photography',
+                        status: 'planned',
+                        startDate: '',
+                        endDate: '',
+                        budget: 0,
+                        client: '',
+                        clientEmail: '',
+                        tags: [],
+                        deliverables: [],
+                        collaborators: [],
+                        priority: 'medium',
+                        visibility: 'public',
+                        notes: ''
+                      });
+                    }
+                  }}
+                >
+                  {addProjectStep === 4 ? (
+                    <>
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                      Create Project
+                    </>
+                  ) : (
+                    'Next'
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
