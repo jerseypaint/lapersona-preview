@@ -23,7 +23,8 @@ import {
   ThumbsUp, ThumbsDown, Flag, MoreHorizontal, X, Check,
   RefreshCw, Archive, Trash2, Edit, Copy, Link, QrCode,
   Facebook, Twitter, Instagram, Youtube, Linkedin, Mail,
-  Calculator, Receipt, FileOutput, Paperclip, Smile
+  Calculator, Receipt, FileOutput, Paperclip, Smile, Book,
+  Phone, Tag, Share, Forward, History, ArrowRight, ArrowLeft
 } from 'lucide-react';
 
 interface TalentProfile {
@@ -347,8 +348,6 @@ export default function TalentHub() {
   const [selectedTutorialForEdit, setSelectedTutorialForEdit] = useState<any>(null);
   const [isSharePortfolioModalOpen, setIsSharePortfolioModalOpen] = useState(false);
   const [sharePortfolioStep, setSharePortfolioStep] = useState(1);
-  const [isNotificationDetailsModalOpen, setIsNotificationDetailsModalOpen] = useState(false);
-  const [selectedNotificationForDetails, setSelectedNotificationForDetails] = useState<any>(null);
   const [notificationDetailsStep, setNotificationDetailsStep] = useState(1);
 
   const [conversations] = useState<Conversation[]>([
