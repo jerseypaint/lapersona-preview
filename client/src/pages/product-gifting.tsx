@@ -82,6 +82,111 @@ export default function ProductGifting() {
     whyApply: ""
   });
 
+  // Shipping Tracking Modal States
+  const [isShippingTrackingModalOpen, setIsShippingTrackingModalOpen] = useState(false);
+  const [trackingStep, setTrackingStep] = useState(1);
+  const [selectedShipmentForTracking, setSelectedShipmentForTracking] = useState<any>(null);
+  const [trackingData, setTrackingData] = useState({
+    trackingNumber: "1Z999AA1234567890",
+    carrier: "UPS",
+    service: "UPS Ground",
+    estimatedDelivery: "Feb 12, 2025",
+    shippedDate: "Feb 3, 2025",
+    currentStatus: "Out for Delivery",
+    deliveryProgress: 85,
+    shippingAddress: {
+      name: "Sarah Johnson",
+      street: "123 Fashion Ave",
+      city: "New York",
+      state: "NY",
+      zipCode: "10001",
+      country: "United States"
+    },
+    packageDetails: {
+      weight: "2.5 lbs",
+      dimensions: "12 x 8 x 4 inches",
+      contents: "Sephora Holiday Beauty Box",
+      value: "$185",
+      insurance: "$200"
+    },
+    trackingHistory: [
+      {
+        date: "Feb 12, 2025",
+        time: "9:24 AM",
+        status: "Out for delivery",
+        location: "New York, NY",
+        description: "Package is out for delivery and will arrive by end of day",
+        completed: false
+      },
+      {
+        date: "Feb 12, 2025",
+        time: "7:15 AM",
+        status: "Arrived at facility",
+        location: "New York, NY",
+        description: "Arrived at UPS facility - New York Distribution Center",
+        completed: true
+      },
+      {
+        date: "Feb 11, 2025",
+        time: "11:42 PM",
+        status: "In transit",
+        location: "Newark, NJ",
+        description: "Package is in transit to next facility",
+        completed: true
+      },
+      {
+        date: "Feb 10, 2025",
+        time: "3:28 PM",
+        status: "Departed facility",
+        location: "Philadelphia, PA",
+        description: "Departed from UPS facility - Philadelphia Distribution Center",
+        completed: true
+      },
+      {
+        date: "Feb 9, 2025",
+        time: "8:15 AM",
+        status: "Arrived at facility",
+        location: "Philadelphia, PA",
+        description: "Arrived at UPS facility - Philadelphia Distribution Center",
+        completed: true
+      },
+      {
+        date: "Feb 8, 2025",
+        time: "2:45 PM",
+        status: "In transit",
+        location: "Baltimore, MD",
+        description: "Package is in transit from origin facility",
+        completed: true
+      },
+      {
+        date: "Feb 3, 2025",
+        time: "10:30 AM",
+        status: "Shipped",
+        location: "Los Angeles, CA",
+        description: "Package shipped from Sephora fulfillment center",
+        completed: true
+      },
+      {
+        date: "Feb 2, 2025",
+        time: "4:20 PM",
+        status: "Processed",
+        location: "Los Angeles, CA",
+        description: "Order processed and prepared for shipment",
+        completed: true
+      }
+    ]
+  });
+
+  const handleTrackShipping = () => {
+    setSelectedShipmentForTracking({
+      campaign: "Sephora - Holiday Beauty Box",
+      trackingNumber: "1Z999AA1234567890",
+      status: "Out for Delivery"
+    });
+    setIsShippingTrackingModalOpen(true);
+    setTrackingStep(1);
+  };
+
   const giftingCampaigns: GiftingCampaign[] = [
     {
       id: "1",
@@ -406,7 +511,7 @@ export default function ProductGifting() {
                       </div>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Button size="sm" className="bg-black text-white">
+                      <Button size="sm" className="bg-black text-white" onClick={handleTrackShipping}>
                         <Truck className="h-4 w-4 mr-2" />
                         Track Shipping
                       </Button>
@@ -1441,6 +1546,644 @@ export default function ProductGifting() {
             </DialogContent>
           </Dialog>
         )}
+
+        {/* Comprehensive Shipping Tracking Modal */}
+        <Dialog open={isShippingTrackingModalOpen} onOpenChange={() => setIsShippingTrackingModalOpen(false)}>
+          <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+                <Truck className="h-6 w-6" />
+                Package Tracking: {selectedShipmentForTracking?.campaign}
+              </DialogTitle>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              {/* Progress Steps */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    trackingStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    1
+                  </div>
+                  <span className={`text-sm ${trackingStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Tracking Overview
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${trackingStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    trackingStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    2
+                  </div>
+                  <span className={`text-sm ${trackingStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Shipment Details
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${trackingStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    trackingStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    3
+                  </div>
+                  <span className={`text-sm ${trackingStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Tracking History
+                  </span>
+                </div>
+                <div className={`flex-1 h-0.5 ${trackingStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+                <div className="flex items-center gap-2">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                    trackingStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                  }`}>
+                    4
+                  </div>
+                  <span className={`text-sm ${trackingStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                    Delivery Management
+                  </span>
+                </div>
+              </div>
+
+              {/* Current Status Banner */}
+              <div className="bg-gradient-to-r from-blue-50 to-green-50 rounded-lg p-4 border-l-4 border-blue-500">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="font-semibold text-black text-lg">{trackingData.currentStatus}</h4>
+                    <p className="text-sm text-gray-600">Tracking #{trackingData.trackingNumber} • {trackingData.carrier}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge className="bg-blue-100 text-blue-800">
+                      <Clock className="h-3 w-3 mr-1" />
+                      Estimated: {trackingData.estimatedDelivery}
+                    </Badge>
+                    <Badge className="bg-green-100 text-green-800">
+                      <Truck className="h-3 w-3 mr-1" />
+                      In Transit
+                    </Badge>
+                  </div>
+                </div>
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="text-gray-600">Delivery Progress</span>
+                    <span className="font-medium text-blue-600">{trackingData.deliveryProgress}% Complete</span>
+                  </div>
+                  <Progress value={trackingData.deliveryProgress} className="h-3" />
+                </div>
+              </div>
+
+              {/* Step 1: Tracking Overview */}
+              {trackingStep === 1 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Real-time Tracking Overview</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Current Status</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="flex items-start gap-3">
+                          <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <Truck className="h-5 w-5 text-blue-600" />
+                          </div>
+                          <div className="flex-1">
+                            <h5 className="font-medium text-black">{trackingData.currentStatus}</h5>
+                            <p className="text-sm text-gray-600 mt-1">
+                              {trackingData.trackingHistory[0]?.description}
+                            </p>
+                            <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                              <span className="flex items-center gap-1">
+                                <MapPin className="h-3 w-3" />
+                                {trackingData.trackingHistory[0]?.location}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Clock className="h-3 w-3" />
+                                {trackingData.trackingHistory[0]?.date} at {trackingData.trackingHistory[0]?.time}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Quick Actions</h5>
+                        <div className="space-y-2">
+                          <Button variant="outline" className="w-full justify-start border-gray-300">
+                            <Bell className="h-4 w-4 mr-2" />
+                            Set Delivery Notifications
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start border-gray-300">
+                            <MapPin className="h-4 w-4 mr-2" />
+                            Update Delivery Address
+                          </Button>
+                          <Button variant="outline" className="w-full justify-start border-gray-300">
+                            <Calendar className="h-4 w-4 mr-2" />
+                            Schedule Delivery
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Delivery Information</h4>
+                      
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-lg font-bold text-black">{trackingData.estimatedDelivery}</div>
+                          <div className="text-sm text-gray-600">Estimated Delivery</div>
+                        </div>
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-lg font-bold text-green-600">{trackingData.deliveryProgress}%</div>
+                          <div className="text-sm text-gray-600">Progress</div>
+                        </div>
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-lg font-bold text-blue-600">{trackingData.carrier}</div>
+                          <div className="text-sm text-gray-600">Carrier</div>
+                        </div>
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-lg font-bold text-purple-600">{trackingData.service}</div>
+                          <div className="text-sm text-gray-600">Service</div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Delivery Address</h5>
+                        <div className="text-sm text-gray-600 space-y-1">
+                          <div className="font-medium text-black">{trackingData.shippingAddress.name}</div>
+                          <div>{trackingData.shippingAddress.street}</div>
+                          <div>{trackingData.shippingAddress.city}, {trackingData.shippingAddress.state} {trackingData.shippingAddress.zipCode}</div>
+                          <div>{trackingData.shippingAddress.country}</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h5 className="font-medium text-yellow-800 mb-2">📦 Delivery Instructions</h5>
+                        <div className="space-y-1 text-sm text-yellow-700">
+                          <div>• Signature required for delivery</div>
+                          <div>• Safe location: Front porch</div>
+                          <div>• Delivery window: 9 AM - 7 PM</div>
+                          <div>• Contact if not available: Call or text</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2: Shipment Details */}
+              {trackingStep === 2 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Detailed Shipment Information</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Package Details</h4>
+                      
+                      <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Contents:</span>
+                            <span className="font-medium text-black">{trackingData.packageDetails.contents}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Weight:</span>
+                            <span className="font-medium text-black">{trackingData.packageDetails.weight}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Dimensions:</span>
+                            <span className="font-medium text-black">{trackingData.packageDetails.dimensions}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Value:</span>
+                            <span className="font-medium text-green-600">{trackingData.packageDetails.value}</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Insurance:</span>
+                            <span className="font-medium text-blue-600">{trackingData.packageDetails.insurance}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h5 className="font-medium text-blue-800 mb-3">🔒 Security Features</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div className="flex items-center gap-2">
+                            <Shield className="h-4 w-4" />
+                            <span>Package sealed with tamper-evident tape</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Verified className="h-4 w-4" />
+                            <span>Signature confirmation required</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4" />
+                            <span>Real-time GPS tracking enabled</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Camera className="h-4 w-4" />
+                            <span>Delivery photo confirmation</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Shipping Timeline</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Order Processed:</span>
+                            <span className="font-medium text-black">Feb 2, 2025</span>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-gray-600">Shipped Date:</span>
+                            <span className="font-medium text-black">{trackingData.shippedDate}</span>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-blue-600">Current Status:</span>
+                            <span className="font-medium text-blue-800">{trackingData.currentStatus}</span>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                          <div className="flex justify-between items-center">
+                            <span className="text-green-600">Estimated Delivery:</span>
+                            <span className="font-medium text-green-800">{trackingData.estimatedDelivery}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h5 className="font-medium text-black mb-3">Transit Route Map</h5>
+                        <div className="bg-white border border-gray-200 rounded p-4 text-center">
+                          <div className="text-gray-500 mb-2">📍 Route Visualization</div>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-600">Origin:</span>
+                              <span className="font-medium">Los Angeles, CA</span>
+                            </div>
+                            <div className="border-l-2 border-dashed border-gray-300 ml-2 pl-4 py-2">
+                              <div className="text-xs text-gray-500">↓ Philadelphia, PA</div>
+                              <div className="text-xs text-gray-500">↓ Newark, NJ</div>
+                              <div className="text-xs text-gray-500">↓ New York, NY</div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-600">Destination:</span>
+                              <span className="font-medium">New York, NY</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">Carrier Contact Information</h4>
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">{trackingData.carrier}</div>
+                        <div className="text-sm text-gray-600">Primary Carrier</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-blue-600">1-800-PICK-UPS</div>
+                        <div className="text-sm text-gray-600">Customer Service</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-green-600">24/7</div>
+                        <div className="text-sm text-gray-600">Support Available</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Tracking History */}
+              {trackingStep === 3 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Complete Tracking History</h3>
+                  
+                  <div className="grid md:grid-cols-3 gap-6">
+                    <div className="md:col-span-2 space-y-4">
+                      <h4 className="font-semibold text-black">Timeline Events</h4>
+                      
+                      <div className="space-y-4">
+                        {trackingData.trackingHistory.map((event, index) => (
+                          <div key={index} className={`p-4 rounded-lg border-l-4 ${
+                            event.completed 
+                              ? 'bg-green-50 border-green-500' 
+                              : 'bg-blue-50 border-blue-500'
+                          }`}>
+                            <div className="flex items-start justify-between">
+                              <div className="flex items-start gap-3 flex-1">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                                  event.completed 
+                                    ? 'bg-green-500 text-white' 
+                                    : 'bg-blue-500 text-white'
+                                }`}>
+                                  {event.completed ? (
+                                    <CheckCircle className="h-4 w-4" />
+                                  ) : (
+                                    <Clock className="h-4 w-4" />
+                                  )}
+                                </div>
+                                <div className="flex-1">
+                                  <h5 className={`font-medium ${
+                                    event.completed ? 'text-green-800' : 'text-blue-800'
+                                  }`}>
+                                    {event.status}
+                                  </h5>
+                                  <p className={`text-sm mt-1 ${
+                                    event.completed ? 'text-green-700' : 'text-blue-700'
+                                  }`}>
+                                    {event.description}
+                                  </p>
+                                  <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                    <span className="flex items-center gap-1">
+                                      <MapPin className="h-3 w-3" />
+                                      {event.location}
+                                    </span>
+                                    <span className="flex items-center gap-1">
+                                      <Calendar className="h-3 w-3" />
+                                      {event.date}
+                                    </span>
+                                    <span className="flex items-center gap-1">
+                                      <Clock className="h-3 w-3" />
+                                      {event.time}
+                                    </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Tracking Analytics</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-xl font-bold text-blue-600">
+                            {trackingData.trackingHistory.filter(e => e.completed).length}
+                          </div>
+                          <div className="text-sm text-gray-600">Completed Events</div>
+                        </div>
+                        
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-xl font-bold text-green-600">9 days</div>
+                          <div className="text-sm text-gray-600">Total Transit Time</div>
+                        </div>
+                        
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-xl font-bold text-purple-600">2,847 mi</div>
+                          <div className="text-sm text-gray-600">Distance Traveled</div>
+                        </div>
+                        
+                        <div className="p-3 bg-white border border-gray-200 rounded-lg text-center">
+                          <div className="text-xl font-bold text-orange-600">5</div>
+                          <div className="text-sm text-gray-600">Facilities Visited</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h5 className="font-medium text-blue-800 mb-2">🚚 Transit Insights</h5>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <div>• Package moved through 5 distribution centers</div>
+                          <div>• Average facility processing time: 4.2 hours</div>
+                          <div>• On schedule for estimated delivery</div>
+                          <div>• No delays or exceptions reported</div>
+                        </div>
+                      </div>
+
+                      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h5 className="font-medium text-yellow-800 mb-2">⚡ Real-time Updates</h5>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <div>• Last scan: 2 minutes ago</div>
+                          <div>• Location accuracy: ±0.1 miles</div>
+                          <div>• Next update expected: 15 minutes</div>
+                          <div>• Temperature monitoring: Active</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Delivery Management */}
+              {trackingStep === 4 && (
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-black mb-4">Delivery Management & Options</h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Delivery Options</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <div className="flex items-center justify-between mb-3">
+                            <h5 className="font-medium text-black">Delivery Instructions</h5>
+                            <Button variant="outline" size="sm" className="border-gray-300">
+                              <Settings className="h-4 w-4 mr-2" />
+                              Edit
+                            </Button>
+                          </div>
+                          <div className="space-y-2 text-sm text-gray-600">
+                            <div>• Leave at front door if no answer</div>
+                            <div>• Call/text before delivery</div>
+                            <div>• Signature required for packages over $100</div>
+                            <div>• Do not deliver to neighbors</div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h5 className="font-medium text-black mb-3">Delivery Window</h5>
+                          <div className="space-y-2">
+                            <div className="flex justify-between items-center text-sm">
+                              <span className="text-gray-600">Today's Window:</span>
+                              <span className="font-medium text-black">10:00 AM - 2:00 PM</span>
+                            </div>
+                            <div className="flex justify-between items-center text-sm">
+                              <span className="text-gray-600">Driver ETA:</span>
+                              <span className="font-medium text-green-600">11:45 AM (± 15 min)</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h5 className="font-medium text-black mb-3">Alternative Options</h5>
+                          <div className="space-y-2">
+                            <Button variant="outline" className="w-full justify-start border-gray-300">
+                              <MapPin className="h-4 w-4 mr-2" />
+                              Hold at UPS Store
+                            </Button>
+                            <Button variant="outline" className="w-full justify-start border-gray-300">
+                              <Calendar className="h-4 w-4 mr-2" />
+                              Reschedule Delivery
+                            </Button>
+                            <Button variant="outline" className="w-full justify-start border-gray-300">
+                              <Truck className="h-4 w-4 mr-2" />
+                              Redirect to Different Address
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-black">Post-Delivery Actions</h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                          <h5 className="font-medium text-green-800 mb-3">✅ After You Receive Your Package</h5>
+                          <div className="space-y-2">
+                            <Button className="w-full bg-black text-white">
+                              <Camera className="h-4 w-4 mr-2" />
+                              Upload Unboxing Content
+                            </Button>
+                            <Button variant="outline" className="w-full border-green-300 text-green-700">
+                              <Star className="h-4 w-4 mr-2" />
+                              Rate Your Experience
+                            </Button>
+                            <Button variant="outline" className="w-full border-green-300 text-green-700">
+                              <MessageSquare className="h-4 w-4 mr-2" />
+                              Provide Feedback
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                          <h5 className="font-medium text-black mb-3">📱 Mobile Notifications</h5>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">SMS Updates</span>
+                              <Switch checked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">Email Notifications</span>
+                              <Switch checked />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">Push Notifications</span>
+                              <Switch />
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm text-gray-600">Call Before Delivery</span>
+                              <Switch checked />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                          <h5 className="font-medium text-blue-800 mb-3">🛡️ Package Protection</h5>
+                          <div className="space-y-2 text-sm text-blue-700">
+                            <div className="flex items-center gap-2">
+                              <Shield className="h-4 w-4" />
+                              <span>Insured up to {trackingData.packageDetails.insurance}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <CheckCircle className="h-4 w-4" />
+                              <span>Damage protection included</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <Truck className="h-4 w-4" />
+                              <span>Theft protection coverage</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <AlertCircle className="h-4 w-4" />
+                              <span>Report issues within 48 hours</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Final Summary */}
+                  <div className="bg-gray-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-black mb-3">🎉 Tracking Summary</h4>
+                    <div className="grid md:grid-cols-4 gap-4 text-center">
+                      <div>
+                        <div className="text-xl font-bold text-black">{trackingData.trackingNumber}</div>
+                        <div className="text-sm text-gray-600">Tracking Number</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-blue-600">{trackingData.estimatedDelivery}</div>
+                        <div className="text-sm text-gray-600">Delivery Date</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-green-600">{trackingData.deliveryProgress}%</div>
+                        <div className="text-sm text-gray-600">Complete</div>
+                      </div>
+                      <div>
+                        <div className="text-xl font-bold text-purple-600">{trackingData.packageDetails.value}</div>
+                        <div className="text-sm text-gray-600">Package Value</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal Actions */}
+              <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="flex items-center gap-2">
+                  {trackingStep > 1 && (
+                    <Button 
+                      variant="outline" 
+                      onClick={() => setTrackingStep(trackingStep - 1)}
+                      className="border-gray-300"
+                    >
+                      <ArrowDown className="h-4 w-4 mr-2 rotate-90" />
+                      Previous
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-4">
+                  {trackingStep === 4 && (
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">Package tracking complete</div>
+                      <div className="text-xl font-bold text-black">{trackingData.currentStatus}</div>
+                    </div>
+                  )}
+                  
+                  <Button 
+                    className="bg-black text-white hover:bg-gray-800"
+                    onClick={() => {
+                      if (trackingStep < 4) {
+                        setTrackingStep(trackingStep + 1);
+                      } else {
+                        // Close modal and show success
+                        toast({
+                          title: "Tracking Complete!",
+                          description: `Your ${trackingData.packageDetails.contents} is out for delivery and should arrive by ${trackingData.estimatedDelivery}.`,
+                        });
+                        setIsShippingTrackingModalOpen(false);
+                        setTrackingStep(1);
+                      }
+                    }}
+                  >
+                    {trackingStep === 4 ? (
+                      <>
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Complete Tracking
+                      </>
+                    ) : (
+                      <>
+                        Next
+                        <ArrowUp className="h-4 w-4 ml-2 rotate-90" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
