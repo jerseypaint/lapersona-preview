@@ -590,6 +590,22 @@ export default function TalentHub() {
   const [selectedShowcase, setSelectedShowcase] = useState<TalentShowcase | null>(null);
   const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+  const [selectedTalentForBooking, setSelectedTalentForBooking] = useState<TalentProfile | null>(null);
+  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  const [bookingStep, setBookingStep] = useState(1);
+  const [bookingData, setBookingData] = useState({
+    projectType: '',
+    projectTitle: '',
+    projectDescription: '',
+    budget: '',
+    timeline: '',
+    deliverables: '',
+    startDate: '',
+    preferredCommunication: '',
+    additionalRequirements: '',
+    urgency: 'standard',
+    paymentSchedule: 'milestone'
+  });
   const { toast } = useToast();
 
   const handleFollowCreator = (creatorId: string) => {
@@ -649,9 +665,22 @@ export default function TalentHub() {
   };
 
   const handleBookTalent = (talent: TalentProfile) => {
-    toast({
-      title: "Booking Request Sent",
-      description: `Your booking request has been sent to ${talent.name}. They will respond within ${talent.responseTime}.`,
+    setSelectedTalentForBooking(talent);
+    setIsBookingModalOpen(true);
+    setBookingStep(1);
+    // Reset booking data
+    setBookingData({
+      projectType: '',
+      projectTitle: '',
+      projectDescription: '',
+      budget: '',
+      timeline: '',
+      deliverables: '',
+      startDate: '',
+      preferredCommunication: '',
+      additionalRequirements: '',
+      urgency: 'standard',
+      paymentSchedule: 'milestone'
     });
   };
 
@@ -660,6 +689,59 @@ export default function TalentHub() {
       title: "Message Sent",
       description: `Your message has been sent to ${talent.name}. Expected response within ${talent.responseTime}.`,
     });
+  };
+
+  const handleBookingNext = () => {
+    if (bookingStep < 4) {
+      setBookingStep(bookingStep + 1);
+    }
+  };
+
+  const handleBookingPrevious = () => {
+    if (bookingStep > 1) {
+      setBookingStep(bookingStep - 1);
+    }
+  };
+
+  const handleBookingSubmit = () => {
+    if (selectedTalentForBooking) {
+      toast({
+        title: "Booking Request Submitted",
+        description: `Your booking request has been sent to ${selectedTalentForBooking.name}. They will respond within ${selectedTalentForBooking.responseTime}.`,
+      });
+      setIsBookingModalOpen(false);
+      setBookingStep(1);
+      setSelectedTalentForBooking(null);
+    }
+  };
+
+  const updateBookingData = (field: string, value: string) => {
+    setBookingData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const calculateEstimatedCost = () => {
+    if (!selectedTalentForBooking || !bookingData.timeline || !bookingData.budget) return 0;
+    
+    const timelineHours = {
+      '1-3 days': 24,
+      '1 week': 40,
+      '2-3 weeks': 80,
+      '1 month': 160,
+      '2-3 months': 320,
+      '3+ months': 480
+    }[bookingData.timeline] || 40;
+
+    const urgencyMultiplier = {
+      'rush': 1.5,
+      'urgent': 1.3,
+      'standard': 1.0,
+      'flexible': 0.9
+    }[bookingData.urgency] || 1.0;
+
+    return Math.round(timelineHours * selectedTalentForBooking.hourlyRate * urgencyMultiplier);
   };
 
   const filteredShowcases = mockShowcases.filter(showcase => {
@@ -2299,6 +2381,440 @@ export default function TalentHub() {
                     'Challenge Completed'
                   )}
                 </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Booking Modal */}
+      <Dialog open={isBookingModalOpen} onOpenChange={setIsBookingModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black">
+              Book {selectedTalentForBooking?.name}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedTalentForBooking && (
+            <div className="space-y-6">
+              {/* Talent Summary */}
+              <div className="bg-gray-50 rounded-lg p-4">
+                <div className="flex items-center gap-4">
+                  <img 
+                    src={selectedTalentForBooking.avatar} 
+                    alt={selectedTalentForBooking.name}
+                    className="w-16 h-16 rounded-full object-cover border border-gray-200"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="text-xl font-semibold text-black">{selectedTalentForBooking.name}</h3>
+                      {selectedTalentForBooking.verified && (
+                        <CheckCircle className="h-5 w-5 text-blue-600" />
+                      )}
+                    </div>
+                    <p className="text-gray-600">{selectedTalentForBooking.specialty}</p>
+                    <div className="flex items-center gap-4 mt-2 text-sm">
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
+                        <span className="font-semibold">{selectedTalentForBooking.rating}</span>
+                      </div>
+                      <span className="text-gray-500">•</span>
+                      <span className="text-gray-600">${selectedTalentForBooking.hourlyRate}/hr</span>
+                      <span className="text-gray-500">•</span>
+                      <span className="text-green-600">Responds in {selectedTalentForBooking.responseTime}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-center space-x-2">
+                {[1, 2, 3, 4].map((step) => (
+                  <React.Fragment key={step}>
+                    <div className={`flex items-center justify-center w-8 h-8 rounded-full border-2 ${
+                      step <= bookingStep 
+                        ? 'bg-black text-white border-black' 
+                        : 'bg-white text-gray-400 border-gray-300'
+                    }`}>
+                      {step < bookingStep ? <Check className="h-4 w-4" /> : step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-8 h-0.5 ${
+                        step < bookingStep ? 'bg-black' : 'bg-gray-300'
+                      }`} />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+
+              {/* Step Labels */}
+              <div className="grid grid-cols-4 gap-4 text-center text-sm">
+                <div className={bookingStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Project Details
+                </div>
+                <div className={bookingStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Timeline & Budget
+                </div>
+                <div className={bookingStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Requirements
+                </div>
+                <div className={bookingStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}>
+                  Review & Submit
+                </div>
+              </div>
+
+              {/* Step Content */}
+              <div className="min-h-[400px]">
+                {/* Step 1: Project Details */}
+                {bookingStep === 1 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Project Details</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Project Type *
+                          </label>
+                          <Select value={bookingData.projectType} onValueChange={(value) => updateBookingData('projectType', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select project type" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="fashion-design">Fashion Design</SelectItem>
+                              <SelectItem value="pattern-making">Pattern Making</SelectItem>
+                              <SelectItem value="photography">Photography</SelectItem>
+                              <SelectItem value="styling">Styling</SelectItem>
+                              <SelectItem value="consultation">Consultation</SelectItem>
+                              <SelectItem value="branding">Branding</SelectItem>
+                              <SelectItem value="other">Other</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Project Title *
+                          </label>
+                          <Input 
+                            value={bookingData.projectTitle}
+                            onChange={(e) => updateBookingData('projectTitle', e.target.value)}
+                            placeholder="Enter project title"
+                            className="border-gray-300"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Urgency Level
+                          </label>
+                          <Select value={bookingData.urgency} onValueChange={(value) => updateBookingData('urgency', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="flexible">Flexible (10% discount)</SelectItem>
+                              <SelectItem value="standard">Standard</SelectItem>
+                              <SelectItem value="urgent">Urgent (+30% fee)</SelectItem>
+                              <SelectItem value="rush">Rush (+50% fee)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Project Description *
+                        </label>
+                        <Textarea 
+                          value={bookingData.projectDescription}
+                          onChange={(e) => updateBookingData('projectDescription', e.target.value)}
+                          placeholder="Describe your project in detail..."
+                          className="border-gray-300 h-32 resize-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="bg-blue-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-black mb-2">💡 Tips for a Great Project Description</h4>
+                      <ul className="text-sm text-gray-700 space-y-1">
+                        <li>• Be specific about your vision and goals</li>
+                        <li>• Include any style preferences or inspirations</li>
+                        <li>• Mention your target audience or market</li>
+                        <li>• List any specific requirements or constraints</li>
+                      </ul>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 2: Timeline & Budget */}
+                {bookingStep === 2 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Timeline & Budget</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Project Timeline *
+                          </label>
+                          <Select value={bookingData.timeline} onValueChange={(value) => updateBookingData('timeline', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select timeline" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="1-3 days">1-3 days (Rush)</SelectItem>
+                              <SelectItem value="1 week">1 week</SelectItem>
+                              <SelectItem value="2-3 weeks">2-3 weeks</SelectItem>
+                              <SelectItem value="1 month">1 month</SelectItem>
+                              <SelectItem value="2-3 months">2-3 months</SelectItem>
+                              <SelectItem value="3+ months">3+ months</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Preferred Start Date
+                          </label>
+                          <Input 
+                            type="date"
+                            value={bookingData.startDate}
+                            onChange={(e) => updateBookingData('startDate', e.target.value)}
+                            className="border-gray-300"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Payment Schedule
+                          </label>
+                          <Select value={bookingData.paymentSchedule} onValueChange={(value) => updateBookingData('paymentSchedule', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="milestone">Milestone-based</SelectItem>
+                              <SelectItem value="hourly">Hourly</SelectItem>
+                              <SelectItem value="upfront">50% upfront</SelectItem>
+                              <SelectItem value="completion">On completion</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div>
+                          <label className="block text-sm font-medium text-black mb-2">
+                            Budget Range *
+                          </label>
+                          <Select value={bookingData.budget} onValueChange={(value) => updateBookingData('budget', value)}>
+                            <SelectTrigger className="border-gray-300">
+                              <SelectValue placeholder="Select budget range" />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white">
+                              <SelectItem value="under-1000">Under $1,000</SelectItem>
+                              <SelectItem value="1000-2500">$1,000 - $2,500</SelectItem>
+                              <SelectItem value="2500-5000">$2,500 - $5,000</SelectItem>
+                              <SelectItem value="5000-10000">$5,000 - $10,000</SelectItem>
+                              <SelectItem value="10000-25000">$10,000 - $25,000</SelectItem>
+                              <SelectItem value="25000+">$25,000+</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        {/* Cost Estimation */}
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">💰 Estimated Cost</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Base Rate:</span>
+                              <span className="text-black">${selectedTalentForBooking.hourlyRate}/hr</span>
+                            </div>
+                            {bookingData.urgency !== 'standard' && (
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Urgency Modifier:</span>
+                                <span className={bookingData.urgency === 'flexible' ? 'text-green-600' : 'text-orange-600'}>
+                                  {bookingData.urgency === 'flexible' ? '-10%' : 
+                                   bookingData.urgency === 'urgent' ? '+30%' : '+50%'}
+                                </span>
+                              </div>
+                            )}
+                            <div className="border-t pt-2 flex justify-between font-semibold">
+                              <span className="text-black">Estimated Total:</span>
+                              <span className="text-black">${calculateEstimatedCost().toLocaleString()}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Requirements */}
+                {bookingStep === 3 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Project Requirements</h3>
+                    
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Deliverables *
+                        </label>
+                        <Textarea 
+                          value={bookingData.deliverables}
+                          onChange={(e) => updateBookingData('deliverables', e.target.value)}
+                          placeholder="List specific deliverables you expect..."
+                          className="border-gray-300 h-24 resize-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Preferred Communication Method
+                        </label>
+                        <Select value={bookingData.preferredCommunication} onValueChange={(value) => updateBookingData('preferredCommunication', value)}>
+                          <SelectTrigger className="border-gray-300">
+                            <SelectValue placeholder="Select communication method" />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white">
+                            <SelectItem value="email">Email</SelectItem>
+                            <SelectItem value="slack">Slack</SelectItem>
+                            <SelectItem value="video-calls">Video Calls</SelectItem>
+                            <SelectItem value="platform-messages">Platform Messages</SelectItem>
+                            <SelectItem value="phone">Phone</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium text-black mb-2">
+                          Additional Requirements
+                        </label>
+                        <Textarea 
+                          value={bookingData.additionalRequirements}
+                          onChange={(e) => updateBookingData('additionalRequirements', e.target.value)}
+                          placeholder="Any special requirements, constraints, or preferences..."
+                          className="border-gray-300 h-24 resize-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="bg-green-50 p-4 rounded-lg">
+                      <h4 className="font-medium text-black mb-2">📋 Deliverables Checklist</h4>
+                      <div className="grid md:grid-cols-2 gap-2 text-sm text-gray-700">
+                        <div>• Design concepts/sketches</div>
+                        <div>• Technical specifications</div>
+                        <div>• Source files (if applicable)</div>
+                        <div>• Progress updates/reviews</div>
+                        <div>• Final presentation</div>
+                        <div>• Usage rights/licensing</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 4: Review & Submit */}
+                {bookingStep === 4 && (
+                  <div className="space-y-6">
+                    <h3 className="text-lg font-semibold text-black">Review & Submit</h3>
+                    
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-3">Project Summary</h4>
+                          <div className="space-y-2 text-sm">
+                            <div><span className="text-gray-600">Type:</span> {bookingData.projectType}</div>
+                            <div><span className="text-gray-600">Title:</span> {bookingData.projectTitle}</div>
+                            <div><span className="text-gray-600">Timeline:</span> {bookingData.timeline}</div>
+                            <div><span className="text-gray-600">Budget:</span> {bookingData.budget}</div>
+                            <div><span className="text-gray-600">Urgency:</span> {bookingData.urgency}</div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-3">Communication</h4>
+                          <div className="space-y-2 text-sm">
+                            <div><span className="text-gray-600">Method:</span> {bookingData.preferredCommunication}</div>
+                            <div><span className="text-gray-600">Response Time:</span> {selectedTalentForBooking.responseTime}</div>
+                            <div><span className="text-gray-600">Working Hours:</span> {selectedTalentForBooking.workingHours}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <div className="bg-green-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-3">💰 Final Cost Estimate</h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Base Rate:</span>
+                              <span>${selectedTalentForBooking.hourlyRate}/hr</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Estimated Hours:</span>
+                              <span>{Math.round(calculateEstimatedCost() / selectedTalentForBooking.hourlyRate)}</span>
+                            </div>
+                            <div className="border-t pt-2 flex justify-between font-semibold text-lg">
+                              <span className="text-black">Total:</span>
+                              <span className="text-green-600">${calculateEstimatedCost().toLocaleString()}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-blue-50 p-4 rounded-lg">
+                          <h4 className="font-medium text-black mb-2">📝 Next Steps</h4>
+                          <div className="text-sm text-gray-700 space-y-1">
+                            <div>• Your request will be sent to {selectedTalentForBooking.name}</div>
+                            <div>• They'll respond within {selectedTalentForBooking.responseTime}</div>
+                            <div>• You'll receive a detailed proposal</div>
+                            <div>• Payment is secured through our platform</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Navigation Buttons */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <Button 
+                  variant="outline" 
+                  onClick={handleBookingPrevious}
+                  disabled={bookingStep === 1}
+                  className="border-gray-300 text-gray-700 hover:border-black hover:text-black"
+                >
+                  <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                  Previous
+                </Button>
+
+                <div className="text-sm text-gray-500">
+                  Step {bookingStep} of 4
+                </div>
+
+                {bookingStep < 4 ? (
+                  <Button 
+                    onClick={handleBookingNext}
+                    className="bg-black text-white hover:bg-gray-800"
+                    disabled={
+                      (bookingStep === 1 && (!bookingData.projectType || !bookingData.projectTitle || !bookingData.projectDescription)) ||
+                      (bookingStep === 2 && (!bookingData.timeline || !bookingData.budget)) ||
+                      (bookingStep === 3 && !bookingData.deliverables)
+                    }
+                  >
+                    Continue
+                    <ChevronRight className="h-4 w-4 ml-2" />
+                  </Button>
+                ) : (
+                  <Button 
+                    onClick={handleBookingSubmit}
+                    className="bg-green-600 text-white hover:bg-green-700"
+                  >
+                    <Send className="h-4 w-4 mr-2" />
+                    Submit Booking Request
+                  </Button>
+                )}
               </div>
             </div>
           )}
