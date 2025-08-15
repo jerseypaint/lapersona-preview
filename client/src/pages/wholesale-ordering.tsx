@@ -267,6 +267,282 @@ export default function WholesaleOrdering() {
   const [isRequestQuoteModalOpen, setIsRequestQuoteModalOpen] = useState(false);
   const [quoteStep, setQuoteStep] = useState(1);
   const [selectedQuoteData, setSelectedQuoteData] = useState<any>(null);
+  
+  // Trading Details Modal States
+  const [isTradingDetailsModalOpen, setIsTradingDetailsModalOpen] = useState(false);
+  const [tradingStep, setTradingStep] = useState(1);
+  const [selectedTradingData, setSelectedTradingData] = useState<any>(null);
+  const [tradingSystemData, setTradingSystemData] = useState({
+    marketOverview: {
+      totalVolume: 2847563,
+      activeTraders: 1247,
+      avgDailyTrades: 856,
+      marketCap: 45673000,
+      topCategories: 8,
+      priceVolatility: "Moderate",
+      tradingHours: "24/7 Global",
+      liquidity: "High"
+    },
+    tradeAnalysis: {
+      buyRecommendations: [
+        {
+          productName: "Premium Denim Jackets",
+          category: "Outerwear",
+          currentPrice: 78.50,
+          targetPrice: 89.25,
+          potentialReturn: "13.7%",
+          riskLevel: "Low",
+          timeframe: "2-3 weeks",
+          volume: 45600,
+          marketTrend: "Bullish",
+          confidence: "92%",
+          technicalIndicators: {
+            rsi: 45,
+            macd: "Bullish crossover",
+            movingAverage: "Above 20-day MA",
+            supportLevel: 74.50,
+            resistanceLevel: 85.00
+          },
+          fundamentalAnalysis: {
+            seasonalDemand: "Peak season approaching",
+            supplierReliability: "Excellent",
+            qualityScore: 9.2,
+            competitorPricing: "Below market average",
+            inventoryLevel: "Optimal"
+          },
+          tradeSetup: {
+            entryRange: "77.00 - 79.00",
+            stopLoss: 72.50,
+            takeProfit: [85.00, 89.25, 94.50],
+            positionSize: "Medium",
+            riskRewardRatio: "1:2.8"
+          }
+        },
+        {
+          productName: "Sustainable T-Shirt Collection",
+          category: "Casual Wear", 
+          currentPrice: 34.75,
+          targetPrice: 42.00,
+          potentialReturn: "20.9%",
+          riskLevel: "Medium",
+          timeframe: "4-6 weeks",
+          volume: 89200,
+          marketTrend: "Strong Bullish",
+          confidence: "87%",
+          technicalIndicators: {
+            rsi: 38,
+            macd: "Golden cross formation",
+            movingAverage: "Strong uptrend",
+            supportLevel: 32.25,
+            resistanceLevel: 38.50
+          },
+          fundamentalAnalysis: {
+            seasonalDemand: "Growing sustainability trend",
+            supplierReliability: "Good",
+            qualityScore: 8.7,
+            competitorPricing: "Competitive advantage",
+            inventoryLevel: "Limited supply boost"
+          },
+          tradeSetup: {
+            entryRange: "34.00 - 35.50",
+            stopLoss: 31.00,
+            takeProfit: [39.00, 42.00, 45.75],
+            positionSize: "Large",
+            riskRewardRatio: "1:3.2"
+          }
+        },
+        {
+          productName: "Designer Accessories Mix",
+          category: "Accessories",
+          currentPrice: 156.25,
+          targetPrice: 178.50,
+          potentialReturn: "14.2%",
+          riskLevel: "Medium-High",
+          timeframe: "3-5 weeks",
+          volume: 23400,
+          marketTrend: "Bullish",
+          confidence: "81%",
+          technicalIndicators: {
+            rsi: 52,
+            macd: "Bullish divergence",
+            movingAverage: "Testing resistance",
+            supportLevel: 148.00,
+            resistanceLevel: 165.00
+          },
+          fundamentalAnalysis: {
+            seasonalDemand: "Holiday season boost",
+            supplierReliability: "Very good",
+            qualityScore: 9.0,
+            competitorPricing: "Premium positioning",
+            inventoryLevel: "Controlled scarcity"
+          },
+          tradeSetup: {
+            entryRange: "155.00 - 158.00",
+            stopLoss: 145.00,
+            takeProfit: [168.00, 178.50, 185.25],
+            positionSize: "Small-Medium",
+            riskRewardRatio: "1:2.1"
+          }
+        }
+      ],
+      marketSentiment: {
+        overall: "Bullish",
+        buyPressure: "High",
+        sellPressure: "Low",
+        fearGreedIndex: 72,
+        socialSentiment: "Positive",
+        newsImpact: "Favorable",
+        institutionalFlow: "Buying",
+        retailParticipation: "Increasing"
+      },
+      riskManagement: {
+        portfolioAllocation: {
+          lowRisk: "40%",
+          mediumRisk: "45%",
+          highRisk: "15%"
+        },
+        diversificationScore: 8.5,
+        maxDrawdown: "-12%",
+        sharpeRatio: 1.87,
+        volatilityScore: "Moderate",
+        correlationMatrix: "Well diversified"
+      }
+    },
+    executionStrategies: [
+      {
+        strategy: "Market Order Execution",
+        description: "Immediate execution at current market prices",
+        advantages: ["Guaranteed fill", "Instant execution", "Simple process"],
+        disadvantages: ["Price slippage risk", "No price control"],
+        bestFor: "Urgent trades, high liquidity items",
+        fees: "0.1% of trade value",
+        executionTime: "< 1 second",
+        riskLevel: "Low",
+        successRate: "99.8%"
+      },
+      {
+        strategy: "Limit Order Strategy",
+        description: "Execute only at specified price or better",
+        advantages: ["Price control", "Better entry points", "No slippage"],
+        disadvantages: ["May not fill", "Timing dependent"],
+        bestFor: "Planned entries, volatile markets",
+        fees: "0.05% of trade value",
+        executionTime: "Variable",
+        riskLevel: "Medium",
+        successRate: "78.5%"
+      },
+      {
+        strategy: "Dollar Cost Averaging",
+        description: "Split large orders across multiple time periods",
+        advantages: ["Reduced impact", "Lower average cost", "Risk mitigation"],
+        disadvantages: ["Longer execution", "Multiple transactions"],
+        bestFor: "Large position building, trending markets",
+        fees: "0.08% per transaction",
+        executionTime: "Days to weeks",
+        riskLevel: "Low",
+        successRate: "85.2%"
+      },
+      {
+        strategy: "Algorithmic Execution",
+        description: "AI-powered optimal trade execution",
+        advantages: ["Best price discovery", "Minimal market impact", "24/7 monitoring"],
+        disadvantages: ["Complex setup", "Higher fees"],
+        bestFor: "Large volumes, institutional trades",
+        fees: "0.15% + performance fee",
+        executionTime: "Optimized timing",
+        riskLevel: "Low-Medium",
+        successRate: "91.7%"
+      }
+    ],
+    tradingTools: {
+      advancedCharts: {
+        technicalIndicators: 47,
+        chartTypes: 12,
+        timeframes: "1min to 1year",
+        customIndicators: "Available",
+        alerts: "Real-time",
+        patternRecognition: "AI-powered"
+      },
+      orderTypes: [
+        "Market Order",
+        "Limit Order", 
+        "Stop Loss",
+        "Take Profit",
+        "Trailing Stop",
+        "OCO Orders",
+        "Bracket Orders",
+        "Iceberg Orders"
+      ],
+      riskCalculators: {
+        positionSizing: "Kelly Criterion",
+        riskReward: "Automated calculation",
+        portfolioRisk: "VaR modeling",
+        correlationAnalysis: "Real-time updates",
+        stressTest: "Scenario analysis"
+      }
+    },
+    performanceTracking: {
+      realTimeMetrics: {
+        totalPnL: 24750,
+        dayPnL: 1240,
+        winRate: "74.5%",
+        avgWin: 890,
+        avgLoss: -320,
+        profitFactor: 2.78,
+        sharpeRatio: 1.87,
+        maxDrawdown: "8.2%",
+        totalTrades: 147,
+        activeTrades: 12
+      },
+      monthlyPerformance: [
+        { month: "Jan 2025", return: "+12.4%", volume: 156000, trades: 34 },
+        { month: "Dec 2024", return: "+8.7%", volume: 142000, trades: 41 },
+        { month: "Nov 2024", return: "+15.2%", volume: 189000, trades: 38 },
+        { month: "Oct 2024", return: "+6.1%", volume: 134000, trades: 29 },
+        { month: "Sep 2024", return: "+18.9%", volume: 201000, trades: 43 },
+        { month: "Aug 2024", return: "+4.3%", volume: 98000, trades: 26 }
+      ],
+      topPerformers: [
+        { product: "Athletic Wear", return: "+34.5%", volume: 67000 },
+        { product: "Sustainable Fashion", return: "+28.1%", volume: 52000 },
+        { product: "Designer Accessories", return: "+21.7%", volume: 89000 }
+      ]
+    },
+    marketAlerts: [
+      {
+        type: "Price Alert",
+        message: "Premium Denim Jackets approaching buy signal",
+        priority: "High",
+        time: "2 minutes ago",
+        action: "Consider entry position",
+        priceLevel: 79.25
+      },
+      {
+        type: "Volume Alert", 
+        message: "Unusual volume spike in Sustainable T-Shirts",
+        priority: "Medium",
+        time: "8 minutes ago",
+        action: "Monitor for breakout",
+        volumeIncrease: "+245%"
+      },
+      {
+        type: "News Alert",
+        message: "Fashion Week trends favor current holdings",
+        priority: "Medium",
+        time: "15 minutes ago",
+        action: "Hold positions",
+        impact: "Positive"
+      },
+      {
+        type: "Technical Alert",
+        message: "Designer Accessories breaking resistance",
+        priority: "High",
+        time: "22 minutes ago",
+        action: "Potential buy opportunity",
+        technicalLevel: 165.00
+      }
+    ]
+  });
   const [quoteSystemData, setQuoteSystemData] = useState({
     quoteProcess: {
       totalQuotes: 1847,
@@ -1044,6 +1320,12 @@ export default function WholesaleOrdering() {
     setQuoteStep(1);
   };
 
+  const handleTradingDetails = (tradingData: any) => {
+    setSelectedTradingData(tradingData);
+    setIsTradingDetailsModalOpen(true);
+    setTradingStep(1);
+  };
+
   const filteredBrands = mockBrands.filter(brand => {
     const matchesSearch = brand.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          brand.category.toLowerCase().includes(searchQuery.toLowerCase());
@@ -1325,7 +1607,14 @@ export default function WholesaleOrdering() {
                                 <Button
                                   size="sm"
                                   className="bg-black text-white hover:bg-gray-800"
-                                  onClick={() => handleQuickTrade(unit, 'buy')}
+                                  onClick={() => handleTradingDetails({
+                                    unit: unit,
+                                    tradeType: 'buy',
+                                    currentPrice: unit.currentPrice,
+                                    availableUnits: unit.availableUnits,
+                                    volume: unit.volume,
+                                    changePercentage: unit.changePercentage
+                                  })}
                                 >
                                   <PlusCircle className="h-3 w-3 mr-1" />
                                   Buy
@@ -3006,6 +3295,690 @@ export default function WholesaleOrdering() {
                     <>
                       <FileText className="h-4 w-4 mr-2" />
                       Submit Quote Request
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Trading Details Modal */}
+      <Dialog open={isTradingDetailsModalOpen} onOpenChange={() => setIsTradingDetailsModalOpen(false)}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Activity className="h-6 w-6" />
+              Advanced Trading Analysis System
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Progress Steps */}
+            <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  tradingStep >= 1 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  1
+                </div>
+                <span className={`text-sm ${tradingStep >= 1 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Market Analysis
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${tradingStep >= 2 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  tradingStep >= 2 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  2
+                </div>
+                <span className={`text-sm ${tradingStep >= 2 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Execution Strategies
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${tradingStep >= 3 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  tradingStep >= 3 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  3
+                </div>
+                <span className={`text-sm ${tradingStep >= 3 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Trading Tools
+                </span>
+              </div>
+              <div className={`flex-1 h-0.5 ${tradingStep >= 4 ? 'bg-black' : 'bg-gray-200'}`}></div>
+              <div className="flex items-center gap-2">
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                  tradingStep >= 4 ? 'bg-black text-white' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  4
+                </div>
+                <span className={`text-sm ${tradingStep >= 4 ? 'text-black font-medium' : 'text-gray-500'}`}>
+                  Performance & Alerts
+                </span>
+              </div>
+            </div>
+
+            {/* Current Trade Banner */}
+            <div className="rounded-lg p-4 border-l-4 bg-gradient-to-r from-green-50 to-blue-50 border-green-500">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h4 className="font-semibold text-black text-lg">
+                    {selectedTradingData?.tradeType.toUpperCase()} - {selectedTradingData?.unit?.productName}
+                  </h4>
+                  <p className="text-sm text-gray-600">
+                    ${tradingSystemData.marketOverview.totalVolume.toLocaleString()} volume • {tradingSystemData.marketOverview.activeTraders} traders • {tradingSystemData.marketOverview.avgDailyTrades} avg daily trades
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-green-100 text-green-800">
+                    <TrendingUp className="h-3 w-3 mr-1" />
+                    ${selectedTradingData?.currentPrice?.toFixed(2)}
+                  </Badge>
+                  <Badge className={`${
+                    selectedTradingData?.changePercentage > 0 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                  }`}>
+                    <Activity className="h-3 w-3 mr-1" />
+                    {selectedTradingData?.changePercentage > 0 ? '+' : ''}{selectedTradingData?.changePercentage?.toFixed(2)}%
+                  </Badge>
+                </div>
+              </div>
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-gray-600">Available Units</span>
+                  <span className="font-medium text-green-600">{selectedTradingData?.availableUnits?.toLocaleString()}</span>
+                </div>
+                <div className="flex gap-4 text-sm">
+                  <span className="text-gray-600">Market Cap: <span className="font-medium text-blue-600">${tradingSystemData.marketOverview.marketCap.toLocaleString()}</span></span>
+                  <span className="text-gray-600">Liquidity: <span className="font-medium text-purple-600">{tradingSystemData.marketOverview.liquidity}</span></span>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 1: Market Analysis */}
+            {tradingStep === 1 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Comprehensive Market Analysis</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2" />
+                        Buy Recommendations
+                      </h4>
+                      
+                      <div className="space-y-4">
+                        {tradingSystemData.tradeAnalysis.buyRecommendations.map((rec, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg border">
+                            <div className="flex items-start justify-between mb-3">
+                              <div>
+                                <h5 className="font-medium text-black">{rec.productName}</h5>
+                                <p className="text-gray-600 text-sm">{rec.category}</p>
+                              </div>
+                              <div className="text-right">
+                                <Badge className={`${
+                                  rec.riskLevel === 'Low' ? 'bg-green-100 text-green-800' :
+                                  rec.riskLevel === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-red-100 text-red-800'
+                                }`}>
+                                  {rec.riskLevel} Risk
+                                </Badge>
+                                <div className="text-xs text-gray-600 mt-1">{rec.confidence} Confidence</div>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-4 mb-4 text-sm">
+                              <div>
+                                <div className="text-gray-600">Current Price</div>
+                                <div className="font-bold text-black">${rec.currentPrice}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-600">Target Price</div>
+                                <div className="font-bold text-green-600">${rec.targetPrice}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-600">Return</div>
+                                <div className="font-bold text-blue-600">{rec.potentialReturn}</div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3 text-xs">
+                              <div>
+                                <span className="text-gray-600 font-medium">Technical Analysis:</span>
+                                <div className="mt-1 grid grid-cols-2 gap-2">
+                                  <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">RSI: {rec.technicalIndicators.rsi}</span>
+                                  <span className="px-2 py-1 bg-green-100 text-green-700 rounded">{rec.technicalIndicators.macd}</span>
+                                </div>
+                                <div className="mt-1 text-gray-700">{rec.technicalIndicators.movingAverage}</div>
+                              </div>
+                              
+                              <div>
+                                <span className="text-gray-600 font-medium">Trade Setup:</span>
+                                <div className="mt-1 flex flex-wrap gap-1">
+                                  <span className="px-2 py-1 bg-purple-100 text-purple-700 rounded">Entry: {rec.tradeSetup.entryRange}</span>
+                                  <span className="px-2 py-1 bg-red-100 text-red-700 rounded">Stop: ${rec.tradeSetup.stopLoss}</span>
+                                  <span className="px-2 py-1 bg-yellow-100 text-yellow-700 rounded">R:R {rec.tradeSetup.riskRewardRatio}</span>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="mt-3 flex items-center justify-between">
+                              <div className="text-xs text-gray-600">
+                                <span className="font-medium text-black">Timeframe:</span> {rec.timeframe}
+                              </div>
+                              <div className="text-xs text-gray-600">
+                                <span className="font-medium text-black">Volume:</span> {rec.volume.toLocaleString()}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3">📊 Market Sentiment Analysis</h5>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <div className="text-blue-700 font-medium">Overall Sentiment:</div>
+                          <div className="text-lg font-bold text-blue-600">{tradingSystemData.tradeAnalysis.marketSentiment.overall}</div>
+                        </div>
+                        <div>
+                          <div className="text-blue-700 font-medium">Fear & Greed Index:</div>
+                          <div className="text-lg font-bold text-blue-600">{tradingSystemData.tradeAnalysis.marketSentiment.fearGreedIndex}</div>
+                        </div>
+                        <div>
+                          <div className="text-blue-700 font-medium">Buy Pressure:</div>
+                          <div className="font-medium text-green-600">{tradingSystemData.tradeAnalysis.marketSentiment.buyPressure}</div>
+                        </div>
+                        <div>
+                          <div className="text-blue-700 font-medium">Institutional Flow:</div>
+                          <div className="font-medium text-purple-600">{tradingSystemData.tradeAnalysis.marketSentiment.institutionalFlow}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4">🎯 Risk Management</h4>
+                      
+                      <div className="space-y-4">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <h6 className="font-medium text-black mb-2">Portfolio Allocation</h6>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Low Risk:</span>
+                              <span className="font-medium text-green-600">{tradingSystemData.tradeAnalysis.riskManagement.portfolioAllocation.lowRisk}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">Medium Risk:</span>
+                              <span className="font-medium text-yellow-600">{tradingSystemData.tradeAnalysis.riskManagement.portfolioAllocation.mediumRisk}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-600">High Risk:</span>
+                              <span className="font-medium text-red-600">{tradingSystemData.tradeAnalysis.riskManagement.portfolioAllocation.highRisk}</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">{tradingSystemData.tradeAnalysis.riskManagement.diversificationScore}/10</div>
+                            <div className="text-xs text-gray-600">Diversification</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-black">{tradingSystemData.tradeAnalysis.riskManagement.sharpeRatio}</div>
+                            <div className="text-xs text-gray-600">Sharpe Ratio</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-red-600">{tradingSystemData.tradeAnalysis.riskManagement.maxDrawdown}</div>
+                            <div className="text-xs text-gray-600">Max Drawdown</div>
+                          </div>
+                          <div className="text-center">
+                            <div className="text-lg font-bold text-purple-600">{tradingSystemData.tradeAnalysis.riskManagement.volatilityScore}</div>
+                            <div className="text-xs text-gray-600">Volatility</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3">💡 Market Overview</h5>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                          <div className="text-green-700 font-medium">Trading Hours:</div>
+                          <div className="text-black">{tradingSystemData.marketOverview.tradingHours}</div>
+                        </div>
+                        <div>
+                          <div className="text-green-700 font-medium">Top Categories:</div>
+                          <div className="text-black">{tradingSystemData.marketOverview.topCategories}</div>
+                        </div>
+                        <div>
+                          <div className="text-green-700 font-medium">Price Volatility:</div>
+                          <div className="text-black">{tradingSystemData.marketOverview.priceVolatility}</div>
+                        </div>
+                        <div>
+                          <div className="text-green-700 font-medium">Active Traders:</div>
+                          <div className="text-black">{tradingSystemData.marketOverview.activeTraders.toLocaleString()}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Execution Strategies */}
+            {tradingStep === 2 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Advanced Execution Strategies</h3>
+                
+                <div className="space-y-4">
+                  {tradingSystemData.executionStrategies.map((strategy, index) => (
+                    <div key={index} className="p-6 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <h4 className="font-semibold text-black text-xl">{strategy.strategy}</h4>
+                          <p className="text-gray-600 text-sm">{strategy.description}</p>
+                        </div>
+                        <div className="text-right">
+                          <Badge className={`${
+                            strategy.riskLevel === 'Low' ? 'bg-green-100 text-green-800' :
+                            strategy.riskLevel.includes('Medium') ? 'bg-yellow-100 text-yellow-800' :
+                            'bg-red-100 text-red-800'
+                          } mb-1`}>
+                            {strategy.riskLevel} Risk
+                          </Badge>
+                          <div className="text-sm text-gray-600">Success: {strategy.successRate}</div>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-4 gap-4 mb-6">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-black">{strategy.fees}</div>
+                          <div className="text-xs text-gray-600">Trading Fees</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-blue-600">{strategy.executionTime}</div>
+                          <div className="text-xs text-gray-600">Execution Time</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-600">{strategy.successRate}</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-purple-600">{strategy.riskLevel}</div>
+                          <div className="text-xs text-gray-600">Risk Level</div>
+                        </div>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-black mb-3">✅ Advantages</h5>
+                          <div className="space-y-2">
+                            {strategy.advantages.map((advantage, advIndex) => (
+                              <div key={advIndex} className="flex items-center gap-2">
+                                <CheckCircle className="h-4 w-4 text-green-600 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{advantage}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div>
+                          <h5 className="font-medium text-black mb-3">⚠️ Considerations</h5>
+                          <div className="space-y-2">
+                            {strategy.disadvantages.map((disadvantage, disIndex) => (
+                              <div key={disIndex} className="flex items-center gap-2">
+                                <AlertCircle className="h-4 w-4 text-yellow-600 flex-shrink-0" />
+                                <span className="text-sm text-gray-700">{disadvantage}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="text-blue-800 font-medium mb-1">Best For:</div>
+                        <div className="text-blue-700 text-sm">{strategy.bestFor}</div>
+                      </div>
+
+                      <div className="mt-4 flex justify-end">
+                        <Button size="sm" className="bg-black text-white">
+                          <Zap className="h-4 w-4 mr-2" />
+                          Use This Strategy
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Step 3: Trading Tools */}
+            {tradingStep === 3 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Professional Trading Tools</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <BarChart3 className="h-5 w-5 mr-2" />
+                        Advanced Charts
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-2 gap-4 text-sm">
+                          <div>
+                            <div className="text-gray-600">Technical Indicators:</div>
+                            <div className="font-bold text-black">{tradingSystemData.tradingTools.advancedCharts.technicalIndicators}</div>
+                          </div>
+                          <div>
+                            <div className="text-gray-600">Chart Types:</div>
+                            <div className="font-bold text-black">{tradingSystemData.tradingTools.advancedCharts.chartTypes}</div>
+                          </div>
+                          <div>
+                            <div className="text-gray-600">Timeframes:</div>
+                            <div className="font-bold text-black">{tradingSystemData.tradingTools.advancedCharts.timeframes}</div>
+                          </div>
+                          <div>
+                            <div className="text-gray-600">Pattern Recognition:</div>
+                            <div className="font-bold text-black">{tradingSystemData.tradingTools.advancedCharts.patternRecognition}</div>
+                          </div>
+                        </div>
+
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="text-sm font-medium text-black mb-2">Features Available:</div>
+                          <div className="flex flex-wrap gap-2 text-xs">
+                            <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded">Custom Indicators: {tradingSystemData.tradingTools.advancedCharts.customIndicators}</span>
+                            <span className="px-2 py-1 bg-green-100 text-green-700 rounded">Alerts: {tradingSystemData.tradingTools.advancedCharts.alerts}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3">📋 Order Types</h5>
+                      <div className="grid grid-cols-2 gap-2">
+                        {tradingSystemData.tradingTools.orderTypes.map((orderType, index) => (
+                          <div key={index} className="p-2 bg-white rounded border text-sm">
+                            <div className="font-medium text-black">{orderType}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Calculator className="h-5 w-5 mr-2" />
+                        Risk Calculators
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Position Sizing</div>
+                          <div className="text-sm text-gray-700">{tradingSystemData.tradingTools.riskCalculators.positionSizing}</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Risk/Reward Analysis</div>
+                          <div className="text-sm text-gray-700">{tradingSystemData.tradingTools.riskCalculators.riskReward}</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Portfolio Risk</div>
+                          <div className="text-sm text-gray-700">{tradingSystemData.tradingTools.riskCalculators.portfolioRisk}</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg">
+                          <div className="font-medium text-black mb-2">Correlation Analysis</div>
+                          <div className="text-sm text-gray-700">{tradingSystemData.tradingTools.riskCalculators.correlationAnalysis}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h5 className="font-medium text-green-800 mb-3">🔧 Quick Tools</h5>
+                      <div className="space-y-2">
+                        <Button size="sm" className="w-full bg-black text-white">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Open Advanced Charts
+                        </Button>
+                        <Button size="sm" variant="outline" className="w-full border-blue-600 text-blue-600">
+                          <Calculator className="h-4 w-4 mr-2" />
+                          Position Size Calculator
+                        </Button>
+                        <Button size="sm" variant="outline" className="w-full border-green-600 text-green-600">
+                          <AlertCircle className="h-4 w-4 mr-2" />
+                          Set Price Alerts
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Step 4: Performance & Alerts */}
+            {tradingStep === 4 && (
+              <div className="space-y-6">
+                <h3 className="text-lg font-semibold text-black mb-4">Performance Tracking & Market Alerts</h3>
+                
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <Activity className="h-5 w-5 mr-2" />
+                        Real-Time Performance
+                      </h4>
+                      
+                      <div className="grid grid-cols-2 gap-4 mb-4">
+                        <div className="text-center">
+                          <div className="text-xl font-bold text-green-600">${tradingSystemData.performanceTracking.realTimeMetrics.totalPnL.toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Total P&L</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-xl font-bold text-blue-600">${tradingSystemData.performanceTracking.realTimeMetrics.dayPnL.toLocaleString()}</div>
+                          <div className="text-sm text-gray-600">Today P&L</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-xl font-bold text-black">{tradingSystemData.performanceTracking.realTimeMetrics.winRate}</div>
+                          <div className="text-sm text-gray-600">Win Rate</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-xl font-bold text-purple-600">{tradingSystemData.performanceTracking.realTimeMetrics.profitFactor}</div>
+                          <div className="text-sm text-gray-600">Profit Factor</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                          <span className="text-sm text-gray-600">Average Win:</span>
+                          <span className="font-medium text-green-600">${tradingSystemData.performanceTracking.realTimeMetrics.avgWin}</span>
+                        </div>
+                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                          <span className="text-sm text-gray-600">Average Loss:</span>
+                          <span className="font-medium text-red-600">${tradingSystemData.performanceTracking.realTimeMetrics.avgLoss}</span>
+                        </div>
+                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                          <span className="text-sm text-gray-600">Sharpe Ratio:</span>
+                          <span className="font-medium text-blue-600">{tradingSystemData.performanceTracking.realTimeMetrics.sharpeRatio}</span>
+                        </div>
+                        <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                          <span className="text-sm text-gray-600">Max Drawdown:</span>
+                          <span className="font-medium text-red-600">{tradingSystemData.performanceTracking.realTimeMetrics.maxDrawdown}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h5 className="font-medium text-blue-800 mb-3">🏆 Top Performers</h5>
+                      <div className="space-y-3">
+                        {tradingSystemData.performanceTracking.topPerformers.map((performer, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-white rounded border">
+                            <div>
+                              <div className="font-medium text-black text-sm">{performer.product}</div>
+                              <div className="text-xs text-gray-600">Volume: ${performer.volume.toLocaleString()}</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="font-bold text-green-600">{performer.return}</div>
+                              <div className="text-xs text-gray-600">Return</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <h4 className="font-semibold text-black text-lg mb-4 flex items-center">
+                        <AlertCircle className="h-5 w-5 mr-2" />
+                        Market Alerts
+                      </h4>
+                      
+                      <div className="space-y-3">
+                        {tradingSystemData.marketAlerts.map((alert, index) => (
+                          <div key={index} className={`p-3 rounded-lg border ${
+                            alert.priority === 'High' ? 'bg-red-50 border-red-200' :
+                            alert.priority === 'Medium' ? 'bg-yellow-50 border-yellow-200' :
+                            'bg-blue-50 border-blue-200'
+                          }`}>
+                            <div className="flex items-start justify-between mb-2">
+                              <div className="flex items-center gap-2">
+                                <Badge className={`${
+                                  alert.priority === 'High' ? 'bg-red-100 text-red-800' :
+                                  alert.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-blue-100 text-blue-800'
+                                } text-xs`}>
+                                  {alert.type}
+                                </Badge>
+                                <span className={`text-xs ${
+                                  alert.priority === 'High' ? 'text-red-600' :
+                                  alert.priority === 'Medium' ? 'text-yellow-600' :
+                                  'text-blue-600'
+                                }`}>
+                                  {alert.priority}
+                                </span>
+                              </div>
+                              <span className="text-xs text-gray-600">{alert.time}</span>
+                            </div>
+                            <div className="text-sm text-black mb-2">{alert.message}</div>
+                            <div className={`text-xs font-medium ${
+                              alert.priority === 'High' ? 'text-red-700' :
+                              alert.priority === 'Medium' ? 'text-yellow-700' :
+                              'text-blue-700'
+                            }`}>
+                              Action: {alert.action}
+                            </div>
+                            {alert.priceLevel && (
+                              <div className="text-xs text-gray-600 mt-1">
+                                Price Level: ${alert.priceLevel}
+                              </div>
+                            )}
+                            {alert.volumeIncrease && (
+                              <div className="text-xs text-gray-600 mt-1">
+                                Volume: {alert.volumeIncrease}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <h5 className="font-medium text-black mb-3">📈 Monthly Performance</h5>
+                      <div className="space-y-2">
+                        {tradingSystemData.performanceTracking.monthlyPerformance.slice(0, 4).map((month, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white rounded border text-sm">
+                            <div>{month.month}</div>
+                            <div className="flex items-center gap-3">
+                              <span className="font-medium text-green-600">{month.return}</span>
+                              <span className="text-gray-600">{month.trades} trades</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                  <h5 className="font-medium text-green-800 mb-3">🎯 Trading Summary</h5>
+                  <div className="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-lg font-bold text-black">{tradingSystemData.performanceTracking.realTimeMetrics.totalTrades}</div>
+                      <div className="text-xs text-green-700">Total Trades</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-blue-600">{tradingSystemData.performanceTracking.realTimeMetrics.activeTrades}</div>
+                      <div className="text-xs text-green-700">Active Trades</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-green-600">{tradingSystemData.performanceTracking.realTimeMetrics.winRate}</div>
+                      <div className="text-xs text-green-700">Success Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-lg font-bold text-purple-600">{tradingSystemData.performanceTracking.realTimeMetrics.profitFactor}</div>
+                      <div className="text-xs text-green-700">Profit Factor</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {tradingStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setTradingStep(tradingStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ArrowRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {tradingStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to execute {selectedTradingData?.tradeType} trade?</div>
+                    <div className="text-xl font-bold text-black">${selectedTradingData?.currentPrice?.toFixed(2)} current price</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (tradingStep < 4) {
+                      setTradingStep(tradingStep + 1);
+                    } else {
+                      // Execute trade
+                      toast({
+                        title: "Trade Analysis Complete!",
+                        description: `Comprehensive ${selectedTradingData?.tradeType} analysis for ${selectedTradingData?.unit?.productName} completed. All systems ready for execution.`,
+                      });
+                      setIsTradingDetailsModalOpen(false);
+                      setTradingStep(1);
+                    }
+                  }}
+                >
+                  {tradingStep === 4 ? (
+                    <>
+                      <Activity className="h-4 w-4 mr-2" />
+                      Execute Trade
                     </>
                   ) : (
                     <>
