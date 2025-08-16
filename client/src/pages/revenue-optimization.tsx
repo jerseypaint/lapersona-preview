@@ -5671,11 +5671,11 @@ export default function RevenueOptimization() {
             <DialogHeader className="border-b border-black pb-4">
               <DialogTitle className="flex items-center gap-3 text-black">
                 <div className="relative">
-                  <Zap className="h-6 w-6 text-cyan-500" />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
+                  <Zap className="h-6 w-6 text-black" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full animate-pulse"></div>
                 </div>
                 <span className="text-2xl font-bold">Automation Configuration Center</span>
-                <Badge className="bg-cyan-600 text-white animate-pulse border-0">
+                <Badge className="bg-black text-white animate-pulse border-0">
                   <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
                   AUTOMATION
                 </Badge>
@@ -5687,19 +5687,19 @@ export default function RevenueOptimization() {
 
             <div className="space-y-6 mt-6">
               {/* 4-Step Process Navigation */}
-              <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-200">
+              <div className="bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-6 border border-black">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-cyan-800">🔧 Configuration Process: Step {automationCurrentStep} of 4</h3>
+                  <h3 className="text-xl font-bold text-black">🔧 Configuration Process: Step {automationCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
                       toast({
                         title: "🔧 Automation Configuration",
                         description: "Advanced automation rule configuration with intelligent triggers and performance optimization activated",
-                        className: "bg-cyan-50 border-cyan-200"
+                        className: "bg-white border-black"
                       });
                       setAutomationCurrentStep(automationCurrentStep === 4 ? 1 : automationCurrentStep + 1);
                     }}
-                    className="bg-cyan-600 text-white hover:bg-cyan-700"
+                    className="bg-black text-white hover:bg-gray-800"
                   >
                     {automationCurrentStep === 4 ? "🔄 Restart Configuration" : "⏭️ Next Step"}
                   </Button>
@@ -5707,12 +5707,12 @@ export default function RevenueOptimization() {
                 
                 <div className="grid grid-cols-4 gap-4">
                   {[
-                    { step: 1, title: "🔧 Rule Setup", desc: "Automation rule configuration", color: automationCurrentStep >= 1 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 2, title: "⚡ Trigger Configuration", desc: "Trigger conditions setup", color: automationCurrentStep >= 2 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 3, title: "🎯 Action Parameters", desc: "Execution and response settings", color: automationCurrentStep >= 3 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 4, title: "📊 Performance Tuning", desc: "Optimization and monitoring", color: automationCurrentStep >= 4 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" }
+                    { step: 1, title: "🔧 Rule Setup", desc: "Automation rule configuration", color: automationCurrentStep >= 1 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚡ Trigger Configuration", desc: "Trigger conditions setup", color: automationCurrentStep >= 2 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Action Parameters", desc: "Execution and response settings", color: automationCurrentStep >= 3 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Performance Tuning", desc: "Optimization and monitoring", color: automationCurrentStep >= 4 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" }
                   ].map((phase) => (
-                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-cyan-200`}>
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-black`}>
                       <div className="font-semibold text-sm">{phase.title}</div>
                       <div className="text-xs mt-1">{phase.desc}</div>
                     </div>
@@ -5727,7 +5727,7 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <Zap className="h-5 w-5 text-cyan-600" />
+                        <Zap className="h-5 w-5 text-black" />
                         Automation Rule: {selectedAutomationRule.name}
                       </CardTitle>
                       <CardDescription className="text-gray-600">
@@ -5736,10 +5736,10 @@ export default function RevenueOptimization() {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
-                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-black">
                           <div className="text-center">
-                            <div className="text-sm font-bold text-cyan-600 mb-2">Automation Rule Configuration</div>
-                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-cyan-300">
+                            <div className="text-sm font-bold text-black mb-2">Automation Rule Configuration</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-black">
                               {selectedAutomationRule.name.toUpperCase()}
                             </div>
                             <div className="grid grid-cols-4 gap-4 text-center">
@@ -5841,10 +5841,10 @@ export default function RevenueOptimization() {
                           </div>
                         </div>
 
-                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-black">
                           <div className="flex items-center gap-2 mb-2">
-                            <Lightbulb className="h-4 w-4 text-cyan-600" />
-                            <span className="text-cyan-800 font-medium">Automation Intelligence</span>
+                            <Lightbulb className="h-4 w-4 text-black" />
+                            <span className="text-black font-medium">Automation Intelligence</span>
                           </div>
                           <div className="text-xs text-gray-700 space-y-1">
                             <div>• Advanced automation system provides intelligent {selectedAutomationRule.category} optimization with {selectedAutomationRule.frequency.toLowerCase()} execution cycles</div>
@@ -5972,10 +5972,10 @@ export default function RevenueOptimization() {
                           </div>
                         </div>
 
-                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-black">
                           <div className="flex items-center gap-2 mb-2">
-                            <Zap className="h-4 w-4 text-indigo-600" />
-                            <span className="text-indigo-800 font-medium">Advanced Automation Intelligence</span>
+                            <Zap className="h-4 w-4 text-black" />
+                            <span className="text-black font-medium">Advanced Automation Intelligence</span>
                           </div>
                           <div className="text-xs text-gray-700 space-y-1">
                             <div>• Smart automation system provides {selectedAutomationRule.frequency.toLowerCase()} optimization with intelligent trigger detection</div>
@@ -5995,23 +5995,23 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <Zap className="h-5 w-5 text-cyan-600" />
+                        <Zap className="h-5 w-5 text-black" />
                         Automation Controls
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <div className="text-center p-4 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
-                        <div className="text-sm font-bold text-cyan-600 mb-2">🔧 Automation Control Panel</div>
+                      <div className="text-center p-4 bg-gradient-to-br from-gray-50 to-slate-50 rounded-lg border border-black">
+                        <div className="text-sm font-bold text-black mb-2">🔧 Automation Control Panel</div>
                         <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
                           Advanced automation configuration for {selectedAutomationRule.name} with intelligent execution control
                         </div>
                         <Button 
-                          className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold mb-2"
+                          className="w-full bg-black hover:bg-gray-800 text-white font-bold mb-2"
                           onClick={() => {
                             toast({
                               title: "🔧 Automation Updated",
                               description: `Configuration saved for ${selectedAutomationRule.name}`,
-                              className: "bg-cyan-50 border-cyan-200"
+                              className: "bg-white border-black"
                             });
                           }}
                         >
@@ -6021,7 +6021,7 @@ export default function RevenueOptimization() {
                       </div>
                       
                       <div className="space-y-2">
-                        <Button variant="outline" className="w-full border-cyan-500 text-cyan-600 hover:bg-cyan-50">
+                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
                           <Settings className="h-4 w-4 mr-2" />
                           Advanced Settings
                         </Button>
@@ -6148,10 +6148,10 @@ export default function RevenueOptimization() {
                         </div>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                      <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-3 rounded border border-black">
                         <div className="flex items-center gap-2 mb-1">
-                          <Zap className="h-4 w-4 text-green-600" />
-                          <span className="text-green-800 font-medium text-sm">Automation Optimized</span>
+                          <Zap className="h-4 w-4 text-black" />
+                          <span className="text-black font-medium text-sm">Automation Optimized</span>
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedAutomationRule.name} is perfectly configured with {selectedAutomationRule.frequency.toLowerCase()} execution and {selectedAutomationRule.impact} impact!
