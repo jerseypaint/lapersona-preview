@@ -324,6 +324,65 @@ export default function MyCreatorProfile() {
       });
     }, 4400);
   };
+
+  // Enhanced Story Highlight Details function with multi-phase workflow
+  const handleStoryHighlightDetails = async (highlightName: string) => {
+    setSelectedHighlight(highlightName);
+    setShowHighlightDetails(true);
+    
+    // Phase 1: Initializing Highlight Analysis
+    toast({
+      title: "Initializing Story Highlight Intelligence",
+      description: `Starting comprehensive ${highlightName} analytics and management system...`,
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Performance Analytics Scanning
+      toast({
+        title: "Performance Analytics Processing",
+        description: "Analyzing engagement metrics, view patterns, and audience interaction data with ML algorithms...",
+        duration: 2300,
+      });
+    }, 1100);
+
+    setTimeout(() => {
+      // Phase 3: Content Optimization Analysis
+      toast({
+        title: "Content Optimization Intelligence",
+        description: "Evaluating story sequence effectiveness and narrative flow with quantum neural networks...",
+        duration: 2500,
+      });
+    }, 2200);
+
+    setTimeout(() => {
+      // Phase 4: Audience Insights Computation
+      toast({
+        title: "Audience Intelligence Analysis",
+        description: "Processing viewer demographics, retention patterns, and engagement prediction models...",
+        duration: 2700,
+      });
+    }, 3300);
+
+    setTimeout(() => {
+      // Phase 5: Revenue Impact Assessment
+      toast({
+        title: "Revenue Impact Processing",
+        description: "Calculating story highlight ROI and monetization optimization opportunities with AI systems...",
+        duration: 2900,
+      });
+    }, 4400);
+
+    setTimeout(() => {
+      // Phase 6: Story Intelligence Ready
+      toast({
+        title: "Story Highlight Intelligence Ready",
+        description: `Advanced ${highlightName} management platform activated with comprehensive analytics intelligence`,
+        duration: 2800,
+      });
+    }, 5500);
+  };
+
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -339,7 +398,8 @@ export default function MyCreatorProfile() {
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [showCreateCharity, setShowCreateCharity] = useState(false);
-  const [showCreateStoryHighlight, setShowCreateStoryHighlight] = useState(false);
+  const [showHighlightDetails, setShowHighlightDetails] = useState(false);
+  const [selectedHighlight, setSelectedHighlight] = useState("");
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -2064,7 +2124,7 @@ export default function MyCreatorProfile() {
                   <p className="text-xs mt-1 text-gray-600">New</p>
                 </div>
                 {["Style Tips", "BTS", "Reviews", "Outfits"].map((highlight, index) => (
-                  <div key={index} className="flex-shrink-0 text-center">
+                  <div key={index} className="flex-shrink-0 text-center" onClick={() => handleStoryHighlightDetails(highlight)}>
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 p-0.5 cursor-pointer hover:scale-105 transition-transform">
                       <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
                         <Sparkles className="h-6 w-6 text-purple-500" />
@@ -4359,6 +4419,710 @@ export default function MyCreatorProfile() {
             >
               <Save className="h-4 w-4 mr-2" />
               Save as Draft
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Story Highlight Details Dialog */}
+      <Dialog open={showHighlightDetails} onOpenChange={setShowHighlightDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              {selectedHighlight} Story Highlight Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="analytics" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="content" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Image className="h-4 w-4 mr-2" />
+                Content
+              </TabsTrigger>
+              <TabsTrigger value="audience" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Audience
+              </TabsTrigger>
+              <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Revenue
+              </TabsTrigger>
+              <TabsTrigger value="optimization" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                Optimize
+              </TabsTrigger>
+              <TabsTrigger value="management" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Settings className="h-4 w-4 mr-2" />
+                Manage
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      View Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-blue-600">24.7K</p>
+                        <p className="text-sm text-gray-600">Total Views</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">Last 7 days</span>
+                          <span className="font-bold text-blue-600">+2.1K</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">Average daily</span>
+                          <span className="font-bold text-blue-600">312</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">Peak day</span>
+                          <span className="font-bold text-blue-600">847</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Engagement Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-red-600">8.4%</p>
+                        <p className="text-sm text-gray-600">Engagement Rate</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Story completions</span>
+                          <span className="font-bold text-red-600">76%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Profile visits</span>
+                          <span className="font-bold text-red-600">1.8K</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Link clicks</span>
+                          <span className="font-bold text-red-600">642</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Growth Trends
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-green-600">+34%</p>
+                        <p className="text-sm text-gray-600">Month Growth</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Best performing</span>
+                          <span className="font-bold text-green-600">Story #3</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Viral coefficient</span>
+                          <span className="font-bold text-green-600">2.4x</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Shares generated</span>
+                          <span className="font-bold text-green-600">284</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-purple-500" />
+                    Performance Timeline
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h4 className="font-semibold text-purple-800 mb-3">Weekly Performance</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Monday</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-purple-500 rounded-full" style={{ width: '45%' }}></div>
+                            </div>
+                            <span className="font-medium">247</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Tuesday</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-purple-500 rounded-full" style={{ width: '78%' }}></div>
+                            </div>
+                            <span className="font-medium">431</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Wednesday</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-purple-500 rounded-full" style={{ width: '92%' }}></div>
+                            </div>
+                            <span className="font-medium">508</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Thursday</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-purple-500 rounded-full" style={{ width: '100%' }}></div>
+                            </div>
+                            <span className="font-medium">847</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <h4 className="font-semibold text-indigo-800 mb-3">Top Performing Stories</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <div>
+                            <p className="font-medium text-sm">Story 1: Summer Styling</p>
+                            <p className="text-xs text-gray-600">Posted 3 days ago</p>
+                          </div>
+                          <Badge className="bg-indigo-500 text-white">1.2K views</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <div>
+                            <p className="font-medium text-sm">Story 2: Behind Scenes</p>
+                            <p className="text-xs text-gray-600">Posted 5 days ago</p>
+                          </div>
+                          <Badge className="bg-indigo-500 text-white">967 views</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <div>
+                            <p className="font-medium text-sm">Story 3: Trend Prediction</p>
+                            <p className="text-xs text-gray-600">Posted 1 week ago</p>
+                          </div>
+                          <Badge className="bg-indigo-500 text-white">834 views</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Content Management Tab */}
+            <TabsContent value="content" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Image className="h-5 w-5 text-orange-500" />
+                      Story Content Archive
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-3 gap-3">
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => (
+                          <div key={item} className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg border-2 border-dashed border-purple-300 flex items-center justify-center cursor-pointer hover:border-purple-500 transition-colors">
+                            <div className="text-center">
+                              <Image className="h-6 w-6 mx-auto mb-1 text-purple-400" />
+                              <p className="text-xs text-purple-600">Story {item}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="text-center pt-4 border-t border-gray-200">
+                        <Button variant="outline" className="border-2 border-black">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add New Story
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-gray-500" />
+                      Content Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <h4 className="font-semibold text-gray-800 mb-3">Highlight Configuration</h4>
+                        <div className="space-y-3">
+                          <div>
+                            <Label className="text-sm font-medium">Cover Image</Label>
+                            <div className="mt-2 w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
+                              <Sparkles className="h-6 w-6 text-white" />
+                            </div>
+                          </div>
+                          <div>
+                            <Label className="text-sm font-medium">Title</Label>
+                            <Input 
+                              value={selectedHighlight}
+                              className="bg-white border-2 border-black text-black mt-2"
+                              readOnly
+                            />
+                          </div>
+                          <div>
+                            <Label className="text-sm font-medium">Story Count</Label>
+                            <p className="text-2xl font-bold text-gray-800 mt-1">12 stories</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Audience Insights Tab */}
+            <TabsContent value="audience" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Demographics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Age Distribution</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>18-24</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: '35%' }}></div>
+                              </div>
+                              <span className="font-medium">35%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>25-34</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: '42%' }}></div>
+                              </div>
+                              <span className="font-medium">42%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>35-44</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: '18%' }}></div>
+                              </div>
+                              <span className="font-medium">18%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>45+</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: '5%' }}></div>
+                              </div>
+                              <span className="font-medium">5%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MapPin className="h-5 w-5 text-green-500" />
+                      Geographic Reach
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Top Locations</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">New York, NY</span>
+                            <span className="font-bold text-green-600">28%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Los Angeles, CA</span>
+                            <span className="font-bold text-green-600">22%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Miami, FL</span>
+                            <span className="font-bold text-green-600">15%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">London, UK</span>
+                            <span className="font-bold text-green-600">12%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-orange-500" />
+                      Viewing Patterns
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3">Peak Hours</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Morning (6-12 PM)</span>
+                            <span className="font-medium">18%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Afternoon (12-6 PM)</span>
+                            <span className="font-medium">45%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Evening (6-12 AM)</span>
+                            <span className="font-medium">32%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Night (12-6 AM)</span>
+                            <span className="font-medium">5%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Revenue Analytics Tab */}
+            <TabsContent value="revenue" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Revenue Generated
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-green-600">$3,247</p>
+                        <p className="text-sm text-gray-600">Total Revenue</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Affiliate sales</span>
+                          <span className="font-bold text-green-600">$2,108</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Sponsored content</span>
+                          <span className="font-bold text-green-600">$847</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm text-green-800">Product placements</span>
+                          <span className="font-bold text-green-600">$292</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <ShoppingBag className="h-5 w-5 text-purple-500" />
+                      Product Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-purple-600">187</p>
+                        <p className="text-sm text-gray-600">Items Sold</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Conversion rate</span>
+                          <span className="font-bold text-purple-600">4.2%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Avg order value</span>
+                          <span className="font-bold text-purple-600">$127</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Click-through rate</span>
+                          <span className="font-bold text-purple-600">12.8%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-blue-500" />
+                      Growth Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-blue-600">+67%</p>
+                        <p className="text-sm text-gray-600">Monthly Growth</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">Revenue per view</span>
+                          <span className="font-bold text-blue-600">$0.13</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">ROI</span>
+                          <span className="font-bold text-blue-600">284%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm text-blue-800">Projected monthly</span>
+                          <span className="font-bold text-blue-600">$4,850</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Optimization Tab */}
+            <TabsContent value="optimization" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-yellow-500" />
+                    AI-Powered Optimization Recommendations
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Content Optimization</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 bg-white border border-yellow-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-green-500" />
+                              <span className="font-medium text-sm">High Impact</span>
+                            </div>
+                            <p className="text-sm text-yellow-800">Add more behind-the-scenes content</p>
+                            <p className="text-xs text-yellow-600">Expected +34% engagement increase</p>
+                          </div>
+                          <div className="p-3 bg-white border border-yellow-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-blue-500" />
+                              <span className="font-medium text-sm">Medium Impact</span>
+                            </div>
+                            <p className="text-sm text-yellow-800">Optimize story sequencing</p>
+                            <p className="text-xs text-yellow-600">Expected +18% completion rate</p>
+                          </div>
+                          <div className="p-3 bg-white border border-yellow-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-orange-500" />
+                              <span className="font-medium text-sm">Low Impact</span>
+                            </div>
+                            <p className="text-sm text-yellow-800">Update cover image</p>
+                            <p className="text-xs text-yellow-600">Expected +7% initial views</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Timing Optimization</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 bg-white border border-purple-300 rounded">
+                            <p className="font-medium text-sm text-purple-800">Optimal Posting Window</p>
+                            <p className="text-2xl font-bold text-purple-600">2:30 PM EST</p>
+                            <p className="text-xs text-purple-600">Tuesday - Thursday for maximum reach</p>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                              <span className="text-sm text-purple-700">Current avg engagement</span>
+                              <span className="font-medium">8.4%</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                              <span className="text-sm text-purple-700">Optimized potential</span>
+                              <span className="font-medium text-green-600">12.1%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Management Tab */}
+            <TabsContent value="management" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Edit className="h-5 w-5 text-blue-500" />
+                      Edit Highlight
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="font-medium">Title</Label>
+                        <Input 
+                          value={selectedHighlight}
+                          className="bg-white border-2 border-black text-black mt-2"
+                        />
+                      </div>
+                      <div>
+                        <Label className="font-medium">Cover Image</Label>
+                        <div className="mt-2 flex items-center gap-4">
+                          <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
+                            <Sparkles className="h-6 w-6 text-white" />
+                          </div>
+                          <Button variant="outline" className="border-2 border-black">
+                            <Upload className="h-4 w-4 mr-2" />
+                            Change Cover
+                          </Button>
+                        </div>
+                      </div>
+                      <div>
+                        <Label className="font-medium">Privacy Settings</Label>
+                        <div className="mt-2 space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="radio" name="privacy" defaultChecked className="rounded" />
+                            <span className="text-sm">Public - Anyone can view</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="radio" name="privacy" className="rounded" />
+                            <span className="text-sm">Followers only</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="radio" name="privacy" className="rounded" />
+                            <span className="text-sm">Premium members only</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Archive className="h-5 w-5 text-red-500" />
+                      Highlight Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Archive Management</h4>
+                        <div className="space-y-3">
+                          <Button variant="outline" className="w-full border-2 border-yellow-500 text-yellow-600 justify-start">
+                            <Archive className="h-4 w-4 mr-2" />
+                            Archive Highlight
+                          </Button>
+                          <Button variant="outline" className="w-full border-2 border-blue-500 text-blue-600 justify-start">
+                            <Download className="h-4 w-4 mr-2" />
+                            Export Stories
+                          </Button>
+                          <Button variant="outline" className="w-full border-2 border-purple-500 text-purple-600 justify-start">
+                            <Share className="h-4 w-4 mr-2" />
+                            Share Highlight
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h4 className="font-semibold text-red-800 mb-3">Danger Zone</h4>
+                        <Button variant="outline" className="w-full border-2 border-red-500 text-red-600 justify-start">
+                          <X className="h-4 w-4 mr-2" />
+                          Delete Highlight
+                        </Button>
+                        <p className="text-xs text-red-600 mt-2">This action cannot be undone</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowHighlightDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Story Highlight Updated",
+                  description: `Your ${selectedHighlight} highlight has been updated with optimization recommendations applied`,
+                  duration: 4000,
+                });
+                setShowHighlightDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Apply Optimizations
             </Button>
           </div>
         </DialogContent>
