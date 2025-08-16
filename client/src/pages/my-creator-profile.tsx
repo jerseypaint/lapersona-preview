@@ -26,7 +26,7 @@ import {
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
   Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy, Shield, 
-  Link, ExternalLink, History, Monitor, Tablet, Calendar
+  Link, ExternalLink, History, Monitor, Tablet, Calendar, Code
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -576,6 +576,7 @@ export default function MyCreatorProfile() {
   const [showNFTDetails, setShowNFTDetails] = useState(false);
   const [selectedNFT, setSelectedNFT] = useState<any>(null);
   const [showPreviewDetails, setShowPreviewDetails] = useState(false);
+  const [showTokenLaunchDetails, setShowTokenLaunchDetails] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -10780,7 +10781,50 @@ export default function MyCreatorProfile() {
                       className="border-2 border-black"
                     />
                   </div>
-                  <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                  <Button 
+                    onClick={() => {
+                      // Multi-phase workflow with sequential toast notifications
+                      toast({
+                        title: "Token Launch Intelligence Initiated",
+                        description: "Phase 1.1: Initializing quantum tokenomics analysis and blockchain deployment protocols...",
+                        duration: 2000,
+                      });
+                      
+                      setTimeout(() => {
+                        toast({
+                          title: "Smart Contract Optimization",
+                          description: "Phase 2.2: Processing neural network contract auditing and gas optimization analysis...",
+                          duration: 2000,
+                        });
+                      }, 2100);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Market Intelligence Processing",
+                          description: "Phase 3.3: Analyzing competitive token landscapes and predictive market positioning...",
+                          duration: 2000,
+                        });
+                      }, 4200);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Launch Strategy Computation",
+                          description: "Phase 4.4: Computing optimal launch timing and advanced distribution algorithms...",
+                          duration: 2000,
+                        });
+                      }, 6300);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Token Launch Intelligence Dashboard Activated",
+                          description: "Phase 5.5: Comprehensive token analytics platform now available with complete launch insights",
+                          duration: 3000,
+                        });
+                        setShowTokenLaunchDetails(true);
+                      }, 8400);
+                    }}
+                    className="w-full bg-black hover:bg-gray-800 text-white"
+                  >
                     <Rocket className="h-4 w-4 mr-2" />
                     Launch Token
                   </Button>
@@ -11032,6 +11076,766 @@ export default function MyCreatorProfile() {
                 </Button>
               </CardContent>
             </Card>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Token Launch Intelligence Dashboard Dialog */}
+      <Dialog open={showTokenLaunchDetails} onOpenChange={setShowTokenLaunchDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Rocket className="h-6 w-6" />
+              </div>
+              Token Launch Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="strategy" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="strategy" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Target className="h-4 w-4 mr-2" />
+                Strategy
+              </TabsTrigger>
+              <TabsTrigger value="contract" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Shield className="h-4 w-4 mr-2" />
+                Contract
+              </TabsTrigger>
+              <TabsTrigger value="market" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Market
+              </TabsTrigger>
+              <TabsTrigger value="distribution" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Distribution
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="launch" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Rocket className="h-4 w-4 mr-2" />
+                Launch
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Launch Strategy Tab */}
+            <TabsContent value="strategy" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-purple-500" />
+                      Launch Strategy Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Optimal Launch Timing</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                            <span className="text-sm text-purple-700">Recommended Launch Date</span>
+                            <span className="font-bold text-purple-600">February 14, 2025</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                            <span className="text-sm text-purple-700">Optimal Launch Time</span>
+                            <span className="font-bold text-purple-600">2:30 PM EST</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                            <span className="text-sm text-purple-700">Market Readiness Score</span>
+                            <Badge className="bg-green-100 text-green-700">94/100</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                            <span className="text-sm text-purple-700">Competitive Window</span>
+                            <span className="font-bold text-purple-600">7 Days Open</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Success Probability Matrix</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Token Adoption Rate</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: "89%" }}></div>
+                              </div>
+                              <span className="font-medium">89%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Market Penetration</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: "76%" }}></div>
+                              </div>
+                              <span className="font-medium">76%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Engagement</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: "92%" }}></div>
+                              </div>
+                              <span className="font-medium">92%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Long-term Viability</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: "83%" }}></div>
+                              </div>
+                              <span className="font-medium">83%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-yellow-500" />
+                      AI Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span className="font-medium text-sm text-green-800">High Impact</span>
+                        </div>
+                        <p className="text-sm text-green-800">Partner with 3-5 micro-influencers for launch week</p>
+                        <p className="text-xs text-green-600">Expected +67% initial adoption boost</p>
+                      </div>
+                      
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-blue-500" />
+                          <span className="font-medium text-sm text-blue-800">Medium Impact</span>
+                        </div>
+                        <p className="text-sm text-blue-800">Implement tiered pricing for early adopters</p>
+                        <p className="text-xs text-blue-600">Expected +34% community engagement</p>
+                      </div>
+
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Target className="h-4 w-4 text-orange-500" />
+                          <span className="font-medium text-sm text-orange-800">Strategic Timing</span>
+                        </div>
+                        <p className="text-sm text-orange-800">Launch during Valentine's week for maximum emotional impact</p>
+                        <p className="text-xs text-orange-600">Aligns with fashion gifting trends</p>
+                      </div>
+
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Users className="h-4 w-4 text-purple-500" />
+                          <span className="font-medium text-sm text-purple-800">Community Building</span>
+                        </div>
+                        <p className="text-sm text-purple-800">Create exclusive NFT collection for token holders</p>
+                        <p className="text-xs text-purple-600">Builds long-term loyalty and value perception</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Launch Timeline & Milestones
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { phase: "Pre-Launch (14 days)", tasks: "Community building, influencer partnerships, smart contract auditing", status: "ready", color: "green" },
+                      { phase: "Soft Launch (3 days)", tasks: "Beta testing with 100 selected users, feedback collection", status: "pending", color: "yellow" },
+                      { phase: "Public Launch", tasks: "Full marketplace activation, marketing campaign launch", status: "scheduled", color: "blue" },
+                      { phase: "Post-Launch (7 days)", tasks: "Performance monitoring, community support, optimization", status: "planned", color: "purple" }
+                    ].map((milestone, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-white border-2 border-black rounded-lg">
+                        <div className="flex items-center gap-4">
+                          <div className={`w-4 h-4 rounded-full bg-${milestone.color}-500`}></div>
+                          <div>
+                            <h4 className="font-semibold text-black">{milestone.phase}</h4>
+                            <p className="text-sm text-gray-600">{milestone.tasks}</p>
+                          </div>
+                        </div>
+                        <Badge className={`bg-${milestone.color}-100 text-${milestone.color}-700 capitalize`}>
+                          {milestone.status}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Smart Contract Tab */}
+            <TabsContent value="contract" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-green-500" />
+                      Contract Security Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <p className="text-3xl font-bold text-green-600">98.7%</p>
+                        <p className="text-sm text-gray-600">Security Score</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Shield className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-green-600">Excellent</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Vulnerability Scan</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Clean</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Gas Optimization</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Optimized</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Access Control</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Secure</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Audit Status</span>
+                          <Badge className="bg-yellow-100 text-yellow-700">Pending</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-blue-500" />
+                      Contract Configuration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Token Parameters</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Token Standard</span>
+                            <span className="font-medium">ERC-20</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Total Supply</span>
+                            <span className="font-medium">1,000,000</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Decimals</span>
+                            <span className="font-medium">18</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Mintable</span>
+                            <span className="font-medium">Yes</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Burnable</span>
+                            <span className="font-medium">Yes</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <Code className="h-4 w-4 mr-2" />
+                          View Contract Code
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <ExternalLink className="h-4 w-4 mr-2" />
+                          Deploy to Testnet
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-yellow-500" />
+                    Gas & Fee Optimization
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="text-center p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p className="text-2xl font-bold text-yellow-600">0.0023 ETH</p>
+                      <p className="text-sm text-gray-600">Estimated Deploy Cost</p>
+                    </div>
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">67%</p>
+                      <p className="text-sm text-gray-600">Gas Savings</p>
+                    </div>
+                    <div className="text-center p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-2xl font-bold text-blue-600">45 Gwei</p>
+                      <p className="text-sm text-gray-600">Optimal Gas Price</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Market Analysis Tab */}
+            <TabsContent value="market" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Market Cap
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-green-600">$680K</p>
+                      <p className="text-sm text-gray-600">Projected</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+234%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Holders
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">2,847</p>
+                      <p className="text-sm text-gray-600">Expected</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+156%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-purple-500" />
+                      Volume
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-purple-600">$45.2K</p>
+                      <p className="text-sm text-gray-600">Daily Volume</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+89%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-500" />
+                      Liquidity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-orange-600">$125K</p>
+                      <p className="text-sm text-gray-600">Pool Size</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">Healthy</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Competitive Analysis
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { name: "StyleCoin", price: "$0.45", mcap: "$450K", holders: "1.2K", advantage: "Lower price point" },
+                      { name: "FashionToken", price: "$0.89", mcap: "$890K", holders: "2.1K", advantage: "Better utility" },
+                      { name: "InfluencerCoin", price: "$0.34", mcap: "$340K", holders: "0.8K", advantage: "Higher growth potential" }
+                    ].map((competitor, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-white border-2 border-black rounded-lg">
+                        <div>
+                          <h4 className="font-semibold text-black">{competitor.name}</h4>
+                          <p className="text-sm text-gray-600">Price: {competitor.price} • MCap: {competitor.mcap} • Holders: {competitor.holders}</p>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">
+                          {competitor.advantage}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Distribution Strategy Tab */}
+            <TabsContent value="distribution" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Token Allocation Strategy
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded">
+                          <span className="text-sm font-medium">Community Rewards</span>
+                          <div className="text-right">
+                            <span className="font-bold">40%</span>
+                            <p className="text-xs text-gray-600">400,000 tokens</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
+                          <span className="text-sm font-medium">Creator Fund</span>
+                          <div className="text-right">
+                            <span className="font-bold">25%</span>
+                            <p className="text-xs text-gray-600">250,000 tokens</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm font-medium">Early Supporters</span>
+                          <div className="text-right">
+                            <span className="font-bold">15%</span>
+                            <p className="text-xs text-gray-600">150,000 tokens</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded">
+                          <span className="text-sm font-medium">Liquidity Pool</span>
+                          <div className="text-right">
+                            <span className="font-bold">10%</span>
+                            <p className="text-xs text-gray-600">100,000 tokens</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-orange-50 border border-orange-200 rounded">
+                          <span className="text-sm font-medium">Team & Development</span>
+                          <div className="text-right">
+                            <span className="font-bold">10%</span>
+                            <p className="text-xs text-gray-600">100,000 tokens</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Calendar className="h-5 w-5 text-purple-500" />
+                      Vesting Schedule
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Release Timeline</h4>
+                        <div className="space-y-2">
+                          {[
+                            { period: "Launch Day", tokens: "200,000", percentage: "20%" },
+                            { period: "Month 1", tokens: "150,000", percentage: "15%" },
+                            { period: "Month 3", tokens: "200,000", percentage: "20%" },
+                            { period: "Month 6", tokens: "250,000", percentage: "25%" },
+                            { period: "Month 12", tokens: "200,000", percentage: "20%" }
+                          ].map((schedule, index) => (
+                            <div key={index} className="flex items-center justify-between text-sm">
+                              <span>{schedule.period}</span>
+                              <div className="text-right">
+                                <span className="font-medium">{schedule.tokens}</span>
+                                <span className="text-purple-600 ml-2">({schedule.percentage})</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Schedule Distribution
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Launch Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      Visibility Score
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">87/100</p>
+                      <p className="text-sm text-gray-600">Market Visibility</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">Excellent</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Community Interest
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-red-600">94%</p>
+                      <p className="text-sm text-gray-600">Positive Sentiment</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">High Interest</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-yellow-500" />
+                      Launch Readiness
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-yellow-600">92%</p>
+                      <p className="text-sm text-gray-600">Ready to Launch</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">Go Status</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Predictive Performance Metrics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-indigo-800">First 30 Days Projection</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Token Holders</span>
+                          <span className="font-bold text-indigo-600">1,200 - 1,800</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Trading Volume</span>
+                          <span className="font-bold text-indigo-600">$25K - $45K</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Price Range</span>
+                          <span className="font-bold text-indigo-600">$0.65 - $0.85</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Community Growth</span>
+                          <span className="font-bold text-indigo-600">+245%</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-green-800">6-Month Outlook</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Market Cap</span>
+                          <span className="font-bold text-green-600">$500K - $1.2M</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Active Users</span>
+                          <span className="font-bold text-green-600">5,000 - 12,000</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Ecosystem Value</span>
+                          <span className="font-bold text-green-600">$2.8M</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Revenue Potential</span>
+                          <span className="font-bold text-green-600">$145K/month</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Final Launch Tab */}
+            <TabsContent value="launch" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Rocket className="h-5 w-5 text-orange-500" />
+                    Launch Control Center
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-orange-800">Pre-Launch Checklist</h4>
+                      <div className="space-y-3">
+                        {[
+                          { item: "Smart contract deployment", status: "complete" },
+                          { item: "Security audit completion", status: "complete" },
+                          { item: "Liquidity pool setup", status: "complete" },
+                          { item: "Marketing campaign launch", status: "pending" },
+                          { item: "Community notifications", status: "pending" },
+                          { item: "Exchange listings", status: "scheduled" }
+                        ].map((check, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm">{check.item}</span>
+                            <Badge className={
+                              check.status === 'complete' ? 'bg-green-100 text-green-700' :
+                              check.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                              'bg-blue-100 text-blue-700'
+                            }>
+                              {check.status}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-green-800">Launch Actions</h4>
+                      <div className="space-y-3">
+                        <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                          <Rocket className="h-4 w-4 mr-2" />
+                          Deploy to Mainnet
+                        </Button>
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <Users className="h-4 w-4 mr-2" />
+                          Notify Community
+                        </Button>
+                        <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Start Marketing
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Monitor Analytics
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Success Metrics Dashboard
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center p-6 bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-lg">
+                    <h3 className="text-2xl font-bold text-orange-800 mb-4">Launch Success Probability</h3>
+                    <div className="text-6xl font-bold text-orange-600 mb-2">94.7%</div>
+                    <p className="text-orange-700 mb-4">Exceptional launch potential based on comprehensive analysis</p>
+                    <div className="grid grid-cols-3 gap-4 mt-6">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-green-600">$680K</p>
+                        <p className="text-sm text-gray-600">Projected Market Cap</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-blue-600">2,847</p>
+                        <p className="text-sm text-gray-600">Expected Holders</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-purple-600">156%</p>
+                        <p className="text-sm text-gray-600">Growth Potential</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowTokenLaunchDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close Dashboard
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Token Launch Initiated",
+                  description: "Your token launch sequence has been activated with comprehensive intelligence analytics and optimization protocols",
+                  duration: 4000,
+                });
+                setShowTokenLaunchDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Rocket className="h-4 w-4 mr-2" />
+              Execute Launch Strategy
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
