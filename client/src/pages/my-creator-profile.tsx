@@ -56,6 +56,12 @@ export default function MyCreatorProfile() {
   const [showUploadPhotoDialog, setShowUploadPhotoDialog] = useState(false);
   const [showUploadVideoDialog, setShowUploadVideoDialog] = useState(false);
   const [showCreateReelDialog, setShowCreateReelDialog] = useState(false);
+  const [showEditProfileDialog, setShowEditProfileDialog] = useState(false);
+  const [showAnalyticsDialog, setShowAnalyticsDialog] = useState(false);
+  const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
+  const [showAddProductDialog, setShowAddProductDialog] = useState(false);
+  const [showInventoryDialog, setShowInventoryDialog] = useState(false);
+  const [showTokenDetailsDialog, setShowTokenDetailsDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -332,14 +338,46 @@ export default function MyCreatorProfile() {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      {/* Cover Image */}
+      {/* Enhanced Cover Image with Animated Elements */}
       <div className="relative h-96 bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-        <div className="absolute bottom-6 right-6">
+        {/* Animated background pattern */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-pulse"></div>
+        </div>
+        
+        {/* Gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+        
+        {/* Creator achievement badges */}
+        <div className="absolute top-6 left-6 flex gap-2">
+          <Badge className="bg-white/10 backdrop-blur-md text-white border border-white/20">
+            <Crown className="h-3 w-3 mr-1" />
+            Verified Creator
+          </Badge>
+          <Badge className="bg-white/10 backdrop-blur-md text-white border border-white/20">
+            <Star className="h-3 w-3 mr-1" />
+            Top 1% Earner
+          </Badge>
+        </div>
+        
+        {/* Action buttons */}
+        <div className="absolute bottom-6 right-6 flex gap-2">
           <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
             <Camera className="h-4 w-4 mr-2" />
             Change Cover
           </Button>
+          <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
+            <Share className="h-4 w-4 mr-2" />
+            Share Profile
+          </Button>
+        </div>
+        
+        {/* Live activity indicator */}
+        <div className="absolute top-6 right-6">
+          <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-3 py-1 border border-white/20">
+            <div className="h-2 w-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span className="text-white text-xs">Live</span>
+          </div>
         </div>
       </div>
 
@@ -367,26 +405,34 @@ export default function MyCreatorProfile() {
               <p className="text-gray-700 mb-4">{profile.bio}</p>
               
               <div className="flex gap-8">
-                <div className="text-center">
-                  <div className="text-2xl font-bold">1.2M</div>
+                <div className="text-center group cursor-pointer">
+                  <div className="text-2xl font-bold group-hover:text-blue-600 transition-colors">1.2M</div>
                   <div className="text-sm text-gray-600">Followers</div>
+                  <div className="text-xs text-green-600">+12.3K this week</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold">456</div>
+                <div className="text-center group cursor-pointer">
+                  <div className="text-2xl font-bold group-hover:text-purple-600 transition-colors">456</div>
                   <div className="text-sm text-gray-600">Following</div>
+                  <div className="text-xs text-blue-600">+23 this week</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold">890</div>
+                <div className="text-center group cursor-pointer">
+                  <div className="text-2xl font-bold group-hover:text-pink-600 transition-colors">890</div>
                   <div className="text-sm text-gray-600">Posts</div>
+                  <div className="text-xs text-purple-600">+8 this week</div>
+                </div>
+                <div className="text-center group cursor-pointer">
+                  <div className="text-2xl font-bold group-hover:text-green-600 transition-colors">$24.8K</div>
+                  <div className="text-sm text-gray-600">Monthly Revenue</div>
+                  <div className="text-xs text-green-600">+18.2% growth</div>
                 </div>
               </div>
 
               <div className="flex flex-wrap gap-3 mt-6">
-                <Button onClick={handleEditProfile} className="bg-black text-white hover:bg-gray-800">
+                <Button onClick={() => setShowEditProfileDialog(true)} className="bg-black text-white hover:bg-gray-800">
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Profile & Settings
                 </Button>
-                <Button onClick={handleAnalytics} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                <Button onClick={() => setShowAnalyticsDialog(true)} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   Analytics
                 </Button>
@@ -651,13 +697,17 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Creator Shop</h3>
                 <div className="flex gap-2">
-                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={() => setShowAddProductDialog(true)} className="bg-green-600 text-white hover:bg-green-700">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Product
                   </Button>
-                  <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Button onClick={() => setShowInventoryDialog(true)} className="bg-blue-600 text-white hover:bg-blue-700">
                     <Package className="h-4 w-4 mr-2" />
                     Manage Inventory
+                  </Button>
+                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    Shop Analytics
                   </Button>
                 </div>
               </div>
@@ -762,10 +812,20 @@ export default function MyCreatorProfile() {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Creator Token Management</h3>
-                <Button onClick={handleTokenManager} className="bg-black text-white hover:bg-gray-800">
-                  <Coins className="h-4 w-4 mr-2" />
-                  Manage Tokens
-                </Button>
+                <div className="flex gap-2">
+                  <Button onClick={handleTokenManager} className="bg-black text-white hover:bg-gray-800">
+                    <Coins className="h-4 w-4 mr-2" />
+                    Manage Tokens
+                  </Button>
+                  <Button onClick={() => setShowTokenDetailsDialog(true)} className="bg-blue-600 text-white hover:bg-blue-700">
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    Token Analytics
+                  </Button>
+                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                    <TrendingUp className="h-4 w-4 mr-2" />
+                    Stake Tokens
+                  </Button>
+                </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <Card className="border-2 border-black p-6">
@@ -3243,6 +3303,365 @@ export default function MyCreatorProfile() {
             >
               <Play className="h-4 w-4 mr-2" />
               Create Reel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Enhanced Profile Editor Dialog */}
+      <Dialog open={showEditProfileDialog} onOpenChange={setShowEditProfileDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <User className="h-5 w-5 text-blue-500" />
+              Advanced Profile Editor
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Display Name</Label>
+                <Input
+                  defaultValue="YourProfile"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Username</Label>
+                <Input
+                  defaultValue="@yourprofile"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Label className="font-medium">Bio</Label>
+                <textarea
+                  defaultValue="Fashion creator and style influencer"
+                  className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Website</Label>
+                <Input
+                  placeholder="https://yourwebsite.com"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Location</Label>
+                <Input
+                  placeholder="Los Angeles, CA"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+            </div>
+
+            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-semibold mb-3">Profile Privacy Settings</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span>Public Profile</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">On</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Show Revenue Stats</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Private</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span>Contact Information</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Followers Only</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowEditProfileDialog(false)} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Profile Updated",
+                  description: "Your profile has been updated successfully!",
+                  duration: 3000,
+                });
+                setShowEditProfileDialog(false);
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              Save Changes
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Advanced Analytics Dialog */}
+      <Dialog open={showAnalyticsDialog} onOpenChange={setShowAnalyticsDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <BarChart3 className="h-5 w-5 text-green-500" />
+              Creator Analytics Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4">
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-600">Total Views</div>
+                  <div className="text-2xl font-bold text-blue-600">2.4M</div>
+                  <div className="text-xs text-green-600">+23.4% this month</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-600">Engagement Rate</div>
+                  <div className="text-2xl font-bold text-purple-600">8.7%</div>
+                  <div className="text-xs text-green-600">+1.2% vs avg</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-600">Revenue</div>
+                  <div className="text-2xl font-bold text-green-600">$24.8K</div>
+                  <div className="text-xs text-green-600">+18.2% growth</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-600">Token Value</div>
+                  <div className="text-2xl font-bold text-yellow-600">$3.24</div>
+                  <div className="text-xs text-green-600">+5.8% 24h</div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h4 className="font-semibold mb-4">Content Performance</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span>Photos</span>
+                    <span className="font-medium">4.2K avg views</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>Videos</span>
+                    <span className="font-medium">8.7K avg views</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>Reels</span>
+                    <span className="font-medium">15.3K avg views</span>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h4 className="font-semibold mb-4">Audience Demographics</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span>18-24 years</span>
+                    <span className="font-medium">34%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>25-34 years</span>
+                    <span className="font-medium">42%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>35+ years</span>
+                    <span className="font-medium">24%</span>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowAnalyticsDialog(false)} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              Export Report
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Add Product Dialog */}
+      <Dialog open={showAddProductDialog} onOpenChange={setShowAddProductDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Plus className="h-5 w-5 text-green-500" />
+              Add New Product
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <Label className="font-medium">Product Name</Label>
+                <Input
+                  placeholder="Enter product name"
+                  className="border-2 border-black focus:border-green-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Price</Label>
+                <Input
+                  placeholder="$0.00"
+                  className="border-2 border-black focus:border-green-600"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Label className="font-medium">Description</Label>
+                <textarea
+                  placeholder="Product description..."
+                  className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-green-600 resize-none"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Category</Label>
+                <Button variant="outline" className="w-full border-2 border-black justify-start">
+                  Select Category
+                </Button>
+              </div>
+              <div>
+                <Label className="font-medium">Stock Quantity</Label>
+                <Input
+                  placeholder="0"
+                  type="number"
+                  className="border-2 border-black focus:border-green-600"
+                />
+              </div>
+            </div>
+
+            <div>
+              <Label className="font-medium">Product Images</Label>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mt-2">
+                <Upload className="h-10 w-10 mx-auto mb-3 text-gray-400" />
+                <p className="text-lg font-medium mb-2">Upload product images</p>
+                <p className="text-sm text-gray-600">PNG, JPG up to 10MB each</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowAddProductDialog(false)} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Product Added",
+                  description: "Your product has been added to your shop!",
+                  duration: 3000,
+                });
+                setShowAddProductDialog(false);
+              }}
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              Add Product
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Token Details Dialog */}
+      <Dialog open={showTokenDetailsDialog} onOpenChange={setShowTokenDetailsDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Coins className="h-5 w-5 text-yellow-500" />
+              Token Analytics & Management
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <Card className="border-2 border-black p-6 text-center">
+                <Coins className="h-8 w-8 mx-auto text-yellow-500 mb-3" />
+                <div className="text-2xl font-bold">$3.24</div>
+                <div className="text-sm text-gray-600">Current Price</div>
+                <div className="text-xs text-green-600 mt-1">+5.8% 24h</div>
+              </Card>
+              <Card className="border-2 border-black p-6 text-center">
+                <TrendingUp className="h-8 w-8 mx-auto text-green-500 mb-3" />
+                <div className="text-2xl font-bold">$42.8K</div>
+                <div className="text-sm text-gray-600">Market Cap</div>
+                <div className="text-xs text-green-600 mt-1">+12.4% 7d</div>
+              </Card>
+              <Card className="border-2 border-black p-6 text-center">
+                <Users className="h-8 w-8 mx-auto text-blue-500 mb-3" />
+                <div className="text-2xl font-bold">1,847</div>
+                <div className="text-sm text-gray-600">Token Holders</div>
+                <div className="text-xs text-green-600 mt-1">+156 this week</div>
+              </Card>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h4 className="font-semibold mb-4">Recent Transactions</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Token Purchase</span>
+                    <span className="font-medium text-green-600">+1,250 YP</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Staking Reward</span>
+                    <span className="font-medium text-blue-600">+89 YP</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm">Creator Bonus</span>
+                    <span className="font-medium text-purple-600">+234 YP</span>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h4 className="font-semibold mb-4">Staking Options</h4>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span>30 Days</span>
+                    <span className="font-medium text-green-600">8% APY</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>90 Days</span>
+                    <span className="font-medium text-green-600">12% APY</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span>1 Year</span>
+                    <span className="font-medium text-green-600">18% APY</span>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowTokenDetailsDialog(false)} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              Manage Tokens
             </Button>
           </div>
         </DialogContent>
