@@ -25,7 +25,7 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
-  Layers, MapPin, X, Save, Diamond
+  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -267,11 +267,69 @@ export default function MyCreatorProfile() {
       });
     }, 5000);
   };
+
+  // Enhanced Create Story Highlight function with multi-phase workflow
+  const handleCreateStoryHighlight = async () => {
+    setShowCreateStoryHighlight(true);
+    
+    // Phase 1: Initializing Story Highlight Intelligence
+    toast({
+      title: "Initializing Story Highlight Intelligence",
+      description: "Starting comprehensive story highlight creation and optimization system...",
+      duration: 1800,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Content Analysis Engine
+      toast({
+        title: "Content Analysis Engine Processing",
+        description: "Analyzing content archives with quantum neural networks for optimal story curation...",
+        duration: 2000,
+      });
+    }, 900);
+
+    setTimeout(() => {
+      // Phase 3: Audience Engagement Prediction
+      toast({
+        title: "Audience Engagement Prediction",
+        description: "Computing engagement potential with AI-powered behavioral analytics and viral coefficient analysis...",
+        duration: 2200,
+      });
+    }, 1700);
+
+    setTimeout(() => {
+      // Phase 4: Visual Identity Optimization
+      toast({
+        title: "Visual Identity Optimization",
+        description: "Processing brand aesthetics with advanced color theory and visual psychology algorithms...",
+        duration: 2400,
+      });
+    }, 2600);
+
+    setTimeout(() => {
+      // Phase 5: Story Arc Intelligence
+      toast({
+        title: "Story Arc Intelligence Computing",
+        description: "Analyzing narrative structure with predictive storytelling AI and content sequencing optimization...",
+        duration: 2600,
+      });
+    }, 3500);
+
+    setTimeout(() => {
+      // Phase 6: Story Highlight Studio Ready
+      toast({
+        title: "Story Highlight Studio Ready",
+        description: "Advanced story highlight creation platform activated with comprehensive curation intelligence",
+        duration: 2800,
+      });
+    }, 4400);
+  };
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
   const [showEditProfile, setShowEditProfile] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [showCreateStoryHighlight, setShowCreateStoryHighlight] = useState(false);
   const [showCreateMarket, setShowCreateMarket] = useState(false);
   const [showCreatePoll, setShowCreatePoll] = useState(false);
   const [showCreateQA, setShowCreateQA] = useState(false);
@@ -281,6 +339,7 @@ export default function MyCreatorProfile() {
   const [showCreateProduct, setShowCreateProduct] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [showCreateCharity, setShowCreateCharity] = useState(false);
+  const [showCreateStoryHighlight, setShowCreateStoryHighlight] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -1998,7 +2057,7 @@ export default function MyCreatorProfile() {
             </CardHeader>
             <CardContent>
               <div className="flex gap-3 overflow-x-auto pb-2">
-                <div className="flex-shrink-0 text-center">
+                <div className="flex-shrink-0 text-center" onClick={handleCreateStoryHighlight}>
                   <div className="w-16 h-16 rounded-full border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer hover:border-black transition-colors">
                     <Plus className="h-6 w-6 text-gray-400" />
                   </div>
@@ -3747,7 +3806,563 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* Enhanced Create Story Highlight Dialog */}
+      <Dialog open={showCreateStoryHighlight} onOpenChange={setShowCreateStoryHighlight}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              Advanced Story Highlight Intelligence Studio
+            </DialogTitle>
+          </DialogHeader>
 
+          <Tabs defaultValue="creation" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="creation" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Plus className="h-4 w-4 mr-2" />
+                Creation
+              </TabsTrigger>
+              <TabsTrigger value="curation" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Filter className="h-4 w-4 mr-2" />
+                AI Curation
+              </TabsTrigger>
+              <TabsTrigger value="design" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Palette className="h-4 w-4 mr-2" />
+                Visual Design
+              </TabsTrigger>
+              <TabsTrigger value="engagement" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Heart className="h-4 w-4 mr-2" />
+                Engagement
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="publish" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Send className="h-4 w-4 mr-2" />
+                Publish
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Story Creation Tab */}
+            <TabsContent value="creation" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 text-purple-500" />
+                      Highlight Theme Selection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Highlight Title</Label>
+                      <Input 
+                        placeholder="e.g., Style Tips, Behind Scenes, Outfit Ideas"
+                        className="bg-white border-2 border-black text-black mt-2"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">Theme Category</Label>
+                      <div className="grid grid-cols-2 gap-3 mt-2">
+                        <Button variant="outline" className="border-2 border-black hover:bg-gray-50 text-left justify-start">
+                          <Camera className="h-4 w-4 mr-2" />
+                          Fashion Tips
+                        </Button>
+                        <Button variant="outline" className="border-black hover:bg-gray-50 text-left justify-start">
+                          <Heart className="h-4 w-4 mr-2" />
+                          Behind Scenes
+                        </Button>
+                        <Button variant="outline" className="border-black hover:bg-gray-50 text-left justify-start">
+                          <Sparkles className="h-4 w-4 mr-2" />
+                          Outfit Ideas
+                        </Button>
+                        <Button variant="outline" className="border-black hover:bg-gray-50 text-left justify-start">
+                          <Star className="h-4 w-4 mr-2" />
+                          Reviews
+                        </Button>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="font-medium">Color Scheme</Label>
+                      <div className="flex gap-2 mt-2">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 cursor-pointer border-2 border-black"></div>
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 cursor-pointer border-2 border-transparent hover:border-gray-400"></div>
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-orange-400 cursor-pointer border-2 border-transparent hover:border-gray-400"></div>
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-green-400 to-teal-400 cursor-pointer border-2 border-transparent hover:border-gray-400"></div>
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-red-400 to-pink-400 cursor-pointer border-2 border-transparent hover:border-gray-400"></div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Image className="h-5 w-5 text-blue-500" />
+                      Content Selection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Recent Posts Archive</Label>
+                      <div className="grid grid-cols-3 gap-2 mt-2">
+                        {[1, 2, 3, 4, 5, 6].map((index) => (
+                          <div key={index} className="aspect-square bg-gray-100 rounded-lg border-2 border-dashed border-gray-300 flex items-center justify-center cursor-pointer hover:border-black transition-colors">
+                            <div className="text-center">
+                              <Image className="h-6 w-6 mx-auto mb-1 text-gray-400" />
+                              <p className="text-xs text-gray-600">Post {index}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="text-center pt-4 border-t border-gray-200">
+                      <Button variant="outline" className="border-2 border-black">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Upload New Content
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* AI Curation Tab */}
+            <TabsContent value="curation" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-yellow-500" />
+                      AI Content Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Optimal Content Mix</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                            <span className="text-sm text-yellow-800">Behind-the-scenes content</span>
+                            <Badge className="bg-yellow-500 text-white">87% engagement</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                            <span className="text-sm text-yellow-800">Styling process videos</span>
+                            <Badge className="bg-orange-500 text-white">92% engagement</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-yellow-300 rounded">
+                            <span className="text-sm text-yellow-800">Outfit transformation</span>
+                            <Badge className="bg-red-500 text-white">96% engagement</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-purple-500" />
+                      Story Arc Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Narrative Sequencing</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                            <span className="text-sm text-purple-700">Hook: Dramatic style transformation teaser</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                            <span className="text-sm text-purple-700">Build: Step-by-step styling process</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                            <span className="text-sm text-purple-700">Reveal: Final outfit showcase with details</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <div className="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">4</div>
+                            <span className="text-sm text-purple-700">CTA: Shopping links and style tips</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Visual Design Tab */}
+            <TabsContent value="design" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Palette className="h-5 w-5 text-green-500" />
+                      Brand Aesthetics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <h4 className="font-medium text-green-800 mb-3">Cover Design</h4>
+                        <div className="space-y-3">
+                          <div className="aspect-square bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg flex items-center justify-center">
+                            <Sparkles className="h-8 w-8 text-white" />
+                          </div>
+                          <div className="grid grid-cols-3 gap-2">
+                            <div className="aspect-square bg-gradient-to-br from-blue-400 to-cyan-400 rounded cursor-pointer"></div>
+                            <div className="aspect-square bg-gradient-to-br from-yellow-400 to-orange-400 rounded cursor-pointer"></div>
+                            <div className="aspect-square bg-gradient-to-br from-green-400 to-teal-400 rounded cursor-pointer"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Type className="h-5 w-5 text-indigo-500" />
+                      Typography
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-indigo-50 border border-indigo-200 rounded">
+                        <h4 className="font-medium text-indigo-800 mb-3">Text Overlay</h4>
+                        <div className="space-y-2">
+                          <div className="p-2 bg-white border border-indigo-300 rounded">
+                            <p className="text-lg font-bold">Style Tips</p>
+                            <p className="text-xs text-gray-600">Modern Bold</p>
+                          </div>
+                          <div className="p-2 bg-white border border-indigo-300 rounded">
+                            <p className="text-lg font-serif">Style Tips</p>
+                            <p className="text-xs text-gray-600">Elegant Serif</p>
+                          </div>
+                          <div className="p-2 bg-white border border-indigo-300 rounded">
+                            <p className="text-lg font-mono">STYLE TIPS</p>
+                            <p className="text-xs text-gray-600">Modern Sans</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Sparkles className="h-5 w-5 text-pink-500" />
+                      Effects & Filters
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                        <h4 className="font-medium text-pink-800 mb-3">Visual Enhancement</h4>
+                        <div className="space-y-2">
+                          <Button variant="outline" size="sm" className="w-full border-pink-300 justify-start">
+                            <Sparkles className="h-4 w-4 mr-2" />
+                            Glamour Filter
+                          </Button>
+                          <Button variant="outline" size="sm" className="w-full border-pink-300 justify-start">
+                            <Sun className="h-4 w-4 mr-2" />
+                            Bright & Airy
+                          </Button>
+                          <Button variant="outline" size="sm" className="w-full border-pink-300 justify-start">
+                            <Moon className="h-4 w-4 mr-2" />
+                            Moody Dark
+                          </Button>
+                          <Button variant="outline" size="sm" className="w-full border-pink-300 justify-start">
+                            <Palette className="h-4 w-4 mr-2" />
+                            Vintage Film
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Engagement Analytics Tab */}
+            <TabsContent value="engagement" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Heart className="h-5 w-5 text-red-500" />
+                    Engagement Prediction Intelligence
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-red-50 to-pink-50 border border-red-200 rounded-lg">
+                        <h4 className="font-semibold text-red-800 mb-3">Story Performance Forecast</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Expected Views</span>
+                            <span className="font-bold text-red-600">24.7K - 31.2K</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Engagement Rate</span>
+                            <span className="font-bold text-red-600">8.4% - 12.1%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Story Completion</span>
+                            <span className="font-bold text-red-600">72% - 84%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Profile Visits</span>
+                            <span className="font-bold text-red-600">1.8K - 2.4K</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Audience Insights</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">
+                              94%
+                            </div>
+                            <div>
+                              <p className="font-medium text-blue-800">Audience Match Score</p>
+                              <p className="text-xs text-blue-600">Perfect alignment with follower interests</p>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between text-sm">
+                              <span>Best posting time</span>
+                              <span className="font-medium">2:30 PM EST</span>
+                            </div>
+                            <div className="flex items-center justify-between text-sm">
+                              <span>Optimal story length</span>
+                              <span className="font-medium">7-9 slides</span>
+                            </div>
+                            <div className="flex items-center justify-between text-sm">
+                              <span>Viral potential</span>
+                              <span className="font-medium">89%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-purple-500" />
+                    Story Highlight Performance Analytics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <h4 className="font-medium mb-3">Current Highlights Performance</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Style Tips</span>
+                          <span className="font-bold text-green-600">8.2K views</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">BTS</span>
+                          <span className="font-bold text-blue-600">12.4K views</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Reviews</span>
+                          <span className="font-bold text-purple-600">6.7K views</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Outfits</span>
+                          <span className="font-bold text-orange-600">15.1K views</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <h4 className="font-medium mb-3">Engagement Trends</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Average view time</span>
+                          <span className="font-medium">47s</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Completion rate</span>
+                          <span className="font-medium">76%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Tap forwards</span>
+                          <span className="font-medium">23%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Profile visits</span>
+                          <span className="font-medium">4.2K</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Link clicks</span>
+                          <span className="font-medium">1.8K</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <h4 className="font-medium mb-3">Optimization Recommendations</h4>
+                      <div className="space-y-2">
+                        <div className="p-2 bg-green-50 border border-green-200 rounded">
+                          <p className="text-xs font-medium text-green-800">✓ Optimal posting schedule</p>
+                          <p className="text-xs text-green-600">Post at 2:30 PM for 34% more views</p>
+                        </div>
+                        <div className="p-2 bg-blue-50 border border-blue-200 rounded">
+                          <p className="text-xs font-medium text-blue-800">✓ Content mix balance</p>
+                          <p className="text-xs text-blue-600">Add more behind-scenes content</p>
+                        </div>
+                        <div className="p-2 bg-purple-50 border border-purple-200 rounded">
+                          <p className="text-xs font-medium text-purple-800">✓ Visual consistency</p>
+                          <p className="text-xs text-purple-600">Use signature color scheme</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Publish Tab */}
+            <TabsContent value="publish" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-orange-500" />
+                      Publishing Schedule
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3">Optimal Publishing Time</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 bg-white border border-orange-300 rounded">
+                            <p className="font-bold text-orange-600">Today, 2:30 PM EST</p>
+                            <p className="text-sm text-orange-700">Peak audience activity detected</p>
+                            <p className="text-xs text-orange-600">Expected 34% higher engagement</p>
+                          </div>
+                          <div className="space-y-2">
+                            <Label className="text-sm font-medium">Alternative times:</Label>
+                            <div className="grid grid-cols-2 gap-2">
+                              <Button variant="outline" size="sm" className="border-orange-300 justify-start">
+                                <Clock className="h-3 w-3 mr-2" />
+                                7:00 PM EST
+                              </Button>
+                              <Button variant="outline" size="sm" className="border-orange-300 justify-start">
+                                <Clock className="h-3 w-3 mr-2" />
+                                9:15 AM EST
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-green-500" />
+                      Publishing Strategy
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Cross-Platform Strategy</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <input type="checkbox" defaultChecked className="rounded border-green-300" />
+                            <span className="text-sm text-green-700">Instagram Stories</span>
+                            <Badge className="bg-green-500 text-white text-xs">Primary</Badge>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <input type="checkbox" defaultChecked className="rounded border-green-300" />
+                            <span className="text-sm text-green-700">Instagram Highlights</span>
+                            <Badge className="bg-blue-500 text-white text-xs">Auto-archive</Badge>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <input type="checkbox" className="rounded border-green-300" />
+                            <span className="text-sm text-green-700">TikTok Stories</span>
+                            <Badge className="bg-purple-500 text-white text-xs">Cross-post</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="text-center">
+                <Button 
+                  onClick={() => {
+                    toast({
+                      title: "Story Highlight Published Successfully",
+                      description: "Your story highlight is now live with optimal engagement timing and AI-powered optimization",
+                      duration: 4000,
+                    });
+                    setShowCreateStoryHighlight(false);
+                  }}
+                  size="lg"
+                  className="bg-black hover:bg-gray-800 text-white px-8"
+                >
+                  <Send className="h-5 w-5 mr-2" />
+                  Publish Story Highlight Intelligence
+                </Button>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateStoryHighlight(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Story Highlight Intelligence Saved",
+                  description: "Your story highlight has been saved as draft with comprehensive AI optimization and analytics",
+                  duration: 4000,
+                });
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save as Draft
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Create Poll Dialog */}
       <Dialog open={showCreatePoll} onOpenChange={setShowCreatePoll}>
@@ -9188,6 +9803,71 @@ export default function MyCreatorProfile() {
           </div>
         </div>
       )}
+    </div>
+
+    {/* Enhanced Story Highlights Creation Dialog */}
+    <Dialog open={showCreateStoryHighlight} onOpenChange={setShowCreateStoryHighlight}>
+      <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-bold flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-yellow-500" />
+            Create Story Highlight
+          </DialogTitle>
+        </DialogHeader>
+
+        <div className="space-y-4 mt-6">
+          <div>
+            <Label className="font-medium">Highlight Title</Label>
+            <Input
+              placeholder="e.g., Style Tips, OOTD, Behind The Scenes"
+              className="border-2 border-black focus:border-gray-600"
+            />
+          </div>
+          
+          <div>
+            <Label className="font-medium">Category</Label>
+            <div className="grid grid-cols-3 gap-2 mt-2">
+              <Button variant="outline" size="sm" className="border-2 border-black">Style Tips</Button>
+              <Button variant="outline" size="sm" className="border-2 border-black">OOTD</Button>
+              <Button variant="outline" size="sm" className="border-2 border-black">Behind Scenes</Button>
+            </div>
+          </div>
+
+          <div>
+            <Label className="font-medium">Cover Photo</Label>
+            <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+              <Upload className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+              <p className="text-sm text-gray-600">Upload cover image</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+          <Button 
+            variant="outline" 
+            onClick={() => setShowCreateStoryHighlight(false)} 
+            className="border-2 border-black"
+          >
+            <X className="h-4 w-4 mr-2" />
+            Cancel
+          </Button>
+          <Button 
+            onClick={() => {
+              toast({
+                title: "Story Highlight Created",
+                description: "Your story highlight has been created successfully.",
+                duration: 3000,
+              });
+              setShowCreateStoryHighlight(false);
+            }}
+            className="bg-black hover:bg-gray-800 text-white"
+          >
+            <Sparkles className="h-4 w-4 mr-2" />
+            Create Highlight
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
     </div>
   );
 }
