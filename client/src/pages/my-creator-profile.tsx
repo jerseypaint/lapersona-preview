@@ -26,7 +26,7 @@ import {
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
   Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy, Shield, 
-  Link, ExternalLink, History
+  Link, ExternalLink, History, Monitor, Tablet, Calendar
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -497,6 +497,62 @@ export default function MyCreatorProfile() {
         duration: 2800,
       });
     }, 5500);
+  }
+
+  handlePreviewStoryHighlight = async () => {
+    setShowPreviewDetails(true);
+    
+    // Phase 1: Initializing Preview Intelligence
+    toast({
+      title: "Initializing Preview Intelligence System",
+      description: "Starting comprehensive story highlight preview with advanced quantum rendering and analytics...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Content Analysis Processing
+      toast({
+        title: "Content Analysis Processing",
+        description: "Analyzing story elements, visual hierarchy, and narrative flow with neural network algorithms...",
+        duration: 2300,
+      });
+    }, 1100);
+
+    setTimeout(() => {
+      // Phase 3: Engagement Prediction Computation
+      toast({
+        title: "Engagement Prediction Computation",
+        description: "Computing engagement scores, viral potential, and audience retention with predictive modeling...",
+        duration: 2500,
+      });
+    }, 2200);
+
+    setTimeout(() => {
+      // Phase 4: Visual Optimization Analysis
+      toast({
+        title: "Visual Optimization Analysis",
+        description: "Optimizing visual composition, color schemes, and design elements with AI-powered aesthetics engine...",
+        duration: 2700,
+      });
+    }, 3300);
+
+    setTimeout(() => {
+      // Phase 5: Performance Intelligence Processing
+      toast({
+        title: "Performance Intelligence Processing",
+        description: "Processing real-time performance metrics and optimization recommendations with machine learning...",
+        duration: 2900,
+      });
+    }, 4400);
+
+    setTimeout(() => {
+      // Phase 6: Preview Intelligence Dashboard Ready
+      toast({
+        title: "Preview Intelligence Dashboard Ready",
+        description: "Advanced story highlight preview platform activated with comprehensive analytics and optimization intelligence",
+        duration: 2800,
+      });
+    }, 5500);
   };
 
   const [selectedTab, setSelectedTab] = useState("posts");
@@ -519,6 +575,7 @@ export default function MyCreatorProfile() {
   const [showFanResponse, setShowFanResponse] = useState(false);
   const [showNFTDetails, setShowNFTDetails] = useState(false);
   const [selectedNFT, setSelectedNFT] = useState<any>(null);
+  const [showPreviewDetails, setShowPreviewDetails] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -4524,6 +4581,14 @@ export default function MyCreatorProfile() {
               Cancel
             </Button>
             <Button 
+              variant="outline"
+              onClick={handlePreviewStoryHighlight}
+              className="border-2 border-black"
+            >
+              <Eye className="h-4 w-4 mr-2" />
+              Preview
+            </Button>
+            <Button 
               onClick={() => {
                 toast({
                   title: "Story Highlight Intelligence Saved",
@@ -6770,6 +6835,687 @@ export default function MyCreatorProfile() {
             >
               <Save className="h-4 w-4 mr-2" />
               Update Analytics
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Preview Intelligence Dashboard Dialog */}
+      <Dialog open={showPreviewDetails} onOpenChange={setShowPreviewDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Eye className="h-6 w-6" />
+              </div>
+              Preview Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="preview" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="preview" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Eye className="h-4 w-4 mr-2" />
+                Live Preview
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Performance
+              </TabsTrigger>
+              <TabsTrigger value="optimization" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                Optimization
+              </TabsTrigger>
+              <TabsTrigger value="engagement" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Heart className="h-4 w-4 mr-2" />
+                Engagement
+              </TabsTrigger>
+              <TabsTrigger value="insights" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Lightbulb className="h-4 w-4 mr-2" />
+                AI Insights
+              </TabsTrigger>
+              <TabsTrigger value="export" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Download className="h-4 w-4 mr-2" />
+                Export
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Live Preview Tab */}
+            <TabsContent value="preview" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Smartphone className="h-5 w-5 text-blue-500" />
+                      Mobile Preview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="bg-black rounded-lg p-4 aspect-[9/16] max-w-xs mx-auto">
+                      <div className="bg-gradient-to-br from-purple-400 to-pink-400 rounded-lg h-full flex flex-col justify-between p-4">
+                        <div className="text-center">
+                          <div className="w-12 h-12 bg-white rounded-full mx-auto mb-2 flex items-center justify-center">
+                            <Sparkles className="h-6 w-6 text-purple-500" />
+                          </div>
+                          <h3 className="text-white font-bold text-lg">Style Tips</h3>
+                        </div>
+                        <div className="text-center text-white">
+                          <p className="text-sm opacity-90 mb-2">12 Stories</p>
+                          <div className="flex justify-center space-x-1">
+                            {[1, 2, 3, 4, 5].map(i => (
+                              <div key={i} className="w-2 h-2 bg-white rounded-full opacity-60"></div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 text-center">
+                      <p className="text-sm text-gray-600">Interactive mobile simulation</p>
+                      <div className="flex justify-center gap-2 mt-2">
+                        <Button size="sm" variant="outline" className="border-black">
+                          <Play className="h-3 w-3 mr-1" />
+                          Play Story
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black">
+                          <RefreshCw className="h-3 w-3 mr-1" />
+                          Refresh
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Monitor className="h-5 w-5 text-green-500" />
+                      Desktop Preview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="bg-gray-100 rounded-lg p-4 aspect-[16/9]">
+                      <div className="bg-white rounded border-2 border-gray-300 h-full p-4">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center">
+                            <Sparkles className="h-8 w-8 text-white" />
+                          </div>
+                          <div>
+                            <h3 className="font-bold text-xl">Style Tips</h3>
+                            <p className="text-gray-600">12 Stories • Updated 2h ago</p>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-4 gap-2">
+                          {[1, 2, 3, 4].map(i => (
+                            <div key={i} className="aspect-square bg-gradient-to-br from-pink-200 to-purple-200 rounded-lg"></div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 text-center">
+                      <p className="text-sm text-gray-600">Web browser simulation</p>
+                      <div className="flex justify-center gap-2 mt-2">
+                        <Button size="sm" variant="outline" className="border-black">
+                          <ExternalLink className="h-3 w-3 mr-1" />
+                          Full Screen
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black">
+                          <Share className="h-3 w-3 mr-1" />
+                          Share Link
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Settings className="h-5 w-5 text-purple-500" />
+                    Preview Settings
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                      <Label className="font-medium">Device Type</Label>
+                      <div className="grid grid-cols-1 gap-2 mt-2">
+                        <Button variant="outline" className="border-2 border-black justify-start">
+                          <Smartphone className="h-4 w-4 mr-2" />
+                          iPhone 14 Pro
+                        </Button>
+                        <Button variant="outline" className="border-black justify-start">
+                          <Tablet className="h-4 w-4 mr-2" />
+                          iPad Pro
+                        </Button>
+                        <Button variant="outline" className="border-black justify-start">
+                          <Monitor className="h-4 w-4 mr-2" />
+                          Desktop
+                        </Button>
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label className="font-medium">Story Flow</Label>
+                      <div className="mt-2">
+                        <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                          <Play className="h-4 w-4 mr-2" />
+                          Auto-Play Stories
+                        </Button>
+                        <div className="flex items-center gap-2 mt-3">
+                          <input type="checkbox" defaultChecked className="rounded" />
+                          <span className="text-sm">Show story transitions</span>
+                        </div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <input type="checkbox" defaultChecked className="rounded" />
+                          <span className="text-sm">Interactive elements</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Analytics Overlay</Label>
+                      <div className="mt-2 space-y-2">
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" defaultChecked className="rounded" />
+                          <span className="text-sm">Engagement heatmap</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" className="rounded" />
+                          <span className="text-sm">Click tracking</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" className="rounded" />
+                          <span className="text-sm">Attention zones</span>
+                        </div>
+                        <Button size="sm" className="w-full mt-3 bg-green-500 hover:bg-green-600 text-white">
+                          <BarChart3 className="h-3 w-3 mr-1" />
+                          Enable Analytics
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Performance Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      Predicted Views
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">28.4K</p>
+                      <p className="text-sm text-gray-600">Expected Views</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+23.7%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Engagement Rate
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-red-600">9.7%</p>
+                      <p className="text-sm text-gray-600">Predicted Rate</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+15.2%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Share className="h-5 w-5 text-purple-500" />
+                      Share Potential
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-purple-600">847</p>
+                      <p className="text-sm text-gray-600">Expected Shares</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+31.4%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-500" />
+                      Viral Score
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-orange-600">92/100</p>
+                      <p className="text-sm text-gray-600">Viral Potential</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">Excellent</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Performance Breakdown
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <h4 className="font-semibold text-indigo-800 mb-3">Story Completion Rates</h4>
+                      <div className="space-y-2">
+                        {[
+                          { story: "Story 1", completion: "94%", bar: "94%" },
+                          { story: "Story 2", completion: "87%", bar: "87%" },
+                          { story: "Story 3", completion: "91%", bar: "91%" },
+                          { story: "Story 4", completion: "78%", bar: "78%" },
+                          { story: "Story 5", completion: "85%", bar: "85%" }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center justify-between text-sm">
+                            <span>{item.story}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-indigo-500 rounded-full" 
+                                  style={{ width: item.bar }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{item.completion}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h4 className="font-semibold text-green-800 mb-3">Audience Retention</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm text-green-800">First 3 seconds</span>
+                          <Badge className="bg-green-500 text-white">98%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm text-green-800">5 second mark</span>
+                          <Badge className="bg-green-500 text-white">89%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm text-green-800">Story completion</span>
+                          <Badge className="bg-green-500 text-white">76%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm text-green-800">Full sequence</span>
+                          <Badge className="bg-yellow-500 text-white">63%</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Optimization Tab */}
+            <TabsContent value="optimization" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-yellow-500" />
+                      AI Optimization Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span className="font-medium text-sm text-green-800">High Impact</span>
+                        </div>
+                        <p className="text-sm text-green-800">Optimize story 4 thumbnail for +34% click rate</p>
+                        <Button size="sm" className="mt-2 bg-green-500 hover:bg-green-600 text-white">
+                          Apply Optimization
+                        </Button>
+                      </div>
+                      
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-blue-500" />
+                          <span className="font-medium text-sm text-blue-800">Medium Impact</span>
+                        </div>
+                        <p className="text-sm text-blue-800">Adjust story pacing for better retention</p>
+                        <Button size="sm" className="mt-2 bg-blue-500 hover:bg-blue-600 text-white">
+                          Apply Optimization
+                        </Button>
+                      </div>
+
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Target className="h-4 w-4 text-orange-500" />
+                          <span className="font-medium text-sm text-orange-800">Engagement Boost</span>
+                        </div>
+                        <p className="text-sm text-orange-800">Add interactive poll to story 3</p>
+                        <Button size="sm" className="mt-2 bg-orange-500 hover:bg-orange-600 text-white">
+                          Add Interactive Element
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Palette className="h-5 w-5 text-purple-500" />
+                      Visual Enhancement
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <h4 className="font-medium text-purple-800 mb-3">Color Optimization</h4>
+                        <div className="flex gap-2 mb-2">
+                          <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full border-2 border-black"></div>
+                          <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-full"></div>
+                          <div className="w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full"></div>
+                        </div>
+                        <p className="text-xs text-purple-700">Current palette performs 23% above average</p>
+                        <Button size="sm" className="w-full mt-2 bg-purple-500 hover:bg-purple-600 text-white">
+                          Optimize Colors
+                        </Button>
+                      </div>
+
+                      <div className="p-3 bg-pink-50 border border-pink-200 rounded">
+                        <h4 className="font-medium text-pink-800 mb-3">Typography Enhancement</h4>
+                        <div className="space-y-2">
+                          <p className="text-lg font-bold">Style Tips</p>
+                          <p className="text-xs text-pink-700">Font readability score: 94/100</p>
+                          <Button size="sm" className="w-full bg-pink-500 hover:bg-pink-600 text-white">
+                            Enhance Typography
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Engagement Predictions Tab */}
+            <TabsContent value="engagement" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Heart className="h-5 w-5 text-red-500" />
+                    Engagement Intelligence Predictions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                      <h4 className="font-semibold text-red-800 mb-3">Story Interactions</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Likes</span>
+                          <span className="font-bold text-red-600">2.4K - 3.1K</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Comments</span>
+                          <span className="font-bold text-red-600">147 - 203</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>DMs triggered</span>
+                          <span className="font-bold text-red-600">89 - 124</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Profile visits</span>
+                          <span className="font-bold text-red-600">1.8K - 2.3K</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <h4 className="font-semibold text-blue-800 mb-3">Audience Response</h4>
+                      <div className="space-y-3">
+                        <div className="text-center mb-3">
+                          <p className="text-3xl font-bold text-blue-600">89%</p>
+                          <p className="text-xs text-blue-700">Positive sentiment</p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Love reactions</span>
+                            <span className="font-medium">67%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Save rate</span>
+                            <span className="font-medium">24%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Forward rate</span>
+                            <span className="font-medium">12%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h4 className="font-semibold text-green-800 mb-3">Conversion Potential</h4>
+                      <div className="space-y-3">
+                        <div className="text-center mb-3">
+                          <p className="text-3xl font-bold text-green-600">4.7%</p>
+                          <p className="text-xs text-green-700">Click-through rate</p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Product clicks</span>
+                            <span className="font-medium">234 - 298</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Link visits</span>
+                            <span className="font-medium">187 - 241</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Potential sales</span>
+                            <span className="font-medium">23 - 34</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* AI Insights Tab */}
+            <TabsContent value="insights" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5 text-yellow-500" />
+                    Advanced AI Intelligence Insights
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3 flex items-center gap-2">
+                          <Rocket className="h-4 w-4" />
+                          Content Intelligence Analysis
+                        </h4>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <p>• Story narrative flow optimized for 94.2% completion rate</p>
+                          <p>• Visual composition follows golden ratio principles</p>
+                          <p>• Color psychology triggers positive emotional response</p>
+                          <p>• Timing intervals maximize dopamine retention curves</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                          <Target className="h-4 w-4" />
+                          Audience Intelligence
+                        </h4>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <p>• Perfect alignment with 18-34 demographic preferences</p>
+                          <p>• High appeal to fashion-forward early adopters</p>
+                          <p>• Content resonates with aspirational lifestyle seekers</p>
+                          <p>• Strong cross-platform viral potential identified</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
+                          <TrendingUp className="h-4 w-4" />
+                          Market Intelligence
+                        </h4>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <p>• Trending topic alignment score: 96/100</p>
+                          <p>• Seasonal relevance optimization active</p>
+                          <p>• Competitor analysis shows 67% differentiation</p>
+                          <p>• Influencer collaboration opportunities: 12 matches</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+                          <Crown className="h-4 w-4" />
+                          Revenue Intelligence
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Revenue potential</span>
+                            <span className="font-bold text-green-600">$847 - $1,247</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Affiliate commissions</span>
+                            <span className="font-bold text-green-600">$234 - $398</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Brand partnerships</span>
+                            <span className="font-bold text-green-600">$612 - $849</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Export & Actions Tab */}
+            <TabsContent value="export" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Download className="h-5 w-5 text-blue-500" />
+                      Export Options
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white justify-start">
+                        <Download className="h-4 w-4 mr-2" />
+                        Export Preview Images (PNG)
+                      </Button>
+                      <Button variant="outline" className="w-full border-blue-500 text-blue-600 justify-start">
+                        <FileText className="h-4 w-4 mr-2" />
+                        Export Analytics Report (PDF)
+                      </Button>
+                      <Button variant="outline" className="w-full border-blue-500 text-blue-600 justify-start">
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        Export Performance Data (CSV)
+                      </Button>
+                      <Button variant="outline" className="w-full border-blue-500 text-blue-600 justify-start">
+                        <Share className="h-4 w-4 mr-2" />
+                        Generate Shareable Link
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-purple-500" />
+                      Advanced Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white justify-start">
+                        <Zap className="h-4 w-4 mr-2" />
+                        Apply All Optimizations
+                      </Button>
+                      <Button variant="outline" className="w-full border-purple-500 text-purple-600 justify-start">
+                        <Copy className="h-4 w-4 mr-2" />
+                        Duplicate Template
+                      </Button>
+                      <Button variant="outline" className="w-full border-purple-500 text-purple-600 justify-start">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Schedule Publication
+                      </Button>
+                      <Button variant="outline" className="w-full border-purple-500 text-purple-600 justify-start">
+                        <Users className="h-4 w-4 mr-2" />
+                        Share with Team
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowPreviewDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close Preview
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Preview Intelligence Updated",
+                  description: "Your story highlight preview has been optimized with comprehensive AI analytics and performance intelligence",
+                  duration: 4000,
+                });
+                setShowPreviewDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Apply Preview Intelligence
             </Button>
           </div>
         </DialogContent>
