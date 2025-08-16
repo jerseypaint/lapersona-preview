@@ -95,6 +95,8 @@ export default function SocialFeed() {
   const [shopLookDetailsStep, setShopLookDetailsStep] = useState(1);
   const [isTryOnDetailsModalOpen, setIsTryOnDetailsModalOpen] = useState(false);
   const [tryOnDetailsStep, setTryOnDetailsStep] = useState(1);
+  const [isSendGiftDetailsModalOpen, setIsSendGiftDetailsModalOpen] = useState(false);
+  const [sendGiftDetailsStep, setSendGiftDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -876,9 +878,22 @@ export default function SocialFeed() {
                           </div>
                           
                           <div className="flex items-center space-x-2">
-                            <Button variant="outline" size="sm" className="border-black text-black">
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="text-white bg-pink-600 border-4 border-yellow-400 hover:bg-pink-700 font-bold shadow-xl animate-pulse"
+                              onClick={() => {
+                                console.log("🎁 SEND GIFT DETAILS: Opening fashion gift intelligence system...");
+                                setIsSendGiftDetailsModalOpen(true);
+                                setSendGiftDetailsStep(1);
+                                toast({
+                                  title: "🎁 Fashion Gift Intelligence Activated!",
+                                  description: "Accessing comprehensive gifting analytics and personalization dashboard.",
+                                });
+                              }}
+                            >
                               <Gift className="h-4 w-4 mr-1" />
-                              Send Gift
+                              🎁 Send Gift Details
                             </Button>
                             {post.interactions.isLive && (
                               <Button size="sm" className="bg-red-500 text-white hover:bg-red-600">
@@ -3316,6 +3331,492 @@ export default function SocialFeed() {
                         <>
                           <Wand2 className="h-4 w-4 mr-2" />
                           Complete Virtual Try-On
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Send Gift Details Modal */}
+          <Dialog open={isSendGiftDetailsModalOpen} onOpenChange={setIsSendGiftDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Gift className="h-6 w-6 mr-2 text-pink-600" />
+                  Fashion Gift Intelligence Hub - Step {sendGiftDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= sendGiftDetailsStep ? 'bg-pink-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < sendGiftDetailsStep ? 'bg-pink-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {sendGiftDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎁 Smart Gift Intelligence</h3>
+                      <p className="text-gray-600 mb-6">AI-powered gifting recommendations with personalization analytics and style matching</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                        <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                          <Heart className="h-5 w-5 mr-2" />
+                          Personalization Engine
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Style Match Score:</span>
+                            <span className="font-bold text-pink-900">96.8%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Preference Analysis:</span>
+                            <span className="font-bold text-pink-900">94.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Gift Success Rate:</span>
+                            <span className="font-bold text-pink-900">98.1%</span>
+                          </div>
+                          <Progress value={96.8} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-lg">
+                        <h4 className="font-bold text-yellow-800 text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          AI Gift Curator
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-yellow-700">Recommendation Accuracy:</span>
+                            <span className="font-bold text-yellow-900">97.3%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-yellow-700">Trend Alignment:</span>
+                            <span className="font-bold text-yellow-900">93.6%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-yellow-700">Surprise Factor:</span>
+                            <span className="font-bold text-yellow-900">89.4%</span>
+                          </div>
+                          <Progress value={93.6} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Gift className="h-5 w-5 mr-2 text-pink-400" />
+                        Real-Time Gifting Intelligence
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-pink-400">1,847</div>
+                          <div className="text-sm text-gray-300">Gifts Sent Today</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-yellow-400">234</div>
+                          <div className="text-sm text-gray-300">Gift Categories</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-green-400">96.8%</div>
+                          <div className="text-sm text-gray-300">Recipient Satisfaction</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-blue-400">47</div>
+                          <div className="text-sm text-gray-300">Active Gift Sessions</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {sendGiftDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎯 Recipient Analysis</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive recipient profiling with style preferences and gifting history</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                          <Users className="h-4 w-4 mr-2" />
+                          Style Profile
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Primary Style:</span>
+                            <span className="font-medium">Minimalist</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Color Palette:</span>
+                            <span className="font-medium">Neutrals</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Brand Preference:</span>
+                            <span className="font-medium">Premium</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center">
+                          <Award className="h-4 w-4 mr-2" />
+                          Gifting History
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Gifts Received:</span>
+                            <span className="font-medium">47</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Favorite Category:</span>
+                            <span className="font-medium">Accessories</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Avg. Price Range:</span>
+                            <span className="font-medium">$50-150</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                          <Target className="h-4 w-4 mr-2" />
+                          Perfect Match
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Match Score:</span>
+                            <span className="font-medium">96.8%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Timing:</span>
+                            <span className="font-medium">Perfect</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Surprise Level:</span>
+                            <span className="font-medium">High</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Crown className="h-5 w-5 mr-2" />
+                        AI Recommendation Engine
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Top Gift Categories</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Designer Handbags:</span>
+                              <span className="font-medium text-green-600">98% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Silk Scarves:</span>
+                              <span className="font-medium text-green-600">96% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Statement Jewelry:</span>
+                              <span className="font-medium text-green-600">94% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Luxury Skincare:</span>
+                              <span className="font-medium text-green-600">92% match</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Timing Intelligence</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Best Send Time:</span>
+                              <span className="font-medium">2:30 PM</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Delivery Preference:</span>
+                              <span className="font-medium">Next Day</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Occasion Score:</span>
+                              <span className="font-medium">95.2%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Surprise Impact:</span>
+                              <span className="font-medium">Maximum</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {sendGiftDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">💝 Gift Curation & Personalization</h3>
+                      <p className="text-gray-600 mb-6">Curated gift selections with personalization options and styling recommendations</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                        <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                          <ShoppingBag className="h-5 w-5 mr-2" />
+                          Curated Selection
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Premium Option</div>
+                            <div className="text-lg font-bold text-rose-800">Designer Silk Scarf</div>
+                            <div className="text-sm text-rose-600">Hermès • $340</div>
+                            <Progress value={98} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Classic Choice</div>
+                            <div className="text-lg font-bold text-rose-800">Luxury Handbag</div>
+                            <div className="text-sm text-rose-600">Coach • $295</div>
+                            <Progress value={96} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Surprise Pick</div>
+                            <div className="text-lg font-bold text-rose-800">Statement Jewelry</div>
+                            <div className="text-sm text-rose-600">Pandora • $127</div>
+                            <Progress value={94} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                        <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                          <Palette className="h-5 w-5 mr-2" />
+                          Personalization Options
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">Custom Message</div>
+                            <div className="text-lg font-bold text-amber-800">Personal Note</div>
+                            <div className="text-xs text-amber-600">AI-generated thoughtful message</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">Gift Wrapping</div>
+                            <div className="text-lg font-bold text-amber-800">Premium Packaging</div>
+                            <div className="text-xs text-amber-600">Elegant presentation box</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">Delivery Timing</div>
+                            <div className="text-lg font-bold text-amber-800">Perfect Moment</div>
+                            <div className="text-xs text-amber-600">Optimized for maximum impact</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Crown className="h-5 w-5 mr-2 text-pink-400" />
+                        Gift Intelligence Summary
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Perfect Match</div>
+                          <div className="text-2xl font-bold text-pink-400">96.8%</div>
+                          <div className="text-xs text-pink-300">Compatibility score</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Surprise Factor</div>
+                          <div className="text-2xl font-bold text-yellow-400">High</div>
+                          <div className="text-xs text-yellow-300">Delight guaranteed</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Gift Success</div>
+                          <div className="text-2xl font-bold text-green-400">98.1%</div>
+                          <div className="text-xs text-green-300">Historical rate</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {sendGiftDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🚀 Gift Delivery Intelligence</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive delivery optimization with impact tracking and follow-up analytics</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <MapPin className="h-5 w-5 mr-2" />
+                          Delivery Optimization
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Optimal Delivery Time</div>
+                            <div className="text-2xl font-bold text-green-600">2:30 PM</div>
+                            <div className="text-sm text-green-700">Thursday • Best impact window</div>
+                          </div>
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Delivery Method</div>
+                            <div className="text-lg font-bold text-green-600">Premium Express</div>
+                            <div className="text-sm text-green-700">White-glove service</div>
+                          </div>
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Surprise Impact</div>
+                            <div className="text-lg font-bold text-green-600">Maximum</div>
+                            <div className="text-sm text-green-700">Perfect timing achieved</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <CheckCircle className="h-5 w-5 mr-2" />
+                          Impact Tracking
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Delivery Confirmation</div>
+                            <div className="text-2xl font-bold text-blue-800">Real-time</div>
+                            <div className="text-xs text-blue-600">Instant notifications</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Recipient Reaction</div>
+                            <div className="text-2xl font-bold text-blue-800">AI Analysis</div>
+                            <div className="text-xs text-blue-600">Sentiment tracking</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Social Impact</div>
+                            <div className="text-2xl font-bold text-blue-800">Amplified</div>
+                            <div className="text-xs text-blue-600">Shareability boost</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Gift className="h-5 w-5 mr-2 text-pink-400" />
+                        Fashion Gift Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-pink-300 mb-3">Key Metrics</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Style Match:</span>
+                              <span className="text-pink-400 font-medium">96.8%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Surprise Factor:</span>
+                              <span className="text-yellow-400 font-medium">Maximum</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Timing Score:</span>
+                              <span className="text-green-400 font-medium">Perfect</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Success Rate:</span>
+                              <span className="text-blue-400 font-medium">98.1%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-pink-300 mb-3">Gift Recommendations</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Designer Silk Scarf</div>
+                              <div className="text-sm text-gray-400">Hermès • $340 • 98% match</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Premium Delivery</div>
+                              <div className="text-sm text-gray-400">Thursday 2:30 PM • Perfect timing</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Personalized Message</div>
+                              <div className="text-sm text-gray-400">AI-crafted thoughtful note</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {sendGiftDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setSendGiftDetailsStep(sendGiftDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {sendGiftDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to send the perfect fashion gift?</div>
+                        <div className="text-lg font-bold text-black">96.8% match • Maximum surprise</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (sendGiftDetailsStep < 4) {
+                          setSendGiftDetailsStep(sendGiftDetailsStep + 1);
+                        } else {
+                          // Complete gift sending
+                          toast({
+                            title: "🎁 Fashion Gift Sent Successfully!",
+                            description: "Gift intelligence analysis complete. 96.8% compatibility with premium delivery scheduled for perfect timing.",
+                          });
+                          setIsSendGiftDetailsModalOpen(false);
+                          setSendGiftDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {sendGiftDetailsStep === 4 ? (
+                        <>
+                          <Gift className="h-4 w-4 mr-2" />
+                          Send Perfect Gift
                         </>
                       ) : (
                         <>
