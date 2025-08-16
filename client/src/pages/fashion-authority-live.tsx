@@ -43,6 +43,8 @@ export default function FashionAuthorityLive() {
   const [isViewShopDetailsModalOpen, setIsViewShopDetailsModalOpen] = useState(false);
   const [viewShopDetailsStep, setViewShopDetailsStep] = useState(1);
   const [selectedViewShopData, setSelectedViewShopData] = useState<any>(null);
+  const [isExploreTechniquesModalOpen, setIsExploreTechniquesModalOpen] = useState(false);
+  const [exploreTechniquesStep, setExploreTechniquesStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced chat with expert commentary
@@ -740,13 +742,13 @@ export default function FashionAuthorityLive() {
                             setSelectedViewShopData({
                               lookId: look.id,
                               lookNumber: look.lookNumber,
-                              outfit: look.outfit,
-                              category: look.category,
+                              outfit: look.description,
+                              category: look.price || 'Luxury',
                               price: look.price,
-                              availabilityStatus: look.availabilityStatus,
-                              designScore: look.designScore,
+                              availabilityStatus: look.availability,
+                              designScore: look.rating,
                               craftmanshipScore: look.craftmanshipScore,
-                              overallRating: look.overallRating
+                              overallRating: look.rating
                             });
                             setIsViewShopDetailsModalOpen(true);
                             setViewShopDetailsStep(1);
@@ -846,9 +848,20 @@ export default function FashionAuthorityLive() {
                   <Gem className="w-16 h-16 mx-auto mb-4 text-gray-400" />
                   <h3 className="text-xl font-semibold text-black mb-2">Craft Details</h3>
                   <p className="text-gray-600 mb-4">Detailed craftsmanship analysis</p>
-                  <Button className="bg-black text-white hover:bg-gray-800">
+                  <Button 
+                    className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white hover:from-emerald-700 hover:to-teal-600 font-bold shadow-xl animate-pulse border-4 border-yellow-400"
+                    onClick={() => {
+                      console.log("🔬 EXPLORE TECHNIQUES DETAILS: Opening comprehensive craftsmanship intelligence system...");
+                      setIsExploreTechniquesModalOpen(true);
+                      setExploreTechniquesStep(1);
+                      toast({
+                        title: "🔬 Craftsmanship Intelligence Hub Activated!",
+                        description: "Accessing comprehensive technique analysis and luxury craftsmanship intelligence dashboard.",
+                      });
+                    }}
+                  >
                     <Microscope className="h-4 w-4 mr-2" />
-                    Explore Techniques
+                    🔬 Explore Techniques Details
                   </Button>
                 </div>
               </TabsContent>
@@ -1476,6 +1489,537 @@ export default function FashionAuthorityLive() {
                     <>
                       <Crown className="h-4 w-4 mr-2" />
                       Activate VIP Shopping
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Explore Techniques Details Modal */}
+      <Dialog open={isExploreTechniquesModalOpen} onOpenChange={setIsExploreTechniquesModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Microscope className="h-6 w-6 mr-2 text-emerald-600" />
+              Craftsmanship Intelligence Hub - Step {exploreTechniquesStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= exploreTechniquesStep ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < exploreTechniquesStep ? 'bg-gradient-to-r from-emerald-600 to-teal-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {exploreTechniquesStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🔬 Advanced Technique Analysis</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive craftsmanship intelligence with luxury technique analysis, artisan insights, and advanced manufacturing intelligence</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
+                    <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                      <Scissors className="h-5 w-5 mr-2" />
+                      Master Craftsmanship
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Technique Complexity:</span>
+                        <span className="font-bold text-emerald-900">Ultra Advanced</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Artisan Hours:</span>
+                        <span className="font-bold text-emerald-900">340+ hrs</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Skill Level Required:</span>
+                        <span className="font-bold text-emerald-900">Master Artisan</span>
+                      </div>
+                      <Progress value={95} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                    <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                      <Feather className="h-5 w-5 mr-2" />
+                      Heritage Methods
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Traditional Origins:</span>
+                        <span className="font-bold text-teal-900">18th Century</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Cultural Heritage:</span>
+                        <span className="font-bold text-teal-900">French Couture</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Preservation Score:</span>
+                        <span className="font-bold text-teal-900">9.8/10</span>
+                      </div>
+                      <Progress value={98} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-emerald-400" />
+                    Technique Mastery Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-emerald-400">12</div>
+                      <div className="text-sm text-gray-300">Master Techniques</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-teal-400">340</div>
+                      <div className="text-sm text-gray-300">Artisan Hours</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">99.7%</div>
+                      <div className="text-sm text-gray-300">Precision Score</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">6</div>
+                      <div className="text-sm text-gray-300">Master Artisans</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {exploreTechniquesStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">⚙️ Technical Innovation</h3>
+                  <p className="text-gray-600 mb-6">Advanced manufacturing intelligence with precision engineering, material science, and innovative production methodologies</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                      <PenTool className="h-4 w-4 mr-2" />
+                      Precision Engineering
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Tolerance Level:</span>
+                        <span className="font-medium">±0.1mm</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Quality Grade:</span>
+                        <span className="font-medium">Ultra Premium</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Innovation Score:</span>
+                        <span className="font-medium">9.9/10</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                      <Hexagon className="h-4 w-4 mr-2" />
+                      Material Science
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Material Rarity:</span>
+                        <span className="font-medium">Ultra Rare</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Sustainability:</span>
+                        <span className="font-medium">100% Ethical</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Innovation Index:</span>
+                        <span className="font-medium">Advanced+</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                    <h4 className="font-semibold text-amber-800 mb-3 flex items-center">
+                      <Layers3 className="h-4 w-4 mr-2" />
+                      Production Methods
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Automation Level:</span>
+                        <span className="font-medium">Hybrid</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Efficiency:</span>
+                        <span className="font-medium">98.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Scalability:</span>
+                        <span className="font-medium">Limited Edition</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Ruler className="h-5 w-5 mr-2" />
+                    Technical Specifications
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Advanced Techniques</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Hand-Beaded Embroidery:</span>
+                          <span className="font-medium text-purple-600">Master Level</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Italian Leather Working:</span>
+                          <span className="font-medium text-blue-600">Heritage Grade</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Precision Pattern Making:</span>
+                          <span className="font-medium text-green-600">Ultra Advanced</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Sustainable Dying:</span>
+                          <span className="font-medium text-orange-600">Innovation+</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Quality Metrics</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Durability Rating:</span>
+                          <span className="font-medium">Lifetime+</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Finish Quality:</span>
+                          <span className="font-medium">Museum Grade</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Detail Precision:</span>
+                          <span className="font-medium">±0.1mm</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Material Purity:</span>
+                          <span className="font-medium">99.9%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {exploreTechniquesStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">👨‍🎨 Master Artisan Profiles</h3>
+                  <p className="text-gray-600 mb-6">Exclusive access to master artisan expertise, heritage knowledge transfer, and specialized craftsmanship intelligence</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                    <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Master Artisan Collective
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Philippe Dubois</div>
+                          <div className="text-sm text-rose-600">Master Embroiderer</div>
+                        </div>
+                        <div className="text-sm text-rose-700">45 years heritage craftsmanship experience</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Expertise Level</div>
+                          <Progress value={100} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Isabella Montecroce</div>
+                          <div className="text-sm text-rose-600">Master Leathersmith</div>
+                        </div>
+                        <div className="text-sm text-rose-700">Italian heritage leather working traditions</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Heritage Knowledge</div>
+                          <Progress value={98} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Chen Wei-Ming</div>
+                          <div className="text-sm text-rose-600">Master Pattern Maker</div>
+                        </div>
+                        <div className="text-sm text-rose-700">Precision tailoring and architectural fit</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Technical Precision</div>
+                          <Progress value={99} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                    <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                      <Gem className="h-5 w-5 mr-2" />
+                      Heritage Knowledge
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-cyan-600 mb-1">Traditional Methods</div>
+                        <div className="text-2xl font-bold text-cyan-800">12</div>
+                        <div className="text-xs text-cyan-600">Centuries-old techniques preserved</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-cyan-600 mb-1">Master Artisans</div>
+                        <div className="text-2xl font-bold text-cyan-800">47</div>
+                        <div className="text-xs text-cyan-600">Active heritage craftspeople</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-cyan-600 mb-1">Knowledge Transfer</div>
+                        <div className="text-2xl font-bold text-cyan-800">100%</div>
+                        <div className="text-xs text-cyan-600">Complete technique documentation</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-emerald-400" />
+                    Artisan Excellence Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Standard Craftsmanship</div>
+                      <div className="text-2xl font-bold text-gray-400">Basic</div>
+                      <div className="text-xs text-gray-500">Machine production, standard quality</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Premium Craftsmanship</div>
+                      <div className="text-2xl font-bold text-blue-400">Advanced</div>
+                      <div className="text-xs text-blue-300">Semi-artisanal, high-quality finish</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-emerald-400">
+                      <div className="text-sm text-emerald-300 mb-2">Master Craftsmanship</div>
+                      <div className="text-2xl font-bold text-emerald-400">Legendary</div>
+                      <div className="text-xs text-emerald-300">Pure artisan mastery, museum quality</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {exploreTechniquesStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🏆 Complete Technique Mastery</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive craftsmanship intelligence with technique mastery tracking, artisan certification, and heritage preservation analytics</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                    <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Mastery Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Technique Complexity Score</div>
+                        <div className="text-2xl font-bold text-violet-600">9.8/10</div>
+                        <div className="text-sm text-violet-700">Ultra-advanced craftsmanship level</div>
+                      </div>
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Heritage Preservation</div>
+                        <div className="text-lg font-bold text-violet-600">99.2%</div>
+                        <div className="text-sm text-violet-700">Traditional methods maintained</div>
+                      </div>
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Innovation Integration</div>
+                        <div className="text-lg font-bold text-violet-600">Advanced+</div>
+                        <div className="text-sm text-violet-700">Modern techniques seamlessly integrated</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-lime-50 to-lime-100 border border-lime-200 rounded-lg">
+                    <h4 className="font-bold text-lime-800 text-lg mb-4 flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Certification Excellence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Master Certification</div>
+                        <div className="text-2xl font-bold text-lime-800">Level 10</div>
+                        <div className="text-xs text-lime-600">Highest artisan mastery achieved</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Heritage Techniques</div>
+                        <div className="text-2xl font-bold text-lime-800">47</div>
+                        <div className="text-xs text-lime-600">Traditional methods mastered</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Innovation Score</div>
+                        <div className="text-2xl font-bold text-lime-800">98.9%</div>
+                        <div className="text-xs text-lime-600">Modern technique integration</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-emerald-200 rounded-lg">
+                  <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                    <Microscope className="h-5 w-5 mr-2" />
+                    Available Technique Masterclasses
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-emerald-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-emerald-800 mb-2">Hand Embroidery Mastery</h5>
+                          <div className="text-sm text-emerald-700">LEGENDARY • 12 weeks</div>
+                          <div className="text-xs text-emerald-600">Master Philippe Dubois</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-emerald-800 mb-2">Italian Leather Crafting</h5>
+                          <div className="text-sm text-emerald-700">HERITAGE • 8 weeks</div>
+                          <div className="text-xs text-emerald-600">Master Isabella Montecroce</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-emerald-800 mb-2">Precision Pattern Making</h5>
+                          <div className="text-sm text-emerald-700">ADVANCED+ • 6 weeks</div>
+                          <div className="text-xs text-emerald-600">Master Chen Wei-Ming</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Microscope className="h-5 w-5 mr-2 text-emerald-400" />
+                    Technique Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-emerald-300 mb-3">Mastery Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Complexity Level:</span>
+                          <span className="text-emerald-400 font-medium">Ultra Advanced</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Artisan Hours:</span>
+                          <span className="text-teal-400 font-medium">340+ hours</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Heritage Preservation:</span>
+                          <span className="text-green-400 font-medium">99.2%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Master Certification:</span>
+                          <span className="text-blue-400 font-medium">Level 10</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-emerald-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Technique Analysis</div>
+                          <div className="text-sm text-gray-400">AI-powered craftsmanship intelligence</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Master Artisan Access</div>
+                          <div className="text-sm text-gray-400">Direct connection to heritage craftspeople</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Heritage Documentation</div>
+                          <div className="text-sm text-gray-400">Complete technique preservation system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {exploreTechniquesStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setExploreTechniquesStep(exploreTechniquesStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {exploreTechniquesStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access master craftsmanship intelligence?</div>
+                    <div className="text-lg font-bold text-black">
+                      340+ artisan hours • Level 10 mastery • 99.2% heritage preservation
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-emerald-600 to-teal-500 text-white hover:from-emerald-700 hover:to-teal-600"
+                  onClick={() => {
+                    if (exploreTechniquesStep < 4) {
+                      setExploreTechniquesStep(exploreTechniquesStep + 1);
+                    } else {
+                      // Complete technique mastery activation
+                      toast({
+                        title: "🔬 Master Craftsmanship Intelligence Activated!",
+                        description: "Advanced technique analysis activated with artisan access, heritage preservation, and mastery certification.",
+                      });
+                      setIsExploreTechniquesModalOpen(false);
+                      setExploreTechniquesStep(1);
+                    }
+                  }}
+                >
+                  {exploreTechniquesStep === 4 ? (
+                    <>
+                      <Award className="h-4 w-4 mr-2" />
+                      Activate Master Access
                     </>
                   ) : (
                     <>
