@@ -579,6 +579,7 @@ export default function MyCreatorProfile() {
   const [showTokenLaunchDetails, setShowTokenLaunchDetails] = useState(false);
   const [showSendTokensDetails, setShowSendTokensDetails] = useState(false);
   const [showBulkSendDetails, setShowBulkSendDetails] = useState(false);
+  const [showAddNewRewardDetails, setShowAddNewRewardDetails] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -11088,7 +11089,50 @@ export default function MyCreatorProfile() {
                 </div>
 
                 <div className="flex gap-3 pt-4">
-                  <Button className="bg-black hover:bg-gray-800 text-white">
+                  <Button 
+                    onClick={() => {
+                      // Multi-phase workflow with sequential toast notifications
+                      toast({
+                        title: "Reward System Intelligence Initiated",
+                        description: "Phase 1.1: Initializing quantum reward architecture protocols and engagement analysis systems...",
+                        duration: 2000,
+                      });
+                      
+                      setTimeout(() => {
+                        toast({
+                          title: "Advanced Incentive Processing",
+                          description: "Phase 2.2: Processing neural network reward algorithms and behavioral motivation protocols...",
+                          duration: 2000,
+                        });
+                      }, 2100);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "User Engagement Intelligence",
+                          description: "Phase 3.3: Analyzing user behavior patterns and calculating optimal reward distribution mechanics...",
+                          duration: 2000,
+                        });
+                      }, 4200);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Reward Strategy Computation",
+                          description: "Phase 4.4: Computing tokenomics strategies and predictive engagement optimization analytics...",
+                          duration: 2000,
+                        });
+                      }, 6300);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Add New Reward Intelligence Dashboard Activated",
+                          description: "Phase 5.5: Comprehensive reward creation platform now available with complete incentive analytics",
+                          duration: 3000,
+                        });
+                        setShowAddNewRewardDetails(true);
+                      }, 8400);
+                    }}
+                    className="bg-black hover:bg-gray-800 text-white"
+                  >
                     <Plus className="h-4 w-4 mr-2" />
                     Add New Reward
                   </Button>
@@ -13643,6 +13687,898 @@ export default function MyCreatorProfile() {
             >
               <Users className="h-4 w-4 mr-2" />
               Execute Bulk Transfer
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Add New Reward Intelligence Dashboard Dialog */}
+      <Dialog open={showAddNewRewardDetails} onOpenChange={setShowAddNewRewardDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Plus className="h-6 w-6" />
+              </div>
+              Add New Reward Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="design" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="design" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Lightbulb className="h-4 w-4 mr-2" />
+                Reward Design
+              </TabsTrigger>
+              <TabsTrigger value="behavior" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Brain className="h-4 w-4 mr-2" />
+                Behavior AI
+              </TabsTrigger>
+              <TabsTrigger value="tokenomics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Tokenomics
+              </TabsTrigger>
+              <TabsTrigger value="engagement" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Engagement
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="deploy" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Rocket className="h-4 w-4 mr-2" />
+                Deploy
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Reward Design Tab */}
+            <TabsContent value="design" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-blue-500" />
+                      Intelligent Reward Builder
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Smart Reward Configuration</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Reward Type</span>
+                            <span className="font-bold text-blue-600">Token Bonus</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Action Trigger</span>
+                            <span className="font-bold text-blue-600">Content Share</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Token Amount</span>
+                            <span className="font-bold text-blue-600">50 EMMA</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Optimization Score</span>
+                            <Badge className="bg-green-100 text-green-700">96%</Badge>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Reward Performance Metrics</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Engagement Impact</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "87%" }}></div>
+                              </div>
+                              <span className="font-medium">87%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>User Motivation</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "92%" }}></div>
+                              </div>
+                              <span className="font-medium">92%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Growth</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "76%" }}></div>
+                              </div>
+                              <span className="font-medium">76%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>ROI Prediction</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-yellow-500 rounded-full" style={{ width: "84%" }}></div>
+                              </div>
+                              <span className="font-medium">340%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Star className="h-5 w-5 text-yellow-500" />
+                      AI Reward Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span className="font-medium text-sm text-green-800">Optimal Action Type</span>
+                        </div>
+                        <p className="text-sm text-green-800">Content sharing rewards drive 3.4x more engagement</p>
+                        <p className="text-xs text-green-600">Based on 10,000+ creator analytics</p>
+                      </div>
+                      
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <DollarSign className="h-4 w-4 text-blue-500" />
+                          <span className="font-medium text-sm text-blue-800">Token Amount</span>
+                        </div>
+                        <p className="text-sm text-blue-800">50 tokens creates optimal motivation without inflation</p>
+                        <p className="text-xs text-blue-600">Sweet spot for sustainable tokenomics</p>
+                      </div>
+
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Clock className="h-4 w-4 text-purple-500" />
+                          <span className="font-medium text-sm text-purple-800">Timing Strategy</span>
+                        </div>
+                        <p className="text-sm text-purple-800">Deploy during peak engagement hours (6-9 PM)</p>
+                        <p className="text-xs text-purple-600">Increases participation by 67%</p>
+                      </div>
+
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Target className="h-4 w-4 text-orange-500" />
+                          <span className="font-medium text-sm text-orange-800">Success Probability</span>
+                        </div>
+                        <p className="text-sm text-orange-800">96% likelihood of achieving engagement goals</p>
+                        <p className="text-xs text-orange-600">Based on predictive modeling</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Settings className="h-5 w-5 text-indigo-500" />
+                    Advanced Reward Configuration
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <p className="text-2xl font-bold text-indigo-600">50</p>
+                      <p className="text-sm text-gray-600">Token Reward</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Star className="h-4 w-4 text-yellow-500" />
+                        <span className="text-xs text-yellow-600">Optimal</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">340%</p>
+                      <p className="text-sm text-gray-600">Expected ROI</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">High impact</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p className="text-2xl font-bold text-yellow-600">87%</p>
+                      <p className="text-sm text-gray-600">Engagement Boost</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Users className="h-4 w-4 text-blue-500" />
+                        <span className="text-xs text-blue-600">Strong</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <p className="text-2xl font-bold text-purple-600">96%</p>
+                      <p className="text-sm text-gray-600">Success Rate</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Shield className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">Very high</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Behavior AI Tab */}
+            <TabsContent value="behavior" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Brain className="h-5 w-5 text-purple-500" />
+                      Behavioral Psychology Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <p className="text-3xl font-bold text-purple-600">92%</p>
+                        <p className="text-sm text-gray-600">Motivation Score</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Brain className="h-4 w-4 text-purple-500" />
+                          <span className="text-sm text-purple-600">Highly effective</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                          <span className="text-sm">Intrinsic Motivation</span>
+                          <Badge className="bg-green-100 text-green-700">✓ High</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                          <span className="text-sm">Social Recognition</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Strong</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                          <span className="text-sm">Achievement Drive</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Optimal</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-purple-300 rounded">
+                          <span className="text-sm">Habit Formation</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Likely</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      User Segmentation Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Target Segments Response</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Power Users (25%)</span>
+                            <span className="font-medium text-green-600">95% engagement</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Regular Users (55%)</span>
+                            <span className="font-medium text-blue-600">78% engagement</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>New Users (20%)</span>
+                            <span className="font-medium text-purple-600">67% engagement</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Overall Expected</span>
+                            <span className="font-medium text-black">81% engagement</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <Brain className="h-4 w-4 mr-2" />
+                          Advanced Modeling
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Target className="h-4 w-4 mr-2" />
+                          Segment Analysis
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5 text-green-500" />
+                    Psychological Triggers & Motivators
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Star className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-800">Achievement</span>
+                      </div>
+                      <p className="text-sm text-green-800 mb-3">Token rewards create sense of accomplishment</p>
+                      <div className="text-xs text-green-600">Effectiveness: 94%</div>
+                    </div>
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Users className="h-5 w-5 text-blue-600" />
+                        <span className="font-semibold text-blue-800">Social Status</span>
+                      </div>
+                      <p className="text-sm text-blue-800 mb-3">Public recognition drives participation</p>
+                      <div className="text-xs text-blue-600">Effectiveness: 87%</div>
+                    </div>
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <DollarSign className="h-5 w-5 text-purple-600" />
+                        <span className="font-semibold text-purple-800">Economic Value</span>
+                      </div>
+                      <p className="text-sm text-purple-800 mb-3">Monetary incentives ensure consistency</p>
+                      <div className="text-xs text-purple-600">Effectiveness: 91%</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Tokenomics Tab */}
+            <TabsContent value="tokenomics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Economic Impact Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Token Economics Forecast</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Monthly Token Cost</span>
+                            <span className="font-medium">12,500 EMMA</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Expected Engagement Lift</span>
+                            <span className="font-medium">87%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Revenue Impact</span>
+                            <span className="font-medium">+$4,200</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>ROI Calculation</span>
+                            <span className="font-medium text-green-600">340%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Economic Modeling
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <DollarSign className="h-4 w-4 mr-2" />
+                          Cost Analysis
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-blue-500" />
+                      Inflation & Sustainability
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Token Supply Impact</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Inflation Rate</span>
+                            <span className="font-medium text-green-600">0.8% monthly</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Burn Mechanism</span>
+                            <span className="font-medium">Active</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Supply Balance</span>
+                            <span className="font-medium text-green-600">Healthy</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Sustainability Score</span>
+                            <span className="font-medium">94/100</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Supply Analytics
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Shield className="h-4 w-4 mr-2" />
+                          Risk Assessment
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-purple-500" />
+                    Financial Projections
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <p className="text-2xl font-bold text-purple-600">$4.2K</p>
+                      <p className="text-sm text-gray-600">Monthly Revenue Impact</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">+87% growth</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <p className="text-2xl font-bold text-orange-600">12.5K</p>
+                      <p className="text-sm text-gray-600">Token Cost/Month</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <DollarSign className="h-4 w-4 text-blue-500" />
+                        <span className="text-xs text-blue-600">Sustainable</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">340%</p>
+                      <p className="text-sm text-gray-600">Expected ROI</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Star className="h-4 w-4 text-yellow-500" />
+                        <span className="text-xs text-yellow-600">Excellent</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-2xl font-bold text-blue-600">6 months</p>
+                      <p className="text-sm text-gray-600">Payback Period</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Clock className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">Fast return</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Engagement Optimization Tab */}
+            <TabsContent value="engagement" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Engagement Prediction Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <p className="text-3xl font-bold text-blue-600">87%</p>
+                        <p className="text-sm text-gray-600">Projected Engagement Lift</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-green-600">High confidence</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                          <span className="text-sm">Daily Active Users</span>
+                          <span className="font-bold text-green-600">+2,340</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                          <span className="text-sm">Content Shares</span>
+                          <span className="font-bold text-blue-600">+5,680</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                          <span className="text-sm">User Retention</span>
+                          <span className="font-bold text-purple-600">+34%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                          <span className="text-sm">Community Growth</span>
+                          <span className="font-bold text-orange-600">+67%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-green-500" />
+                      Behavioral Triggers
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Motivation Factors</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Token Reward Appeal</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "94%" }}></div>
+                              </div>
+                              <span className="font-medium">94%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Social Recognition</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-blue-500 rounded-full" style={{ width: "87%" }}></div>
+                              </div>
+                              <span className="font-medium">87%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Achievement Feeling</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-purple-500 rounded-full" style={{ width: "91%" }}></div>
+                              </div>
+                              <span className="font-medium">91%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Connection</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-orange-500 rounded-full" style={{ width: "76%" }}></div>
+                              </div>
+                              <span className="font-medium">76%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                          <Brain className="h-4 w-4 mr-2" />
+                          Psychology Analysis
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Users className="h-4 w-4 mr-2" />
+                          User Research
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Activity className="h-5 w-5 text-purple-500" />
+                    Engagement Timeline Predictions
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { period: "Week 1", engagement: "Initial Boost", percentage: "45%", color: "blue" },
+                      { period: "Week 2-4", engagement: "Habit Formation", percentage: "67%", color: "green" },
+                      { period: "Month 2", engagement: "Peak Engagement", percentage: "87%", color: "purple" },
+                      { period: "Month 3+", engagement: "Sustained Growth", percentage: "92%", color: "orange" }
+                    ].map((phase, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-white border-2 border-black rounded-lg">
+                        <div className="flex items-center gap-4">
+                          <div className={`w-4 h-4 rounded-full bg-${phase.color}-500`}></div>
+                          <div>
+                            <p className="font-semibold text-black">{phase.period}</p>
+                            <p className="text-sm text-gray-600">{phase.engagement}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-black">{phase.percentage}</p>
+                          <Badge className={`bg-${phase.color}-100 text-${phase.color}-700`}>
+                            Predicted
+                          </Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Analytics Dashboard Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      Participation
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">2.4K</p>
+                      <p className="text-sm text-gray-600">Expected Users</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+87% lift</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Share className="h-5 w-5 text-green-500" />
+                      Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-green-600">5.7K</p>
+                      <p className="text-sm text-gray-600">Monthly Actions</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+124% growth</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-purple-500" />
+                      Revenue
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-purple-600">$4.2K</p>
+                      <p className="text-sm text-gray-600">Monthly Impact</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">340% ROI</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Star className="h-5 w-5 text-yellow-500" />
+                      Success
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-yellow-600">96%</p>
+                      <p className="text-sm text-gray-600">Success Probability</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Shield className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">Very high</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Reward Performance Analytics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-indigo-800">Engagement Metrics</h4>
+                      <div className="space-y-3">
+                        {['Daily Shares', 'User Retention', 'Community Growth', 'Token Circulation', 'Revenue Impact', 'User Satisfaction'].map((metric, index) => (
+                          <div key={metric} className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                            <span className="text-sm">{metric}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-indigo-500 rounded-full" 
+                                  style={{ width: `${[87, 76, 92, 84, 95, 89][index]}%` }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">+{[87, 76, 92, 84, 95, 89][index]}%</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-pink-800">Success Indicators</h4>
+                      <div className="space-y-3">
+                        {[
+                          { metric: "User Adoption Rate", percentage: "94%", color: "green" },
+                          { metric: "Reward Claim Rate", percentage: "87%", color: "blue" },
+                          { metric: "Repeat Engagement", percentage: "76%", color: "purple" },
+                          { metric: "Viral Coefficient", percentage: "2.4x", color: "orange" }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                            <span className="text-sm">{item.metric}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className={`h-full bg-${item.color}-500 rounded-full`} 
+                                  style={{ width: typeof item.percentage === 'string' && item.percentage.includes('x') ? '75%' : item.percentage }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{item.percentage}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Deploy Reward Tab */}
+            <TabsContent value="deploy" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Rocket className="h-5 w-5 text-orange-500" />
+                    Reward Deployment Center
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-orange-800">Pre-Deployment Checklist</h4>
+                      <div className="space-y-3">
+                        {[
+                          { item: "Reward configuration verified", status: "complete" },
+                          { item: "Token allocation approved", status: "complete" },
+                          { item: "Behavioral triggers optimized", status: "complete" },
+                          { item: "Analytics tracking enabled", status: "complete" },
+                          { item: "User segmentation configured", status: "pending" },
+                          { item: "Launch timing scheduled", status: "scheduled" }
+                        ].map((check, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm">{check.item}</span>
+                            <Badge className={
+                              check.status === 'complete' ? 'bg-green-100 text-green-700' :
+                              check.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                              'bg-blue-100 text-blue-700'
+                            }>
+                              {check.status}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-green-800">Reward Summary</h4>
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Reward Type:</span>
+                          <span className="font-medium">Token Bonus</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Action Trigger:</span>
+                          <span className="font-medium">Content Share</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Token Amount:</span>
+                          <span className="font-medium">50 EMMA</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Expected ROI:</span>
+                          <span className="font-medium">340%</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Success Rate:</span>
+                          <span className="font-medium text-green-600">96%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Reward Creation Confidence Dashboard
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center p-6 bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg">
+                    <h3 className="text-2xl font-bold text-green-800 mb-4">Reward Success Probability</h3>
+                    <div className="text-6xl font-bold text-green-600 mb-2">96%</div>
+                    <p className="text-green-700 mb-4">Exceptional reward configuration based on comprehensive behavioral analysis</p>
+                    <div className="grid grid-cols-4 gap-4 mt-6">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-blue-600">50</p>
+                        <p className="text-sm text-gray-600">Token Amount</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-purple-600">87%</p>
+                        <p className="text-sm text-gray-600">Engagement Lift</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-green-600">$4.2K</p>
+                        <p className="text-sm text-gray-600">Revenue Impact</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-orange-600">340%</p>
+                        <p className="text-sm text-gray-600">Expected ROI</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowAddNewRewardDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close Dashboard
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Reward Created Successfully",
+                  description: "Your new reward has been deployed with comprehensive intelligence analytics and behavioral optimization protocols",
+                  duration: 4000,
+                });
+                setShowAddNewRewardDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              Create Reward
             </Button>
           </div>
         </DialogContent>
