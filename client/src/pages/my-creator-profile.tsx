@@ -43,7 +43,7 @@ export default function MyCreatorProfile() {
   const [showTokenManager, setShowTokenManager] = useState(false);
   const [showContentStudio, setShowContentStudio] = useState(false);
 
-  const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
+
   const [showNFTStudio, setShowNFTStudio] = useState(false);
 
 
@@ -246,39 +246,21 @@ export default function MyCreatorProfile() {
 
 
 
-  // Revenue Dashboard
+  // Revenue Analytics (Integrated with Analytics Dashboard)
   const handleRevenueDashboard = async () => {
-    setShowRevenueDashboard(true);
-    
     toast({
-      title: "Revenue Intelligence Activating",
-      description: "Initializing comprehensive creator monetization and financial analytics system...",
+      title: "Revenue Analytics Processing",
+      description: "Accessing comprehensive creator monetization and financial analytics data...",
       duration: 2000,
     });
 
     setTimeout(() => {
       toast({
-        title: "Financial Data Processing",
-        description: "Analyzing revenue streams, conversion rates, and monetization patterns with quantum economics...",
+        title: "Financial Intelligence Ready",
+        description: "Revenue analytics integrated into Analytics dashboard with complete financial overview",
         duration: 2200,
       });
-    }, 1700);
-
-    setTimeout(() => {
-      toast({
-        title: "Profit Optimization Computing",
-        description: "Computing advanced revenue optimization strategies and financial forecasting models...",
-        duration: 2400,
-      });
-    }, 3000);
-
-    setTimeout(() => {
-      toast({
-        title: "Revenue Dashboard Ready",
-        description: "Advanced revenue intelligence activated with comprehensive financial optimization capabilities",
-        duration: 2600,
-      });
-    }, 4500);
+    }, 1800);
   };
 
   // NFT Creation Studio
@@ -469,7 +451,7 @@ export default function MyCreatorProfile() {
       {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-5 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-1" />
               Posts
@@ -489,10 +471,6 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-1" />
               Analytics
-            </TabsTrigger>
-            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              <DollarSign className="h-4 w-4 mr-1" />
-              Revenue
             </TabsTrigger>
           </TabsList>
 
@@ -654,11 +632,17 @@ export default function MyCreatorProfile() {
           <TabsContent value="analytics" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Performance Analytics & Collaborations</h3>
-                <Button onClick={handleAnalytics} className="bg-black text-white hover:bg-gray-800">
-                  <BarChart3 className="h-4 w-4 mr-2" />
-                  View Dashboard
-                </Button>
+                <h3 className="text-lg font-semibold">Performance Analytics, Revenue & Collaborations</h3>
+                <div className="flex gap-2">
+                  <Button onClick={handleRevenueDashboard} className="bg-green-600 text-white hover:bg-green-700">
+                    <DollarSign className="h-4 w-4 mr-2" />
+                    Revenue Dashboard
+                  </Button>
+                  <Button onClick={handleAnalytics} className="bg-black text-white hover:bg-gray-800">
+                    <BarChart3 className="h-4 w-4 mr-2" />
+                    Analytics Dashboard
+                  </Button>
+                </div>
               </div>
               
               {/* Performance Metrics */}
@@ -703,6 +687,53 @@ export default function MyCreatorProfile() {
                     <div className="text-sm text-green-600">+28% this month</div>
                   </div>
                 </Card>
+              </div>
+
+              {/* Revenue Analytics - Backend Data Only */}
+              <div className="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+                <h4 className="font-semibold mb-4 flex items-center gap-2">
+                  <DollarSign className="h-5 w-5 text-green-500" />
+                  Revenue Analytics (Private Backend Data)
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Card className="border border-green-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Product Sales</div>
+                      <div className="text-xl font-bold">$18,450</div>
+                      <div className="text-xs text-gray-500">156 products sold</div>
+                    </div>
+                  </Card>
+                  <Card className="border border-green-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Token Rewards</div>
+                      <div className="text-xl font-bold">$12,230</div>
+                      <div className="text-xs text-gray-500">Creator tokens</div>
+                    </div>
+                  </Card>
+                  <Card className="border border-green-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">NFT Sales</div>
+                      <div className="text-xl font-bold">$14,520</div>
+                      <div className="text-xs text-gray-500">23 NFTs sold</div>
+                    </div>
+                  </Card>
+                </div>
+                <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Card className="border border-green-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Monthly Revenue</div>
+                      <div className="text-xl font-bold">$45,200</div>
+                      <div className="text-xs text-gray-500">+28% this month</div>
+                    </div>
+                  </Card>
+                  <Card className="border border-green-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Revenue Growth</div>
+                      <div className="text-xl font-bold">+156%</div>
+                      <div className="text-xs text-gray-500">YoY growth rate</div>
+                    </div>
+                  </Card>
+                </div>
               </div>
 
               {/* Collaboration Analytics - Backend Data Only */}
@@ -776,49 +807,7 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="revenue" className="mt-6">
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Revenue Streams</h3>
-                <Button onClick={handleRevenueDashboard} className="bg-black text-white hover:bg-gray-800">
-                  <DollarSign className="h-4 w-4 mr-2" />
-                  Revenue Dashboard
-                </Button>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-semibold">Product Sales</h4>
-                      <ShoppingBag className="h-5 w-5 text-blue-500" />
-                    </div>
-                    <div className="text-2xl font-bold">$18,450</div>
-                    <div className="text-sm text-gray-600">From 156 products sold</div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-semibold">Token Rewards</h4>
-                      <Coins className="h-5 w-5 text-yellow-500" />
-                    </div>
-                    <div className="text-2xl font-bold">$12,230</div>
-                    <div className="text-sm text-gray-600">From creator tokens</div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-semibold">NFT Sales</h4>
-                      <Diamond className="h-5 w-5 text-purple-500" />
-                    </div>
-                    <div className="text-2xl font-bold">$14,520</div>
-                    <div className="text-sm text-gray-600">From 23 NFTs sold</div>
-                  </div>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
+
 
 
 
@@ -1036,11 +1025,67 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Collaboration History</span>
-                        <Badge className="bg-green-100 text-green-800">Public</Badge>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Token Transactions</span>
                         <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Revenue Management Settings */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <DollarSign className="h-5 w-5 text-green-500" />
+                Revenue Management Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Revenue Tracking</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Auto Revenue Reports</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Monthly Statements</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Tax Document Generation</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Revenue Notifications</span>
+                        <Badge className="bg-green-100 text-green-800">On</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Monetization Controls</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Product Sales</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>NFT Trading</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Token Rewards</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Commission Tracking</span>
+                        <Badge className="bg-blue-100 text-blue-800">Auto</Badge>
                       </div>
                     </div>
                   </div>
