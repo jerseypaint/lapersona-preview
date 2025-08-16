@@ -49,6 +49,7 @@ export default function MyCreatorProfile() {
   const [showCharityManager, setShowCharityManager] = useState(false);
   const [showLiveStudio, setShowLiveStudio] = useState(false);
   const [showGiftStore, setShowGiftStore] = useState(false);
+  const [showCreateCampaign, setShowCreateCampaign] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -794,7 +795,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Charity & Fundraising</h3>
                 <div className="flex gap-2">
-                  <Button className="bg-red-600 text-white hover:bg-red-700">
+                  <Button onClick={() => setShowCreateCampaign(true)} className="bg-red-600 text-white hover:bg-red-700">
                     <Heart className="h-4 w-4 mr-2" />
                     Start Campaign
                   </Button>
@@ -1700,6 +1701,175 @@ export default function MyCreatorProfile() {
             >
               <Save className="h-4 w-4 mr-2" />
               Save Changes
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Campaign Dialog */}
+      <Dialog open={showCreateCampaign} onOpenChange={setShowCreateCampaign}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Heart className="h-5 w-5 text-red-500" />
+              Start New Charity Campaign
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Campaign Basic Info */}
+            <div className="space-y-4">
+              <div>
+                <Label className="font-medium">Campaign Name</Label>
+                <Input
+                  placeholder="e.g., Education for Underprivileged Children"
+                  className="border-2 border-black focus:border-gray-600"
+                />
+              </div>
+              
+              <div>
+                <Label className="font-medium">Description</Label>
+                <Input
+                  placeholder="Describe your campaign goals and impact..."
+                  className="border-2 border-black focus:border-gray-600"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label className="font-medium">Goal Amount ($)</Label>
+                  <Input
+                    type="number"
+                    placeholder="10000"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">End Date</Label>
+                  <Input
+                    type="date"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Campaign Category */}
+            <div>
+              <Label className="font-medium">Category</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-gray-100">
+                  <BookOpen className="h-4 w-4 mr-1" />
+                  Education
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-gray-100">
+                  <Heart className="h-4 w-4 mr-1" />
+                  Healthcare
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-gray-100">
+                  <Globe className="h-4 w-4 mr-1" />
+                  Environment
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black hover:bg-gray-100">
+                  <Users className="h-4 w-4 mr-1" />
+                  Community
+                </Button>
+              </div>
+            </div>
+
+            {/* Campaign Image */}
+            <div>
+              <Label className="font-medium">Campaign Image</Label>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <Upload className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                <p className="text-sm text-gray-600 mb-2">Upload campaign cover image</p>
+                <p className="text-xs text-gray-500">Recommended: 1200x600px, JPG or PNG</p>
+                <Button variant="outline" className="mt-3 border-2 border-black">
+                  <Image className="h-4 w-4 mr-2" />
+                  Choose Image
+                </Button>
+              </div>
+            </div>
+
+            {/* Reward Tiers */}
+            <div>
+              <Label className="font-medium">Donation Tiers & Rewards</Label>
+              <div className="space-y-3 mt-2">
+                <Card className="border-2 border-gray-200 p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <Input placeholder="$25" className="border border-gray-300" />
+                    </div>
+                    <div className="md:col-span-2">
+                      <Input placeholder="Thank you message + social media shoutout" className="border border-gray-300" />
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-gray-200 p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <Input placeholder="$100" className="border border-gray-300" />
+                    </div>
+                    <div className="md:col-span-2">
+                      <Input placeholder="Personalized video message + exclusive content" className="border border-gray-300" />
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-gray-200 p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <Input placeholder="$500" className="border border-gray-300" />
+                    </div>
+                    <div className="md:col-span-2">
+                      <Input placeholder="1-on-1 virtual meet & greet + signed merchandise" className="border border-gray-300" />
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Campaign Settings */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Campaign Settings</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow anonymous donations</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Show donation progress publicly</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Send updates to donors</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateCampaign(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Campaign Created Successfully",
+                  description: "Your charity campaign is now live and accepting donations.",
+                  duration: 3000,
+                });
+                setShowCreateCampaign(false);
+              }}
+              className="bg-red-600 hover:bg-red-700 text-white"
+            >
+              <Heart className="h-4 w-4 mr-2" />
+              Launch Campaign
             </Button>
           </div>
         </DialogContent>
