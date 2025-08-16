@@ -53,6 +53,7 @@ export default function MyCreatorProfile() {
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showGoLiveDialog, setShowGoLiveDialog] = useState(false);
   const [showScheduleStreamDialog, setShowScheduleStreamDialog] = useState(false);
+  const [showUploadPhotoDialog, setShowUploadPhotoDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -499,7 +500,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Content Gallery</h3>
                 <div className="flex gap-2">
-                  <Button onClick={handleContentStudio} className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-blue-600 text-white hover:bg-blue-700">
                     <Camera className="h-4 w-4 mr-2" />
                     Upload Photo
                   </Button>
@@ -2465,6 +2466,207 @@ export default function MyCreatorProfile() {
             >
               <Calendar className="h-4 w-4 mr-2" />
               Schedule Stream
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Photo Dialog */}
+      <Dialog open={showUploadPhotoDialog} onOpenChange={setShowUploadPhotoDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Camera className="h-5 w-5 text-blue-500" />
+              Upload Photo Content
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Photo Upload Area */}
+            <div>
+              <Label className="font-medium">Select Photo</Label>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mt-2 hover:border-blue-500 transition-colors">
+                <Camera className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                <p className="text-lg font-medium mb-2">Drop your photo here or click to browse</p>
+                <p className="text-sm text-gray-600 mb-4">Supports JPG, PNG, HEIC up to 10MB</p>
+                <Button variant="outline" className="border-2 border-black">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Choose File
+                </Button>
+              </div>
+            </div>
+
+            {/* Photo Preview */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Photo Preview</Label>
+                <div className="aspect-square bg-gray-100 rounded-lg border-2 border-gray-300 mt-2 flex items-center justify-center">
+                  <div className="text-center text-gray-500">
+                    <Camera className="h-8 w-8 mx-auto mb-2" />
+                    <p className="text-sm">Photo preview will appear here</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <Label className="font-medium">Photo Caption</Label>
+                  <textarea
+                    placeholder="Write a caption for your photo..."
+                    className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-medium">Add Tags</Label>
+                  <Input
+                    placeholder="#fashion #ootd #style"
+                    className="border-2 border-black focus:border-blue-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Content Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Post Category</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-blue-50">
+                    <Shirt className="h-4 w-4 mr-1" />
+                    Fashion
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Camera className="h-4 w-4 mr-1" />
+                    Lifestyle
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Star className="h-4 w-4 mr-1" />
+                    OOTD
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Sparkles className="h-4 w-4 mr-1" />
+                    Behind Scenes
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Visibility</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-blue-50 justify-start">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public - Everyone can see
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Followers Only
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Lock className="h-4 w-4 mr-2" />
+                    Private - Subscribers Only
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Photo Filters & Editing */}
+            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Palette className="h-4 w-4 text-blue-500" />
+                Photo Enhancement
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <Button variant="outline" size="sm" className="border border-gray-300">Original</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Vintage</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">B&W</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Bright</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Warm</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Cool</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Dramatic</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Soft</Button>
+              </div>
+            </div>
+
+            {/* Advanced Settings */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Advanced Settings</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow comments</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Enable likes</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow shares</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Add location</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Optional</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Posting Options */}
+            <div>
+              <Label className="font-medium">Posting Schedule</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-blue-50">
+                  <Clock className="h-4 w-4 mr-2" />
+                  Post Now
+                </Button>
+                <Button variant="outline" className="border border-gray-300">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Schedule Later
+                </Button>
+                <Button variant="outline" className="border border-gray-300">
+                  <FileText className="h-4 w-4 mr-2" />
+                  Save as Draft
+                </Button>
+              </div>
+            </div>
+
+            {/* AI Content Suggestions */}
+            <div className="bg-purple-50 p-4 rounded-lg border-2 border-purple-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-purple-500" />
+                AI Content Suggestions
+              </h4>
+              <div className="space-y-2 text-sm">
+                <p className="text-gray-700">• Add trending hashtags: #WinterFashion2024 #StyleInspo</p>
+                <p className="text-gray-700">• Best posting time: 6-8 PM for maximum engagement</p>
+                <p className="text-gray-700">• Consider adding outfit details for better reach</p>
+                <p className="text-gray-700">• Similar posts get 2.3x more engagement with location tags</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowUploadPhotoDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Photo Posted Successfully",
+                  description: "Your photo has been uploaded and shared with your audience!",
+                  duration: 3000,
+                });
+                setShowUploadPhotoDialog(false);
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <Camera className="h-4 w-4 mr-2" />
+              Post Photo
             </Button>
           </div>
         </DialogContent>
