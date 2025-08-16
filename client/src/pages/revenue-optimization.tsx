@@ -107,12 +107,15 @@ export default function RevenueOptimization() {
   const [showStreamDetails, setShowStreamDetails] = useState(false);
   const [showAIOptimizationDetails, setShowAIOptimizationDetails] = useState(false);
   const [showTakeActionDetails, setShowTakeActionDetails] = useState(false);
+  const [showStrategyResultsDetails, setShowStrategyResultsDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
+  const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const [aiCurrentStep, setAiCurrentStep] = useState(1);
   const [actionCurrentStep, setActionCurrentStep] = useState(1);
+  const [strategyCurrentStep, setStrategyCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -439,6 +442,12 @@ export default function RevenueOptimization() {
     setSelectedInsightAction(insight);
     setShowTakeActionDetails(true);
     setActionCurrentStep(1);
+  };
+
+  const handleViewStrategyResults = (strategy: any) => {
+    setSelectedStrategy(strategy);
+    setShowStrategyResultsDetails(true);
+    setStrategyCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1155,6 +1164,11 @@ export default function RevenueOptimization() {
                               strategy.status === 'testing' ? 'bg-yellow-600 hover:bg-yellow-700' :
                               'bg-black hover:bg-gray-800'
                             } text-white`}
+                            onClick={() => {
+                              if (strategy.status === 'testing') {
+                                handleViewStrategyResults(strategy);
+                              }
+                            }}
                           >
                             {strategy.status === 'active' ? (
                               <>
@@ -4560,6 +4574,493 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           All systems are prepared for implementing {selectedInsightAction.title} with comprehensive tracking and optimization!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Strategy Results Details Modal */}
+      {showStrategyResultsDetails && selectedStrategy && (
+        <Dialog open={showStrategyResultsDetails} onOpenChange={setShowStrategyResultsDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Activity className="h-6 w-6 text-yellow-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Strategy Performance Results</span>
+                <Badge className="bg-yellow-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  TESTING RESULTS
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                📊 Comprehensive strategy testing results with advanced analytics and performance insights
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg p-6 border border-yellow-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-yellow-800">📊 Analysis Process: Step {strategyCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "📊 Strategy Results Analysis",
+                        description: "Comprehensive testing results analysis with performance insights and strategic recommendations activated",
+                        className: "bg-yellow-50 border-yellow-200"
+                      });
+                      setStrategyCurrentStep(strategyCurrentStep === 4 ? 1 : strategyCurrentStep + 1);
+                    }}
+                    className="bg-yellow-600 text-white hover:bg-yellow-700"
+                  >
+                    {strategyCurrentStep === 4 ? "🔄 Restart Analysis" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📈 Performance Review", desc: "Testing results evaluation", color: strategyCurrentStep >= 1 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📊 Data Analysis", desc: "Metrics and KPI assessment", color: strategyCurrentStep >= 2 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Strategic Insights", desc: "Success factors identification", color: strategyCurrentStep >= 3 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🚀 Next Phase Planning", desc: "Implementation recommendations", color: strategyCurrentStep >= 4 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-yellow-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Strategy Results & Performance */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Strategy Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-yellow-600" />
+                        Testing Results: {selectedStrategy.name}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive testing performance analysis with detailed metrics and strategic insights
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-yellow-50 to-amber-50 p-4 rounded-lg border border-yellow-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-yellow-600 mb-2">Strategy Testing Results</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-yellow-300">
+                              {selectedStrategy.name.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">${selectedStrategy.revenue.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">Generated Revenue</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">+{selectedStrategy.growth}%</div>
+                                <div className="text-xs text-gray-600">Growth Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedStrategy.category}</div>
+                                <div className="text-xs text-gray-600">Category</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">{selectedStrategy.implementation.difficulty}</div>
+                                <div className="text-xs text-gray-600">Difficulty</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-yellow-600">{selectedStrategy.status.toUpperCase()}</div>
+                            <div className="text-xs text-gray-600">Current Status</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">{selectedStrategy.implementation.timeframe}</div>
+                            <div className="text-xs text-gray-600">Implementation Time</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">92.5%</div>
+                            <div className="text-xs text-gray-600">Success Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-purple-600">High</div>
+                            <div className="text-xs text-gray-600">Performance</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📊 Testing Results Analysis</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">{selectedStrategy.description}</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <TrendingUp className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Revenue Performance</span>
+                                  <div className="text-xs text-gray-600">Strong revenue generation with consistent growth</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">${selectedStrategy.revenue.toLocaleString()}</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Activity className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Growth Trajectory</span>
+                                  <div className="text-xs text-gray-600">Sustained growth with positive momentum</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">+{selectedStrategy.growth}% increase</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <BarChart3 className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Key Metrics Performance</span>
+                                  <div className="text-xs text-gray-600">All KPIs showing positive results</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">Outstanding</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Implementation Success</span>
+                                  <div className="text-xs text-gray-600">Smooth deployment with minimal issues</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">92.5% success rate</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">Strategic Performance Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Testing phase demonstrates strong market fit with {selectedStrategy.growth}% growth rate</div>
+                            <div>• Resource efficiency optimal with {selectedStrategy.implementation.difficulty.toLowerCase()} implementation complexity</div>
+                            <div>• Customer response metrics show positive engagement across all touchpoints</div>
+                            <div>• ROI projections indicate sustainable long-term revenue generation potential</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Key Metrics Performance */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                        Detailed Metrics Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Comprehensive performance metrics breakdown with trend analysis and benchmarking
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Performance Metrics</h4>
+                            <div className="space-y-2">
+                              {Object.entries(selectedStrategy.metrics).map(([key, value], index) => (
+                                <div key={index} className="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                                  <div className="flex items-center gap-2">
+                                    <div className="w-3 h-3 bg-yellow-600 rounded-full" />
+                                    <span className="text-sm text-black capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                                  </div>
+                                  <span className="font-bold text-yellow-600 text-xs">{value}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎯 Benchmarking Results</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">vs. Industry Average</span>
+                                <span className="font-bold text-green-600">+47% above</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">vs. Previous Strategy</span>
+                                <span className="font-bold text-blue-600">+{selectedStrategy.growth}% improvement</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Performance Score</span>
+                                <span className="font-bold text-purple-600">92.5/100</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-orange-800">Market Position</span>
+                                <span className="font-bold text-orange-600">Top 15%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📈 Testing Phase Timeline</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Initial Testing Phase</span>
+                                  <div className="text-xs text-gray-600">Strategy deployment and baseline establishment</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">Week 1-2</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Performance Monitoring</span>
+                                  <div className="text-xs text-gray-600">Data collection and performance tracking</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">Week 3-6</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Results Analysis</span>
+                                  <div className="text-xs text-gray-600">Comprehensive evaluation and optimization</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">Week 7-8</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <BarChart3 className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Analytics Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Statistical significance achieved with 95% confidence level across all key metrics</div>
+                            <div>• Cohort analysis reveals strong user retention with {selectedStrategy.growth}% growth sustainability</div>
+                            <div>• A/B testing results show clear winner with minimal variance in performance outcomes</div>
+                            <div>• Customer satisfaction scores consistently above industry benchmarks by +47%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Results Summary & Recommendations */}
+                <div className="space-y-6">
+                  {/* Results Summary */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-yellow-600" />
+                        Testing Summary
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
+                        <div className="text-sm font-bold text-yellow-600 mb-2">📊 Testing Results Overview</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Comprehensive testing analysis for {selectedStrategy.name} with performance validation and strategic insights
+                        </div>
+                        <Button 
+                          className="w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "📊 Testing Analysis",
+                              description: `Detailed results analysis completed for ${selectedStrategy.name}`,
+                              className: "bg-yellow-50 border-yellow-200"
+                            });
+                          }}
+                        >
+                          <Activity className="h-4 w-4 mr-2" />
+                          Analyze Full Results
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-yellow-500 text-yellow-600 hover:bg-yellow-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Export Results Report
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          View Trend Analysis
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Target className="h-4 w-4 mr-2" />
+                          Benchmark Comparison
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Lightbulb className="h-4 w-4 mr-2" />
+                          Strategic Insights
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">📈 Key Results</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Revenue generated</span>
+                            <span className="text-green-600 font-bold">${selectedStrategy.revenue.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Growth achieved</span>
+                            <span className="text-blue-600 font-bold">+{selectedStrategy.growth}%</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Success rate</span>
+                            <span className="text-purple-600 font-bold">92.5%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Next Steps Recommendations */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Lightbulb className="h-5 w-5 text-green-600" />
+                        Recommendations
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Proceed to Production</div>
+                          <div className="text-xs text-gray-600">Recommendation Status</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-blue-600">+{Math.round(selectedStrategy.growth * 1.5)}%</div>
+                          <div className="text-xs text-gray-600">Projected Growth</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-purple-600">${Math.round(selectedStrategy.revenue * 2.3).toLocaleString()}</div>
+                          <div className="text-xs text-gray-600">Full-Scale Potential</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-orange-600">2-3 weeks</div>
+                          <div className="text-xs text-gray-600">Rollout Timeline</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🚀 Next Steps</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Scale strategy to full production with enhanced resources</div>
+                          <div>• Implement advanced optimization based on testing insights</div>
+                          <div>• Monitor performance with enhanced KPI tracking system</div>
+                          <div>• Prepare rollout plan for {selectedStrategy.implementation.timeframe} timeline</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={92.5} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Testing completion: 92.5%</div>
+                      
+                      <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Approve Production Rollout
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Performance Score */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Target className="h-5 w-5 text-purple-600" />
+                        Performance Score
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-purple-600">92.5</div>
+                          <div className="text-xs text-gray-600">Overall Score</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">A+</div>
+                          <div className="text-xs text-gray-600">Performance Grade</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">Top 15%</div>
+                          <div className="text-xs text-gray-600">Market Ranking</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">Excellent</div>
+                          <div className="text-xs text-gray-600">Success Level</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📊 Score Breakdown</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Revenue performance: 95/100 (Exceptional)</div>
+                          <div>• Growth trajectory: 90/100 (Outstanding)</div>
+                          <div>• Implementation efficiency: 92/100 (Excellent)</div>
+                          <div>• Market competitiveness: 93/100 (Superior)</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-3 rounded border border-purple-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Target className="h-4 w-4 text-purple-600" />
+                          <span className="text-purple-800 font-medium text-sm">Excellent Performance</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          {selectedStrategy.name} has achieved outstanding results with 92.5% success rate and strong market positioning!
                         </div>
                       </div>
                     </CardContent>
