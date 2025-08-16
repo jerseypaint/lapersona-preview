@@ -52,6 +52,7 @@ export default function MyCreatorProfile() {
   const [showCreateCampaign, setShowCreateCampaign] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showGoLiveDialog, setShowGoLiveDialog] = useState(false);
+  const [showScheduleStreamDialog, setShowScheduleStreamDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -880,7 +881,7 @@ export default function MyCreatorProfile() {
                     <Video className="h-4 w-4 mr-2" />
                     Go Live
                   </Button>
-                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                  <Button onClick={() => setShowScheduleStreamDialog(true)} className="bg-purple-600 text-white hover:bg-purple-700">
                     <Calendar className="h-4 w-4 mr-2" />
                     Schedule Stream
                   </Button>
@@ -2245,6 +2246,225 @@ export default function MyCreatorProfile() {
             >
               <Video className="h-4 w-4 mr-2" />
               Start Live Stream
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Schedule Stream Dialog */}
+      <Dialog open={showScheduleStreamDialog} onOpenChange={setShowScheduleStreamDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Calendar className="h-5 w-5 text-purple-500" />
+              Schedule Live Stream
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Stream Details */}
+            <div className="space-y-4">
+              <div>
+                <Label className="font-medium">Stream Title</Label>
+                <Input
+                  placeholder="e.g., Fashion Week Preview - Join me at 8 PM!"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+              
+              <div>
+                <Label className="font-medium">Stream Description</Label>
+                <Input
+                  placeholder="Describe what you'll be streaming about..."
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+            </div>
+
+            {/* Date and Time Selection */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Stream Date</Label>
+                <Input
+                  type="date"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Stream Time</Label>
+                <Input
+                  type="time"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+            </div>
+
+            {/* Time Zone */}
+            <div>
+              <Label className="font-medium">Time Zone</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-purple-50 justify-start">
+                  <Clock className="h-4 w-4 mr-2" />
+                  EST (UTC-5)
+                </Button>
+                <Button variant="outline" className="border border-gray-300 justify-start">
+                  <Clock className="h-4 w-4 mr-2" />
+                  PST (UTC-8)
+                </Button>
+                <Button variant="outline" className="border border-gray-300 justify-start">
+                  <Clock className="h-4 w-4 mr-2" />
+                  GMT (UTC+0)
+                </Button>
+              </div>
+            </div>
+
+            {/* Stream Duration */}
+            <div>
+              <Label className="font-medium">Expected Duration</Label>
+              <div className="grid grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-purple-50">30 min</Button>
+                <Button variant="outline" className="border border-gray-300">1 hour</Button>
+                <Button variant="outline" className="border border-gray-300">2 hours</Button>
+                <Button variant="outline" className="border border-gray-300">3+ hours</Button>
+              </div>
+            </div>
+
+            {/* Category and Privacy */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Category</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50">
+                    <Shirt className="h-4 w-4 mr-1" />
+                    Fashion
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <MessageCircle className="h-4 w-4 mr-1" />
+                    Q&A
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Camera className="h-4 w-4 mr-1" />
+                    OOTD
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Users className="h-4 w-4 mr-1" />
+                    Hangout
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Stream Privacy</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50 justify-start">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public Stream
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Followers Only
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Lock className="h-4 w-4 mr-2" />
+                    Subscribers Only
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Notification Settings */}
+            <div className="bg-purple-50 p-4 rounded-lg border-2 border-purple-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Bell className="h-4 w-4 text-purple-500" />
+                Notification Settings
+              </h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Notify followers 24 hours before</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Notify followers 1 hour before</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Send email reminders</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Push notifications</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Stream Thumbnail */}
+            <div>
+              <Label className="font-medium">Stream Thumbnail (Optional)</Label>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mt-2">
+                <Camera className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+                <p className="text-sm text-gray-600">Upload custom thumbnail for your scheduled stream</p>
+                <p className="text-xs text-gray-500 mt-1">Recommended: 1920x1080 (16:9 ratio)</p>
+              </div>
+            </div>
+
+            {/* Advanced Settings */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Advanced Settings</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Auto-start recording</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow virtual gifts during stream</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Enable chat moderation</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Send reminder 15 min before</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Recurring Stream Options */}
+            <div>
+              <Label className="font-medium">Recurring Stream (Optional)</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" className="border border-gray-300">One-time</Button>
+                <Button variant="outline" className="border border-gray-300">Weekly</Button>
+                <Button variant="outline" className="border border-gray-300">Bi-weekly</Button>
+                <Button variant="outline" className="border border-gray-300">Monthly</Button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowScheduleStreamDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Stream Scheduled Successfully",
+                  description: "Your stream has been scheduled. Followers will be notified automatically.",
+                  duration: 3000,
+                });
+                setShowScheduleStreamDialog(false);
+              }}
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Calendar className="h-4 w-4 mr-2" />
+              Schedule Stream
             </Button>
           </div>
         </DialogContent>
