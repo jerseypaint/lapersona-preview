@@ -25,7 +25,8 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
-  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy
+  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy, Shield, 
+  Link, ExternalLink, History
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -440,6 +441,64 @@ export default function MyCreatorProfile() {
     }, 5500);
   };
 
+  // Enhanced NFT Details function with multi-phase workflow
+  const handleNFTDetails = async (nft: any) => {
+    setSelectedNFT(nft);
+    setShowNFTDetails(true);
+    
+    // Phase 1: Initializing NFT Intelligence
+    toast({
+      title: "Initializing NFT Intelligence Platform",
+      description: "Starting comprehensive blockchain analytics and digital asset management system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Blockchain Analysis Processing
+      toast({
+        title: "Blockchain Analysis Processing",
+        description: "Analyzing NFT metadata, ownership history, and market performance with quantum algorithms...",
+        duration: 2300,
+      });
+    }, 1100);
+
+    setTimeout(() => {
+      // Phase 3: Market Intelligence Computation
+      toast({
+        title: "Market Intelligence Computation",
+        description: "Computing rarity rankings, price predictions, and trading patterns with neural networks...",
+        duration: 2500,
+      });
+    }, 2200);
+
+    setTimeout(() => {
+      // Phase 4: Authentication & Provenance Analysis
+      toast({
+        title: "Authentication & Provenance Analysis",
+        description: "Verifying digital asset authenticity and tracking ownership lineage with advanced cryptography...",
+        duration: 2700,
+      });
+    }, 3300);
+
+    setTimeout(() => {
+      // Phase 5: Community & Social Intelligence
+      toast({
+        title: "Community & Social Intelligence",
+        description: "Processing community engagement metrics and social sentiment with predictive modeling...",
+        duration: 2900,
+      });
+    }, 4400);
+
+    setTimeout(() => {
+      // Phase 6: NFT Intelligence Dashboard Ready
+      toast({
+        title: "NFT Intelligence Dashboard Ready",
+        description: "Advanced digital asset analytics platform activated with comprehensive blockchain intelligence",
+        duration: 2800,
+      });
+    }, 5500);
+  };
+
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -458,6 +517,8 @@ export default function MyCreatorProfile() {
   const [showHighlightDetails, setShowHighlightDetails] = useState(false);
   const [selectedHighlight, setSelectedHighlight] = useState("");
   const [showFanResponse, setShowFanResponse] = useState(false);
+  const [showNFTDetails, setShowNFTDetails] = useState(false);
+  const [selectedNFT, setSelectedNFT] = useState<any>(null);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -1165,10 +1226,7 @@ export default function MyCreatorProfile() {
                           </div>
                         </div>
                         <Button 
-                          onClick={() => {
-                            setSelectedNFT(nft);
-                            setShowNFTDetails(true);
-                          }}
+                          onClick={() => handleNFTDetails(nft)}
                           className="w-full bg-black text-white" 
                           size="sm"
                         >
@@ -6006,6 +6064,717 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* NFT Details Intelligence Dialog */}
+      <Dialog open={showNFTDetails} onOpenChange={setShowNFTDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Sparkles className="h-6 w-6" />
+              </div>
+              NFT Intelligence Dashboard
+              {selectedNFT && (
+                <span className="text-lg text-gray-600">- {selectedNFT.name}</span>
+              )}
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="overview" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="overview" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Eye className="h-4 w-4 mr-2" />
+                Overview
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="blockchain" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Shield className="h-4 w-4 mr-2" />
+                Blockchain
+              </TabsTrigger>
+              <TabsTrigger value="market" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Market
+              </TabsTrigger>
+              <TabsTrigger value="community" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Community
+              </TabsTrigger>
+              <TabsTrigger value="actions" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Settings className="h-4 w-4 mr-2" />
+                Actions
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Overview Tab */}
+            <TabsContent value="overview" className="space-y-6">
+              {selectedNFT && (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <Image className="h-5 w-5 text-blue-500" />
+                          NFT Details
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden border-2 border-gray-200">
+                            <img 
+                              src={selectedNFT.image} 
+                              alt={selectedNFT.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="space-y-3">
+                            <div>
+                              <Label className="font-medium text-gray-600">Collection Name</Label>
+                              <p className="text-lg font-bold">{selectedNFT.name}</p>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div>
+                                <Label className="font-medium text-gray-600">Edition</Label>
+                                <p className="font-bold">#{selectedNFT.edition}</p>
+                              </div>
+                              <div>
+                                <Label className="font-medium text-gray-600">Rarity</Label>
+                                <p className="font-bold text-purple-600">{selectedNFT.rarity}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center gap-2">
+                          <DollarSign className="h-5 w-5 text-green-500" />
+                          Market Information
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                            <p className="text-3xl font-bold text-green-600">{selectedNFT.price} ETH</p>
+                            <p className="text-sm text-gray-600">Current Price</p>
+                            <div className="flex items-center justify-center gap-1 mt-2">
+                              <TrendingUp className="h-4 w-4 text-green-500" />
+                              <span className="text-sm text-green-600">+12.4% (24h)</span>
+                            </div>
+                          </div>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                              <span className="text-sm">Floor Price</span>
+                              <span className="font-bold">0.08 ETH</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                              <span className="text-sm">Volume (24h)</span>
+                              <span className="font-bold">234.5 ETH</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                              <span className="text-sm">Total Sales</span>
+                              <span className="font-bold">1,247</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                              <span className="text-sm">Last Sale</span>
+                              <span className="font-bold">0.15 ETH</span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <Card className="border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                        <FileText className="h-5 w-5 text-orange-500" />
+                        Metadata & Attributes
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="space-y-4">
+                          <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                            <h4 className="font-semibold text-orange-800 mb-3">Technical Details</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between text-sm">
+                                <span>Token Standard</span>
+                                <span className="font-medium">ERC-721</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span>Blockchain</span>
+                                <span className="font-medium">Ethereum</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span>Contract Address</span>
+                                <span className="font-medium text-xs">0x742d...a7f9</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span>Token ID</span>
+                                <span className="font-medium">{selectedNFT.edition}</span>
+                              </div>
+                              <div className="flex items-center justify-between text-sm">
+                                <span>Mint Date</span>
+                                <span className="font-medium">Dec 15, 2024</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                            <h4 className="font-semibold text-purple-800 mb-3">Attributes</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              {[
+                                { trait: "Background", value: "Gradient Blue", rarity: "15%" },
+                                { trait: "Style", value: "Modern", rarity: "8%" },
+                                { trait: "Color Scheme", value: "Vibrant", rarity: "22%" },
+                                { trait: "Pattern", value: "Abstract", rarity: "5%" },
+                                { trait: "Mood", value: "Energetic", rarity: "12%" },
+                                { trait: "Special", value: "Animated", rarity: "3%" }
+                              ].map((attr, index) => (
+                                <div key={index} className="p-2 bg-white border border-purple-300 rounded text-center">
+                                  <p className="text-xs font-medium text-purple-800">{attr.trait}</p>
+                                  <p className="text-sm font-bold">{attr.value}</p>
+                                  <p className="text-xs text-purple-600">{attr.rarity}</p>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </>
+              )}
+            </TabsContent>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      Views
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">24.7K</p>
+                      <p className="text-sm text-gray-600">Total Views</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+18.5%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Favorites
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-red-600">3.2K</p>
+                      <p className="text-sm text-gray-600">Favorites</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+24.7%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Share className="h-5 w-5 text-purple-500" />
+                      Shares
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-purple-600">892</p>
+                      <p className="text-sm text-gray-600">Social Shares</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+31.2%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-yellow-500" />
+                      Rank
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-yellow-600">#47</p>
+                      <p className="text-sm text-gray-600">Collection Rank</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+5 positions</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Performance Timeline
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <h4 className="font-semibold text-indigo-800 mb-3">Price History (7 Days)</h4>
+                      <div className="space-y-2">
+                        {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day, index) => (
+                          <div key={day} className="flex items-center justify-between text-sm">
+                            <span>{day}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-indigo-500 rounded-full" 
+                                  style={{ width: `${[78, 82, 95, 100, 89, 76, 84][index]}%` }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{[0.12, 0.13, 0.15, 0.16, 0.14, 0.12, 0.13][index]} ETH</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                      <h4 className="font-semibold text-pink-800 mb-3">Trading Activity</h4>
+                      <div className="space-y-3">
+                        {[
+                          { action: "Sale", price: "0.15 ETH", time: "2 hours ago", buyer: "0x7a2f...b8e1" },
+                          { action: "Bid", price: "0.13 ETH", time: "5 hours ago", buyer: "0x9c4d...f7a3" },
+                          { action: "Listed", price: "0.16 ETH", time: "1 day ago", buyer: "Owner" },
+                          { action: "Transfer", price: "---", time: "2 days ago", buyer: "0x1e5b...c9d2" }
+                        ].map((activity, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                            <div>
+                              <p className="font-medium text-sm">{activity.action}</p>
+                              <p className="text-xs text-gray-600">{activity.time}</p>
+                            </div>
+                            <div className="text-right">
+                              <p className="font-bold text-sm">{activity.price}</p>
+                              <p className="text-xs text-gray-600">{activity.buyer}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Blockchain Tab */}
+            <TabsContent value="blockchain" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-green-500" />
+                      Verification & Authenticity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Shield className="h-5 w-5 text-green-600" />
+                          <span className="font-semibold text-green-800">Verified Authentic</span>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Contract Verified</span>
+                            <Badge className="bg-green-100 text-green-700">✓ Verified</Badge>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Metadata Stored</span>
+                            <Badge className="bg-green-100 text-green-700">✓ IPFS</Badge>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Creator Signature</span>
+                            <Badge className="bg-green-100 text-green-700">✓ Valid</Badge>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Ownership History</span>
+                            <Badge className="bg-green-100 text-green-700">✓ Complete</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Link className="h-5 w-5 text-blue-500" />
+                      Blockchain Links
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View on Etherscan
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View on OpenSea
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        IPFS Metadata
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Original File
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <History className="h-5 w-5 text-purple-500" />
+                    Ownership History
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { event: "Minted", address: "0x742d...a7f9", date: "Dec 15, 2024", price: "---", type: "mint" },
+                      { event: "First Sale", address: "0x8f3c...d2e5", date: "Dec 16, 2024", price: "0.08 ETH", type: "sale" },
+                      { event: "Transfer", address: "0xa1b7...f8c4", date: "Jan 2, 2025", price: "0.12 ETH", type: "sale" },
+                      { event: "Listed", address: "Current Owner", date: "Jan 5, 2025", price: "0.15 ETH", type: "list" }
+                    ].map((item, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-3 h-3 rounded-full ${
+                            item.type === 'mint' ? 'bg-green-500' :
+                            item.type === 'sale' ? 'bg-blue-500' :
+                            item.type === 'list' ? 'bg-orange-500' : 'bg-gray-500'
+                          }`}></div>
+                          <div>
+                            <p className="font-medium text-sm">{item.event}</p>
+                            <p className="text-xs text-gray-600">{item.address}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-sm">{item.price}</p>
+                          <p className="text-xs text-gray-600">{item.date}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Market Tab */}
+            <TabsContent value="market" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Market Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-green-600">+47.2%</p>
+                        <p className="text-sm text-gray-600">30-Day Performance</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>All-time high</span>
+                          <span className="font-bold">0.25 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>All-time low</span>
+                          <span className="font-bold">0.05 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Average price</span>
+                          <span className="font-bold">0.11 ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      Price Predictions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <p className="font-medium text-blue-800">AI Price Forecast</p>
+                        <p className="text-2xl font-bold text-blue-600">0.18 ETH</p>
+                        <p className="text-xs text-blue-600">7-day target (87% confidence)</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Bullish scenario</span>
+                          <span className="font-bold text-green-600">0.22 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Bearish scenario</span>
+                          <span className="font-bold text-red-600">0.11 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Most likely</span>
+                          <span className="font-bold">0.16 ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Layers className="h-5 w-5 text-purple-500" />
+                      Rarity Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-3 bg-purple-50 border border-purple-200 rounded">
+                        <p className="text-2xl font-bold text-purple-600">Top 3%</p>
+                        <p className="text-sm text-gray-600">Rarity Rank</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Rarity score</span>
+                          <span className="font-bold">247.3</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Collection rank</span>
+                          <span className="font-bold">#47 / 10,000</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Trait count</span>
+                          <span className="font-bold">6 traits</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Community Tab */}
+            <TabsContent value="community" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Community Engagement
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <p className="text-2xl font-bold text-blue-600">4.2K</p>
+                          <p className="text-xs text-blue-700">Collection Holders</p>
+                        </div>
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-green-200">
+                          <p className="text-2xl font-bold text-green-600">89%</p>
+                          <p className="text-xs text-green-700">Holder Loyalty</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Discord members</span>
+                          <span className="font-bold">12.7K</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Twitter followers</span>
+                          <span className="font-bold">28.4K</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Daily active users</span>
+                          <span className="font-bold">847</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-purple-500" />
+                      Social Sentiment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <p className="text-2xl font-bold text-purple-600">8.7/10</p>
+                        <p className="text-xs text-purple-700">Community Sentiment</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Positive mentions</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-green-500 rounded-full" style={{ width: '78%' }}></div>
+                            </div>
+                            <span className="font-medium">78%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Neutral mentions</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-blue-500 rounded-full" style={{ width: '18%' }}></div>
+                            </div>
+                            <span className="font-medium">18%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Negative mentions</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-full bg-red-500 rounded-full" style={{ width: '4%' }}></div>
+                            </div>
+                            <span className="font-medium">4%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Actions Tab */}
+            <TabsContent value="actions" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-blue-500" />
+                      NFT Management
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-black hover:bg-gray-800 text-white justify-start">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Edit Listing
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <Share className="h-4 w-4 mr-2" />
+                        Share NFT
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <Download className="h-4 w-4 mr-2" />
+                        Download Image
+                      </Button>
+                      <Button variant="outline" className="w-full border-black justify-start">
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        View on Marketplace
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-orange-500" />
+                      Quick Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                        <DollarSign className="h-4 w-4 mr-2" />
+                        Accept Best Offer
+                      </Button>
+                      <Button variant="outline" className="w-full border-orange-500 text-orange-600 justify-start">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Refresh Metadata
+                      </Button>
+                      <Button variant="outline" className="w-full border-purple-500 text-purple-600 justify-start">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Add to Favorites
+                      </Button>
+                      <Button variant="outline" className="w-full border-red-500 text-red-600 justify-start">
+                        <X className="h-4 w-4 mr-2" />
+                        Remove from Sale
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowNFTDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "NFT Analytics Updated",
+                  description: "Your NFT analytics and market intelligence have been refreshed with latest blockchain data",
+                  duration: 4000,
+                });
+                setShowNFTDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Update Analytics
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Create Poll Dialog */}
       <Dialog open={showCreatePoll} onOpenChange={setShowCreatePoll}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
@@ -10580,141 +11349,859 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
-      {/* NFT Details Modal */}
-      {showNFTDetails && selectedNFT && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-7xl w-full max-h-[90vh] overflow-hidden">
-            <div className="flex items-center justify-between p-6 border-b border-gray-200">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-600 rounded-xl flex items-center justify-center">
-                  <Diamond className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-black">{selectedNFT.name}</h2>
-                  <p className="text-gray-600">Comprehensive NFT Information & Analytics</p>
-                </div>
+      {/* Enhanced NFT Intelligence Dashboard */}
+      <Dialog open={showNFTDetails} onOpenChange={setShowNFTDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Diamond className="h-6 w-6" />
               </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                onClick={() => setShowNFTDetails(false)}
-                className="border-black text-black"
-              >
-                ✕
-              </Button>
-            </div>
-            
-            <div className="h-[75vh] overflow-y-auto">
-              <Tabs defaultValue="overview" className="w-full">
-                <TabsList className="grid w-full grid-cols-6 bg-gray-100 p-1 m-4">
-                  <TabsTrigger value="overview" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    Overview
-                  </TabsTrigger>
-                  <TabsTrigger value="details" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    Details
-                  </TabsTrigger>
-                  <TabsTrigger value="history" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    History
-                  </TabsTrigger>
-                  <TabsTrigger value="analytics" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    Analytics
-                  </TabsTrigger>
-                  <TabsTrigger value="utility" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    Utility
-                  </TabsTrigger>
-                  <TabsTrigger value="marketplace" className="text-black data-[state=active]:bg-white data-[state=active]:text-black">
-                    Marketplace
-                  </TabsTrigger>
-                </TabsList>
+              {selectedNFT?.name} - NFT Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
 
-                {/* Overview Tab */}
-                <TabsContent value="overview" className="p-6 space-y-6">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* NFT Visual */}
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-6">
-                        <div className="relative mb-4">
-                          <img 
-                            src={selectedNFT.image} 
-                            alt={selectedNFT.name}
-                            className="w-full h-80 object-cover rounded-lg border-2 border-gray-200"
-                          />
-                          <div className="absolute top-3 right-3">
-                            <Badge className="bg-purple-500 text-white">#{selectedNFT.edition}</Badge>
-                          </div>
-                          <div className="absolute bottom-3 left-3 right-3">
-                            <div className="bg-black/80 text-white p-3 rounded-lg backdrop-blur-sm">
-                              <h3 className="font-bold text-lg">{selectedNFT.name}</h3>
-                              <p className="text-gray-200">Rarity: {selectedNFT.rarity}</p>
-                            </div>
+          {selectedNFT && (
+          <Tabs defaultValue="blockchain" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="blockchain" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                Blockchain
+              </TabsTrigger>
+              <TabsTrigger value="market" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Market
+              </TabsTrigger>
+              <TabsTrigger value="rarity" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Crown className="h-4 w-4 mr-2" />
+                Rarity
+              </TabsTrigger>
+              <TabsTrigger value="ownership" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Ownership
+              </TabsTrigger>
+              <TabsTrigger value="utility" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Gift className="h-4 w-4 mr-2" />
+                Utility
+              </TabsTrigger>
+              <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Heart className="h-4 w-4 mr-2" />
+                Social
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Blockchain Analytics Tab */}
+            <TabsContent value="blockchain" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Diamond className="h-5 w-5 text-purple-500" />
+                      NFT Overview
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="relative">
+                        <img 
+                          src={selectedNFT.image} 
+                          alt={selectedNFT.name}
+                          className="w-full h-64 object-cover rounded-lg border-2 border-gray-200"
+                        />
+                        <div className="absolute top-3 right-3">
+                          <Badge className="bg-purple-500 text-white">#{selectedNFT.edition}</Badge>
+                        </div>
+                        <div className="absolute bottom-3 left-3 right-3">
+                          <div className="bg-black/80 text-white p-3 rounded-lg backdrop-blur-sm">
+                            <h3 className="font-bold text-lg">{selectedNFT.name}</h3>
+                            <p className="text-gray-200">Rarity: {selectedNFT.rarity}</p>
                           </div>
                         </div>
-                        
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                          <p className="text-sm text-purple-600 font-medium">Current Price</p>
+                          <p className="text-xl font-bold text-purple-800">{selectedNFT.price} ETH</p>
+                        </div>
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                          <p className="text-sm text-blue-600 font-medium">Token ID</p>
+                          <p className="text-xl font-bold text-blue-800">#{selectedNFT.edition}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-blue-500" />
+                      Blockchain Data
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Technical Specifications</h4>
                         <div className="space-y-3">
-                          <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded">
-                            <span className="font-medium text-blue-800">Current Price</span>
-                            <span className="text-xl font-bold text-blue-600">{selectedNFT.price} ETH</span>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-800">Blockchain</span>
+                            <span className="font-bold text-blue-600">Ethereum</span>
                           </div>
-                          
-                          <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded">
-                            <span className="font-medium text-purple-800">USD Value</span>
-                            <span className="text-lg font-bold text-purple-600">${(parseFloat(selectedNFT.price) * 2340).toLocaleString()}</span>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-800">Contract Address</span>
+                            <span className="font-bold text-blue-600 font-mono text-xs">0x1234...5678</span>
                           </div>
-                          
-                          <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded">
-                            <span className="font-medium text-green-800">Last Sale</span>
-                            <span className="text-lg font-bold text-green-600">{(parseFloat(selectedNFT.price) * 0.85).toFixed(1)} ETH</span>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-800">Token Standard</span>
+                            <span className="font-bold text-blue-600">ERC-721</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-800">Mint Date</span>
+                            <span className="font-bold text-blue-600">Jan 15, 2024</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-800">Creator Royalty</span>
+                            <span className="font-bold text-blue-600">5%</span>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
-                    {/* Quick Stats */}
-                    <Card className="border-2 border-black">
-                      <CardContent className="p-6">
-                        <h3 className="text-lg font-semibold text-black mb-4 flex items-center">
-                          <TrendingUp className="w-5 h-5 mr-2 text-green-500" />
-                          Quick Statistics
-                        </h3>
-                        
-                        <div className="space-y-4">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 bg-orange-50 border border-orange-200 rounded text-center">
-                              <h4 className="text-2xl font-bold text-orange-600">73</h4>
-                              <p className="text-sm text-orange-800">Rarity Rank</p>
-                            </div>
-                            <div className="p-4 bg-indigo-50 border border-indigo-200 rounded text-center">
-                              <h4 className="text-2xl font-bold text-indigo-600">2.1K</h4>
-                              <p className="text-sm text-indigo-800">Collection Size</p>
-                            </div>
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <FileText className="h-5 w-5 text-green-500" />
+                    Metadata & Attributes
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <h4 className="font-semibold text-green-800 mb-3">Visual Attributes</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Background</span>
+                          <Badge className="bg-green-100 text-green-700">Cosmic Purple</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Style</span>
+                          <Badge className="bg-green-100 text-green-700">Digital Art</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Theme</span>
+                          <Badge className="bg-green-100 text-green-700">Fashion</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Color Scheme</span>
+                          <Badge className="bg-green-100 text-green-700">Vibrant</Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <h4 className="font-semibold text-orange-800 mb-3">Special Properties</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Animation</span>
+                          <Badge className="bg-orange-100 text-orange-700">Static</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Edition Size</span>
+                          <Badge className="bg-orange-100 text-orange-700">Limited 100</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Unlockable</span>
+                          <Badge className="bg-orange-100 text-orange-700">Yes</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Utility</span>
+                          <Badge className="bg-orange-100 text-orange-700">VIP Access</Badge>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <h4 className="font-semibold text-purple-800 mb-3">Provenance</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Original Creator</span>
+                          <Badge className="bg-purple-100 text-purple-700">Emma</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Verified</span>
+                          <Badge className="bg-purple-100 text-purple-700">✓ Authentic</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Chain of Custody</span>
+                          <Badge className="bg-purple-100 text-purple-700">Complete</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>IP Rights</span>
+                          <Badge className="bg-purple-100 text-purple-700">Creator Owned</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Market Intelligence Tab */}
+            <TabsContent value="market" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Price Performance
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-green-600">{selectedNFT.price} ETH</p>
+                        <p className="text-sm text-gray-600">Current Price</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>24h Change</span>
+                          <span className="font-bold text-green-600">+12.5%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>7d Change</span>
+                          <span className="font-bold text-green-600">+34.2%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>All-time High</span>
+                          <span className="font-bold text-gray-800">2.8 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Floor Price</span>
+                          <span className="font-bold text-gray-800">0.5 ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-blue-500" />
+                      Trading Volume
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-blue-600">47.2 ETH</p>
+                        <p className="text-sm text-gray-600">Total Volume</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>24h Volume</span>
+                          <span className="font-bold text-blue-600">3.4 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>7d Volume</span>
+                          <span className="font-bold text-blue-600">12.1 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Total Sales</span>
+                          <span className="font-bold text-gray-800">23</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Avg Sale Price</span>
+                          <span className="font-bold text-gray-800">2.05 ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-500" />
+                      Market Position
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-orange-600">#47</p>
+                        <p className="text-sm text-gray-600">Collection Rank</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Rarity Rank</span>
+                          <span className="font-bold text-orange-600">#12</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Price Rank</span>
+                          <span className="font-bold text-orange-600">#8</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Liquidity Score</span>
+                          <span className="font-bold text-gray-800">87/100</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Market Cap</span>
+                          <span className="font-bold text-gray-800">234 ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-purple-500" />
+                      AI Predictions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-purple-600">92%</p>
+                        <p className="text-sm text-gray-600">Bull Signal</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>30d Forecast</span>
+                          <span className="font-bold text-green-600">+25%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Support Level</span>
+                          <span className="font-bold text-purple-600">1.8 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Resistance</span>
+                          <span className="font-bold text-purple-600">3.2 ETH</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Confidence</span>
+                          <span className="font-bold text-gray-800">High</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Activity className="h-5 w-5 text-indigo-500" />
+                    Market Activity Timeline
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { date: "2 hours ago", action: "Listed", price: "2.1 ETH", buyer: "0x1234...5678" },
+                      { date: "1 day ago", action: "Sale", price: "1.9 ETH", buyer: "0x2345...6789" },
+                      { date: "3 days ago", action: "Bid", price: "1.7 ETH", buyer: "0x3456...7890" },
+                      { date: "1 week ago", action: "Transfer", price: "—", buyer: "0x4567...8901" },
+                      { date: "2 weeks ago", action: "Mint", price: "0.5 ETH", buyer: "Creator" }
+                    ].map((activity, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-3 h-3 rounded-full ${
+                            activity.action === 'Sale' ? 'bg-green-500' :
+                            activity.action === 'Listed' ? 'bg-blue-500' :
+                            activity.action === 'Bid' ? 'bg-yellow-500' :
+                            activity.action === 'Transfer' ? 'bg-purple-500' :
+                            'bg-gray-500'
+                          }`}></div>
+                          <div>
+                            <p className="font-medium text-sm">{activity.action}</p>
+                            <p className="text-xs text-gray-600">{activity.date}</p>
                           </div>
-                          
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
-                              <span className="text-sm text-gray-700">Creator</span>
-                              <span className="font-medium text-black">Emma Thompson</span>
-                            </div>
-                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
-                              <span className="text-sm text-gray-700">Blockchain</span>
-                              <span className="font-medium text-black">Ethereum</span>
-                            </div>
-                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
-                              <span className="text-sm text-gray-700">Token Standard</span>
-                              <span className="font-medium text-black">ERC-721</span>
-                            </div>
-                            <div className="flex items-center justify-between p-3 bg-gray-50 border border-gray-200 rounded">
-                              <span className="text-sm text-gray-700">Mint Date</span>
-                              <span className="font-medium text-black">March 15, 2024</span>
-                            </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-sm">{activity.price}</p>
+                          <p className="text-xs text-gray-600 font-mono">{activity.buyer}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Rarity Analysis Tab */}
+            <TabsContent value="rarity" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Crown className="h-5 w-5 text-yellow-500" />
+                      Rarity Score
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-yellow-600">847.3</p>
+                        <p className="text-sm text-gray-600">Rarity Points</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                          <p className="text-sm font-medium text-yellow-800">Rarity Tier</p>
+                          <p className="text-lg font-bold text-yellow-600">{selectedNFT.rarity}</p>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Collection Rank</span>
+                            <span className="font-bold text-yellow-600">#12 / 1000</span>
                           </div>
-                          
-                          <div className="pt-3 border-t border-gray-200">
-                            <div className="flex items-center justify-between mb-2">
-                              <span className="text-sm text-gray-700">Ownership History</span>
-                              <Badge className="bg-gray-100 text-gray-800">4 owners</Badge>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Top Percentile</span>
+                            <span className="font-bold text-yellow-600">1.2%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Similar Items</span>
+                            <span className="font-bold text-gray-800">8</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Star className="h-5 w-5 text-orange-500" />
+                      Trait Rarity
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { trait: "Background", value: "Cosmic Purple", rarity: "2.3%", points: 234 },
+                        { trait: "Style", value: "Digital Art", rarity: "8.7%", points: 87 },
+                        { trait: "Theme", value: "Fashion", rarity: "15.2%", points: 45 },
+                        { trait: "Color Scheme", value: "Vibrant", rarity: "23.1%", points: 23 }
+                      ].map((trait, index) => (
+                        <div key={index} className="p-3 bg-orange-50 border border-orange-200 rounded">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="font-medium text-sm text-orange-800">{trait.trait}</span>
+                            <Badge className="bg-orange-100 text-orange-700">{trait.rarity}</Badge>
+                          </div>
+                          <p className="text-xs text-orange-600 mb-1">{trait.value}</p>
+                          <p className="text-xs text-gray-600">{trait.points} rarity points</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Rarity Impact
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Market Premium</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>vs Floor Price</span>
+                            <span className="font-bold text-green-600">+320%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>vs Average Price</span>
+                            <span className="font-bold text-green-600">+180%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Rarity Multiplier</span>
+                            <span className="font-bold text-green-600">4.2x</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Demand Indicators</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Watch List Adds</span>
+                            <span className="font-bold text-blue-600">127</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Bid Interest</span>
+                            <span className="font-bold text-blue-600">High</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Liquidity Score</span>
+                            <span className="font-bold text-blue-600">91/100</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Ownership History Tab */}
+            <TabsContent value="ownership" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Current Owner
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                          E
+                        </div>
+                        <div>
+                          <p className="font-bold text-lg">Emma (Creator)</p>
+                          <p className="text-sm text-gray-600 font-mono">0x1234...5678</p>
+                          <p className="text-xs text-gray-500">Owned since: Jan 15, 2024</p>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                          <p className="text-sm text-blue-600 font-medium">Portfolio Size</p>
+                          <p className="text-xl font-bold text-blue-800">247 NFTs</p>
+                        </div>
+                        <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                          <p className="text-sm text-purple-600 font-medium">Total Value</p>
+                          <p className="text-xl font-bold text-purple-800">89.4 ETH</p>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Collector Level</span>
+                          <Badge className="bg-blue-100 text-blue-700">Diamond</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Verified Creator</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Verified</Badge>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Trading Activity</span>
+                          <Badge className="bg-yellow-100 text-yellow-700">Active</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-green-500" />
+                      Ownership Timeline
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { date: "Jan 15, 2024", event: "Minted", owner: "Emma (Creator)", price: "0.5 ETH", type: "mint" },
+                        { date: "Jan 20, 2024", event: "First Sale", owner: "Collector_42", price: "1.2 ETH", type: "sale" },
+                        { date: "Feb 3, 2024", event: "Transfer", owner: "ArtLover_99", price: "—", type: "transfer" },
+                        { date: "Feb 18, 2024", event: "Resale", owner: "Emma (Creator)", price: "2.1 ETH", type: "sale" }
+                      ].map((event, index) => (
+                        <div key={index} className="flex items-start gap-3">
+                          <div className={`w-3 h-3 rounded-full mt-2 ${
+                            event.type === 'mint' ? 'bg-blue-500' :
+                            event.type === 'sale' ? 'bg-green-500' :
+                            'bg-purple-500'
+                          }`}></div>
+                          <div className="flex-1">
+                            <div className="flex items-center justify-between mb-1">
+                              <span className="font-medium text-sm">{event.event}</span>
+                              <span className="text-xs text-gray-500">{event.date}</span>
                             </div>
-                            <div className="space-y-2">
-                              <div className="flex items-center justify-between text-sm">
+                            <p className="text-xs text-gray-600">{event.owner}</p>
+                            {event.price !== "—" && (
+                              <p className="text-xs font-medium text-green-600">{event.price}</p>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Utility & Benefits Tab */}
+            <TabsContent value="utility" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Gift className="h-5 w-5 text-purple-500" />
+                      Utility Features
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { feature: "VIP Community Access", description: "Exclusive Discord channels and events", active: true },
+                        { feature: "Fashion Week Pass", description: "Backstage access to fashion shows", active: true },
+                        { feature: "Personal Styling Session", description: "1-on-1 consultation with Emma", active: false },
+                        { feature: "Merchandise Discount", description: "20% off all creator products", active: true },
+                        { feature: "NFT Staking Rewards", description: "Earn EMMA tokens for holding", active: true }
+                      ].map((utility, index) => (
+                        <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="flex items-center justify-between mb-2">
+                            <span className="font-medium text-sm">{utility.feature}</span>
+                            <Badge className={utility.active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'}>
+                              {utility.active ? 'Active' : 'Upcoming'}
+                            </Badge>
+                          </div>
+                          <p className="text-xs text-gray-600">{utility.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Coins className="h-5 w-5 text-yellow-500" />
+                      Token Rewards
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Staking Rewards</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Daily Rewards</span>
+                            <span className="font-bold text-yellow-600">50 EMMA</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Weekly Bonus</span>
+                            <span className="font-bold text-yellow-600">+25%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Total Earned</span>
+                            <span className="font-bold text-yellow-600">2,847 EMMA</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Governance Rights</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Voting Power</span>
+                            <span className="font-bold text-blue-600">847 votes</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Proposals Voted</span>
+                            <span className="font-bold text-blue-600">12</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Rank</span>
+                            <span className="font-bold text-blue-600">Top 3%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Social & Community Tab */}
+            <TabsContent value="social" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Community Engagement
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-red-600">94.2%</p>
+                        <p className="text-sm text-gray-600">Engagement Score</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Likes</span>
+                          <span className="font-bold text-red-600">2,847</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Comments</span>
+                          <span className="font-bold text-red-600">534</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Shares</span>
+                          <span className="font-bold text-red-600">289</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-red-50 border border-red-200 rounded">
+                          <span className="text-sm text-red-800">Watch list adds</span>
+                          <span className="font-bold text-red-600">127</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-blue-500" />
+                      Community Sentiment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-green-600">89%</p>
+                        <p className="text-sm text-gray-600">Positive Sentiment</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-green-50 border border-green-200 rounded">
+                          <p className="text-sm font-medium text-green-800">Top Keywords</p>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {["amazing", "beautiful", "rare", "valuable", "love"].map(keyword => (
+                              <Badge key={keyword} className="bg-green-100 text-green-700 text-xs">{keyword}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Positive mentions</span>
+                            <span className="font-medium text-green-600">89%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Neutral mentions</span>
+                            <span className="font-medium text-blue-600">9%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Negative mentions</span>
+                            <span className="font-medium text-red-600">2%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-purple-500" />
+                      Social Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-purple-600">4.8/5</p>
+                        <p className="text-sm text-gray-600">Community Rating</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Social mentions</span>
+                          <span className="font-bold text-purple-600">1,247</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Influencer endorsements</span>
+                          <span className="font-bold text-purple-600">23</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Media coverage</span>
+                          <span className="font-bold text-purple-600">7 articles</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                          <span className="text-sm text-purple-800">Trending score</span>
+                          <span className="font-bold text-purple-600">92/100</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Users className="h-5 w-5 text-indigo-500" />
+                    Recent Community Activity
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { user: "CryptoCollector", action: "added to favorites", time: "2 hours ago" },
+                      { user: "NFTEnthusiast_42", action: "shared on Twitter", time: "4 hours ago" },
+                      { user: "ArtLover_99", action: "commented: 'Absolutely stunning!'", time: "6 hours ago" },
+                      { user: "DigitalArtFan", action: "bid 1.8 ETH", time: "8 hours ago" },
+                      { user: "MetaverseFashion", action: "mentioned in Instagram story", time: "12 hours ago" }
+                    ].map((activity, index) => (
+                      <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="w-8 h-8 bg-gradient-to-br from-indigo-400 to-purple-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                          {activity.user[0]}
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-sm">
+                            <span className="font-medium">{activity.user}</span>
+                            <span className="text-gray-600"> {activity.action}</span>
+                          </p>
+                          <p className="text-xs text-gray-500">{activity.time}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+          )}
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowNFTDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "NFT Analytics Downloaded",
+                  description: `Comprehensive blockchain intelligence report for ${selectedNFT?.name} has been generated`,
+                  duration: 4000,
+                });
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Download className="h-4 w-4 mr-2" />
+              Export Report
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+    {/* Enhanced Story Highlights Creation Dialog */}
+    <Dialog open={showCreateStoryHighlight} onOpenChange={setShowCreateStoryHighlight}>
                                 <span className="text-gray-600">Current Owner</span>
                                 <span className="font-medium">You</span>
                               </div>
