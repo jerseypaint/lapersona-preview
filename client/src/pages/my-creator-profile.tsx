@@ -45,7 +45,7 @@ export default function MyCreatorProfile() {
   const [showCollaborations, setShowCollaborations] = useState(false);
   const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
   const [showNFTStudio, setShowNFTStudio] = useState(false);
-  const [showSettingsPanel, setShowSettingsPanel] = useState(false);
+
 
   // Enhanced Story Highlights Creation with multi-phase workflow
   const handleCreateStoryHighlight = async () => {
@@ -349,40 +349,7 @@ export default function MyCreatorProfile() {
     }, 4600);
   };
 
-  // Settings Management Panel
-  const handleSettings = async () => {
-    setShowSettingsPanel(true);
-    
-    toast({
-      title: "Settings Intelligence",
-      description: "Initializing comprehensive creator profile and platform configuration system...",
-      duration: 2000,
-    });
 
-    setTimeout(() => {
-      toast({
-        title: "Privacy Configuration",
-        description: "Processing security settings and privacy optimization with advanced protection algorithms...",
-        duration: 2200,
-      });
-    }, 1900);
-
-    setTimeout(() => {
-      toast({
-        title: "Platform Optimization",
-        description: "Computing optimal platform settings and creator experience personalization...",
-        duration: 2400,
-      });
-    }, 3200);
-
-    setTimeout(() => {
-      toast({
-        title: "Settings Panel Ready",
-        description: "Advanced settings intelligence activated with comprehensive configuration management",
-        duration: 2600,
-      });
-    }, 4700);
-  };
 
   const profile = {
     displayName: "Your Profile",
@@ -457,7 +424,7 @@ export default function MyCreatorProfile() {
               <div className="flex flex-wrap gap-3 mt-6">
                 <Button onClick={handleEditProfile} className="bg-black text-white hover:bg-gray-800">
                   <Edit className="h-4 w-4 mr-2" />
-                  Edit Profile
+                  Edit Profile & Settings
                 </Button>
                 <Button onClick={handleAnalytics} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
                   <BarChart3 className="h-4 w-4 mr-2" />
@@ -482,10 +449,6 @@ export default function MyCreatorProfile() {
                 <Button onClick={handleCollaborations} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
                   <Users className="h-4 w-4 mr-2" />
                   Collaborate
-                </Button>
-                <Button onClick={handleSettings} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
-                  <Settings className="h-4 w-4 mr-2" />
-                  Settings
                 </Button>
               </div>
             </div>
@@ -542,7 +505,7 @@ export default function MyCreatorProfile() {
       {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-7 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-1" />
               Posts
@@ -570,10 +533,6 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="collaborations" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Users className="h-4 w-4 mr-1" />
               Collabs
-            </TabsTrigger>
-            <TabsTrigger value="settings" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              <Settings className="h-4 w-4 mr-1" />
-              Settings
             </TabsTrigger>
           </TabsList>
 
@@ -882,57 +841,7 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="settings" className="mt-6">
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Account Settings</h3>
-                <Button onClick={handleSettings} className="bg-black text-white hover:bg-gray-800">
-                  <Settings className="h-4 w-4 mr-2" />
-                  Advanced Settings
-                </Button>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Profile Settings</h4>
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span>Public Profile</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span>Show Analytics</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span>Creator Mode</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Privacy Settings</h4>
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span>Contact Info</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span>Revenue Data</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span>Collaboration History</span>
-                        <Badge className="bg-green-100 text-green-800">Public</Badge>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
+
         </Tabs>
       </div>
 
@@ -995,6 +904,315 @@ export default function MyCreatorProfile() {
             >
               <Sparkles className="h-4 w-4 mr-2" />
               Create Highlight
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Enhanced Edit Profile Dialog with Settings */}
+      <Dialog open={showEditProfile} onOpenChange={setShowEditProfile}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Edit className="h-5 w-5 text-blue-500" />
+              Edit Profile & Settings
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-8 mt-6">
+            {/* Profile Information Section */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2">Profile Information</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Display Name</Label>
+                  <Input
+                    defaultValue={profile.displayName}
+                    placeholder="Your display name"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Username</Label>
+                  <Input
+                    defaultValue={profile.username}
+                    placeholder="@username"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label className="font-medium">Bio</Label>
+                  <Input
+                    defaultValue={profile.bio}
+                    placeholder="Tell your story..."
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Location</Label>
+                  <Input
+                    placeholder="City, Country"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Website</Label>
+                  <Input
+                    placeholder="https://yourwebsite.com"
+                    className="border-2 border-black focus:border-gray-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Creator Token Settings */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <Coins className="h-5 w-5 text-yellow-500" />
+                Creator Token Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium">Token Symbol</span>
+                      <Input
+                        defaultValue={profile.tokenSymbol}
+                        className="w-20 text-center border border-gray-300"
+                        maxLength={4}
+                      />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Token Rewards</span>
+                      <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Staking Program</span>
+                      <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span>Auto-Staking</span>
+                      <Badge className="bg-blue-100 text-blue-800">Enabled</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Reward Notifications</span>
+                      <Badge className="bg-green-100 text-green-800">On</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Token Vesting</span>
+                      <Badge className="bg-gray-100 text-gray-800">12 months</Badge>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Privacy & Security Settings */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <Shield className="h-5 w-5 text-green-500" />
+                Privacy & Security Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Profile Visibility</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Public Profile</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Show Analytics</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Creator Mode</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Search Visibility</span>
+                        <Badge className="bg-green-100 text-green-800">Public</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Data Privacy</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Contact Info</span>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Revenue Data</span>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Collaboration History</span>
+                        <Badge className="bg-green-100 text-green-800">Public</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Token Transactions</span>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Notification Settings */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <Bell className="h-5 w-5 text-purple-500" />
+                Notification Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-sm">Social Notifications</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>New Followers</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Likes & Comments</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Mentions</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-sm">Revenue Notifications</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>Sales Alerts</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Token Rewards</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Collaborations</span>
+                        <Badge className="bg-blue-100 text-blue-800 text-xs">Weekly</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-sm">Platform Updates</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>Feature Updates</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Security Alerts</span>
+                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Marketing</span>
+                        <Badge className="bg-gray-100 text-gray-800 text-xs">Off</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Advanced Creator Settings */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <Crown className="h-5 w-5 text-yellow-600" />
+                Advanced Creator Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Content Management</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Auto-Publishing</span>
+                        <Badge className="bg-blue-100 text-blue-800">Scheduled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Content Approval</span>
+                        <Badge className="bg-green-100 text-green-800">Required</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>AI Content Assistant</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Analytics Tracking</span>
+                        <Badge className="bg-green-100 text-green-800">Full</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Monetization Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Revenue Sharing</span>
+                        <Badge className="bg-green-100 text-green-800">80/20</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>NFT Creation</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Brand Partnerships</span>
+                        <Badge className="bg-green-100 text-green-800">Open</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Premium Content</span>
+                        <Badge className="bg-blue-100 text-blue-800">Tier 3</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowEditProfile(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Profile Updated Successfully",
+                  description: "Your profile and settings have been saved with advanced AI optimization.",
+                  duration: 3000,
+                });
+                setShowEditProfile(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Changes
             </Button>
           </div>
         </DialogContent>
