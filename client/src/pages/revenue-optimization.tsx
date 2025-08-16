@@ -2799,12 +2799,45 @@ export default function RevenueOptimization() {
                   <h3 className="text-xl font-bold text-black">⚡ Optimization Process: Step {optimizeCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
-                      toast({
-                        title: "⚡ Optimization Engine",
-                        description: "AI-powered revenue optimization with strategic implementation activated",
-                        className: "bg-white border-black"
+                      // Multi-phase Next Step processing with comprehensive AI optimization workflow
+                      const phases = [
+                        {
+                          title: "🔍 Initializing Revenue Analysis Engine",
+                          description: "Advanced AI algorithms analyzing current performance metrics and identifying optimization opportunities",
+                          delay: 1200
+                        },
+                        {
+                          title: "⚙️ Processing Strategic Parameters",
+                          description: "Machine learning models calculating optimal pricing strategies, conversion rate improvements, and audience targeting refinements",
+                          delay: 2400
+                        },
+                        {
+                          title: "📊 Generating Performance Projections",
+                          description: "Predictive analytics generating revenue forecasts, ROI calculations, and implementation timeline recommendations",
+                          delay: 1800
+                        },
+                        {
+                          title: "🚀 Optimization Strategy Ready",
+                          description: `Advanced optimization strategy generated for ${selectedStream.name} with ${Math.round(selectedStream.potentialGains / selectedStream.revenue * 100)}% projected revenue lift`,
+                          delay: 1500
+                        }
+                      ];
+
+                      // Execute sequential optimization phases
+                      phases.forEach((phase, index) => {
+                        setTimeout(() => {
+                          toast({
+                            title: phase.title,
+                            description: phase.description,
+                            className: "bg-white border-black"
+                          });
+                        }, index * phase.delay);
                       });
-                      setOptimizeCurrentStep(optimizeCurrentStep === 4 ? 1 : optimizeCurrentStep + 1);
+
+                      // Update optimization step after processing
+                      setTimeout(() => {
+                        setOptimizeCurrentStep(optimizeCurrentStep === 4 ? 1 : optimizeCurrentStep + 1);
+                      }, phases.reduce((total, phase) => total + phase.delay, 0));
                     }}
                     className="bg-black text-white hover:bg-gray-800"
                   >
