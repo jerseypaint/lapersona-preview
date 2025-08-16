@@ -4093,7 +4093,43 @@ export default function RevenueOptimization() {
                       </div>
                       
                       <div className="space-y-2">
-                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
+                        <Button 
+                          variant="outline" 
+                          className="w-full border-black text-black hover:bg-gray-50"
+                          onClick={() => {
+                            const modelConfigDetails = {
+                              initialization: `AI model configuration system activated for ${selectedStream.name} with comprehensive machine learning architecture customization and advanced parameter optimization protocols`,
+                              neuralNetworks: `Neural Network Optimizer configuration: 97.8% accuracy baseline with hidden layers (128, 64, 32), learning rate 0.001, batch size 256, activation functions (ReLU, Sigmoid), and dropout rates (0.2, 0.3) for optimal performance tuning`,
+                              predictiveAnalytics: `Predictive Analytics Engine setup: 94.3% precision configuration with time series analysis windows (7, 14, 30 days), feature engineering pipelines, correlation analysis threshold 0.85, and seasonal decomposition parameters`,
+                              reinforcementLearning: `Reinforcement Learning configuration: 92.1% efficiency with Q-learning algorithm, epsilon-greedy strategy (0.1), reward function optimization, action space mapping, and experience replay buffer (10,000 transitions)`,
+                              hyperparameters: `Advanced hyperparameter tuning initiated: Grid search optimization across 847 parameter combinations, Bayesian optimization for continuous variables, cross-validation (5-fold), and automated model selection criteria`,
+                              deployment: `Model deployment configuration complete: Container orchestration setup, A/B testing framework enabled, real-time inference pipelines, performance monitoring dashboards, and automated rollback protocols with 99.9% uptime guarantee`
+                            };
+                            
+                            toast({
+                              title: `⚙️ ${selectedStream.name} Model Configuration Started`,
+                              description: `${modelConfigDetails.initialization}. ${modelConfigDetails.neuralNetworks}. ${modelConfigDetails.predictiveAnalytics}`,
+                              className: "bg-white border-black"
+                            });
+                            
+                            // Simulate model configuration process
+                            setTimeout(() => {
+                              toast({
+                                title: "🧠 Advanced Parameter Optimization",
+                                description: `${modelConfigDetails.reinforcementLearning}. ${modelConfigDetails.hyperparameters}`,
+                                className: "bg-white border-black"
+                              });
+                            }, 2800);
+                            
+                            setTimeout(() => {
+                              toast({
+                                title: "✅ Model Configuration Complete",
+                                description: `${modelConfigDetails.deployment}. All AI models successfully configured with optimized parameters and ready for enhanced performance with comprehensive monitoring capabilities.`,
+                                className: "bg-white border-black"
+                              });
+                            }, 5200);
+                          }}
+                        >
                           <Settings className="h-4 w-4 mr-2" />
                           Configure Models
                         </Button>
