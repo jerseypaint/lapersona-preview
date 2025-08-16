@@ -745,6 +745,102 @@ export default function ProductGifting() {
   const [isTrackPackageModalOpen, setIsTrackPackageModalOpen] = useState(false);
   const [trackPackageStep, setTrackPackageStep] = useState(1);
   const [selectedApplicationForTracking, setSelectedApplicationForTracking] = useState<any>(null);
+    timeline: [
+      {
+        id: "TL-001",
+        date: "Feb 3, 2025",
+        time: "9:15 AM",
+        status: "Label Created",
+        location: "Sephora Warehouse - NJ",
+        description: "Shipping label created and package prepared for pickup",
+        icon: "📦",
+        completed: true
+      },
+      {
+        id: "TL-002",
+        date: "Feb 3, 2025",
+        time: "3:45 PM",
+        status: "Package Picked Up",
+        location: "Sephora Warehouse - NJ",
+        description: "Package picked up by UPS driver",
+        icon: "🚚",
+        completed: true
+      },
+      {
+        id: "TL-003",
+        date: "Feb 4, 2025",
+        time: "1:20 AM",
+        status: "Departed Facility",
+        location: "Newark, NJ",
+        description: "Package departed from origin facility",
+        icon: "🏭",
+        completed: true
+      },
+      {
+        id: "TL-004",
+        date: "Feb 5, 2025",
+        time: "11:30 AM",
+        status: "In Transit",
+        location: "Philadelphia, PA",
+        description: "Package in transit to next facility",
+        icon: "🚛",
+        completed: true
+      },
+      {
+        id: "TL-005",
+        date: "Feb 7, 2025",
+        time: "7:45 AM",
+        status: "Arrived at Facility",
+        location: "Regional Sort Facility - Your State",
+        description: "Package arrived at regional distribution center",
+        icon: "🏪",
+        completed: true
+      },
+      {
+        id: "TL-006",
+        date: "Feb 10, 2025",
+        time: "6:15 AM",
+        status: "Departed Facility",
+        location: "Regional Sort Facility - Your State",
+        description: "Package departed for local delivery facility",
+        icon: "🚐",
+        completed: true
+      },
+      {
+        id: "TL-007",
+        date: "Feb 11, 2025",
+        time: "2:30 PM",
+        status: "Arrived at Local Facility",
+        location: "Local Facility - Your City",
+        description: "Package arrived at local delivery facility",
+        icon: "🏢",
+        completed: true
+      },
+      {
+        id: "TL-008",
+        date: "Feb 12, 2025",
+        time: "8:00 AM",
+        status: "Out for Delivery",
+        location: "Local Facility - Your City",
+        description: "Package loaded on delivery vehicle for final delivery",
+        icon: "🚚",
+        completed: true,
+        current: true
+      },
+      {
+        id: "TL-009",
+        date: "Feb 12, 2025",
+        time: "Expected by 6:00 PM",
+        status: "Delivered",
+        location: "Your Address",
+        description: "Package delivered to recipient",
+        icon: "✅",
+        completed: false,
+        pending: true
+      }
+    ]
+  });
+
   const [trackingData, setTrackingData] = useState({
     shipment: {
       trackingNumber: "#1Z999AA1234567890",

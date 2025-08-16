@@ -216,14 +216,9 @@ export default function FashionEducation() {
   const [progressResetDetailsStep, setProgressResetDetailsStep] = useState(1);
   const [showAccountDeletionDetails, setShowAccountDeletionDetails] = useState(false);
   const [accountDeletionDetailsStep, setAccountDeletionDetailsStep] = useState(1);
-  const [showStartLearningPathDetails, setShowStartLearningPathDetails] = useState(false);
-  const [startLearningPathDetailsStep, setStartLearningPathDetailsStep] = useState(1);
   const [showCourseCategoryDetails, setShowCourseCategoryDetails] = useState(false);
   const [courseCategoryDetailsStep, setCourseCategoryDetailsStep] = useState(1);
   const [selectedCategoryForDetails, setSelectedCategoryForDetails] = useState<any>(null);
-  const [showCourseDetails, setShowCourseDetails] = useState(false);
-  const [courseDetailsStep, setCourseDetailsStep] = useState(1);
-  const [selectedCourseForDetails, setSelectedCourseForDetails] = useState<any>(null);
   const [showEnrollCourseDetails, setShowEnrollCourseDetails] = useState(false);
   const [enrollCourseDetailsStep, setEnrollCourseDetailsStep] = useState(1);
   const [selectedCourseForEnrollment, setSelectedCourseForEnrollment] = useState<any>(null);
@@ -983,24 +978,13 @@ export default function FashionEducation() {
     setShowAccountDeletionDetails(true);
   };
 
-  const handleStartLearningPathDetails = () => {
-    setStartLearningPathDetailsStep(1);
-    setShowStartLearningPathDetails(true);
-  };
-
   const handleCourseCategoryDetails = (category: any) => {
     setSelectedCategoryForDetails(category);
     setCourseCategoryDetailsStep(1);
     setShowCourseCategoryDetails(true);
   };
 
-  const handleCourseDetails = (course: any) => {
-    setSelectedCourseForDetails(course);
-    setCourseDetailsStep(1);
-    setShowCourseDetails(true);
-  };
-
-  const handleEnrollCourse = (courseId: string) => {
+  const handleEnrollCourseDetails = (courseId: string) => {
     // Find the course by ID
     const course = courses.find(c => c.id === courseId);
     if (course) {
@@ -7579,7 +7563,7 @@ export default function FashionEducation() {
                             <p className="text-gray-600 text-xs">Student support speed</p>
                           </div>
                           <div className="text-right">
-                            <div className="text-purple-600 font-bold text-sm">< 2 hours</div>
+                            <div className="text-purple-600 font-bold text-sm">&lt; 2 hours</div>
                             <Badge className="bg-purple-100 text-purple-700 text-xs">Rapid</Badge>
                           </div>
                         </div>

@@ -2008,7 +2008,7 @@ export default function FashionConfessions() {
                             </div>
                             <div className="flex justify-between">
                               <span className="text-blue-700">Response Time:</span>
-                              <span className="font-bold text-blue-900">< 2 hours</span>
+                              <span className="font-bold text-blue-900">&lt; 2 hours</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-blue-700">Match Score:</span>

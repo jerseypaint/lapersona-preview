@@ -7138,7 +7138,7 @@ The transformation is already underway. Fashion's future will be defined not jus
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Processing Speed:</span>
-                        <span className="text-black font-semibold">< 0.3s</span>
+                        <span className="text-black font-semibold">&lt; 0.3s</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Accuracy Rate:</span>
@@ -7233,7 +7233,7 @@ The transformation is already underway. Fashion's future will be defined not jus
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Response Time:</span>
-                        <span className="text-black font-semibold">< 250ms</span>
+                        <span className="text-black font-semibold">&lt; 250ms</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Throughput:</span>
@@ -7775,9 +7775,6 @@ The transformation is already underway. Fashion's future will be defined not jus
         </DialogContent>
       </Dialog>
     )}
-    </>
-  );
-}
 
     {/* Enhance Clarity Details Modal */}
     {showEnhanceClarityDetails && (

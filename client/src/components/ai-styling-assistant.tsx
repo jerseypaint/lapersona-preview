@@ -1786,7 +1786,7 @@ export function AIStylingAssistant() {
                           <div className="text-xs text-green-700">Overall Accuracy</div>
                         </div>
                         <div>
-                          <div className="text-2xl font-bold text-black">< 3s</div>
+                          <div className="text-2xl font-bold text-black">&lt; 3s</div>
                           <div className="text-xs text-green-700">Processing Time</div>
                         </div>
                       </div>

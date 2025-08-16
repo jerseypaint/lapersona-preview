@@ -3829,7 +3829,7 @@ export default function CelebrityRafflesEnhanced() {
                             <div>• Gold members win 247% more raffles than free users</div>
                             <div>• Average monthly entry count: 2,847 entries vs. 856 free</div>
                             <div>• Exclusive raffle win rate: 34% vs. 8% general access</div>
-                            <div>• Priority support response time: <5 minutes vs. 24 hours</div>
+                            <div>• Priority support response time: &lt;5 minutes vs. 24 hours</div>
                           </div>
                         </div>
                       </div>

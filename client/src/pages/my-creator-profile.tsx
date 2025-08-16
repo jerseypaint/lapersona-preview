@@ -28,7 +28,8 @@ import {
   Smartphone, Tablet, Laptop, Headset, Keyboard, Mouse,
   Wifi, Signal, Battery, Power, Plug, Cable,
   Archive, Folder, File, FilePlus,
-  Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine
+  Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
+  Play, Grid, Share
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -45,6 +46,9 @@ export default function MyCreatorProfile() {
 
 
   const [showNFTStudio, setShowNFTStudio] = useState(false);
+  const [showCharityManager, setShowCharityManager] = useState(false);
+  const [showLiveStudio, setShowLiveStudio] = useState(false);
+  const [showGiftStore, setShowGiftStore] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -451,14 +455,14 @@ export default function MyCreatorProfile() {
       {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-1" />
-              Posts
+              Content
             </TabsTrigger>
-            <TabsTrigger value="products" className="data-[state=active]:bg-black data-[state=active]:text-white">
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <ShoppingBag className="h-4 w-4 mr-1" />
-              Products
+              Shop
             </TabsTrigger>
             <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Diamond className="h-4 w-4 mr-1" />
@@ -467,6 +471,18 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Coins className="h-4 w-4 mr-1" />
               Tokens
+            </TabsTrigger>
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Heart className="h-4 w-4 mr-1" />
+              Charity
+            </TabsTrigger>
+            <TabsTrigger value="live" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Video className="h-4 w-4 mr-1" />
+              Live
+            </TabsTrigger>
+            <TabsTrigger value="gifts" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Gift className="h-4 w-4 mr-1" />
+              Gifts
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-1" />
@@ -478,38 +494,126 @@ export default function MyCreatorProfile() {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Content Gallery</h3>
-                <Button onClick={handleContentStudio} className="bg-black text-white hover:bg-gray-800">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Create Post
+                <div className="flex gap-2">
+                  <Button onClick={handleContentStudio} className="bg-blue-600 text-white hover:bg-blue-700">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Upload Photo
+                  </Button>
+                  <Button onClick={handleContentStudio} className="bg-purple-600 text-white hover:bg-purple-700">
+                    <Video className="h-4 w-4 mr-2" />
+                    Upload Video
+                  </Button>
+                  <Button onClick={handleContentStudio} className="bg-pink-600 text-white hover:bg-pink-700">
+                    <Play className="h-4 w-4 mr-2" />
+                    Create Reel
+                  </Button>
+                </div>
+              </div>
+
+              {/* Content Type Filter */}
+              <div className="flex gap-2 border-b border-gray-200 pb-4">
+                <Button variant="outline" size="sm" className="border-2 border-black">
+                  <Grid className="h-4 w-4 mr-1" />
+                  All Posts
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black">
+                  <Camera className="h-4 w-4 mr-1" />
+                  Photos
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black">
+                  <Video className="h-4 w-4 mr-1" />
+                  Videos
+                </Button>
+                <Button variant="outline" size="sm" className="border-2 border-black">
+                  <Play className="h-4 w-4 mr-1" />
+                  Reels
                 </Button>
               </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((post) => (
-                  <Card key={post} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative">
-                      <div className="absolute top-2 right-2">
-                        <Badge className="bg-black text-white">Fashion</Badge>
+                {/* Photo Posts */}
+                {[1, 2, 3].map((post) => (
+                  <Card key={`photo-${post}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gradient-to-br from-blue-100 to-purple-100 relative">
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-blue-500 text-white">Photo</Badge>
                       </div>
                       <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                        <p className="text-white text-sm font-medium">Style Inspiration #{post}</p>
+                        <p className="text-white text-sm font-medium">Fashion Look #{post}</p>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex items-center gap-4 mb-3">
-                        <div className="flex items-center gap-1">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="flex items-center gap-2">
+                          <Heart className="h-4 w-4 text-red-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 1000) + 100}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MessageCircle className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 50) + 5}</span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-gray-600">2 hours ago</p>
+                    </CardContent>
+                  </Card>
+                ))}
+
+                {/* Video Posts */}
+                {[1, 2].map((video) => (
+                  <Card key={`video-${video}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gradient-to-br from-green-100 to-blue-100 relative">
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-green-500 text-white">Video</Badge>
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <Play className="h-12 w-12 text-white bg-black/50 rounded-full p-3" />
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <p className="text-white text-sm font-medium">Style Tutorial #{video}</p>
+                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="flex items-center gap-2">
                           <Heart className="h-4 w-4 text-red-500" />
                           <span className="text-sm">{Math.floor(Math.random() * 2000) + 500}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <MessageCircle className="h-4 w-4" />
-                          <span className="text-sm">{Math.floor(Math.random() * 100) + 20}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Share2 className="h-4 w-4" />
-                          <span className="text-sm">{Math.floor(Math.random() * 50) + 10}</span>
+                        <div className="flex items-center gap-2">
+                          <Eye className="h-4 w-4 text-blue-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 5000) + 1000}</span>
                         </div>
                       </div>
-                      <p className="text-sm text-gray-600">Latest fashion trends and styling tips</p>
+                      <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
+                    </CardContent>
+                  </Card>
+                ))}
+
+                {/* Reel Posts */}
+                {[1].map((reel) => (
+                  <Card key={`reel-${reel}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-[9/16] bg-gradient-to-br from-pink-100 to-orange-100 relative">
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-pink-500 text-white">Reel</Badge>
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <Play className="h-12 w-12 text-white bg-black/50 rounded-full p-3" />
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <p className="text-white text-sm font-medium">OOTD Transition</p>
+                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="flex items-center gap-2">
+                          <Heart className="h-4 w-4 text-red-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 5000) + 1000}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Share className="h-4 w-4 text-green-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 100) + 20}</span>
+                        </div>
+                      </div>
+                      <p className="text-xs text-gray-600">1 day ago • 15s</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -517,14 +621,48 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="products" className="mt-6">
+          <TabsContent value="shop" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Product Showcase</h3>
-                <Button className="bg-black text-white hover:bg-gray-800">
-                  <Plus className="h-4 w-4 mr-2" />
-                  Add Product
-                </Button>
+                <h3 className="text-lg font-semibold">Creator Shop</h3>
+                <div className="flex gap-2">
+                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Product
+                  </Button>
+                  <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                    <Package className="h-4 w-4 mr-2" />
+                    Manage Inventory
+                  </Button>
+                </div>
+              </div>
+
+              {/* Shop Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Total Products</div>
+                    <div className="text-2xl font-bold">24</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Orders Today</div>
+                    <div className="text-2xl font-bold">12</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Revenue</div>
+                    <div className="text-2xl font-bold">$2,450</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Conversion Rate</div>
+                    <div className="text-2xl font-bold">3.2%</div>
+                  </div>
+                </Card>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((product) => (
@@ -625,6 +763,251 @@ export default function MyCreatorProfile() {
                     <div className="text-sm text-gray-600">+24% vs last month</div>
                   </div>
                 </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="charity" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Charity & Fundraising</h3>
+                <div className="flex gap-2">
+                  <Button className="bg-red-600 text-white hover:bg-red-700">
+                    <Heart className="h-4 w-4 mr-2" />
+                    Start Campaign
+                  </Button>
+                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                    <DollarSign className="h-4 w-4 mr-2" />
+                    Donate
+                  </Button>
+                </div>
+              </div>
+
+              {/* Charity Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">Total Raised</h4>
+                      <Heart className="h-5 w-5 text-red-500" />
+                    </div>
+                    <div className="text-2xl font-bold text-green-600">$12,850</div>
+                    <div className="text-sm text-gray-600">Across 8 campaigns</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">Active Campaigns</h4>
+                      <Zap className="h-5 w-5 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">3</div>
+                    <div className="text-sm text-gray-600">2 ending soon</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">Supporters</h4>
+                      <Users className="h-5 w-5 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">486</div>
+                    <div className="text-sm text-gray-600">+23 this week</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Active Campaigns */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {[1, 2, 3].map((campaign) => (
+                  <Card key={campaign} className="border-2 border-black p-6">
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <h4 className="font-semibold">Education for All #{campaign}</h4>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span>Progress</span>
+                          <span>{Math.floor(Math.random() * 40) + 60}%</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-green-600 h-2 rounded-full" style={{width: `${Math.floor(Math.random() * 40) + 60}%`}}></div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-lg font-bold">${Math.floor(Math.random() * 5000) + 2000}</span>
+                        <span className="text-sm text-gray-600">Goal: $10,000</span>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="live" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Live Chat Room</h3>
+                <div className="flex gap-2">
+                  <Button className="bg-red-600 text-white hover:bg-red-700">
+                    <Video className="h-4 w-4 mr-2" />
+                    Go Live
+                  </Button>
+                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Schedule Stream
+                  </Button>
+                </div>
+              </div>
+
+              {/* Live Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Live Viewers</div>
+                    <div className="text-2xl font-bold text-red-600">2,341</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Stream Time</div>
+                    <div className="text-2xl font-bold">2h 15m</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Chat Messages</div>
+                    <div className="text-2xl font-bold">1,856</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Gifts Received</div>
+                    <div className="text-2xl font-bold">47</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Live Chat Interface */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="border-2 border-black">
+                    <div className="aspect-video bg-gradient-to-br from-red-100 to-pink-100 relative flex items-center justify-center">
+                      <div className="text-center space-y-4">
+                        <Video className="h-16 w-16 mx-auto text-gray-400" />
+                        <div className="space-y-2">
+                          <h4 className="text-lg font-semibold">Live Stream Preview</h4>
+                          <p className="text-sm text-gray-600">Fashion Q&A Session</p>
+                        </div>
+                        <Badge className="bg-red-500 text-white">● LIVE</Badge>
+                      </div>
+                    </div>
+                  </Card>
+                </div>
+                <div className="space-y-4">
+                  <Card className="border-2 border-black p-4">
+                    <h4 className="font-semibold mb-3">Live Chat</h4>
+                    <div className="space-y-3 max-h-64 overflow-y-auto">
+                      {[1, 2, 3, 4, 5].map((msg) => (
+                        <div key={msg} className="flex items-start gap-2">
+                          <div className="w-6 h-6 bg-gray-300 rounded-full flex-shrink-0"></div>
+                          <div className="flex-1 min-w-0">
+                            <div className="text-xs font-medium">User{msg}</div>
+                            <div className="text-xs text-gray-600">Love your style! 💖</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </Card>
+                  <div className="flex gap-2">
+                    <Input placeholder="Type a message..." className="flex-1 border-2 border-black" />
+                    <Button size="icon" className="bg-black text-white">
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="gifts" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Gifts & Rewards</h3>
+                <div className="flex gap-2">
+                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                    <Gift className="h-4 w-4 mr-2" />
+                    Send Gift
+                  </Button>
+                  <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Gift Store
+                  </Button>
+                </div>
+              </div>
+
+              {/* Gift Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Gifts Received</div>
+                    <div className="text-2xl font-bold">1,247</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Gift Value</div>
+                    <div className="text-2xl font-bold">$3,890</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">Top Supporter</div>
+                    <div className="text-lg font-bold">@fashionlover</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="text-sm text-gray-600">This Month</div>
+                    <div className="text-2xl font-bold">89</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Recent Gifts */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3, 4, 5, 6].map((gift) => (
+                  <Card key={gift} className="border-2 border-black p-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Gift className="h-5 w-5 text-purple-500" />
+                          <span className="font-medium">Virtual Rose</span>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-800">$5</Badge>
+                      </div>
+                      <div className="text-sm text-gray-600">
+                        From: <span className="font-medium">@user{gift}</span>
+                      </div>
+                      <div className="text-xs text-gray-500">2 hours ago</div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Gift Store Preview */}
+              <div className="border-t border-gray-200 pt-6">
+                <h4 className="font-semibold mb-4">Gift Store</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                  {['💖', '🌟', '🎁', '💎', '👑', '🔥'].map((emoji, index) => (
+                    <Card key={index} className="border-2 border-black p-3 text-center hover:bg-gray-50 cursor-pointer">
+                      <div className="text-2xl mb-1">{emoji}</div>
+                      <div className="text-xs font-medium">${(index + 1) * 2}</div>
+                    </Card>
+                  ))}
+                </div>
               </div>
             </div>
           </TabsContent>
