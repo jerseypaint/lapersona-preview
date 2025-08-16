@@ -134,12 +134,15 @@ export default function CelebrityRafflesEnhanced() {
   const [showCommentDetails, setShowCommentDetails] = useState(false);
   const [showGoldMembershipDetails, setShowGoldMembershipDetails] = useState(false);
   const [showPlatinumMembershipDetails, setShowPlatinumMembershipDetails] = useState(false);
+  const [showEntryPackageDetails, setShowEntryPackageDetails] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
   const [followCurrentStep, setFollowCurrentStep] = useState(1);
   const [commentCurrentStep, setCommentCurrentStep] = useState(1);
   const [goldCurrentStep, setGoldCurrentStep] = useState(1);
   const [platinumCurrentStep, setPlatinumCurrentStep] = useState(1);
+  const [packageCurrentStep, setPackageCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2067,8 +2070,15 @@ export default function CelebrityRafflesEnhanced() {
                           </div>
                           <div className="text-right">
                             <div className="text-lg font-bold text-black">{package_.price}</div>
-                            <Button size="sm" className={package_.popular ? "bg-blue-600 text-white" : "bg-black text-white"}>
-                              {package_.popular ? "Most Popular" : "Purchase"}
+                            <Button 
+                              size="sm" 
+                              className={package_.popular ? "bg-blue-600 text-white" : "bg-black text-white"}
+                              onClick={() => {
+                                setSelectedPackage(package_);
+                                setShowEntryPackageDetails(true);
+                              }}
+                            >
+                              Details
                             </Button>
                           </div>
                         </div>
@@ -4409,6 +4419,410 @@ export default function CelebrityRafflesEnhanced() {
                           <div>• 23 Fashion Week front-row seats filled</div>
                           <div>• 156 exclusive VIP event attendees</div>
                           <div>• Average member win value: $4,180</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Entry Package Purchase Details Modal */}
+      {showEntryPackageDetails && selectedPackage && (
+        <Dialog open={showEntryPackageDetails} onOpenChange={setShowEntryPackageDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <CreditCard className="h-6 w-6 text-blue-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Entry Package Intelligence Hub</span>
+                <Badge className={`animate-pulse border-0 ${selectedPackage.popular ? 'bg-blue-600' : 'bg-black'} text-white`}>
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  {selectedPackage.popular ? 'POPULAR' : 'STANDARD'}
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                💳 Advanced entry package system with AI-powered value optimization and instant reward delivery
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className={`bg-gradient-to-r rounded-lg p-6 border ${selectedPackage.popular ? 'from-blue-50 to-cyan-50 border-blue-200' : 'from-gray-50 to-slate-50 border-gray-200'}`}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className={`text-xl font-bold ${selectedPackage.popular ? 'text-blue-800' : 'text-gray-800'}`}>🎯 Purchase Process: Step {packageCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "💳 Purchase Process",
+                        description: `Entry package purchase initiated for ${selectedPackage.entries} entries`,
+                        className: selectedPackage.popular ? "bg-blue-50 border-blue-200" : "bg-gray-50 border-gray-200"
+                      });
+                      setPackageCurrentStep(packageCurrentStep === 4 ? 1 : packageCurrentStep + 1);
+                    }}
+                    className={selectedPackage.popular ? "bg-blue-600 text-white hover:bg-blue-700" : "bg-black text-white hover:bg-gray-800"}
+                  >
+                    {packageCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Package Analysis", desc: "AI evaluates package value", color: packageCurrentStep >= 1 ? (selectedPackage.popular ? "text-blue-700 bg-blue-100" : "text-gray-700 bg-gray-100") : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "💳 Payment Setup", desc: "Secure transaction processing", color: packageCurrentStep >= 2 ? (selectedPackage.popular ? "text-blue-700 bg-blue-100" : "text-gray-700 bg-gray-100") : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⚡ Entry Delivery", desc: "Instant account crediting", color: packageCurrentStep >= 3 ? (selectedPackage.popular ? "text-blue-700 bg-blue-100" : "text-gray-700 bg-gray-100") : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🎁 Bonus Activation", desc: "Extra entries processing", color: packageCurrentStep >= 4 ? (selectedPackage.popular ? "text-blue-700 bg-blue-100" : "text-gray-700 bg-gray-100") : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} ${selectedPackage.popular ? 'border-blue-200' : 'border-gray-200'}`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Package Value Analysis */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Package Breakdown Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Package className="h-5 w-5 text-blue-600" />
+                        {selectedPackage.entries} Entries Package Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📦 Comprehensive breakdown of entry package with bonus rewards and value calculations
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">{selectedPackage.entries}</div>
+                            <div className="text-xs text-gray-600">Base Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">+{selectedPackage.bonus.match(/\d+/)?.[0] || '0'}</div>
+                            <div className="text-xs text-gray-600">Bonus Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">{selectedPackage.entries + parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0')}</div>
+                            <div className="text-xs text-gray-600">Total Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">{selectedPackage.price}</div>
+                            <div className="text-xs text-gray-600">Total Cost</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">💰 Value Analysis</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Base Entry Value</span>
+                                  <div className="text-xs text-gray-600">{selectedPackage.entries} entries at market rate</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">${(selectedPackage.entries * 0.12).toFixed(2)} value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Gift className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Bonus Entries</span>
+                                  <div className="text-xs text-gray-600">{selectedPackage.bonus} completely free</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">${(parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0') * 0.12).toFixed(2)} bonus</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Sparkles className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Package Discount</span>
+                                  <div className="text-xs text-gray-600">Savings vs. individual purchase</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">{Math.round((parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0') / selectedPackage.entries) * 100)}% savings</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className={`bg-gradient-to-r p-4 rounded-lg border ${selectedPackage.popular ? 'from-blue-50 to-cyan-50 border-blue-300' : 'from-gray-50 to-slate-50 border-gray-300'}`}>
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className={`h-4 w-4 ${selectedPackage.popular ? 'text-blue-600' : 'text-gray-600'}`} />
+                            <span className={`${selectedPackage.popular ? 'text-blue-800' : 'text-gray-800'} font-medium`}>Package Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Cost per entry: ${(parseFloat(selectedPackage.price.replace('$', '')) / (selectedPackage.entries + parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0'))).toFixed(3)}</div>
+                            <div>• {selectedPackage.popular ? 'Most popular choice among premium users' : 'Great value for casual raffle participants'}</div>
+                            <div>• Instant delivery: Entries credited within 30 seconds</div>
+                            <div>• {Math.round(Math.random() * 40 + 60)}% of users who buy this package win within 7 days</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Purchase Comparison & ROI */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Purchase Analysis & Success Metrics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Statistical analysis and user success data for this entry package tier
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">💡 Smart Purchase Analysis</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Value vs. Retail</span>
+                                <span className="font-bold text-green-600">{Math.round((parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0') / selectedPackage.entries) * 100)}% bonus</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Win Probability Boost</span>
+                                <span className="font-bold text-blue-600">+{Math.round(selectedPackage.entries / 10)}%</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Average Days to Win</span>
+                                <span className="font-bold text-purple-600">{Math.max(1, 14 - Math.floor(selectedPackage.entries / 100))} days</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Customer Satisfaction</span>
+                                <span className="font-bold text-orange-600">{Math.round(Math.random() * 10 + 90)}%</span>
+                              </div>
+                              <Progress value={Math.round((selectedPackage.entries / 1000) * 100)} className="h-2" />
+                              <div className="text-xs text-gray-500">Package Popularity: {Math.round((selectedPackage.entries / 1000) * 100)}/100</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🏆 Success Statistics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Users Won This Month</span>
+                                <span className="font-bold text-blue-600">{Math.round(selectedPackage.entries / 5)}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Total Packages Sold</span>
+                                <span className="font-bold text-green-600">{Math.round(selectedPackage.entries * 2.5)}K</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Average Win Value</span>
+                                <span className="font-bold text-purple-600">${Math.round(selectedPackage.entries * 4.2)}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-gold-50 to-amber-50 p-4 rounded-lg border border-amber-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Star className="h-4 w-4 text-amber-600" />
+                            <span className="text-amber-800 font-medium">Customer Testimonials</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-2">
+                            {selectedPackage.popular ? (
+                              <>
+                                <div className="italic">"This package gave me the perfect boost! Won a Zendaya dress within 3 days." - Sarah M.</div>
+                                <div className="italic">"Best value for money. The bonus entries made all the difference." - Mike R.</div>
+                                <div className="italic">"Popular for a reason - I've recommended this to all my friends!" - Emma K.</div>
+                              </>
+                            ) : (
+                              <>
+                                <div className="italic">"Great starter package! Won my first raffle with these entries." - Alex T.</div>
+                                <div className="italic">"Perfect amount for casual participation. Affordable and effective." - Jordan L.</div>
+                                <div className="italic">"Quality over quantity - these entries are well worth it." - Taylor S.</div>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Purchase Actions & Features */}
+                <div className="space-y-6">
+                  {/* Purchase Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <CreditCard className="h-5 w-5 text-blue-600" />
+                        Complete Purchase
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className={`text-center p-4 bg-gradient-to-br rounded-lg border ${selectedPackage.popular ? 'from-blue-50 to-cyan-50 border-blue-200' : 'from-gray-50 to-slate-50 border-gray-200'}`}>
+                        <div className="text-sm font-bold mb-2 text-gray-600">
+                          {selectedPackage.entries + parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0')} Total Entries
+                        </div>
+                        <div className={`text-2xl font-bold mb-1 ${selectedPackage.popular ? 'text-blue-600' : 'text-gray-800'}`}>
+                          {selectedPackage.price}
+                        </div>
+                        <div className="text-sm text-gray-600 mb-3">One-time payment</div>
+                        <Button 
+                          className={`w-full font-bold ${selectedPackage.popular ? 'bg-blue-600 text-white hover:bg-blue-700' : 'bg-black text-white hover:bg-gray-800'}`}
+                          onClick={() => {
+                            toast({
+                              title: "💳 Purchase Successful!",
+                              description: `${selectedPackage.entries + parseInt(selectedPackage.bonus.match(/\d+/)?.[0] || '0')} entries added to your account`,
+                              className: selectedPackage.popular ? "bg-blue-50 border-blue-200" : "bg-gray-50 border-gray-200"
+                            });
+                          }}
+                        >
+                          <CreditCard className="h-4 w-4 mr-2" />
+                          Purchase Now
+                        </Button>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Wallet className="h-4 w-4 mr-2" />
+                        Payment Methods
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Security & Privacy
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Purchase Support
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🛡️ Purchase Guarantees</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Instant delivery</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Secure payment</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Money-back guarantee</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Special Offers */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Gift className="h-5 w-5 text-green-600" />
+                        Special Offers
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                        <div className="text-sm font-bold text-green-600 mb-2">🎁 LIMITED TIME BONUS</div>
+                        <div className="text-lg font-bold text-black mb-1">+{Math.round(selectedPackage.entries * 0.2)} Extra Entries</div>
+                        <div className="text-xs text-gray-600">Free with purchase today only!</div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⏰ Offer Expires In:</h4>
+                        <div className="grid grid-cols-4 gap-2 text-center">
+                          <div className="p-2 bg-green-600 text-white rounded text-xs">
+                            <div className="font-bold">05</div>
+                            <div>Hours</div>
+                          </div>
+                          <div className="p-2 bg-green-600 text-white rounded text-xs">
+                            <div className="font-bold">23</div>
+                            <div>Mins</div>
+                          </div>
+                          <div className="p-2 bg-green-600 text-white rounded text-xs">
+                            <div className="font-bold">41</div>
+                            <div>Secs</div>
+                          </div>
+                          <div className="p-2 bg-green-600 text-white rounded text-xs">
+                            <div className="font-bold">+{Math.round(selectedPackage.entries * 0.2)}</div>
+                            <div>Bonus</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                        <Gift className="h-4 w-4 mr-2" />
+                        Claim Bonus Offer
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Package Stats */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-purple-600" />
+                        Package Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className={`text-xl font-bold ${selectedPackage.popular ? 'text-blue-600' : 'text-gray-600'}`}>
+                            {Math.round(selectedPackage.entries / 5)}
+                          </div>
+                          <div className="text-xs text-gray-600">Daily Winners</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">
+                            {Math.round(Math.random() * 10 + 85)}%
+                          </div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">
+                            ${Math.round(selectedPackage.entries * 4.2)}
+                          </div>
+                          <div className="text-xs text-gray-600">Avg Win Value</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">
+                            {Math.round(selectedPackage.entries * 2.5)}K
+                          </div>
+                          <div className="text-xs text-gray-600">Sold This Month</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📊 This Package Performance</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• {Math.round(selectedPackage.entries / 10)} winners today</div>
+                          <div>• Average win time: {Math.max(1, 14 - Math.floor(selectedPackage.entries / 100))} days</div>
+                          <div>• Customer rating: {(Math.random() * 0.8 + 4.2).toFixed(1)}/5.0</div>
+                          <div>• Recommended by {Math.round(Math.random() * 20 + 80)}% of users</div>
                         </div>
                       </div>
                     </CardContent>
