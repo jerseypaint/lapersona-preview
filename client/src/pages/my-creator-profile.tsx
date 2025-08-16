@@ -50,6 +50,7 @@ export default function MyCreatorProfile() {
   const [showLiveStudio, setShowLiveStudio] = useState(false);
   const [showGiftStore, setShowGiftStore] = useState(false);
   const [showCreateCampaign, setShowCreateCampaign] = useState(false);
+  const [showDonateDialog, setShowDonateDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -799,7 +800,7 @@ export default function MyCreatorProfile() {
                     <Heart className="h-4 w-4 mr-2" />
                     Start Campaign
                   </Button>
-                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={() => setShowDonateDialog(true)} className="bg-green-600 text-white hover:bg-green-700">
                     <DollarSign className="h-4 w-4 mr-2" />
                     Donate
                   </Button>
@@ -1870,6 +1871,165 @@ export default function MyCreatorProfile() {
             >
               <Heart className="h-4 w-4 mr-2" />
               Launch Campaign
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Donate Dialog */}
+      <Dialog open={showDonateDialog} onOpenChange={setShowDonateDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-500" />
+              Make a Donation
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Active Campaigns Selection */}
+            <div>
+              <Label className="font-medium">Select Campaign</Label>
+              <div className="grid grid-cols-1 gap-3 mt-2">
+                {[1, 2, 3].map((campaign) => (
+                  <Card key={campaign} className="border-2 border-gray-200 p-4 cursor-pointer hover:border-green-500 transition-colors">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h4 className="font-semibold">Education for All #{campaign}</h4>
+                        <p className="text-sm text-gray-600">Goal: $10,000 • Progress: {Math.floor(Math.random() * 40) + 60}%</p>
+                      </div>
+                      <Badge className="bg-green-100 text-green-800">Active</Badge>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Donation Amount */}
+            <div>
+              <Label className="font-medium">Donation Amount</Label>
+              <div className="grid grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50">$25</Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50">$50</Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50">$100</Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50">$250</Button>
+              </div>
+              <div className="mt-3">
+                <Input
+                  type="number"
+                  placeholder="Custom amount"
+                  className="border-2 border-black focus:border-green-600"
+                />
+              </div>
+            </div>
+
+            {/* Donation Message */}
+            <div>
+              <Label className="font-medium">Message (Optional)</Label>
+              <Input
+                placeholder="Leave an encouraging message for the campaign..."
+                className="border-2 border-black focus:border-green-600"
+              />
+            </div>
+
+            {/* Donor Information */}
+            <div className="space-y-4">
+              <Label className="font-medium">Donor Information</Label>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Input
+                    placeholder="Full Name"
+                    className="border-2 border-black focus:border-green-600"
+                  />
+                </div>
+                <div>
+                  <Input
+                    type="email"
+                    placeholder="Email Address"
+                    className="border-2 border-black focus:border-green-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Payment Method */}
+            <div>
+              <Label className="font-medium">Payment Method</Label>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50 p-4">
+                  <CreditCard className="h-5 w-5 mr-2" />
+                  Credit Card
+                </Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50 p-4">
+                  <Wallet className="h-5 w-5 mr-2" />
+                  PayPal
+                </Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-green-50 p-4">
+                  <Banknote className="h-5 w-5 mr-2" />
+                  Bank Transfer
+                </Button>
+              </div>
+            </div>
+
+            {/* Donation Options */}
+            <div className="bg-green-50 p-4 rounded-lg border-2 border-green-200">
+              <h4 className="font-semibold mb-3">Donation Options</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Make donation anonymous</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Yes</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Cover processing fees (3%)</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Yes</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Receive campaign updates</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Yes</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Reward Tier Info */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-2 flex items-center gap-2">
+                <Gift className="h-4 w-4 text-purple-500" />
+                Your Reward
+              </h4>
+              <p className="text-sm text-gray-600">
+                For donations of $25+: Thank you message + social media shoutout
+              </p>
+              <p className="text-sm text-gray-600">
+                For donations of $100+: Personalized video message + exclusive content
+              </p>
+              <p className="text-sm text-gray-600">
+                For donations of $500+: 1-on-1 virtual meet & greet + signed merchandise
+              </p>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowDonateDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Donation Successful",
+                  description: "Thank you for your generous donation! You'll receive a confirmation email shortly.",
+                  duration: 3000,
+                });
+                setShowDonateDialog(false);
+              }}
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              <Heart className="h-4 w-4 mr-2" />
+              Complete Donation
             </Button>
           </div>
         </DialogContent>
