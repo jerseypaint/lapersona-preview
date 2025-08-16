@@ -108,14 +108,17 @@ export default function RevenueOptimization() {
   const [showAIOptimizationDetails, setShowAIOptimizationDetails] = useState(false);
   const [showTakeActionDetails, setShowTakeActionDetails] = useState(false);
   const [showStrategyResultsDetails, setShowStrategyResultsDetails] = useState(false);
+  const [showStrategyConfigDetails, setShowStrategyConfigDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
+  const [selectedConfigStrategy, setSelectedConfigStrategy] = useState<any>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const [aiCurrentStep, setAiCurrentStep] = useState(1);
   const [actionCurrentStep, setActionCurrentStep] = useState(1);
   const [strategyCurrentStep, setStrategyCurrentStep] = useState(1);
+  const [configCurrentStep, setConfigCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -448,6 +451,12 @@ export default function RevenueOptimization() {
     setSelectedStrategy(strategy);
     setShowStrategyResultsDetails(true);
     setStrategyCurrentStep(1);
+  };
+
+  const handleConfigureStrategy = (strategy: any) => {
+    setSelectedConfigStrategy(strategy);
+    setShowStrategyConfigDetails(true);
+    setConfigCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1187,7 +1196,12 @@ export default function RevenueOptimization() {
                               </>
                             )}
                           </Button>
-                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-gray-300 text-black"
+                            onClick={() => handleConfigureStrategy(strategy)}
+                          >
                             <Settings className="h-4 w-4" />
                           </Button>
                         </div>
@@ -5061,6 +5075,498 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedStrategy.name} has achieved outstanding results with 92.5% success rate and strong market positioning!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Strategy Configuration Details Modal */}
+      {showStrategyConfigDetails && selectedConfigStrategy && (
+        <Dialog open={showStrategyConfigDetails} onOpenChange={setShowStrategyConfigDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Settings className="h-6 w-6 text-gray-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-gray-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Strategy Configuration Center</span>
+                <Badge className="bg-gray-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  CONFIGURATION
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                ⚙️ Advanced strategy configuration with comprehensive settings, optimization parameters, and performance tuning
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-6 border border-gray-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-gray-800">⚙️ Configuration Process: Step {configCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "⚙️ Strategy Configuration",
+                        description: "Advanced strategy configuration with optimization parameters and performance tuning activated",
+                        className: "bg-gray-50 border-gray-200"
+                      });
+                      setConfigCurrentStep(configCurrentStep === 4 ? 1 : configCurrentStep + 1);
+                    }}
+                    className="bg-gray-600 text-white hover:bg-gray-700"
+                  >
+                    {configCurrentStep === 4 ? "🔄 Restart Configuration" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "⚙️ Basic Settings", desc: "Core configuration parameters", color: configCurrentStep >= 1 ? "text-gray-700 bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🎯 Advanced Options", desc: "Optimization and targeting", color: configCurrentStep >= 2 ? "text-gray-700 bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "📊 Performance Tuning", desc: "Metrics and thresholds", color: configCurrentStep >= 3 ? "text-gray-700 bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "✅ Validation & Deploy", desc: "Configuration validation", color: configCurrentStep >= 4 ? "text-gray-700 bg-gray-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-gray-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Configuration Settings & Options */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Strategy Configuration Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-gray-600" />
+                        Configuration: {selectedConfigStrategy.name}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ⚙️ Comprehensive strategy configuration with advanced settings and optimization parameters
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-gray-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-gray-600 mb-2">Strategy Configuration Panel</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-gray-300">
+                              {selectedConfigStrategy.name.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">${selectedConfigStrategy.revenue.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">Current Revenue</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">+{selectedConfigStrategy.growth}%</div>
+                                <div className="text-xs text-gray-600">Growth Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedConfigStrategy.category}</div>
+                                <div className="text-xs text-gray-600">Category</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">{selectedConfigStrategy.status.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Status</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-gray-600">{selectedConfigStrategy.implementation.difficulty}</div>
+                            <div className="text-xs text-gray-600">Difficulty Level</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">{selectedConfigStrategy.implementation.timeframe}</div>
+                            <div className="text-xs text-gray-600">Timeframe</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">Active</div>
+                            <div className="text-xs text-gray-600">Config Status</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">⚙️ Configuration Settings</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">{selectedConfigStrategy.description}</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Target Settings</span>
+                                  <div className="text-xs text-gray-600">Revenue goals and performance targets</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">${selectedConfigStrategy.revenue.toLocaleString()}</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <BarChart3 className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Performance Metrics</span>
+                                  <div className="text-xs text-gray-600">KPI tracking and measurement</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">+{selectedConfigStrategy.growth}% growth</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Clock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Execution Parameters</span>
+                                  <div className="text-xs text-gray-600">Timing and deployment settings</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">{selectedConfigStrategy.implementation.timeframe}</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Users className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Resource Allocation</span>
+                                  <div className="text-xs text-gray-600">Team and budget configuration</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">{selectedConfigStrategy.implementation.resources}</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">Configuration Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Advanced configuration system enables precise strategy customization for optimal performance</div>
+                            <div>• Resource optimization algorithms ensure efficient allocation across {selectedConfigStrategy.category.toLowerCase()} initiatives</div>
+                            <div>• Performance monitoring integrates with existing analytics for comprehensive tracking</div>
+                            <div>• Implementation difficulty rated as {selectedConfigStrategy.implementation.difficulty.toLowerCase()} with {selectedConfigStrategy.implementation.timeframe} deployment timeline</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Advanced Configuration Options */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Sliders className="h-5 w-5 text-purple-600" />
+                        Advanced Configuration Options
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🎛️ Fine-tune strategy parameters with advanced optimization settings and performance controls
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎛️ Optimization Settings</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <TrendingUp className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Auto-Optimization</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">Enabled</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Activity className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Performance Tracking</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">Real-time</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Target className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Target Adjustment</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">Dynamic</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Alert System</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">Active</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Performance Controls</h4>
+                            <div className="space-y-2">
+                              {Object.entries(selectedConfigStrategy.metrics).map(([key, value], index) => (
+                                <div key={index} className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                  <span className="text-sm text-gray-800 capitalize">{key.replace(/([A-Z])/g, ' $1')}</span>
+                                  <span className="font-bold text-gray-600">{value}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">⚙️ Implementation Configuration</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 1: Initialization</span>
+                                  <div className="text-xs text-gray-600">Strategy setup and baseline establishment</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">Week 1</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 2: Optimization</span>
+                                  <div className="text-xs text-gray-600">Performance tuning and parameter adjustment</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">Week 2-3</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 3: Full Deployment</span>
+                                  <div className="text-xs text-gray-600">Complete rollout and monitoring activation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">Week 4+</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Settings className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Configuration Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Configuration system supports real-time parameter adjustment with immediate performance feedback</div>
+                            <div>• Advanced A/B testing framework enables simultaneous configuration comparison and optimization</div>
+                            <div>• Machine learning algorithms automatically adjust settings based on performance patterns</div>
+                            <div>• Integration with existing analytics provides comprehensive configuration impact assessment</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Configuration Controls & Status */}
+                <div className="space-y-6">
+                  {/* Configuration Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-gray-600" />
+                        Configuration Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-gray-50 to-slate-50 rounded-lg border border-gray-200">
+                        <div className="text-sm font-bold text-gray-600 mb-2">⚙️ Strategy Configuration Panel</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Advanced configuration system for {selectedConfigStrategy.name} with comprehensive parameter control
+                        </div>
+                        <Button 
+                          className="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "⚙️ Configuration Saved",
+                              description: `Settings updated for ${selectedConfigStrategy.name}`,
+                              className: "bg-gray-50 border-gray-200"
+                            });
+                          }}
+                        >
+                          <Settings className="h-4 w-4 mr-2" />
+                          Save Configuration
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-gray-500 text-gray-600 hover:bg-gray-50">
+                          <Sliders className="h-4 w-4 mr-2" />
+                          Advanced Settings
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Performance Metrics
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Optimization Options
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Target className="h-4 w-4 mr-2" />
+                          Target Configuration
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚙️ Configuration Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Real-time monitoring</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Advanced controls</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Configuration Status */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Current Configuration
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">${selectedConfigStrategy.revenue.toLocaleString()}</div>
+                          <div className="text-xs text-gray-600">Current Revenue</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">+{selectedConfigStrategy.growth}%</div>
+                          <div className="text-xs text-gray-600">Growth Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">{selectedConfigStrategy.category}</div>
+                          <div className="text-xs text-gray-600">Category</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">{selectedConfigStrategy.implementation.difficulty}</div>
+                          <div className="text-xs text-gray-600">Difficulty</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📊 Configuration Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Strategy: {selectedConfigStrategy.name} ({selectedConfigStrategy.status})</div>
+                          <div>• Implementation: {selectedConfigStrategy.implementation.timeframe} timeline</div>
+                          <div>• Resources: {selectedConfigStrategy.implementation.resources}</div>
+                          <div>• Performance: {selectedConfigStrategy.growth}% growth target</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={85} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Configuration completeness: 85%</div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Full Configuration
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Configuration Summary */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        Configuration Summary
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-gray-600">Active</div>
+                          <div className="text-xs text-gray-600">Config Status</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">85%</div>
+                          <div className="text-xs text-gray-600">Completeness</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">12</div>
+                          <div className="text-xs text-gray-600">Parameters Set</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">Optimized</div>
+                          <div className="text-xs text-gray-600">Performance</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚙️ Current Settings</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Auto-optimization: Enabled</div>
+                          <div>• Performance tracking: Real-time</div>
+                          <div>• Target adjustment: Dynamic</div>
+                          <div>• Alert system: Active monitoring</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Settings className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Configuration Ready</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          {selectedConfigStrategy.name} is optimally configured with advanced settings and performance monitoring activated!
                         </div>
                       </div>
                     </CardContent>
