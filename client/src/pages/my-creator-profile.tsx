@@ -1919,7 +1919,7 @@ export default function MyCreatorProfile() {
                   <Plus className="h-4 w-4 mr-2" />
                   Create Content
                 </Button>
-                <Button onClick={() => setShowEditProfile(true)} variant="outline" className="w-full justify-start border-black">
+                <Button onClick={handleEditProfile} variant="outline" className="w-full justify-start border-black">
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Profile
                 </Button>
