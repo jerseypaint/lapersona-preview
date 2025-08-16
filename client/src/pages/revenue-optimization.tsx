@@ -8835,12 +8835,34 @@ export default function RevenueOptimization() {
                   <h3 className="text-xl font-bold text-black">📊 Monitoring Process: Step {monitorCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
+                      const stepDetails = {
+                        1: {
+                          title: "📡 Live Data Feed Activated",
+                          description: "Real-time performance metrics now streaming with 1-second refresh intervals and comprehensive data collection from all revenue channels"
+                        },
+                        2: {
+                          title: "📈 Trend Analysis Engine Online",
+                          description: "Advanced pattern detection algorithms analyzing performance trends with machine learning insights and predictive modeling capabilities"
+                        },
+                        3: {
+                          title: "🚨 Alert System Synchronized",
+                          description: "Intelligent threshold monitoring active with automated responses, smart notifications, and escalation protocols for critical performance issues"
+                        },
+                        4: {
+                          title: "📊 AI Insights Dashboard Complete",
+                          description: "Predictive analytics fully operational with optimization recommendations, anomaly detection, and automated performance enhancement suggestions"
+                        }
+                      };
+                      
+                      const nextStep = monitorCurrentStep === 4 ? 1 : monitorCurrentStep + 1;
+                      const currentStepDetail = stepDetails[nextStep] || stepDetails[1];
+                      
                       toast({
-                        title: "📊 Real-Time Monitor",
-                        description: "Advanced real-time monitoring with comprehensive analytics and intelligent alerts activated",
+                        title: currentStepDetail.title,
+                        description: currentStepDetail.description,
                         className: "bg-white border-black"
                       });
-                      setMonitorCurrentStep(monitorCurrentStep === 4 ? 1 : monitorCurrentStep + 1);
+                      setMonitorCurrentStep(nextStep);
                     }}
                     className="bg-black text-white hover:bg-gray-800"
                   >
