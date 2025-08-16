@@ -25,7 +25,7 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
-  Layers, MapPin, X, Save
+  Layers, MapPin, X, Save, Diamond
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -92,6 +92,15 @@ export default function MyCreatorProfile() {
 
   // Enhanced Add to Cart function with multi-phase workflow
   const handleAddToCart = async (item: any) => {
+    if (!item || !item.name) {
+      toast({
+        title: "Error",
+        description: "Product information unavailable. Please try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     // Phase 1: Initializing Shopping Intelligence
     toast({
       title: "Initializing Shopping Intelligence",
