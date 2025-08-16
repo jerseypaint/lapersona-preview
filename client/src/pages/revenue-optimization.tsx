@@ -111,6 +111,7 @@ export default function RevenueOptimization() {
   const [showStrategyConfigDetails, setShowStrategyConfigDetails] = useState(false);
   const [showAutomationConfigDetails, setShowAutomationConfigDetails] = useState(false);
   const [showAutomationControlDetails, setShowAutomationControlDetails] = useState(false);
+  const [showResetDefaultsDetails, setShowResetDefaultsDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
@@ -125,6 +126,7 @@ export default function RevenueOptimization() {
   const [configCurrentStep, setConfigCurrentStep] = useState(1);
   const [automationCurrentStep, setAutomationCurrentStep] = useState(1);
   const [controlCurrentStep, setControlCurrentStep] = useState(1);
+  const [resetCurrentStep, setResetCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -475,6 +477,11 @@ export default function RevenueOptimization() {
     setSelectedControlRule(rule);
     setShowAutomationControlDetails(true);
     setControlCurrentStep(1);
+  };
+
+  const handleResetDefaults = () => {
+    setShowResetDefaultsDetails(true);
+    setResetCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -2567,7 +2574,11 @@ export default function RevenueOptimization() {
                 {/* Action Buttons */}
                 <div className="flex items-center justify-between pt-6 border-t border-gray-200">
                   <div className="flex gap-3">
-                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                    <Button 
+                      variant="outline" 
+                      className="border-gray-300 text-black hover:bg-gray-50"
+                      onClick={handleResetDefaults}
+                    >
                       <RefreshCw className="h-4 w-4 mr-2" />
                       Reset to Defaults
                     </Button>
@@ -6714,6 +6725,510 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedControlRule.name} is ready for {selectedControlRule.status === 'active' ? 'pause' : 'resume'} control with instant state management and performance tracking!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Reset to Defaults Details Modal */}
+      {showResetDefaultsDetails && (
+        <Dialog open={showResetDefaultsDetails} onOpenChange={setShowResetDefaultsDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <RefreshCw className="h-6 w-6 text-slate-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-slate-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Settings Reset Center</span>
+                <Badge className="bg-slate-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  RESET SYSTEM
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🔄 Advanced settings reset with intelligent backup management, selective restoration, and comprehensive recovery options
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-lg p-6 border border-slate-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-slate-800">🔄 Reset Process: Step {resetCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🔄 Settings Reset System",
+                        description: "Advanced settings reset with intelligent backup and selective restoration activated",
+                        className: "bg-slate-50 border-slate-200"
+                      });
+                      setResetCurrentStep(resetCurrentStep === 4 ? 1 : resetCurrentStep + 1);
+                    }}
+                    className="bg-slate-600 text-white hover:bg-slate-700"
+                  >
+                    {resetCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "💾 Backup Creation", desc: "Current settings backup", color: resetCurrentStep >= 1 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📋 Selection Review", desc: "Reset scope selection", color: resetCurrentStep >= 2 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🔄 Reset Execution", desc: "Default settings restoration", color: resetCurrentStep >= 3 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "✅ Verification", desc: "Reset completion validation", color: resetCurrentStep >= 4 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-slate-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Reset Configuration & Options */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Reset Settings Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <RefreshCw className="h-5 w-5 text-slate-600" />
+                        Settings Reset Configuration
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🔄 Comprehensive settings reset with intelligent backup management and selective restoration options
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-slate-50 to-gray-50 p-4 rounded-lg border border-slate-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-slate-600 mb-2">Settings Reset System</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-slate-300">
+                              RESTORE DEFAULT CONFIGURATION
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">347</div>
+                                <div className="text-xs text-gray-600">Current Settings</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-green-600">182</div>
+                                <div className="text-xs text-gray-600">Default Values</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">165</div>
+                                <div className="text-xs text-gray-600">Custom Changes</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">98%</div>
+                                <div className="text-xs text-gray-600">Reset Safety</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-slate-600">Safe</div>
+                            <div className="text-xs text-gray-600">Reset Type</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">Backed Up</div>
+                            <div className="text-xs text-gray-600">Current State</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">Selective</div>
+                            <div className="text-xs text-gray-600">Reset Mode</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🔄 Reset Categories</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">
+                              Select which settings categories to reset to their default values. Current configurations will be backed up automatically before reset execution.
+                            </p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Settings className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Automation Preferences</span>
+                                  <div className="text-xs text-gray-600">Reset automation and AI optimization settings</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">47 Settings</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <DollarSign className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Commission & Affiliate</span>
+                                  <div className="text-xs text-gray-600">Reset commission rates and affiliate configurations</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">23 Settings</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Bell className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Notification Settings</span>
+                                  <div className="text-xs text-gray-600">Reset alert thresholds and notification preferences</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">31 Settings</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Shield className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Security & Privacy</span>
+                                  <div className="text-xs text-gray-600">Reset security controls and privacy settings</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">64 Settings</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-slate-50 to-gray-50 p-4 rounded-lg border border-slate-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-slate-600" />
+                            <span className="text-slate-800 font-medium">Reset Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Smart reset system automatically backs up current settings with timestamp and version control</div>
+                            <div>• Selective restoration allows granular control over which settings categories to reset</div>
+                            <div>• Recovery options include full restoration, partial rollback, and custom configuration merging</div>
+                            <div>• Safety validation ensures critical system settings remain functional during reset operations</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Backup and Recovery Options */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Database className="h-5 w-5 text-purple-600" />
+                        Backup & Recovery Management
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        💾 Intelligent backup creation with version control, recovery points, and restoration capabilities
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">💾 Backup Options</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Database className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Full Backup</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">Complete</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Clock className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Version Control</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">Enabled</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Shield className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Encryption</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">AES-256</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Validation</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">Verified</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔄 Recovery Points</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Current backup</span>
+                                <span className="font-bold text-gray-600">Just now</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Previous backup</span>
+                                <span className="font-bold text-gray-600">2 hours ago</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Daily backup</span>
+                                <span className="font-bold text-gray-600">Yesterday</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Weekly backup</span>
+                                <span className="font-bold text-gray-600">7 days ago</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🔧 Reset Timeline</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 1: Backup Creation</span>
+                                  <div className="text-xs text-gray-600">Comprehensive settings backup with validation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">5 seconds</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 2: Reset Execution</span>
+                                  <div className="text-xs text-gray-600">Selective default settings restoration</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">15 seconds</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 3: Verification</span>
+                                  <div className="text-xs text-gray-600">Reset validation and system health check</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">10 seconds</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Database className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Backup Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Intelligent backup system creates comprehensive recovery points with settings validation and integrity checking</div>
+                            <div>• Advanced version control maintains multiple restore points with automated cleanup and space optimization</div>
+                            <div>• Smart recovery options include selective restoration, partial rollback, and custom configuration merging</div>
+                            <div>• Real-time verification ensures successful reset operations with automatic rollback on failure detection</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Reset Actions & Status */}
+                <div className="space-y-6">
+                  {/* Reset Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <RefreshCw className="h-5 w-5 text-slate-600" />
+                        Reset Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-slate-50 to-gray-50 rounded-lg border border-slate-200">
+                        <div className="text-sm font-bold text-slate-600 mb-2">🔄 Settings Reset Control</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Reset selected settings to factory defaults with intelligent backup and recovery management
+                        </div>
+                        <Button 
+                          className="w-full bg-slate-600 hover:bg-slate-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "🔄 Settings Reset",
+                              description: "Settings have been successfully reset to defaults with backup created",
+                              className: "bg-slate-50 border-slate-200"
+                            });
+                          }}
+                        >
+                          <RefreshCw className="h-4 w-4 mr-2" />
+                          Execute Reset
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-slate-500 text-slate-600 hover:bg-slate-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Reset Options
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Database className="h-4 w-4 mr-2" />
+                          Backup Management
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <CheckCircle className="h-4 w-4 mr-2" />
+                          Selective Reset
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Clock className="h-4 w-4 mr-2" />
+                          Recovery Points
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🔄 Reset Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Safe reset</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto backup</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Recovery options</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Current Settings */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Current Configuration
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-slate-600">347</div>
+                          <div className="text-xs text-gray-600">Total Settings</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">165</div>
+                          <div className="text-xs text-gray-600">Custom Values</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">182</div>
+                          <div className="text-xs text-gray-600">Default Values</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">98%</div>
+                          <div className="text-xs text-gray-600">Safety Score</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🔧 Reset Scope</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Automation: 47 settings to reset</div>
+                          <div>• Commission: 23 settings to reset</div>
+                          <div>• Notifications: 31 settings to reset</div>
+                          <div>• Security: 64 settings to reset</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={75} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Reset preparation: 75%</div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Eye className="h-4 w-4 mr-2" />
+                        Preview Reset
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Reset Safety */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Shield className="h-5 w-5 text-green-600" />
+                        Reset Safety
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-green-600">Safe</div>
+                          <div className="text-xs text-gray-600">Reset Type</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">98%</div>
+                          <div className="text-xs text-gray-600">Safety Score</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">Backed Up</div>
+                          <div className="text-xs text-gray-600">Current State</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">30s</div>
+                          <div className="text-xs text-gray-600">Reset Time</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🛡️ Safety Features</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Automatic backup creation before reset</div>
+                          <div>• Selective reset with granular control</div>
+                          <div>• Instant rollback capabilities available</div>
+                          <div>• System integrity validation enabled</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Shield className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Reset Protected</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Settings reset is fully protected with automatic backup creation and instant recovery options!
                         </div>
                       </div>
                     </CardContent>
