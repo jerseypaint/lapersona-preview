@@ -338,23 +338,20 @@ export default function MyCreatorProfile() {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      {/* Enhanced Cover Image with Animated Elements */}
-      <div className="relative h-96 bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
-        {/* Animated background pattern */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-pulse"></div>
+      {/* Clean White Cover Section */}
+      <div className="relative h-96 bg-white border-b-4 border-black overflow-hidden">
+        {/* Simple pattern overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/5 to-transparent"></div>
         </div>
-        
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
         
         {/* Creator achievement badges */}
         <div className="absolute top-6 left-6 flex gap-2">
-          <Badge className="bg-white/10 backdrop-blur-md text-white border border-white/20">
+          <Badge className="bg-black text-white border-2 border-black">
             <Crown className="h-3 w-3 mr-1" />
             Verified Creator
           </Badge>
-          <Badge className="bg-white/10 backdrop-blur-md text-white border border-white/20">
+          <Badge className="bg-black text-white border-2 border-black">
             <Star className="h-3 w-3 mr-1" />
             Top 1% Earner
           </Badge>
@@ -362,11 +359,11 @@ export default function MyCreatorProfile() {
         
         {/* Action buttons */}
         <div className="absolute bottom-6 right-6 flex gap-2">
-          <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
+          <Button className="bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
             <Camera className="h-4 w-4 mr-2" />
             Change Cover
           </Button>
-          <Button className="bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all">
+          <Button className="bg-white text-black border-2 border-black hover:bg-black hover:text-white transition-all">
             <Share className="h-4 w-4 mr-2" />
             Share Profile
           </Button>
@@ -374,8 +371,8 @@ export default function MyCreatorProfile() {
         
         {/* Live activity indicator */}
         <div className="absolute top-6 right-6">
-          <div className="flex items-center gap-2 bg-white/10 backdrop-blur-md rounded-full px-3 py-1 border border-white/20">
-            <div className="h-2 w-2 bg-green-400 rounded-full animate-pulse"></div>
+          <div className="flex items-center gap-2 bg-black text-white rounded-full px-3 py-1 border-2 border-black">
+            <div className="h-2 w-2 bg-white rounded-full animate-pulse"></div>
             <span className="text-white text-xs">Live</span>
           </div>
         </div>
@@ -388,18 +385,18 @@ export default function MyCreatorProfile() {
             {/* Enhanced Profile Image Section */}
             <div className="relative group flex-shrink-0">
               <div className="relative">
-                <Avatar className="relative h-40 w-40 border-6 border-white shadow-2xl ring-4 ring-gray-100 group-hover:ring-purple-200 transition-all duration-300">
+                <Avatar className="relative h-40 w-40 border-6 border-black shadow-2xl ring-4 ring-gray-200 group-hover:ring-gray-300 transition-all duration-300">
                   <AvatarImage src={profile.profileImage} className="object-cover" />
-                  <AvatarFallback className="bg-gradient-to-br from-purple-600 to-pink-600 text-white text-2xl font-bold">AS</AvatarFallback>
+                  <AvatarFallback className="bg-black text-white text-2xl font-bold">AS</AvatarFallback>
                 </Avatar>
                 {/* Multiple Status Indicators */}
-                <div className="absolute -bottom-2 -right-2 bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center border-4 border-white shadow-xl">
+                <div className="absolute -bottom-2 -right-2 bg-black text-white rounded-full w-12 h-12 flex items-center justify-center border-4 border-white shadow-xl">
                   <div className="w-4 h-4 bg-white rounded-full animate-pulse"></div>
                 </div>
-                <div className="absolute -top-3 -left-3 bg-purple-600 text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg">
+                <div className="absolute -top-3 -left-3 bg-black text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg">
                   VERIFIED ✓
                 </div>
-                <div className="absolute top-32 -right-6 bg-red-500 text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg flex items-center gap-1 animate-pulse">
+                <div className="absolute top-32 -right-6 bg-black text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg flex items-center gap-1 animate-pulse">
                   <div className="w-2 h-2 bg-white rounded-full"></div>
                   LIVE
                 </div>
@@ -411,7 +408,7 @@ export default function MyCreatorProfile() {
               </Button>
               
               {/* Creator Level Badge */}
-              <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black rounded-full px-4 py-2 text-xs font-bold border-2 border-white shadow-lg">
+              <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-black text-white rounded-full px-4 py-2 text-xs font-bold border-2 border-white shadow-lg">
                 LEVEL 47 ⭐
               </div>
             </div>
@@ -421,9 +418,9 @@ export default function MyCreatorProfile() {
               {/* Name and Verification */}
               <div className="space-y-2">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <h1 className="text-4xl font-black tracking-tight bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Alexandria Style</h1>
-                  <Verified className="h-8 w-8 text-purple-600 flex-shrink-0" />
-                  <Badge className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 text-sm font-bold rounded-full">
+                  <h1 className="text-4xl font-black tracking-tight text-black">Alexandria Style</h1>
+                  <Verified className="h-8 w-8 text-black flex-shrink-0" />
+                  <Badge className="bg-black text-white px-4 py-2 text-sm font-bold rounded-full border-2 border-black">
                     Elite Creator
                   </Badge>
                 </div>
@@ -452,49 +449,49 @@ export default function MyCreatorProfile() {
               
               {/* Enhanced Stats Grid */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="text-center group cursor-pointer bg-gradient-to-br from-blue-50 to-indigo-100 p-4 rounded-xl border-2 border-transparent hover:border-blue-300 transition-all duration-300">
+                <div className="text-center group cursor-pointer bg-white p-4 rounded-xl border-2 border-black hover:border-gray-600 transition-all duration-300">
                   <div className="flex items-center justify-center mb-2">
-                    <Users className="h-6 w-6 text-blue-500 mr-2" />
-                    <div className="text-3xl font-black text-blue-600">1.2M</div>
+                    <Users className="h-6 w-6 text-black mr-2" />
+                    <div className="text-3xl font-black text-black">1.2M</div>
                   </div>
                   <div className="text-sm font-semibold text-gray-700">Followers</div>
-                  <div className="text-xs text-green-600 font-medium flex items-center justify-center gap-1">
+                  <div className="text-xs text-black font-medium flex items-center justify-center gap-1">
                     <TrendingUp className="h-3 w-3" />
                     +12.3K this week
                   </div>
                 </div>
                 
-                <div className="text-center group cursor-pointer bg-gradient-to-br from-purple-50 to-pink-100 p-4 rounded-xl border-2 border-transparent hover:border-purple-300 transition-all duration-300">
+                <div className="text-center group cursor-pointer bg-white p-4 rounded-xl border-2 border-black hover:border-gray-600 transition-all duration-300">
                   <div className="flex items-center justify-center mb-2">
-                    <Heart className="h-6 w-6 text-purple-500 mr-2" />
-                    <div className="text-3xl font-black text-purple-600">456</div>
+                    <Heart className="h-6 w-6 text-black mr-2" />
+                    <div className="text-3xl font-black text-black">456</div>
                   </div>
                   <div className="text-sm font-semibold text-gray-700">Following</div>
-                  <div className="text-xs text-blue-600 font-medium flex items-center justify-center gap-1">
+                  <div className="text-xs text-black font-medium flex items-center justify-center gap-1">
                     <Plus className="h-3 w-3" />
                     +23 this week
                   </div>
                 </div>
                 
-                <div className="text-center group cursor-pointer bg-gradient-to-br from-pink-50 to-rose-100 p-4 rounded-xl border-2 border-transparent hover:border-pink-300 transition-all duration-300">
+                <div className="text-center group cursor-pointer bg-white p-4 rounded-xl border-2 border-black hover:border-gray-600 transition-all duration-300">
                   <div className="flex items-center justify-center mb-2">
-                    <Camera className="h-6 w-6 text-pink-500 mr-2" />
-                    <div className="text-3xl font-black text-pink-600">890</div>
+                    <Camera className="h-6 w-6 text-black mr-2" />
+                    <div className="text-3xl font-black text-black">890</div>
                   </div>
                   <div className="text-sm font-semibold text-gray-700">Posts</div>
-                  <div className="text-xs text-purple-600 font-medium flex items-center justify-center gap-1">
+                  <div className="text-xs text-black font-medium flex items-center justify-center gap-1">
                     <Sparkles className="h-3 w-3" />
                     +8 this week
                   </div>
                 </div>
                 
-                <div className="text-center group cursor-pointer bg-gradient-to-br from-green-50 to-emerald-100 p-4 rounded-xl border-2 border-transparent hover:border-green-300 transition-all duration-300">
+                <div className="text-center group cursor-pointer bg-white p-4 rounded-xl border-2 border-black hover:border-gray-600 transition-all duration-300">
                   <div className="flex items-center justify-center mb-2">
-                    <DollarSign className="h-6 w-6 text-green-500 mr-2" />
-                    <div className="text-3xl font-black text-green-600">$24.8K</div>
+                    <DollarSign className="h-6 w-6 text-black mr-2" />
+                    <div className="text-3xl font-black text-black">$24.8K</div>
                   </div>
                   <div className="text-sm font-semibold text-gray-700">Monthly Revenue</div>
-                  <div className="text-xs text-green-600 font-medium flex items-center justify-center gap-1">
+                  <div className="text-xs text-black font-medium flex items-center justify-center gap-1">
                     <TrendingUp className="h-3 w-3" />
                     +18.2% growth
                   </div>
@@ -504,34 +501,34 @@ export default function MyCreatorProfile() {
               {/* Enhanced Action Buttons */}
               <div className="space-y-4 mt-8">
                 <div className="flex flex-wrap gap-3">
-                  <Button onClick={() => setShowEditProfileDialog(true)} className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowEditProfileDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Edit className="h-5 w-5 mr-2" />
                     Edit Profile & Settings
                   </Button>
-                  <Button onClick={() => setShowAnalyticsDialog(true)} className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowAnalyticsDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <BarChart3 className="h-5 w-5 mr-2" />
                     Analytics Hub
                   </Button>
-                  <Button onClick={handleContentStudio} className="bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:from-green-700 hover:to-emerald-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={handleContentStudio} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Video className="h-5 w-5 mr-2" />
                     Content Studio
                   </Button>
                 </div>
                 
                 <div className="flex flex-wrap gap-3">
-                  <Button onClick={handleTokenManager} variant="outline" className="border-2 border-yellow-400 text-yellow-600 hover:bg-yellow-50 shadow-md font-semibold px-4 py-2">
+                  <Button onClick={handleTokenManager} variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                     <Coins className="h-4 w-4 mr-2" />
                     Token Manager
                   </Button>
-                  <Button onClick={handleRevenueDashboard} variant="outline" className="border-2 border-green-400 text-green-600 hover:bg-green-50 shadow-md font-semibold px-4 py-2">
+                  <Button onClick={handleRevenueDashboard} variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                     <DollarSign className="h-4 w-4 mr-2" />
                     Revenue Dashboard
                   </Button>
-                  <Button onClick={handleNFTStudio} variant="outline" className="border-2 border-purple-400 text-purple-600 hover:bg-purple-50 shadow-md font-semibold px-4 py-2">
+                  <Button onClick={handleNFTStudio} variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                     <Diamond className="h-4 w-4 mr-2" />
                     NFT Studio
                   </Button>
-                  <Button variant="outline" className="border-2 border-pink-400 text-pink-600 hover:bg-pink-50 shadow-md font-semibold px-4 py-2">
+                  <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                     <Share className="h-4 w-4 mr-2" />
                     Share Profile
                   </Button>
@@ -544,15 +541,15 @@ export default function MyCreatorProfile() {
 
       {/* Enhanced Story Highlights Section */}
       <div className="container max-w-7xl mx-auto px-6 py-8">
-        <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 shadow-xl border-2 border-gray-100">
+        <div className="bg-white rounded-2xl p-8 shadow-xl border-2 border-black">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl font-black text-gray-900">Story Highlights</h2>
+              <h2 className="text-2xl font-black text-black">Story Highlights</h2>
               <p className="text-gray-600 mt-1">Curated collections of your best moments</p>
             </div>
             <Button 
               onClick={handleCreateStoryHighlight}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 shadow-lg font-semibold px-6 py-3"
+              className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black"
             >
               <Plus className="h-5 w-5 mr-2" />
               Create New
@@ -562,12 +559,12 @@ export default function MyCreatorProfile() {
           <div className="flex gap-6 overflow-x-auto pb-4 scrollbar-hide">
             <div className="flex-shrink-0 text-center group cursor-pointer">
               <div className="relative">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 p-1 group-hover:scale-105 transition-transform duration-300 shadow-lg">
+                <div className="w-20 h-20 rounded-full bg-black p-1 group-hover:scale-105 transition-transform duration-300 shadow-lg">
                   <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-                    <Shirt className="h-8 w-8 text-purple-600" />
+                    <Shirt className="h-8 w-8 text-black" />
                   </div>
                 </div>
-                <div className="absolute -top-1 -right-1 bg-green-500 rounded-full w-6 h-6 flex items-center justify-center border-2 border-white">
+                <div className="absolute -top-1 -right-1 bg-black rounded-full w-6 h-6 flex items-center justify-center border-2 border-white">
                   <span className="text-white text-xs font-bold">24</span>
                 </div>
               </div>
@@ -641,60 +638,60 @@ export default function MyCreatorProfile() {
       {/* Enhanced Creator Intelligence Hub */}
       <div className="container max-w-7xl mx-auto px-6 pb-12">
         <div className="mb-8">
-          <h2 className="text-3xl font-black text-gray-900 mb-2">Creator Dashboard</h2>
+          <h2 className="text-3xl font-black text-black mb-2">Creator Dashboard</h2>
           <p className="text-gray-600">Manage your content, shop, NFTs, and community engagement</p>
         </div>
         
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-7 bg-gradient-to-r from-white to-gray-50 border-3 border-black shadow-xl rounded-xl p-2 gap-1">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-pink-600 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+          <TabsList className="grid w-full grid-cols-7 bg-white border-2 border-black shadow-xl rounded-xl p-2 gap-1">
+            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <Camera className="h-5 w-5 mr-2" />
               Content
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-blue-600 data-[state=active]:to-indigo-600 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <ShoppingBag className="h-5 w-5 mr-2" />
               Shop
             </TabsTrigger>
-            <TabsTrigger value="nfts" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-600 data-[state=active]:to-violet-600 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <Diamond className="h-5 w-5 mr-2" />
               NFTs
             </TabsTrigger>
-            <TabsTrigger value="tokens" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-yellow-500 data-[state=active]:to-orange-500 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <Coins className="h-5 w-5 mr-2" />
               Tokens
             </TabsTrigger>
-            <TabsTrigger value="charity" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-red-500 data-[state=active]:to-pink-500 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <Heart className="h-5 w-5 mr-2" />
               Charity
             </TabsTrigger>
-            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-green-500 data-[state=active]:to-emerald-500 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <Video className="h-4 w-4 mr-1" />
               <Gift className="h-4 w-4 mr-1" />
               Live & Gifts
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-gray-700 data-[state=active]:to-gray-900 data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg">
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black border border-gray-300">
               <BarChart3 className="h-5 w-5 mr-2" />
               Analytics
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="posts" className="mt-8">
-            <div className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-8 border-2 border-gray-100 shadow-xl">
+            <div className="bg-white rounded-2xl p-8 border-2 border-black shadow-xl">
               <div className="flex justify-between items-center mb-8">
                 <div>
-                  <h3 className="text-2xl font-black text-gray-900">Content Gallery</h3>
+                  <h3 className="text-2xl font-black text-black">Content Gallery</h3>
                   <p className="text-gray-600 mt-1">Share your latest fashion finds and style inspiration</p>
                 </div>
                 <div className="flex gap-3">
-                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Camera className="h-5 w-5 mr-2" />
                     Upload Photo
                   </Button>
-                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-gradient-to-r from-purple-600 to-violet-600 text-white hover:from-purple-700 hover:to-violet-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Video className="h-5 w-5 mr-2" />
                     Upload Video
                   </Button>
-                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-gradient-to-r from-pink-600 to-rose-600 text-white hover:from-pink-700 hover:to-rose-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Play className="h-5 w-5 mr-2" />
                     Create Reel
                   </Button>
@@ -707,19 +704,19 @@ export default function MyCreatorProfile() {
                   <Grid className="h-5 w-5 mr-2" />
                   All Posts (127)
                 </Button>
-                <Button variant="outline" className="border-2 border-blue-300 text-blue-600 hover:bg-blue-50 shadow-md font-semibold px-4 py-2">
+                <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                   <Camera className="h-4 w-4 mr-2" />
                   Photos (89)
                 </Button>
-                <Button variant="outline" className="border-2 border-purple-300 text-purple-600 hover:bg-purple-50 shadow-md font-semibold px-4 py-2">
+                <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                   <Video className="h-4 w-4 mr-2" />
                   Videos (23)
                 </Button>
-                <Button variant="outline" className="border-2 border-pink-300 text-pink-600 hover:bg-pink-50 shadow-md font-semibold px-4 py-2">
+                <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                   <Play className="h-4 w-4 mr-2" />
                   Reels (15)
                 </Button>
-                <Button variant="outline" className="border-2 border-green-300 text-green-600 hover:bg-green-50 shadow-md font-semibold px-4 py-2">
+                <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                   <Sparkles className="h-4 w-4 mr-2" />
                   Trending
                 </Button>
