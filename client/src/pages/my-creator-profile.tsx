@@ -584,6 +584,7 @@ export default function MyCreatorProfile() {
   const [showViewAllActivityDetails, setShowViewAllActivityDetails] = useState(false);
   const [showMintNFTDetails, setShowMintNFTDetails] = useState(false);
   const [showSetAmountDetails, setShowSetAmountDetails] = useState(false);
+  const [showCompleteSupportDetails, setShowCompleteSupportDetails] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -18212,6 +18213,870 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* Complete Support Intelligence Dashboard Dialog */}
+      <Dialog open={showCompleteSupportDetails} onOpenChange={setShowCompleteSupportDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Heart className="h-6 w-6" />
+              </div>
+              Complete Support Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="contribution" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="contribution" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Heart className="h-4 w-4 mr-2" />
+                Contribution Analysis
+              </TabsTrigger>
+              <TabsTrigger value="impact" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Target className="h-4 w-4 mr-2" />
+                Impact Intelligence
+              </TabsTrigger>
+              <TabsTrigger value="funding" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Funding Analytics
+              </TabsTrigger>
+              <TabsTrigger value="community" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Community AI
+              </TabsTrigger>
+              <TabsTrigger value="success" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Success Analytics
+              </TabsTrigger>
+              <TabsTrigger value="complete" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Crown className="h-4 w-4 mr-2" />
+                Complete Support
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Contribution Analysis Tab */}
+            <TabsContent value="contribution" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Smart Contribution Intelligence Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h4 className="font-semibold text-red-800 mb-3">Optimal Support Analysis</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-700">Contribution Amount</span>
+                            <Badge className="bg-red-100 text-red-700">$75</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-700">Project Progress</span>
+                            <Badge className="bg-green-100 text-green-700">+12%</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-700">Support Tier</span>
+                            <Badge className="bg-purple-100 text-purple-700">Champion</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-700">Processing Success</span>
+                            <Badge className="bg-green-100 text-green-700">99.2%</Badge>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Contribution Distribution</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Project Funding</span>
+                            <span className="font-medium">$65.25 (87%)</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Platform Fee</span>
+                            <span className="font-medium">$7.50 (10%)</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Processing Fee</span>
+                            <span className="font-medium">$2.25 (3%)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      Support Intelligence Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Target className="h-4 w-4 text-green-500" />
+                          <span className="font-medium text-sm text-green-800">Project Acceleration</span>
+                        </div>
+                        <p className="text-sm text-green-800">Your support advances project by 3.4 days</p>
+                        <p className="text-xs text-green-600">12% progress boost toward goal</p>
+                      </div>
+                      
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Crown className="h-4 w-4 text-orange-500" />
+                          <span className="font-medium text-sm text-orange-800">Creator Impact</span>
+                        </div>
+                        <p className="text-sm text-orange-800">Enables 8.2 hours of dedicated work time</p>
+                        <p className="text-xs text-orange-600">Unlocks premium resource access</p>
+                      </div>
+
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Users className="h-4 w-4 text-purple-500" />
+                          <span className="font-medium text-sm text-purple-800">Community Influence</span>
+                        </div>
+                        <p className="text-sm text-purple-800">Inspires 47 additional supporters</p>
+                        <p className="text-xs text-purple-600">Top 8% contributor status</p>
+                      </div>
+
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Shield className="h-4 w-4 text-blue-500" />
+                          <span className="font-medium text-sm text-blue-800">Support Guarantee</span>
+                        </div>
+                        <p className="text-sm text-blue-800">100% secure processing with fraud protection</p>
+                        <p className="text-xs text-blue-600">Full refund policy within 14 days</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Star className="h-5 w-5 text-yellow-500" />
+                    Contribution Intelligence Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-red-50 border border-red-200 rounded-lg">
+                      <p className="text-2xl font-bold text-red-600">$75</p>
+                      <p className="text-sm text-gray-600">Support Amount</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Heart className="h-4 w-4 text-red-500" />
+                        <span className="text-xs text-red-600">Champion</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">+12%</p>
+                      <p className="text-sm text-gray-600">Progress Boost</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">Accelerated</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-2xl font-bold text-blue-600">99.2%</p>
+                      <p className="text-sm text-gray-600">Success Rate</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Shield className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">Secure</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <p className="text-2xl font-bold text-purple-600">8.2hrs</p>
+                      <p className="text-sm text-gray-600">Work Time Enabled</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Clock className="h-4 w-4 text-purple-500" />
+                        <span className="text-xs text-purple-600">Impact</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Impact Intelligence Tab */}
+            <TabsContent value="impact" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-500" />
+                      Real-Time Project Impact Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <p className="text-3xl font-bold text-orange-600">3.4 Days</p>
+                        <p className="text-sm text-gray-600">Project Acceleration</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Target className="h-4 w-4 text-orange-500" />
+                          <span className="text-sm text-orange-600">Fast-tracked</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                          <span className="text-sm">Milestone Progress</span>
+                          <span className="font-bold">+12%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                          <span className="text-sm">Resource Allocation</span>
+                          <span className="font-bold">$65.25</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                          <span className="text-sm">Goal Completion</span>
+                          <span className="font-bold text-green-600">73%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                          <span className="text-sm">Quality Enhancement</span>
+                          <Badge className="bg-purple-100 text-purple-700">Premium</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-yellow-500" />
+                      Community Impact Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Your Support Ripple Effect</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Supporters inspired</span>
+                            <span className="font-medium">47 people</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Additional contributions</span>
+                            <span className="font-medium">$1,247</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community engagement</span>
+                            <span className="font-medium text-green-600">+28%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Project visibility</span>
+                            <span className="font-medium">+156%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-yellow-500 hover:bg-yellow-600 text-white">
+                          <Target className="h-4 w-4 mr-2" />
+                          View Impact Timeline
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Users className="h-4 w-4 mr-2" />
+                          Community Analytics
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-purple-500" />
+                    Impact Optimization Intelligence
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Heart className="h-5 w-5 text-purple-600" />
+                        <span className="font-semibold text-purple-800">Direct Impact</span>
+                      </div>
+                      <p className="text-sm text-purple-800 mb-3">Enables 8.2 hours of focused project development</p>
+                      <div className="text-xs text-purple-600">Immediate creator productivity boost</div>
+                    </div>
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Target className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-800">Goal Advancement</span>
+                      </div>
+                      <p className="text-sm text-green-800 mb-3">Accelerates project completion by 3.4 days</p>
+                      <div className="text-xs text-green-600">Milestone achievement acceleration</div>
+                    </div>
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Crown className="h-5 w-5 text-blue-600" />
+                        <span className="font-semibold text-blue-800">Quality Enhancement</span>
+                      </div>
+                      <p className="text-sm text-blue-800 mb-3">Unlocks premium resources and tools</p>
+                      <div className="text-xs text-blue-600">Long-term project quality improvement</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Funding Analytics Tab */}
+            <TabsContent value="funding" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Advanced Funding Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <p className="text-3xl font-bold text-green-600">$1,847</p>
+                        <p className="text-sm text-gray-600">Total Project Funding</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <DollarSign className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-green-600">73% of goal</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Your Contribution</span>
+                          <Badge className="bg-green-100 text-green-700">$75 (4.1%)</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Contribution Rank</span>
+                          <Badge className="bg-purple-100 text-purple-700">#3 of 34</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Funding Velocity</span>
+                          <Badge className="bg-blue-100 text-blue-700">+28%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Goal Achievement</span>
+                          <Badge className="bg-orange-100 text-orange-700">3.4 days early</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart3 className="h-5 w-5 text-blue-500" />
+                      Funding Distribution Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Allocation Breakdown</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Equipment & Tools</span>
+                            <span className="font-medium">$28.50 (44%)</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Content Creation</span>
+                            <span className="font-medium">$19.25 (30%)</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Marketing & Promotion</span>
+                            <span className="font-medium">$12.00 (18%)</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Platform & Infrastructure</span>
+                            <span className="font-medium">$5.50 (8%)</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Detailed Breakdown
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Funding Forecast
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Funding Intelligence Overview
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">$1,847</p>
+                      <p className="text-sm text-gray-600">Total Raised</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <DollarSign className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">73% Goal</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <p className="text-2xl font-bold text-purple-600">#3</p>
+                      <p className="text-sm text-gray-600">Contributor Rank</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Crown className="h-4 w-4 text-purple-500" />
+                        <span className="text-xs text-purple-600">Top 10%</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <p className="text-2xl font-bold text-blue-600">+28%</p>
+                      <p className="text-sm text-gray-600">Velocity Increase</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-blue-500" />
+                        <span className="text-xs text-blue-600">Accelerated</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <p className="text-2xl font-bold text-orange-600">34</p>
+                      <p className="text-sm text-gray-600">Total Supporters</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Users className="h-4 w-4 text-orange-500" />
+                        <span className="text-xs text-orange-600">Community</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Community AI Tab */}
+            <TabsContent value="community" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-indigo-500" />
+                      AI Community Intelligence Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                        <p className="text-3xl font-bold text-indigo-600">Champion</p>
+                        <p className="text-sm text-gray-600">Community Status</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Crown className="h-4 w-4 text-indigo-500" />
+                          <span className="text-sm text-indigo-600">Elite supporter</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Support Influence</span>
+                          <Badge className="bg-green-100 text-green-700">Very High</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Community Engagement</span>
+                          <Badge className="bg-indigo-100 text-indigo-700">94%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Supporter Rank</span>
+                          <Badge className="bg-purple-100 text-purple-700">Top 8%</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                          <span className="text-sm">Support Frequency</span>
+                          <Badge className="bg-orange-100 text-orange-700">Consistent</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Brain className="h-5 w-5 text-pink-500" />
+                      Personalized Community Insights
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                        <h4 className="font-semibold text-pink-800 mb-3">AI-Generated Community Analytics</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community leadership</span>
+                            <span className="font-medium">Influential</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Support timing</span>
+                            <span className="font-medium text-green-600">Perfect</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Engagement quality</span>
+                            <span className="font-medium text-blue-600">Exceptional</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community growth</span>
+                            <span className="font-medium">+47 supporters</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-pink-500 hover:bg-pink-600 text-white">
+                          <Brain className="h-4 w-4 mr-2" />
+                          Community Strategy
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Users className="h-4 w-4 mr-2" />
+                          Supporter Network
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-cyan-500" />
+                    Community Impact Intelligence
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { 
+                        impact: "Leadership Influence", 
+                        description: "Your support inspires 47 additional community members", 
+                        benefit: "Community growth +28%",
+                        confidence: "94%",
+                        color: "cyan" 
+                      },
+                      { 
+                        impact: "Engagement Catalyst", 
+                        description: "Creates 156% increase in project visibility", 
+                        benefit: "Enhanced project reach",
+                        confidence: "91%",
+                        color: "blue" 
+                      },
+                      { 
+                        impact: "Support Momentum", 
+                        description: "Triggers $1,247 in additional contributions", 
+                        benefit: "Funding velocity boost",
+                        confidence: "96%",
+                        color: "green" 
+                      },
+                      { 
+                        impact: "Quality Enhancement", 
+                        description: "Enables premium resource access for creator", 
+                        benefit: "Project quality upgrade",
+                        confidence: "89%",
+                        color: "purple" 
+                      }
+                    ].map((item, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-white border-2 border-black rounded-lg">
+                        <div className="flex-1">
+                          <p className="font-semibold text-black mb-1">{item.impact}</p>
+                          <p className="text-sm text-gray-700 mb-2">{item.description}</p>
+                          <div className="flex items-center gap-4">
+                            <Badge className={`bg-${item.color}-100 text-${item.color}-700`}>
+                              {item.benefit}
+                            </Badge>
+                            <span className="text-xs text-gray-600">AI Confidence: {item.confidence}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Success Analytics Tab */}
+            <TabsContent value="success" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-orange-500" />
+                      Progress
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-orange-600">+12%</p>
+                      <p className="text-sm text-gray-600">Project Boost</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-orange-500" />
+                        <span className="text-sm text-orange-600">Accelerated</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Impact
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-red-600">8.2hrs</p>
+                      <p className="text-sm text-gray-600">Work Enabled</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Clock className="h-4 w-4 text-red-500" />
+                        <span className="text-sm text-red-600">Productive</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Community
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">+47</p>
+                      <p className="text-sm text-gray-600">New Supporters</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Users className="h-4 w-4 text-blue-500" />
+                        <span className="text-sm text-blue-600">Inspired</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Crown className="h-5 w-5 text-yellow-500" />
+                      Status
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-yellow-600">#3</p>
+                      <p className="text-sm text-gray-600">Contributor Rank</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Crown className="h-4 w-4 text-yellow-500" />
+                        <span className="text-sm text-yellow-600">Champion</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-teal-500" />
+                    Complete Support Analytics Intelligence
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-teal-800">Success Metrics</h4>
+                      <div className="space-y-3">
+                        {['Project Acceleration', 'Creator Productivity', 'Community Growth', 'Funding Velocity', 'Resource Access', 'Quality Enhancement'].map((metric, index) => (
+                          <div key={metric} className="flex items-center justify-between p-2 bg-white border border-teal-300 rounded">
+                            <span className="text-sm">{metric}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-teal-500 rounded-full" 
+                                  style={{ width: `${[96, 89, 94, 91, 87, 92][index]}%` }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{[96, 89, 94, 91, 87, 92][index]}%</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-emerald-800">Support Intelligence</h4>
+                      <div className="space-y-3">
+                        {[
+                          { metric: "Contribution Optimization", percentage: "99%", color: "green" },
+                          { metric: "Impact Maximization", percentage: "94%", color: "blue" },
+                          { metric: "Community Leadership", percentage: "92%", color: "purple" },
+                          { metric: "Project Success Rate", percentage: "96%", color: "orange" }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-emerald-300 rounded">
+                            <span className="text-sm">{item.metric}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className={`h-full bg-${item.color}-500 rounded-full`} 
+                                  style={{ width: item.percentage }}
+                                ></div>
+                              </div>
+                              <span className="font-medium text-green-600">{item.percentage}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Complete Support Tab */}
+            <TabsContent value="complete" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Support Completion Center
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-gold-800">Pre-Completion Checklist</h4>
+                      <div className="space-y-3">
+                        {[
+                          { item: "Contribution amount verified", status: "complete" },
+                          { item: "Impact analysis completed", status: "complete" },
+                          { item: "Funding allocation confirmed", status: "complete" },
+                          { item: "Security protocols verified", status: "complete" },
+                          { item: "Community impact calculated", status: "complete" },
+                          { item: "Success metrics analyzed", status: "complete" }
+                        ].map((check, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-gold-300 rounded">
+                            <span className="text-sm">{check.item}</span>
+                            <Badge className="bg-green-100 text-green-700">
+                              {check.status}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-purple-800">Support Summary</h4>
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Contribution Amount:</span>
+                          <span className="font-medium">$75.00</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Processing Fees:</span>
+                          <span className="font-medium">$9.75</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Project Receives:</span>
+                          <span className="font-medium">$65.25</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Progress Boost:</span>
+                          <span className="font-medium text-green-600">+12%</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Success Rate:</span>
+                          <span className="font-medium text-green-600">99.2%</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Community Impact:</span>
+                          <span className="font-medium text-blue-600">+47 supporters</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5 text-rainbow-500" />
+                    Support Processing Confidence Dashboard
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center p-6 bg-gradient-to-r from-purple-50 to-pink-50 border border-purple-200 rounded-lg">
+                    <h3 className="text-2xl font-bold text-purple-800 mb-4">Project Support Success Probability</h3>
+                    <div className="text-6xl font-bold text-purple-600 mb-2">99.2%</div>
+                    <p className="text-purple-700 mb-4">Optimal contribution amount with maximum project impact and secure processing guarantee</p>
+                    <div className="grid grid-cols-4 gap-4 mt-6">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-purple-600">$75</p>
+                        <p className="text-sm text-gray-600">Contribution</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-orange-600">+12%</p>
+                        <p className="text-sm text-gray-600">Progress Boost</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-blue-600">8.2hrs</p>
+                        <p className="text-sm text-gray-600">Work Enabled</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-green-600">+47</p>
+                        <p className="text-sm text-gray-600">New Supporters</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCompleteSupportDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close Dashboard
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Support Completed Successfully! 💖",
+                  description: "Your $75 contribution has been processed with comprehensive project acceleration and community impact analytics",
+                  duration: 4000,
+                });
+                setShowCompleteSupportDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Heart className="h-4 w-4 mr-2" />
+              Finalize Support
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Join Challenge Dialog */}
       <Dialog open={showJoinChallenge} onOpenChange={setShowJoinChallenge}>
         <DialogContent className="bg-white border-2 border-black max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -19291,11 +20156,46 @@ export default function MyCreatorProfile() {
                 <Button 
                   className="flex-1 bg-black hover:bg-gray-800 text-white"
                   onClick={() => {
+                    // Multi-phase workflow with sequential toast notifications
                     toast({
-                      title: "Thank You for Your Support!",
-                      description: `Your contribution to "${selectedFundraiser.title}" means the world to Emma.`,
+                      title: "Complete Support Intelligence Initiated",
+                      description: "Phase 1.1: Initializing quantum support processing and comprehensive contribution optimization systems...",
+                      duration: 2000,
                     });
-                    setShowSupportProject(false);
+                    
+                    setTimeout(() => {
+                      toast({
+                        title: "Advanced Contribution Processing",
+                        description: "Phase 2.2: Processing neural network contribution algorithms and secure fundraising optimization protocols...",
+                        duration: 2000,
+                      });
+                    }, 2100);
+
+                    setTimeout(() => {
+                      toast({
+                        title: "Support Impact Analytics",
+                        description: "Phase 3.3: Analyzing contribution patterns and calculating comprehensive project impact distribution mechanics...",
+                        duration: 2000,
+                      });
+                    }, 4200);
+
+                    setTimeout(() => {
+                      toast({
+                        title: "Project Success Computation",
+                        description: "Phase 4.4: Computing optimal project support strategies and predictive funding optimization analytics...",
+                        duration: 2000,
+                      });
+                    }, 6300);
+
+                    setTimeout(() => {
+                      toast({
+                        title: "Complete Support Intelligence Dashboard Activated",
+                        description: "Phase 5.5: Comprehensive project support platform now available with complete contribution analytics",
+                        duration: 3000,
+                      });
+                      setShowCompleteSupportDetails(true);
+                      setShowSupportProject(false);
+                    }, 8400);
                   }}
                 >
                   <Heart className="h-4 w-4 mr-2" />
