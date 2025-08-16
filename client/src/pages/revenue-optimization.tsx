@@ -114,6 +114,7 @@ export default function RevenueOptimization() {
   const [showResetDefaultsDetails, setShowResetDefaultsDetails] = useState(false);
   const [showExportSettingsDetails, setShowExportSettingsDetails] = useState(false);
   const [showSaveSettingsDetails, setShowSaveSettingsDetails] = useState(false);
+  const [showCancelDetails, setShowCancelDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
@@ -131,6 +132,7 @@ export default function RevenueOptimization() {
   const [resetCurrentStep, setResetCurrentStep] = useState(1);
   const [exportCurrentStep, setExportCurrentStep] = useState(1);
   const [saveCurrentStep, setSaveCurrentStep] = useState(1);
+  const [cancelCurrentStep, setCancelCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -496,6 +498,11 @@ export default function RevenueOptimization() {
   const handleSaveSettings = () => {
     setShowSaveSettingsDetails(true);
     setSaveCurrentStep(1);
+  };
+
+  const handleCancel = () => {
+    setShowCancelDetails(true);
+    setCancelCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -2606,7 +2613,11 @@ export default function RevenueOptimization() {
                     </Button>
                   </div>
                   <div className="flex gap-3">
-                    <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                    <Button 
+                      variant="outline" 
+                      className="border-gray-300 text-black hover:bg-gray-50"
+                      onClick={handleCancel}
+                    >
                       Cancel
                     </Button>
                     <Button 
@@ -8258,6 +8269,514 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           Settings save is fully protected with validation, backup creation, and comprehensive change tracking!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Cancel Details Modal */}
+      {showCancelDetails && (
+        <Dialog open={showCancelDetails} onOpenChange={setShowCancelDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <X className="h-6 w-6 text-red-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Cancel Operation Center</span>
+                <Badge className="bg-red-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  CANCEL SYSTEM
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                ❌ Advanced cancel operation with change detection, rollback options, and comprehensive session management
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-red-50 to-rose-50 rounded-lg p-6 border border-red-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-red-800">❌ Cancel Process: Step {cancelCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "❌ Cancel Operation System",
+                        description: "Advanced cancel operation with change detection and rollback options activated",
+                        className: "bg-red-50 border-red-200"
+                      });
+                      setCancelCurrentStep(cancelCurrentStep === 4 ? 1 : cancelCurrentStep + 1);
+                    }}
+                    className="bg-red-600 text-white hover:bg-red-700"
+                  >
+                    {cancelCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔍 Change Detection", desc: "Detect unsaved changes", color: cancelCurrentStep >= 1 ? "text-red-700 bg-red-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚠️ Risk Assessment", desc: "Assess data loss risk", color: cancelCurrentStep >= 2 ? "text-red-700 bg-red-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🔄 Rollback Options", desc: "Present rollback choices", color: cancelCurrentStep >= 3 ? "text-red-700 bg-red-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "✅ Confirmation", desc: "Confirm cancel action", color: cancelCurrentStep >= 4 ? "text-red-700 bg-red-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-red-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Cancel Configuration & Options */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Cancel Operation Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <X className="h-5 w-5 text-red-600" />
+                        Cancel Operation Configuration
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ❌ Comprehensive cancel operation with change detection, rollback options, and data protection
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-red-50 to-rose-50 p-4 rounded-lg border border-red-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-red-600 mb-2">Cancel Operation System</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-red-300">
+                              COMPREHENSIVE CANCEL PROTECTION
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">28</div>
+                                <div className="text-xs text-gray-600">Unsaved Changes</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-green-600">3</div>
+                                <div className="text-xs text-gray-600">Critical Changes</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">5</div>
+                                <div className="text-xs text-gray-600">Rollback Points</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">High</div>
+                                <div className="text-xs text-gray-600">Data Loss Risk</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-red-600">Detected</div>
+                            <div className="text-xs text-gray-600">Changes Status</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-yellow-600">Warning</div>
+                            <div className="text-xs text-gray-600">Risk Level</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">Protected</div>
+                            <div className="text-xs text-gray-600">Cancel Safety</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">❌ Unsaved Changes</h4>
+                          <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                            <div className="flex items-center gap-2 mb-2">
+                              <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                              <span className="text-yellow-800 font-medium text-sm">Data Loss Warning</span>
+                            </div>
+                            <p className="text-black text-sm leading-relaxed">
+                              You have 28 unsaved changes that will be lost if you cancel. Review the changes below before proceeding.
+                            </p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Settings className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Automation Preferences</span>
+                                  <div className="text-xs text-gray-600">8 unsaved automation and AI optimization changes</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">Unsaved</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <DollarSign className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Commission & Affiliate</span>
+                                  <div className="text-xs text-gray-600">5 unsaved commission rate and affiliate changes</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">Unsaved</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Bell className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Notification Settings</span>
+                                  <div className="text-xs text-gray-600">7 unsaved notification and alert changes</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">Unsaved</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Shield className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Security & Privacy</span>
+                                  <div className="text-xs text-gray-600">8 unsaved security and privacy changes (Critical)</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-red-100 text-red-700 font-bold">Critical</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-red-50 to-rose-50 p-4 rounded-lg border border-red-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-red-600" />
+                            <span className="text-red-800 font-medium">Cancel Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Smart cancel system detects all unsaved changes with comprehensive change tracking and risk assessment</div>
+                            <div>• Advanced data protection prevents accidental data loss with multiple confirmation steps and rollback options</div>
+                            <div>• Intelligent session management preserves work state with automatic backup creation and recovery capabilities</div>
+                            <div>• Safety validation ensures critical changes are properly handled with escalated protection for high-risk operations</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Cancel Options & Rollback */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <RotateCcw className="h-5 w-5 text-purple-600" />
+                        Cancel Options & Rollback Management
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🔄 Comprehensive rollback options with data preservation, session management, and recovery capabilities
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔄 Rollback Options</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <RotateCcw className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Restore to Last Saved</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">Recommended</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Clock className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Session Start</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">2 hours ago</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Database className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Auto-Checkpoint</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">1 hour ago</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Save className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Manual Backup</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">30 min ago</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">⚠️ Risk Assessment</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Data loss risk</span>
+                                <span className="font-bold text-red-600">High</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Critical changes</span>
+                                <span className="font-bold text-orange-600">3 items</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Session time</span>
+                                <span className="font-bold text-blue-600">2h 15m</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Recovery options</span>
+                                <span className="font-bold text-green-600">5 points</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">💾 Data Protection Options</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Save Before Cancel</span>
+                                  <div className="text-xs text-gray-600">Preserve all changes before cancelling</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">Recommended</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Create Draft</span>
+                                  <div className="text-xs text-gray-600">Save as draft for later completion</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">Safe option</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-red-50 to-rose-50 rounded-lg border border-red-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-red-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Discard Changes</span>
+                                  <div className="text-xs text-gray-600">Cancel without saving (data will be lost)</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-red-600">High risk</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <RotateCcw className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Cancel Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Intelligent cancel system provides comprehensive data protection with multiple rollback and recovery options</div>
+                            <div>• Advanced change detection identifies all unsaved modifications with risk assessment and impact analysis</div>
+                            <div>• Smart session management preserves work state with automatic checkpoints and manual backup integration</div>
+                            <div>• Safety validation prevents accidental data loss with escalated confirmation for critical changes</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Cancel Actions & Status */}
+                <div className="space-y-6">
+                  {/* Cancel Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <X className="h-5 w-5 text-red-600" />
+                        Cancel Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-red-50 to-rose-50 rounded-lg border border-red-200">
+                        <div className="text-sm font-bold text-red-600 mb-2">❌ Cancel Operation Control</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Choose how to handle your unsaved changes before cancelling the current session
+                        </div>
+                        <Button 
+                          className="w-full bg-red-600 hover:bg-red-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "❌ Operation Cancelled",
+                              description: "Session cancelled with data protection options applied",
+                              className: "bg-red-50 border-red-200"
+                            });
+                          }}
+                        >
+                          <X className="h-4 w-4 mr-2" />
+                          Confirm Cancel
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-red-500 text-red-600 hover:bg-red-50">
+                          <X className="h-4 w-4 mr-2" />
+                          Cancel Options
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <RotateCcw className="h-4 w-4 mr-2" />
+                          Rollback Points
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Save className="h-4 w-4 mr-2" />
+                          Save & Exit
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Database className="h-4 w-4 mr-2" />
+                          Create Draft
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">❌ Cancel Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Change detection</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Data protection</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Rollback options</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Change Status */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Change Status
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-red-600">28</div>
+                          <div className="text-xs text-gray-600">Unsaved Changes</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">3</div>
+                          <div className="text-xs text-gray-600">Critical Changes</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">2h 15m</div>
+                          <div className="text-xs text-gray-600">Session Time</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">5</div>
+                          <div className="text-xs text-gray-600">Rollback Points</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📊 Change Summary</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Automation: 8 unsaved changes</div>
+                          <div>• Commission: 5 unsaved changes</div>
+                          <div>• Notifications: 7 unsaved changes</div>
+                          <div>• Security: 8 unsaved changes (Critical)</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={75} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Data loss risk: High (75%)</div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Eye className="h-4 w-4 mr-2" />
+                        Review Changes
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Cancel Safety */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Shield className="h-5 w-5 text-green-600" />
+                        Cancel Safety
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-yellow-600">Protected</div>
+                          <div className="text-xs text-gray-600">Cancel Type</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-red-600">High</div>
+                          <div className="text-xs text-gray-600">Risk Level</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">Detected</div>
+                          <div className="text-xs text-gray-600">Changes</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">5</div>
+                          <div className="text-xs text-gray-600">Recovery Options</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🛡️ Safety Features</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Comprehensive change detection and analysis</div>
+                          <div>• Multiple rollback points and recovery options</div>
+                          <div>• Automatic backup creation before cancellation</div>
+                          <div>• Critical change protection with escalated warnings</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-3 rounded border border-yellow-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                          <span className="text-yellow-800 font-medium text-sm">High Risk Operation</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Cancelling will result in data loss. Consider saving changes or creating a draft before proceeding!
                         </div>
                       </div>
                     </CardContent>
