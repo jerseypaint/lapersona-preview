@@ -739,7 +739,11 @@ export default function MyCreatorProfile() {
                           Rare
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600">Exclusive digital fashion piece</p>
+                      <p className="text-sm text-gray-600 mb-3">Exclusive digital fashion piece</p>
+                      <Button className="w-full bg-black text-white hover:bg-gray-800">
+                        <ShoppingCart className="h-4 w-4 mr-2" />
+                        Buy NFT
+                      </Button>
                     </CardContent>
                   </Card>
                 ))}
