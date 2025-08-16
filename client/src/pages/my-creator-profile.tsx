@@ -3435,7 +3435,7 @@ export default function MyCreatorProfile() {
         <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
           <DialogHeader>
             <DialogTitle className="text-2xl flex items-center">
-              <TrendingUp className="h-6 w-6 mr-2 text-purple-600" />
+              <TrendingUp className="h-6 w-6 mr-2 text-black" />
               Create Prediction Market
             </DialogTitle>
           </DialogHeader>
@@ -3452,13 +3452,13 @@ export default function MyCreatorProfile() {
             <div>
               <Label className="text-base font-medium">Market Type</Label>
               <div className="grid grid-cols-2 gap-3 mt-2">
-                <Button variant="outline" className="border-2 border-purple-500 text-purple-600 h-auto p-4 flex flex-col items-start">
+                <Button variant="outline" className="border-2 border-black text-black h-auto p-4 flex flex-col items-start">
                   <span className="font-bold">Yes/No Market</span>
-                  <span className="text-xs text-gray-600 mt-1">Binary outcome prediction</span>
+                  <span className="text-xs text-black mt-1">Binary outcome prediction</span>
                 </Button>
                 <Button variant="outline" className="border-2 border-black h-auto p-4 flex flex-col items-start">
                   <span className="font-bold">Multi-Choice</span>
-                  <span className="text-xs text-gray-600 mt-1">Multiple possible outcomes</span>
+                  <span className="text-xs text-black mt-1">Multiple possible outcomes</span>
                 </Button>
               </div>
             </div>
@@ -3503,9 +3503,9 @@ export default function MyCreatorProfile() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border-2 border-purple-200">
-              <h4 className="font-medium text-purple-800 mb-2">Market Preview</h4>
-              <p className="text-sm text-purple-700">Your followers will be able to bet on the outcome using their tokens. You earn a small fee from all trades.</p>
+            <div className="bg-white p-4 rounded-lg border-2 border-black">
+              <h4 className="font-medium text-black mb-2">Market Preview</h4>
+              <p className="text-sm text-black">Your followers will be able to bet on the outcome using their tokens. You earn a small fee from all trades.</p>
             </div>
 
             <div className="flex justify-end gap-2 mt-6">
@@ -3520,7 +3520,7 @@ export default function MyCreatorProfile() {
                   });
                   setShowCreateMarket(false);
                 }}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white"
+                className="bg-black hover:bg-gray-800 text-white"
               >
                 <TrendingUp className="h-4 w-4 mr-2" />
                 Create Market
