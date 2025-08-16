@@ -104,8 +104,10 @@ export default function RevenueOptimization() {
   const [selectedInsight, setSelectedInsight] = useState<AIInsight | null>(null);
   const [showStrategyModal, setShowStrategyModal] = useState(false);
   const [showOptimizeDetails, setShowOptimizeDetails] = useState(false);
+  const [showStreamDetails, setShowStreamDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
+  const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -410,6 +412,15 @@ export default function RevenueOptimization() {
     }
   };
 
+  const handleViewStreamDetails = (streamId: string) => {
+    const stream = revenueStreams.find(s => s.id === streamId);
+    if (stream) {
+      setSelectedStream(stream);
+      setShowStreamDetails(true);
+      setStreamCurrentStep(1);
+    }
+  };
+
   const handleApplyStrategy = (strategyId: string) => {
     toast({
       title: "Strategy Applied",
@@ -627,7 +638,12 @@ export default function RevenueOptimization() {
                             <Zap className="h-4 w-4 mr-2" />
                             Optimize
                           </Button>
-                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-gray-300 text-black"
+                            onClick={() => handleViewStreamDetails(stream.id)}
+                          >
                             <Eye className="h-4 w-4" />
                           </Button>
                         </div>
@@ -3067,6 +3083,445 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           AI optimization engine is actively improving your {selectedStream.name} performance!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Stream Details Modal */}
+      {showStreamDetails && selectedStream && (
+        <Dialog open={showStreamDetails} onOpenChange={setShowStreamDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Eye className="h-6 w-6 text-blue-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Revenue Stream Analytics Hub</span>
+                <Badge className="bg-blue-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ANALYZING
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                👁️ Comprehensive revenue stream analysis with detailed performance metrics and strategic insights
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-blue-800">👁️ Analysis Process: Step {streamCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "👁️ Stream Analytics",
+                        description: "Comprehensive revenue stream analysis with detailed performance insights activated",
+                        className: "bg-blue-50 border-blue-200"
+                      });
+                      setStreamCurrentStep(streamCurrentStep === 4 ? 1 : streamCurrentStep + 1);
+                    }}
+                    className="bg-blue-600 text-white hover:bg-blue-700"
+                  >
+                    {streamCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Performance Review", desc: "Detailed metrics analysis", color: streamCurrentStep >= 1 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🔍 Deep Insights", desc: "Advanced pattern recognition", color: streamCurrentStep >= 2 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "📈 Trend Analysis", desc: "Historical data evaluation", color: streamCurrentStep >= 3 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "💡 Strategic Recommendations", desc: "Actionable insights generation", color: streamCurrentStep >= 4 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-blue-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Stream Performance & Analytics */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Stream Overview Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                        {selectedStream.name} - Complete Analytics Overview
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive performance analysis with detailed metrics breakdown and trend evaluation
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-blue-600 mb-2">Stream Performance Summary</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-blue-300">
+                              {selectedStream.name} - {selectedStream.type.toUpperCase()} STREAM
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">${selectedStream.revenue.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">Monthly Revenue</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">{selectedStream.growth}%</div>
+                                <div className="text-xs text-gray-600">Growth Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedStream.conversionRate}%</div>
+                                <div className="text-xs text-gray-600">Conversion</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">${selectedStream.averageOrderValue}</div>
+                                <div className="text-xs text-gray-600">AOV</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">{(selectedStream.impressions / 1000000).toFixed(1)}M</div>
+                            <div className="text-xs text-gray-600">Total Impressions</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">{(selectedStream.clicks / 1000).toFixed(0)}K</div>
+                            <div className="text-xs text-gray-600">Total Clicks</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">{selectedStream.conversions.toLocaleString()}</div>
+                            <div className="text-xs text-gray-600">Conversions</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">{selectedStream.optimizationScore}%</div>
+                            <div className="text-xs text-gray-600">Optimization</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📈 Monthly Performance Trends</h4>
+                          
+                          <div className="space-y-2">
+                            {selectedStream.monthlyTrend.map((month, index) => (
+                              <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg border border-gray-200">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                    <span className="text-white font-bold text-xs">{month.month}</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-black font-bold">Revenue: ${month.revenue.toLocaleString()}</span>
+                                    <div className="text-xs text-gray-600">Monthly performance data</div>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <Badge className="bg-blue-100 text-blue-700 font-bold">{month.performance}% score</Badge>
+                                  <div className="text-xs text-gray-600 mt-1">Performance rating</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">AI Performance Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• This {selectedStream.type} stream demonstrates {selectedStream.growth > 20 ? 'exceptional' : 'solid'} growth trajectory with consistent performance</div>
+                            <div>• Conversion rate of {selectedStream.conversionRate}% exceeds industry average by {Math.round((selectedStream.conversionRate - 2.5) / 2.5 * 100)}%</div>
+                            <div>• Average order value trends suggest strong customer purchasing power and effective upselling</div>
+                            <div>• Optimization score indicates {selectedStream.optimizationScore > 75 ? 'excellent' : 'good'} efficiency with room for strategic improvements</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Top Performers Analysis */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Trophy className="h-5 w-5 text-yellow-600" />
+                        Top Performers Deep Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🏆 Detailed breakdown of highest-performing elements within this revenue stream
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🥇 Performance Rankings</h4>
+                            <div className="space-y-2">
+                              {selectedStream.topPerformers.map((performer, index) => (
+                                <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
+                                  <div className="flex items-center gap-3">
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${
+                                      index === 0 ? 'bg-yellow-500 text-black' :
+                                      index === 1 ? 'bg-gray-400 text-black' : 'bg-amber-600 text-black'
+                                    }`}>
+                                      {index + 1}
+                                    </div>
+                                    <div>
+                                      <span className="text-black font-bold">{performer.name}</span>
+                                      <div className="text-xs text-gray-600">Top revenue contributor</div>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <span className="text-green-600 font-bold">${performer.revenue.toLocaleString()}</span>
+                                    <div className="text-xs text-green-600">+{performer.growth}% growth</div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Performance Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Total Combined Revenue</span>
+                                <span className="font-bold text-green-600">${selectedStream.topPerformers.reduce((sum, p) => sum + p.revenue, 0).toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Average Growth Rate</span>
+                                <span className="font-bold text-blue-600">+{Math.round(selectedStream.topPerformers.reduce((sum, p) => sum + p.growth, 0) / selectedStream.topPerformers.length)}%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Performance Range</span>
+                                <span className="font-bold text-purple-600">{Math.min(...selectedStream.topPerformers.map(p => p.growth))}% - {Math.max(...selectedStream.topPerformers.map(p => p.growth))}%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-orange-800">Stream Contribution</span>
+                                <span className="font-bold text-orange-600">{Math.round(selectedStream.topPerformers.reduce((sum, p) => sum + p.revenue, 0) / selectedStream.revenue * 100)}%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 Strategic Analysis</h4>
+                          <div className="space-y-2">
+                            <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-2 mb-1">
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                                <span className="text-green-800 font-medium text-sm">Top Performer Insights</span>
+                              </div>
+                              <div className="text-xs text-gray-700">
+                                {selectedStream.topPerformers[0].name} leads with ${selectedStream.topPerformers[0].revenue.toLocaleString()} revenue and {selectedStream.topPerformers[0].growth}% growth, demonstrating exceptional market positioning and customer engagement.
+                              </div>
+                            </div>
+                            
+                            <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-3 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-2 mb-1">
+                                <TrendingUp className="h-4 w-4 text-blue-600" />
+                                <span className="text-blue-800 font-medium text-sm">Growth Opportunities</span>
+                              </div>
+                              <div className="text-xs text-gray-700">
+                                Scaling strategies from top performers could potentially increase overall stream revenue by an estimated ${Math.round(selectedStream.potentialGains * 0.6).toLocaleString()}.
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Award className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Performance Excellence Framework</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Top performers maintain consistent {Math.round(selectedStream.topPerformers.reduce((sum, p) => sum + p.growth, 0) / selectedStream.topPerformers.length)}% average growth rate</div>
+                            <div>• Revenue concentration shows healthy distribution with no single point of failure</div>
+                            <div>• Growth variance indicates robust market positioning across different segments</div>
+                            <div>• Performance benchmarks establish clear optimization targets for underperformers</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Stream Controls & Summary */}
+                <div className="space-y-6">
+                  {/* Stream Status & Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Stream Status & Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                        <div className="text-sm font-bold text-blue-600 mb-2">👁️ Stream Analytics Dashboard</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Real-time performance monitoring and comprehensive analytics for {selectedStream.name}
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 text-xs mb-3">
+                          <div className="bg-white p-2 rounded border">
+                            <div className="font-bold text-green-600">${selectedStream.revenue.toLocaleString()}</div>
+                            <div className="text-gray-600">Revenue</div>
+                          </div>
+                          <div className="bg-white p-2 rounded border">
+                            <div className="font-bold text-blue-600">{selectedStream.status.toUpperCase()}</div>
+                            <div className="text-gray-600">Status</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Full Analytics Report
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Download className="h-4 w-4 mr-2" />
+                          Export Performance Data
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Stream Configuration
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                          <Bell className="h-4 w-4 mr-2" />
+                          Set Performance Alerts
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">📊 Analytics Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Real-time tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Historical analysis</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Performance forecasting</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Revenue Breakdown */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <PieChart className="h-5 w-5 text-green-600" />
+                        Revenue Breakdown
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">${selectedStream.revenue.toLocaleString()}</div>
+                          <div className="text-xs text-gray-600">Monthly Revenue</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">+{selectedStream.growth}%</div>
+                          <div className="text-xs text-gray-600">Growth Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">{selectedStream.conversionRate}%</div>
+                          <div className="text-xs text-gray-600">Conversion</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">${selectedStream.averageOrderValue}</div>
+                          <div className="text-xs text-gray-600">AOV</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">💰 Revenue Composition</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Direct sales: ${Math.round(selectedStream.revenue * 0.7).toLocaleString()} (70%)</div>
+                          <div>• Commission: ${Math.round(selectedStream.revenue * 0.25).toLocaleString()} (25%)</div>
+                          <div>• Bonuses: ${Math.round(selectedStream.revenue * 0.05).toLocaleString()} (5%)</div>
+                          <div>• Total stream value: ${selectedStream.revenue.toLocaleString()}</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={selectedStream.optimizationScore} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Revenue optimization: {selectedStream.optimizationScore}%</div>
+                      
+                      <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                        <DollarSign className="h-4 w-4 mr-2" />
+                        Detailed Revenue Analysis
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Quick Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-yellow-600" />
+                        Quick Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-2">
+                        <Button className="bg-blue-600 text-white hover:bg-blue-700" size="sm">
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Detailed Reports
+                        </Button>
+                        <Button className="bg-green-600 text-white hover:bg-green-700" size="sm">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Growth Analysis
+                        </Button>
+                        <Button className="bg-purple-600 text-white hover:bg-purple-700" size="sm">
+                          <Target className="h-4 w-4 mr-2" />
+                          Optimization Goals
+                        </Button>
+                        <Button className="bg-orange-600 text-white hover:bg-orange-700" size="sm">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Stream Settings
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎯 Stream Health</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Performance: {selectedStream.optimizationScore > 75 ? 'Excellent' : 'Good'}</div>
+                          <div>• Growth: {selectedStream.growth > 20 ? 'High' : 'Moderate'}</div>
+                          <div>• Stability: {selectedStream.status === 'active' ? 'Stable' : 'Variable'}</div>
+                          <div>• Last updated: {selectedStream.lastOptimized}</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-3 rounded border border-blue-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Activity className="h-4 w-4 text-blue-600" />
+                          <span className="text-blue-800 font-medium text-sm">Stream Status</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          {selectedStream.name} is performing {selectedStream.optimizationScore > 75 ? 'exceptionally well' : 'effectively'} with strong growth indicators and stable revenue generation.
                         </div>
                       </div>
                     </CardContent>
