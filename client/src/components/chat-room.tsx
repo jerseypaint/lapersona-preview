@@ -16,7 +16,9 @@ import {
   Search, Star, TrendingUp, Zap, Calendar, MapPin,
   Volume2, Headphones, Radio, Signal, CheckCircle,
   AlertCircle, Eye, Target, Brain, Sparkles, 
-  ChevronRight, ArrowUpRight, Globe, Award, BarChart3
+  ChevronRight, ArrowUpRight, Globe, Award, BarChart3,
+  Upload, Share, Folder, Handshake, ShoppingBag,
+  MessageSquare, Building
 } from "lucide-react";
 
 interface ChatMessage {
