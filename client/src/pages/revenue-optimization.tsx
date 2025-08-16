@@ -26,9 +26,8 @@ import {
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
   Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play,
-  Pause, Code, X, RotateCcw, Save, ArrowRight, AlertCircle
+  Pause, Code, X, RotateCcw, Save, ArrowRight, AlertCircle, Shield
 } from 'lucide-react';
-import { Shield } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
 interface RevenueStream {
