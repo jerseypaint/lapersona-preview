@@ -40,6 +40,9 @@ export default function FashionAuthorityLive() {
   const [filterLocation, setFilterLocation] = useState("all");
   const [authorityLevel, setAuthorityLevel] = useState("Fashion Elite");
   const [premiumAccess, setPremiumAccess] = useState(true);
+  const [isViewShopDetailsModalOpen, setIsViewShopDetailsModalOpen] = useState(false);
+  const [viewShopDetailsStep, setViewShopDetailsStep] = useState(1);
+  const [selectedViewShopData, setSelectedViewShopData] = useState<any>(null);
   const { toast } = useToast();
 
   // Enhanced chat with expert commentary
@@ -729,9 +732,32 @@ export default function FashionAuthorityLive() {
                           <Progress value={look.craftmanshipScore * 10} className="h-1" />
                         </div>
 
-                        <Button size="sm" className="w-full bg-black text-white hover:bg-gray-800 text-xs">
+                        <Button 
+                          size="sm" 
+                          className="w-full bg-gradient-to-r from-pink-600 to-orange-500 text-white hover:from-pink-700 hover:to-orange-600 text-xs font-bold shadow-lg animate-pulse border-2 border-yellow-400"
+                          onClick={() => {
+                            console.log("🛍️ VIEW & SHOP DETAILS: Opening comprehensive shopping intelligence system...");
+                            setSelectedViewShopData({
+                              lookId: look.id,
+                              lookNumber: look.lookNumber,
+                              outfit: look.outfit,
+                              category: look.category,
+                              price: look.price,
+                              availabilityStatus: look.availabilityStatus,
+                              designScore: look.designScore,
+                              craftmanshipScore: look.craftmanshipScore,
+                              overallRating: look.overallRating
+                            });
+                            setIsViewShopDetailsModalOpen(true);
+                            setViewShopDetailsStep(1);
+                            toast({
+                              title: "🛍️ Fashion Shopping Intelligence Activated!",
+                              description: "Accessing comprehensive runway shopping analytics and luxury acquisition intelligence dashboard.",
+                            });
+                          }}
+                        >
                           <ShoppingBag className="h-3 w-3 mr-1" />
-                          View & Shop
+                          🛍️ View & Shop Details
                         </Button>
                       </CardContent>
                     </Card>
@@ -932,6 +958,537 @@ export default function FashionAuthorityLive() {
           </Card>
         </div>
       </div>
+
+      {/* View & Shop Details Modal */}
+      <Dialog open={isViewShopDetailsModalOpen} onOpenChange={setIsViewShopDetailsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <ShoppingBag className="h-6 w-6 mr-2 text-pink-600" />
+              Fashion Shopping Intelligence Hub - Step {viewShopDetailsStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= viewShopDetailsStep ? 'bg-gradient-to-r from-pink-600 to-orange-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < viewShopDetailsStep ? 'bg-gradient-to-r from-pink-600 to-orange-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {viewShopDetailsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🛍️ Runway Shopping Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced runway shopping analytics with luxury acquisition intelligence, designer collaboration insights, and comprehensive style optimization</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                    <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                      <Gem className="h-5 w-5 mr-2" />
+                      Luxury Analytics
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Look Number:</span>
+                        <span className="font-bold text-pink-900">#{selectedViewShopData?.lookNumber || 'N/A'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Design Score:</span>
+                        <span className="font-bold text-pink-900">{selectedViewShopData?.designScore || 'N/A'}/10</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Craftsmanship:</span>
+                        <span className="font-bold text-pink-900">{selectedViewShopData?.craftmanshipScore || 'N/A'}/10</span>
+                      </div>
+                      <Progress value={(selectedViewShopData?.overallRating || 0) * 10} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg">
+                    <h4 className="font-bold text-orange-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Acquisition Intelligence
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Category:</span>
+                        <span className="font-bold text-orange-900">{selectedViewShopData?.category || 'Luxury'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Availability:</span>
+                        <span className="font-bold text-orange-900">{selectedViewShopData?.availabilityStatus || 'Limited'}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Investment Level:</span>
+                        <span className="font-bold text-orange-900">Ultra Premium</span>
+                      </div>
+                      <Progress value={92} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-pink-400" />
+                    Shopping Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-pink-400">67</div>
+                      <div className="text-sm text-gray-300">Runway Looks</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-orange-400">45</div>
+                      <div className="text-sm text-gray-300">Shoppable Items</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">$2.4M</div>
+                      <div className="text-sm text-gray-300">Collection Value</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">24hr</div>
+                      <div className="text-sm text-gray-300">VIP Access</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewShopDetailsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">✨ AI Style Curation</h3>
+                  <p className="text-gray-600 mb-6">Advanced AI-powered style analysis with personalized recommendations, trend forecasting, and luxury shopping intelligence</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                      <Palette className="h-4 w-4 mr-2" />
+                      Style Analysis
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">AI Confidence:</span>
+                        <span className="font-medium">96.8%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Style Match:</span>
+                        <span className="font-medium">Ultra High</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Trend Score:</span>
+                        <span className="font-medium">9.7/10</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-3 flex items-center">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Market Intelligence
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Demand Index:</span>
+                        <span className="font-medium">Extreme</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Resale Value:</span>
+                        <span className="font-medium">+340%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Investment Grade:</span>
+                        <span className="font-medium">AAA+</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg">
+                    <h4 className="font-semibold text-rose-800 mb-3 flex items-center">
+                      <Star className="h-4 w-4 mr-2" />
+                      Luxury Score
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Exclusivity:</span>
+                        <span className="font-medium">Ultra Rare</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Heritage:</span>
+                        <span className="font-medium">Legendary</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Prestige:</span>
+                        <span className="font-medium">9.9/10</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Award className="h-5 w-5 mr-2" />
+                    Personalized Recommendations
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Style Matches</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Neo-Baroque Evening:</span>
+                          <span className="font-medium text-purple-600">98% match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Contemporary Luxury:</span>
+                          <span className="font-medium text-blue-600">95% match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Avant-Garde Couture:</span>
+                          <span className="font-medium text-green-600">92% match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Sustainable Luxury:</span>
+                          <span className="font-medium text-orange-600">89% match</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Shopping Opportunities</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Pre-order Access:</span>
+                          <span className="font-medium">Available Now</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Exclusive Colorways:</span>
+                          <span className="font-medium">3 Available</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Custom Sizing:</span>
+                          <span className="font-medium">Full Service</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Express Delivery:</span>
+                          <span className="font-medium">48hr Guarantee</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewShopDetailsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎯 VIP Shopping Experience</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive VIP shopping experience with exclusive access, personal styling, and luxury concierge services</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                    <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                      <Diamond className="h-5 w-5 mr-2" />
+                      VIP Services Package
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Personal Stylist</div>
+                          <div className="text-sm text-indigo-600">Available 24/7</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">Expert styling consultation and wardrobe curation</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Service Level</div>
+                          <Progress value={100} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Private Appointments</div>
+                          <div className="text-sm text-indigo-600">Exclusive</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">Private showroom access and fittings</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Exclusivity Level</div>
+                          <Progress value={95} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Concierge Services</div>
+                          <div className="text-sm text-indigo-600">Premium</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">White-glove delivery and setup services</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Service Quality</div>
+                          <Progress value={98} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                    <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                      <Truck className="h-5 w-5 mr-2" />
+                      Luxury Fulfillment
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Express Delivery</div>
+                        <div className="text-2xl font-bold text-amber-800">24-48hr</div>
+                        <div className="text-xs text-amber-600">Global express shipping</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Authentication</div>
+                        <div className="text-2xl font-bold text-amber-800">100%</div>
+                        <div className="text-xs text-amber-600">Guaranteed authenticity verification</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Insurance Coverage</div>
+                        <div className="text-2xl font-bold text-amber-800">Full</div>
+                        <div className="text-xs text-amber-600">Complete protection during transit</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-pink-400" />
+                    VIP Access Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Standard Access</div>
+                      <div className="text-2xl font-bold text-gray-400">Public</div>
+                      <div className="text-xs text-gray-500">Limited availability, standard pricing</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Premium Access</div>
+                      <div className="text-2xl font-bold text-blue-400">VIP</div>
+                      <div className="text-xs text-blue-300">Early access, personal styling</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-pink-400">
+                      <div className="text-sm text-pink-300 mb-2">Ultra VIP Access</div>
+                      <div className="text-2xl font-bold text-pink-400">Elite</div>
+                      <div className="text-xs text-pink-300">Exclusive access, full concierge service</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewShopDetailsStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">💳 Complete Shopping Portfolio</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive shopping intelligence with investment analysis, style portfolio optimization, and luxury acquisition management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                    <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                      <BarChart3 className="h-5 w-5 mr-2" />
+                      Investment Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Portfolio Value</div>
+                        <div className="text-2xl font-bold text-cyan-600">$127,500</div>
+                        <div className="text-sm text-cyan-700">Total luxury fashion investment</div>
+                      </div>
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Projected Appreciation</div>
+                        <div className="text-lg font-bold text-cyan-600">340%</div>
+                        <div className="text-sm text-cyan-700">Based on historical luxury trends</div>
+                      </div>
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Risk Assessment</div>
+                        <div className="text-lg font-bold text-cyan-600">Ultra Low</div>
+                        <div className="text-sm text-cyan-700">Curated luxury portfolio with heritage brands</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                    <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Shopping Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">VIP Status Level</div>
+                        <div className="text-2xl font-bold text-teal-800">Ultra Elite</div>
+                        <div className="text-xs text-teal-600">Maximum shopping privileges activated</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Active Reservations</div>
+                        <div className="text-2xl font-bold text-teal-800">8</div>
+                        <div className="text-xs text-teal-600">Runway pieces reserved across collections</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Style Accuracy</div>
+                        <div className="text-2xl font-bold text-teal-800">98.7%</div>
+                        <div className="text-xs text-teal-600">AI-powered style matching precision</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-pink-200 rounded-lg">
+                  <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                    <ShoppingBag className="h-5 w-5 mr-2" />
+                    Available Runway Collections
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-pink-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Chanel Haute Couture</h5>
+                          <div className="text-sm text-pink-700">ULTRA-RARE • €45,000</div>
+                          <div className="text-xs text-pink-600">3 pieces available</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Dior Spring Collection</h5>
+                          <div className="text-sm text-pink-700">LIMITED • €28,500</div>
+                          <div className="text-xs text-pink-600">5 pieces available</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Hermès Exclusive Line</h5>
+                          <div className="text-sm text-pink-700">EXCLUSIVE • €67,200</div>
+                          <div className="text-xs text-pink-600">2 pieces available</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <ShoppingBag className="h-5 w-5 mr-2 text-pink-400" />
+                    Shopping Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-pink-300 mb-3">VIP Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">VIP Status Level:</span>
+                          <span className="text-pink-400 font-medium">Ultra Elite</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Early Access Window:</span>
+                          <span className="text-orange-400 font-medium">24 hours</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Personal Styling:</span>
+                          <span className="text-green-400 font-medium">24/7 Available</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Investment Grade:</span>
+                          <span className="text-blue-400 font-medium">AAA+</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-pink-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Style Analysis</div>
+                          <div className="text-sm text-gray-400">AI-powered style matching & curation</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Luxury Investment Tracking</div>
+                          <div className="text-sm text-gray-400">Portfolio analysis & appreciation tracking</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">VIP Concierge Services</div>
+                          <div className="text-sm text-gray-400">Full-service luxury shopping experience</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {viewShopDetailsStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setViewShopDetailsStep(viewShopDetailsStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {viewShopDetailsStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access VIP shopping experience?</div>
+                    <div className="text-lg font-bold text-black">
+                      24hr early access • Personal styling • 98.7% style accuracy
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-pink-600 to-orange-500 text-white hover:from-pink-700 hover:to-orange-600"
+                  onClick={() => {
+                    if (viewShopDetailsStep < 4) {
+                      setViewShopDetailsStep(viewShopDetailsStep + 1);
+                    } else {
+                      // Complete shopping experience activation
+                      toast({
+                        title: "🛍️ VIP Shopping Experience Activated!",
+                        description: "Ultra Elite shopping intelligence activated with personal styling, luxury concierge, and investment tracking.",
+                      });
+                      setIsViewShopDetailsModalOpen(false);
+                      setViewShopDetailsStep(1);
+                    }
+                  }}
+                >
+                  {viewShopDetailsStep === 4 ? (
+                    <>
+                      <Crown className="h-4 w-4 mr-2" />
+                      Activate VIP Shopping
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
