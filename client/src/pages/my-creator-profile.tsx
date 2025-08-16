@@ -508,7 +508,7 @@ export default function MyCreatorProfile() {
       {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-7 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-1" />
               Content
@@ -529,13 +529,10 @@ export default function MyCreatorProfile() {
               <Heart className="h-4 w-4 mr-1" />
               Charity
             </TabsTrigger>
-            <TabsTrigger value="live" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              <Video className="h-4 w-4 mr-1" />
-              Live
-            </TabsTrigger>
-            <TabsTrigger value="gifts" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              <Gift className="h-4 w-4 mr-1" />
-              Gifts
+            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Video className="h-3 w-3 mr-1" />
+              <Gift className="h-3 w-3 mr-1" />
+              Live & Gifts
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <BarChart3 className="h-4 w-4 mr-1" />
@@ -1161,46 +1158,58 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="live" className="mt-6">
+          <TabsContent value="live-gifts" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Live Chat Room</h3>
+                <h3 className="text-lg font-semibold">Live Streaming & Gift Center</h3>
                 <div className="flex gap-2">
                   <Button onClick={() => setShowGoLiveDialog(true)} className="bg-red-600 text-white hover:bg-red-700">
                     <Video className="h-4 w-4 mr-2" />
                     Go Live
                   </Button>
-                  <Button onClick={() => setShowScheduleStreamDialog(true)} className="bg-purple-600 text-white hover:bg-purple-700">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Schedule Stream
+                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                    <Gift className="h-4 w-4 mr-2" />
+                    Gift Store
                   </Button>
                 </div>
               </div>
 
-              {/* Live Stats */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              {/* Combined Live & Gift Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Live Viewers</div>
-                    <div className="text-2xl font-bold text-red-600">2,341</div>
+                  <div className="flex items-center gap-2">
+                    <Eye className="h-5 w-5 text-blue-500" />
+                    <div>
+                      <div className="text-xs text-gray-600">Live Viewers</div>
+                      <div className="text-xl font-bold text-red-600">2,341</div>
+                    </div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Stream Time</div>
-                    <div className="text-2xl font-bold">2h 15m</div>
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-5 w-5 text-green-500" />
+                    <div>
+                      <div className="text-xs text-gray-600">Stream Time</div>
+                      <div className="text-xl font-bold">2h 15m</div>
+                    </div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Chat Messages</div>
-                    <div className="text-2xl font-bold">1,856</div>
+                  <div className="flex items-center gap-2">
+                    <Gift className="h-5 w-5 text-purple-500" />
+                    <div>
+                      <div className="text-xs text-gray-600">Live Gifts</div>
+                      <div className="text-xl font-bold">47</div>
+                    </div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Gifts Received</div>
-                    <div className="text-2xl font-bold">47</div>
+                  <div className="flex items-center gap-2">
+                    <DollarSign className="h-5 w-5 text-pink-500" />
+                    <div>
+                      <div className="text-xs text-gray-600">Gift Revenue</div>
+                      <div className="text-xl font-bold">$1.2K</div>
+                    </div>
                   </div>
                 </Card>
               </div>
@@ -1246,11 +1255,23 @@ export default function MyCreatorProfile() {
                           </div>
                         </div>
                       </div>
-                      {/* Live reactions floating */}
+                      {/* Live reactions and gifts floating */}
                       <div className="absolute right-4 bottom-4 flex flex-col gap-2">
-                        {['💖', '🔥', '👏', '😍'].map((emoji, i) => (
-                          <div key={i} className="text-2xl animate-bounce" style={{animationDelay: `${i * 0.2}s`}}>
-                            {emoji}
+                        {[
+                          { emoji: '💖', type: 'reaction' },
+                          { emoji: '👑', type: 'gift', value: '$50' },
+                          { emoji: '🔥', type: 'reaction' },
+                          { emoji: '🌹', type: 'gift', value: '$25' }
+                        ].map((item, i) => (
+                          <div key={i} className="relative">
+                            <div className="text-2xl animate-bounce" style={{animationDelay: `${i * 0.2}s`}}>
+                              {item.emoji}
+                            </div>
+                            {item.type === 'gift' && (
+                              <div className="absolute -right-8 top-0 text-xs bg-purple-500 text-white px-1 rounded animate-pulse">
+                                {item.value}
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -1260,20 +1281,22 @@ export default function MyCreatorProfile() {
                 <div className="space-y-4">
                   <Card className="border-2 border-black p-4">
                     <div className="flex items-center justify-between mb-3">
-                      <h4 className="font-semibold">Live Chat</h4>
+                      <h4 className="font-semibold">Live Chat & Gifts</h4>
                       <Badge variant="outline" className="text-xs">
                         {Math.floor(Math.random() * 50) + 20} online
                       </Badge>
                     </div>
                     <div className="space-y-3 max-h-64 overflow-y-auto">
                       {[
-                        { id: 1, user: "StyleLover23", message: "Love your outfit! Where's the top from? 💖", time: "now", verified: true, gift: null },
-                        { id: 2, user: "FashionFan", message: "Your makeup looks amazing today! ✨", time: "2s", verified: false, gift: "🌹" },
-                        { id: 3, user: "TrendSetter", message: "Can you do a quick styling tip?", time: "5s", verified: true, gift: null },
-                        { id: 4, user: "StyleQueen", message: "Just followed! You're so inspiring 🔥", time: "12s", verified: false, gift: null },
-                        { id: 5, user: "FashionGuru", message: "What's your favorite brand right now?", time: "18s", verified: true, gift: "💎" }
+                        { id: 1, user: "StyleKing", message: "Love your outfit! 💖", time: "now", verified: true, gift: "👑", giftValue: 50, type: "gift" },
+                        { id: 2, user: "FashionFan", message: "Your makeup looks amazing today! ✨", time: "2s", verified: false, gift: null, type: "message" },
+                        { id: 3, user: "TrendSetter", message: "Where's that top from?", time: "5s", verified: true, gift: "🌹", giftValue: 25, type: "gift" },
+                        { id: 4, user: "StyleQueen", message: "Just followed! You're so inspiring 🔥", time: "12s", verified: false, gift: null, type: "message" },
+                        { id: 5, user: "GlamQueen", message: "Beautiful content!", time: "18s", verified: true, gift: "💎", giftValue: 35, type: "gift" }
                       ].map((msg) => (
-                        <div key={msg.id} className="flex items-start gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div key={msg.id} className={`flex items-start gap-2 p-2 rounded-lg transition-colors ${
+                          msg.type === 'gift' ? 'bg-purple-50 border border-purple-200' : 'hover:bg-gray-50'
+                        }`}>
                           <div className="w-6 h-6 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">
                             {msg.user[0]}
                           </div>
@@ -1281,7 +1304,12 @@ export default function MyCreatorProfile() {
                             <div className="flex items-center gap-1 mb-1">
                               <div className="text-xs font-medium text-gray-900">{msg.user}</div>
                               {msg.verified && <Badge className="h-3 w-3 p-0 bg-blue-500">✓</Badge>}
-                              {msg.gift && <span className="text-sm">{msg.gift}</span>}
+                              {msg.gift && (
+                                <div className="flex items-center gap-1">
+                                  <span className="text-sm">{msg.gift}</span>
+                                  <Badge className="text-xs bg-purple-500 text-white">${msg.giftValue}</Badge>
+                                </div>
+                              )}
                               <span className="text-xs text-gray-500 ml-auto">{msg.time}</span>
                             </div>
                             <div className="text-xs text-gray-700 leading-relaxed">{msg.message}</div>
@@ -1291,12 +1319,23 @@ export default function MyCreatorProfile() {
                     </div>
                   </Card>
                   
-                  {/* Chat input with reactions */}
+                  {/* Chat input with reactions and gift options */}
                   <div className="space-y-2">
                     <div className="flex gap-1 justify-center">
-                      {['💖', '🔥', '👏', '😍', '🌹', '💎'].map((emoji, i) => (
+                      {['💖', '🔥', '👏', '😍'].map((emoji, i) => (
                         <Button key={i} size="icon" variant="ghost" className="h-8 w-8 text-lg hover:bg-gray-100">
                           {emoji}
+                        </Button>
+                      ))}
+                    </div>
+                    <div className="flex gap-1 justify-center mb-2">
+                      {[
+                        { emoji: '🌹', price: '$5' },
+                        { emoji: '💎', price: '$25' },
+                        { emoji: '👑', price: '$50' }
+                      ].map((gift, i) => (
+                        <Button key={i} size="sm" variant="outline" className="h-8 px-2 text-xs border-purple-300 hover:bg-purple-50">
+                          {gift.emoji} {gift.price}
                         </Button>
                       ))}
                     </div>
@@ -1306,147 +1345,75 @@ export default function MyCreatorProfile() {
                         <Send className="h-4 w-4" />
                       </Button>
                     </div>
-                    <div className="text-xs text-gray-500 text-center">
-                      Be kind and respectful in the chat 🤗
-                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </TabsContent>
 
-          <TabsContent value="gifts" className="mt-6">
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Gifts & Rewards</h3>
-                <div className="flex gap-2">
-                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
-                    <Gift className="h-4 w-4 mr-2" />
-                    Send Gift
-                  </Button>
-                  <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
-                    <Sparkles className="h-4 w-4 mr-2" />
-                    Gift Store
-                  </Button>
-                </div>
-              </div>
-
-              {/* Gift Stats */}
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Gifts Received</div>
-                    <div className="text-2xl font-bold">1,247</div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Gift Value</div>
-                    <div className="text-2xl font-bold">$3,890</div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">Top Supporter</div>
-                    <div className="text-lg font-bold">@fashionlover</div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-4">
-                  <div className="space-y-2">
-                    <div className="text-sm text-gray-600">This Month</div>
-                    <div className="text-2xl font-bold">89</div>
-                  </div>
-                </Card>
-              </div>
-
-              {/* Enhanced Recent Gifts */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                  { id: 1, name: "Diamond Crown", emoji: "👑", value: 50, sender: "StyleKing", time: "2 min ago", streak: 5, message: "You're absolutely stunning!" },
-                  { id: 2, name: "Golden Rose", emoji: "🌹", value: 25, sender: "FashionLover", time: "15 min ago", streak: 1, message: "Love your style!" },
-                  { id: 3, name: "Sparkle Heart", emoji: "💖", value: 15, sender: "TrendSetter", time: "1 hour ago", streak: 3, message: "Keep inspiring us!" },
-                  { id: 4, name: "Fire Boost", emoji: "🔥", value: 10, sender: "StyleFan", time: "2 hours ago", streak: 1, message: "So fashionable!" },
-                  { id: 5, name: "Star Power", emoji: "⭐", value: 20, sender: "GlamQueen", time: "3 hours ago", streak: 7, message: "You're amazing!" },
-                  { id: 6, name: "Rainbow Kiss", emoji: "🌈", value: 35, sender: "ColorLover", time: "5 hours ago", streak: 2, message: "Beautiful content!" }
-                ].map((gift) => (
-                  <Card key={gift.id} className="border-2 border-black p-4 hover:shadow-lg transition-all group cursor-pointer">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="text-2xl group-hover:scale-110 transition-transform">{gift.emoji}</div>
-                          <div>
-                            <div className="font-medium">{gift.name}</div>
-                            {gift.streak > 1 && (
-                              <div className="text-xs text-orange-600 flex items-center gap-1">
-                                <Flame className="h-3 w-3" />
-                                <span>{gift.streak}x streak!</span>
-                              </div>
-                            )}
+              {/* Recent Gifts & Top Supporters */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Recent Gifts */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold flex items-center gap-2">
+                    <Gift className="h-5 w-5 text-purple-500" />
+                    Recent Gifts
+                  </h4>
+                  <div className="space-y-3">
+                    {[
+                      { id: 1, name: "Diamond Crown", emoji: "👑", value: 50, sender: "StyleKing", time: "2 min ago", message: "You're stunning!" },
+                      { id: 2, name: "Golden Rose", emoji: "🌹", value: 25, sender: "FashionLover", time: "15 min ago", message: "Love your style!" },
+                      { id: 3, name: "Sparkle Heart", emoji: "💖", value: 15, sender: "TrendSetter", time: "1 hour ago", message: "Keep inspiring!" }
+                    ].map((gift) => (
+                      <Card key={gift.id} className="border border-gray-200 p-3 hover:shadow-md transition-all">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="text-xl">{gift.emoji}</div>
+                            <div>
+                              <div className="font-medium text-sm">{gift.name}</div>
+                              <div className="text-xs text-gray-600">from @{gift.sender}</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-purple-500 text-white">${gift.value}</Badge>
+                            <div className="text-xs text-gray-500 mt-1">{gift.time}</div>
                           </div>
                         </div>
-                        <div className="text-right">
-                          <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">${gift.value}</Badge>
-                          <div className="text-xs text-gray-500 mt-1">{gift.time}</div>
-                        </div>
-                      </div>
-                      <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-                        <div className="text-sm text-gray-600 mb-1">
-                          From: <span className="font-medium text-purple-600">@{gift.sender}</span>
-                        </div>
-                        <div className="text-xs text-gray-700 italic">"{gift.message}"</div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button size="sm" variant="outline" className="flex-1 h-7 text-xs">
-                          <Heart className="h-3 w-3 mr-1" />
-                          Thank
-                        </Button>
-                        <Button size="sm" variant="outline" className="flex-1 h-7 text-xs">
-                          <MessageCircle className="h-3 w-3 mr-1" />
-                          Reply
-                        </Button>
-                      </div>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-
-              {/* Gift Leaderboard */}
-              <div className="mt-8">
-                <h4 className="font-semibold mb-4 flex items-center gap-2">
-                  <Trophy className="h-5 w-5 text-yellow-500" />
-                  Top Supporters This Month
-                </h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {[
-                    { rank: 1, user: "StyleKing", amount: 450, gifts: 23, badge: "👑", color: "from-yellow-400 to-orange-500" },
-                    { rank: 2, user: "FashionLover", amount: 320, gifts: 18, badge: "🥈", color: "from-gray-300 to-gray-500" },
-                    { rank: 3, user: "TrendSetter", amount: 280, gifts: 15, badge: "🥉", color: "from-orange-400 to-yellow-600" }
-                  ].map((supporter) => (
-                    <Card key={supporter.rank} className={`border-2 border-black p-4 bg-gradient-to-br ${supporter.color} text-white`}>
-                      <div className="text-center space-y-2">
-                        <div className="text-3xl">{supporter.badge}</div>
-                        <div className="font-bold">@{supporter.user}</div>
-                        <div className="text-sm opacity-90">${supporter.amount} • {supporter.gifts} gifts</div>
-                      </div>
-                    </Card>
-                  ))}
+                      </Card>
+                    ))}
+                  </div>
                 </div>
-              </div>
 
-              {/* Gift Store Preview */}
-              <div className="border-t border-gray-200 pt-6">
-                <h4 className="font-semibold mb-4">Gift Store</h4>
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                  {['💖', '🌟', '🎁', '💎', '👑', '🔥'].map((emoji, index) => (
-                    <Card key={index} className="border-2 border-black p-3 text-center hover:bg-gray-50 cursor-pointer">
-                      <div className="text-2xl mb-1">{emoji}</div>
-                      <div className="text-xs font-medium">${(index + 1) * 2}</div>
-                    </Card>
-                  ))}
+                {/* Top Supporters */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold flex items-center gap-2">
+                    <Trophy className="h-5 w-5 text-yellow-500" />
+                    Top Supporters
+                  </h4>
+                  <div className="space-y-3">
+                    {[
+                      { rank: 1, user: "StyleKing", amount: 450, badge: "👑", color: "bg-gradient-to-r from-yellow-400 to-orange-500" },
+                      { rank: 2, user: "FashionLover", amount: 320, badge: "🥈", color: "bg-gradient-to-r from-gray-300 to-gray-500" },
+                      { rank: 3, user: "TrendSetter", amount: 280, badge: "🥉", color: "bg-gradient-to-r from-orange-400 to-yellow-600" }
+                    ].map((supporter) => (
+                      <Card key={supporter.rank} className={`border border-gray-200 p-3 ${supporter.color} text-white`}>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="text-2xl">{supporter.badge}</div>
+                            <div className="font-bold">@{supporter.user}</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">${supporter.amount}</div>
+                            <div className="text-xs opacity-90">this month</div>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </TabsContent>
+
+
 
           <TabsContent value="analytics" className="mt-6">
             <div className="space-y-6">
