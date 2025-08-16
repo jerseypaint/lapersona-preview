@@ -1430,19 +1430,19 @@ export default function MyCreatorProfile() {
                         </div>
                       </div>
                       {/* Live reactions and gifts floating */}
-                      <div className="absolute right-4 bottom-4 flex flex-col gap-2">
+                      <div className="absolute right-2 sm:right-4 bottom-4 flex flex-col gap-2 items-end">
                         {[
                           { emoji: '💖', type: 'reaction' },
                           { emoji: '👑', type: 'gift', value: '$50' },
                           { emoji: '🔥', type: 'reaction' },
                           { emoji: '🌹', type: 'gift', value: '$25' }
                         ].map((item, i) => (
-                          <div key={i} className="relative">
-                            <div className="text-2xl animate-bounce" style={{animationDelay: `${i * 0.2}s`}}>
+                          <div key={i} className="flex items-center gap-1">
+                            <div className="text-lg sm:text-2xl animate-bounce" style={{animationDelay: `${i * 0.2}s`}}>
                               {item.emoji}
                             </div>
                             {item.type === 'gift' && (
-                              <div className="absolute -right-8 top-0 text-xs bg-purple-500 text-white px-1 rounded animate-pulse">
+                              <div className="text-xs bg-purple-500 text-white px-1.5 py-0.5 rounded-full animate-pulse font-medium">
                                 {item.value}
                               </div>
                             )}
@@ -1479,9 +1479,9 @@ export default function MyCreatorProfile() {
                               <div className="text-xs font-medium text-gray-900">{msg.user}</div>
                               {msg.verified && <Badge className="h-3 w-3 p-0 bg-blue-500">✓</Badge>}
                               {msg.gift && (
-                                <div className="flex items-center gap-1">
+                                <div className="flex items-center gap-1 ml-1">
                                   <span className="text-sm">{msg.gift}</span>
-                                  <Badge className="text-xs bg-purple-500 text-white">${msg.giftValue}</Badge>
+                                  <Badge className="text-xs bg-purple-500 text-white px-1.5 py-0.5">${msg.giftValue}</Badge>
                                 </div>
                               )}
                               <span className="text-xs text-gray-500 ml-auto">{msg.time}</span>
@@ -1502,14 +1502,15 @@ export default function MyCreatorProfile() {
                         </Button>
                       ))}
                     </div>
-                    <div className="flex gap-1 justify-center mb-2">
+                    <div className="flex gap-2 justify-center mb-2">
                       {[
                         { emoji: '🌹', price: '$5' },
                         { emoji: '💎', price: '$25' },
                         { emoji: '👑', price: '$50' }
                       ].map((gift, i) => (
-                        <Button key={i} size="sm" variant="outline" className="h-8 px-2 text-xs border-2 border-black bg-white hover:bg-gray-100">
-                          {gift.emoji} {gift.price}
+                        <Button key={i} size="sm" variant="outline" className="h-8 px-3 text-xs border-2 border-black bg-white hover:bg-gray-100 flex items-center gap-1">
+                          <span className="text-sm">{gift.emoji}</span>
+                          <span className="font-medium">{gift.price}</span>
                         </Button>
                       ))}
                     </div>
