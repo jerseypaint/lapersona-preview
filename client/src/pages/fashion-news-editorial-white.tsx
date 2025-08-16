@@ -1212,7 +1212,6 @@ export default function FashionNewsEditorial() {
   };
 
   return (
-    <>
     <div className="min-h-screen bg-white text-black">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="mb-8">
@@ -6713,6 +6712,15 @@ The transformation is already underway. Fashion's future will be defined not jus
     {showAnalyzeTextDetails && (
       <Dialog open={showAnalyzeTextDetails} onOpenChange={setShowAnalyzeTextDetails}>
         <DialogContent className="bg-white border-black text-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <div>Analyze Text Details Modal Content</div>
+        </DialogContent>
+      </Dialog>
+    )}
+    </div>
+  );
+}
+
+export default FashionNewsEditorialWhite;
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3 text-black text-2xl">
               <Brain className="h-8 w-8 text-black" />
@@ -12260,3 +12268,8 @@ The transformation is already underway. Fashion's future will be defined not jus
         </DialogContent>
       </Dialog>
     )}
+    </div>
+  );
+}
+
+export default FashionNewsEditorialWhite;
