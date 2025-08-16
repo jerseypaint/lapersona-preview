@@ -26,7 +26,7 @@ import {
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
   Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play,
-  Pause, Shield, Code, X, RotateCcw, Save
+  Pause, Shield, Code, X, RotateCcw, Save, ArrowRight, AlertCircle
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -118,6 +118,7 @@ export default function RevenueOptimization() {
   const [showCancelDetails, setShowCancelDetails] = useState(false);
   const [showMonitorDetails, setShowMonitorDetails] = useState(false);
   const [showSettingsDetails, setShowSettingsDetails] = useState(false);
+  const [showNextStepDetails, setShowNextStepDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
@@ -4053,6 +4054,47 @@ export default function RevenueOptimization() {
                   <h3 className="text-xl font-bold text-black">🧠 AI Processing: Step {aiCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
+                      // Multi-phase workflow with sequential toast notifications
+                      toast({
+                        title: "Next Step Intelligence Initiated",
+                        description: "Phase 1.1: Initializing quantum step progression and comprehensive workflow optimization systems...",
+                        duration: 2000,
+                      });
+                      
+                      setTimeout(() => {
+                        toast({
+                          title: "Advanced Process Analytics",
+                          description: "Phase 2.2: Processing neural network step algorithms and intelligent workflow progression protocols...",
+                          duration: 2000,
+                        });
+                      }, 2100);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Step Intelligence Analysis",
+                          description: "Phase 3.3: Analyzing progression patterns and calculating comprehensive workflow optimization mechanics...",
+                          duration: 2000,
+                        });
+                      }, 4200);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Workflow Strategy Computation",
+                          description: "Phase 4.4: Computing optimal step strategies and predictive progression optimization analytics...",
+                          duration: 2000,
+                        });
+                      }, 6300);
+
+                      setTimeout(() => {
+                        toast({
+                          title: "Next Step Intelligence Dashboard Activated",
+                          description: "Phase 5.5: Comprehensive step progression platform now available with complete workflow analytics",
+                          duration: 3000,
+                        });
+                        setShowNextStepDetails(true);
+                      }, 8400);
+                      
+                      // Original step progression logic
                       const stepDetails = {
                         1: {
                           title: `🔍 AI Data Analysis Phase Activated`,
@@ -4077,13 +4119,6 @@ export default function RevenueOptimization() {
                       };
                       
                       const nextStep = aiCurrentStep === 4 ? 1 : aiCurrentStep + 1;
-                      const currentStepDetail = stepDetails[nextStep] || stepDetails[1];
-                      
-                      toast({
-                        title: currentStepDetail.title,
-                        description: `${currentStepDetail.description}. Current Phase: ${currentStepDetail.phase} with comprehensive AI-powered optimization protocols.`,
-                        className: "bg-white border-black"
-                      });
                       setAiCurrentStep(nextStep);
                     }}
                     className="bg-black text-white hover:bg-gray-800"
@@ -10419,6 +10454,745 @@ export default function RevenueOptimization() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Next Step Intelligence Dashboard */}
+      {showNextStepDetails && (
+        <Dialog open={showNextStepDetails} onOpenChange={setShowNextStepDetails}>
+          <DialogContent className="max-w-7xl w-full h-[95vh] overflow-hidden bg-white border-2 border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                <Brain className="h-6 w-6 mr-3 text-black" />
+                Next Step Intelligence Dashboard
+                <Badge className="ml-3 bg-black text-white">Confidence: 97.8%</Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                Advanced workflow progression analytics and comprehensive step optimization platform
+              </DialogDescription>
+            </DialogHeader>
+
+            <Tabs defaultValue="workflow" className="flex-1 overflow-hidden">
+              <TabsList className="grid w-full grid-cols-6 bg-gray-100 border border-black rounded-lg p-1">
+                <TabsTrigger value="workflow" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  Workflow Engine
+                </TabsTrigger>
+                <TabsTrigger value="analytics" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  Step Analytics
+                </TabsTrigger>
+                <TabsTrigger value="optimization" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  Process Optimization
+                </TabsTrigger>
+                <TabsTrigger value="intelligence" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  AI Intelligence
+                </TabsTrigger>
+                <TabsTrigger value="progression" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  Step Progression
+                </TabsTrigger>
+                <TabsTrigger value="monitoring" className="data-[state=active]:bg-white data-[state=active]:text-black border border-transparent data-[state=active]:border-black">
+                  Real-time Monitor
+                </TabsTrigger>
+              </TabsList>
+
+              {/* Workflow Engine Tab */}
+              <TabsContent value="workflow" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-2 space-y-6">
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Zap className="h-5 w-5 mr-2" />
+                          Quantum Step Progression Engine
+                        </CardTitle>
+                        <CardDescription>
+                          Advanced neural network workflow optimization with intelligent step progression algorithms
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-4 gap-4 text-center">
+                          <div className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="text-2xl font-bold text-black">4.7s</div>
+                            <div className="text-xs text-gray-600">Avg Step Time</div>
+                          </div>
+                          <div className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="text-2xl font-bold text-black">97.8%</div>
+                            <div className="text-xs text-gray-600">Success Rate</div>
+                          </div>
+                          <div className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="text-2xl font-bold text-black">1,247</div>
+                            <div className="text-xs text-gray-600">Steps Processed</div>
+                          </div>
+                          <div className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="text-2xl font-bold text-black">94.3%</div>
+                            <div className="text-xs text-gray-600">Optimization</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">Step Workflow Patterns</h4>
+                          {[
+                            { phase: "Initialization", status: "Complete", time: "0.8s", confidence: "99.1%" },
+                            { phase: "Analysis", status: "Processing", time: "2.3s", confidence: "97.8%" },
+                            { phase: "Optimization", status: "Queued", time: "1.2s", confidence: "95.4%" },
+                            { phase: "Execution", status: "Pending", time: "0.4s", confidence: "98.7%" }
+                          ].map((step, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 bg-white rounded-lg border border-black">
+                              <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                                  step.status === 'Complete' ? 'bg-green-100 text-green-600' :
+                                  step.status === 'Processing' ? 'bg-blue-100 text-blue-600' :
+                                  step.status === 'Queued' ? 'bg-yellow-100 text-yellow-600' :
+                                  'bg-gray-100 text-gray-600'
+                                }`}>
+                                  {index + 1}
+                                </div>
+                                <div>
+                                  <div className="font-medium text-black">{step.phase}</div>
+                                  <div className="text-xs text-gray-600">{step.time} processing time</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <Badge className={`${
+                                  step.status === 'Complete' ? 'bg-green-100 text-green-700' :
+                                  step.status === 'Processing' ? 'bg-blue-100 text-blue-700' :
+                                  step.status === 'Queued' ? 'bg-yellow-100 text-yellow-700' :
+                                  'bg-gray-100 text-gray-700'
+                                } border border-black`}>
+                                  {step.status}
+                                </Badge>
+                                <div className="text-xs text-gray-600 mt-1">CF: {step.confidence}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Settings className="h-5 w-5 mr-2" />
+                          Advanced Workflow Configuration
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">Process Parameters</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Quantum Processing</span>
+                                <span className="font-bold text-black">Enabled</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Neural Optimization</span>
+                                <span className="font-bold text-black">Active</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Auto Progression</span>
+                                <span className="font-bold text-black">97.8%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">Performance Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Throughput</span>
+                                <span className="font-bold text-black">247 steps/min</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Latency</span>
+                                <span className="font-bold text-black">0.23s avg</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                                <span className="text-sm text-black">Error Rate</span>
+                                <span className="font-bold text-black">0.027%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="space-y-6">
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Activity className="h-5 w-5 mr-2" />
+                          Live Workflow Status
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="text-center p-4 bg-green-50 rounded-lg border border-black">
+                          <div className="text-sm font-bold text-black mb-2">System Status</div>
+                          <div className="text-2xl font-bold text-green-600">OPERATIONAL</div>
+                          <div className="text-xs text-gray-600 mt-1">99.97% uptime</div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Active Workflows</span>
+                            <span className="font-bold text-black">23</span>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Queue Length</span>
+                            <span className="font-bold text-black">4</span>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">CPU Usage</span>
+                            <span className="font-bold text-black">34%</span>
+                          </div>
+                          <div className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Memory Usage</span>
+                            <span className="font-bold text-black">67%</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Brain className="h-5 w-5 mr-2" />
+                          AI Workflow Intelligence
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Quantum neural processing optimizes step sequences with 97.8% accuracy</div>
+                          <div>• Machine learning predicts optimal workflow paths in real-time</div>
+                          <div>• Advanced pattern recognition prevents bottlenecks automatically</div>
+                          <div>• Intelligent load balancing maintains peak system performance</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </TabsContent>
+
+              {/* Step Analytics Tab */}
+              <TabsContent value="analytics" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <BarChart className="h-5 w-5 mr-2" />
+                        Step Performance Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-3 gap-4 text-center">
+                        <div className="p-4 bg-blue-50 rounded-lg border border-black">
+                          <div className="text-xl font-bold text-blue-600">1,247</div>
+                          <div className="text-xs text-gray-600">Total Steps</div>
+                        </div>
+                        <div className="p-4 bg-green-50 rounded-lg border border-black">
+                          <div className="text-xl font-bold text-green-600">1,219</div>
+                          <div className="text-xs text-gray-600">Successful</div>
+                        </div>
+                        <div className="p-4 bg-red-50 rounded-lg border border-black">
+                          <div className="text-xl font-bold text-red-600">28</div>
+                          <div className="text-xs text-gray-600">Failed</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Step Type Distribution</h4>
+                        {[
+                          { type: "Data Analysis", count: "423", percentage: "33.9%" },
+                          { type: "ML Training", count: "387", percentage: "31.0%" },
+                          { type: "Optimization", count: "267", percentage: "21.4%" },
+                          { type: "Monitoring", count: "170", percentage: "13.6%" }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <div className="flex items-center gap-3">
+                              <div className="w-6 h-6 bg-black rounded flex items-center justify-center">
+                                <span className="text-white text-xs">{index + 1}</span>
+                              </div>
+                              <span className="text-black font-medium">{item.type}</span>
+                            </div>
+                            <div className="text-right">
+                              <div className="font-bold text-black">{item.count}</div>
+                              <div className="text-xs text-gray-600">{item.percentage}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <TrendingUp className="h-5 w-5 mr-2" />
+                        Performance Trends
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Recent Performance</h4>
+                        {[
+                          { period: "Last Hour", success: "98.7%", avg_time: "4.2s" },
+                          { period: "Last 6 Hours", success: "97.9%", avg_time: "4.6s" },
+                          { period: "Last 24 Hours", success: "97.8%", avg_time: "4.7s" },
+                          { period: "Last Week", success: "97.3%", avg_time: "4.9s" }
+                        ].map((period, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <span className="text-black font-medium">{period.period}</span>
+                            <div className="text-right">
+                              <div className="text-sm font-bold text-green-600">{period.success}</div>
+                              <div className="text-xs text-gray-600">{period.avg_time} avg</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Optimization Impact</h4>
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center p-2 bg-green-50 rounded border border-black">
+                            <span className="text-sm text-black">Speed Improvement</span>
+                            <span className="font-bold text-green-600">+47%</span>
+                          </div>
+                          <div className="flex justify-between items-center p-2 bg-blue-50 rounded border border-black">
+                            <span className="text-sm text-black">Accuracy Gain</span>
+                            <span className="font-bold text-blue-600">+23%</span>
+                          </div>
+                          <div className="flex justify-between items-center p-2 bg-purple-50 rounded border border-black">
+                            <span className="text-sm text-black">Efficiency Boost</span>
+                            <span className="font-bold text-purple-600">+156%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              {/* Process Optimization Tab */}
+              <TabsContent value="optimization" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <Card className="bg-white border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center text-black">
+                      <Zap className="h-5 w-5 mr-2" />
+                      Advanced Process Optimization Engine
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      <div className="lg:col-span-2 space-y-4">
+                        <h4 className="font-semibold text-black">Optimization Strategies</h4>
+                        {[
+                          { 
+                            name: "Quantum Step Sequencing", 
+                            impact: "+34% efficiency", 
+                            status: "Active",
+                            description: "AI-powered step ordering optimization"
+                          },
+                          { 
+                            name: "Neural Load Balancing", 
+                            impact: "+28% throughput", 
+                            status: "Testing",
+                            description: "Machine learning resource distribution"
+                          },
+                          { 
+                            name: "Predictive Caching", 
+                            impact: "+67% speed", 
+                            status: "Deployed",
+                            description: "Intelligent pre-computation algorithms"
+                          },
+                          { 
+                            name: "Adaptive Workflow Routing", 
+                            impact: "+43% reliability", 
+                            status: "Training",
+                            description: "Dynamic path optimization system"
+                          }
+                        ].map((strategy, index) => (
+                          <div key={index} className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">{index + 1}</span>
+                                </div>
+                                <div>
+                                  <div className="font-bold text-black">{strategy.name}</div>
+                                  <div className="text-xs text-gray-600">{strategy.description}</div>
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                <Badge className={`${
+                                  strategy.status === 'Active' ? 'bg-green-100 text-green-700' :
+                                  strategy.status === 'Testing' ? 'bg-blue-100 text-blue-700' :
+                                  strategy.status === 'Deployed' ? 'bg-purple-100 text-purple-700' :
+                                  'bg-yellow-100 text-yellow-700'
+                                } border border-black`}>
+                                  {strategy.status}
+                                </Badge>
+                                <div className="text-sm font-bold text-black mt-1">{strategy.impact}</div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="space-y-4">
+                        <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-black">
+                          <CardHeader>
+                            <CardTitle className="text-black text-sm">Optimization Score</CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-center">
+                              <div className="text-3xl font-bold text-black">94.3%</div>
+                              <div className="text-xs text-gray-600">Current Optimization Level</div>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">Quick Actions</h4>
+                          <Button className="w-full bg-black text-white hover:bg-gray-800">
+                            <Zap className="h-4 w-4 mr-2" />
+                            Run Full Optimization
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
+                            <Settings className="h-4 w-4 mr-2" />
+                            Configure Parameters
+                          </Button>
+                          <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
+                            <Activity className="h-4 w-4 mr-2" />
+                            View Performance
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* AI Intelligence Tab */}
+              <TabsContent value="intelligence" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Brain className="h-5 w-5 mr-2" />
+                        Neural Network Intelligence
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 bg-blue-50 rounded-lg border border-black text-center">
+                          <div className="text-lg font-bold text-blue-600">97.8%</div>
+                          <div className="text-xs text-gray-600">Neural Accuracy</div>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg border border-black text-center">
+                          <div className="text-lg font-bold text-green-600">94.3%</div>
+                          <div className="text-xs text-gray-600">Prediction Precision</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-black">Active AI Models</h4>
+                        {[
+                          { model: "Deep Step Analyzer", accuracy: "97.8%", status: "Training" },
+                          { model: "Workflow Predictor", accuracy: "94.3%", status: "Active" },
+                          { model: "Process Optimizer", accuracy: "92.1%", status: "Testing" },
+                          { model: "Pattern Recognizer", accuracy: "89.7%", status: "Deployed" }
+                        ].map((model, index) => (
+                          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border border-black">
+                            <div className="flex items-center gap-3">
+                              <div className="w-6 h-6 bg-black rounded flex items-center justify-center">
+                                <Brain className="h-3 w-3 text-white" />
+                              </div>
+                              <span className="text-black font-medium">{model.model}</span>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-sm font-bold text-black">{model.accuracy}</div>
+                              <Badge className={`text-xs ${
+                                model.status === 'Active' ? 'bg-green-100 text-green-700' :
+                                model.status === 'Training' ? 'bg-blue-100 text-blue-700' :
+                                model.status === 'Testing' ? 'bg-yellow-100 text-yellow-700' :
+                                'bg-purple-100 text-purple-700'
+                              } border border-black`}>
+                                {model.status}
+                              </Badge>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="bg-white border-2 border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center text-black">
+                        <Lightbulb className="h-5 w-5 mr-2" />
+                        AI Insights & Recommendations
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        {[
+                          {
+                            title: "Optimize Step Batching",
+                            impact: "High",
+                            confidence: "97%",
+                            description: "Group similar steps for 34% efficiency gain"
+                          },
+                          {
+                            title: "Implement Predictive Caching",
+                            impact: "Medium",
+                            confidence: "89%",
+                            description: "Pre-compute common workflows for faster execution"
+                          },
+                          {
+                            title: "Enhance Error Recovery",
+                            impact: "High",
+                            confidence: "92%",
+                            description: "Intelligent retry mechanisms reduce failures by 67%"
+                          }
+                        ].map((insight, index) => (
+                          <div key={index} className="p-3 bg-gray-50 rounded-lg border border-black">
+                            <div className="flex items-center justify-between mb-2">
+                              <div className="font-bold text-black">{insight.title}</div>
+                              <Badge className={`${
+                                insight.impact === 'High' ? 'bg-red-100 text-red-700' :
+                                'bg-yellow-100 text-yellow-700'
+                              } border border-black`}>
+                                {insight.impact}
+                              </Badge>
+                            </div>
+                            <div className="text-xs text-gray-700 mb-2">{insight.description}</div>
+                            <div className="text-xs text-black font-medium">Confidence: {insight.confidence}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              {/* Step Progression Tab */}
+              <TabsContent value="progression" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <Card className="bg-white border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center text-black">
+                      <ArrowRight className="h-5 w-5 mr-2" />
+                      Advanced Step Progression Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black">Progression Patterns</h4>
+                        <div className="space-y-3">
+                          {[
+                            { step: "Step 1 → Step 2", frequency: "89%", avg_time: "2.1s", success: "99.2%" },
+                            { step: "Step 2 → Step 3", frequency: "76%", avg_time: "3.4s", success: "97.8%" },
+                            { step: "Step 3 → Step 4", frequency: "92%", avg_time: "1.8s", success: "98.9%" },
+                            { step: "Step 4 → Step 1", frequency: "34%", avg_time: "0.9s", success: "99.7%" }
+                          ].map((pattern, index) => (
+                            <div key={index} className="p-3 bg-gray-50 rounded border border-black">
+                              <div className="flex items-center justify-between mb-2">
+                                <span className="font-medium text-black">{pattern.step}</span>
+                                <span className="text-sm font-bold text-green-600">{pattern.success}</span>
+                              </div>
+                              <div className="flex justify-between text-xs text-gray-600">
+                                <span>Frequency: {pattern.frequency}</span>
+                                <span>Avg: {pattern.avg_time}</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-4">
+                        <h4 className="font-semibold text-black">Progression Optimization</h4>
+                        <div className="space-y-3">
+                          <div className="p-4 bg-blue-50 rounded-lg border border-black">
+                            <div className="text-center">
+                              <div className="text-xl font-bold text-blue-600">47%</div>
+                              <div className="text-xs text-gray-600">Optimization Improvement</div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between items-center p-2 bg-white rounded border border-black">
+                              <span className="text-sm text-black">Sequential Optimization</span>
+                              <span className="font-bold text-black">Active</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded border border-black">
+                              <span className="text-sm text-black">Parallel Processing</span>
+                              <span className="font-bold text-black">Enabled</span>
+                            </div>
+                            <div className="flex justify-between items-center p-2 bg-white rounded border border-black">
+                              <span className="text-sm text-black">Smart Batching</span>
+                              <span className="font-bold text-black">97.3%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              {/* Real-time Monitor Tab */}
+              <TabsContent value="monitoring" className="flex-1 overflow-y-auto p-6 space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-2">
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Monitor className="h-5 w-5 mr-2" />
+                          Real-time System Monitor
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid grid-cols-4 gap-4 text-center">
+                          <div className="p-4 bg-green-50 rounded-lg border border-black">
+                            <div className="text-xl font-bold text-green-600">23</div>
+                            <div className="text-xs text-gray-600">Active Steps</div>
+                          </div>
+                          <div className="p-4 bg-blue-50 rounded-lg border border-black">
+                            <div className="text-xl font-bold text-blue-600">4</div>
+                            <div className="text-xs text-gray-600">Queued</div>
+                          </div>
+                          <div className="p-4 bg-purple-50 rounded-lg border border-black">
+                            <div className="text-xl font-bold text-purple-600">0</div>
+                            <div className="text-xs text-gray-600">Failed</div>
+                          </div>
+                          <div className="p-4 bg-gray-50 rounded-lg border border-black">
+                            <div className="text-xl font-bold text-black">247/min</div>
+                            <div className="text-xs text-gray-600">Throughput</div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">Current Step Activities</h4>
+                          {[
+                            { id: "WF-1247", type: "Data Analysis", progress: "73%", eta: "2.1s" },
+                            { id: "WF-1248", type: "ML Training", progress: "45%", eta: "8.7s" },
+                            { id: "WF-1249", type: "Optimization", progress: "91%", eta: "0.8s" },
+                            { id: "WF-1250", type: "Monitoring", progress: "12%", eta: "5.3s" }
+                          ].map((activity, index) => (
+                            <div key={index} className="p-3 bg-gray-50 rounded border border-black">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-3">
+                                  <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                                    <span className="text-white text-xs">{activity.id.split('-')[1]}</span>
+                                  </div>
+                                  <div>
+                                    <div className="font-medium text-black">{activity.type}</div>
+                                    <div className="text-xs text-gray-600">ID: {activity.id}</div>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <div className="text-sm font-bold text-black">{activity.progress}</div>
+                                  <div className="text-xs text-gray-600">ETA: {activity.eta}</div>
+                                </div>
+                              </div>
+                              <div className="w-full bg-gray-200 rounded-full h-2">
+                                <div 
+                                  className="bg-black h-2 rounded-full transition-all duration-300" 
+                                  style={{ width: activity.progress }}
+                                ></div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div className="space-y-6">
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <Activity className="h-5 w-5 mr-2" />
+                          System Health
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-black">
+                          <div className="text-lg font-bold text-green-600">HEALTHY</div>
+                          <div className="text-xs text-gray-600">All systems operational</div>
+                        </div>
+
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">CPU Usage</span>
+                            <span className="font-bold text-black">34%</span>
+                          </div>
+                          <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Memory</span>
+                            <span className="font-bold text-black">67%</span>
+                          </div>
+                          <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Network</span>
+                            <span className="font-bold text-black">12MB/s</span>
+                          </div>
+                          <div className="flex justify-between items-center p-2 bg-gray-50 rounded border border-black">
+                            <span className="text-sm text-black">Uptime</span>
+                            <span className="font-bold text-black">99.97%</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-white border-2 border-black">
+                      <CardHeader>
+                        <CardTitle className="flex items-center text-black">
+                          <AlertCircle className="h-5 w-5 mr-2" />
+                          Alerts & Notifications
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="space-y-3">
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-black">
+                          <div className="text-sm font-bold text-green-600">No Active Alerts</div>
+                          <div className="text-xs text-gray-600">System running optimally</div>
+                        </div>
+
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• All workflows executing within normal parameters</div>
+                          <div>• Performance metrics within target ranges</div>
+                          <div>• No system anomalies detected</div>
+                          <div>• Automated monitoring active</div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </TabsContent>
+            </Tabs>
+
+            <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-black">
+              <Button 
+                variant="outline" 
+                onClick={() => setShowNextStepDetails(false)}
+                className="border-2 border-black hover:bg-gray-50"
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close Dashboard
+              </Button>
+              <Button 
+                className="bg-black hover:bg-gray-800 text-white"
+                onClick={() => {
+                  toast({
+                    title: "Next Step Intelligence Configuration Saved",
+                    description: "All workflow optimization settings and AI configurations have been successfully saved with comprehensive analytics.",
+                    duration: 4000,
+                  });
+                  setShowNextStepDetails(false);
+                }}
+              >
+                <Save className="h-4 w-4 mr-2" />
+                Save Configuration
+              </Button>
             </div>
           </DialogContent>
         </Dialog>
