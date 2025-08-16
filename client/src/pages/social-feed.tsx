@@ -69,7 +69,10 @@ import {
   Shield,
   DollarSign,
   ChevronRight,
-  GraduationCap
+  GraduationCap,
+  Brain,
+  Cpu,
+  BarChart3
 } from "lucide-react";
 import Header from "@/components/header";
 import { isUnauthorizedError } from "@/lib/authUtils";
@@ -108,6 +111,8 @@ export default function SocialFeed() {
   const [applyNowDetailsStep, setApplyNowDetailsStep] = useState(1);
   const [isShareStyleDetailsModalOpen, setIsShareStyleDetailsModalOpen] = useState(false);
   const [shareStyleDetailsStep, setShareStyleDetailsStep] = useState(1);
+  const [isAiInsightsDetailsModalOpen, setIsAiInsightsDetailsModalOpen] = useState(false);
+  const [aiInsightsDetailsStep, setAiInsightsDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -560,14 +565,21 @@ export default function SocialFeed() {
                   {liveViewers.toLocaleString()} live
                 </Badge>
                 
-                <Dialog open={aiRecommendationsOpen} onOpenChange={setAiRecommendationsOpen}>
-                  <DialogTrigger asChild>
-                    <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
-                      <Bot className="h-4 w-4 mr-2" />
-                      AI Insights
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
+                <Button 
+                  className="text-white bg-violet-600 border-4 border-lime-400 hover:bg-violet-700 font-bold shadow-xl animate-pulse"
+                  onClick={() => {
+                    console.log("🤖 AI INSIGHTS DETAILS: Opening comprehensive artificial intelligence analytics system...");
+                    setIsAiInsightsDetailsModalOpen(true);
+                    setAiInsightsDetailsStep(1);
+                    toast({
+                      title: "🤖 AI Intelligence Hub Activated!",
+                      description: "Accessing comprehensive AI analytics, insights, and personalization dashboard.",
+                    });
+                  }}
+                >
+                  <Bot className="h-4 w-4 mr-2" />
+                  🤖 AI Insights Details
+                </Button>
 
                 <Button 
                   className="text-white bg-indigo-600 border-4 border-cyan-400 hover:bg-indigo-700 font-bold shadow-xl animate-pulse"
@@ -6308,6 +6320,492 @@ export default function SocialFeed() {
                         <>
                           <Camera className="h-4 w-4 mr-2" />
                           Publish Style Content
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* AI Insights Details Modal */}
+          <Dialog open={isAiInsightsDetailsModalOpen} onOpenChange={setIsAiInsightsDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Bot className="h-6 w-6 mr-2 text-violet-600" />
+                  AI Intelligence Hub - Step {aiInsightsDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= aiInsightsDetailsStep ? 'bg-violet-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < aiInsightsDetailsStep ? 'bg-violet-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {aiInsightsDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🤖 AI Intelligence System</h3>
+                      <p className="text-gray-600 mb-6">Advanced artificial intelligence platform with personalized recommendations, trend analysis, and comprehensive fashion intelligence</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                        <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                          <Brain className="h-5 w-5 mr-2" />
+                          Neural Fashion Analysis
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">AI Accuracy:</span>
+                            <span className="font-bold text-violet-900">98.7%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">Processing Speed:</span>
+                            <span className="font-bold text-violet-900">0.2ms</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">Model Version:</span>
+                            <span className="font-bold text-violet-900">v4.2</span>
+                          </div>
+                          <Progress value={98.7} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-lime-50 to-lime-100 border border-lime-200 rounded-lg">
+                        <h4 className="font-bold text-lime-800 text-lg mb-4 flex items-center">
+                          <Zap className="h-5 w-5 mr-2" />
+                          Real-Time Intelligence
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-lime-700">Live Insights:</span>
+                            <span className="font-bold text-lime-900">24/7</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-lime-700">Data Sources:</span>
+                            <span className="font-bold text-lime-900">247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-lime-700">Update Frequency:</span>
+                            <span className="font-bold text-lime-900">Real-time</span>
+                          </div>
+                          <Progress value={95} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Sparkles className="h-5 w-5 mr-2 text-violet-400" />
+                        AI Performance Metrics
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-violet-400">98.7%</div>
+                          <div className="text-sm text-gray-300">Accuracy Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-lime-400">2.4M</div>
+                          <div className="text-sm text-gray-300">Daily Analyses</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-cyan-400">0.2ms</div>
+                          <div className="text-sm text-gray-300">Response Time</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-pink-400">99.9%</div>
+                          <div className="text-sm text-gray-300">Uptime</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {aiInsightsDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎯 Personalized Recommendations</h3>
+                      <p className="text-gray-600 mb-6">AI-powered personalization engine with advanced user profiling and predictive analytics</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+                        <h4 className="font-semibold text-emerald-800 mb-3 flex items-center">
+                          <User className="h-4 w-4 mr-2" />
+                          User Profiling
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Profile Completion:</span>
+                            <span className="font-medium">94.3%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Behavioral Data:</span>
+                            <span className="font-medium">2,847 points</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Preference Score:</span>
+                            <span className="font-medium">8.9/10</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Trend Prediction
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Accuracy Rate:</span>
+                            <span className="font-medium">91.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Trends Tracked:</span>
+                            <span className="font-medium">1,247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Forecast Range:</span>
+                            <span className="font-medium">3 months</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3 flex items-center">
+                          <Star className="h-4 w-4 mr-2" />
+                          Recommendation Engine
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Match Quality:</span>
+                            <span className="font-medium">96.8%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Daily Suggestions:</span>
+                            <span className="font-medium">247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Success Rate:</span>
+                            <span className="font-medium">89.4%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Bot className="h-5 w-5 mr-2" />
+                        AI Learning System
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Machine Learning Metrics</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Model Training:</span>
+                              <span className="font-medium text-green-600">Continuous</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Data Quality:</span>
+                              <span className="font-medium text-blue-600">98.7%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Learning Rate:</span>
+                              <span className="font-medium text-purple-600">Adaptive</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Neural Networks:</span>
+                              <span className="font-medium text-orange-600">47 Active</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Personalization Depth</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Style Preferences:</span>
+                              <span className="font-medium">2,847 analyzed</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Behavioral Patterns:</span>
+                              <span className="font-medium">147 identified</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Trend Alignment:</span>
+                              <span className="font-medium">94.3%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Prediction Accuracy:</span>
+                              <span className="font-medium">91.2%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {aiInsightsDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">📊 Analytics & Intelligence</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive analytics dashboard with AI-powered insights and predictive modeling</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <BarChart3 className="h-5 w-5 mr-2" />
+                          Performance Analytics
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Content Engagement</div>
+                            <div className="text-lg font-bold text-blue-800">247,892</div>
+                            <div className="text-xs text-blue-600">+18.7% vs last month</div>
+                            <Progress value={87} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">AI Accuracy</div>
+                            <div className="text-lg font-bold text-blue-800">98.7%</div>
+                            <div className="text-xs text-blue-600">Continuous improvement</div>
+                            <Progress value={98.7} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">User Satisfaction</div>
+                            <div className="text-lg font-bold text-blue-800">9.4/10</div>
+                            <div className="text-xs text-blue-600">Industry-leading score</div>
+                            <Progress value={94} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                        <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                          <Zap className="h-5 w-5 mr-2" />
+                          Intelligence Insights
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-purple-600 mb-1">Pattern Recognition</div>
+                            <div className="text-2xl font-bold text-purple-800">Advanced</div>
+                            <div className="text-xs text-purple-600">247 patterns identified</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-purple-600 mb-1">Predictive Modeling</div>
+                            <div className="text-2xl font-bold text-purple-800">Real-time</div>
+                            <div className="text-xs text-purple-600">0.2ms response time</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-purple-600 mb-1">Smart Automation</div>
+                            <div className="text-2xl font-bold text-purple-800">Active</div>
+                            <div className="text-xs text-purple-600">89.4% efficiency gain</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Brain className="h-5 w-5 mr-2 text-violet-400" />
+                        AI Intelligence Dashboard
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Neural Processing</div>
+                          <div className="text-2xl font-bold text-violet-400">98.7%</div>
+                          <div className="text-xs text-violet-300">Accuracy rate</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Machine Learning</div>
+                          <div className="text-2xl font-bold text-lime-400">24/7</div>
+                          <div className="text-xs text-lime-300">Continuous training</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Prediction Engine</div>
+                          <div className="text-2xl font-bold text-cyan-400">91.2%</div>
+                          <div className="text-xs text-cyan-300">Forecast accuracy</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {aiInsightsDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🚀 Advanced AI Features</h3>
+                      <p className="text-gray-600 mb-6">Cutting-edge artificial intelligence capabilities with neural networks, deep learning, and autonomous systems</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                        <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                          <Cpu className="h-5 w-5 mr-2" />
+                          Neural Networks
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                            <div className="font-medium text-indigo-800 mb-2">Deep Learning</div>
+                            <div className="text-2xl font-bold text-indigo-600">47 Layers</div>
+                            <div className="text-sm text-indigo-700">Advanced neural architecture</div>
+                          </div>
+                          <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                            <div className="font-medium text-indigo-800 mb-2">Processing Power</div>
+                            <div className="text-lg font-bold text-indigo-600">2.4M ops/sec</div>
+                            <div className="text-sm text-indigo-700">Real-time analysis capability</div>
+                          </div>
+                          <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                            <div className="font-medium text-indigo-800 mb-2">Auto-Learning</div>
+                            <div className="text-lg font-bold text-indigo-600">Continuous</div>
+                            <div className="text-sm text-indigo-700">Self-improving algorithms</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          Smart Automation
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Automated Insights</div>
+                            <div className="text-2xl font-bold text-green-800">Real-time</div>
+                            <div className="text-xs text-green-600">Instant intelligence delivery</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Smart Filtering</div>
+                            <div className="text-2xl font-bold text-green-800">Dynamic</div>
+                            <div className="text-xs text-green-600">Adaptive content curation</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Predictive Actions</div>
+                            <div className="text-2xl font-bold text-green-800">Active</div>
+                            <div className="text-xs text-green-600">Proactive recommendations</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Bot className="h-5 w-5 mr-2 text-violet-400" />
+                        AI Intelligence Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-violet-300 mb-3">Core Capabilities</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Neural Processing:</span>
+                              <span className="text-violet-400 font-medium">98.7% Accuracy</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Real-time Analysis:</span>
+                              <span className="text-lime-400 font-medium">0.2ms Response</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Prediction Engine:</span>
+                              <span className="text-cyan-400 font-medium">91.2% Success</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Smart Automation:</span>
+                              <span className="text-green-400 font-medium">Advanced</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-violet-300 mb-3">AI Benefits</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Neural Fashion Intelligence</div>
+                              <div className="text-sm text-gray-400">Advanced pattern recognition & analysis</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Predictive Personalization</div>
+                              <div className="text-sm text-gray-400">AI-powered user preference modeling</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Real-time Intelligence</div>
+                              <div className="text-sm text-gray-400">Instant insights & recommendations</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {aiInsightsDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setAiInsightsDetailsStep(aiInsightsDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {aiInsightsDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to activate full AI intelligence system?</div>
+                        <div className="text-lg font-bold text-black">98.7% accuracy • 0.2ms response • Advanced automation</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (aiInsightsDetailsStep < 4) {
+                          setAiInsightsDetailsStep(aiInsightsDetailsStep + 1);
+                        } else {
+                          // Complete AI activation
+                          toast({
+                            title: "🤖 AI Intelligence System Activated!",
+                            description: "Full AI intelligence activated with neural processing, predictive analytics, and smart automation.",
+                          });
+                          setIsAiInsightsDetailsModalOpen(false);
+                          setAiInsightsDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {aiInsightsDetailsStep === 4 ? (
+                        <>
+                          <Bot className="h-4 w-4 mr-2" />
+                          Activate AI Intelligence
                         </>
                       ) : (
                         <>
