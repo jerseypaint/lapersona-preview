@@ -45,6 +45,8 @@ export default function FashionAuthorityLive() {
   const [selectedViewShopData, setSelectedViewShopData] = useState<any>(null);
   const [isExploreTechniquesModalOpen, setIsExploreTechniquesModalOpen] = useState(false);
   const [exploreTechniquesStep, setExploreTechniquesStep] = useState(1);
+  const [isViewPresaleModalOpen, setIsViewPresaleModalOpen] = useState(false);
+  const [viewPresaleStep, setViewPresaleStep] = useState(1);
   const { toast } = useToast();
 
   // Enhanced chat with expert commentary
@@ -883,9 +885,20 @@ export default function FashionAuthorityLive() {
                   <ShoppingBag className="w-16 h-16 mx-auto mb-4 text-gray-400" />
                   <h3 className="text-xl font-semibold text-black mb-2">Presale Access</h3>
                   <p className="text-gray-600 mb-4">Exclusive pre-order access to runway pieces</p>
-                  <Button className="bg-black text-white hover:bg-gray-800">
+                  <Button 
+                    className="bg-gradient-to-r from-violet-600 to-purple-500 text-white hover:from-violet-700 hover:to-purple-600 font-bold shadow-2xl animate-pulse border-4 border-yellow-400"
+                    onClick={() => {
+                      console.log("💎 VIEW PRESALE ITEMS DETAILS: Opening comprehensive presale intelligence system...");
+                      setIsViewPresaleModalOpen(true);
+                      setViewPresaleStep(1);
+                      toast({
+                        title: "💎 Presale Intelligence Hub Activated!",
+                        description: "Accessing comprehensive presale analytics and exclusive runway acquisition intelligence dashboard.",
+                      });
+                    }}
+                  >
                     <CreditCard className="h-4 w-4 mr-2" />
-                    View Presale Items
+                    💎 View Presale Items Details
                   </Button>
                 </div>
               </TabsContent>
@@ -2020,6 +2033,537 @@ export default function FashionAuthorityLive() {
                     <>
                       <Award className="h-4 w-4 mr-2" />
                       Activate Master Access
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* View Presale Items Details Modal */}
+      <Dialog open={isViewPresaleModalOpen} onOpenChange={setIsViewPresaleModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <CreditCard className="h-6 w-6 mr-2 text-violet-600" />
+              Presale Intelligence Hub - Step {viewPresaleStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= viewPresaleStep ? 'bg-gradient-to-r from-violet-600 to-purple-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < viewPresaleStep ? 'bg-gradient-to-r from-violet-600 to-purple-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {viewPresaleStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">💎 Exclusive Presale Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced presale analytics with exclusive runway access, designer priority reservations, and comprehensive luxury acquisition intelligence</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                    <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Elite Presale Access
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Access Level:</span>
+                        <span className="font-bold text-violet-900">Ultra VIP</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Early Access Window:</span>
+                        <span className="font-bold text-violet-900">48 hours</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Exclusive Pieces:</span>
+                        <span className="font-bold text-violet-900">127 items</span>
+                      </div>
+                      <Progress value={98} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                    <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                      <Gem className="h-5 w-5 mr-2" />
+                      Runway Priority
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Priority Rank:</span>
+                        <span className="font-bold text-purple-900">Tier 1</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Reserved Allocation:</span>
+                        <span className="font-bold text-purple-900">Guaranteed</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Price Advantage:</span>
+                        <span className="font-bold text-purple-900">-15%</span>
+                      </div>
+                      <Progress value={100} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-violet-400" />
+                    Presale Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-violet-400">127</div>
+                      <div className="text-sm text-gray-300">Exclusive Pieces</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-purple-400">48hr</div>
+                      <div className="text-sm text-gray-300">Early Access</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">15%</div>
+                      <div className="text-sm text-gray-300">Price Advantage</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">Tier 1</div>
+                      <div className="text-sm text-gray-300">Priority Level</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewPresaleStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🔮 AI Presale Curation</h3>
+                  <p className="text-gray-600 mb-6">Advanced AI-powered presale analysis with personalized runway recommendations, trend forecasting, and exclusive luxury intelligence</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Presale Intelligence
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">AI Confidence:</span>
+                        <span className="font-medium">98.9%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Demand Prediction:</span>
+                        <span className="font-medium">Ultra High</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Sellout Probability:</span>
+                        <span className="font-medium">96%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-fuchsia-50 border border-fuchsia-200 rounded-lg">
+                    <h4 className="font-semibold text-fuchsia-800 mb-3 flex items-center">
+                      <Target className="h-4 w-4 mr-2" />
+                      Market Prediction
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-fuchsia-700">Investment Potential:</span>
+                        <span className="font-medium">Exceptional</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-fuchsia-700">Resale Premium:</span>
+                        <span className="font-medium">+450%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-fuchsia-700">Market Timing:</span>
+                        <span className="font-medium">Perfect</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                    <h4 className="font-semibold text-pink-800 mb-3 flex items-center">
+                      <Diamond className="h-4 w-4 mr-2" />
+                      Exclusivity Score
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Rarity Index:</span>
+                        <span className="font-medium">Ultra Rare</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Limited Edition:</span>
+                        <span className="font-medium">Yes</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Heritage Value:</span>
+                        <span className="font-medium">10/10</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Gift className="h-5 w-5 mr-2" />
+                    Personalized Presale Opportunities
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Runway Matches</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Haute Couture Evening:</span>
+                          <span className="font-medium text-violet-600">Perfect match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Designer Collaboration:</span>
+                          <span className="font-medium text-purple-600">97% match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Limited Edition Series:</span>
+                          <span className="font-medium text-fuchsia-600">94% match</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Sustainable Luxury:</span>
+                          <span className="font-medium text-pink-600">91% match</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Exclusive Benefits</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>VIP Presale Access:</span>
+                          <span className="font-medium">48hr Priority</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Price Protection:</span>
+                          <span className="font-medium">-15% Advantage</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Guaranteed Allocation:</span>
+                          <span className="font-medium">Tier 1 Status</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Personal Styling:</span>
+                          <span className="font-medium">Complimentary</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewPresaleStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎯 VIP Presale Experience</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive VIP presale experience with exclusive designer access, priority reservations, and luxury concierge services</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-slate-50 to-slate-100 border border-slate-200 rounded-lg">
+                    <h4 className="font-bold text-slate-800 text-lg mb-4 flex items-center">
+                      <Package className="h-5 w-5 mr-2" />
+                      VIP Presale Package
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">Designer Preview</div>
+                          <div className="text-sm text-slate-600">Exclusive</div>
+                        </div>
+                        <div className="text-sm text-slate-700">Private collection previews and designer consultations</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Access Level</div>
+                          <Progress value={100} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">Priority Reservations</div>
+                          <div className="text-sm text-slate-600">Guaranteed</div>
+                        </div>
+                        <div className="text-sm text-slate-700">Reserved allocation for all presale items</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Priority Level</div>
+                          <Progress value={100} className="h-2" />
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">Styling Consultation</div>
+                          <div className="text-sm text-slate-600">Complimentary</div>
+                        </div>
+                        <div className="text-sm text-slate-700">Personal styling and wardrobe integration</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Service Quality</div>
+                          <Progress value={100} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg">
+                    <h4 className="font-bold text-orange-800 text-lg mb-4 flex items-center">
+                      <Shield className="h-5 w-5 mr-2" />
+                      Investment Protection
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-orange-600 mb-1">Price Protection</div>
+                        <div className="text-2xl font-bold text-orange-800">15%</div>
+                        <div className="text-xs text-orange-600">Guaranteed discount on retail pricing</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-orange-600 mb-1">Authenticity Guarantee</div>
+                        <div className="text-2xl font-bold text-orange-800">100%</div>
+                        <div className="text-xs text-orange-600">Verified designer authenticity</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-orange-600 mb-1">Return Protection</div>
+                        <div className="text-2xl font-bold text-orange-800">30 Days</div>
+                        <div className="text-xs text-orange-600">Full refund protection period</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-violet-400" />
+                    Presale Access Tiers
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Standard Presale</div>
+                      <div className="text-2xl font-bold text-gray-400">Basic</div>
+                      <div className="text-xs text-gray-500">Limited selection, standard pricing</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Premium Presale</div>
+                      <div className="text-2xl font-bold text-blue-400">Enhanced</div>
+                      <div className="text-xs text-blue-300">Extended selection, priority access</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-violet-400">
+                      <div className="text-sm text-violet-300 mb-2">VIP Presale Access</div>
+                      <div className="text-2xl font-bold text-violet-400">Ultimate</div>
+                      <div className="text-xs text-violet-300">Complete collection, guaranteed allocation</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {viewPresaleStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">💼 Complete Presale Portfolio</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive presale intelligence with investment analysis, collection optimization, and exclusive runway acquisition management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-sky-50 to-sky-100 border border-sky-200 rounded-lg">
+                    <h4 className="font-bold text-sky-800 text-lg mb-4 flex items-center">
+                      <TrendingUp className="h-5 w-5 mr-2" />
+                      Investment Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Presale Portfolio Value</div>
+                        <div className="text-2xl font-bold text-sky-600">$278,900</div>
+                        <div className="text-sm text-sky-700">Total exclusive presale investment</div>
+                      </div>
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Projected Premium</div>
+                        <div className="text-lg font-bold text-sky-600">450%</div>
+                        <div className="text-sm text-sky-700">Expected resale appreciation</div>
+                      </div>
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Investment Grade</div>
+                        <div className="text-lg font-bold text-sky-600">AAA+</div>
+                        <div className="text-sm text-sky-700">Ultra-premium investment classification</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-red-50 to-red-100 border border-red-200 rounded-lg">
+                    <h4 className="font-bold text-red-800 text-lg mb-4 flex items-center">
+                      <Flame className="h-5 w-5 mr-2" />
+                      Presale Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">VIP Presale Status</div>
+                        <div className="text-2xl font-bold text-red-800">Tier 1</div>
+                        <div className="text-xs text-red-600">Maximum presale privileges</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">Active Reservations</div>
+                        <div className="text-2xl font-bold text-red-800">27</div>
+                        <div className="text-xs text-red-600">Runway pieces reserved for presale</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">Curation Accuracy</div>
+                        <div className="text-2xl font-bold text-red-800">98.9%</div>
+                        <div className="text-xs text-red-600">AI-powered presale matching</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-violet-200 rounded-lg">
+                  <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                    <CreditCard className="h-5 w-5 mr-2" />
+                    Available Presale Collections
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-violet-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-violet-800 mb-2">Chanel FW 2024</h5>
+                          <div className="text-sm text-violet-700">ULTRA-EXCLUSIVE • €52,000</div>
+                          <div className="text-xs text-violet-600">8 pieces available</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-violet-800 mb-2">Dior Couture Collection</h5>
+                          <div className="text-sm text-violet-700">LIMITED • €38,500</div>
+                          <div className="text-xs text-violet-600">12 pieces available</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-violet-800 mb-2">Hermès Special Edition</h5>
+                          <div className="text-sm text-violet-700">RARE • €89,200</div>
+                          <div className="text-xs text-violet-600">4 pieces available</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <CreditCard className="h-5 w-5 mr-2 text-violet-400" />
+                    Presale Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-violet-300 mb-3">Elite Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Presale Status:</span>
+                          <span className="text-violet-400 font-medium">Tier 1 VIP</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Early Access Window:</span>
+                          <span className="text-purple-400 font-medium">48 hours</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Price Advantage:</span>
+                          <span className="text-green-400 font-medium">-15%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Investment Grade:</span>
+                          <span className="text-blue-400 font-medium">AAA+</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-violet-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Presale Analytics</div>
+                          <div className="text-sm text-gray-400">AI-powered demand prediction & curation</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Exclusive Designer Access</div>
+                          <div className="text-sm text-gray-400">Direct runway collection previews</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Investment Protection</div>
+                          <div className="text-sm text-gray-400">Price protection & authenticity guarantee</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {viewPresaleStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setViewPresaleStep(viewPresaleStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {viewPresaleStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access VIP presale intelligence?</div>
+                    <div className="text-lg font-bold text-black">
+                      48hr priority access • 15% price advantage • Tier 1 status
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-violet-600 to-purple-500 text-white hover:from-violet-700 hover:to-purple-600"
+                  onClick={() => {
+                    if (viewPresaleStep < 4) {
+                      setViewPresaleStep(viewPresaleStep + 1);
+                    } else {
+                      // Complete presale intelligence activation
+                      toast({
+                        title: "💎 VIP Presale Intelligence Activated!",
+                        description: "Elite presale intelligence activated with designer access, priority reservations, and investment protection.",
+                      });
+                      setIsViewPresaleModalOpen(false);
+                      setViewPresaleStep(1);
+                    }
+                  }}
+                >
+                  {viewPresaleStep === 4 ? (
+                    <>
+                      <Diamond className="h-4 w-4 mr-2" />
+                      Activate Presale VIP
                     </>
                   ) : (
                     <>
