@@ -130,8 +130,11 @@ export default function CelebrityRafflesEnhanced() {
   const [showGetMoreEntriesModal, setShowGetMoreEntriesModal] = useState(false);
   const [showClaimDetails, setShowClaimDetails] = useState(false);
   const [showShareDetails, setShowShareDetails] = useState(false);
+  const [showFollowDetails, setShowFollowDetails] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
+  const [followCurrentStep, setFollowCurrentStep] = useState(1);
+  const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
   // Real-time updates simulation
@@ -1909,8 +1912,15 @@ export default function CelebrityRafflesEnhanced() {
                         </div>
                         <div className="text-right">
                           <Badge className="bg-blue-100 text-blue-700">+{social.entries} entries</Badge>
-                          <Button size="sm" className="ml-2 bg-black text-white">
-                            Follow
+                          <Button 
+                            size="sm" 
+                            className="ml-2 bg-black text-white"
+                            onClick={() => {
+                              setSelectedPlatformForFollow(social.platform);
+                              setShowFollowDetails(true);
+                            }}
+                          >
+                            Details
                           </Button>
                         </div>
                       </div>
@@ -2852,6 +2862,381 @@ export default function CelebrityRafflesEnhanced() {
                       <Button variant="outline" className="w-full border-black text-black">
                         <Sparkles className="h-4 w-4 mr-2" />
                         Generate Content
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Follow Details Modal */}
+      {showFollowDetails && (
+        <Dialog open={showFollowDetails} onOpenChange={setShowFollowDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Users className="h-6 w-6 text-purple-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Social Follow Intelligence Hub</span>
+                <Badge className="bg-purple-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🎯 Advanced social following system with AI-powered engagement optimization and audience growth analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-6 border border-purple-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-purple-800">🎯 Follow Process: Step {followCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Follow Process Initiated",
+                        description: `${selectedPlatformForFollow} following sequence activated with engagement optimization`,
+                        className: "bg-purple-50 border-purple-200"
+                      });
+                      setFollowCurrentStep(followCurrentStep === 4 ? 1 : followCurrentStep + 1);
+                    }}
+                    className="bg-purple-600 text-white hover:bg-purple-700"
+                  >
+                    {followCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔍 Profile Analysis", desc: "AI analyzes target account", color: followCurrentStep >= 1 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📊 Engagement Strategy", desc: "Optimal interaction planning", color: followCurrentStep >= 2 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⚡ Follow Execution", desc: "Strategic following with timing", color: followCurrentStep >= 3 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🎯 Reward Processing", desc: "Entry allocation & tracking", color: followCurrentStep >= 4 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-purple-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Platform Analysis & Strategy */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Platform Analysis Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-purple-600" />
+                        {selectedPlatformForFollow} Follow Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 AI-powered analysis of following benefits and engagement optimization for {selectedPlatformForFollow}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">
+                              {selectedPlatformForFollow === "Instagram" ? "+10" : selectedPlatformForFollow === "TikTok" ? "+15" : selectedPlatformForFollow === "YouTube" ? "+20" : "+12"}
+                            </div>
+                            <div className="text-xs text-gray-600">Reward Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">2.4M</div>
+                            <div className="text-xs text-gray-600">Followers</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">4.7%</div>
+                            <div className="text-xs text-gray-600">Engagement Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">94%</div>
+                            <div className="text-xs text-gray-600">Success Score</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 Platform Benefits</h4>
+                          
+                          <div className="space-y-2">
+                            {selectedPlatformForFollow === "Instagram" && (
+                              <>
+                                <div className="flex items-center justify-between p-3 bg-pink-50 rounded border border-pink-200">
+                                  <div className="flex items-center gap-2">
+                                    <Instagram className="h-4 w-4 text-pink-600" />
+                                    <span className="text-black font-medium">Exclusive Story Access</span>
+                                  </div>
+                                  <Badge className="bg-pink-100 text-pink-700">Premium Content</Badge>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-purple-50 rounded border border-purple-200">
+                                  <div className="flex items-center gap-2">
+                                    <Heart className="h-4 w-4 text-purple-600" />
+                                    <span className="text-black font-medium">Fashion Updates</span>
+                                  </div>
+                                  <Badge className="bg-purple-100 text-purple-700">Daily Posts</Badge>
+                                </div>
+                              </>
+                            )}
+                            
+                            {selectedPlatformForFollow === "TikTok" && (
+                              <>
+                                <div className="flex items-center justify-between p-3 bg-black rounded border border-gray-300">
+                                  <div className="flex items-center gap-2">
+                                    <FaTiktok className="h-4 w-4 text-white" />
+                                    <span className="text-white font-medium">Viral Content First</span>
+                                  </div>
+                                  <Badge className="bg-gray-100 text-gray-700">Early Access</Badge>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-red-50 rounded border border-red-200">
+                                  <div className="flex items-center gap-2">
+                                    <Sparkles className="h-4 w-4 text-red-600" />
+                                    <span className="text-black font-medium">Challenge Participation</span>
+                                  </div>
+                                  <Badge className="bg-red-100 text-red-700">Interactive</Badge>
+                                </div>
+                              </>
+                            )}
+
+                            {selectedPlatformForFollow === "YouTube" && (
+                              <>
+                                <div className="flex items-center justify-between p-3 bg-red-50 rounded border border-red-200">
+                                  <div className="flex items-center gap-2">
+                                    <Youtube className="h-4 w-4 text-red-600" />
+                                    <span className="text-black font-medium">Behind-the-Scenes</span>
+                                  </div>
+                                  <Badge className="bg-red-100 text-red-700">Exclusive</Badge>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-blue-50 rounded border border-blue-200">
+                                  <div className="flex items-center gap-2">
+                                    <Bell className="h-4 w-4 text-blue-600" />
+                                    <span className="text-black font-medium">Live Stream Alerts</span>
+                                  </div>
+                                  <Badge className="bg-blue-100 text-blue-700">Real-time</Badge>
+                                </div>
+                              </>
+                            )}
+
+                            {selectedPlatformForFollow === "Twitter" && (
+                              <>
+                                <div className="flex items-center justify-between p-3 bg-blue-50 rounded border border-blue-200">
+                                  <div className="flex items-center gap-2">
+                                    <MessageCircle className="h-4 w-4 text-blue-600" />
+                                    <span className="text-black font-medium">Breaking News</span>
+                                  </div>
+                                  <Badge className="bg-blue-100 text-blue-700">Instant</Badge>
+                                </div>
+                                <div className="flex items-center justify-between p-3 bg-green-50 rounded border border-green-200">
+                                  <div className="flex items-center gap-2">
+                                    <TrendingUp className="h-4 w-4 text-green-600" />
+                                    <span className="text-black font-medium">Fashion Insights</span>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-700">Expert</Badge>
+                                </div>
+                              </>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 rounded-lg border border-yellow-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Sparkles className="h-4 w-4 text-yellow-600" />
+                            <span className="text-yellow-800 font-medium">AI Engagement Tips</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Follow at optimal time: 2:30 PM EST for maximum visibility</div>
+                            <div>• Engage with recent posts within 24 hours for better algorithmic reach</div>
+                            <div>• Use platform-specific features: Stories for Instagram, Duets for TikTok</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Follow Performance Metrics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Social Following Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Your social following performance and engagement tracking across platforms
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔥 Platform Statistics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Instagram Follows</span>
+                                <span className="font-bold text-pink-600">127 accounts</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">TikTok Follows</span>
+                                <span className="font-bold text-black">89 accounts</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Total Entries Earned</span>
+                                <span className="font-bold text-green-600">1,847 entries</span>
+                              </div>
+                              <Progress value={84} className="h-2" />
+                              <div className="text-xs text-gray-500">Monthly goal progress: 216/250 follows</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🏆 Top Performing Follows</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-gray-800">@bellahadid</span>
+                                <span className="font-bold text-pink-600">+25 entries</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                <span className="text-sm text-gray-800">@zendaya</span>
+                                <span className="font-bold text-yellow-600">+20 entries</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-gray-800">@rihanna</span>
+                                <span className="font-bold text-purple-600">+18 entries</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 p-4 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-green-600" />
+                            <span className="text-green-800 font-medium">Engagement Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your follows generate 34% more engagement than platform average</div>
+                            <div>• Fashion influencer follows show 2.8x higher reward rates</div>
+                            <div>• Peak following time: Weekdays 2-4 PM EST for optimal results</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Quick Actions & Tools */}
+                <div className="space-y-6">
+                  {/* Follow Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-purple-600" />
+                        Quick Follow Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button 
+                        className="w-full bg-purple-600 text-white hover:bg-purple-700"
+                        onClick={() => {
+                          toast({
+                            title: `🎯 ${selectedPlatformForFollow} Follow`,
+                            description: `Successfully followed @persona_official on ${selectedPlatformForFollow}`,
+                            className: "bg-purple-50 border-purple-200"
+                          });
+                        }}
+                      >
+                        {selectedPlatformForFollow === "Instagram" && <Instagram className="h-4 w-4 mr-2" />}
+                        {selectedPlatformForFollow === "TikTok" && <FaTiktok className="h-4 w-4 mr-2" />}
+                        {selectedPlatformForFollow === "YouTube" && <Youtube className="h-4 w-4 mr-2" />}
+                        {selectedPlatformForFollow === "Twitter" && <MessageCircle className="h-4 w-4 mr-2" />}
+                        Follow on {selectedPlatformForFollow}
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Bell className="h-4 w-4 mr-2" />
+                        Enable Notifications
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Like Recent Posts
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Share2 className="h-4 w-4 mr-2" />
+                        Share Profile
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚙️ Follow Settings</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-notifications</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Post engagement</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Reward tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Growth Tools */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-orange-600" />
+                        Growth Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">216</div>
+                          <div className="text-xs text-gray-600">Total Follows</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">1,847</div>
+                          <div className="text-xs text-gray-600">Entries Earned</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">94%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">34</div>
+                          <div className="text-xs text-gray-600">This Month</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎯 Follow Strategy</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Focus on fashion influencers (2.8x rewards)</div>
+                          <div>• Follow during peak hours (2-4 PM EST)</div>
+                          <div>• Engage within 24 hours for bonus points</div>
+                          <div>• Monthly target: 250 strategic follows</div>
+                        </div>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        View Full Analytics
                       </Button>
                     </CardContent>
                   </Card>
