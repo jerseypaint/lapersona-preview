@@ -51,7 +51,8 @@ import {
   Upload,
   Save,
   Bell,
-  Settings
+  Settings,
+  FileText
 } from "lucide-react";
 
 export default function CulturalTrends() {
@@ -432,7 +433,7 @@ export default function CulturalTrends() {
   };
 
   const confirmJoinCommunity = () => {
-    if (selectedSubculture) {
+    if (selectedSubculture && selectedSubculture.community) {
       setJoinedCommunities(prev => [...prev, selectedSubculture.name]);
       setShowCommunityModal(false);
       
@@ -1295,7 +1296,7 @@ export default function CulturalTrends() {
                             ? 'bg-green-600 text-white' 
                             : 'bg-black text-white'
                         }`}
-                        onClick={() => handleJoinChallenge(challenge)}
+                        onClick={() => handleJoinChallenge(challenge.id)}
                       >
                         <Play className="h-4 w-4 mr-2" />
                         {joinedChallenges.includes(challenge.id) ? 'Participating' : 'Join Challenge'}
