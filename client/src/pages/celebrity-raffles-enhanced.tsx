@@ -135,6 +135,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showGoldMembershipDetails, setShowGoldMembershipDetails] = useState(false);
   const [showPlatinumMembershipDetails, setShowPlatinumMembershipDetails] = useState(false);
   const [showEntryPackageDetails, setShowEntryPackageDetails] = useState(false);
+  const [showReferralDetails, setShowReferralDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -143,6 +144,7 @@ export default function CelebrityRafflesEnhanced() {
   const [goldCurrentStep, setGoldCurrentStep] = useState(1);
   const [platinumCurrentStep, setPlatinumCurrentStep] = useState(1);
   const [packageCurrentStep, setPackageCurrentStep] = useState(1);
+  const [referralCurrentStep, setReferralCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2151,9 +2153,13 @@ export default function CelebrityRafflesEnhanced() {
                     <div>
                       <h4 className="font-bold text-black mb-3">Share Methods</h4>
                       <div className="space-y-2">
-                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                        <Button 
+                          variant="outline" 
+                          className="w-full justify-start border-black text-black"
+                          onClick={() => setShowReferralDetails(true)}
+                        >
                           <Share2 className="h-4 w-4 mr-2" />
-                          Copy Referral Link
+                          Details
                         </Button>
                         <Button variant="outline" className="w-full justify-start border-black text-black">
                           <MessageCircle className="h-4 w-4 mr-2" />
@@ -4825,6 +4831,394 @@ export default function CelebrityRafflesEnhanced() {
                           <div>• Recommended by {Math.round(Math.random() * 20 + 80)}% of users</div>
                         </div>
                       </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Referral Program Details Modal */}
+      {showReferralDetails && (
+        <Dialog open={showReferralDetails} onOpenChange={setShowReferralDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Users className="h-6 w-6 text-green-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Referral Intelligence Hub</span>
+                <Badge className="bg-green-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🚀 Advanced referral system with AI-powered optimization, viral growth tracking, and comprehensive reward analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-green-800">🎯 Referral Process: Step {referralCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Referral Process",
+                        description: "Advanced referral system with viral optimization activated",
+                        className: "bg-green-50 border-green-200"
+                      });
+                      setReferralCurrentStep(referralCurrentStep === 4 ? 1 : referralCurrentStep + 1);
+                    }}
+                    className="bg-green-600 text-white hover:bg-green-700"
+                  >
+                    {referralCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Link Generation", desc: "AI creates optimized link", color: referralCurrentStep >= 1 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🎯 Share Strategy", desc: "Platform-specific optimization", color: referralCurrentStep >= 2 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "📈 Growth Tracking", desc: "Real-time analytics monitoring", color: referralCurrentStep >= 3 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🎁 Reward Processing", desc: "Automatic entry distribution", color: referralCurrentStep >= 4 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-green-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Referral Analytics & Performance */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Referral Performance Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-green-600" />
+                        Referral Performance Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Comprehensive breakdown of referral success metrics and viral growth tracking
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">12</div>
+                            <div className="text-xs text-gray-600">Active Referrals</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">840</div>
+                            <div className="text-xs text-gray-600">Entries Earned</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">68%</div>
+                            <div className="text-xs text-gray-600">Conversion Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">$156</div>
+                            <div className="text-xs text-gray-600">Total Value</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 Referral Breakdown</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Users className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Friends Signed Up</span>
+                                  <div className="text-xs text-gray-600">12 successful registrations</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">+300 entries</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">First Raffle Entries</span>
+                                  <div className="text-xs text-gray-600">9 friends entered raffles</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">+450 entries</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Trophy className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Friends Won Raffles</span>
+                                  <div className="text-xs text-gray-600">3 friends won prizes</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">+600 entries</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-gold-50 to-amber-50 p-4 rounded-lg border border-amber-300">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Star className="h-4 w-4 text-amber-600" />
+                            <span className="text-amber-800 font-medium">AI Referral Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your referral conversion rate is 68% (32% above average)</div>
+                            <div>• Best performing platform: Instagram Stories (89% conversion)</div>
+                            <div>• Optimal sharing time: 7-9 PM on weekdays</div>
+                            <div>• Predicted next referral: 2.3 days based on current activity</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Viral Growth & Strategy */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-orange-600" />
+                        Viral Growth Strategy
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🚀 Advanced sharing strategies and platform-specific optimization for maximum viral reach
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📱 Platform Performance</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Instagram Stories</span>
+                                <span className="font-bold text-pink-600">89%</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">TikTok Videos</span>
+                                <span className="font-bold text-purple-600">76%</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Twitter Posts</span>
+                                <span className="font-bold text-blue-600">64%</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Text Messages</span>
+                                <span className="font-bold text-green-600">92%</span>
+                              </div>
+                              <Progress value={83} className="h-2" />
+                              <div className="text-xs text-gray-500">Overall Conversion: 83/100</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎯 Optimization Tips</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-pink-800">Instagram: Use Stories</span>
+                                <span className="font-bold text-pink-600">+23% boost</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">TikTok: Add hashtags</span>
+                                <span className="font-bold text-purple-600">+18% reach</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Text: Personal touch</span>
+                                <span className="font-bold text-green-600">+31% response</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-lg border border-purple-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Sparkles className="h-4 w-4 text-purple-600" />
+                            <span className="text-purple-800 font-medium">Viral Growth Predictions</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-2">
+                            <div className="italic">"Based on current trends, sharing during Fashion Week could 3x your referrals"</div>
+                            <div className="italic">"Your friends are 47% more likely to join if you mention a specific celebrity item"</div>
+                            <div className="italic">"Peak engagement window: Friday 7-9 PM when fashion content performs best"</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Actions & Tools */}
+                <div className="space-y-6">
+                  {/* Share Tools */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Share2 className="h-5 w-5 text-green-600" />
+                        Share Tools
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                        <div className="text-sm font-bold text-green-600 mb-2">Your Referral Code</div>
+                        <div className="text-lg font-mono text-black mb-3 p-2 bg-white rounded border">
+                          PERSONA-USER-2024
+                        </div>
+                        <Button 
+                          className="w-full bg-green-600 text-white hover:bg-green-700 font-bold"
+                          onClick={() => {
+                            toast({
+                              title: "📋 Code Copied!",
+                              description: "Referral link copied to clipboard and optimized for sharing",
+                              className: "bg-green-50 border-green-200"
+                            });
+                          }}
+                        >
+                          <Copy className="h-4 w-4 mr-2" />
+                          Copy Optimized Link
+                        </Button>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Share via Text
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Instagram className="h-4 w-4 mr-2" />
+                        Share on Instagram
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Twitter className="h-4 w-4 mr-2" />
+                        Share on Twitter
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">📊 Smart Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">AI optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Click tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Conversion analytics</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Referral Rewards */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Gift className="h-5 w-5 text-purple-600" />
+                        Reward Structure
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <UserPlus className="h-4 w-4 text-green-600" />
+                            <span className="text-sm text-green-800">Friend Signs Up</span>
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">+25 entries</Badge>
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded border border-blue-200">
+                          <div className="flex items-center gap-2">
+                            <Target className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm text-blue-800">First Raffle Entry</span>
+                          </div>
+                          <Badge className="bg-blue-100 text-blue-700">+50 entries</Badge>
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded border border-purple-200">
+                          <div className="flex items-center gap-2">
+                            <Crown className="h-4 w-4 text-purple-600" />
+                            <span className="text-sm text-purple-800">Friend Wins Prize</span>
+                          </div>
+                          <Badge className="bg-purple-100 text-purple-700">+200 entries</Badge>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-gold-50 to-yellow-50 p-3 rounded border border-yellow-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Zap className="h-4 w-4 text-yellow-600" />
+                          <span className="text-yellow-800 font-medium text-sm">Bonus Multipliers</span>
+                        </div>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• 5+ referrals: 2x all rewards</div>
+                          <div>• 10+ referrals: 3x all rewards</div>
+                          <div>• Top referrer bonus: +500 entries monthly</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Leaderboard Position */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Award className="h-5 w-5 text-yellow-600" />
+                        Leaderboard
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-3 bg-gradient-to-br from-yellow-50 to-orange-50 rounded border border-yellow-200">
+                        <div className="text-2xl font-bold text-yellow-600">#8</div>
+                        <div className="text-sm text-gray-600">Current Rank</div>
+                        <div className="text-xs text-green-600 font-medium mt-1">↑3 from last week</div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🏆 Top Referrers</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div className="flex justify-between">
+                            <span>1. FashionInfluencer247</span>
+                            <span className="font-bold">89 refs</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>2. StyleGuru2024</span>
+                            <span className="font-bold">67 refs</span>
+                          </div>
+                          <div className="flex justify-between text-orange-600">
+                            <span>8. You</span>
+                            <span className="font-bold">12 refs</span>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-yellow-600 text-white hover:bg-yellow-700">
+                        <Trophy className="h-4 w-4 mr-2" />
+                        View Full Leaderboard
+                      </Button>
                     </CardContent>
                   </Card>
                 </div>
