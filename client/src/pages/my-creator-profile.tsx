@@ -51,6 +51,7 @@ export default function MyCreatorProfile() {
   const [showGiftStore, setShowGiftStore] = useState(false);
   const [showCreateCampaign, setShowCreateCampaign] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
+  const [showGoLiveDialog, setShowGoLiveDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -875,7 +876,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Live Chat Room</h3>
                 <div className="flex gap-2">
-                  <Button className="bg-red-600 text-white hover:bg-red-700">
+                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-red-600 text-white hover:bg-red-700">
                     <Video className="h-4 w-4 mr-2" />
                     Go Live
                   </Button>
@@ -2030,6 +2031,220 @@ export default function MyCreatorProfile() {
             >
               <Heart className="h-4 w-4 mr-2" />
               Complete Donation
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Go Live Dialog */}
+      <Dialog open={showGoLiveDialog} onOpenChange={setShowGoLiveDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-5 w-5 text-red-500" />
+              Start Live Stream
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Stream Title & Description */}
+            <div className="space-y-4">
+              <div>
+                <Label className="font-medium">Stream Title</Label>
+                <Input
+                  placeholder="e.g., Fashion Q&A Session - Ask Me Anything!"
+                  className="border-2 border-black focus:border-red-600"
+                />
+              </div>
+              
+              <div>
+                <Label className="font-medium">Stream Description</Label>
+                <Input
+                  placeholder="Describe what you'll be streaming about..."
+                  className="border-2 border-black focus:border-red-600"
+                />
+              </div>
+            </div>
+
+            {/* Stream Category */}
+            <div>
+              <Label className="font-medium">Category</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                <Button variant="outline" className="border-2 border-black hover:bg-red-50">
+                  <Shirt className="h-4 w-4 mr-1" />
+                  Fashion
+                </Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-red-50">
+                  <MessageCircle className="h-4 w-4 mr-1" />
+                  Q&A
+                </Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-red-50">
+                  <Camera className="h-4 w-4 mr-1" />
+                  OOTD
+                </Button>
+                <Button variant="outline" className="border-2 border-black hover:bg-red-50">
+                  <Users className="h-4 w-4 mr-1" />
+                  Hangout
+                </Button>
+              </div>
+            </div>
+
+            {/* Stream Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Video Quality</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-red-50 justify-start">
+                    <Monitor className="h-4 w-4 mr-2" />
+                    1080p HD (Recommended)
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Smartphone className="h-4 w-4 mr-2" />
+                    720p HD
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Tablet className="h-4 w-4 mr-2" />
+                    480p SD
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Stream Privacy</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-red-50 justify-start">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public Stream
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Followers Only
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Lock className="h-4 w-4 mr-2" />
+                    Subscribers Only
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Camera & Audio Setup */}
+            <div className="bg-red-50 p-4 rounded-lg border-2 border-red-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Camera className="h-4 w-4 text-red-500" />
+                Camera & Audio Setup
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <Label className="text-sm font-medium">Camera Source</Label>
+                  <div className="border border-gray-300 rounded p-2 mt-1">
+                    <div className="aspect-video bg-gray-100 rounded flex items-center justify-center">
+                      <Camera className="h-8 w-8 text-gray-400" />
+                    </div>
+                  </div>
+                  <Button variant="outline" size="sm" className="w-full mt-2 border border-gray-300">
+                    <Settings className="h-3 w-3 mr-1" />
+                    Test Camera
+                  </Button>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium">Audio Source</Label>
+                  <div className="space-y-2 mt-1">
+                    <Button variant="outline" className="w-full justify-start border border-gray-300">
+                      <Mic className="h-4 w-4 mr-2" />
+                      Default Microphone
+                    </Button>
+                    <Button variant="outline" size="sm" className="w-full border border-gray-300">
+                      <Headphones className="h-3 w-3 mr-1" />
+                      Test Audio
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Stream Features */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Stream Features</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Enable live chat</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow virtual gifts</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Save stream replay</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Subscriber notifications</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Stream Schedule */}
+            <div>
+              <Label className="font-medium">Stream Duration (Optional)</Label>
+              <div className="grid grid-cols-3 gap-2 mt-2">
+                <Button variant="outline" className="border border-gray-300">30 min</Button>
+                <Button variant="outline" className="border border-gray-300">1 hour</Button>
+                <Button variant="outline" className="border border-gray-300">2 hours</Button>
+              </div>
+            </div>
+
+            {/* Pre-stream Checklist */}
+            <div className="bg-yellow-50 p-4 rounded-lg border-2 border-yellow-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <AlertCircle className="h-4 w-4 text-yellow-600" />
+                Pre-Stream Checklist
+              </h4>
+              <div className="space-y-2 text-sm">
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-500" />
+                  <span>Camera and audio tested</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-500" />
+                  <span>Stream title and description set</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-500" />
+                  <span>Good lighting and background</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-green-500" />
+                  <span>Stable internet connection</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowGoLiveDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Stream Started Successfully",
+                  description: "You're now live! Your audience can join your stream.",
+                  duration: 3000,
+                });
+                setShowGoLiveDialog(false);
+              }}
+              className="bg-red-600 hover:bg-red-700 text-white"
+            >
+              <Video className="h-4 w-4 mr-2" />
+              Start Live Stream
             </Button>
           </div>
         </DialogContent>
