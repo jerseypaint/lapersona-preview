@@ -608,10 +608,6 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">2 hours ago</p>
-                        <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
-                          <Info className="h-3 w-3 mr-1" />
-                          Details
-                        </Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -644,10 +640,6 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
-                        <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
-                          <Info className="h-3 w-3 mr-1" />
-                          Details
-                        </Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -680,10 +672,6 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">1 day ago • 15s</p>
-                        <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
-                          <Info className="h-3 w-3 mr-1" />
-                          Details
-                        </Button>
                       </div>
                     </CardContent>
                   </Card>
