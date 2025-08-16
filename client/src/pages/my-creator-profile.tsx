@@ -29,7 +29,7 @@ import {
   Wifi, Signal, Battery, Power, Plug, Cable,
   Archive, Folder, File, FilePlus,
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
-  Play, Grid, Share
+  Play, Grid, Share, Info
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -555,10 +555,16 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">2 hours ago</p>
-                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
-                          <ShoppingBag className="h-3 w-3 mr-1" />
-                          Shop
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
+                            <Info className="h-3 w-3 mr-1" />
+                            Details
+                          </Button>
+                          <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                            <ShoppingBag className="h-3 w-3 mr-1" />
+                            Shop
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -591,10 +597,16 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
-                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
-                          <ShoppingBag className="h-3 w-3 mr-1" />
-                          Shop
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
+                            <Info className="h-3 w-3 mr-1" />
+                            Details
+                          </Button>
+                          <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                            <ShoppingBag className="h-3 w-3 mr-1" />
+                            Shop
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -627,10 +639,16 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex justify-between items-center">
                         <p className="text-xs text-gray-600">1 day ago • 15s</p>
-                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
-                          <ShoppingBag className="h-3 w-3 mr-1" />
-                          Shop
-                        </Button>
+                        <div className="flex gap-1">
+                          <Button size="sm" className="bg-gray-600 text-white hover:bg-gray-700 h-6 px-2 text-xs">
+                            <Info className="h-3 w-3 mr-1" />
+                            Details
+                          </Button>
+                          <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                            <ShoppingBag className="h-3 w-3 mr-1" />
+                            Shop
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
