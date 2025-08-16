@@ -138,6 +138,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showReferralDetails, setShowReferralDetails] = useState(false);
   const [showTextShareDetails, setShowTextShareDetails] = useState(false);
   const [showSocialShareDetails, setShowSocialShareDetails] = useState(false);
+  const [showCopyCodeDetails, setShowCopyCodeDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -149,6 +150,7 @@ export default function CelebrityRafflesEnhanced() {
   const [referralCurrentStep, setReferralCurrentStep] = useState(1);
   const [textShareCurrentStep, setTextShareCurrentStep] = useState(1);
   const [socialShareCurrentStep, setSocialShareCurrentStep] = useState(1);
+  const [copyCodeCurrentStep, setCopyCodeCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2114,8 +2116,13 @@ export default function CelebrityRafflesEnhanced() {
                         <code className="bg-white px-4 py-2 rounded border border-gray-200 text-lg font-mono text-black">
                           PERSONA-USER-2024
                         </code>
-                        <Button size="sm" variant="outline" className="border-black text-black">
-                          Copy
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          className="border-black text-black"
+                          onClick={() => setShowCopyCodeDetails(true)}
+                        >
+                          Details
                         </Button>
                       </div>
                     </div>
@@ -6109,6 +6116,471 @@ export default function CelebrityRafflesEnhanced() {
                         </div>
                         <div className="text-xs text-gray-700">
                           Your fashion content ranks in the top 5% for engagement in your follower range!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Copy Code Details Modal */}
+      {showCopyCodeDetails && (
+        <Dialog open={showCopyCodeDetails} onOpenChange={setShowCopyCodeDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Copy className="h-6 w-6 text-teal-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-teal-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Referral Code Intelligence Hub</span>
+                <Badge className="bg-teal-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🔗 Advanced referral code management with smart copying, code analytics, and comprehensive sharing optimization
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-lg p-6 border border-teal-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-teal-800">🔗 Copy Process: Step {copyCodeCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "📋 Copy Process",
+                        description: "Smart referral code copying system with optimization tracking activated",
+                        className: "bg-teal-50 border-teal-200"
+                      });
+                      setCopyCodeCurrentStep(copyCodeCurrentStep === 4 ? 1 : copyCodeCurrentStep + 1);
+                    }}
+                    className="bg-teal-600 text-white hover:bg-teal-700"
+                  >
+                    {copyCodeCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🎯 Code Analysis", desc: "AI analyzes referral performance", color: copyCodeCurrentStep >= 1 ? "text-teal-700 bg-teal-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📋 Smart Copy", desc: "Optimized clipboard integration", color: copyCodeCurrentStep >= 2 ? "text-teal-700 bg-teal-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🚀 Usage Tracking", desc: "Real-time monitoring activation", color: copyCodeCurrentStep >= 3 ? "text-teal-700 bg-teal-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Performance Insights", desc: "Analytics data compilation", color: copyCodeCurrentStep >= 4 ? "text-teal-700 bg-teal-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-teal-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Code Analytics & Performance */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Referral Code Analytics Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Code className="h-5 w-5 text-teal-600" />
+                        Referral Code Performance Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive analysis of your referral code usage, conversion rates, and optimization insights
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-teal-50 to-cyan-50 p-4 rounded-lg border border-teal-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-teal-600 mb-2">Your Referral Code</div>
+                            <div className="text-2xl font-mono font-bold text-black mb-3 p-3 bg-white rounded border border-teal-300">
+                              PERSONA-USER-2024
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-teal-600">Active</div>
+                                <div className="text-xs text-gray-600">Status</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-green-600">94.2%</div>
+                                <div className="text-xs text-gray-600">Success Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">347</div>
+                                <div className="text-xs text-gray-600">Total Uses</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-teal-600">156</div>
+                            <div className="text-xs text-gray-600">Times Copied</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">89</div>
+                            <div className="text-xs text-gray-600">Times Shared</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">67</div>
+                            <div className="text-xs text-gray-600">Successful Refs</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">72%</div>
+                            <div className="text-xs text-gray-600">Conversion Rate</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📈 Usage Breakdown</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-teal-50 to-cyan-50 rounded-lg border border-teal-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center">
+                                  <Copy className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Direct Copying</span>
+                                  <div className="text-xs text-gray-600">Manual clipboard copy actions</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-teal-100 text-teal-700 font-bold">156 times</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Share className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Smart Sharing</span>
+                                  <div className="text-xs text-gray-600">Auto-inserted in messages/posts</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">89 times</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <UserCheck className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Successful Referrals</span>
+                                  <div className="text-xs text-gray-600">Code led to new sign-ups</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">67 referrals</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-amber-50 to-yellow-50 p-4 rounded-lg border border-amber-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Zap className="h-4 w-4 text-amber-600" />
+                            <span className="text-amber-800 font-medium">Smart Code Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your code performs 23% better than average PERSONA referral codes</div>
+                            <div>• Best sharing platform: Instagram Stories (89% conversion rate)</div>
+                            <div>• Optimal sharing time: 7-9 PM weekdays when followers are most active</div>
+                            <div>• Code freshness: 87 days active (consider updating for seasonal relevance)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Copy History & Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <History className="h-5 w-5 text-orange-600" />
+                        Copy Activity & Optimization
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📋 Detailed copying history with AI-powered sharing optimization and performance tracking
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Daily Copy Activity</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Today</span>
+                                <span className="font-bold text-teal-600">8 copies</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Yesterday</span>
+                                <span className="font-bold text-blue-600">12 copies</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">This Week</span>
+                                <span className="font-bold text-purple-600">47 copies</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">This Month</span>
+                                <span className="font-bold text-green-600">156 copies</span>
+                              </div>
+                              <Progress value={68} className="h-2" />
+                              <div className="text-xs text-gray-500">68% of monthly target reached</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎯 Sharing Effectiveness</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-pink-800">Instagram Stories</span>
+                                <span className="font-bold text-pink-600">89%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Text Messages</span>
+                                <span className="font-bold text-blue-600">76%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">TikTok Captions</span>
+                                <span className="font-bold text-purple-600">83%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">WhatsApp Groups</span>
+                                <span className="font-bold text-green-600">91%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">⏰ Recent Copy Activity</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <CheckCircle className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Instagram Story Copy</span>
+                                  <div className="text-xs text-gray-600">Successful share → 3 new sign-ups</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">2 hours ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <MessageCircle className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Text Message Copy</span>
+                                  <div className="text-xs text-gray-600">Shared with 5 contacts</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">5 hours ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Copy className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Manual Copy</span>
+                                  <div className="text-xs text-gray-600">Clipboard access</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">1 day ago</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Copy Optimization AI</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your copying pattern shows peak activity between 6-8 PM (optimal sharing window)</div>
+                            <div>• Weekend copies have 34% higher conversion rates</div>
+                            <div>• Adding personal messages increases referral success by 67%</div>
+                            <div>• Consider updating code with seasonal elements for Fashion Week boost</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Copy Actions & Tools */}
+                <div className="space-y-6">
+                  {/* Smart Copy Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Clipboard className="h-5 w-5 text-teal-600" />
+                        Smart Copy Tools
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-teal-50 to-cyan-50 rounded-lg border border-teal-200">
+                        <div className="text-sm font-bold text-teal-600 mb-2">✨ Enhanced Copy Mode</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          AI-optimized copying with context awareness and tracking
+                        </div>
+                        <Button 
+                          className="w-full bg-teal-600 text-white hover:bg-teal-700 font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "📋 Code Copied!",
+                              description: "PERSONA-USER-2024 copied with smart tracking enabled",
+                              className: "bg-teal-50 border-teal-200"
+                            });
+                          }}
+                        >
+                          <Copy className="h-4 w-4 mr-2" />
+                          Copy Code (Smart Mode)
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-teal-500 text-teal-600 hover:bg-teal-50">
+                          <Link className="h-4 w-4 mr-2" />
+                          Copy as Link
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <MessageSquare className="h-4 w-4 mr-2" />
+                          Copy with Message
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Sparkles className="h-4 w-4 mr-2" />
+                          Copy with AI Caption
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Zap className="h-4 w-4 mr-2" />
+                          Quick Share Tools
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🔧 Copy Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Smart tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-context detection</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Performance analytics</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Code Management */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-gray-600" />
+                        Code Management
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-teal-600">87 days</div>
+                          <div className="text-xs text-gray-600">Code Age</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Active</div>
+                          <div className="text-xs text-gray-600">Status</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚙️ Code Options</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Generate new seasonal code</div>
+                          <div>• Create custom branded version</div>
+                          <div>• Enable advanced tracking</div>
+                          <div>• Set expiration date</div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-gray-600 text-white hover:bg-gray-700">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Refresh Code
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Performance Metrics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-orange-600" />
+                        Copy Performance
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-teal-600">94.2%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">347</div>
+                          <div className="text-xs text-gray-600">Total Uses</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">$1,247</div>
+                          <div className="text-xs text-gray-600">Value Generated</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">#8</div>
+                          <div className="text-xs text-gray-600">Rank (Top 5%)</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🏆 Achievement Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Super Referrer: 50+ successful refs ✓</div>
+                          <div>• Code Master: 100+ copies ✓</div>
+                          <div>• Viral Sharer: 1K+ reach ✓</div>
+                          <div>• Elite Referrer: 100+ refs (67/100)</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-orange-50 to-red-50 p-3 rounded border border-orange-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Award className="h-4 w-4 text-orange-600" />
+                          <span className="text-orange-800 font-medium text-sm">Top Performer</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Your code is performing in the top 5% of all PERSONA referral codes!
                         </div>
                       </div>
                     </CardContent>
