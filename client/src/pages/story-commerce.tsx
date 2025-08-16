@@ -115,6 +115,8 @@ export default function StoryCommerce() {
   const [photoStoryStep, setPhotoStoryStep] = useState(1);
   const [isVideoStoryModalOpen, setIsVideoStoryModalOpen] = useState(false);
   const [videoStoryStep, setVideoStoryStep] = useState(1);
+  const [isBeautyTutorialModalOpen, setIsBeautyTutorialModalOpen] = useState(false);
+  const [beautyTutorialStep, setBeautyTutorialStep] = useState(1);
   const { toast } = useToast();
 
   // Mock data - replace with actual API calls
@@ -617,9 +619,21 @@ export default function StoryCommerce() {
                   <div>
                     <Label className="text-black dark:text-white">Story Type</Label>
                     <div className="grid grid-cols-2 gap-4 mt-2">
-                      <Button variant="outline" className="h-20 flex flex-col gap-1">
-                        <Palette size={20} />
-                        <span className="text-sm">Beauty Tutorial</span>
+                      <Button 
+                        variant="outline" 
+                        className="h-20 flex flex-col gap-1 bg-gradient-to-r from-pink-100 to-rose-100 hover:from-pink-200 hover:to-rose-200 border-2 border-pink-400 shadow-lg animate-pulse"
+                        onClick={() => {
+                          console.log("💄 BEAUTY TUTORIAL DETAILS: Opening comprehensive beauty tutorial intelligence system...");
+                          setIsBeautyTutorialModalOpen(true);
+                          setBeautyTutorialStep(1);
+                          toast({
+                            title: "💄 Beauty Tutorial Intelligence Hub Activated!",
+                            description: "Accessing comprehensive beauty tutorial creation and education intelligence dashboard.",
+                          });
+                        }}
+                      >
+                        <Palette size={20} className="text-pink-600" />
+                        <span className="text-sm font-bold text-pink-800">💄 Beauty Tutorial Details</span>
                       </Button>
                       <Button variant="outline" className="h-20 flex flex-col gap-1">
                         <Sparkles size={20} />
@@ -1706,6 +1720,547 @@ export default function StoryCommerce() {
                     <>
                       <Play className="h-4 w-4 mr-2" />
                       Activate Studio Production
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Beauty Tutorial Details Modal */}
+      <Dialog open={isBeautyTutorialModalOpen} onOpenChange={setIsBeautyTutorialModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Palette className="h-6 w-6 mr-2 text-pink-600" />
+              Beauty Tutorial Intelligence Hub - Step {beautyTutorialStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= beautyTutorialStep ? 'bg-gradient-to-r from-pink-600 to-rose-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < beautyTutorialStep ? 'bg-gradient-to-r from-pink-600 to-rose-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {beautyTutorialStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">💄 Advanced Beauty Tutorial Creation</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive beauty tutorial intelligence with advanced creation tools, product integration, and educational content optimization</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                    <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                      <Palette className="h-5 w-5 mr-2" />
+                      Beauty Creation Suite
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Makeup Techniques:</span>
+                        <span className="font-bold text-pink-900">247 Advanced</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Product Database:</span>
+                        <span className="font-bold text-pink-900">15K+ Items</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Tutorial Templates:</span>
+                        <span className="font-bold text-pink-900">AI-Generated</span>
+                      </div>
+                      <div className="w-full bg-pink-200 rounded-full h-2">
+                        <div className="bg-pink-600 h-2 rounded-full w-[96%]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                    <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Educational Impact
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Student Engagement:</span>
+                        <span className="font-bold text-rose-900">94.8%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Skill Improvement:</span>
+                        <span className="font-bold text-rose-900">387% Avg</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Completion Rate:</span>
+                        <span className="font-bold text-rose-900">89.2%</span>
+                      </div>
+                      <div className="w-full bg-rose-200 rounded-full h-2">
+                        <div className="bg-rose-600 h-2 rounded-full w-[89%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2 text-pink-400" />
+                    Beauty Tutorial Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-pink-400">247</div>
+                      <div className="text-sm text-gray-300">Advanced Techniques</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-rose-400">15K+</div>
+                      <div className="text-sm text-gray-300">Product Database</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">94.8%</div>
+                      <div className="text-sm text-gray-300">Engagement Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">AI</div>
+                      <div className="text-sm text-gray-300">Tutorial Generation</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {beautyTutorialStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">📚 Educational Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced beauty education system with skill progression tracking, personalized learning paths, and expert certification programs</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                    <h4 className="font-semibold text-amber-800 mb-3 flex items-center">
+                      <Award className="h-4 w-4 mr-2" />
+                      Skill Progression
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Beginner Level:</span>
+                        <span className="font-medium">12,847 students</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Intermediate:</span>
+                        <span className="font-medium">8,290 students</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-amber-700">Advanced:</span>
+                        <span className="font-medium">3,470 students</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-3 flex items-center">
+                      <Target className="h-4 w-4 mr-2" />
+                      Learning Outcomes
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Technique Mastery:</span>
+                        <span className="font-medium">89.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Product Knowledge:</span>
+                        <span className="font-medium">94.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Application Skills:</span>
+                        <span className="font-medium">87.2%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                      <Gem className="h-4 w-4 mr-2" />
+                      Certification Program
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Certified Artists:</span>
+                        <span className="font-medium">2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Master Level:</span>
+                        <span className="font-medium">347</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Expert Status:</span>
+                        <span className="font-medium">47</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Progress className="h-5 w-5 mr-2" />
+                    Personalized Learning Paths
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Popular Learning Tracks</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Everyday Makeup Mastery:</span>
+                          <span className="font-medium text-green-600">94.2% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Advanced Color Theory:</span>
+                          <span className="font-medium text-blue-600">87.8% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Contouring & Highlighting:</span>
+                          <span className="font-medium text-purple-600">82.4% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Special Effects Makeup:</span>
+                          <span className="font-medium text-orange-600">76.9% completion</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Learning Optimization</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Optimal Session Length:</span>
+                          <span className="font-medium">15-20 minutes</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Best Learning Time:</span>
+                          <span className="font-medium">Morning sessions</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Practice Frequency:</span>
+                          <span className="font-medium">3x per week</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Retention Rate:</span>
+                          <span className="font-medium">94.7%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {beautyTutorialStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🛍️ Product Integration Hub</h3>
+                  <p className="text-gray-600 mb-6">Advanced product integration system with AR try-on technology, affiliate partnerships, and personalized product recommendations</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                    <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                      <Eye className="h-5 w-5 mr-2" />
+                      AR Try-On Technology
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-purple-800">Virtual Makeup</div>
+                          <div className="text-sm text-purple-600">Real-Time AR</div>
+                        </div>
+                        <div className="text-sm text-purple-700">Live makeup application with 95% accuracy</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-purple-600 mb-1">Accuracy Rate</div>
+                          <div className="w-full bg-purple-200 rounded-full h-2">
+                            <div className="bg-purple-600 h-2 rounded-full w-[95%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-purple-800">Color Matching</div>
+                          <div className="text-sm text-purple-600">AI-Powered</div>
+                        </div>
+                        <div className="text-sm text-purple-700">Perfect shade matching for all skin tones</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-purple-600 mb-1">Match Precision</div>
+                          <div className="w-full bg-purple-200 rounded-full h-2">
+                            <div className="bg-purple-600 h-2 rounded-full w-[98%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-purple-800">Product Detection</div>
+                          <div className="text-sm text-purple-600">15K+ Database</div>
+                        </div>
+                        <div className="text-sm text-purple-700">Instant product identification and recommendations</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-purple-600 mb-1">Recognition Speed</div>
+                          <div className="w-full bg-purple-200 rounded-full h-2">
+                            <div className="bg-purple-600 h-2 rounded-full w-[97%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                    <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                      <ShoppingBag className="h-5 w-5 mr-2" />
+                      Smart Shopping Integration
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Partner Brands</div>
+                        <div className="text-2xl font-bold text-teal-800">247</div>
+                        <div className="text-xs text-teal-600">Premium beauty partnerships</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Product Catalog</div>
+                        <div className="text-2xl font-bold text-teal-800">15K+</div>
+                        <div className="text-xs text-teal-600">Integrated beauty products</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Conversion Rate</div>
+                        <div className="text-2xl font-bold text-teal-800">18.7%</div>
+                        <div className="text-xs text-teal-600">Tutorial to purchase rate</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-pink-400" />
+                    Integration Technology Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Basic Integration</div>
+                      <div className="text-2xl font-bold text-gray-400">Standard</div>
+                      <div className="text-xs text-gray-500">Static product links</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Smart Integration</div>
+                      <div className="text-2xl font-bold text-blue-400">Enhanced</div>
+                      <div className="text-xs text-blue-300">AR try-on, recommendations</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-pink-400">
+                      <div className="text-sm text-pink-300 mb-2">AI-Powered Integration</div>
+                      <div className="text-2xl font-bold text-pink-400">Ultimate</div>
+                      <div className="text-xs text-pink-300">Full AR suite, 15K+ products</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {beautyTutorialStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🏆 Complete Beauty Education Platform</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive beauty tutorial intelligence with expert certification, community features, and complete educational portfolio management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                    <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Platform Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                        <div className="font-medium text-amber-800 mb-2">Total Students Taught</div>
+                        <div className="text-2xl font-bold text-amber-600">24,607</div>
+                        <div className="text-sm text-amber-700">Comprehensive beauty education reach</div>
+                      </div>
+                      <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                        <div className="font-medium text-amber-800 mb-2">Skill Improvement</div>
+                        <div className="text-lg font-bold text-amber-600">387%</div>
+                        <div className="text-sm text-amber-700">Average student skill increase</div>
+                      </div>
+                      <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                        <div className="font-medium text-amber-800 mb-2">Expert Status</div>
+                        <div className="text-lg font-bold text-amber-600">Master</div>
+                        <div className="text-sm text-amber-700">Highest beauty educator tier</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                    <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Educator Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-violet-600 mb-1">Educator Certification</div>
+                        <div className="text-2xl font-bold text-violet-800">Master</div>
+                        <div className="text-xs text-violet-600">Top-tier beauty educator status</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-violet-600 mb-1">Tutorial Portfolio</div>
+                        <div className="text-2xl font-bold text-violet-800">1,247</div>
+                        <div className="text-xs text-violet-600">Published beauty tutorials</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-violet-600 mb-1">Success Rate</div>
+                        <div className="text-2xl font-bold text-violet-800">96.8%</div>
+                        <div className="text-xs text-violet-600">Student learning success rate</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-pink-200 rounded-lg">
+                  <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                    <Palette className="h-5 w-5 mr-2" />
+                    Available Education Packages
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-pink-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Beauty Basics Masterclass</h5>
+                          <div className="text-sm text-pink-700">PREMIUM • 247 techniques</div>
+                          <div className="text-xs text-pink-600">Complete beginner to intermediate</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Advanced Artistry Program</h5>
+                          <div className="text-sm text-pink-700">EXCLUSIVE • AR integration</div>
+                          <div className="text-xs text-pink-600">Professional certification track</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-pink-800 mb-2">Master Educator Suite</h5>
+                          <div className="text-sm text-pink-700">ULTIMATE • Full platform</div>
+                          <div className="text-xs text-pink-600">Complete beauty education system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Palette className="h-5 w-5 mr-2 text-pink-400" />
+                    Beauty Tutorial Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-pink-300 mb-3">Educator Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Educator Status:</span>
+                          <span className="text-pink-400 font-medium">Master Level</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">AR Integration:</span>
+                          <span className="text-rose-400 font-medium">15K+ Products</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Student Impact:</span>
+                          <span className="text-green-400 font-medium">387% Growth</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Success Rate:</span>
+                          <span className="text-blue-400 font-medium">96.8%</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-pink-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Beauty Education</div>
+                          <div className="text-sm text-gray-400">247 techniques with AR try-on technology</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Smart Product Integration</div>
+                          <div className="text-sm text-gray-400">15K+ beauty products with instant matching</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Personalized Learning Paths</div>
+                          <div className="text-sm text-gray-400">Complete skill progression tracking system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {beautyTutorialStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setBeautyTutorialStep(beautyTutorialStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {beautyTutorialStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access master beauty education platform?</div>
+                    <div className="text-lg font-bold text-black">
+                      247 techniques • AR integration • 96.8% success rate
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-pink-600 to-rose-500 text-white hover:from-pink-700 hover:to-rose-600"
+                  onClick={() => {
+                    if (beautyTutorialStep < 4) {
+                      setBeautyTutorialStep(beautyTutorialStep + 1);
+                    } else {
+                      // Complete beauty tutorial education activation
+                      toast({
+                        title: "💄 Beauty Tutorial Intelligence Activated!",
+                        description: "Master beauty education activated with AR integration, 15K+ products, and personalized learning paths.",
+                      });
+                      setIsBeautyTutorialModalOpen(false);
+                      setBeautyTutorialStep(1);
+                    }
+                  }}
+                >
+                  {beautyTutorialStep === 4 ? (
+                    <>
+                      <Crown className="h-4 w-4 mr-2" />
+                      Activate Master Education
                     </>
                   ) : (
                     <>
