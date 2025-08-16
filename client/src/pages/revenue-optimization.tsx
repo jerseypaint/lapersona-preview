@@ -4184,11 +4184,11 @@ export default function RevenueOptimization() {
             <DialogHeader className="border-b border-black pb-4">
               <DialogTitle className="flex items-center gap-3 text-black">
                 <div className="relative">
-                  <CheckCircle className="h-6 w-6 text-green-500" />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                  <CheckCircle className="h-6 w-6 text-black" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full animate-pulse"></div>
                 </div>
                 <span className="text-2xl font-bold">Action Implementation Center</span>
-                <Badge className="bg-green-600 text-white animate-pulse border-0">
+                <Badge className="bg-black text-white animate-pulse border-0">
                   <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
                   READY TO EXECUTE
                 </Badge>
@@ -4200,19 +4200,19 @@ export default function RevenueOptimization() {
 
             <div className="space-y-6 mt-6">
               {/* 4-Step Process Navigation */}
-              <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-200">
+              <div className="bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-6 border border-black">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-green-800">✅ Implementation Process: Step {actionCurrentStep} of 4</h3>
+                  <h3 className="text-xl font-bold text-black">✅ Implementation Process: Step {actionCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
                       toast({
                         title: "✅ Action Implementation",
                         description: "Comprehensive action implementation with strategic planning and automated execution activated",
-                        className: "bg-green-50 border-green-200"
+                        className: "bg-white border-black"
                       });
                       setActionCurrentStep(actionCurrentStep === 4 ? 1 : actionCurrentStep + 1);
                     }}
-                    className="bg-green-600 text-white hover:bg-green-700"
+                    className="bg-black text-white hover:bg-gray-800"
                   >
                     {actionCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
                   </Button>
@@ -4220,14 +4220,21 @@ export default function RevenueOptimization() {
                 
                 <div className="grid grid-cols-4 gap-4">
                   {[
-                    { step: 1, title: "📋 Action Planning", desc: "Strategic implementation roadmap", color: actionCurrentStep >= 1 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
-                    { step: 2, title: "⚙️ Resource Allocation", desc: "Team and budget assignment", color: actionCurrentStep >= 2 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
-                    { step: 3, title: "🚀 Execution Launch", desc: "Automated implementation start", color: actionCurrentStep >= 3 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
-                    { step: 4, title: "📊 Progress Monitoring", desc: "Real-time success tracking", color: actionCurrentStep >= 4 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" }
+                    { step: 1, title: "📋 Action Planning", desc: "Strategic implementation roadmap", color: actionCurrentStep >= 1 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚙️ Resource Allocation", desc: "Team and budget assignment", color: actionCurrentStep >= 2 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🚀 Execution Launch", desc: "Automated implementation start", color: actionCurrentStep >= 3 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Progress Monitoring", desc: "Real-time success tracking", color: actionCurrentStep >= 4 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" }
                   ].map((phase) => (
-                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-green-200`}>
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-black transition-all duration-500`}>
+                      <div className="flex items-center gap-2 mb-2 justify-center">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                          actionCurrentStep >= phase.step ? 'bg-black text-white' : 'bg-gray-400 text-white'
+                        }`}>
+                          {phase.step}
+                        </div>
+                      </div>
                       <div className="font-semibold text-sm">{phase.title}</div>
-                      <div className="text-xs mt-1">{phase.desc}</div>
+                      <div className="text-xs mt-1 opacity-75">{phase.desc}</div>
                     </div>
                   ))}
                 </div>
@@ -4240,7 +4247,7 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <Target className="h-5 w-5 text-green-600" />
+                        <Target className="h-5 w-5 text-black" />
                         Action: {selectedInsightAction.title}
                       </CardTitle>
                       <CardDescription className="text-gray-600">
@@ -4249,15 +4256,15 @@ export default function RevenueOptimization() {
                     </CardHeader>
                     <CardContent>
                       <div className="space-y-4">
-                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-black">
                           <div className="text-center">
-                            <div className="text-sm font-bold text-green-600 mb-2">Action Implementation Overview</div>
-                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-green-300">
+                            <div className="text-sm font-bold text-black mb-2">Action Implementation Overview</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-black">
                               {selectedInsightAction.title.toUpperCase()}
                             </div>
                             <div className="grid grid-cols-4 gap-4 text-center">
                               <div>
-                                <div className="text-lg font-bold text-green-600">
+                                <div className="text-lg font-bold text-black">
                                   {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()}
                                 </div>
                                 <div className="text-xs text-gray-600">Revenue Impact</div>
@@ -4302,9 +4309,9 @@ export default function RevenueOptimization() {
                           </div>
                           
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-black">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
                                   <Target className="h-4 w-4 text-white" />
                                 </div>
                                 <div>
@@ -4312,12 +4319,12 @@ export default function RevenueOptimization() {
                                   <div className="text-xs text-gray-600">Detailed implementation roadmap creation</div>
                                 </div>
                               </div>
-                              <Badge className="bg-blue-100 text-blue-700 font-bold">2-3 hours</Badge>
+                              <Badge className="bg-gray-100 text-black font-bold">2-3 hours</Badge>
                             </div>
                             
-                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-black">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
                                   <Settings className="h-4 w-4 text-white" />
                                 </div>
                                 <div>
@@ -4325,12 +4332,12 @@ export default function RevenueOptimization() {
                                   <div className="text-xs text-gray-600">Team allocation and budget approval</div>
                                 </div>
                               </div>
-                              <Badge className="bg-purple-100 text-purple-700 font-bold">1-2 days</Badge>
+                              <Badge className="bg-gray-100 text-black font-bold">1-2 days</Badge>
                             </div>
                             
-                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-black">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
                                   <Zap className="h-4 w-4 text-white" />
                                 </div>
                                 <div>
@@ -4338,12 +4345,12 @@ export default function RevenueOptimization() {
                                   <div className="text-xs text-gray-600">Automated implementation deployment</div>
                                 </div>
                               </div>
-                              <Badge className="bg-green-100 text-green-700 font-bold">Immediate</Badge>
+                              <Badge className="bg-gray-100 text-black font-bold">Immediate</Badge>
                             </div>
 
-                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-black">
                               <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
                                   <Activity className="h-4 w-4 text-white" />
                                 </div>
                                 <div>
@@ -4351,15 +4358,15 @@ export default function RevenueOptimization() {
                                   <div className="text-xs text-gray-600">Real-time tracking and optimization</div>
                                 </div>
                               </div>
-                              <Badge className="bg-orange-100 text-orange-700 font-bold">Ongoing</Badge>
+                              <Badge className="bg-gray-100 text-black font-bold">Ongoing</Badge>
                             </div>
                           </div>
                         </div>
 
-                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                        <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-4 rounded-lg border border-black">
                           <div className="flex items-center gap-2 mb-2">
-                            <Lightbulb className="h-4 w-4 text-cyan-600" />
-                            <span className="text-cyan-800 font-medium">Implementation Intelligence</span>
+                            <Lightbulb className="h-4 w-4 text-black" />
+                            <span className="text-black font-medium">Implementation Intelligence</span>
                           </div>
                           <div className="text-xs text-gray-700 space-y-1">
                             <div>• Automated workflow management ensures seamless execution across all implementation phases</div>
@@ -4512,23 +4519,23 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <CheckCircle className="h-5 w-5 text-black" />
                         Launch Controls
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                      <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
-                        <div className="text-sm font-bold text-green-600 mb-2">✅ Action Implementation Ready</div>
-                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                      <div className="text-center p-4 bg-gradient-to-br from-gray-50 to-slate-50 rounded-lg border border-black">
+                        <div className="text-sm font-bold text-black mb-2">✅ Action Implementation Ready</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border border-black">
                           Strategic implementation system ready to execute {selectedInsightAction.title} with automated workflows
                         </div>
                         <Button 
-                          className="w-full bg-green-600 hover:bg-green-700 text-white font-bold mb-2"
+                          className="w-full bg-black hover:bg-gray-800 text-white font-bold mb-2"
                           onClick={() => {
                             toast({
                               title: "✅ Action Launched",
                               description: `Implementation started for ${selectedInsightAction.title}`,
-                              className: "bg-green-50 border-green-200"
+                              className: "bg-white border-black"
                             });
                           }}
                         >
@@ -4538,22 +4545,22 @@ export default function RevenueOptimization() {
                       </div>
                       
                       <div className="space-y-2">
-                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
                           <Settings className="h-4 w-4 mr-2" />
                           Configure Parameters
                         </Button>
                         
-                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
                           <Calendar className="h-4 w-4 mr-2" />
                           Schedule Implementation
                         </Button>
                         
-                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
                           <Users className="h-4 w-4 mr-2" />
                           Assign Team Members
                         </Button>
                         
-                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
                           <BarChart3 className="h-4 w-4 mr-2" />
                           View Success Metrics
                         </Button>
@@ -4583,28 +4590,28 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <TrendingUp className="h-5 w-5 text-blue-600" />
+                        <TrendingUp className="h-5 w-5 text-black" />
                         Expected Results
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid grid-cols-1 gap-4 text-center">
                         <div>
-                          <div className="text-2xl font-bold text-green-600">
+                          <div className="text-2xl font-bold text-black">
                             {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()}
                           </div>
                           <div className="text-xs text-gray-600">Revenue Impact</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-blue-600">{selectedInsightAction.confidence}%</div>
+                          <div className="text-xl font-bold text-black">{selectedInsightAction.confidence}%</div>
                           <div className="text-xs text-gray-600">Success Probability</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-purple-600">{selectedInsightAction.timeframe}</div>
+                          <div className="text-xl font-bold text-black">{selectedInsightAction.timeframe}</div>
                           <div className="text-xs text-gray-600">Implementation Time</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-orange-600">{selectedInsightAction.impact.toUpperCase()}</div>
+                          <div className="text-xl font-bold text-black">{selectedInsightAction.impact.toUpperCase()}</div>
                           <div className="text-xs text-gray-600">Impact Level</div>
                         </div>
                       </div>
@@ -4622,7 +4629,7 @@ export default function RevenueOptimization() {
                       <Progress value={selectedInsightAction.confidence} className="h-3" />
                       <div className="text-xs text-gray-500 text-center">Implementation confidence: {selectedInsightAction.confidence}%</div>
                       
-                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                      <Button className="w-full bg-black text-white hover:bg-gray-800">
                         <TrendingUp className="h-4 w-4 mr-2" />
                         View Detailed Projections
                       </Button>
@@ -4633,26 +4640,26 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <Activity className="h-5 w-5 text-purple-600" />
+                        <Activity className="h-5 w-5 text-black" />
                         Implementation Status
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid grid-cols-2 gap-4 text-center">
                         <div>
-                          <div className="text-xl font-bold text-green-600">Ready</div>
+                          <div className="text-xl font-bold text-black">Ready</div>
                           <div className="text-xs text-gray-600">System Status</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-blue-600">{selectedInsightAction.type.toUpperCase()}</div>
+                          <div className="text-xl font-bold text-black">{selectedInsightAction.type.toUpperCase()}</div>
                           <div className="text-xs text-gray-600">Action Type</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-purple-600">0</div>
+                          <div className="text-xl font-bold text-black">0</div>
                           <div className="text-xs text-gray-600">Active Tasks</div>
                         </div>
                         <div>
-                          <div className="text-xl font-bold text-orange-600">Pending</div>
+                          <div className="text-xl font-bold text-black">Pending</div>
                           <div className="text-xs text-gray-600">Execution State</div>
                         </div>
                       </div>
@@ -4667,10 +4674,10 @@ export default function RevenueOptimization() {
                         </div>
                       </div>
                       
-                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                      <div className="bg-gradient-to-r from-gray-50 to-slate-50 p-3 rounded border border-black">
                         <div className="flex items-center gap-2 mb-1">
-                          <CheckCircle className="h-4 w-4 text-green-600" />
-                          <span className="text-green-800 font-medium text-sm">Ready to Launch</span>
+                          <CheckCircle className="h-4 w-4 text-black" />
+                          <span className="text-black font-medium text-sm">Ready to Launch</span>
                         </div>
                         <div className="text-xs text-gray-700">
                           All systems are prepared for implementing {selectedInsightAction.title} with comprehensive tracking and optimization!
