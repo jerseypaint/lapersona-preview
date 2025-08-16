@@ -8814,11 +8814,11 @@ export default function RevenueOptimization() {
             <DialogHeader className="border-b border-black pb-4">
               <DialogTitle className="flex items-center gap-3 text-black">
                 <div className="relative">
-                  <Monitor className="h-6 w-6 text-cyan-500" />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
+                  <Monitor className="h-6 w-6 text-black" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-black rounded-full animate-pulse"></div>
                 </div>
                 <span className="text-2xl font-bold">Real-Time Strategy Monitor</span>
-                <Badge className="bg-cyan-600 text-white animate-pulse border-0">
+                <Badge className="bg-black text-white animate-pulse border-0">
                   <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
                   MONITORING
                 </Badge>
@@ -8830,19 +8830,19 @@ export default function RevenueOptimization() {
 
             <div className="space-y-6 mt-6">
               {/* 4-Step Process Navigation */}
-              <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-200">
+              <div className="bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg p-6 border border-black">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold text-cyan-800">📊 Monitoring Process: Step {monitorCurrentStep} of 4</h3>
+                  <h3 className="text-xl font-bold text-black">📊 Monitoring Process: Step {monitorCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
                       toast({
                         title: "📊 Real-Time Monitor",
                         description: "Advanced real-time monitoring with comprehensive analytics and intelligent alerts activated",
-                        className: "bg-cyan-50 border-cyan-200"
+                        className: "bg-white border-black"
                       });
                       setMonitorCurrentStep(monitorCurrentStep === 4 ? 1 : monitorCurrentStep + 1);
                     }}
-                    className="bg-cyan-600 text-white hover:bg-cyan-700"
+                    className="bg-black text-white hover:bg-gray-800"
                   >
                     {monitorCurrentStep === 4 ? "🔄 Restart Monitor" : "⏭️ Next Step"}
                   </Button>
@@ -8850,15 +8850,15 @@ export default function RevenueOptimization() {
                 
                 <div className="grid grid-cols-4 gap-4">
                   {[
-                    { step: 1, title: "📡 Live Data Feed", desc: "Real-time performance metrics", color: monitorCurrentStep >= 1 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 2, title: "📈 Trend Analysis", desc: "Performance pattern detection", color: monitorCurrentStep >= 2 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 3, title: "🚨 Alert System", desc: "Intelligent threshold monitoring", color: monitorCurrentStep >= 3 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
-                    { step: 4, title: "📊 AI Insights", desc: "Predictive analytics dashboard", color: monitorCurrentStep >= 4 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" }
+                    { step: 1, title: "📡 Live Data Feed", desc: "Real-time performance metrics", color: monitorCurrentStep >= 1 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📈 Trend Analysis", desc: "Performance pattern detection", color: monitorCurrentStep >= 2 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🚨 Alert System", desc: "Intelligent threshold monitoring", color: monitorCurrentStep >= 3 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 AI Insights", desc: "Predictive analytics dashboard", color: monitorCurrentStep >= 4 ? "text-black bg-gray-100" : "text-gray-500 bg-gray-100" }
                   ].map((phase, index) => (
-                    <div key={index} className={`p-3 rounded-lg border-2 ${phase.color} transition-all duration-500`}>
+                    <div key={index} className={`p-3 rounded-lg border-2 ${phase.color} border-black transition-all duration-500`}>
                       <div className="flex items-center gap-2 mb-2">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                          monitorCurrentStep >= phase.step ? 'bg-cyan-600 text-white' : 'bg-gray-400 text-white'
+                          monitorCurrentStep >= phase.step ? 'bg-black text-white' : 'bg-gray-400 text-white'
                         }`}>
                           {phase.step}
                         </div>
@@ -8872,14 +8872,14 @@ export default function RevenueOptimization() {
 
               {/* Real-Time Performance Dashboard */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 border-cyan-200">
+                <Card className="bg-gradient-to-br from-gray-50 to-slate-50 border-black">
                   <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-sm font-medium text-cyan-700">Live Performance</p>
-                        <p className="text-2xl font-bold text-cyan-800">94.2%</p>
+                        <p className="text-sm font-medium text-black">Live Performance</p>
+                        <p className="text-2xl font-bold text-black">94.2%</p>
                       </div>
-                      <Activity className="h-8 w-8 text-cyan-600" />
+                      <Activity className="h-8 w-8 text-black" />
                     </div>
                     <div className="mt-2 flex items-center text-xs text-green-600">
                       <ArrowUpRight className="h-3 w-3 mr-1" />
@@ -8939,10 +8939,10 @@ export default function RevenueOptimization() {
 
               {/* Live Performance Charts */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="bg-white border-cyan-200">
+                <Card className="bg-white border-black">
                   <CardHeader>
                     <CardTitle className="text-black flex items-center">
-                      <LineChart className="h-5 w-5 mr-2 text-cyan-600" />
+                      <LineChart className="h-5 w-5 mr-2 text-black" />
                       Real-Time Revenue Stream
                     </CardTitle>
                   </CardHeader>
@@ -8955,9 +8955,9 @@ export default function RevenueOptimization() {
                         { time: "14:40", revenue: 2089, trend: "+1.4%" },
                         { time: "14:35", revenue: 1967, trend: "-0.7%" }
                       ].map((data, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
+                        <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-gray-50 to-slate-50 rounded-lg border border-black">
                           <div className="flex items-center gap-3">
-                            <Badge className="bg-cyan-600 text-white text-xs">{data.time}</Badge>
+                            <Badge className="bg-black text-white text-xs">{data.time}</Badge>
                             <span className="font-medium text-black">${data.revenue}</span>
                           </div>
                           <span className={`text-sm font-semibold ${
@@ -8971,10 +8971,10 @@ export default function RevenueOptimization() {
                   </CardContent>
                 </Card>
 
-                <Card className="bg-white border-cyan-200">
+                <Card className="bg-white border-black">
                   <CardHeader>
                     <CardTitle className="text-black flex items-center">
-                      <Target className="h-5 w-5 mr-2 text-cyan-600" />
+                      <Target className="h-5 w-5 mr-2 text-black" />
                       Performance Metrics
                     </CardTitle>
                   </CardHeader>
@@ -9069,10 +9069,10 @@ export default function RevenueOptimization() {
                 </div>
 
                 <div>
-                  <Card className="bg-white border-cyan-200">
+                  <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="text-black flex items-center">
-                        <Settings className="h-5 w-5 mr-2 text-cyan-600" />
+                        <Settings className="h-5 w-5 mr-2 text-black" />
                         Monitor Controls
                       </CardTitle>
                     </CardHeader>
@@ -9108,15 +9108,15 @@ export default function RevenueOptimization() {
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <Label className="text-sm font-medium text-black">Auto-Actions</Label>
-                            <Switch className="data-[state=checked]:bg-cyan-600" defaultChecked />
+                            <Switch className="data-[state=checked]:bg-black" defaultChecked />
                           </div>
                           <div className="flex items-center justify-between">
                             <Label className="text-sm font-medium text-black">Sound Alerts</Label>
-                            <Switch className="data-[state=checked]:bg-cyan-600" />
+                            <Switch className="data-[state=checked]:bg-black" />
                           </div>
                           <div className="flex items-center justify-between">
                             <Label className="text-sm font-medium text-black">AI Insights</Label>
-                            <Switch className="data-[state=checked]:bg-cyan-600" defaultChecked />
+                            <Switch className="data-[state=checked]:bg-black" defaultChecked />
                           </div>
                         </div>
                       </div>
@@ -9126,20 +9126,20 @@ export default function RevenueOptimization() {
               </div>
 
               {/* AI-Powered Insights */}
-              <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
+              <Card className="bg-gradient-to-r from-gray-50 to-slate-50 border-black">
                 <CardHeader>
                   <CardTitle className="text-black flex items-center">
-                    <Brain className="h-6 w-6 mr-2 text-purple-600" />
+                    <Brain className="h-6 w-6 mr-2 text-black" />
                     AI Monitoring Insights
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-4">
-                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                      <div className="bg-white rounded-lg p-4 border border-black">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
-                            <TrendingUp className="h-4 w-4 text-purple-600" />
+                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <TrendingUp className="h-4 w-4 text-black" />
                           </div>
                           <div>
                             <h4 className="font-semibold text-black">Performance Prediction</h4>
@@ -9155,10 +9155,10 @@ export default function RevenueOptimization() {
                         </div>
                       </div>
 
-                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                      <div className="bg-white rounded-lg p-4 border border-black">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
-                            <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <AlertTriangle className="h-4 w-4 text-black" />
                           </div>
                           <div>
                             <h4 className="font-semibold text-black">Anomaly Detection</h4>
@@ -9176,10 +9176,10 @@ export default function RevenueOptimization() {
                     </div>
 
                     <div className="space-y-4">
-                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                      <div className="bg-white rounded-lg p-4 border border-black">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
-                            <Target className="h-4 w-4 text-blue-600" />
+                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <Target className="h-4 w-4 text-black" />
                           </div>
                           <div>
                             <h4 className="font-semibold text-black">Optimization Opportunity</h4>
@@ -9195,10 +9195,10 @@ export default function RevenueOptimization() {
                         </div>
                       </div>
 
-                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                      <div className="bg-white rounded-lg p-4 border border-black">
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
-                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-black" />
                           </div>
                           <div>
                             <h4 className="font-semibold text-black">System Health</h4>
