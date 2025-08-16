@@ -553,7 +553,13 @@ export default function MyCreatorProfile() {
                           <span className="text-sm">{Math.floor(Math.random() * 50) + 5}</span>
                         </div>
                       </div>
-                      <p className="text-xs text-gray-600">2 hours ago</p>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xs text-gray-600">2 hours ago</p>
+                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                          <ShoppingBag className="h-3 w-3 mr-1" />
+                          Shop
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -583,7 +589,13 @@ export default function MyCreatorProfile() {
                           <span className="text-sm">{Math.floor(Math.random() * 5000) + 1000}</span>
                         </div>
                       </div>
-                      <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
+                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                          <ShoppingBag className="h-3 w-3 mr-1" />
+                          Shop
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -613,7 +625,13 @@ export default function MyCreatorProfile() {
                           <span className="text-sm">{Math.floor(Math.random() * 100) + 20}</span>
                         </div>
                       </div>
-                      <p className="text-xs text-gray-600">1 day ago • 15s</p>
+                      <div className="flex justify-between items-center">
+                        <p className="text-xs text-gray-600">1 day ago • 15s</p>
+                        <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                          <ShoppingBag className="h-3 w-3 mr-1" />
+                          Shop
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
