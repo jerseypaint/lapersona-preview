@@ -109,16 +109,19 @@ export default function RevenueOptimization() {
   const [showTakeActionDetails, setShowTakeActionDetails] = useState(false);
   const [showStrategyResultsDetails, setShowStrategyResultsDetails] = useState(false);
   const [showStrategyConfigDetails, setShowStrategyConfigDetails] = useState(false);
+  const [showAutomationConfigDetails, setShowAutomationConfigDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
   const [selectedConfigStrategy, setSelectedConfigStrategy] = useState<any>(null);
+  const [selectedAutomationRule, setSelectedAutomationRule] = useState<any>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const [aiCurrentStep, setAiCurrentStep] = useState(1);
   const [actionCurrentStep, setActionCurrentStep] = useState(1);
   const [strategyCurrentStep, setStrategyCurrentStep] = useState(1);
   const [configCurrentStep, setConfigCurrentStep] = useState(1);
+  const [automationCurrentStep, setAutomationCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -457,6 +460,12 @@ export default function RevenueOptimization() {
     setSelectedConfigStrategy(strategy);
     setShowStrategyConfigDetails(true);
     setConfigCurrentStep(1);
+  };
+
+  const handleConfigureAutomation = (rule: any) => {
+    setSelectedAutomationRule(rule);
+    setShowAutomationConfigDetails(true);
+    setAutomationCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1940,7 +1949,12 @@ export default function RevenueOptimization() {
                         </div>
                         
                         <div className="flex flex-col gap-2 ml-4">
-                          <Button size="sm" variant="outline" className="border-gray-300 text-black">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="border-gray-300 text-black"
+                            onClick={() => handleConfigureAutomation(rule)}
+                          >
                             <Settings className="h-4 w-4 mr-2" />
                             Configure
                           </Button>
@@ -5567,6 +5581,508 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedConfigStrategy.name} is optimally configured with advanced settings and performance monitoring activated!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Automation Configuration Details Modal */}
+      {showAutomationConfigDetails && selectedAutomationRule && (
+        <Dialog open={showAutomationConfigDetails} onOpenChange={setShowAutomationConfigDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Zap className="h-6 w-6 text-cyan-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Automation Configuration Center</span>
+                <Badge className="bg-cyan-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  AUTOMATION
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🔧 Advanced automation rule configuration with intelligent triggers, performance optimization, and execution controls
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-cyan-800">🔧 Configuration Process: Step {automationCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🔧 Automation Configuration",
+                        description: "Advanced automation rule configuration with intelligent triggers and performance optimization activated",
+                        className: "bg-cyan-50 border-cyan-200"
+                      });
+                      setAutomationCurrentStep(automationCurrentStep === 4 ? 1 : automationCurrentStep + 1);
+                    }}
+                    className="bg-cyan-600 text-white hover:bg-cyan-700"
+                  >
+                    {automationCurrentStep === 4 ? "🔄 Restart Configuration" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔧 Rule Setup", desc: "Automation rule configuration", color: automationCurrentStep >= 1 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚡ Trigger Configuration", desc: "Trigger conditions setup", color: automationCurrentStep >= 2 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Action Parameters", desc: "Execution and response settings", color: automationCurrentStep >= 3 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Performance Tuning", desc: "Optimization and monitoring", color: automationCurrentStep >= 4 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-cyan-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Automation Configuration & Settings */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Automation Rule Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-cyan-600" />
+                        Automation Rule: {selectedAutomationRule.name}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🔧 Comprehensive automation rule configuration with intelligent triggers and performance optimization
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-cyan-600 mb-2">Automation Rule Configuration</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-cyan-300">
+                              {selectedAutomationRule.name.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">{selectedAutomationRule.status.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Current Status</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">{selectedAutomationRule.frequency}</div>
+                                <div className="text-xs text-gray-600">Frequency</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedAutomationRule.category.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Category</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">{selectedAutomationRule.lastRun}</div>
+                                <div className="text-xs text-gray-600">Last Run</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-cyan-600">Active</div>
+                            <div className="text-xs text-gray-600">Rule State</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">{selectedAutomationRule.impact}</div>
+                            <div className="text-xs text-gray-600">Performance Impact</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">Optimized</div>
+                            <div className="text-xs text-gray-600">Configuration</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🔧 Automation Configuration</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">{selectedAutomationRule.description}</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Play className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Trigger Configuration</span>
+                                  <div className="text-xs text-gray-600">Automated execution triggers and conditions</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">{selectedAutomationRule.trigger}</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Clock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Execution Frequency</span>
+                                  <div className="text-xs text-gray-600">Automated execution timing and scheduling</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">{selectedAutomationRule.frequency}</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <BarChart3 className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Performance Impact</span>
+                                  <div className="text-xs text-gray-600">Measured results and optimization gains</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">{selectedAutomationRule.impact}</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Category Classification</span>
+                                  <div className="text-xs text-gray-600">Automation type and functional area</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">{selectedAutomationRule.category.toUpperCase()}</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">Automation Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Advanced automation system provides intelligent {selectedAutomationRule.category} optimization with {selectedAutomationRule.frequency.toLowerCase()} execution cycles</div>
+                            <div>• Machine learning algorithms continuously optimize trigger sensitivity and response timing for maximum effectiveness</div>
+                            <div>• Performance monitoring tracks {selectedAutomationRule.impact} improvement with comprehensive analytics integration</div>
+                            <div>• Automated rule execution maintains {selectedAutomationRule.status} state with smart scheduling and resource management</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Advanced Configuration Settings */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-purple-600" />
+                        Advanced Automation Settings
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ⚙️ Fine-tune automation parameters with advanced trigger conditions and performance optimization controls
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">⚡ Trigger Configuration</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Play className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Auto-trigger</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">Enabled</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Clock className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Timing Control</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">Optimized</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Target className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Threshold Detection</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">Active</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Smart Execution</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">Enhanced</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Performance Controls</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Execution frequency</span>
+                                <span className="font-bold text-gray-600">{selectedAutomationRule.frequency}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Trigger condition</span>
+                                <span className="font-bold text-gray-600">{selectedAutomationRule.trigger}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Last execution</span>
+                                <span className="font-bold text-gray-600">{selectedAutomationRule.lastRun}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Performance impact</span>
+                                <span className="font-bold text-green-600">{selectedAutomationRule.impact}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🔧 Execution Configuration</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 1: Detection</span>
+                                  <div className="text-xs text-gray-600">Trigger condition monitoring and detection</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">Continuous</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 2: Analysis</span>
+                                  <div className="text-xs text-gray-600">Data processing and decision making</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">Instant</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 3: Execution</span>
+                                  <div className="text-xs text-gray-600">Automated action implementation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">{selectedAutomationRule.frequency}</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Zap className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Automation Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Smart automation system provides {selectedAutomationRule.frequency.toLowerCase()} optimization with intelligent trigger detection</div>
+                            <div>• Machine learning algorithms continuously improve execution timing and performance impact measurement</div>
+                            <div>• Advanced {selectedAutomationRule.category} automation ensures consistent {selectedAutomationRule.impact} performance gains</div>
+                            <div>• Real-time monitoring and adjustment capabilities maintain optimal automation effectiveness</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Configuration Controls & Status */}
+                <div className="space-y-6">
+                  {/* Automation Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-cyan-600" />
+                        Automation Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
+                        <div className="text-sm font-bold text-cyan-600 mb-2">🔧 Automation Control Panel</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Advanced automation configuration for {selectedAutomationRule.name} with intelligent execution control
+                        </div>
+                        <Button 
+                          className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "🔧 Automation Updated",
+                              description: `Configuration saved for ${selectedAutomationRule.name}`,
+                              className: "bg-cyan-50 border-cyan-200"
+                            });
+                          }}
+                        >
+                          <Zap className="h-4 w-4 mr-2" />
+                          Save Configuration
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-cyan-500 text-cyan-600 hover:bg-cyan-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Advanced Settings
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Clock className="h-4 w-4 mr-2" />
+                          Schedule Configuration
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Play className="h-4 w-4 mr-2" />
+                          Trigger Management
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Performance Tuning
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🔧 Configuration Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Smart triggers</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Performance tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Current Configuration */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Current Configuration
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">{selectedAutomationRule.status.toUpperCase()}</div>
+                          <div className="text-xs text-gray-600">Status</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">{selectedAutomationRule.frequency}</div>
+                          <div className="text-xs text-gray-600">Frequency</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">{selectedAutomationRule.category}</div>
+                          <div className="text-xs text-gray-600">Category</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">{selectedAutomationRule.lastRun}</div>
+                          <div className="text-xs text-gray-600">Last Run</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🔧 Configuration Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Rule: {selectedAutomationRule.name} ({selectedAutomationRule.status})</div>
+                          <div>• Trigger: {selectedAutomationRule.trigger}</div>
+                          <div>• Frequency: {selectedAutomationRule.frequency}</div>
+                          <div>• Impact: {selectedAutomationRule.impact}</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={92} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Configuration completeness: 92%</div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Full Configuration
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Automation Performance */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-green-600" />
+                        Performance Metrics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-cyan-600">Active</div>
+                          <div className="text-xs text-gray-600">Execution State</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">92%</div>
+                          <div className="text-xs text-gray-600">Efficiency</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">847</div>
+                          <div className="text-xs text-gray-600">Executions</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">Optimal</div>
+                          <div className="text-xs text-gray-600">Performance</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚡ Automation Metrics</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Success rate: 97.3% execution reliability</div>
+                          <div>• Response time: Average 2.4ms trigger response</div>
+                          <div>• Impact: {selectedAutomationRule.impact} performance boost</div>
+                          <div>• Optimization: Continuous learning enabled</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Zap className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Automation Optimized</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          {selectedAutomationRule.name} is perfectly configured with {selectedAutomationRule.frequency.toLowerCase()} execution and {selectedAutomationRule.impact} impact!
                         </div>
                       </div>
                     </CardContent>
