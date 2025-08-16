@@ -113,6 +113,8 @@ export default function StoryCommerce() {
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [isPhotoStoryModalOpen, setIsPhotoStoryModalOpen] = useState(false);
   const [photoStoryStep, setPhotoStoryStep] = useState(1);
+  const [isVideoStoryModalOpen, setIsVideoStoryModalOpen] = useState(false);
+  const [videoStoryStep, setVideoStoryStep] = useState(1);
   const { toast } = useToast();
 
   // Mock data - replace with actual API calls
@@ -594,9 +596,20 @@ export default function StoryCommerce() {
                     <Camera size={32} />
                     <span>📸 Photo Story Details</span>
                   </Button>
-                  <Button className="h-32 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white flex flex-col items-center justify-center gap-2">
+                  <Button 
+                    className="h-32 bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-700 hover:to-cyan-600 font-bold shadow-2xl animate-pulse border-4 border-yellow-400 flex flex-col items-center justify-center gap-2"
+                    onClick={() => {
+                      console.log("🎬 VIDEO STORY DETAILS: Opening comprehensive video story intelligence system...");
+                      setIsVideoStoryModalOpen(true);
+                      setVideoStoryStep(1);
+                      toast({
+                        title: "🎬 Video Story Intelligence Hub Activated!",
+                        description: "Accessing comprehensive video story creation and streaming intelligence dashboard.",
+                      });
+                    }}
+                  >
                     <Video size={32} />
-                    <span>Video Story</span>
+                    <span>🎬 Video Story Details</span>
                   </Button>
                 </div>
                 
@@ -1152,6 +1165,547 @@ export default function StoryCommerce() {
                     <>
                       <Crown className="h-4 w-4 mr-2" />
                       Activate Elite Creation
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Video Story Details Modal */}
+      <Dialog open={isVideoStoryModalOpen} onOpenChange={setIsVideoStoryModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Video className="h-6 w-6 mr-2 text-blue-600" />
+              Video Story Intelligence Hub - Step {videoStoryStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= videoStoryStep ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < videoStoryStep ? 'bg-gradient-to-r from-blue-600 to-cyan-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {videoStoryStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎬 Advanced Video Story Creation</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive video story intelligence with advanced production tools, streaming optimization, and audience engagement analytics</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                    <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                      <Video className="h-5 w-5 mr-2" />
+                      Video Production Suite
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Video Enhancement:</span>
+                        <span className="font-bold text-blue-900">AI-Powered 4K</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Effect Library:</span>
+                        <span className="font-bold text-blue-900">892 Premium</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Auto-Editing:</span>
+                        <span className="font-bold text-blue-900">Smart Cuts</span>
+                      </div>
+                      <div className="w-full bg-blue-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full w-[97%]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                    <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                      <Play className="h-5 w-5 mr-2" />
+                      Streaming Analytics
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-cyan-700">Watch Time:</span>
+                        <span className="font-bold text-cyan-900">12.4 min avg</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-cyan-700">Completion Rate:</span>
+                        <span className="font-bold text-cyan-900">89.3%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-cyan-700">Audience Reach:</span>
+                        <span className="font-bold text-cyan-900">284K</span>
+                      </div>
+                      <div className="w-full bg-cyan-200 rounded-full h-2">
+                        <div className="bg-cyan-600 h-2 rounded-full w-[89%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2 text-blue-400" />
+                    Video Story Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">892</div>
+                      <div className="text-sm text-gray-300">Premium Effects</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-cyan-400">284K</div>
+                      <div className="text-sm text-gray-300">Audience Reach</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">89.3%</div>
+                      <div className="text-sm text-gray-300">Completion Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-purple-400">4K</div>
+                      <div className="text-sm text-gray-300">AI Enhancement</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {videoStoryStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">📊 Streaming Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced streaming analytics with real-time performance monitoring, audience insights, and content optimization strategies</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-teal-50 border border-teal-200 rounded-lg">
+                    <h4 className="font-semibold text-teal-800 mb-3 flex items-center">
+                      <Eye className="h-4 w-4 mr-2" />
+                      Viewership Metrics
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Total Views:</span>
+                        <span className="font-medium">847K</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Unique Viewers:</span>
+                        <span className="font-medium">284K</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-teal-700">Return Rate:</span>
+                        <span className="font-medium">67.2%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                      <Timer className="h-4 w-4 mr-2" />
+                      Engagement Timing
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Peak Hours:</span>
+                        <span className="font-medium">8-10 PM EST</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Optimal Length:</span>
+                        <span className="font-medium">12-15 min</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Drop-off Point:</span>
+                        <span className="font-medium">3:45 avg</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-violet-50 border border-violet-200 rounded-lg">
+                    <h4 className="font-semibold text-violet-800 mb-3 flex items-center">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Performance Trends
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Growth Rate:</span>
+                        <span className="font-medium">+347%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Viral Potential:</span>
+                        <span className="font-medium">Ultra High</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-violet-700">Trending Score:</span>
+                        <span className="font-medium">9.4/10</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Target className="h-5 w-5 mr-2" />
+                    Content Optimization Insights
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">High-Performing Content Types</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Tutorial/How-to:</span>
+                          <span className="font-medium text-green-600">89.3% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Behind-the-Scenes:</span>
+                          <span className="font-medium text-blue-600">76.8% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Product Reviews:</span>
+                          <span className="font-medium text-purple-600">71.4% completion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Live Q&A Sessions:</span>
+                          <span className="font-medium text-orange-600">68.2% completion</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Optimization Recommendations</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Ideal Video Length:</span>
+                          <span className="font-medium">12-15 minutes</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Best Upload Time:</span>
+                          <span className="font-medium">6-8 PM EST</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Thumbnail Style:</span>
+                          <span className="font-medium">High-contrast + Text</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Audio Quality:</span>
+                          <span className="font-medium">Studio-grade preferred</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {videoStoryStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎥 Professional Production Tools</h3>
+                  <p className="text-gray-600 mb-6">Advanced video production suite with AI editing, live streaming capabilities, and professional broadcasting tools</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-slate-50 to-slate-100 border border-slate-200 rounded-lg">
+                    <h4 className="font-bold text-slate-800 text-lg mb-4 flex items-center">
+                      <Video className="h-5 w-5 mr-2" />
+                      AI Production Suite
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">Auto-Editing</div>
+                          <div className="text-sm text-slate-600">AI-Powered</div>
+                        </div>
+                        <div className="text-sm text-slate-700">Intelligent scene detection and automatic cuts</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Processing Speed</div>
+                          <div className="w-full bg-slate-200 rounded-full h-2">
+                            <div className="bg-slate-600 h-2 rounded-full w-[98%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">4K Enhancement</div>
+                          <div className="text-sm text-slate-600">Ultra HD</div>
+                        </div>
+                        <div className="text-sm text-slate-700">Real-time 4K upscaling and quality optimization</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Quality Score</div>
+                          <div className="w-full bg-slate-200 rounded-full h-2">
+                            <div className="bg-slate-600 h-2 rounded-full w-[100%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-slate-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-slate-800">Smart Transitions</div>
+                          <div className="text-sm text-slate-600">892 Effects</div>
+                        </div>
+                        <div className="text-sm text-slate-700">AI-generated transitions and visual effects</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-slate-600 mb-1">Effect Library</div>
+                          <div className="w-full bg-slate-200 rounded-full h-2">
+                            <div className="bg-slate-600 h-2 rounded-full w-[97%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-red-50 to-red-100 border border-red-200 rounded-lg">
+                    <h4 className="font-bold text-red-800 text-lg mb-4 flex items-center">
+                      <Play className="h-5 w-5 mr-2" />
+                      Live Streaming Studio
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">Live Viewers</div>
+                        <div className="text-2xl font-bold text-red-800">47,290</div>
+                        <div className="text-xs text-red-600">Current concurrent viewers</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">Stream Quality</div>
+                        <div className="text-2xl font-bold text-red-800">4K60</div>
+                        <div className="text-xs text-red-600">Ultra HD at 60fps</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-red-600 mb-1">Engagement Rate</div>
+                        <div className="text-2xl font-bold text-red-800">94.7%</div>
+                        <div className="text-xs text-red-600">Live interaction percentage</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2 text-blue-400" />
+                    Production Tool Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Basic Production</div>
+                      <div className="text-2xl font-bold text-gray-400">Standard</div>
+                      <div className="text-xs text-gray-500">Manual editing, basic effects</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Pro Production</div>
+                      <div className="text-2xl font-bold text-purple-400">Enhanced</div>
+                      <div className="text-xs text-purple-300">AI assistance, HD streaming</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-blue-400">
+                      <div className="text-sm text-blue-300 mb-2">Studio Production</div>
+                      <div className="text-2xl font-bold text-blue-400">Ultimate</div>
+                      <div className="text-xs text-blue-300">Full AI suite, 4K streaming</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {videoStoryStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🏆 Complete Video Portfolio</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive video story intelligence with performance analytics, monetization insights, and complete streaming management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-sky-50 to-sky-100 border border-sky-200 rounded-lg">
+                    <h4 className="font-bold text-sky-800 text-lg mb-4 flex items-center">
+                      <TrendingUp className="h-5 w-5 mr-2" />
+                      Performance Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Total Video Revenue</div>
+                        <div className="text-2xl font-bold text-sky-600">$89,470</div>
+                        <div className="text-sm text-sky-700">Lifetime video story earnings</div>
+                      </div>
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Watch Time Growth</div>
+                        <div className="text-lg font-bold text-sky-600">347%</div>
+                        <div className="text-sm text-sky-700">Audience engagement increase</div>
+                      </div>
+                      <div className="p-4 bg-white border border-sky-200 rounded-lg">
+                        <div className="font-medium text-sky-800 mb-2">Creator Ranking</div>
+                        <div className="text-lg font-bold text-sky-600">Top 1%</div>
+                        <div className="text-sm text-sky-700">Platform-wide ranking</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-lime-50 to-lime-100 border border-lime-200 rounded-lg">
+                    <h4 className="font-bold text-lime-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Creator Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Creator Status</div>
+                        <div className="text-2xl font-bold text-lime-800">Elite Pro</div>
+                        <div className="text-xs text-lime-600">Maximum video privileges</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Published Videos</div>
+                        <div className="text-2xl font-bold text-lime-800">847</div>
+                        <div className="text-xs text-lime-600">Total video stories created</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-lime-600 mb-1">Success Rate</div>
+                        <div className="text-2xl font-bold text-lime-800">96.4%</div>
+                        <div className="text-xs text-lime-600">Video performance accuracy</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                    <Video className="h-5 w-5 mr-2" />
+                    Available Production Packages
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-blue-800 mb-2">Pro Video Suite</h5>
+                          <div className="text-sm text-blue-700">PREMIUM • 892 effects</div>
+                          <div className="text-xs text-blue-600">AI editing suite included</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-blue-800 mb-2">Live Streaming Studio</h5>
+                          <div className="text-sm text-blue-700">EXCLUSIVE • 4K streaming</div>
+                          <div className="text-xs text-blue-600">Professional broadcasting tools</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-blue-800 mb-2">Creator Studio Ultimate</h5>
+                          <div className="text-sm text-blue-700">ULTIMATE • Full AI suite</div>
+                          <div className="text-xs text-blue-600">Complete video production system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Video className="h-5 w-5 mr-2 text-blue-400" />
+                    Video Story Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-blue-300 mb-3">Creator Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Creator Status:</span>
+                          <span className="text-blue-400 font-medium">Elite Pro</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">AI Enhancement:</span>
+                          <span className="text-cyan-400 font-medium">4K Studio</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Revenue Growth:</span>
+                          <span className="text-green-400 font-medium">347%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Success Rate:</span>
+                          <span className="text-purple-400 font-medium">96.4%</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-blue-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Video Production</div>
+                          <div className="text-sm text-gray-400">AI-powered 4K editing and streaming</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Live Streaming Studio</div>
+                          <div className="text-sm text-gray-400">Professional broadcasting capabilities</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Performance Analytics</div>
+                          <div className="text-sm text-gray-400">Complete engagement optimization system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {videoStoryStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setVideoStoryStep(videoStoryStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {videoStoryStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access elite video story production?</div>
+                    <div className="text-lg font-bold text-black">
+                      4K AI studio • Elite Pro tier • 96.4% success rate
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:from-blue-700 hover:to-cyan-600"
+                  onClick={() => {
+                    if (videoStoryStep < 4) {
+                      setVideoStoryStep(videoStoryStep + 1);
+                    } else {
+                      // Complete video story production activation
+                      toast({
+                        title: "🎬 Video Story Intelligence Activated!",
+                        description: "Elite video production activated with 4K AI enhancement, live streaming studio, and performance analytics.",
+                      });
+                      setIsVideoStoryModalOpen(false);
+                      setVideoStoryStep(1);
+                    }
+                  }}
+                >
+                  {videoStoryStep === 4 ? (
+                    <>
+                      <Play className="h-4 w-4 mr-2" />
+                      Activate Studio Production
                     </>
                   ) : (
                     <>
