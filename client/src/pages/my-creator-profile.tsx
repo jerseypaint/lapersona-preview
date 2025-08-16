@@ -29,7 +29,7 @@ import {
   Wifi, Signal, Battery, Power, Plug, Cable,
   Archive, Folder, File, FilePlus,
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
-  Play, Grid, Share, Info
+  Play, Grid, Share, Info, Scissors, Wand2, Music
 } from "lucide-react";
 import { motion } from "framer-motion";
 
