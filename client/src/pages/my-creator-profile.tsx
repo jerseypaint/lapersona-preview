@@ -664,10 +664,9 @@ export default function MyCreatorProfile() {
               <Heart className="h-3 w-3 mr-1" />
               <span>Charity</span>
             </TabsTrigger>
-            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
-              <Video className="h-3 w-3 mr-0.5" />
-              <Gift className="h-3 w-3 mr-0.5" />
-              <span>Live & Gifts</span>
+            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <Video className="h-3 w-3 mr-1" />
+              <span>Live</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
               <BarChart3 className="h-3 w-3 mr-1" />
