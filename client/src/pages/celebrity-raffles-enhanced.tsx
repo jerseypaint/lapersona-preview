@@ -136,6 +136,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showPlatinumMembershipDetails, setShowPlatinumMembershipDetails] = useState(false);
   const [showEntryPackageDetails, setShowEntryPackageDetails] = useState(false);
   const [showReferralDetails, setShowReferralDetails] = useState(false);
+  const [showTextShareDetails, setShowTextShareDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -145,6 +146,7 @@ export default function CelebrityRafflesEnhanced() {
   const [platinumCurrentStep, setPlatinumCurrentStep] = useState(1);
   const [packageCurrentStep, setPackageCurrentStep] = useState(1);
   const [referralCurrentStep, setReferralCurrentStep] = useState(1);
+  const [textShareCurrentStep, setTextShareCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2161,9 +2163,13 @@ export default function CelebrityRafflesEnhanced() {
                           <Share2 className="h-4 w-4 mr-2" />
                           Details
                         </Button>
-                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                        <Button 
+                          variant="outline" 
+                          className="w-full justify-start border-black text-black"
+                          onClick={() => setShowTextShareDetails(true)}
+                        >
                           <MessageCircle className="h-4 w-4 mr-2" />
-                          Share via Text
+                          Details
                         </Button>
                         <Button variant="outline" className="w-full justify-start border-black text-black">
                           <Instagram className="h-4 w-4 mr-2" />
@@ -5218,6 +5224,435 @@ export default function CelebrityRafflesEnhanced() {
                       <Button className="w-full bg-yellow-600 text-white hover:bg-yellow-700">
                         <Trophy className="h-4 w-4 mr-2" />
                         View Full Leaderboard
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Text Share Details Modal */}
+      {showTextShareDetails && (
+        <Dialog open={showTextShareDetails} onOpenChange={setShowTextShareDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <MessageCircle className="h-6 w-6 text-cyan-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Text Messaging Intelligence Hub</span>
+                <Badge className="bg-cyan-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                💬 Advanced text messaging system with AI-powered contact optimization, message personalization, and conversion tracking
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-cyan-800">💬 Text Share Process: Step {textShareCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "📱 Text Process",
+                        description: "AI-powered messaging system with smart contact optimization activated",
+                        className: "bg-cyan-50 border-cyan-200"
+                      });
+                      setTextShareCurrentStep(textShareCurrentStep === 4 ? 1 : textShareCurrentStep + 1);
+                    }}
+                    className="bg-cyan-600 text-white hover:bg-cyan-700"
+                  >
+                    {textShareCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📱 Contact Analysis", desc: "AI scans contact list", color: textShareCurrentStep >= 1 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "💬 Message Crafting", desc: "Personalized content generation", color: textShareCurrentStep >= 2 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Send Optimization", desc: "Timing and delivery strategy", color: textShareCurrentStep >= 3 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Response Tracking", desc: "Conversion analytics monitoring", color: textShareCurrentStep >= 4 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-cyan-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Message Optimization & Analytics */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Message Templates Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Edit className="h-5 w-5 text-cyan-600" />
+                        AI Message Templates
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🤖 Intelligent message crafting with personalization and conversion optimization
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📝 Optimized Message Templates</h4>
+                            
+                            <div className="space-y-3">
+                              <div className="p-4 bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <Sparkles className="h-4 w-4 text-cyan-600" />
+                                    <span className="font-bold text-cyan-800">Casual Friend Template</span>
+                                  </div>
+                                  <Badge className="bg-cyan-100 text-cyan-700">92% conversion</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "Hey [NAME]! 👋 Just discovered this amazing celebrity raffle platform - you can win actual designer pieces worn by stars! Thought you'd love it. Check it out: [LINK] 🌟"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600">
+                                  • Personalized with contact name • Emoji usage optimized • Casual tone
+                                </div>
+                              </div>
+                              
+                              <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <Crown className="h-4 w-4 text-green-600" />
+                                    <span className="font-bold text-green-800">Fashion Enthusiast Template</span>
+                                  </div>
+                                  <Badge className="bg-green-100 text-green-700">87% conversion</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "OMG [NAME]! Found the perfect platform for us fashion lovers 💎 Real celebrity outfits up for grabs! Zendaya's red carpet looks, Rihanna's street style... Join me: [LINK] ✨"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600">
+                                  • Fashion-focused language • Celebrity name-drops • Excitement emphasis
+                                </div>
+                              </div>
+                              
+                              <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <Target className="h-4 w-4 text-purple-600" />
+                                    <span className="font-bold text-purple-800">Exclusive Invite Template</span>
+                                  </div>
+                                  <Badge className="bg-purple-100 text-purple-700">94% conversion</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "[NAME], sending you an exclusive invite to PERSONA 🎭 It's like getting VIP access to celebrity wardrobes. My referral code gets you bonus entries! [LINK] 🔥"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600">
+                                  • Exclusive positioning • VIP language • Referral benefit highlight
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="bg-gradient-to-r from-amber-50 to-yellow-50 p-4 rounded-lg border border-amber-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Zap className="h-4 w-4 text-amber-600" />
+                            <span className="text-amber-800 font-medium">AI Personalization Engine</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Analyzes contact's social media for fashion interests</div>
+                            <div>• Adjusts tone based on relationship closeness (1-5 scale)</div>
+                            <div>• Incorporates trending celebrities and fashion events</div>
+                            <div>• Optimizes send timing based on contact's activity patterns</div>
+                            <div>• A/B tests message variations for maximum engagement</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Contact Analytics & Targeting */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Users className="h-5 w-5 text-blue-600" />
+                        Smart Contact Targeting
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🎯 AI-powered contact analysis with conversion probability scoring and optimal timing
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📱 Contact Insights</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Total Contacts</span>
+                                <span className="font-bold text-blue-600">247</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Fashion Interested</span>
+                                <span className="font-bold text-green-600">89</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">High Conversion</span>
+                                <span className="font-bold text-purple-600">34</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Previous Responders</span>
+                                <span className="font-bold text-orange-600">156</span>
+                              </div>
+                              <Progress value={72} className="h-2" />
+                              <div className="text-xs text-gray-500">Overall Response Rate: 72%</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">⏰ Optimal Timing</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Weekday Evening</span>
+                                <span className="font-bold text-blue-600">7-9 PM</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Weekend Afternoon</span>
+                                <span className="font-bold text-green-600">2-4 PM</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Response Window</span>
+                                <span className="font-bold text-purple-600">3-6 hours</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 High-Priority Contacts</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <User className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Sarah M.</span>
+                                  <div className="text-xs text-gray-600">Fashion blogger • Always responds</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">98% likely</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <User className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Jessica L.</span>
+                                  <div className="text-xs text-gray-600">Designer • Luxury interests</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">94% likely</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <User className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Emma R.</span>
+                                  <div className="text-xs text-gray-600">Influencer • Celebrity follower</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">91% likely</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-blue-600" />
+                            <span className="text-blue-800 font-medium">AI Targeting Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Best conversion rate: Close friends who follow fashion influencers (87%)</div>
+                            <div>• Optimal message length: 45-60 characters with 2-3 emojis</div>
+                            <div>• Response timing: 68% respond within first hour</div>
+                            <div>• Celebrity mentions increase engagement by 34%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Message Actions & Analytics */}
+                <div className="space-y-6">
+                  {/* Quick Send Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Send className="h-5 w-5 text-cyan-600" />
+                        Quick Send
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
+                        <div className="text-sm font-bold text-cyan-600 mb-2">Your Referral Message</div>
+                        <div className="text-xs font-mono text-black mb-3 p-2 bg-white rounded border">
+                          "Hey! Check out PERSONA - win celebrity outfits! 🌟 [LINK]"
+                        </div>
+                        <Button 
+                          className="w-full bg-cyan-600 text-white hover:bg-cyan-700 font-bold"
+                          onClick={() => {
+                            toast({
+                              title: "💬 Message Ready!",
+                              description: "Optimized text message prepared for high-priority contacts",
+                              className: "bg-cyan-50 border-cyan-200"
+                            });
+                          }}
+                        >
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Send to Top 10 Contacts
+                        </Button>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Customize Message
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Users className="h-4 w-4 mr-2" />
+                        Select Contacts
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Schedule Send
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚡ Smart Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">AI personalization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Optimal timing</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Response tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Performance Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Message Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-cyan-600">156</div>
+                          <div className="text-xs text-gray-600">Messages Sent</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">72%</div>
+                          <div className="text-xs text-gray-600">Response Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">89</div>
+                          <div className="text-xs text-gray-600">Clicks Generated</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">34</div>
+                          <div className="text-xs text-gray-600">Sign-ups</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📊 Recent Performance</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• This week: 23 messages sent</div>
+                          <div>• Response rate: 78% (above avg)</div>
+                          <div>• Best day: Wednesday 7 PM</div>
+                          <div>• Conversion: 18 new sign-ups</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <TrendingUp className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Growth Trends</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Your text sharing performance is 23% above platform average. Keep using AI optimization!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Message History */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <History className="h-5 w-5 text-gray-600" />
+                        Recent Activity
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                          <div>
+                            <div className="text-sm font-medium text-black">Sarah M.</div>
+                            <div className="text-xs text-gray-600">Responded • Signed up</div>
+                          </div>
+                          <div className="text-xs text-green-600">2h ago</div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                          <div>
+                            <div className="text-sm font-medium text-black">Mike R.</div>
+                            <div className="text-xs text-gray-600">Viewed link • Pending</div>
+                          </div>
+                          <div className="text-xs text-blue-600">4h ago</div>
+                        </div>
+                        
+                        <div className="flex items-center justify-between p-2 bg-yellow-50 rounded">
+                          <div>
+                            <div className="text-sm font-medium text-black">Lisa K.</div>
+                            <div className="text-xs text-gray-600">Message sent • Delivered</div>
+                          </div>
+                          <div className="text-xs text-yellow-600">6h ago</div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-gray-600 text-white hover:bg-gray-700">
+                        <MessageSquare className="h-4 w-4 mr-2" />
+                        View All Messages
                       </Button>
                     </CardContent>
                   </Card>
