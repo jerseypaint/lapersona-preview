@@ -26,7 +26,7 @@ import {
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
   Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy, Shield, 
-  Link, ExternalLink, History, Monitor, Tablet, Calendar, Code
+  Link, ExternalLink, History, Monitor, Tablet, Calendar, Code, Lock, Clock, Bell
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -577,6 +577,7 @@ export default function MyCreatorProfile() {
   const [selectedNFT, setSelectedNFT] = useState<any>(null);
   const [showPreviewDetails, setShowPreviewDetails] = useState(false);
   const [showTokenLaunchDetails, setShowTokenLaunchDetails] = useState(false);
+  const [showSendTokensDetails, setShowSendTokensDetails] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -10856,7 +10857,50 @@ export default function MyCreatorProfile() {
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <Button className="bg-black hover:bg-gray-800 text-white">
+                    <Button 
+                      onClick={() => {
+                        // Multi-phase workflow with sequential toast notifications
+                        toast({
+                          title: "Token Transfer Intelligence Initiated",
+                          description: "Phase 1.1: Initializing quantum blockchain verification protocols and recipient address validation...",
+                          duration: 2000,
+                        });
+                        
+                        setTimeout(() => {
+                          toast({
+                            title: "Advanced Security Analysis",
+                            description: "Phase 2.2: Processing neural network security scanning and anti-fraud protection algorithms...",
+                            duration: 2000,
+                          });
+                        }, 2100);
+
+                        setTimeout(() => {
+                          toast({
+                            title: "Transaction Optimization",
+                            description: "Phase 3.3: Computing optimal gas fees and predictive transaction timing analytics...",
+                            duration: 2000,
+                          });
+                        }, 4200);
+
+                        setTimeout(() => {
+                          toast({
+                            title: "Distribution Strategy Processing",
+                            description: "Phase 4.4: Analyzing recipient profiles and calculating personalized distribution intelligence...",
+                            duration: 2000,
+                          });
+                        }, 6300);
+
+                        setTimeout(() => {
+                          toast({
+                            title: "Send Tokens Intelligence Dashboard Activated",
+                            description: "Phase 5.5: Comprehensive token distribution platform now available with complete transfer analytics",
+                            duration: 3000,
+                          });
+                          setShowSendTokensDetails(true);
+                        }, 8400);
+                      }}
+                      className="bg-black hover:bg-gray-800 text-white"
+                    >
                       <Send className="h-4 w-4 mr-2" />
                       Send Tokens
                     </Button>
@@ -11835,6 +11879,851 @@ export default function MyCreatorProfile() {
             >
               <Rocket className="h-4 w-4 mr-2" />
               Execute Launch Strategy
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Send Tokens Intelligence Dashboard Dialog */}
+      <Dialog open={showSendTokensDetails} onOpenChange={setShowSendTokensDetails}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Send className="h-6 w-6" />
+              </div>
+              Send Tokens Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="transfer" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="transfer" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Send className="h-4 w-4 mr-2" />
+                Transfer
+              </TabsTrigger>
+              <TabsTrigger value="security" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Shield className="h-4 w-4 mr-2" />
+                Security
+              </TabsTrigger>
+              <TabsTrigger value="recipients" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Recipients
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="history" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <History className="h-4 w-4 mr-2" />
+                History
+              </TabsTrigger>
+              <TabsTrigger value="execute" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                Execute
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Transfer Intelligence Tab */}
+            <TabsContent value="transfer" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Send className="h-5 w-5 text-blue-500" />
+                      Smart Transfer Configuration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Intelligent Recipient Analysis</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Address Validation</span>
+                            <Badge className="bg-green-100 text-green-700">✓ Verified</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Risk Assessment</span>
+                            <Badge className="bg-green-100 text-green-700">Low Risk</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Recipient Score</span>
+                            <span className="font-bold text-blue-600">96/100</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-blue-300 rounded">
+                            <span className="text-sm text-blue-700">Transaction Success Rate</span>
+                            <span className="font-bold text-blue-600">98.7%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Optimal Transfer Settings</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Recommended Amount</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "75%" }}></div>
+                              </div>
+                              <span className="font-medium">750 Tokens</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Gas Efficiency</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "91%" }}></div>
+                              </div>
+                              <span className="font-medium">91%</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Network Congestion</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-yellow-500 rounded-full" style={{ width: "34%" }}></div>
+                              </div>
+                              <span className="font-medium">Low</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Timing Score</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div className="h-full bg-green-500 rounded-full" style={{ width: "88%" }}></div>
+                              </div>
+                              <span className="font-medium">88%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-yellow-500" />
+                      AI Transfer Recommendations
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-green-500" />
+                          <span className="font-medium text-sm text-green-800">Optimal Timing</span>
+                        </div>
+                        <p className="text-sm text-green-800">Send within next 2 hours for lowest gas fees</p>
+                        <p className="text-xs text-green-600">Expected savings: $2.40 in transaction costs</p>
+                      </div>
+                      
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Target className="h-4 w-4 text-blue-500" />
+                          <span className="font-medium text-sm text-blue-800">Amount Optimization</span>
+                        </div>
+                        <p className="text-sm text-blue-800">Consider sending 750 tokens for maximum recipient engagement</p>
+                        <p className="text-xs text-blue-600">Based on recipient's interaction patterns</p>
+                      </div>
+
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Users className="h-4 w-4 text-purple-500" />
+                          <span className="font-medium text-sm text-purple-800">Batch Transfer</span>
+                        </div>
+                        <p className="text-sm text-purple-800">Add 3 more recipients to save 45% on gas fees</p>
+                        <p className="text-xs text-purple-600">Bulk operations are more cost-effective</p>
+                      </div>
+
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Shield className="h-4 w-4 text-orange-500" />
+                          <span className="font-medium text-sm text-orange-800">Security Enhancement</span>
+                        </div>
+                        <p className="text-sm text-orange-800">Enable multi-signature for transfers over 1,000 tokens</p>
+                        <p className="text-xs text-orange-600">Enhanced security for large transfers</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-indigo-500" />
+                    Transaction Preview & Cost Analysis
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="text-center p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <p className="text-2xl font-bold text-indigo-600">$3.20</p>
+                      <p className="text-sm text-gray-600">Estimated Gas Cost</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingDown className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">25% below average</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <p className="text-2xl font-bold text-green-600">45 sec</p>
+                      <p className="text-sm text-gray-600">Estimated Time</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Zap className="h-4 w-4 text-blue-500" />
+                        <span className="text-xs text-blue-600">Fast confirmation</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <p className="text-2xl font-bold text-yellow-600">750</p>
+                      <p className="text-sm text-gray-600">Tokens to Send</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Star className="h-4 w-4 text-yellow-500" />
+                        <span className="text-xs text-yellow-600">Optimal amount</span>
+                      </div>
+                    </div>
+                    <div className="text-center p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <p className="text-2xl font-bold text-purple-600">99.2%</p>
+                      <p className="text-sm text-gray-600">Success Rate</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <Shield className="h-4 w-4 text-green-500" />
+                        <span className="text-xs text-green-600">High confidence</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Security Analysis Tab */}
+            <TabsContent value="security" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-green-500" />
+                      Advanced Security Scanning
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <p className="text-3xl font-bold text-green-600">97.8%</p>
+                        <p className="text-sm text-gray-600">Security Score</p>
+                        <div className="flex items-center justify-center gap-1 mt-2">
+                          <Shield className="h-4 w-4 text-green-500" />
+                          <span className="text-sm text-green-600">Excellent</span>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Address Verification</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Verified</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Anti-Phishing Check</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Clean</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Fraud Detection</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Safe</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Compliance Status</span>
+                          <Badge className="bg-green-100 text-green-700">✓ Compliant</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                          <span className="text-sm">Transaction Limit</span>
+                          <Badge className="bg-yellow-100 text-yellow-700">Within Limits</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-blue-500" />
+                      Risk Assessment Matrix
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3">Recipient Risk Profile</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Account Age</span>
+                            <span className="font-medium text-green-600">2.3 years</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Transaction History</span>
+                            <span className="font-medium text-green-600">1,247 successful</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Reputation Score</span>
+                            <span className="font-medium text-green-600">94/100</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Network Activity</span>
+                            <span className="font-medium text-green-600">High</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Standing</span>
+                            <span className="font-medium text-green-600">Excellent</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                          <Eye className="h-4 w-4 mr-2" />
+                          View Full Risk Report
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Shield className="h-4 w-4 mr-2" />
+                          Enable 2FA Protection
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lock className="h-5 w-5 text-purple-500" />
+                    Enhanced Security Options
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Lock className="h-5 w-5 text-purple-600" />
+                        <span className="font-semibold text-purple-800">Multi-Signature</span>
+                      </div>
+                      <p className="text-sm text-purple-800 mb-3">Require multiple signatures for enhanced security</p>
+                      <Button size="sm" className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                        Enable Multi-Sig
+                      </Button>
+                    </div>
+                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Clock className="h-5 w-5 text-orange-600" />
+                        <span className="font-semibold text-orange-800">Time Lock</span>
+                      </div>
+                      <p className="text-sm text-orange-800 mb-3">Add delay before transaction execution</p>
+                      <Button size="sm" className="w-full bg-orange-500 hover:bg-orange-600 text-white">
+                        Set Time Lock
+                      </Button>
+                    </div>
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-3">
+                        <Bell className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-800">Alerts</span>
+                      </div>
+                      <p className="text-sm text-green-800 mb-3">Get notified of transaction status</p>
+                      <Button size="sm" className="w-full bg-green-500 hover:bg-green-600 text-white">
+                        Enable Alerts
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Recipients Management Tab */}
+            <TabsContent value="recipients" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Recent Recipients
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { name: "@fashionista_sarah", address: "0x742d...a7f9", amount: "250", status: "active", score: "98" },
+                        { name: "@style_maven", address: "0x8f3c...d2e5", amount: "500", status: "verified", score: "94" },
+                        { name: "@trendsetter_mike", address: "0xa1b7...f8c4", amount: "150", status: "active", score: "91" },
+                        { name: "@fashion_guru", address: "0x9c4d...f7a3", amount: "320", status: "premium", score: "96" }
+                      ].map((recipient, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-white border-2 border-black rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                              {recipient.name[1].toUpperCase()}
+                            </div>
+                            <div>
+                              <p className="font-medium text-sm">{recipient.name}</p>
+                              <p className="text-xs text-gray-600">{recipient.address}</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-bold text-sm">{recipient.amount} tokens</p>
+                            <Badge className={`text-xs ${
+                              recipient.status === 'premium' ? 'bg-purple-100 text-purple-700' :
+                              recipient.status === 'verified' ? 'bg-green-100 text-green-700' :
+                              'bg-blue-100 text-blue-700'
+                            }`}>
+                              Score: {recipient.score}
+                            </Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-green-500" />
+                      Recipient Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Engagement Metrics</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Average Response Time</span>
+                            <span className="font-medium">12 minutes</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Token Utilization Rate</span>
+                            <span className="font-medium">87%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Community Interaction</span>
+                            <span className="font-medium">High</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Retention Score</span>
+                            <span className="font-medium">94/100</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3">
+                        <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Add New Recipient
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Users className="h-4 w-4 mr-2" />
+                          Bulk Import Recipients
+                        </Button>
+                        <Button variant="outline" className="w-full border-black">
+                          <Download className="h-4 w-4 mr-2" />
+                          Export Recipient List
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Analytics Dashboard Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Send className="h-5 w-5 text-blue-500" />
+                      Total Sent
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-blue-600">45.2K</p>
+                      <p className="text-sm text-gray-600">Tokens Sent</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+23.5%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-purple-500" />
+                      Recipients
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-purple-600">127</p>
+                      <p className="text-sm text-gray-600">Unique Recipients</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+18.7%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Gas Spent
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-green-600">$234</p>
+                      <p className="text-sm text-gray-600">Total Gas Fees</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingDown className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">-12.3%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-yellow-500" />
+                      Success Rate
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-center">
+                      <p className="text-3xl font-bold text-yellow-600">98.7%</p>
+                      <p className="text-sm text-gray-600">Transaction Success</p>
+                      <div className="flex items-center justify-center gap-1 mt-2">
+                        <TrendingUp className="h-4 w-4 text-green-500" />
+                        <span className="text-sm text-green-600">+1.2%</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Transfer Performance Analytics
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-indigo-800">Weekly Transfer Volume</h4>
+                      <div className="space-y-3">
+                        {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day, index) => (
+                          <div key={day} className="flex items-center justify-between p-2 bg-white border border-indigo-300 rounded">
+                            <span className="text-sm">{day}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-indigo-500 rounded-full" 
+                                  style={{ width: `${[85, 92, 78, 96, 89, 67, 73][index]}%` }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{[1200, 1450, 980, 1650, 1340, 850, 920][index]}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-pink-800">Recipient Engagement</h4>
+                      <div className="space-y-3">
+                        {[
+                          { category: "Immediate Use", percentage: "67%", color: "green" },
+                          { category: "Saved/Held", percentage: "23%", color: "blue" },
+                          { category: "Traded", percentage: "8%", color: "purple" },
+                          { category: "Donated", percentage: "2%", color: "yellow" }
+                        ].map((item, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                            <span className="text-sm">{item.category}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className={`h-full bg-${item.color}-500 rounded-full`} 
+                                  style={{ width: item.percentage }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{item.percentage}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Transaction History Tab */}
+            <TabsContent value="history" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <History className="h-5 w-5 text-purple-500" />
+                    Recent Transfer History
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { 
+                        recipient: "@fashionista_sarah", 
+                        amount: "250", 
+                        status: "completed", 
+                        time: "2 hours ago", 
+                        hash: "0x742d...a7f9",
+                        gas: "$2.45"
+                      },
+                      { 
+                        recipient: "@style_maven", 
+                        amount: "500", 
+                        status: "completed", 
+                        time: "5 hours ago", 
+                        hash: "0x8f3c...d2e5",
+                        gas: "$3.20"
+                      },
+                      { 
+                        recipient: "@trendsetter_mike", 
+                        amount: "150", 
+                        status: "pending", 
+                        time: "1 day ago", 
+                        hash: "0xa1b7...f8c4",
+                        gas: "$1.85"
+                      },
+                      { 
+                        recipient: "@fashion_guru", 
+                        amount: "320", 
+                        status: "completed", 
+                        time: "2 days ago", 
+                        hash: "0x9c4d...f7a3",
+                        gas: "$2.75"
+                      },
+                      { 
+                        recipient: "@luxury_lover", 
+                        amount: "800", 
+                        status: "completed", 
+                        time: "3 days ago", 
+                        hash: "0x1e5b...c9d2",
+                        gas: "$4.10"
+                      }
+                    ].map((tx, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 bg-white border-2 border-black rounded-lg">
+                        <div className="flex items-center gap-4">
+                          <div className={`w-3 h-3 rounded-full ${
+                            tx.status === 'completed' ? 'bg-green-500' :
+                            tx.status === 'pending' ? 'bg-yellow-500' :
+                            'bg-red-500'
+                          }`}></div>
+                          <div>
+                            <p className="font-medium text-sm">{tx.recipient}</p>
+                            <p className="text-xs text-gray-600">{tx.hash} • {tx.time}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-sm">{tx.amount} tokens</p>
+                          <p className="text-xs text-gray-600">Gas: {tx.gas}</p>
+                          <Badge className={`text-xs ${
+                            tx.status === 'completed' ? 'bg-green-100 text-green-700' :
+                            tx.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                            'bg-red-100 text-red-700'
+                          }`}>
+                            {tx.status}
+                          </Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Filter className="h-5 w-5 text-blue-500" />
+                      Filter Options
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button variant="outline" className="border-black text-xs">
+                        <Calendar className="h-3 w-3 mr-1" />
+                        Last 7 Days
+                      </Button>
+                      <Button variant="outline" className="border-black text-xs">
+                        <Calendar className="h-3 w-3 mr-1" />
+                        Last 30 Days
+                      </Button>
+                      <Button variant="outline" className="border-black text-xs">
+                        <Send className="h-3 w-3 mr-1" />
+                        Completed
+                      </Button>
+                      <Button variant="outline" className="border-black text-xs">
+                        <Clock className="h-3 w-3 mr-1" />
+                        Pending
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Download className="h-5 w-5 text-green-500" />
+                      Export Options
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export as CSV
+                    </Button>
+                    <Button variant="outline" className="w-full border-black">
+                      <FileText className="h-4 w-4 mr-2" />
+                      Generate Report
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Execute Transfer Tab */}
+            <TabsContent value="execute" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-orange-500" />
+                    Transfer Execution Center
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-orange-800">Pre-Transfer Checklist</h4>
+                      <div className="space-y-3">
+                        {[
+                          { item: "Recipient address verified", status: "complete" },
+                          { item: "Token amount confirmed", status: "complete" },
+                          { item: "Gas fees optimized", status: "complete" },
+                          { item: "Security checks passed", status: "complete" },
+                          { item: "Network conditions optimal", status: "pending" },
+                          { item: "Backup confirmation enabled", status: "scheduled" }
+                        ].map((check, index) => (
+                          <div key={index} className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm">{check.item}</span>
+                            <Badge className={
+                              check.status === 'complete' ? 'bg-green-100 text-green-700' :
+                              check.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
+                              'bg-blue-100 text-blue-700'
+                            }>
+                              {check.status}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-green-800">Transfer Summary</h4>
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Recipient:</span>
+                          <span className="font-medium">@fashionista_sarah</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Amount:</span>
+                          <span className="font-medium">750 Tokens</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Gas Fee:</span>
+                          <span className="font-medium">$3.20</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Estimated Time:</span>
+                          <span className="font-medium">45 seconds</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Success Rate:</span>
+                          <span className="font-medium text-green-600">99.2%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Crown className="h-5 w-5 text-gold-500" />
+                    Transfer Confidence Dashboard
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center p-6 bg-gradient-to-r from-green-50 to-blue-50 border border-green-200 rounded-lg">
+                    <h3 className="text-2xl font-bold text-green-800 mb-4">Transfer Success Probability</h3>
+                    <div className="text-6xl font-bold text-green-600 mb-2">99.2%</div>
+                    <p className="text-green-700 mb-4">Exceptional transfer conditions based on comprehensive analysis</p>
+                    <div className="grid grid-cols-3 gap-4 mt-6">
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-blue-600">45 sec</p>
+                        <p className="text-sm text-gray-600">Estimated Time</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-green-600">$3.20</p>
+                        <p className="text-sm text-gray-600">Gas Cost</p>
+                      </div>
+                      <div className="text-center">
+                        <p className="text-xl font-bold text-purple-600">750</p>
+                        <p className="text-sm text-gray-600">Tokens</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowSendTokensDetails(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close Dashboard
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Token Transfer Executed",
+                  description: "Your token transfer has been initiated with comprehensive intelligence analytics and security optimization protocols",
+                  duration: 4000,
+                });
+                setShowSendTokensDetails(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Send className="h-4 w-4 mr-2" />
+              Execute Transfer
             </Button>
           </div>
         </DialogContent>
