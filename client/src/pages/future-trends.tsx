@@ -54,6 +54,8 @@ export default function FutureTrends() {
   const [presaleDetailsStep, setPresaleDetailsStep] = useState(1);
   const [selectedPresaleDetails, setSelectedPresaleDetails] = useState<any>(null);
   const [activeFilters, setActiveFilters] = useState<string[]>([]);
+  const [isExplorePredictionsModalOpen, setIsExplorePredictionsModalOpen] = useState(false);
+  const [explorePredictionsStep, setExplorePredictionsStep] = useState(1);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -543,9 +545,21 @@ export default function FutureTrends() {
               Powered by <span className="text-yellow-400 font-bold">Sophia</span>, your AI styling assistant.
             </p>
             <div className="flex justify-center space-x-4">
-              <Button size="lg" className="bg-white text-black hover:bg-gray-100">
+              <Button 
+                size="lg" 
+                className="bg-white text-black hover:bg-gray-100 font-bold shadow-lg animate-pulse border-4 border-orange-500"
+                onClick={() => {
+                  console.log("🔍 EXPLORE PREDICTIONS DETAILS: Opening comprehensive AI prediction intelligence hub...");
+                  setIsExplorePredictionsModalOpen(true);
+                  setExplorePredictionsStep(1);
+                  toast({
+                    title: "🧠 AI Prediction Intelligence Hub Activated!",
+                    description: "Accessing comprehensive trend prediction analytics and market intelligence dashboard.",
+                  });
+                }}
+              >
                 <Brain className="w-5 h-5 mr-2" />
-                Explore Predictions
+                🧠 Explore Predictions Details
               </Button>
               <Button size="lg" variant="outline" className="border-white text-black hover:bg-white hover:text-black">
                 <Lock className="w-5 h-5 mr-2" />
@@ -3123,6 +3137,502 @@ export default function FutureTrends() {
                     <>
                       <Lock className="h-4 w-4 mr-2" />
                       Reserve Slot
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Explore Predictions Details Modal */}
+      <Dialog open={isExplorePredictionsModalOpen} onOpenChange={setIsExplorePredictionsModalOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Brain className="h-6 w-6 mr-2 text-purple-600" />
+              AI Prediction Intelligence Hub - Step {explorePredictionsStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= explorePredictionsStep ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < explorePredictionsStep ? 'bg-purple-600' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {explorePredictionsStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🧠 Advanced AI Prediction Analytics</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive trend analysis powered by sophisticated machine learning algorithms</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                    <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                      <Target className="h-5 w-5 mr-2" />
+                      Prediction Accuracy Metrics
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Overall Success Rate:</span>
+                        <span className="font-bold text-purple-900">94.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">High-Confidence Predictions:</span>
+                        <span className="font-bold text-purple-900">89.2%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Market Validation Time:</span>
+                        <span className="font-bold text-purple-900">2.3 months avg</span>
+                      </div>
+                      <Progress value={94.7} className="h-2" />
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                    <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                      <BarChart3 className="h-5 w-5 mr-2" />
+                      Market Impact Analysis
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Total Market Value:</span>
+                        <span className="font-bold text-blue-900">$47.2M</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Active Trend Predictions:</span>
+                        <span className="font-bold text-blue-900">147</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Trending Now:</span>
+                        <span className="font-bold text-blue-900">23 trends</span>
+                      </div>
+                      <Progress value={76} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-yellow-400" />
+                    🚀 Real-Time AI Intelligence
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">2.8M</div>
+                      <div className="text-sm text-gray-300">Users Reached</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-purple-400">156%</div>
+                      <div className="text-sm text-gray-300">YoY Growth</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">94.7%</div>
+                      <div className="text-sm text-gray-300">Accuracy Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-yellow-400">23</div>
+                      <div className="text-sm text-gray-300">Live Trends</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {explorePredictionsStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">📊 Trend Categories & Analysis</h3>
+                  <p className="text-gray-600 mb-6">Deep dive into fashion trend categorization and market segmentation</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                      <Crown className="h-4 w-4 mr-2" />
+                      Luxury Trends
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Ultra-Rare Collections:</span>
+                        <span className="font-medium">23</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Average Value:</span>
+                        <span className="font-medium">$2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Success Rate:</span>
+                        <span className="font-medium">96.2%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Tech Fashion
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Smart Textiles:</span>
+                        <span className="font-medium">45</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Average Value:</span>
+                        <span className="font-medium">$890</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Growth Rate:</span>
+                        <span className="font-medium">234%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3 flex items-center">
+                      <Flame className="h-4 w-4 mr-2" />
+                      Streetwear
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Viral Potential:</span>
+                        <span className="font-medium">79</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Average Value:</span>
+                        <span className="font-medium">$456</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Social Impact:</span>
+                        <span className="font-medium">89.4%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Globe className="h-5 w-5 mr-2" />
+                    🌍 Global Trend Intelligence
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Regional Trend Leaders</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>🇺🇸 North America:</span>
+                          <span className="font-medium">Tech Fashion (89%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>🇪🇺 Europe:</span>
+                          <span className="font-medium">Sustainable Luxury (92%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>🇯🇵 Asia-Pacific:</span>
+                          <span className="font-medium">Neo-Minimalism (87%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>🌍 Global Emerging:</span>
+                          <span className="font-medium">Cultural Fusion (94%)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Trend Velocity Metrics</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Ultra-Fast (0-2 months):</span>
+                          <span className="font-medium">34 trends</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Fast (2-6 months):</span>
+                          <span className="font-medium">67 trends</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Medium (6-12 months):</span>
+                          <span className="font-medium">35 trends</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Long-term (12+ months):</span>
+                          <span className="font-medium">11 trends</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {explorePredictionsStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎯 Celebrity & Influencer Analysis</h3>
+                  <p className="text-gray-600 mb-6">Track fashion influence patterns and celebrity trend impact analysis</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                    <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Top Trend Influencers
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-3 bg-white rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">Zendaya</div>
+                          <div className="text-sm text-gray-600">Luxury & Neo-Baroque</div>
+                        </div>
+                        <Badge className="bg-pink-100 text-pink-800">94% Impact</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-white rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">Bella Hadid</div>
+                          <div className="text-sm text-gray-600">Streetwear & Tech Fashion</div>
+                        </div>
+                        <Badge className="bg-pink-100 text-pink-800">91% Impact</Badge>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-white rounded-lg">
+                        <div>
+                          <div className="font-medium text-gray-800">ASAP Rocky</div>
+                          <div className="text-sm text-gray-600">Urban & Experimental</div>
+                        </div>
+                        <Badge className="bg-pink-100 text-pink-800">89% Impact</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-lg">
+                    <h4 className="font-bold text-yellow-800 text-lg mb-4 flex items-center">
+                      <TrendingUp className="h-5 w-5 mr-2" />
+                      Influence Metrics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-white rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Social Media Reach</div>
+                        <div className="text-xl font-bold text-yellow-800">247M followers</div>
+                        <Progress value={87} className="h-2 mt-2" />
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Trend Conversion Rate</div>
+                        <div className="text-xl font-bold text-yellow-800">23.4%</div>
+                        <Progress value={89} className="h-2 mt-2" />
+                      </div>
+                      <div className="p-3 bg-white rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Market Value Impact</div>
+                        <div className="text-xl font-bold text-yellow-800">$12.8M</div>
+                        <Progress value={76} className="h-2 mt-2" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Users className="h-5 w-5 mr-2 text-blue-400" />
+                    🎬 Celebrity Outfit Scanning Intelligence
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Outfits Scanned Daily</div>
+                      <div className="text-2xl font-bold text-blue-400">2,847</div>
+                      <div className="text-xs text-blue-300">↑ +34% vs last week</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Trend Validations</div>
+                      <div className="text-2xl font-bold text-green-400">156</div>
+                      <div className="text-xs text-green-300">94.7% accuracy rate</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">New Trends Identified</div>
+                      <div className="text-2xl font-bold text-purple-400">23</div>
+                      <div className="text-xs text-purple-300">This week</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {explorePredictionsStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🚀 Prediction Investment Dashboard</h3>
+                  <p className="text-gray-600 mb-6">Strategic investment opportunities and ROI analysis for trend predictions</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                    <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                      <DollarSign className="h-5 w-5 mr-2" />
+                      Investment Opportunities
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-green-200 rounded-lg">
+                        <div className="font-medium text-green-800 mb-2">Ultra-Rare Collections</div>
+                        <div className="text-sm text-green-700 mb-2">Expected ROI: 340% in 6 months</div>
+                        <div className="text-xs text-green-600">23 opportunities • $2.4M total value</div>
+                      </div>
+                      <div className="p-4 bg-white border border-green-200 rounded-lg">
+                        <div className="font-medium text-green-800 mb-2">Tech Fashion Futures</div>
+                        <div className="text-sm text-green-700 mb-2">Expected ROI: 180% in 4 months</div>
+                        <div className="text-xs text-green-600">45 opportunities • $890K total value</div>
+                      </div>
+                      <div className="p-4 bg-white border border-green-200 rounded-lg">
+                        <div className="font-medium text-green-800 mb-2">Viral Streetwear</div>
+                        <div className="text-sm text-green-700 mb-2">Expected ROI: 125% in 2 months</div>
+                        <div className="text-xs text-green-600">79 opportunities • $456K total value</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                    <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Success Metrics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-blue-600 mb-1">Portfolio Performance</div>
+                        <div className="text-2xl font-bold text-blue-800">+247%</div>
+                        <div className="text-xs text-blue-600">12-month average ROI</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-blue-600 mb-1">Prediction Accuracy</div>
+                        <div className="text-2xl font-bold text-blue-800">94.7%</div>
+                        <div className="text-xs text-blue-600">Validated predictions</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-blue-600 mb-1">Risk Assessment</div>
+                        <div className="text-2xl font-bold text-blue-800">Low</div>
+                        <div className="text-xs text-blue-600">AI-validated opportunities</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Brain className="h-5 w-5 mr-2 text-purple-400" />
+                    🧠 AI-Powered Investment Recommendations
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-purple-300 mb-3">Top Recommendations</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Neo-Baroque Maximalism</div>
+                          <div className="text-sm text-green-400">High ROI • Ultra-Rare</div>
+                          <div className="text-xs text-gray-400">340% expected return in 6 months</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Responsive Tech Fabrics</div>
+                          <div className="text-sm text-blue-400">Medium Risk • High Growth</div>
+                          <div className="text-xs text-gray-400">180% expected return in 4 months</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Desert Punk Utility</div>
+                          <div className="text-sm text-yellow-400">Low Risk • Quick Returns</div>
+                          <div className="text-xs text-gray-400">125% expected return in 2 months</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-purple-300 mb-3">Risk Analysis</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Market Volatility:</span>
+                          <span className="text-green-400 font-medium">Low (12%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Celebrity Endorsement Risk:</span>
+                          <span className="text-yellow-400 font-medium">Medium (23%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Production Delays:</span>
+                          <span className="text-green-400 font-medium">Low (8%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Market Saturation:</span>
+                          <span className="text-green-400 font-medium">Low (15%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Overall Risk Score:</span>
+                          <span className="text-green-400 font-medium">14.5% (Low)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {explorePredictionsStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setExplorePredictionsStep(explorePredictionsStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {explorePredictionsStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access premium prediction insights?</div>
+                    <div className="text-lg font-bold text-black">147 active predictions • 94.7% accuracy</div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-black text-white hover:bg-gray-800"
+                  onClick={() => {
+                    if (explorePredictionsStep < 4) {
+                      setExplorePredictionsStep(explorePredictionsStep + 1);
+                    } else {
+                      // Complete exploration
+                      toast({
+                        title: "🧠 AI Prediction Intelligence Accessed!",
+                        description: "Full access to comprehensive trend prediction analytics dashboard activated. 147 active predictions with 94.7% accuracy rate.",
+                      });
+                      setIsExplorePredictionsModalOpen(false);
+                      setExplorePredictionsStep(1);
+                    }
+                  }}
+                >
+                  {explorePredictionsStep === 4 ? (
+                    <>
+                      <Brain className="h-4 w-4 mr-2" />
+                      Access Full Intelligence
                     </>
                   ) : (
                     <>
