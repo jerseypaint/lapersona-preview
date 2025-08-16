@@ -97,6 +97,8 @@ export default function SocialFeed() {
   const [tryOnDetailsStep, setTryOnDetailsStep] = useState(1);
   const [isSendGiftDetailsModalOpen, setIsSendGiftDetailsModalOpen] = useState(false);
   const [sendGiftDetailsStep, setSendGiftDetailsStep] = useState(1);
+  const [isJoinNowDetailsModalOpen, setIsJoinNowDetailsModalOpen] = useState(false);
+  const [joinNowDetailsStep, setJoinNowDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -1166,8 +1168,20 @@ export default function SocialFeed() {
                       {stream.isLive && (
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-green-600 font-medium">Currently Live</span>
-                          <Button size="sm" className="bg-red-500 text-white hover:bg-red-600">
-                            Join Now
+                          <Button 
+                            size="sm" 
+                            className="text-white bg-red-600 border-4 border-orange-400 hover:bg-red-700 font-bold shadow-xl animate-pulse"
+                            onClick={() => {
+                              console.log("🔴 JOIN NOW DETAILS: Opening live stream participation intelligence system...");
+                              setIsJoinNowDetailsModalOpen(true);
+                              setJoinNowDetailsStep(1);
+                              toast({
+                                title: "🔴 Live Stream Intelligence Activated!",
+                                description: "Accessing comprehensive live participation and streaming analytics dashboard.",
+                              });
+                            }}
+                          >
+                            🔴 Join Now Details
                           </Button>
                         </div>
                       )}
@@ -3817,6 +3831,492 @@ export default function SocialFeed() {
                         <>
                           <Gift className="h-4 w-4 mr-2" />
                           Send Perfect Gift
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Join Now Details Modal */}
+          <Dialog open={isJoinNowDetailsModalOpen} onOpenChange={setIsJoinNowDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Radio className="h-6 w-6 mr-2 text-red-600" />
+                  Live Stream Intelligence Hub - Step {joinNowDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= joinNowDetailsStep ? 'bg-red-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < joinNowDetailsStep ? 'bg-red-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {joinNowDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🔴 Live Stream Technology</h3>
+                      <p className="text-gray-600 mb-6">Advanced live streaming platform with real-time interaction, HD broadcasting, and intelligent audience engagement</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-red-50 to-red-100 border border-red-200 rounded-lg">
+                        <h4 className="font-bold text-red-800 text-lg mb-4 flex items-center">
+                          <Video className="h-5 w-5 mr-2" />
+                          Streaming Quality
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-red-700">Video Quality:</span>
+                            <span className="font-bold text-red-900">4K Ultra HD</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-red-700">Audio Quality:</span>
+                            <span className="font-bold text-red-900">Dolby Atmos</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-red-700">Latency:</span>
+                            <span className="font-bold text-red-900">0.8 seconds</span>
+                          </div>
+                          <Progress value={95} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg">
+                        <h4 className="font-bold text-orange-800 text-lg mb-4 flex items-center">
+                          <Users className="h-5 w-5 mr-2" />
+                          Live Interaction
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Chat System:</span>
+                            <span className="font-bold text-orange-900">Real-time</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Reactions:</span>
+                            <span className="font-bold text-orange-900">Instant</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Q&A Support:</span>
+                            <span className="font-bold text-orange-900">Active</span>
+                          </div>
+                          <Progress value={92} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Radio className="h-5 w-5 mr-2 text-red-400" />
+                        Real-Time Live Stream Stats
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-red-400">23,847</div>
+                          <div className="text-sm text-gray-300">Live Viewers</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-orange-400">4.9</div>
+                          <div className="text-sm text-gray-300">Stream Rating</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-green-400">98.2%</div>
+                          <div className="text-sm text-gray-300">Uptime</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-blue-400">156</div>
+                          <div className="text-sm text-gray-300">Active Streamers</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinNowDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">💬 Interactive Features</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive engagement tools with real-time participation and community interaction</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Live Chat
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Messages/min:</span>
+                            <span className="font-medium">847</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Active Chatters:</span>
+                            <span className="font-medium">2,341</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Moderation:</span>
+                            <span className="font-medium">AI-powered</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center">
+                          <Heart className="h-4 w-4 mr-2" />
+                          Live Reactions
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Total Reactions:</span>
+                            <span className="font-medium">45,672</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Reaction Types:</span>
+                            <span className="font-medium">12</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Response Time:</span>
+                            <span className="font-medium">0.1s</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                          <Target className="h-4 w-4 mr-2" />
+                          Q&A Session
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Questions Queue:</span>
+                            <span className="font-medium">23</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Response Rate:</span>
+                            <span className="font-medium">94%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Avg. Response:</span>
+                            <span className="font-medium">2.3 min</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Zap className="h-5 w-5 mr-2" />
+                        Engagement Analytics
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Participation Metrics</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Active Participants:</span>
+                              <span className="font-medium text-green-600">67% of viewers</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Engagement Rate:</span>
+                              <span className="font-medium text-green-600">89.3%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Session Duration:</span>
+                              <span className="font-medium text-green-600">42 minutes</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Return Viewers:</span>
+                              <span className="font-medium text-green-600">78%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Real-time Features</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Screen Sharing:</span>
+                              <span className="font-medium">Available</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Virtual Backgrounds:</span>
+                              <span className="font-medium">35 options</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Filters & Effects:</span>
+                              <span className="font-medium">42 available</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Recording Quality:</span>
+                              <span className="font-medium">Full HD</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinNowDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎯 Fashion Analytics & Insights</h3>
+                      <p className="text-gray-600 mb-6">AI-powered fashion analysis with style insights and trend recognition during live streams</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                        <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                          <Eye className="h-5 w-5 mr-2" />
+                          Style Recognition
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-indigo-600 mb-1">Outfit Analysis</div>
+                            <div className="text-lg font-bold text-indigo-800">Real-time</div>
+                            <div className="text-xs text-indigo-600">AI fashion scanning</div>
+                            <Progress value={96} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-indigo-600 mb-1">Style Matching</div>
+                            <div className="text-lg font-bold text-indigo-800">94.7%</div>
+                            <div className="text-xs text-indigo-600">Accuracy rate</div>
+                            <Progress value={94.7} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-indigo-600 mb-1">Trend Detection</div>
+                            <div className="text-lg font-bold text-indigo-800">Advanced</div>
+                            <div className="text-xs text-indigo-600">ML-powered insights</div>
+                            <Progress value={92} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                        <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                          <TrendingUp className="h-5 w-5 mr-2" />
+                          Live Fashion Insights
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-teal-600 mb-1">Current Trends</div>
+                            <div className="text-lg font-bold text-teal-800">Minimalist Chic</div>
+                            <div className="text-xs text-teal-600">89% trend strength</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-teal-600 mb-1">Color Palette</div>
+                            <div className="text-lg font-bold text-teal-800">Earth Tones</div>
+                            <div className="text-xs text-teal-600">Trending today</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-teal-600 mb-1">Style Influence</div>
+                            <div className="text-lg font-bold text-teal-800">High Impact</div>
+                            <div className="text-xs text-teal-600">Fashion authority rating</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Sparkles className="h-5 w-5 mr-2 text-red-400" />
+                        Live Fashion Intelligence
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Style Analysis</div>
+                          <div className="text-2xl font-bold text-red-400">Real-time</div>
+                          <div className="text-xs text-red-300">AI-powered scanning</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Trend Accuracy</div>
+                          <div className="text-2xl font-bold text-orange-400">96.8%</div>
+                          <div className="text-xs text-orange-300">Prediction rate</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Style Insights</div>
+                          <div className="text-2xl font-bold text-green-400">247</div>
+                          <div className="text-xs text-green-300">Generated per stream</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinNowDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🌟 Community & Networking</h3>
+                      <p className="text-gray-600 mb-6">Advanced community features with networking opportunities and collaboration tools</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                        <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                          <Users className="h-5 w-5 mr-2" />
+                          Community Building
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                            <div className="font-medium text-violet-800 mb-2">Active Members</div>
+                            <div className="text-2xl font-bold text-violet-600">23,847</div>
+                            <div className="text-sm text-violet-700">Live participants</div>
+                          </div>
+                          <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                            <div className="font-medium text-violet-800 mb-2">Networking Score</div>
+                            <div className="text-lg font-bold text-violet-600">94.7%</div>
+                            <div className="text-sm text-violet-700">Connection success rate</div>
+                          </div>
+                          <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                            <div className="font-medium text-violet-800 mb-2">Collaboration</div>
+                            <div className="text-lg font-bold text-violet-600">Live</div>
+                            <div className="text-sm text-violet-700">Real-time opportunities</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
+                        <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                          <Handshake className="h-5 w-5 mr-2" />
+                          Networking Features
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Connection Requests</div>
+                            <div className="text-2xl font-bold text-emerald-800">847</div>
+                            <div className="text-xs text-emerald-600">Active this session</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Live Collaborations</div>
+                            <div className="text-2xl font-bold text-emerald-800">156</div>
+                            <div className="text-xs text-emerald-600">Projects started</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Success Rate</div>
+                            <div className="text-2xl font-bold text-emerald-800">89.3%</div>
+                            <div className="text-xs text-emerald-600">Partnership formation</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Radio className="h-5 w-5 mr-2 text-red-400" />
+                        Live Stream Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-red-300 mb-3">Key Features</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Video Quality:</span>
+                              <span className="text-red-400 font-medium">4K Ultra HD</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Interaction Rate:</span>
+                              <span className="text-orange-400 font-medium">89.3%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Fashion Analysis:</span>
+                              <span className="text-green-400 font-medium">Real-time</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Community Size:</span>
+                              <span className="text-blue-400 font-medium">23,847</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-red-300 mb-3">Live Benefits</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Live Fashion Insights</div>
+                              <div className="text-sm text-gray-400">Real-time style analysis & trends</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Expert Interaction</div>
+                              <div className="text-sm text-gray-400">Direct access to fashion experts</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Community Networking</div>
+                              <div className="text-sm text-gray-400">Connect with fashion enthusiasts</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {joinNowDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setJoinNowDetailsStep(joinNowDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {joinNowDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to join the live fashion stream?</div>
+                        <div className="text-lg font-bold text-black">23,847 viewers • 4K quality • Real-time interaction</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (joinNowDetailsStep < 4) {
+                          setJoinNowDetailsStep(joinNowDetailsStep + 1);
+                        } else {
+                          // Complete live stream joining
+                          toast({
+                            title: "🔴 Live Stream Joined Successfully!",
+                            description: "Connected to live fashion stream with 4K quality, real-time interaction, and AI-powered style analysis.",
+                          });
+                          setIsJoinNowDetailsModalOpen(false);
+                          setJoinNowDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {joinNowDetailsStep === 4 ? (
+                        <>
+                          <Radio className="h-4 w-4 mr-2" />
+                          Join Live Stream
                         </>
                       ) : (
                         <>
