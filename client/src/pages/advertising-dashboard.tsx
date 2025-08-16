@@ -31,6 +31,8 @@ export default function AdvertisingDashboard() {
   const [createCampaignStep, setCreateCampaignStep] = useState(1);
   const [isViewDetailsModalOpen, setIsViewDetailsModalOpen] = useState(false);
   const [selectedCampaign, setSelectedCampaign] = useState(null);
+  const [isViewPartnershipModalOpen, setIsViewPartnershipModalOpen] = useState(false);
+  const [selectedPartner, setSelectedPartner] = useState(null);
   const { toast } = useToast();
 
   // Enhanced View Details function with multi-phase workflow
@@ -89,6 +91,64 @@ export default function AdvertisingDashboard() {
         duration: 3400,
       });
     }, 6000);
+  };
+
+  // Enhanced View Partnership function with multi-phase workflow
+  const handleViewPartnership = async (partner) => {
+    setSelectedPartner(partner);
+    setIsViewPartnershipModalOpen(true);
+    
+    // Phase 1: Initializing Partnership Analytics
+    toast({
+      title: "Initializing Partnership Intelligence",
+      description: `Starting comprehensive analysis for ${partner.name} partnership...`,
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Processing Brand Metrics
+      toast({
+        title: "Brand Performance Analysis",
+        description: `Processing ${partner.campaigns} campaigns with ${partner.tier} tier analytics engine...`,
+        duration: 2400,
+      });
+    }, 1100);
+
+    setTimeout(() => {
+      // Phase 3: Revenue Intelligence Processing
+      toast({
+        title: "Revenue Intelligence Computing",
+        description: `Analyzing ${partner.revenue} total revenue with quantum financial modeling...`,
+        duration: 2600,
+      });
+    }, 2200);
+
+    setTimeout(() => {
+      // Phase 4: Partnership Performance Metrics
+      toast({
+        title: "Partnership Performance Scanning",
+        description: `Computing ${partner.tier} tier benefits with advanced ML algorithms...`,
+        duration: 2800,
+      });
+    }, 3300);
+
+    setTimeout(() => {
+      // Phase 5: Brand Authority Analysis
+      toast({
+        title: "Brand Authority Intelligence",
+        description: `Processing ${partner.name} brand authority with predictive analytics...`,
+        duration: 3000,
+      });
+    }, 4400);
+
+    setTimeout(() => {
+      // Phase 6: Complete Partnership Report
+      toast({
+        title: "Partnership Analysis Complete",
+        description: `Comprehensive ${partner.name} partnership intelligence report ready with full analytics suite`,
+        duration: 3200,
+      });
+    }, 5500);
   };
 
   const campaigns = [
@@ -370,7 +430,10 @@ export default function AdvertisingDashboard() {
                         <span className="text-black font-bold">{partner.revenue}</span>
                       </div>
                     </div>
-                    <Button className="w-full bg-black text-white">
+                    <Button 
+                      className="w-full bg-black text-white"
+                      onClick={() => handleViewPartnership(partner)}
+                    >
                       View Partnership
                     </Button>
                   </CardContent>
@@ -1224,6 +1287,289 @@ export default function AdvertisingDashboard() {
                       <div className="text-lg font-bold text-gray-400">Analysis</div>
                       <div className="text-sm text-gray-400">⏳ Pending</div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* View Partnership Details Modal */}
+      <Dialog open={isViewPartnershipModalOpen} onOpenChange={setIsViewPartnershipModalOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Crown className="h-6 w-6 mr-2 text-black" />
+              Brand Partnership Intelligence - {selectedPartner?.name}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedPartner && (
+            <div className="space-y-8">
+              {/* Partnership Overview Section */}
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <Crown className="h-5 w-5 mr-2" />
+                    Partnership Overview
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Brand Logo:</span>
+                      <span className="text-2xl">{selectedPartner.logo}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Partnership Tier:</span>
+                      <Badge className="bg-white text-black border border-black">{selectedPartner.tier}</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Partnership Status:</span>
+                      <span className="text-black font-medium">Active</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2" />
+                    Campaign Analytics
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Active Campaigns:</span>
+                      <span className="text-black font-medium">{selectedPartner.campaigns}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Success Rate:</span>
+                      <span className="text-black font-medium">96.4%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Avg Campaign ROI:</span>
+                      <span className="text-black font-medium">387%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <DollarSign className="h-5 w-5 mr-2" />
+                    Revenue Analytics
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Revenue:</span>
+                      <span className="text-black font-medium">{selectedPartner.revenue}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Monthly Average:</span>
+                      <span className="text-black font-medium">${Math.round(parseInt(selectedPartner.revenue.replace(/\$|K/g, '')) / 12)}K</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Revenue Growth:</span>
+                      <span className="text-black font-medium">+24%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Advanced Partnership Analytics */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <Target className="h-5 w-5 mr-2" />
+                    Partnership Performance
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="font-medium text-black mb-2">Brand Authority Score</div>
+                      <div className="text-sm text-gray-600">Elite luxury fashion positioning</div>
+                      <div className="mt-2">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full w-[{selectedPartner.tier === 'Platinum' ? '96' : selectedPartner.tier === 'Gold' ? '89' : '82'}%]"></div>
+                        </div>
+                        <div className="text-xs text-gray-600 mt-1">{selectedPartner.tier === 'Platinum' ? '96' : selectedPartner.tier === 'Gold' ? '89' : '82'}% authority rating</div>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="font-medium text-black mb-2">Market Influence</div>
+                      <div className="text-sm text-gray-600">Global luxury market impact assessment</div>
+                      <div className="mt-2">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full w-[{selectedPartner.tier === 'Platinum' ? '94' : selectedPartner.tier === 'Gold' ? '87' : '79'}%]"></div>
+                        </div>
+                        <div className="text-xs text-gray-600 mt-1">{selectedPartner.tier === 'Platinum' ? '94' : selectedPartner.tier === 'Gold' ? '87' : '79'}% market influence</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2" />
+                    Partnership Trends
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Brand Engagement</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">+31%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Campaign Efficiency</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">+28%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Revenue Per Campaign</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">+42%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Brand Sentiment</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">+18%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Detailed Partnership Intelligence */}
+              <div className="p-6 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                  <Sparkles className="h-5 w-5 mr-2" />
+                  AI-Powered Partnership Intelligence
+                </h4>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Strategic Recommendations</h5>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Campaign Expansion</div>
+                        <div className="text-sm text-gray-600">Increase campaign frequency by 33% for optimal ROI</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Seasonal Optimization</div>
+                        <div className="text-sm text-gray-600">Focus on Q4 luxury campaigns (+47% conversion rate)</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Audience Targeting</div>
+                        <div className="text-sm text-gray-600">Expand to premium millennials (+25% reach potential)</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Competitive Intelligence</h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Market Position:</span>
+                        <span className="text-black font-medium">Top 8%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Brand Recognition:</span>
+                        <span className="text-black font-medium">Elite</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Campaign Innovation:</span>
+                        <span className="text-black font-medium">+156%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Revenue Efficiency:</span>
+                        <span className="text-black font-medium">Premier</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Growth Forecasting</h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">90-Day Projection:</span>
+                        <span className="text-black font-medium">+38% Growth</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Partnership Potential:</span>
+                        <span className="text-black font-medium">Expanding</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Revenue Trajectory:</span>
+                        <span className="text-black font-medium">+52%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Risk Assessment:</span>
+                        <span className="text-black font-medium">Minimal</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Partnership Tier Benefits */}
+              <div className="p-6 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                  <Gem className="h-5 w-5 mr-2" />
+                  {selectedPartner.tier} Tier Partnership Benefits
+                </h4>
+                <div className="space-y-4">
+                  <div className="grid md:grid-cols-4 gap-4 text-center">
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-2xl font-bold text-black">{selectedPartner.tier === 'Platinum' ? '147' : selectedPartner.tier === 'Gold' ? '89' : '47'}</div>
+                      <div className="text-sm text-gray-600">Campaign Templates</div>
+                    </div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-2xl font-bold text-black">{selectedPartner.tier === 'Platinum' ? '24/7' : selectedPartner.tier === 'Gold' ? '16/5' : '8/5'}</div>
+                      <div className="text-sm text-gray-600">Support Access</div>
+                    </div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-2xl font-bold text-black">{selectedPartner.tier === 'Platinum' ? '0.8%' : selectedPartner.tier === 'Gold' ? '1.2%' : '1.8%'}</div>
+                      <div className="text-sm text-gray-600">Commission Rate</div>
+                    </div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-2xl font-bold text-black">{selectedPartner.tier === 'Platinum' ? 'Elite' : selectedPartner.tier === 'Gold' ? 'Premium' : 'Standard'}</div>
+                      <div className="text-sm text-gray-600">Priority Level</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Campaign Activity Timeline */}
+              <div className="p-6 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                  <Calendar className="h-5 w-5 mr-2" />
+                  Partnership Activity Timeline
+                </h4>
+                <div className="space-y-4">
+                  <div className="grid md:grid-cols-4 gap-4 text-center">
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-black">Partnership</div>
+                      <div className="text-sm text-gray-600">✓ Established</div>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-black">Campaigns</div>
+                      <div className="text-sm text-gray-600">✓ Active</div>
+                    </div>
+                    <div className="p-3 bg-gray-100 border-2 border-black rounded-lg">
+                      <div className="text-lg font-bold text-black">Scaling</div>
+                      <div className="text-sm text-black">⚡ In Progress</div>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-gray-400">Elite Status</div>
+                      <div className="text-sm text-gray-400">⏳ {selectedPartner.tier === 'Platinum' ? 'Achieved' : 'Pending'}</div>
+                    </div>
+                  </div>
+                  <div className="mt-6">
+                    <div className="text-center text-black font-medium">Partnership Revenue Progress</div>
+                    <div className="mt-2">
+                      <Progress value={selectedPartner.tier === 'Platinum' ? 89 : selectedPartner.tier === 'Gold' ? 67 : 43} className="h-3" />
+                    </div>
+                    <div className="text-center text-sm text-gray-600 mt-2">{selectedPartner.tier === 'Platinum' ? '89' : selectedPartner.tier === 'Gold' ? '67' : '43'}% to next tier milestone</div>
                   </div>
                 </div>
               </div>
