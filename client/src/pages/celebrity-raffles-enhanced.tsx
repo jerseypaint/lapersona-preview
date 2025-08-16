@@ -137,6 +137,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showEntryPackageDetails, setShowEntryPackageDetails] = useState(false);
   const [showReferralDetails, setShowReferralDetails] = useState(false);
   const [showTextShareDetails, setShowTextShareDetails] = useState(false);
+  const [showSocialShareDetails, setShowSocialShareDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -147,6 +148,7 @@ export default function CelebrityRafflesEnhanced() {
   const [packageCurrentStep, setPackageCurrentStep] = useState(1);
   const [referralCurrentStep, setReferralCurrentStep] = useState(1);
   const [textShareCurrentStep, setTextShareCurrentStep] = useState(1);
+  const [socialShareCurrentStep, setSocialShareCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2171,9 +2173,13 @@ export default function CelebrityRafflesEnhanced() {
                           <MessageCircle className="h-4 w-4 mr-2" />
                           Details
                         </Button>
-                        <Button variant="outline" className="w-full justify-start border-black text-black">
+                        <Button 
+                          variant="outline" 
+                          className="w-full justify-start border-black text-black"
+                          onClick={() => setShowSocialShareDetails(true)}
+                        >
                           <Instagram className="h-4 w-4 mr-2" />
-                          Share on Social
+                          Details
                         </Button>
                       </div>
                     </div>
@@ -5654,6 +5660,457 @@ export default function CelebrityRafflesEnhanced() {
                         <MessageSquare className="h-4 w-4 mr-2" />
                         View All Messages
                       </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Social Share Details Modal */}
+      {showSocialShareDetails && (
+        <Dialog open={showSocialShareDetails} onOpenChange={setShowSocialShareDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Instagram className="h-6 w-6 text-pink-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-pink-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Social Media Intelligence Hub</span>
+                <Badge className="bg-pink-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                📱 Advanced social media sharing system with AI-powered content creation, viral optimization, and cross-platform analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-pink-50 to-purple-50 rounded-lg p-6 border border-pink-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-pink-800">📱 Social Share Process: Step {socialShareCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Social Process",
+                        description: "AI-powered social media optimization system with viral content creation activated",
+                        className: "bg-pink-50 border-pink-200"
+                      });
+                      setSocialShareCurrentStep(socialShareCurrentStep === 4 ? 1 : socialShareCurrentStep + 1);
+                    }}
+                    className="bg-pink-600 text-white hover:bg-pink-700"
+                  >
+                    {socialShareCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🎨 Content Creation", desc: "AI generates viral content", color: socialShareCurrentStep >= 1 ? "text-pink-700 bg-pink-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📊 Platform Optimization", desc: "Multi-platform customization", color: socialShareCurrentStep >= 2 ? "text-pink-700 bg-pink-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⏰ Viral Timing", desc: "Peak engagement scheduling", color: socialShareCurrentStep >= 3 ? "text-pink-700 bg-pink-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📈 Performance Tracking", desc: "Real-time engagement analytics", color: socialShareCurrentStep >= 4 ? "text-pink-700 bg-pink-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-pink-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Content Creation & Platform Analytics */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* AI Content Generator Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Wand2 className="h-5 w-5 text-pink-600" />
+                        AI Content Creator
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🤖 Intelligent content generation with viral optimization and platform-specific customization
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">✨ AI-Generated Content Variations</h4>
+                            
+                            <div className="space-y-3">
+                              <div className="p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <Instagram className="h-4 w-4 text-pink-600" />
+                                    <span className="font-bold text-pink-800">Instagram Story</span>
+                                  </div>
+                                  <Badge className="bg-pink-100 text-pink-700">97% viral score</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "Just entered to win ACTUAL celebrity outfits on PERSONA! 🌟✨ Imagine wearing the same Versace dress as Zendaya or Rihanna's street style looks! 💎 Who else is obsessed with celebrity fashion? #PERSONA #CelebrityStyle #FashionRaffle"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600 flex items-center gap-4">
+                                  <span>• 23 trending hashtags</span>
+                                  <span>• Celebrity mentions</span>
+                                  <span>• Story-optimized length</span>
+                                </div>
+                              </div>
+                              
+                              <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <Twitter className="h-4 w-4 text-blue-600" />
+                                    <span className="font-bold text-blue-800">Twitter/X Post</span>
+                                  </div>
+                                  <Badge className="bg-blue-100 text-blue-700">94% viral score</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "Y'all... I just discovered you can WIN actual celebrity outfits on @PERSONA 🤯 Like the EXACT pieces worn by your fave stars! This is a fashion lover's dream come true 💫 #CelebrityFashion #PERSONA #FashionRaffle"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600 flex items-center gap-4">
+                                  <span>• 280 character optimized</span>
+                                  <span>• Trending hashtags</span>
+                                  <span>• Engagement bait</span>
+                                </div>
+                              </div>
+                              
+                              <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                                <div className="flex items-center justify-between mb-2">
+                                  <div className="flex items-center gap-2">
+                                    <PlayCircle className="h-4 w-4 text-purple-600" />
+                                    <span className="font-bold text-purple-800">TikTok Caption</span>
+                                  </div>
+                                  <Badge className="bg-purple-100 text-purple-700">96% viral score</Badge>
+                                </div>
+                                <div className="bg-white p-3 rounded border text-sm text-gray-700 italic">
+                                  "POV: You just found out you can win the SAME outfits your celebrity crush wore ✨ PERSONA is literally giving away celebrity pieces and I'm OBSESSED 🔥 Comment your dream celeb outfit! #PERSONA #CelebrityOutfits #FashionTok #MainCharacterEnergy"
+                                </div>
+                                <div className="mt-2 text-xs text-gray-600 flex items-center gap-4">
+                                  <span>• TikTok trending format</span>
+                                  <span>• Call-to-action</span>
+                                  <span>• Gen-Z optimized</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="bg-gradient-to-r from-yellow-50 to-amber-50 p-4 rounded-lg border border-yellow-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Sparkles className="h-4 w-4 text-yellow-600" />
+                            <span className="text-yellow-800 font-medium">AI Content Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Analyzes trending topics and celebrity news for real-time relevance</div>
+                            <div>• Optimizes posting times based on your follower activity patterns</div>
+                            <div>• Generates platform-specific hashtag strategies for maximum reach</div>
+                            <div>• Incorporates fashion weeks, award shows, and viral moments</div>
+                            <div>• A/B tests content variations to maximize engagement rates</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Platform Performance & Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                        Cross-Platform Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive social media performance tracking with engagement optimization insights
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📱 Platform Performance</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600 flex items-center gap-2">
+                                  <Instagram className="h-4 w-4 text-pink-500" />
+                                  Instagram
+                                </span>
+                                <span className="font-bold text-pink-600">8.9K reach</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600 flex items-center gap-2">
+                                  <Twitter className="h-4 w-4 text-blue-500" />
+                                  Twitter/X
+                                </span>
+                                <span className="font-bold text-blue-600">5.2K reach</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600 flex items-center gap-2">
+                                  <PlayCircle className="h-4 w-4 text-purple-500" />
+                                  TikTok
+                                </span>
+                                <span className="font-bold text-purple-600">12.7K reach</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600 flex items-center gap-2">
+                                  <Facebook className="h-4 w-4 text-blue-700" />
+                                  Facebook
+                                </span>
+                                <span className="font-bold text-blue-700">3.1K reach</span>
+                              </div>
+                              <Progress value={76} className="h-2" />
+                              <div className="text-xs text-gray-500">Overall Engagement: 76/100</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔥 Viral Optimization</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-pink-800">Best posting time</span>
+                                <span className="font-bold text-pink-600">6-8 PM</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Trending hashtags</span>
+                                <span className="font-bold text-purple-600">23 active</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Celebrity mentions</span>
+                                <span className="font-bold text-blue-600">+47% boost</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                <span className="text-sm text-yellow-800">Viral probability</span>
+                                <span className="font-bold text-yellow-600">87%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📈 Recent Performance</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <TrendingUp className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Instagram Story</span>
+                                  <div className="text-xs text-gray-600">Posted 2 hours ago</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">8.9K views</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Heart className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">TikTok Video</span>
+                                  <div className="text-xs text-gray-600">Posted yesterday</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">12.7K views</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <MessageSquare className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Twitter Thread</span>
+                                  <div className="text-xs text-gray-600">Posted 3 days ago</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">5.2K engagements</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Social Media Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your fashion content performs 34% better on weekends</div>
+                            <div>• Celebrity outfit posts generate 67% more engagement than general fashion</div>
+                            <div>• Stories featuring luxury brands get 2.3x more saves</div>
+                            <div>• Cross-posting increases overall reach by 156%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Quick Actions & Platform Tools */}
+                <div className="space-y-6">
+                  {/* Quick Share Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Rocket className="h-5 w-5 text-pink-600" />
+                        Quick Share
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-pink-50 to-purple-50 rounded-lg border border-pink-200">
+                        <div className="text-sm font-bold text-pink-600 mb-2">🚀 Viral Content Ready</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          AI-generated content optimized for maximum engagement across all platforms
+                        </div>
+                        <Button 
+                          className="w-full bg-pink-600 text-white hover:bg-pink-700 font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "🔥 Content Shared!",
+                              description: "Posted to Instagram, TikTok, Twitter, and Facebook with viral optimization",
+                              className: "bg-pink-50 border-pink-200"
+                            });
+                          }}
+                        >
+                          <Share className="h-4 w-4 mr-2" />
+                          Share to All Platforms
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-pink-500 text-pink-600 hover:bg-pink-50">
+                          <Instagram className="h-4 w-4 mr-2" />
+                          Post to Instagram
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Twitter className="h-4 w-4 mr-2" />
+                          Post to Twitter
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <PlayCircle className="h-4 w-4 mr-2" />
+                          Post to TikTok
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-700 text-blue-700 hover:bg-blue-50">
+                          <Facebook className="h-4 w-4 mr-2" />
+                          Post to Facebook
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🎯 Smart Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">AI optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Cross-platform posting</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Engagement tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Content Scheduler */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Calendar className="h-5 w-5 text-blue-600" />
+                        Content Scheduler
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-pink-600">6:00 PM</div>
+                          <div className="text-xs text-gray-600">Optimal Posting Time</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">87%</div>
+                          <div className="text-xs text-gray-600">Viral Probability</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📅 Scheduled Posts</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Instagram Story: Today 6:00 PM</div>
+                          <div>• TikTok Video: Tomorrow 7:30 PM</div>
+                          <div>• Twitter Thread: Friday 8:00 PM</div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Schedule Posts
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Engagement Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-green-600" />
+                        Live Analytics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-pink-600">29.8K</div>
+                          <div className="text-xs text-gray-600">Total Reach</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">2.1K</div>
+                          <div className="text-xs text-gray-600">Engagements</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">347</div>
+                          <div className="text-xs text-gray-600">New Followers</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">89</div>
+                          <div className="text-xs text-gray-600">Referral Clicks</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🔥 Trending Content</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Celebrity outfit reveals +234% engagement</div>
+                          <div>• Behind-the-scenes content +189% saves</div>
+                          <div>• Fashion haul videos +156% shares</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Award className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Top Performer</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Your fashion content ranks in the top 5% for engagement in your follower range!
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
                 </div>
