@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { 
   User, Verified, Settings, Share2, Heart, MessageCircle, 
   Coins, Wallet, ShoppingBag, Calendar, Users, Award,
-  Target, ChevronRight, Plus, Edit, Camera, Video, Image,
+  ChevronRight, Plus, Edit, Camera, Video, Image,
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy, Send,
   Coffee, Shirt, Watch, Headphones, Palette, Package,
@@ -25,7 +25,7 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
-  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy, Shield, 
+  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Copy, 
   Link, ExternalLink, History, Monitor, Tablet, Calendar, Code, Lock, Clock, Bell
 } from "lucide-react";
 import { motion } from "framer-motion";
