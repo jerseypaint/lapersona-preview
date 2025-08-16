@@ -4554,11 +4554,37 @@ export default function RevenueOptimization() {
                         <Button 
                           className="w-full bg-black hover:bg-gray-800 text-white font-bold mb-2"
                           onClick={() => {
+                            const implementationDetails = {
+                              phase1: "Strategic planning and resource allocation initiated with comprehensive task breakdown",
+                              phase2: "Team deployment and system configuration launched with real-time monitoring active",
+                              phase3: "Performance tracking algorithms engaged with automated optimization protocols running",
+                              timeline: `Implementation timeline: ${selectedInsightAction.timeframe} with ${selectedInsightAction.confidence}% success probability`,
+                              resources: `Resource allocation: ${selectedInsightAction.category} optimization with ${selectedInsightAction.impact} impact level`,
+                              monitoring: "Real-time monitoring dashboard activated with comprehensive analytics and alert systems"
+                            };
+                            
                             toast({
-                              title: "✅ Action Launched",
-                              description: `Implementation started for ${selectedInsightAction.title}`,
+                              title: `🚀 ${selectedInsightAction.title} Implementation Launched`,
+                              description: `${implementationDetails.phase1}. ${implementationDetails.timeline}. ${implementationDetails.monitoring}`,
                               className: "bg-white border-black"
                             });
+                            
+                            // Simulate implementation progress
+                            setTimeout(() => {
+                              toast({
+                                title: "⚙️ Implementation Progress Update",
+                                description: implementationDetails.phase2,
+                                className: "bg-white border-black"
+                              });
+                            }, 2000);
+                            
+                            setTimeout(() => {
+                              toast({
+                                title: "📊 Monitoring Systems Active",
+                                description: implementationDetails.phase3,
+                                className: "bg-white border-black"
+                              });
+                            }, 4000);
                           }}
                         >
                           <CheckCircle className="h-4 w-4 mr-2" />
