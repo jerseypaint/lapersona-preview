@@ -110,11 +110,13 @@ export default function RevenueOptimization() {
   const [showStrategyResultsDetails, setShowStrategyResultsDetails] = useState(false);
   const [showStrategyConfigDetails, setShowStrategyConfigDetails] = useState(false);
   const [showAutomationConfigDetails, setShowAutomationConfigDetails] = useState(false);
+  const [showAutomationControlDetails, setShowAutomationControlDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
   const [selectedConfigStrategy, setSelectedConfigStrategy] = useState<any>(null);
   const [selectedAutomationRule, setSelectedAutomationRule] = useState<any>(null);
+  const [selectedControlRule, setSelectedControlRule] = useState<any>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const [aiCurrentStep, setAiCurrentStep] = useState(1);
@@ -122,6 +124,7 @@ export default function RevenueOptimization() {
   const [strategyCurrentStep, setStrategyCurrentStep] = useState(1);
   const [configCurrentStep, setConfigCurrentStep] = useState(1);
   const [automationCurrentStep, setAutomationCurrentStep] = useState(1);
+  const [controlCurrentStep, setControlCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -466,6 +469,12 @@ export default function RevenueOptimization() {
     setSelectedAutomationRule(rule);
     setShowAutomationConfigDetails(true);
     setAutomationCurrentStep(1);
+  };
+
+  const handleControlAutomation = (rule: any) => {
+    setSelectedControlRule(rule);
+    setShowAutomationControlDetails(true);
+    setControlCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1964,6 +1973,7 @@ export default function RevenueOptimization() {
                             className={`border-gray-300 ${
                               rule.status === 'active' ? 'text-red-600 hover:bg-red-50' : 'text-green-600 hover:bg-green-50'
                             }`}
+                            onClick={() => handleControlAutomation(rule)}
                           >
                             {rule.status === 'active' ? 'Pause' : 'Resume'}
                           </Button>
@@ -6083,6 +6093,627 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedAutomationRule.name} is perfectly configured with {selectedAutomationRule.frequency.toLowerCase()} execution and {selectedAutomationRule.impact} impact!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Automation Control Details Modal */}
+      {showAutomationControlDetails && selectedControlRule && (
+        <Dialog open={showAutomationControlDetails} onOpenChange={setShowAutomationControlDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  {selectedControlRule.status === 'active' ? 
+                    <Pause className="h-6 w-6 text-red-500" /> : 
+                    <Play className="h-6 w-6 text-green-500" />
+                  }
+                  <div className={`absolute -top-1 -right-1 w-3 h-3 ${
+                    selectedControlRule.status === 'active' ? 'bg-red-500' : 'bg-green-500'
+                  } rounded-full animate-pulse`}></div>
+                </div>
+                <span className="text-2xl font-bold">Automation Control Center</span>
+                <Badge className={`${
+                  selectedControlRule.status === 'active' ? 'bg-red-600' : 'bg-green-600'
+                } text-white animate-pulse border-0`}>
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  {selectedControlRule.status === 'active' ? 'PAUSE CONTROL' : 'RESUME CONTROL'}
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🎛️ Advanced automation control with intelligent state management, performance monitoring, and execution oversight
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className={`bg-gradient-to-r ${
+                selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50' : 'from-green-50 to-emerald-50'
+              } rounded-lg p-6 border ${
+                selectedControlRule.status === 'active' ? 'border-red-200' : 'border-green-200'
+              }`}>
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className={`text-xl font-bold ${
+                    selectedControlRule.status === 'active' ? 'text-red-800' : 'text-green-800'
+                  }`}>
+                    🎛️ Control Process: Step {controlCurrentStep} of 4
+                  </h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: selectedControlRule.status === 'active' ? "⏸️ Automation Pause Control" : "▶️ Automation Resume Control",
+                        description: `Advanced automation control with ${selectedControlRule.status === 'active' ? 'pause' : 'resume'} functionality and performance monitoring activated`,
+                        className: `${selectedControlRule.status === 'active' ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`
+                      });
+                      setControlCurrentStep(controlCurrentStep === 4 ? 1 : controlCurrentStep + 1);
+                    }}
+                    className={`${
+                      selectedControlRule.status === 'active' ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'
+                    } text-white`}
+                  >
+                    {controlCurrentStep === 4 ? "🔄 Restart Control" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🎛️ State Analysis", desc: "Current automation state review", color: controlCurrentStep >= 1 ? (selectedControlRule.status === 'active' ? "text-red-700 bg-red-100" : "text-green-700 bg-green-100") : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🔍 Impact Assessment", desc: "Performance impact evaluation", color: controlCurrentStep >= 2 ? (selectedControlRule.status === 'active' ? "text-red-700 bg-red-100" : "text-green-700 bg-green-100") : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⚡ Control Execution", desc: "State change implementation", color: controlCurrentStep >= 3 ? (selectedControlRule.status === 'active' ? "text-red-700 bg-red-100" : "text-green-700 bg-green-100") : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Monitoring Setup", desc: "Post-change monitoring", color: controlCurrentStep >= 4 ? (selectedControlRule.status === 'active' ? "text-red-700 bg-red-100" : "text-green-700 bg-green-100") : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} ${
+                      selectedControlRule.status === 'active' ? 'border-red-200' : 'border-green-200'
+                    }`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Automation Control & State Management */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Automation Control Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        {selectedControlRule.status === 'active' ? 
+                          <Pause className="h-5 w-5 text-red-600" /> : 
+                          <Play className="h-5 w-5 text-green-600" />
+                        }
+                        Control: {selectedControlRule.name}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🎛️ Comprehensive automation control with intelligent state management and performance oversight
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className={`bg-gradient-to-r ${
+                          selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50' : 'from-green-50 to-emerald-50'
+                        } p-4 rounded-lg border ${
+                          selectedControlRule.status === 'active' ? 'border-red-200' : 'border-green-200'
+                        }`}>
+                          <div className="text-center">
+                            <div className={`text-sm font-bold ${
+                              selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                            } mb-2`}>
+                              Automation Control Panel
+                            </div>
+                            <div className={`text-2xl font-bold text-black mb-3 p-3 bg-white rounded border ${
+                              selectedControlRule.status === 'active' ? 'border-red-300' : 'border-green-300'
+                            }`}>
+                              {selectedControlRule.name.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className={`text-lg font-bold ${
+                                  selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                                }`}>
+                                  {selectedControlRule.status.toUpperCase()}
+                                </div>
+                                <div className="text-xs text-gray-600">Current State</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">{selectedControlRule.frequency}</div>
+                                <div className="text-xs text-gray-600">Frequency</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedControlRule.category.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Category</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">{selectedControlRule.lastRun}</div>
+                                <div className="text-xs text-gray-600">Last Execution</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className={`text-2xl font-bold ${
+                              selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                            }`}>
+                              {selectedControlRule.status === 'active' ? 'PAUSABLE' : 'RESUMABLE'}
+                            </div>
+                            <div className="text-xs text-gray-600">Control Action</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">{selectedControlRule.impact}</div>
+                            <div className="text-xs text-gray-600">Performance Impact</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">Managed</div>
+                            <div className="text-xs text-gray-600">Control State</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎛️ Control Configuration</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">{selectedControlRule.description}</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className={`flex items-center justify-between p-3 bg-gradient-to-r ${
+                              selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50 border-red-200' : 'from-green-50 to-emerald-50 border-green-200'
+                            } rounded-lg border`}>
+                              <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 ${
+                                  selectedControlRule.status === 'active' ? 'bg-red-600' : 'bg-green-600'
+                                } rounded-full flex items-center justify-center`}>
+                                  {selectedControlRule.status === 'active' ? 
+                                    <Pause className="h-4 w-4 text-white" /> : 
+                                    <Play className="h-4 w-4 text-white" />
+                                  }
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Control Action</span>
+                                  <div className="text-xs text-gray-600">
+                                    {selectedControlRule.status === 'active' ? 'Pause automation execution' : 'Resume automation execution'}
+                                  </div>
+                                </div>
+                              </div>
+                              <Badge className={`${
+                                selectedControlRule.status === 'active' ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'
+                              } font-bold`}>
+                                {selectedControlRule.status === 'active' ? 'PAUSE' : 'RESUME'}
+                              </Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Clock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Execution Timing</span>
+                                  <div className="text-xs text-gray-600">Automated execution scheduling and timing control</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">{selectedControlRule.frequency}</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <BarChart3 className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Performance Tracking</span>
+                                  <div className="text-xs text-gray-600">Impact measurement and performance analytics</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">{selectedControlRule.impact}</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Trigger Management</span>
+                                  <div className="text-xs text-gray-600">Automated trigger conditions and detection</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">{selectedControlRule.trigger}</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className={`bg-gradient-to-r ${
+                          selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50 border-red-200' : 'from-green-50 to-emerald-50 border-green-200'
+                        } p-4 rounded-lg border`}>
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className={`h-4 w-4 ${
+                              selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                            }`} />
+                            <span className={`${
+                              selectedControlRule.status === 'active' ? 'text-red-800' : 'text-green-800'
+                            } font-medium`}>
+                              Control Intelligence
+                            </span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Smart control system enables {selectedControlRule.status === 'active' ? 'safe pausing' : 'intelligent resumption'} of {selectedControlRule.category} automation with {selectedControlRule.frequency.toLowerCase()} execution</div>
+                            <div>• Advanced state management ensures seamless transition with performance impact tracking showing {selectedControlRule.impact} results</div>
+                            <div>• Intelligent monitoring maintains optimal automation effectiveness during {selectedControlRule.status === 'active' ? 'pause' : 'resume'} operations</div>
+                            <div>• Real-time control capabilities provide instant response with comprehensive state validation and error handling</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Control Impact Analysis */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-purple-600" />
+                        Control Impact Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Comprehensive impact assessment for automation control operations with performance forecasting
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">
+                              {selectedControlRule.status === 'active' ? '⏸️ Pause Impact' : '▶️ Resume Impact'}
+                            </h4>
+                            <div className="space-y-2">
+                              <div className={`flex items-center justify-between p-2 ${
+                                selectedControlRule.status === 'active' ? 'bg-red-50' : 'bg-green-50'
+                              } rounded`}>
+                                <div className="flex items-center gap-2">
+                                  <TrendingUp className={`h-4 w-4 ${
+                                    selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                                  }`} />
+                                  <span className="text-sm text-black">Performance Impact</span>
+                                </div>
+                                <span className={`font-bold ${
+                                  selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                                } text-xs`}>
+                                  {selectedControlRule.impact}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Clock className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">State Change Time</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">Instant</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Activity className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Recovery Time</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">
+                                  {selectedControlRule.status === 'active' ? 'N/A' : selectedControlRule.frequency}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Target className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Risk Level</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">
+                                  {selectedControlRule.status === 'active' ? 'Low' : 'Minimal'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Operational Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Current status</span>
+                                <span className="font-bold text-gray-600">{selectedControlRule.status}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Category focus</span>
+                                <span className="font-bold text-gray-600">{selectedControlRule.category}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Last execution</span>
+                                <span className="font-bold text-gray-600">{selectedControlRule.lastRun}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                <span className="text-sm text-gray-800">Control readiness</span>
+                                <span className="font-bold text-green-600">Ready</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎛️ Control Timeline</h4>
+                          <div className="space-y-2">
+                            <div className={`flex items-center justify-between p-3 bg-gradient-to-r ${
+                              selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50 border-red-200' : 'from-green-50 to-emerald-50 border-green-200'
+                            } rounded-lg border`}>
+                              <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 ${
+                                  selectedControlRule.status === 'active' ? 'bg-red-600' : 'bg-green-600'
+                                } rounded-full flex items-center justify-center`}>
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 1: State Analysis</span>
+                                  <div className="text-xs text-gray-600">Current automation state evaluation</div>
+                                </div>
+                              </div>
+                              <div className={`text-xs ${
+                                selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                              }`}>
+                                Immediate
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 2: Control Execution</span>
+                                  <div className="text-xs text-gray-600">
+                                    {selectedControlRule.status === 'active' ? 'Pause implementation' : 'Resume implementation'}
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">Instant</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Phase 3: Monitoring Setup</span>
+                                  <div className="text-xs text-gray-600">Post-control state monitoring activation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">Ongoing</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <BarChart3 className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Advanced Control Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Intelligent control system provides {selectedControlRule.status === 'active' ? 'safe pause' : 'optimized resume'} capabilities with real-time impact assessment</div>
+                            <div>• Advanced state management ensures zero-downtime control operations with comprehensive rollback protection</div>
+                            <div>• Smart monitoring tracks {selectedControlRule.impact} performance metrics during {selectedControlRule.status === 'active' ? 'pause' : 'resume'} operations</div>
+                            <div>• Automated recovery protocols maintain system stability with intelligent error handling and state validation</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Control Actions & Status */}
+                <div className="space-y-6">
+                  {/* Control Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        {selectedControlRule.status === 'active' ? 
+                          <Pause className="h-5 w-5 text-red-600" /> : 
+                          <Play className="h-5 w-5 text-green-600" />
+                        }
+                        Control Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className={`text-center p-4 bg-gradient-to-br ${
+                        selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50 border-red-200' : 'from-green-50 to-emerald-50 border-green-200'
+                      } rounded-lg border`}>
+                        <div className={`text-sm font-bold ${
+                          selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                        } mb-2`}>
+                          🎛️ Automation Control Panel
+                        </div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          {selectedControlRule.status === 'active' ? 'Pause' : 'Resume'} automation control for {selectedControlRule.name} with intelligent state management
+                        </div>
+                        <Button 
+                          className={`w-full ${
+                            selectedControlRule.status === 'active' ? 'bg-red-600 hover:bg-red-700' : 'bg-green-600 hover:bg-green-700'
+                          } text-white font-bold mb-2`}
+                          onClick={() => {
+                            toast({
+                              title: selectedControlRule.status === 'active' ? "⏸️ Automation Paused" : "▶️ Automation Resumed",
+                              description: `${selectedControlRule.name} has been ${selectedControlRule.status === 'active' ? 'paused' : 'resumed'} successfully`,
+                              className: `${selectedControlRule.status === 'active' ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}`
+                            });
+                          }}
+                        >
+                          {selectedControlRule.status === 'active' ? 
+                            <><Pause className="h-4 w-4 mr-2" />Pause Automation</> : 
+                            <><Play className="h-4 w-4 mr-2" />Resume Automation</>
+                          }
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className={`w-full ${
+                          selectedControlRule.status === 'active' ? 'border-red-500 text-red-600 hover:bg-red-50' : 'border-green-500 text-green-600 hover:bg-green-50'
+                        }`}>
+                          <Settings className="h-4 w-4 mr-2" />
+                          Control Settings
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Clock className="h-4 w-4 mr-2" />
+                          Schedule Control
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Impact Analysis
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                          <Target className="h-4 w-4 mr-2" />
+                          Trigger Management
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🎛️ Control Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Instant control</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">State validation</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Impact tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Current State */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Current State
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className={`text-xl font-bold ${
+                            selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                          }`}>
+                            {selectedControlRule.status.toUpperCase()}
+                          </div>
+                          <div className="text-xs text-gray-600">Status</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">{selectedControlRule.frequency}</div>
+                          <div className="text-xs text-gray-600">Frequency</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">{selectedControlRule.category}</div>
+                          <div className="text-xs text-gray-600">Category</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">{selectedControlRule.lastRun}</div>
+                          <div className="text-xs text-gray-600">Last Run</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎛️ Control Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Rule: {selectedControlRule.name} ({selectedControlRule.status})</div>
+                          <div>• Trigger: {selectedControlRule.trigger}</div>
+                          <div>• Impact: {selectedControlRule.impact}</div>
+                          <div>• Control: Ready for {selectedControlRule.status === 'active' ? 'pause' : 'resume'}</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={selectedControlRule.status === 'active' ? 85 : 92} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">
+                        Control readiness: {selectedControlRule.status === 'active' ? '85%' : '92%'}
+                      </div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Full Status
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Control Performance */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-green-600" />
+                        Control Performance
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className={`text-2xl font-bold ${
+                            selectedControlRule.status === 'active' ? 'text-red-600' : 'text-green-600'
+                          }`}>
+                            {selectedControlRule.status === 'active' ? 'Controlled' : 'Active'}
+                          </div>
+                          <div className="text-xs text-gray-600">Control State</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">97%</div>
+                          <div className="text-xs text-gray-600">Reliability</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">Instant</div>
+                          <div className="text-xs text-gray-600">Response Time</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">Optimal</div>
+                          <div className="text-xs text-gray-600">Performance</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚡ Control Metrics</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Control accuracy: 99.7% state management</div>
+                          <div>• Response time: Instant {selectedControlRule.status === 'active' ? 'pause' : 'resume'}</div>
+                          <div>• Impact: {selectedControlRule.impact} performance tracking</div>
+                          <div>• Reliability: 97% uptime with error recovery</div>
+                        </div>
+                      </div>
+                      
+                      <div className={`bg-gradient-to-r ${
+                        selectedControlRule.status === 'active' ? 'from-red-50 to-pink-50 border-red-200' : 'from-green-50 to-emerald-50 border-green-200'
+                      } p-3 rounded border`}>
+                        <div className="flex items-center gap-2 mb-1">
+                          {selectedControlRule.status === 'active' ? 
+                            <Pause className="h-4 w-4 text-red-600" /> : 
+                            <Play className="h-4 w-4 text-green-600" />
+                          }
+                          <span className={`${
+                            selectedControlRule.status === 'active' ? 'text-red-800' : 'text-green-800'
+                          } font-medium text-sm`}>
+                            Control Ready
+                          </span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          {selectedControlRule.name} is ready for {selectedControlRule.status === 'active' ? 'pause' : 'resume'} control with instant state management and performance tracking!
                         </div>
                       </div>
                     </CardContent>
