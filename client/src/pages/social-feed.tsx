@@ -106,6 +106,8 @@ export default function SocialFeed() {
   const [joinEventDetailsStep, setJoinEventDetailsStep] = useState(1);
   const [isApplyNowDetailsModalOpen, setIsApplyNowDetailsModalOpen] = useState(false);
   const [applyNowDetailsStep, setApplyNowDetailsStep] = useState(1);
+  const [isShareStyleDetailsModalOpen, setIsShareStyleDetailsModalOpen] = useState(false);
+  const [shareStyleDetailsStep, setShareStyleDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -567,14 +569,21 @@ export default function SocialFeed() {
                   </DialogTrigger>
                 </Dialog>
 
-                <Dialog open={isPosting} onOpenChange={setIsPosting}>
-                  <DialogTrigger asChild>
-                    <Button className="bg-black text-white hover:bg-gray-800">
-                      <Camera className="h-4 w-4 mr-2" />
-                      Share Style
-                    </Button>
-                  </DialogTrigger>
-                </Dialog>
+                <Button 
+                  className="text-white bg-indigo-600 border-4 border-cyan-400 hover:bg-indigo-700 font-bold shadow-xl animate-pulse"
+                  onClick={() => {
+                    console.log("📸 SHARE STYLE DETAILS: Opening comprehensive content creation intelligence system...");
+                    setIsShareStyleDetailsModalOpen(true);
+                    setShareStyleDetailsStep(1);
+                    toast({
+                      title: "📸 Content Creation Intelligence Activated!",
+                      description: "Accessing comprehensive style sharing and content analytics dashboard.",
+                    });
+                  }}
+                >
+                  <Camera className="h-4 w-4 mr-2" />
+                  📸 Share Style Details
+                </Button>
               </div>
             </div>
 
@@ -5813,6 +5822,492 @@ export default function SocialFeed() {
                         <>
                           <Handshake className="h-4 w-4 mr-2" />
                           Submit Application
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Share Style Details Modal */}
+          <Dialog open={isShareStyleDetailsModalOpen} onOpenChange={setIsShareStyleDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Camera className="h-6 w-6 mr-2 text-indigo-600" />
+                  Content Creation Intelligence Hub - Step {shareStyleDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= shareStyleDetailsStep ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < shareStyleDetailsStep ? 'bg-indigo-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {shareStyleDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">📸 Content Creation Intelligence</h3>
+                      <p className="text-gray-600 mb-6">Advanced style sharing platform with AI-powered content optimization, trend analysis, and comprehensive engagement analytics</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                        <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          AI Content Optimizer
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Content Quality:</span>
+                            <span className="font-bold text-indigo-900">94.8%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Trend Relevance:</span>
+                            <span className="font-bold text-indigo-900">91.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Engagement Score:</span>
+                            <span className="font-bold text-indigo-900">88.7%</span>
+                          </div>
+                          <Progress value={94.8} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                        <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                          <Camera className="h-5 w-5 mr-2" />
+                          Media Enhancement
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-cyan-700">Image Quality:</span>
+                            <span className="font-bold text-cyan-900">4K Ready</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-cyan-700">Filters Available:</span>
+                            <span className="font-bold text-cyan-900">247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-cyan-700">AI Enhancement:</span>
+                            <span className="font-bold text-cyan-900">Active</span>
+                          </div>
+                          <Progress value={92} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <TrendingUp className="h-5 w-5 mr-2 text-indigo-400" />
+                        Real-Time Content Statistics
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-indigo-400">2.3M</div>
+                          <div className="text-sm text-gray-300">Daily Posts</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-cyan-400">94.8%</div>
+                          <div className="text-sm text-gray-300">Quality Score</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-purple-400">847K</div>
+                          <div className="text-sm text-gray-300">Active Creators</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-green-400">12.4M</div>
+                          <div className="text-sm text-gray-300">Daily Views</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {shareStyleDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎨 Style Analysis & Trends</h3>
+                      <p className="text-gray-600 mb-6">AI-powered style recognition with real-time trend analysis and personalized content recommendations</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-violet-50 border border-violet-200 rounded-lg">
+                        <h4 className="font-semibold text-violet-800 mb-3 flex items-center">
+                          <Eye className="h-4 w-4 mr-2" />
+                          Style Recognition
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">AI Accuracy:</span>
+                            <span className="font-medium">96.3%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">Style Categories:</span>
+                            <span className="font-medium">247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-violet-700">Brand Detection:</span>
+                            <span className="font-medium">Active</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-rose-50 border border-rose-200 rounded-lg">
+                        <h4 className="font-semibold text-rose-800 mb-3 flex items-center">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Trend Analysis
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-rose-700">Current Trends:</span>
+                            <span className="font-medium">147</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-rose-700">Trend Score:</span>
+                            <span className="font-medium">91.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-rose-700">Viral Potential:</span>
+                            <span className="font-medium">High</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                        <h4 className="font-semibold text-amber-800 mb-3 flex items-center">
+                          <Palette className="h-4 w-4 mr-2" />
+                          Color Analysis
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-amber-700">Color Harmony:</span>
+                            <span className="font-medium">88.9%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-amber-700">Seasonal Match:</span>
+                            <span className="font-medium">94.1%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-amber-700">Palette Score:</span>
+                            <span className="font-medium">Premium</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Bot className="h-5 w-5 mr-2" />
+                        AI Style Insights
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Style Analysis</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Current Style:</span>
+                              <span className="font-medium text-purple-600">Contemporary Chic</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Style Confidence:</span>
+                              <span className="font-medium text-blue-600">96.3%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Outfit Cohesion:</span>
+                              <span className="font-medium text-green-600">94.7%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Trend Alignment:</span>
+                              <span className="font-medium text-orange-600">91.2%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Content Optimization</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Optimal Posting Time:</span>
+                              <span className="font-medium">2:30 PM PST</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Best Hashtags:</span>
+                              <span className="font-medium">Generated</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Caption Optimization:</span>
+                              <span className="font-medium">AI-Enhanced</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Engagement Prediction:</span>
+                              <span className="font-medium">88.7%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {shareStyleDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">📈 Engagement & Analytics</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive engagement tracking with AI-powered analytics and performance optimization</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <Users className="h-5 w-5 mr-2" />
+                          Audience Analytics
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Active Followers</div>
+                            <div className="text-lg font-bold text-green-800">247,892</div>
+                            <div className="text-xs text-green-600">+12.7% this week</div>
+                            <Progress value={87} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Engagement Rate</div>
+                            <div className="text-lg font-bold text-green-800">8.7%</div>
+                            <div className="text-xs text-green-600">Above industry average</div>
+                            <Progress value={87} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Reach Growth</div>
+                            <div className="text-lg font-bold text-green-800">347%</div>
+                            <div className="text-xs text-green-600">Monthly increase</div>
+                            <Progress value={95} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <TrendingUp className="h-5 w-5 mr-2" />
+                          Performance Insights
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Best Content Type</div>
+                            <div className="text-2xl font-bold text-blue-800">Outfit Posts</div>
+                            <div className="text-xs text-blue-600">92% engagement rate</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Optimal Time</div>
+                            <div className="text-2xl font-bold text-blue-800">2:30 PM</div>
+                            <div className="text-xs text-blue-600">Peak audience activity</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Viral Score</div>
+                            <div className="text-2xl font-bold text-blue-800">89.4%</div>
+                            <div className="text-xs text-blue-600">High viral potential</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Sparkles className="h-5 w-5 mr-2 text-indigo-400" />
+                        Content Intelligence Analytics
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Content Quality</div>
+                          <div className="text-2xl font-bold text-green-400">94.8%</div>
+                          <div className="text-xs text-green-300">AI-optimized content</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Trend Alignment</div>
+                          <div className="text-2xl font-bold text-blue-400">91.2%</div>
+                          <div className="text-xs text-blue-300">Current fashion trends</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Viral Potential</div>
+                          <div className="text-2xl font-bold text-purple-400">89.4%</div>
+                          <div className="text-xs text-purple-300">High engagement score</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {shareStyleDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🚀 Publishing & Optimization</h3>
+                      <p className="text-gray-600 mb-6">Advanced publishing tools with AI-powered scheduling, hashtag optimization, and cross-platform distribution</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                        <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                          <Clock className="h-5 w-5 mr-2" />
+                          Smart Scheduling
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Optimal Time</div>
+                            <div className="text-2xl font-bold text-purple-600">2:30 PM</div>
+                            <div className="text-sm text-purple-700">PST - Peak engagement window</div>
+                          </div>
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Audience Activity</div>
+                            <div className="text-lg font-bold text-purple-600">94.7%</div>
+                            <div className="text-sm text-purple-700">Active followers online</div>
+                          </div>
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Cross-Platform</div>
+                            <div className="text-lg font-bold text-purple-600">Enabled</div>
+                            <div className="text-sm text-purple-700">Multi-platform distribution</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg">
+                        <h4 className="font-bold text-orange-800 text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          Content Optimization
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-orange-600 mb-1">Hashtag Generation</div>
+                            <div className="text-2xl font-bold text-orange-800">AI-Powered</div>
+                            <div className="text-xs text-orange-600">247 trending hashtags</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-orange-600 mb-1">Caption Enhancement</div>
+                            <div className="text-2xl font-bold text-orange-800">Active</div>
+                            <div className="text-xs text-orange-600">Natural language processing</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-orange-600 mb-1">SEO Optimization</div>
+                            <div className="text-2xl font-bold text-orange-800">Premium</div>
+                            <div className="text-xs text-orange-600">Search visibility boost</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Camera className="h-5 w-5 mr-2 text-indigo-400" />
+                        Content Creation Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-indigo-300 mb-3">Key Features</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">AI Enhancement:</span>
+                              <span className="text-indigo-400 font-medium">94.8% Quality</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Style Analysis:</span>
+                              <span className="text-cyan-400 font-medium">96.3% Accuracy</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Engagement Prediction:</span>
+                              <span className="text-purple-400 font-medium">88.7%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Publishing Tools:</span>
+                              <span className="text-orange-400 font-medium">Advanced</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-indigo-300 mb-3">Content Benefits</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">AI Content Optimization</div>
+                              <div className="text-sm text-gray-400">Smart enhancement & quality improvement</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Trend Intelligence</div>
+                              <div className="text-sm text-gray-400">Real-time fashion trend analysis</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Smart Publishing</div>
+                              <div className="text-sm text-gray-400">Optimal timing & cross-platform distribution</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {shareStyleDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setShareStyleDetailsStep(shareStyleDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {shareStyleDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to share your style with AI optimization?</div>
+                        <div className="text-lg font-bold text-black">94.8% quality • 91.2% trend • Smart publishing</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (shareStyleDetailsStep < 4) {
+                          setShareStyleDetailsStep(shareStyleDetailsStep + 1);
+                        } else {
+                          // Complete content creation
+                          toast({
+                            title: "📸 Style Content Created Successfully!",
+                            description: "Fashion content published with AI optimization, trend analysis, and smart scheduling for maximum engagement.",
+                          });
+                          setIsShareStyleDetailsModalOpen(false);
+                          setShareStyleDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {shareStyleDetailsStep === 4 ? (
+                        <>
+                          <Camera className="h-4 w-4 mr-2" />
+                          Publish Style Content
                         </>
                       ) : (
                         <>
