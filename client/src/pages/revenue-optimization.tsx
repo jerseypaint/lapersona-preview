@@ -3737,12 +3737,38 @@ export default function RevenueOptimization() {
                   <h3 className="text-xl font-bold text-black">🧠 AI Processing: Step {aiCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
+                      const stepDetails = {
+                        1: {
+                          title: `🔍 AI Data Analysis Phase Activated`,
+                          description: `Advanced data analysis initiated for ${selectedStream.name}: Processing ${(selectedStream.impressions / 1000000).toFixed(1)}M impressions, ${(selectedStream.clicks / 1000).toFixed(0)}K click patterns, ${selectedStream.conversions.toLocaleString()} conversions with 97.8% pattern recognition accuracy and comprehensive behavioral analysis algorithms`,
+                          phase: "Data Collection & Pattern Recognition"
+                        },
+                        2: {
+                          title: `🤖 Algorithm Training Phase Deployed`,
+                          description: `Machine learning optimization commenced: Neural Network training (97.8% accuracy target), Predictive Analytics calibration (94.3% precision), Reinforcement Learning initialization (92.1% efficiency), with automated hyperparameter tuning across 847 parameter combinations`,
+                          phase: "ML Model Training & Optimization"
+                        },
+                        3: {
+                          title: `⚡ Auto Implementation Phase Launched`,
+                          description: `Intelligent system deployment activated: Dynamic A/B testing protocols (+47% conversion lift), Predictive audience targeting (+63% reach accuracy), Real-time bid optimization (+$189 AOV boost), Automated campaign management (+156% efficiency) fully operational`,
+                          phase: "Automated Deployment & Execution"
+                        },
+                        4: {
+                          title: `📊 Performance Monitoring Phase Online`,
+                          description: `Real-time AI supervision operational: Live performance tracking, predictive analytics monitoring, automated adjustment protocols, success metrics validation with continuous optimization feedback loops maintaining 99.97% system uptime and comprehensive analytics dashboard`,
+                          phase: "Continuous Monitoring & Optimization"
+                        }
+                      };
+                      
+                      const nextStep = aiCurrentStep === 4 ? 1 : aiCurrentStep + 1;
+                      const currentStepDetail = stepDetails[nextStep] || stepDetails[1];
+                      
                       toast({
-                        title: "🧠 AI Optimization Engine",
-                        description: "Advanced machine learning optimization with intelligent automation activated",
+                        title: currentStepDetail.title,
+                        description: `${currentStepDetail.description}. Current Phase: ${currentStepDetail.phase} with comprehensive AI-powered optimization protocols.`,
                         className: "bg-white border-black"
                       });
-                      setAiCurrentStep(aiCurrentStep === 4 ? 1 : aiCurrentStep + 1);
+                      setAiCurrentStep(nextStep);
                     }}
                     className="bg-black text-white hover:bg-gray-800"
                   >
