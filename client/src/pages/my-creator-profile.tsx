@@ -10720,31 +10720,31 @@ export default function MyCreatorProfile() {
 
           <div className="space-y-6 mt-6">
             {/* Token Overview */}
-            <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-6 rounded-xl border border-purple-200">
-              <h3 className="text-xl font-bold mb-4">Your Token Economy</h3>
+            <div className="bg-white p-6 rounded-xl border-2 border-black">
+              <h3 className="text-xl font-bold text-black mb-4">Your Token Economy</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-white p-4 rounded-lg border">
+                <div className="bg-white p-4 rounded-lg border-2 border-black">
                   <div className="flex items-center gap-3 mb-2">
-                    <Coins className="h-5 w-5 text-purple-600" />
-                    <span className="font-medium">EMMA Token</span>
+                    <Coins className="h-5 w-5 text-black" />
+                    <span className="font-medium text-black">EMMA Token</span>
                   </div>
-                  <p className="text-2xl font-bold text-purple-600">2.5M</p>
+                  <p className="text-2xl font-bold text-black">2.5M</p>
                   <p className="text-sm text-gray-600">Total Supply</p>
                 </div>
-                <div className="bg-white p-4 rounded-lg border">
+                <div className="bg-white p-4 rounded-lg border-2 border-black">
                   <div className="flex items-center gap-3 mb-2">
-                    <Wallet className="h-5 w-5 text-green-600" />
-                    <span className="font-medium">Market Value</span>
+                    <Wallet className="h-5 w-5 text-black" />
+                    <span className="font-medium text-black">Market Value</span>
                   </div>
-                  <p className="text-2xl font-bold text-green-600">$0.68</p>
+                  <p className="text-2xl font-bold text-black">$0.68</p>
                   <p className="text-sm text-gray-600">Per Token</p>
                 </div>
-                <div className="bg-white p-4 rounded-lg border">
+                <div className="bg-white p-4 rounded-lg border-2 border-black">
                   <div className="flex items-center gap-3 mb-2">
-                    <Users className="h-5 w-5 text-blue-600" />
-                    <span className="font-medium">Holders</span>
+                    <Users className="h-5 w-5 text-black" />
+                    <span className="font-medium text-black">Holders</span>
                   </div>
-                  <p className="text-2xl font-bold text-blue-600">1,847</p>
+                  <p className="text-2xl font-bold text-black">1,847</p>
                   <p className="text-sm text-gray-600">Community Members</p>
                 </div>
               </div>
@@ -10812,7 +10812,7 @@ export default function MyCreatorProfile() {
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                    <Button className="bg-black hover:bg-gray-800 text-white">
                       <Send className="h-4 w-4 mr-2" />
                       Send Tokens
                     </Button>
@@ -10835,37 +10835,37 @@ export default function MyCreatorProfile() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                  <div className="bg-blue-50 p-4 rounded-lg">
+                  <div className="bg-white p-4 rounded-lg border-2 border-black">
                     <div className="flex items-center gap-2 mb-2">
-                      <TrendingUp className="h-4 w-4 text-blue-600" />
-                      <span className="text-sm font-medium">24h Volume</span>
+                      <TrendingUp className="h-4 w-4 text-black" />
+                      <span className="text-sm font-medium text-black">24h Volume</span>
                     </div>
-                    <p className="text-xl font-bold text-blue-600">$15,240</p>
+                    <p className="text-xl font-bold text-black">$15,240</p>
                     <p className="text-xs text-green-600">+12.5%</p>
                   </div>
-                  <div className="bg-green-50 p-4 rounded-lg">
+                  <div className="bg-white p-4 rounded-lg border-2 border-black">
                     <div className="flex items-center gap-2 mb-2">
-                      <Activity className="h-4 w-4 text-green-600" />
-                      <span className="text-sm font-medium">Active Holders</span>
+                      <Activity className="h-4 w-4 text-black" />
+                      <span className="text-sm font-medium text-black">Active Holders</span>
                     </div>
-                    <p className="text-xl font-bold text-green-600">1,234</p>
+                    <p className="text-xl font-bold text-black">1,234</p>
                     <p className="text-xs text-green-600">+8.3%</p>
                   </div>
-                  <div className="bg-purple-50 p-4 rounded-lg">
+                  <div className="bg-white p-4 rounded-lg border-2 border-black">
                     <div className="flex items-center gap-2 mb-2">
-                      <Star className="h-4 w-4 text-purple-600" />
-                      <span className="text-sm font-medium">Staked Tokens</span>
+                      <Star className="h-4 w-4 text-black" />
+                      <span className="text-sm font-medium text-black">Staked Tokens</span>
                     </div>
-                    <p className="text-xl font-bold text-purple-600">892K</p>
-                    <p className="text-xs text-purple-600">35.7% of supply</p>
+                    <p className="text-xl font-bold text-black">892K</p>
+                    <p className="text-xs text-gray-600">35.7% of supply</p>
                   </div>
-                  <div className="bg-orange-50 p-4 rounded-lg">
+                  <div className="bg-white p-4 rounded-lg border-2 border-black">
                     <div className="flex items-center gap-2 mb-2">
-                      <Flame className="h-4 w-4 text-orange-600" />
-                      <span className="text-sm font-medium">Burned Tokens</span>
+                      <Flame className="h-4 w-4 text-black" />
+                      <span className="text-sm font-medium text-black">Burned Tokens</span>
                     </div>
-                    <p className="text-xl font-bold text-orange-600">125K</p>
-                    <p className="text-xs text-orange-600">5% of supply</p>
+                    <p className="text-xl font-bold text-black">125K</p>
+                    <p className="text-xs text-gray-600">5% of supply</p>
                   </div>
                 </div>
               </CardContent>
@@ -10886,8 +10886,8 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <Crown className="h-4 w-4 text-yellow-600" />
-                          <span className="text-sm">VIP Content Access</span>
+                          <Crown className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">VIP Content Access</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">100 tokens</span>
@@ -10896,8 +10896,8 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <Gift className="h-4 w-4 text-purple-600" />
-                          <span className="text-sm">Early Product Access</span>
+                          <Gift className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">Early Product Access</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">250 tokens</span>
@@ -10906,8 +10906,8 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <Video className="h-4 w-4 text-blue-600" />
-                          <span className="text-sm">1-on-1 Styling Session</span>
+                          <Video className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">1-on-1 Styling Session</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">1,000 tokens</span>
@@ -10922,8 +10922,8 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <Heart className="h-4 w-4 text-red-600" />
-                          <span className="text-sm">Daily Check-in</span>
+                          <Heart className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">Daily Check-in</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">+5 tokens</span>
@@ -10932,8 +10932,8 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <Share2 className="h-4 w-4 text-green-600" />
-                          <span className="text-sm">Share Content</span>
+                          <Share2 className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">Share Content</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">+15 tokens</span>
@@ -10942,8 +10942,8 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                         <div className="flex items-center gap-3">
-                          <MessageCircle className="h-4 w-4 text-blue-600" />
-                          <span className="text-sm">Community Engagement</span>
+                          <MessageCircle className="h-4 w-4 text-black" />
+                          <span className="text-sm text-black">Community Engagement</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs text-gray-600">+25 tokens</span>
@@ -10977,13 +10977,13 @@ export default function MyCreatorProfile() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         +
                       </div>
                       <div>
-                        <p className="text-sm font-medium">Token Purchase</p>
+                        <p className="text-sm font-medium text-black">Token Purchase</p>
                         <p className="text-xs text-gray-600">@fashionlover bought 500 EMMA tokens</p>
                       </div>
                     </div>
@@ -10993,34 +10993,34 @@ export default function MyCreatorProfile() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         S
                       </div>
                       <div>
-                        <p className="text-sm font-medium">Token Staking</p>
+                        <p className="text-sm font-medium text-black">Token Staking</p>
                         <p className="text-xs text-gray-600">@stylist_pro staked 1,000 tokens</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-blue-600">1,000 tokens</p>
+                      <p className="text-sm font-medium text-black">1,000 tokens</p>
                       <p className="text-xs text-gray-500">15 min ago</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                  <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         R
                       </div>
                       <div>
-                        <p className="text-sm font-medium">Reward Claimed</p>
+                        <p className="text-sm font-medium text-black">Reward Claimed</p>
                         <p className="text-xs text-gray-600">@trendsetter redeemed VIP content access</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm font-medium text-purple-600">100 tokens</p>
+                      <p className="text-sm font-medium text-black">100 tokens</p>
                       <p className="text-xs text-gray-500">1 hour ago</p>
                     </div>
                   </div>
