@@ -26,7 +26,7 @@ import {
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
   Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play,
-  Pause, Shield, Code, X, RotateCcw, Save, ArrowRight, AlertCircle
+  Pause, Code, X, RotateCcw, Save, ArrowRight, AlertCircle, Shield
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -10680,7 +10680,7 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-2 border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center text-black">
-                        <BarChart className="h-5 w-5 mr-2" />
+                        <BarChart3 className="h-5 w-5 mr-2" />
                         Step Performance Analytics
                       </CardTitle>
                     </CardHeader>
