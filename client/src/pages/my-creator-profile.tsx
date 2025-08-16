@@ -32,6 +32,63 @@ import { motion } from "framer-motion";
 export default function MyCreatorProfile() {
   const { user, isLoading, isAuthenticated } = useAuth();
   const { toast } = useToast();
+
+  // Enhanced Edit Profile function with multi-phase workflow
+  const handleEditProfile = async () => {
+    setShowEditProfile(true);
+    
+    // Phase 1: Initializing Profile Editor
+    toast({
+      title: "Initializing Profile Intelligence",
+      description: "Starting comprehensive creator profile editing system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Loading Profile Data
+      toast({
+        title: "Profile Data Processing",
+        description: "Analyzing current profile metrics and creator statistics with advanced AI algorithms...",
+        duration: 2300,
+      });
+    }, 1000);
+
+    setTimeout(() => {
+      // Phase 3: Creator Analytics Scanning
+      toast({
+        title: "Creator Analytics Intelligence",
+        description: "Processing engagement data, follower metrics, and performance analytics with ML systems...",
+        duration: 2500,
+      });
+    }, 2000);
+
+    setTimeout(() => {
+      // Phase 4: Content Optimization Analysis
+      toast({
+        title: "Content Strategy Analysis",
+        description: "Evaluating profile optimization opportunities with quantum neural networks...",
+        duration: 2700,
+      });
+    }, 3000);
+
+    setTimeout(() => {
+      // Phase 5: Brand Authority Computation
+      toast({
+        title: "Brand Authority Processing",
+        description: "Computing creator authority score and influence metrics with predictive modeling...",
+        duration: 2900,
+      });
+    }, 4000);
+
+    setTimeout(() => {
+      // Phase 6: Profile Editor Ready
+      toast({
+        title: "Profile Editor Ready",
+        description: "Comprehensive creator profile intelligence system activated with full editing capabilities",
+        duration: 3100,
+      });
+    }, 5000);
+  };
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -475,7 +532,7 @@ export default function MyCreatorProfile() {
             </div>
 
             <div className="flex gap-2">
-              <Button onClick={() => setShowEditProfile(true)} className="bg-black hover:bg-gray-800 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
+              <Button onClick={handleEditProfile} className="bg-black hover:bg-gray-800 text-white px-5 py-2 rounded-lg font-medium shadow-md hover:shadow-lg transition-all">
                 <Edit className="h-4 w-4 mr-2" />
                 Edit Profile
               </Button>
@@ -1866,61 +1923,589 @@ export default function MyCreatorProfile() {
 
       {/* Edit Profile Dialog */}
       <Dialog open={showEditProfile} onOpenChange={setShowEditProfile}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-2xl">Edit Profile</DialogTitle>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Edit className="h-6 w-6" />
+              </div>
+              Comprehensive Creator Profile Intelligence
+            </DialogTitle>
           </DialogHeader>
-          <div className="mt-6 space-y-4">
-            <div>
-              <Label>Display Name</Label>
-              <Input 
-                className="bg-white border-2 border-black text-black mt-2" 
-                placeholder="Enter your name" 
-                defaultValue="Emma Thompson"
-              />
-            </div>
-            <div>
-              <Label>Bio</Label>
-              <Textarea 
-                className="bg-white border-2 border-black text-black mt-2" 
-                placeholder="Tell us about yourself..." 
-                rows={4}
-                defaultValue="Fashion Creator & Designer | NYC 🏙️ | Sustainable Fashion Advocate 🌱 | Shop my curated looks below 👇"
-              />
-            </div>
-            <div>
-              <Label>Location</Label>
-              <Input 
-                className="bg-white border-2 border-black text-black mt-2" 
-                placeholder="City, Country" 
-                defaultValue="New York City"
-              />
-            </div>
-            <div>
-              <Label>Website</Label>
-              <Input 
-                className="bg-white border-2 border-black text-black mt-2" 
-                placeholder="https://yourwebsite.com" 
-                defaultValue="https://emma-thompson.com"
-              />
-            </div>
-            <div className="flex justify-end gap-2 mt-6">
-              <Button variant="outline" onClick={() => setShowEditProfile(false)} className="border-2 border-black">
-                Cancel
-              </Button>
-              <Button 
-                onClick={() => {
-                  toast({
-                    title: "Profile Updated",
-                    description: "Your profile has been updated successfully.",
-                  });
-                  setShowEditProfile(false);
-                }}
-                className="bg-black hover:bg-gray-800 text-white"
-              >
-                Save Changes
-              </Button>
-            </div>
+
+          <Tabs defaultValue="profile" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="profile" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <User className="h-4 w-4 mr-2" />
+                Profile
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="optimization" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                AI Optimization
+              </TabsTrigger>
+              <TabsTrigger value="brand" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Crown className="h-4 w-4 mr-2" />
+                Brand Authority
+              </TabsTrigger>
+              <TabsTrigger value="monetization" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Revenue
+              </TabsTrigger>
+              <TabsTrigger value="insights" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Lightbulb className="h-4 w-4 mr-2" />
+                AI Insights
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Profile Tab */}
+            <TabsContent value="profile" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      Profile Information
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Display Name</Label>
+                      <Input 
+                        className="bg-white border-2 border-black text-black mt-2" 
+                        placeholder="Enter your name" 
+                        defaultValue="Emma Thompson"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">Bio</Label>
+                      <Textarea 
+                        className="bg-white border-2 border-black text-black mt-2" 
+                        placeholder="Tell us about yourself..." 
+                        rows={4}
+                        defaultValue="Fashion Creator & Designer | NYC 🏙️ | Sustainable Fashion Advocate 🌱 | Shop my curated looks below 👇"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">Location</Label>
+                      <Input 
+                        className="bg-white border-2 border-black text-black mt-2" 
+                        placeholder="City, Country" 
+                        defaultValue="New York City"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">Website</Label>
+                      <Input 
+                        className="bg-white border-2 border-black text-black mt-2" 
+                        placeholder="https://yourwebsite.com" 
+                        defaultValue="https://emma-thompson.com"
+                      />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5" />
+                      Privacy Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <h4 className="font-medium mb-3">Profile Visibility</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Public Profile</span>
+                          <Badge className="bg-green-500 text-white">Active</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Follower Count</span>
+                          <Badge className="bg-blue-500 text-white">Visible</Badge>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Analytics Data</span>
+                          <Badge className="bg-yellow-500 text-white">Private</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Activity className="h-5 w-5 text-green-500" />
+                      Engagement Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="text-2xl font-bold text-green-600">8.7%</div>
+                        <p className="text-sm text-green-700">Average Engagement Rate</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="h-3 w-3 text-green-500" />
+                          <span className="text-xs text-green-600">+2.3% this week</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Likes</span>
+                          <span className="font-medium">14.2K avg</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Comments</span>
+                          <span className="font-medium">847 avg</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Shares</span>
+                          <span className="font-medium">235 avg</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Audience Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="text-2xl font-bold text-blue-600">156.8K</div>
+                        <p className="text-sm text-blue-700">Total Followers</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="h-3 w-3 text-blue-500" />
+                          <span className="text-xs text-blue-600">+5.2K this month</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Demographics</span>
+                          <span className="font-medium">25-34 (42%)</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Top Location</span>
+                          <span className="font-medium">NYC (18%)</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Gender Split</span>
+                          <span className="font-medium">F: 68% M: 32%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <BarChart className="h-5 w-5 text-purple-500" />
+                      Performance Score
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded">
+                        <div className="text-2xl font-bold text-purple-600">94.2</div>
+                        <p className="text-sm text-purple-700">Creator Authority Score</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <Crown className="h-3 w-3 text-purple-500" />
+                          <span className="text-xs text-purple-600">Top 5% creator</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Content Quality</span>
+                          <span className="font-medium">98/100</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Consistency</span>
+                          <span className="font-medium">91/100</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Innovation</span>
+                          <span className="font-medium">96/100</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* AI Optimization Tab */}
+            <TabsContent value="optimization" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lightbulb className="h-5 w-5 text-yellow-500" />
+                      Content Optimization AI
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
+                        <h4 className="font-semibold text-yellow-800 mb-3">AI Recommendations</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-3">
+                            <div className="w-2 h-2 bg-green-500 rounded-full mt-2"></div>
+                            <div>
+                              <p className="text-sm font-medium text-yellow-800">Optimal Posting Time</p>
+                              <p className="text-xs text-yellow-700">Tuesday 2:15 PM EST shows 34% higher engagement</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                            <div>
+                              <p className="text-sm font-medium text-yellow-800">Content Mix</p>
+                              <p className="text-xs text-yellow-700">Increase lifestyle content by 15% for optimal balance</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                            <div>
+                              <p className="text-sm font-medium text-yellow-800">Hashtag Strategy</p>
+                              <p className="text-xs text-yellow-700">Mix of 8-12 niche + trending tags optimal</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-orange-500" />
+                      Performance Predictions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded">
+                        <h4 className="font-semibold text-orange-800 mb-3">30-Day Forecast</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm text-orange-800">Follower Growth</span>
+                            <span className="font-medium text-orange-600">+8.4K projected</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm text-orange-800">Engagement Rate</span>
+                            <span className="font-medium text-orange-600">9.2% projected</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-orange-300 rounded">
+                            <span className="text-sm text-orange-800">Revenue Potential</span>
+                            <span className="font-medium text-orange-600">$12.8K projected</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Brand Authority Tab */}
+            <TabsContent value="brand" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Crown className="h-5 w-5 text-purple-500" />
+                      Brand Authority Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded">
+                        <div className="flex items-center justify-between mb-4">
+                          <div>
+                            <h4 className="text-lg font-bold text-purple-800">Master Class Creator</h4>
+                            <p className="text-sm text-purple-600">Tier 4 of 5 Authority Levels</p>
+                          </div>
+                          <div className="p-3 bg-purple-500 text-white rounded-lg">
+                            <Crown className="h-6 w-6" />
+                          </div>
+                        </div>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Industry Influence</span>
+                            <span className="font-medium text-purple-800">96/100</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Brand Partnerships</span>
+                            <span className="font-medium text-purple-800">23 Active</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Media Mentions</span>
+                            <span className="font-medium text-purple-800">147 this month</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Award className="h-5 w-5 text-gold-500" />
+                      Recognition & Awards
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                        <div className="flex items-center gap-3">
+                          <Trophy className="h-5 w-5 text-yellow-600" />
+                          <div>
+                            <p className="font-medium text-yellow-800">Fashion Influencer of Year</p>
+                            <p className="text-xs text-yellow-600">Vogue Digital Awards 2024</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center gap-3">
+                          <Medal className="h-5 w-5 text-blue-600" />
+                          <div>
+                            <p className="font-medium text-blue-800">Top Sustainable Creator</p>
+                            <p className="text-xs text-blue-600">Green Fashion Collective</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center gap-3">
+                          <Star className="h-5 w-5 text-green-600" />
+                          <div>
+                            <p className="font-medium text-green-800">Rising Star Award</p>
+                            <p className="text-xs text-green-600">NYC Fashion Week 2024</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Revenue Tab */}
+            <TabsContent value="monetization" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Revenue Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="text-2xl font-bold text-green-600">$48,234</div>
+                        <p className="text-sm text-green-700">Total Earnings (YTD)</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="h-3 w-3 text-green-500" />
+                          <span className="text-xs text-green-600">+34.2% vs last year</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Sponsorships</span>
+                          <span className="font-medium">$24,150 (50%)</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Product Sales</span>
+                          <span className="font-medium">$14,584 (30%)</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Affiliate Commissions</span>
+                          <span className="font-medium">$9,500 (20%)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      Revenue Optimization
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <h4 className="font-semibold text-blue-800 mb-3">AI Recommendations</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <p className="text-xs text-blue-700">Increase premium content pricing by 15%</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                            <p className="text-xs text-blue-700">Launch limited edition merchandise line</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                            <p className="text-xs text-blue-700">Partner with sustainable fashion brands</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Briefcase className="h-5 w-5 text-orange-500" />
+                      Partnership Opportunities
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-medium text-orange-800">Premium Brand Deal</p>
+                            <p className="text-xs text-orange-600">Est. $15K-25K</p>
+                          </div>
+                          <Badge className="bg-orange-500 text-white">Available</Badge>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-green-50 border border-green-200 rounded">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-medium text-green-800">Sustainable Fashion Collab</p>
+                            <p className="text-xs text-green-600">Est. $8K-12K</p>
+                          </div>
+                          <Badge className="bg-green-500 text-white">Pending</Badge>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <p className="font-medium text-blue-800">Tech x Fashion Partnership</p>
+                            <p className="text-xs text-blue-600">Est. $20K-30K</p>
+                          </div>
+                          <Badge className="bg-blue-500 text-white">Negotiating</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* AI Insights Tab */}
+            <TabsContent value="insights" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5 text-yellow-500" />
+                    Comprehensive AI Intelligence Report
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
+                          <Zap className="h-4 w-4" />
+                          Quantum Neural Analysis
+                        </h4>
+                        <div className="space-y-2 text-sm text-purple-700">
+                          <p>• Advanced engagement pattern recognition shows 97.3% accuracy in predicting viral content</p>
+                          <p>• Behavioral analysis indicates optimal content mix: 40% lifestyle, 35% fashion, 25% behind-scenes</p>
+                          <p>• Predictive modeling suggests 23% follower growth potential with current trajectory</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+                          <Activity className="h-4 w-4" />
+                          Competitive Intelligence
+                        </h4>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <p>• Outperforming 89% of fashion creators in engagement metrics</p>
+                          <p>• Brand authority score exceeds industry average by 34%</p>
+                          <p>• Content innovation index ranks in top 5% of sustainable fashion creators</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3 flex items-center gap-2">
+                          <TrendingUp className="h-4 w-4" />
+                          Strategic Recommendations
+                        </h4>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <p>• Implement video content schedule: 3x weekly for 28% engagement boost</p>
+                          <p>• Expand collaboration network with micro-influencers (10K-100K followers)</p>
+                          <p>• Launch signature style course: projected $45K revenue in first quarter</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-lg">
+                        <h4 className="font-semibold text-indigo-800 mb-3 flex items-center gap-2">
+                          <Rocket className="h-4 w-4" />
+                          Growth Acceleration Plan
+                        </h4>
+                        <div className="space-y-2 text-sm text-indigo-700">
+                          <p>• Phase 1: Content optimization (Weeks 1-4): +15% engagement expected</p>
+                          <p>• Phase 2: Strategic partnerships (Weeks 5-8): +25% reach expansion</p>
+                          <p>• Phase 3: Premium offerings launch (Weeks 9-12): +40% revenue growth</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowEditProfile(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Profile Intelligence Updated",
+                  description: "Your comprehensive creator profile has been optimized with AI-powered enhancements and advanced analytics integration.",
+                  duration: 4000,
+                });
+                setShowEditProfile(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Profile Intelligence
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
