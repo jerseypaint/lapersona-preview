@@ -133,11 +133,13 @@ export default function CelebrityRafflesEnhanced() {
   const [showFollowDetails, setShowFollowDetails] = useState(false);
   const [showCommentDetails, setShowCommentDetails] = useState(false);
   const [showGoldMembershipDetails, setShowGoldMembershipDetails] = useState(false);
+  const [showPlatinumMembershipDetails, setShowPlatinumMembershipDetails] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
   const [followCurrentStep, setFollowCurrentStep] = useState(1);
   const [commentCurrentStep, setCommentCurrentStep] = useState(1);
   const [goldCurrentStep, setGoldCurrentStep] = useState(1);
+  const [platinumCurrentStep, setPlatinumCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2030,8 +2032,11 @@ export default function CelebrityRafflesEnhanced() {
                         <li>• Personal stylist consultations</li>
                         <li>• Guaranteed monthly entries</li>
                       </ul>
-                      <Button className="w-full bg-purple-600 text-white">
-                        Upgrade to Platinum
+                      <Button 
+                        className="w-full bg-purple-600 text-white"
+                        onClick={() => setShowPlatinumMembershipDetails(true)}
+                      >
+                        Details
                       </Button>
                     </div>
                   </CardContent>
@@ -4009,6 +4014,401 @@ export default function CelebrityRafflesEnhanced() {
                           <div>• 47% higher win rate than standard</div>
                           <div>• 156 exclusive celebrity pieces won</div>
                           <div>• Average member satisfaction: 9.4/10</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Platinum Membership Details Modal */}
+      {showPlatinumMembershipDetails && (
+        <Dialog open={showPlatinumMembershipDetails} onOpenChange={setShowPlatinumMembershipDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Diamond className="h-6 w-6 text-purple-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Platinum Membership Intelligence Hub</span>
+                <Badge className="bg-purple-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  VIP
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                💎 Elite premium membership with exclusive celebrity access, VIP events, and personal styling services
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-6 border border-purple-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-purple-800">🎯 Platinum Upgrade: Step {platinumCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "💎 Platinum Upgrade Process",
+                        description: "Elite membership upgrade with VIP access and exclusive benefits",
+                        className: "bg-purple-50 border-purple-200"
+                      });
+                      setPlatinumCurrentStep(platinumCurrentStep === 4 ? 1 : platinumCurrentStep + 1);
+                    }}
+                    className="bg-purple-600 text-white hover:bg-purple-700"
+                  >
+                    {platinumCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🏆 VIP Assessment", desc: "Elite benefits evaluation", color: platinumCurrentStep >= 1 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "💳 Premium Setup", desc: "VIP payment processing", color: platinumCurrentStep >= 2 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🌟 VIP Activation", desc: "Exclusive access unlock", color: platinumCurrentStep >= 3 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "👑 Elite Status", desc: "Full Platinum privileges", color: platinumCurrentStep >= 4 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-purple-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - VIP Benefits & Celebrity Access */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Platinum Benefits Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Diamond className="h-5 w-5 text-purple-600" />
+                        Platinum VIP Benefits Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🌟 Elite membership featuring exclusive celebrity access and personal styling worth $420/month
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">$49.99</div>
+                            <div className="text-xs text-gray-600">Monthly Cost</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">$420</div>
+                            <div className="text-xs text-gray-600">Value Received</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">840%</div>
+                            <div className="text-xs text-gray-600">ROI</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">5x</div>
+                            <div className="text-xs text-gray-600">Entry Multiplier</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">💎 Exclusive VIP Benefits</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">5x Daily Entry Bonus</span>
+                                  <div className="text-xs text-gray-600">Quintuple all daily login rewards automatically</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">$95/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center">
+                                  <Star className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">VIP Celebrity Events</span>
+                                  <div className="text-xs text-gray-600">Exclusive red carpet premieres & fashion weeks</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-pink-100 text-pink-700 font-bold">$180/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center">
+                                  <Users className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Personal Stylist Consultations</span>
+                                  <div className="text-xs text-gray-600">Monthly 1-on-1 sessions with celebrity stylists</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-emerald-100 text-emerald-700 font-bold">$125/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Shield className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Guaranteed Monthly Entries</span>
+                                  <div className="text-xs text-gray-600">500 entries guaranteed every month</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">$20/month value</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-purple-50 to-violet-50 p-4 rounded-lg border border-purple-300">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Crown className="h-4 w-4 text-purple-600" />
+                            <span className="text-purple-800 font-medium">Platinum Member Exclusive Stats</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Platinum members win 480% more raffles than free users</div>
+                            <div>• Average monthly entry count: 6,250 entries vs. 856 free</div>
+                            <div>• VIP event attendance: 89% acceptance rate</div>
+                            <div>• Celebrity stylist session satisfaction: 98.7%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Celebrity Access & VIP Events */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Users className="h-5 w-5 text-pink-600" />
+                        Celebrity Access & VIP Events
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🌟 Exclusive access to celebrity events, personal styling, and VIP experiences
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎭 VIP Event Access</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Fashion Week Access</span>
+                                <Badge className="bg-pink-100 text-pink-700">All Shows</Badge>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Red Carpet Premieres</span>
+                                <Badge className="bg-purple-100 text-purple-700">VIP Pass</Badge>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Celebrity Meet & Greets</span>
+                                <Badge className="bg-blue-100 text-blue-700">Priority</Badge>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Exclusive Afterparties</span>
+                                <Badge className="bg-green-100 text-green-700">Invited</Badge>
+                              </div>
+                              <Progress value={95} className="h-2" />
+                              <div className="text-xs text-gray-500">VIP Access Level: 95/100</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">👗 Personal Styling Services</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Monthly Consultation</span>
+                                <span className="font-bold text-purple-600">60 min</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-pink-800">Outfit Recommendations</span>
+                                <span className="font-bold text-pink-600">Unlimited</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Celebrity Stylist Access</span>
+                                <span className="font-bold text-blue-600">24/7</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-gold-50 to-amber-50 p-4 rounded-lg border border-amber-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Sparkles className="h-4 w-4 text-amber-600" />
+                            <span className="text-amber-800 font-medium">This Month's VIP Highlights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-2">
+                            <div className="italic">"Met Zendaya at the exclusive Platinum Member dinner - absolutely incredible experience!" - Ashley M.</div>
+                            <div className="italic">"My personal stylist helped me recreate Bella's entire Met Gala look. Worth every penny!" - David R.</div>
+                            <div className="italic">"VIP access to Fashion Week was a dream come true. Front row seats everywhere!" - Maria L.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Upgrade Actions & VIP Features */}
+                <div className="space-y-6">
+                  {/* Upgrade Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Diamond className="h-5 w-5 text-purple-600" />
+                        Upgrade to Platinum
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                        <div className="text-2xl font-bold text-purple-600 mb-1">$49.99</div>
+                        <div className="text-sm text-gray-600 mb-3">per month</div>
+                        <Button 
+                          className="w-full bg-purple-600 text-white hover:bg-purple-700 font-bold"
+                          onClick={() => {
+                            toast({
+                              title: "💎 Platinum Membership Activated!",
+                              description: "Welcome to VIP! Enjoy exclusive celebrity access and 5x entries",
+                              className: "bg-purple-50 border-purple-200"
+                            });
+                          }}
+                        >
+                          <Diamond className="h-4 w-4 mr-2" />
+                          Upgrade to VIP
+                        </Button>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <CreditCard className="h-4 w-4 mr-2" />
+                        Payment Methods
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        View VIP Events
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Users className="h-4 w-4 mr-2" />
+                        Meet Your Stylist
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">💎 VIP Guarantees</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Celebrity event access</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Personal stylist sessions</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">500 guaranteed entries</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Limited VIP Offer */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Star className="h-5 w-5 text-purple-600" />
+                        Exclusive VIP Offer
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                        <div className="text-sm font-bold text-purple-600 mb-2">🌟 PLATINUM LAUNCH SPECIAL</div>
+                        <div className="text-xl font-bold text-black mb-1">$24.99</div>
+                        <div className="text-xs text-gray-600 line-through">Regular: $49.99</div>
+                        <div className="text-xs text-green-600 font-bold mt-1">Save 50% + Free Stylist Session!</div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⏰ VIP Offer Expires In:</h4>
+                        <div className="grid grid-cols-4 gap-2 text-center">
+                          <div className="p-2 bg-purple-600 text-white rounded text-xs">
+                            <div className="font-bold">01</div>
+                            <div>Days</div>
+                          </div>
+                          <div className="p-2 bg-purple-600 text-white rounded text-xs">
+                            <div className="font-bold">08</div>
+                            <div>Hours</div>
+                          </div>
+                          <div className="p-2 bg-purple-600 text-white rounded text-xs">
+                            <div className="font-bold">43</div>
+                            <div>Mins</div>
+                          </div>
+                          <div className="p-2 bg-purple-600 text-white rounded text-xs">
+                            <div className="font-bold">17</div>
+                            <div>Secs</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                        <Star className="h-4 w-4 mr-2" />
+                        Claim VIP Special
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* VIP Community Stats */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Crown className="h-5 w-5 text-purple-600" />
+                        VIP Community
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">1,247</div>
+                          <div className="text-xs text-gray-600">VIP Members</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">97.8%</div>
+                          <div className="text-xs text-gray-600">Satisfaction</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-pink-600">$5.2M</div>
+                          <div className="text-xs text-gray-600">Items Won</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">342</div>
+                          <div className="text-xs text-gray-600">VIP Events</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🌟 VIP Member Highlights</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• 89 celebrity stylist sessions this month</div>
+                          <div>• 23 Fashion Week front-row seats filled</div>
+                          <div>• 156 exclusive VIP event attendees</div>
+                          <div>• Average member win value: $4,180</div>
                         </div>
                       </div>
                     </CardContent>
