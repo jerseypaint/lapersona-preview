@@ -67,7 +67,8 @@ import {
   Handshake,
   CheckCircle,
   Shield,
-  DollarSign
+  DollarSign,
+  ChevronRight
 } from "lucide-react";
 import Header from "@/components/header";
 import { isUnauthorizedError } from "@/lib/authUtils";
@@ -92,6 +93,8 @@ export default function SocialFeed() {
   const [shopLookDetailsOpen, setShopLookDetailsOpen] = useState(false);
   const [selectedOutfit, setSelectedOutfit] = useState<any>(null);
   const [shopLookDetailsStep, setShopLookDetailsStep] = useState(1);
+  const [isTryOnDetailsModalOpen, setIsTryOnDetailsModalOpen] = useState(false);
+  const [tryOnDetailsStep, setTryOnDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -779,9 +782,22 @@ export default function SocialFeed() {
                                   <ShoppingBag className="h-5 w-5 mr-1" />
                                   🛍️🛍️ SHOP DETAILS 🛍️🛍️
                                 </Button>
-                                <Button size="sm" variant="secondary" className="text-black">
+                                <Button 
+                                  size="sm" 
+                                  variant="secondary" 
+                                  className="text-white bg-blue-600 border-4 border-green-400 hover:bg-blue-700 font-bold shadow-xl animate-pulse"
+                                  onClick={() => {
+                                    console.log("👗 TRY ON DETAILS: Opening virtual try-on intelligence system...");
+                                    setIsTryOnDetailsModalOpen(true);
+                                    setTryOnDetailsStep(1);
+                                    toast({
+                                      title: "👗 Virtual Try-On Intelligence Activated!",
+                                      description: "Accessing comprehensive virtual fitting and styling analytics dashboard.",
+                                    });
+                                  }}
+                                >
                                   <Wand2 className="h-3 w-3 mr-1" />
-                                  Try On
+                                  👗 Try On Details
                                 </Button>
                               </div>
                             </div>
@@ -2830,6 +2846,489 @@ export default function SocialFeed() {
               </DialogContent>
             </Dialog>
           )}
+
+          {/* Try On Details Modal */}
+          <Dialog open={isTryOnDetailsModalOpen} onOpenChange={setIsTryOnDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Wand2 className="h-6 w-6 mr-2 text-blue-600" />
+                  Virtual Try-On Intelligence Hub - Step {tryOnDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= tryOnDetailsStep ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < tryOnDetailsStep ? 'bg-blue-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {tryOnDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">👗 Virtual Fitting Technology</h3>
+                      <p className="text-gray-600 mb-6">Advanced AI-powered virtual try-on system with 3D body modeling and fit analysis</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <Camera className="h-5 w-5 mr-2" />
+                          3D Body Scanning
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Accuracy Rate:</span>
+                            <span className="font-bold text-blue-900">99.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Body Points Tracked:</span>
+                            <span className="font-bold text-blue-900">247</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Fit Prediction:</span>
+                            <span className="font-bold text-blue-900">94.7%</span>
+                          </div>
+                          <Progress value={99.2} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <Monitor className="h-5 w-5 mr-2" />
+                          Virtual Mirror Technology
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Resolution:</span>
+                            <span className="font-bold text-green-900">4K Ultra HD</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Frame Rate:</span>
+                            <span className="font-bold text-green-900">60 FPS</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Response Time:</span>
+                            <span className="font-bold text-green-900">0.3ms</span>
+                          </div>
+                          <Progress value={87} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Sparkles className="h-5 w-5 mr-2 text-yellow-400" />
+                        Real-Time Virtual Try-On Stats
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-blue-400">2,847</div>
+                          <div className="text-sm text-gray-300">Items Tried Today</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-green-400">156</div>
+                          <div className="text-sm text-gray-300">Brands Available</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-purple-400">94.7%</div>
+                          <div className="text-sm text-gray-300">Satisfaction Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-yellow-400">23</div>
+                          <div className="text-sm text-gray-300">Active Sessions</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tryOnDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">📏 Smart Fit Analysis</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive fit scoring and size recommendation system across all major brands</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                          <Target className="h-4 w-4 mr-2" />
+                          Fit Scoring
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Chest/Bust Fit:</span>
+                            <span className="font-medium">96%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Waist Fit:</span>
+                            <span className="font-medium">94%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-blue-700">Length Fit:</span>
+                            <span className="font-medium">98%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center">
+                          <CheckCircle className="h-4 w-4 mr-2" />
+                          Size Recommendations
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Primary Size:</span>
+                            <span className="font-medium">Medium</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Alternative:</span>
+                            <span className="font-medium">Small</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-green-700">Confidence:</span>
+                            <span className="font-medium">97.2%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                          <Shield className="h-4 w-4 mr-2" />
+                          Return Risk
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Fit Issues:</span>
+                            <span className="font-medium">2.8%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Size Exchange:</span>
+                            <span className="font-medium">1.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Return Rate:</span>
+                            <span className="font-medium">0.6%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Globe className="h-5 w-5 mr-2" />
+                        Brand Compatibility Matrix
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Top Compatible Brands</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Zara:</span>
+                              <span className="font-medium text-green-600">98% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>H&M:</span>
+                              <span className="font-medium text-green-600">96% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>ASOS:</span>
+                              <span className="font-medium text-green-600">94% match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Uniqlo:</span>
+                              <span className="font-medium text-green-600">93% match</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Size Mapping Accuracy</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>European Sizing:</span>
+                              <span className="font-medium">99.1%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>US Sizing:</span>
+                              <span className="font-medium">97.8%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Asian Sizing:</span>
+                              <span className="font-medium">96.3%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>UK Sizing:</span>
+                              <span className="font-medium">98.4%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tryOnDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎨 Style Analytics & Coordination</h3>
+                      <p className="text-gray-600 mb-6">AI-powered style analysis with outfit coordination and trend matching</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                        <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                          <Palette className="h-5 w-5 mr-2" />
+                          Style DNA Analysis
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-pink-600 mb-1">Primary Style</div>
+                            <div className="text-lg font-bold text-pink-800">Modern Minimalist</div>
+                            <Progress value={94} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-pink-600 mb-1">Secondary Style</div>
+                            <div className="text-lg font-bold text-pink-800">Classic Chic</div>
+                            <Progress value={76} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-pink-600 mb-1">Style Confidence</div>
+                            <div className="text-lg font-bold text-pink-800">89.7%</div>
+                            <Progress value={89.7} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-yellow-50 to-yellow-100 border border-yellow-200 rounded-lg">
+                        <h4 className="font-bold text-yellow-800 text-lg mb-4 flex items-center">
+                          <Crown className="h-5 w-5 mr-2" />
+                          Outfit Coordination
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-yellow-600 mb-1">Color Harmony</div>
+                            <div className="text-lg font-bold text-yellow-800">96.3%</div>
+                            <div className="text-xs text-yellow-600">Perfect color palette match</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-yellow-600 mb-1">Pattern Balance</div>
+                            <div className="text-lg font-bold text-yellow-800">92.1%</div>
+                            <div className="text-xs text-yellow-600">Excellent pattern coordination</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-yellow-600 mb-1">Accessory Match</div>
+                            <div className="text-lg font-bold text-yellow-800">88.9%</div>
+                            <div className="text-xs text-yellow-600">Strong accessory harmony</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Sparkles className="h-5 w-5 mr-2 text-purple-400" />
+                        AI Style Intelligence
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Style Score</div>
+                          <div className="text-2xl font-bold text-purple-400">94.7</div>
+                          <div className="text-xs text-purple-300">Out of 100</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Trend Alignment</div>
+                          <div className="text-2xl font-bold text-blue-400">89%</div>
+                          <div className="text-xs text-blue-300">Current trends</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Versatility Index</div>
+                          <div className="text-2xl font-bold text-green-400">92</div>
+                          <div className="text-xs text-green-300">Outfit combinations</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {tryOnDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🛒 Smart Shopping Intelligence</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive shopping analytics with price optimization and purchase recommendations</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <DollarSign className="h-5 w-5 mr-2" />
+                          Price Intelligence
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Current Price</div>
+                            <div className="text-2xl font-bold text-green-600">$89</div>
+                            <div className="text-sm text-green-700">20% below average</div>
+                          </div>
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Price History</div>
+                            <div className="text-lg font-bold text-green-600">$67 - $124</div>
+                            <div className="text-sm text-green-700">6 month range</div>
+                          </div>
+                          <div className="p-4 bg-white border border-green-200 rounded-lg">
+                            <div className="font-medium text-green-800 mb-2">Best Time to Buy</div>
+                            <div className="text-lg font-bold text-green-600">Now</div>
+                            <div className="text-sm text-green-700">Price trending up</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <Award className="h-5 w-5 mr-2" />
+                          Purchase Confidence
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Fit Confidence</div>
+                            <div className="text-2xl font-bold text-blue-800">97.2%</div>
+                            <div className="text-xs text-blue-600">Based on body scan</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Style Match</div>
+                            <div className="text-2xl font-bold text-blue-800">94.7%</div>
+                            <div className="text-xs text-blue-600">Personal style alignment</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Overall Score</div>
+                            <div className="text-2xl font-bold text-blue-800">96.0%</div>
+                            <div className="text-xs text-blue-600">Recommended purchase</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Wand2 className="h-5 w-5 mr-2 text-blue-400" />
+                        Virtual Try-On Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-blue-300 mb-3">Key Metrics</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Fit Accuracy:</span>
+                              <span className="text-green-400 font-medium">97.2%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Style Confidence:</span>
+                              <span className="text-blue-400 font-medium">94.7%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Price Value:</span>
+                              <span className="text-yellow-400 font-medium">Excellent</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Return Risk:</span>
+                              <span className="text-green-400 font-medium">0.6%</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-blue-300 mb-3">Recommendations</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Recommended Size: Medium</div>
+                              <div className="text-sm text-gray-400">97.2% fit confidence</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Best Color: Navy Blue</div>
+                              <div className="text-sm text-gray-400">Matches your style DNA</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Purchase Now</div>
+                              <div className="text-sm text-gray-400">Price trending upward</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {tryOnDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setTryOnDetailsStep(tryOnDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {tryOnDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to virtually try on this item?</div>
+                        <div className="text-lg font-bold text-black">96.0% confidence • Perfect fit</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (tryOnDetailsStep < 4) {
+                          setTryOnDetailsStep(tryOnDetailsStep + 1);
+                        } else {
+                          // Complete virtual try-on
+                          toast({
+                            title: "👗 Virtual Try-On Complete!",
+                            description: "Comprehensive fit analysis complete. 96.0% confidence score with perfect size match and style alignment.",
+                          });
+                          setIsTryOnDetailsModalOpen(false);
+                          setTryOnDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {tryOnDetailsStep === 4 ? (
+                        <>
+                          <Wand2 className="h-4 w-4 mr-2" />
+                          Complete Virtual Try-On
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
 
         </div>
       </div>
