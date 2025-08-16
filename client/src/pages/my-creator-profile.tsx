@@ -1301,10 +1301,10 @@ export default function MyCreatorProfile() {
           </TabsContent>
 
           <TabsContent value="live-gifts" className="mt-8">
-            <div className="bg-gradient-to-br from-red-50 via-purple-50 to-pink-50 rounded-2xl p-8 border-2 border-gray-100 shadow-xl">
+            <div className="bg-white rounded-2xl p-8 border-2 border-black shadow-xl">
               <div className="flex justify-between items-center mb-8">
                 <div>
-                  <h3 className="text-2xl font-black text-gray-900 flex items-center gap-3">
+                  <h3 className="text-2xl font-black text-black flex items-center gap-3">
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 bg-red-500 rounded-full animate-pulse"></div>
                       Live Streaming & Gift Center
@@ -1313,15 +1313,15 @@ export default function MyCreatorProfile() {
                   <p className="text-gray-600 mt-1">Connect with your audience through live streaming and virtual gifts</p>
                 </div>
                 <div className="flex gap-3">
-                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-gradient-to-r from-red-600 to-pink-600 text-white hover:from-red-700 hover:to-pink-700 shadow-lg font-semibold px-6 py-3">
+                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Video className="h-5 w-5 mr-2" />
                     Go Live Now
                   </Button>
-                  <Button className="bg-gradient-to-r from-purple-600 to-violet-600 text-white hover:from-purple-700 hover:to-violet-700 shadow-lg font-semibold px-6 py-3">
+                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Gift className="h-5 w-5 mr-2" />
                     Gift Store
                   </Button>
-                  <Button className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700 shadow-lg font-semibold px-6 py-3">
+                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Settings className="h-5 w-5 mr-2" />
                     Stream Settings
                   </Button>
@@ -1330,15 +1330,15 @@ export default function MyCreatorProfile() {
 
               {/* Enhanced Combined Live & Gift Stats */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Card className="border-2 border-black bg-white p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-red-500 rounded-full">
+                    <div className="p-3 bg-black rounded-full">
                       <Eye className="h-6 w-6 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="text-sm font-semibold text-gray-700">Live Viewers</div>
-                      <div className="text-3xl font-black text-red-600">2,341</div>
-                      <div className="text-xs text-green-600 font-medium flex items-center gap-1">
+                      <div className="text-3xl font-black text-black">2,341</div>
+                      <div className="text-xs text-gray-600 font-medium flex items-center gap-1">
                         <TrendingUp className="h-3 w-3" />
                         +234 in last 10min
                       </div>
@@ -1346,41 +1346,41 @@ export default function MyCreatorProfile() {
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Card className="border-2 border-black bg-white p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-green-500 rounded-full">
+                    <div className="p-3 bg-black rounded-full">
                       <Clock className="h-6 w-6 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="text-sm font-semibold text-gray-700">Stream Time</div>
-                      <div className="text-3xl font-black text-green-600">2h 15m</div>
-                      <div className="text-xs text-blue-600 font-medium">Peak: 3,450 viewers</div>
+                      <div className="text-3xl font-black text-black">2h 15m</div>
+                      <div className="text-xs text-gray-600 font-medium">Peak: 3,450 viewers</div>
                     </div>
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-violet-50 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Card className="border-2 border-black bg-white p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-purple-500 rounded-full">
+                    <div className="p-3 bg-black rounded-full">
                       <Gift className="h-6 w-6 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="text-sm font-semibold text-gray-700">Live Gifts</div>
-                      <div className="text-3xl font-black text-purple-600">47</div>
-                      <div className="text-xs text-purple-600 font-medium">3 super gifts ⭐</div>
+                      <div className="text-3xl font-black text-black">47</div>
+                      <div className="text-xs text-gray-600 font-medium">3 super gifts ⭐</div>
                     </div>
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-pink-200 bg-gradient-to-br from-pink-50 to-rose-50 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                <Card className="border-2 border-black bg-white p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-pink-500 rounded-full">
+                    <div className="p-3 bg-black rounded-full">
                       <DollarSign className="h-6 w-6 text-white" />
                     </div>
                     <div className="flex-1">
                       <div className="text-sm font-semibold text-gray-700">Gift Revenue</div>
-                      <div className="text-3xl font-black text-pink-600">$1.2K</div>
-                      <div className="text-xs text-green-600 font-medium flex items-center gap-1">
+                      <div className="text-3xl font-black text-black">$1.2K</div>
+                      <div className="text-xs text-gray-600 font-medium flex items-center gap-1">
                         <TrendingUp className="h-3 w-3" />
                         +28% vs last stream
                       </div>
@@ -1393,7 +1393,7 @@ export default function MyCreatorProfile() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2">
                   <Card className="border-2 border-black overflow-hidden">
-                    <div className="aspect-video bg-gradient-to-br from-red-100 to-pink-100 relative">
+                    <div className="aspect-video bg-white relative border border-gray-200">
                       <div className="absolute top-4 left-4 z-10 flex gap-2">
                         <Badge className="bg-red-500 text-white animate-pulse shadow-lg">● LIVE</Badge>
                         <Badge className="bg-black/70 text-white backdrop-blur-sm">HD Quality</Badge>
@@ -1470,9 +1470,9 @@ export default function MyCreatorProfile() {
                         { id: 5, user: "GlamQueen", message: "Beautiful content!", time: "18s", verified: true, gift: "💎", giftValue: 35, type: "gift" }
                       ].map((msg) => (
                         <div key={msg.id} className={`flex items-start gap-2 p-2 rounded-lg transition-colors ${
-                          msg.type === 'gift' ? 'bg-purple-50 border border-purple-200' : 'hover:bg-gray-50'
+                          msg.type === 'gift' ? 'bg-white border border-black' : 'bg-white hover:bg-gray-50'
                         }`}>
-                          <div className="w-6 h-6 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">
+                          <div className="w-6 h-6 bg-black rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">
                             {msg.user[0]}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -1509,7 +1509,7 @@ export default function MyCreatorProfile() {
                         { emoji: '💎', price: '$25' },
                         { emoji: '👑', price: '$50' }
                       ].map((gift, i) => (
-                        <Button key={i} size="sm" variant="outline" className="h-8 px-2 text-xs border-purple-300 hover:bg-purple-50">
+                        <Button key={i} size="sm" variant="outline" className="h-8 px-2 text-xs border-2 border-black bg-white hover:bg-gray-100">
                           {gift.emoji} {gift.price}
                         </Button>
                       ))}
@@ -1538,7 +1538,7 @@ export default function MyCreatorProfile() {
                       { id: 2, name: "Golden Rose", emoji: "🌹", value: 25, sender: "FashionLover", time: "15 min ago", message: "Love your style!" },
                       { id: 3, name: "Sparkle Heart", emoji: "💖", value: 15, sender: "TrendSetter", time: "1 hour ago", message: "Keep inspiring!" }
                     ].map((gift) => (
-                      <Card key={gift.id} className="border border-gray-200 p-3 hover:shadow-md transition-all">
+                      <Card key={gift.id} className="border-2 border-black bg-white p-3 hover:shadow-md transition-all">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <div className="text-xl">{gift.emoji}</div>
@@ -1569,7 +1569,7 @@ export default function MyCreatorProfile() {
                       { rank: 2, user: "FashionLover", amount: 320, badge: "🥈", color: "bg-gradient-to-r from-gray-300 to-gray-500" },
                       { rank: 3, user: "TrendSetter", amount: 280, badge: "🥉", color: "bg-gradient-to-r from-orange-400 to-yellow-600" }
                     ].map((supporter) => (
-                      <Card key={supporter.rank} className={`border border-gray-200 p-3 ${supporter.color} text-white`}>
+                      <Card key={supporter.rank} className="border-2 border-black bg-white p-3 text-black">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <div className="text-2xl">{supporter.badge}</div>
@@ -1577,7 +1577,7 @@ export default function MyCreatorProfile() {
                           </div>
                           <div className="text-right">
                             <div className="font-bold">${supporter.amount}</div>
-                            <div className="text-xs opacity-90">this month</div>
+                            <div className="text-xs text-gray-500">this month</div>
                           </div>
                         </div>
                       </Card>
