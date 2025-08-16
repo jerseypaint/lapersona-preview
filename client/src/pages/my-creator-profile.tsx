@@ -584,94 +584,219 @@ export default function MyCreatorProfile() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {/* Photo Posts */}
-                {[1, 2, 3].map((post) => (
-                  <Card key={`photo-${post}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-square bg-gradient-to-br from-blue-100 to-purple-100 relative">
-                      <div className="absolute top-2 left-2">
-                        <Badge className="bg-blue-500 text-white">Photo</Badge>
+                {/* Enhanced Photo Posts */}
+                {[
+                  { id: 1, title: "OOTD: Parisian Chic", likes: 2847, comments: 156, shares: 89, saves: 234, location: "Paris, France", tags: ["#OOTD", "#ParisianStyle", "#Vintage"], time: "2 hours ago", outfit: "Vintage Blazer + Silk Scarf" },
+                  { id: 2, title: "Sustainable Fashion Find", likes: 1923, comments: 89, shares: 67, saves: 156, location: "NYC", tags: ["#Sustainable", "#EcoFashion", "#ThriftFind"], time: "4 hours ago", outfit: "Thrifted Denim + Organic Cotton Tee" },
+                  { id: 3, title: "Date Night Glam", likes: 3456, comments: 234, shares: 123, saves: 445, location: "Milan", tags: ["#DateNight", "#Glam", "#Fashion"], time: "1 day ago", outfit: "Designer Dress + Statement Jewelry" }
+                ].map((post) => (
+                  <Card key={`photo-${post.id}`} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
+                    <div className="aspect-square bg-gradient-to-br from-blue-100 to-purple-100 relative overflow-hidden">
+                      <div className="absolute top-2 left-2 z-10">
+                        <Badge className="bg-blue-500 text-white shadow-lg backdrop-blur-sm">{post.location}</Badge>
                       </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                        <p className="text-white text-sm font-medium">Fashion Look #{post}</p>
+                      <div className="absolute top-2 right-2 z-10 flex gap-1">
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white shadow-lg">
+                          <Heart className="h-4 w-4 text-red-500" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white shadow-lg">
+                          <Bookmark className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <h4 className="text-white font-semibold text-sm mb-1">{post.title}</h4>
+                        <p className="text-white/80 text-xs mb-2">{post.outfit}</p>
+                        <div className="flex flex-wrap gap-1">
+                          {post.tags.map((tag, i) => (
+                            <Badge key={i} variant="secondary" className="text-xs bg-white/20 text-white border-white/30 cursor-pointer hover:bg-white/30">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex justify-between items-center mb-2">
-                        <div className="flex items-center gap-2">
-                          <Heart className="h-4 w-4 text-red-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 1000) + 100}</span>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-sm line-clamp-1">{post.title}</h4>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Heart className="h-4 w-4 text-red-500" />
+                            <span className="font-medium">{post.likes.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MessageCircle className="h-4 w-4 text-blue-500" />
+                            <span>{post.comments}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Share className="h-4 w-4 text-green-500" />
+                            <span>{post.shares}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Bookmark className="h-4 w-4 text-purple-500" />
+                            <span>{post.saves}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <MessageCircle className="h-4 w-4 text-blue-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 50) + 5}</span>
+                        <div className="flex justify-between items-center">
+                          <p className="text-xs text-gray-600">{post.time}</p>
+                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-300 hover:bg-gray-50">
+                            View Details
+                          </Button>
                         </div>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <p className="text-xs text-gray-600">2 hours ago</p>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
 
-                {/* Video Posts */}
-                {[1, 2].map((video) => (
-                  <Card key={`video-${video}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-square bg-gradient-to-br from-green-100 to-blue-100 relative">
-                      <div className="absolute top-2 left-2">
-                        <Badge className="bg-green-500 text-white">Video</Badge>
+                {/* Enhanced Video Posts */}
+                {[
+                  { id: 1, title: "Get Ready With Me: Milan Fashion Week", likes: 5482, comments: 298, views: 45200, shares: 156, duration: "4:23", time: "5 hours ago", category: "Tutorial", trending: true },
+                  { id: 2, title: "Styling 3 Looks with 1 Blazer", likes: 3967, comments: 187, views: 28900, shares: 89, duration: "2:34", time: "1 day ago", category: "Style Tips", trending: false }
+                ].map((video) => (
+                  <Card key={`video-${video.id}`} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
+                    <div className="aspect-square bg-gradient-to-br from-green-100 to-blue-100 relative overflow-hidden">
+                      <div className="absolute top-2 left-2 z-10 flex gap-1">
+                        <Badge className="bg-green-500 text-white shadow-lg">Video</Badge>
+                        {video.trending && <Badge className="bg-red-500 text-white shadow-lg animate-pulse">🔥 Trending</Badge>}
                       </div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Play className="h-12 w-12 text-white bg-black/50 rounded-full p-3" />
+                      <div className="absolute top-2 right-2 z-10">
+                        <Badge className="bg-black/70 text-white text-xs">{video.duration}</Badge>
                       </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                        <p className="text-white text-sm font-medium">Style Tutorial #{video}</p>
+                      <div className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div className="bg-black/60 backdrop-blur-sm rounded-full p-4 group-hover:bg-black/80 transition-colors">
+                          <Play className="h-8 w-8 text-white" />
+                        </div>
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                        <h4 className="text-white font-semibold text-sm mb-1">{video.title}</h4>
+                        <div className="flex items-center gap-2">
+                          <Badge variant="secondary" className="bg-white/20 text-white border-white/30 text-xs">
+                            {video.category}
+                          </Badge>
+                          <div className="flex items-center gap-1 text-white/80 text-xs">
+                            <Eye className="h-3 w-3" />
+                            <span>{(video.views / 1000).toFixed(1)}K views</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex justify-between items-center mb-2">
-                        <div className="flex items-center gap-2">
-                          <Heart className="h-4 w-4 text-red-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 2000) + 500}</span>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-sm line-clamp-2">{video.title}</h4>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Heart className="h-4 w-4 text-red-500" />
+                            <span className="font-medium">{video.likes.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MessageCircle className="h-4 w-4 text-blue-500" />
+                            <span>{video.comments}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Eye className="h-4 w-4 text-purple-500" />
+                            <span>{(video.views / 1000).toFixed(1)}K</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Share className="h-4 w-4 text-green-500" />
+                            <span>{video.shares}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Eye className="h-4 w-4 text-blue-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 5000) + 1000}</span>
+                        <div className="flex justify-between items-center">
+                          <p className="text-xs text-gray-600">{video.time} • {video.duration}</p>
+                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-300 hover:bg-gray-50">
+                            Watch Now
+                          </Button>
                         </div>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <p className="text-xs text-gray-600">5 hours ago • 2:34</p>
                       </div>
                     </CardContent>
                   </Card>
                 ))}
 
-                {/* Reel Posts */}
-                {[1].map((reel) => (
-                  <Card key={`reel-${reel}`} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-[9/16] bg-gradient-to-br from-pink-100 to-orange-100 relative">
-                      <div className="absolute top-2 left-2">
-                        <Badge className="bg-pink-500 text-white">Reel</Badge>
+                {/* Enhanced Reel Posts */}
+                {[
+                  { 
+                    id: 1, 
+                    title: "OOTD Transition: Day to Night", 
+                    likes: 12845, 
+                    comments: 456, 
+                    shares: 234, 
+                    saves: 890, 
+                    views: 89500,
+                    duration: "15s", 
+                    time: "1 day ago", 
+                    tags: ["#OOTD", "#Transition", "#DayToNight"],
+                    music: "Trending Audio - Fashion Vibes",
+                    viral: true
+                  }
+                ].map((reel) => (
+                  <Card key={`reel-${reel.id}`} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
+                    <div className="aspect-[9/16] bg-gradient-to-br from-pink-100 to-orange-100 relative overflow-hidden">
+                      <div className="absolute top-2 left-2 z-10 flex gap-1">
+                        <Badge className="bg-pink-500 text-white shadow-lg">Reel</Badge>
+                        {reel.viral && <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg animate-pulse">✨ Viral</Badge>}
                       </div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Play className="h-12 w-12 text-white bg-black/50 rounded-full p-3" />
+                      <div className="absolute top-2 right-2 z-10">
+                        <Badge className="bg-black/70 text-white text-xs">{reel.duration}</Badge>
                       </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                        <p className="text-white text-sm font-medium">OOTD Transition</p>
+                      <div className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div className="bg-gradient-to-r from-pink-500/60 to-purple-500/60 backdrop-blur-sm rounded-full p-4 group-hover:from-pink-500/80 group-hover:to-purple-500/80 transition-colors">
+                          <Play className="h-8 w-8 text-white" />
+                        </div>
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
+                        <h4 className="text-white font-semibold text-sm mb-1">{reel.title}</h4>
+                        <div className="flex items-center gap-1 text-white/80 text-xs mb-2">
+                          <Music className="h-3 w-3" />
+                          <span>{reel.music}</span>
+                        </div>
+                        <div className="flex flex-wrap gap-1">
+                          {reel.tags.map((tag, i) => (
+                            <Badge key={i} variant="secondary" className="text-xs bg-white/20 text-white border-white/30 cursor-pointer hover:bg-white/30">
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                      {/* Engagement overlay */}
+                      <div className="absolute right-2 bottom-20 flex flex-col gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button size="icon" variant="ghost" className="h-10 w-10 bg-white/90 rounded-full">
+                          <Heart className="h-5 w-5 text-red-500" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-10 w-10 bg-white/90 rounded-full">
+                          <MessageCircle className="h-5 w-5 text-blue-500" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-10 w-10 bg-white/90 rounded-full">
+                          <Share className="h-5 w-5 text-green-500" />
+                        </Button>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex justify-between items-center mb-2">
-                        <div className="flex items-center gap-2">
-                          <Heart className="h-4 w-4 text-red-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 5000) + 1000}</span>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold text-sm line-clamp-2">{reel.title}</h4>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Heart className="h-4 w-4 text-red-500" />
+                            <span className="font-medium">{(reel.likes / 1000).toFixed(1)}K</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MessageCircle className="h-4 w-4 text-blue-500" />
+                            <span>{reel.comments}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Eye className="h-4 w-4 text-purple-500" />
+                            <span>{(reel.views / 1000).toFixed(1)}K</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Share className="h-4 w-4 text-green-500" />
+                            <span>{reel.shares}</span>
+                          </div>
                         </div>
-                        <div className="flex items-center gap-2">
-                          <Share className="h-4 w-4 text-green-500" />
-                          <span className="text-sm">{Math.floor(Math.random() * 100) + 20}</span>
+                        <div className="flex justify-between items-center">
+                          <p className="text-xs text-gray-600">{reel.time} • {reel.duration}</p>
+                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-300 hover:bg-gray-50">
+                            Watch Reel
+                          </Button>
                         </div>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <p className="text-xs text-gray-600">1 day ago • 15s</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -728,25 +853,77 @@ export default function MyCreatorProfile() {
                 </Card>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {[1, 2, 3, 4, 5, 6, 7, 8].map((product) => (
-                  <Card key={product} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative">
-                      <div className="absolute top-2 left-2">
-                        <Badge className="bg-green-500 text-white">In Stock</Badge>
+                {[
+                  { id: 1, name: "Vintage Denim Jacket", price: 129, rating: 4.8, reviews: 45, stock: 12, category: "Outerwear", featured: true, discount: 20 },
+                  { id: 2, name: "Silk Scarves Set", price: 89, rating: 4.9, reviews: 67, stock: 8, category: "Accessories", featured: false, discount: 0 },
+                  { id: 3, name: "Designer Sunglasses", price: 245, rating: 4.7, reviews: 89, stock: 15, category: "Accessories", featured: true, discount: 15 },
+                  { id: 4, name: "Handcrafted Jewelry", price: 165, rating: 4.9, reviews: 123, stock: 6, category: "Jewelry", featured: false, discount: 0 },
+                  { id: 5, name: "Premium Handbag", price: 389, rating: 4.8, reviews: 78, stock: 4, category: "Bags", featured: true, discount: 25 },
+                  { id: 6, name: "Sustainable Dress", price: 156, rating: 4.6, reviews: 56, stock: 18, category: "Clothing", featured: false, discount: 10 },
+                  { id: 7, name: "Artisan Boots", price: 299, rating: 4.7, reviews: 91, stock: 7, category: "Footwear", featured: true, discount: 0 },
+                  { id: 8, name: "Statement Earrings", price: 75, rating: 4.8, reviews: 134, stock: 22, category: "Jewelry", featured: false, discount: 30 }
+                ].map((product) => (
+                  <Card key={product.id} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+                      <div className="absolute top-2 left-2 z-10 flex gap-1">
+                        <Badge className={`${product.stock > 10 ? 'bg-green-500' : product.stock > 5 ? 'bg-yellow-500' : 'bg-red-500'} text-white shadow-lg`}>
+                          {product.stock > 10 ? 'In Stock' : product.stock > 5 ? 'Low Stock' : 'Few Left'}
+                        </Badge>
+                        {product.featured && <Badge className="bg-purple-500 text-white shadow-lg">✨ Featured</Badge>}
                       </div>
-                      <div className="absolute top-2 right-2">
-                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/80 hover:bg-white">
+                      <div className="absolute top-2 right-2 z-10 flex gap-1">
+                        {product.discount > 0 && (
+                          <Badge className="bg-red-500 text-white shadow-lg">-{product.discount}%</Badge>
+                        )}
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white shadow-lg">
                           <Heart className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <Badge variant="secondary" className="bg-white/20 text-white border-white/30 mb-2">
+                          {product.category}
+                        </Badge>
+                        <div className="flex items-center gap-2 text-white text-xs">
+                          <span>{product.reviews} reviews</span>
+                          <span>•</span>
+                          <span>{product.stock} in stock</span>
+                        </div>
+                      </div>
+                      {/* Quick action buttons */}
+                      <div className="absolute right-2 bottom-16 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 rounded-full">
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 rounded-full">
+                          <ShoppingCart className="h-4 w-4" />
                         </Button>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <h4 className="font-semibold mb-2">Fashion Item #{product}</h4>
-                      <div className="flex justify-between items-center">
-                        <span className="text-lg font-bold">${Math.floor(Math.random() * 200) + 50}</span>
-                        <div className="flex items-center gap-1">
-                          <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                          <span className="text-sm">4.{Math.floor(Math.random() * 9) + 1}</span>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold line-clamp-1">{product.name}</h4>
+                        <div className="flex items-center gap-2 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                            <span className="font-medium">{product.rating}</span>
+                          </div>
+                          <span className="text-gray-500">({product.reviews})</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2">
+                            {product.discount > 0 ? (
+                              <>
+                                <span className="text-lg font-bold">${Math.floor(product.price * (1 - product.discount / 100))}</span>
+                                <span className="text-sm text-gray-500 line-through">${product.price}</span>
+                              </>
+                            ) : (
+                              <span className="text-lg font-bold">${product.price}</span>
+                            )}
+                          </div>
+                          <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                            Add to Cart
+                          </Button>
                         </div>
                       </div>
                     </CardContent>
@@ -765,30 +942,91 @@ export default function MyCreatorProfile() {
                   Create NFT
                 </Button>
               </div>
+              {/* Enhanced NFT Collection */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((nft) => (
-                  <Card key={nft} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative">
-                      <div className="absolute top-2 right-2">
-                        <Badge className="bg-purple-500 text-white">NFT</Badge>
+                {[
+                  { id: 1, name: "Couture Genesis #001", price: 2.45, currency: "ETH", rarity: "Legendary", owners: 1, views: 3420, likes: 892, collection: "Genesis Collection", verified: true },
+                  { id: 2, name: "Digital Haute Couture", price: 1.78, currency: "ETH", rarity: "Epic", owners: 1, views: 2156, likes: 567, collection: "Haute Collection", verified: true },
+                  { id: 3, name: "Metaverse Fashion Week", price: 3.21, currency: "ETH", rarity: "Legendary", owners: 1, views: 5670, likes: 1234, collection: "Fashion Week", verified: true },
+                  { id: 4, name: "Virtual Runway #047", price: 0.89, currency: "ETH", rarity: "Rare", owners: 1, views: 1890, likes: 345, collection: "Runway Series", verified: false },
+                  { id: 5, name: "AI Style Evolution", price: 4.56, currency: "ETH", rarity: "Mythic", owners: 1, views: 7890, likes: 2345, collection: "AI Collection", verified: true },
+                  { id: 6, name: "Sustainable Future", price: 1.23, currency: "ETH", rarity: "Epic", owners: 1, views: 2890, likes: 678, collection: "Green Fashion", verified: true }
+                ].map((nft) => (
+                  <Card key={nft.id} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
+                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative overflow-hidden">
+                      <div className="absolute top-2 left-2 z-10 flex gap-1">
+                        <Badge className="bg-purple-500 text-white shadow-lg">NFT</Badge>
+                        {nft.verified && <Badge className="bg-blue-500 text-white shadow-lg">✓ Verified</Badge>}
                       </div>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
-                        <p className="text-white text-sm font-medium">Digital Fashion #{nft}</p>
+                      <div className="absolute top-2 right-2 z-10">
+                        <Badge className={`${
+                          nft.rarity === 'Mythic' ? 'bg-gradient-to-r from-yellow-400 to-orange-500' :
+                          nft.rarity === 'Legendary' ? 'bg-gradient-to-r from-purple-500 to-pink-500' :
+                          nft.rarity === 'Epic' ? 'bg-gradient-to-r from-blue-500 to-indigo-500' :
+                          'bg-gradient-to-r from-green-500 to-emerald-500'
+                        } text-white shadow-lg`}>
+                          {nft.rarity}
+                        </Badge>
+                      </div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <h4 className="text-white font-semibold text-sm mb-1">{nft.name}</h4>
+                        <p className="text-white/80 text-xs mb-2">{nft.collection}</p>
+                        <div className="flex items-center gap-4 text-white/80 text-xs">
+                          <div className="flex items-center gap-1">
+                            <Eye className="h-3 w-3" />
+                            <span>{nft.views.toLocaleString()}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Heart className="h-3 w-3" />
+                            <span>{nft.likes}</span>
+                          </div>
+                        </div>
+                      </div>
+                      {/* Interactive elements */}
+                      <div className="absolute right-2 bottom-16 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 rounded-full">
+                          <Heart className="h-4 w-4 text-red-500" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 rounded-full">
+                          <Share className="h-4 w-4" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 rounded-full">
+                          <Eye className="h-4 w-4" />
+                        </Button>
                       </div>
                     </div>
                     <CardContent className="p-4">
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-lg font-bold">{(Math.random() * 5).toFixed(2)} ETH</span>
-                        <Badge variant="outline" className="border-black">
-                          <Sparkles className="h-3 w-3 mr-1" />
-                          Rare
-                        </Badge>
+                      <div className="space-y-3">
+                        <h4 className="font-semibold line-clamp-1">{nft.name}</h4>
+                        <p className="text-xs text-gray-600">{nft.collection}</p>
+                        <div className="flex justify-between items-center">
+                          <div className="space-y-1">
+                            <div className="text-lg font-bold">{nft.price} {nft.currency}</div>
+                            <div className="text-xs text-gray-500">≈ ${(nft.price * 2340).toFixed(0)} USD</div>
+                          </div>
+                          <div className="text-right space-y-1">
+                            <div className="flex items-center gap-1 text-sm">
+                              <Users className="h-3 w-3" />
+                              <span>{nft.owners} owner</span>
+                            </div>
+                            <div className="flex items-center gap-1 text-xs text-gray-500">
+                              <Eye className="h-3 w-3" />
+                              <span>{nft.views} views</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex gap-2">
+                          <Button className="flex-1 bg-black text-white hover:bg-gray-800 text-xs h-8">
+                            <ShoppingCart className="h-3 w-3 mr-1" />
+                            Buy Now
+                          </Button>
+                          <Button variant="outline" className="flex-1 border-gray-300 text-xs h-8">
+                            <Heart className="h-3 w-3 mr-1" />
+                            Bid
+                          </Button>
+                        </div>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3">Exclusive digital fashion piece</p>
-                      <Button className="w-full bg-black text-white hover:bg-gray-800">
-                        <ShoppingCart className="h-4 w-4 mr-2" />
-                        Buy NFT
-                      </Button>
                     </CardContent>
                   </Card>
                 ))}
@@ -967,42 +1205,110 @@ export default function MyCreatorProfile() {
                 </Card>
               </div>
 
-              {/* Live Chat Interface */}
+              {/* Enhanced Live Chat Interface */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2">
-                  <Card className="border-2 border-black">
-                    <div className="aspect-video bg-gradient-to-br from-red-100 to-pink-100 relative flex items-center justify-center">
-                      <div className="text-center space-y-4">
-                        <Video className="h-16 w-16 mx-auto text-gray-400" />
-                        <div className="space-y-2">
-                          <h4 className="text-lg font-semibold">Live Stream Preview</h4>
-                          <p className="text-sm text-gray-600">Fashion Q&A Session</p>
+                  <Card className="border-2 border-black overflow-hidden">
+                    <div className="aspect-video bg-gradient-to-br from-red-100 to-pink-100 relative">
+                      <div className="absolute top-4 left-4 z-10 flex gap-2">
+                        <Badge className="bg-red-500 text-white animate-pulse shadow-lg">● LIVE</Badge>
+                        <Badge className="bg-black/70 text-white backdrop-blur-sm">HD Quality</Badge>
+                      </div>
+                      <div className="absolute top-4 right-4 z-10 flex gap-2">
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
+                          <Heart className="h-4 w-4 text-red-500" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
+                          <Share className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="text-center space-y-4">
+                          <div className="relative">
+                            <Video className="h-20 w-20 mx-auto text-gray-400" />
+                            <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
+                              <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <h4 className="text-lg font-semibold">Fashion Q&A Session</h4>
+                            <p className="text-sm text-gray-600">Ask me anything about style & trends!</p>
+                          </div>
+                          <div className="flex items-center justify-center gap-4 text-sm">
+                            <div className="flex items-center gap-1">
+                              <Eye className="h-4 w-4" />
+                              <span>2,341 watching</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <Clock className="h-4 w-4" />
+                              <span>2h 15m</span>
+                            </div>
+                          </div>
                         </div>
-                        <Badge className="bg-red-500 text-white">● LIVE</Badge>
+                      </div>
+                      {/* Live reactions floating */}
+                      <div className="absolute right-4 bottom-4 flex flex-col gap-2">
+                        {['💖', '🔥', '👏', '😍'].map((emoji, i) => (
+                          <div key={i} className="text-2xl animate-bounce" style={{animationDelay: `${i * 0.2}s`}}>
+                            {emoji}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </Card>
                 </div>
                 <div className="space-y-4">
                   <Card className="border-2 border-black p-4">
-                    <h4 className="font-semibold mb-3">Live Chat</h4>
+                    <div className="flex items-center justify-between mb-3">
+                      <h4 className="font-semibold">Live Chat</h4>
+                      <Badge variant="outline" className="text-xs">
+                        {Math.floor(Math.random() * 50) + 20} online
+                      </Badge>
+                    </div>
                     <div className="space-y-3 max-h-64 overflow-y-auto">
-                      {[1, 2, 3, 4, 5].map((msg) => (
-                        <div key={msg} className="flex items-start gap-2">
-                          <div className="w-6 h-6 bg-gray-300 rounded-full flex-shrink-0"></div>
+                      {[
+                        { id: 1, user: "StyleLover23", message: "Love your outfit! Where's the top from? 💖", time: "now", verified: true, gift: null },
+                        { id: 2, user: "FashionFan", message: "Your makeup looks amazing today! ✨", time: "2s", verified: false, gift: "🌹" },
+                        { id: 3, user: "TrendSetter", message: "Can you do a quick styling tip?", time: "5s", verified: true, gift: null },
+                        { id: 4, user: "StyleQueen", message: "Just followed! You're so inspiring 🔥", time: "12s", verified: false, gift: null },
+                        { id: 5, user: "FashionGuru", message: "What's your favorite brand right now?", time: "18s", verified: true, gift: "💎" }
+                      ].map((msg) => (
+                        <div key={msg.id} className="flex items-start gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                          <div className="w-6 h-6 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold">
+                            {msg.user[0]}
+                          </div>
                           <div className="flex-1 min-w-0">
-                            <div className="text-xs font-medium">User{msg}</div>
-                            <div className="text-xs text-gray-600">Love your style! 💖</div>
+                            <div className="flex items-center gap-1 mb-1">
+                              <div className="text-xs font-medium text-gray-900">{msg.user}</div>
+                              {msg.verified && <Badge className="h-3 w-3 p-0 bg-blue-500">✓</Badge>}
+                              {msg.gift && <span className="text-sm">{msg.gift}</span>}
+                              <span className="text-xs text-gray-500 ml-auto">{msg.time}</span>
+                            </div>
+                            <div className="text-xs text-gray-700 leading-relaxed">{msg.message}</div>
                           </div>
                         </div>
                       ))}
                     </div>
                   </Card>
-                  <div className="flex gap-2">
-                    <Input placeholder="Type a message..." className="flex-1 border-2 border-black" />
-                    <Button size="icon" className="bg-black text-white">
-                      <Send className="h-4 w-4" />
-                    </Button>
+                  
+                  {/* Chat input with reactions */}
+                  <div className="space-y-2">
+                    <div className="flex gap-1 justify-center">
+                      {['💖', '🔥', '👏', '😍', '🌹', '💎'].map((emoji, i) => (
+                        <Button key={i} size="icon" variant="ghost" className="h-8 w-8 text-lg hover:bg-gray-100">
+                          {emoji}
+                        </Button>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Input placeholder="Say something nice..." className="flex-1 border-2 border-black" />
+                      <Button size="icon" className="bg-black text-white hover:bg-gray-800">
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    <div className="text-xs text-gray-500 text-center">
+                      Be kind and respectful in the chat 🤗
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1053,25 +1359,78 @@ export default function MyCreatorProfile() {
                 </Card>
               </div>
 
-              {/* Recent Gifts */}
+              {/* Enhanced Recent Gifts */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((gift) => (
-                  <Card key={gift} className="border-2 border-black p-4">
+                {[
+                  { id: 1, name: "Diamond Crown", emoji: "👑", value: 50, sender: "StyleKing", time: "2 min ago", streak: 5, message: "You're absolutely stunning!" },
+                  { id: 2, name: "Golden Rose", emoji: "🌹", value: 25, sender: "FashionLover", time: "15 min ago", streak: 1, message: "Love your style!" },
+                  { id: 3, name: "Sparkle Heart", emoji: "💖", value: 15, sender: "TrendSetter", time: "1 hour ago", streak: 3, message: "Keep inspiring us!" },
+                  { id: 4, name: "Fire Boost", emoji: "🔥", value: 10, sender: "StyleFan", time: "2 hours ago", streak: 1, message: "So fashionable!" },
+                  { id: 5, name: "Star Power", emoji: "⭐", value: 20, sender: "GlamQueen", time: "3 hours ago", streak: 7, message: "You're amazing!" },
+                  { id: 6, name: "Rainbow Kiss", emoji: "🌈", value: 35, sender: "ColorLover", time: "5 hours ago", streak: 2, message: "Beautiful content!" }
+                ].map((gift) => (
+                  <Card key={gift.id} className="border-2 border-black p-4 hover:shadow-lg transition-all group cursor-pointer">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <Gift className="h-5 w-5 text-purple-500" />
-                          <span className="font-medium">Virtual Rose</span>
+                        <div className="flex items-center gap-3">
+                          <div className="text-2xl group-hover:scale-110 transition-transform">{gift.emoji}</div>
+                          <div>
+                            <div className="font-medium">{gift.name}</div>
+                            {gift.streak > 1 && (
+                              <div className="text-xs text-orange-600 flex items-center gap-1">
+                                <Flame className="h-3 w-3" />
+                                <span>{gift.streak}x streak!</span>
+                              </div>
+                            )}
+                          </div>
                         </div>
-                        <Badge className="bg-purple-100 text-purple-800">$5</Badge>
+                        <div className="text-right">
+                          <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">${gift.value}</Badge>
+                          <div className="text-xs text-gray-500 mt-1">{gift.time}</div>
+                        </div>
                       </div>
-                      <div className="text-sm text-gray-600">
-                        From: <span className="font-medium">@user{gift}</span>
+                      <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
+                        <div className="text-sm text-gray-600 mb-1">
+                          From: <span className="font-medium text-purple-600">@{gift.sender}</span>
+                        </div>
+                        <div className="text-xs text-gray-700 italic">"{gift.message}"</div>
                       </div>
-                      <div className="text-xs text-gray-500">2 hours ago</div>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="flex-1 h-7 text-xs">
+                          <Heart className="h-3 w-3 mr-1" />
+                          Thank
+                        </Button>
+                        <Button size="sm" variant="outline" className="flex-1 h-7 text-xs">
+                          <MessageCircle className="h-3 w-3 mr-1" />
+                          Reply
+                        </Button>
+                      </div>
                     </div>
                   </Card>
                 ))}
+              </div>
+
+              {/* Gift Leaderboard */}
+              <div className="mt-8">
+                <h4 className="font-semibold mb-4 flex items-center gap-2">
+                  <Trophy className="h-5 w-5 text-yellow-500" />
+                  Top Supporters This Month
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { rank: 1, user: "StyleKing", amount: 450, gifts: 23, badge: "👑", color: "from-yellow-400 to-orange-500" },
+                    { rank: 2, user: "FashionLover", amount: 320, gifts: 18, badge: "🥈", color: "from-gray-300 to-gray-500" },
+                    { rank: 3, user: "TrendSetter", amount: 280, gifts: 15, badge: "🥉", color: "from-orange-400 to-yellow-600" }
+                  ].map((supporter) => (
+                    <Card key={supporter.rank} className={`border-2 border-black p-4 bg-gradient-to-br ${supporter.color} text-white`}>
+                      <div className="text-center space-y-2">
+                        <div className="text-3xl">{supporter.badge}</div>
+                        <div className="font-bold">@{supporter.user}</div>
+                        <div className="text-sm opacity-90">${supporter.amount} • {supporter.gifts} gifts</div>
+                      </div>
+                    </Card>
+                  ))}
+                </div>
               </div>
 
               {/* Gift Store Preview */}
