@@ -26,7 +26,7 @@ import {
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
   Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Copy, 
-  Link, ExternalLink, History, Monitor, Tablet, Calendar, Code, Lock, Clock, Bell
+  Link, ExternalLink, History, Monitor, Tablet, Code, Lock
 } from "lucide-react";
 import { motion } from "framer-motion";
 
