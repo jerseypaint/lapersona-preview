@@ -1406,19 +1406,19 @@ export default function MyCreatorProfile() {
                           <Share className="h-4 w-4" />
                         </Button>
                       </div>
-                      <div className="absolute inset-0 flex items-center justify-center p-6">
-                        <div className="text-center space-y-3 max-w-sm">
+                      <div className="absolute inset-0 flex items-center justify-center p-8">
+                        <div className="text-center space-y-4 max-w-xs">
                           <div className="relative">
-                            <Video className="h-16 w-16 mx-auto text-gray-400" />
-                            <div className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full flex items-center justify-center">
-                              <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                            <Video className="h-12 w-12 mx-auto text-gray-400" />
+                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
+                              <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>
                             </div>
                           </div>
-                          <div className="space-y-1">
-                            <h4 className="text-base font-semibold leading-tight">Fashion Q&A Session</h4>
-                            <p className="text-xs text-gray-600 leading-tight">Ask me anything about style & trends!</p>
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold leading-relaxed">Fashion Q&A Session</h4>
+                            <p className="text-xs text-gray-600 leading-relaxed">Ask me anything about style & trends!</p>
                           </div>
-                          <div className="flex items-center justify-center gap-3 text-xs">
+                          <div className="flex items-center justify-center gap-4 text-xs">
                             <div className="flex items-center gap-1">
                               <Eye className="h-3 w-3" />
                               <span>2,341 watching</span>
