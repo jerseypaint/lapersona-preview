@@ -683,25 +683,25 @@ export default function FutureTrends() {
               
               {/* AI Summary Dashboard */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="bg-gradient-to-r from-purple-50 to-purple-100 border-purple-200 rounded-lg p-4 text-center">
-                  <Brain className="w-8 h-8 mx-auto text-purple-600 mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">147</div>
-                  <div className="text-sm text-purple-600">Active Predictions</div>
+                <div className="bg-black border-white rounded-lg p-4 text-center border">
+                  <Brain className="w-8 h-8 mx-auto text-white mb-2" />
+                  <div className="text-2xl font-bold text-white">147</div>
+                  <div className="text-sm text-white">Active Predictions</div>
                 </div>
-                <div className="bg-gradient-to-r from-green-50 to-green-100 border-green-200 rounded-lg p-4 text-center">
-                  <Target className="w-8 h-8 mx-auto text-green-600 mb-2" />
-                  <div className="text-2xl font-bold text-green-700">94.7%</div>
-                  <div className="text-sm text-green-600">Success Rate</div>
+                <div className="bg-black border-white rounded-lg p-4 text-center border">
+                  <Target className="w-8 h-8 mx-auto text-white mb-2" />
+                  <div className="text-2xl font-bold text-white">94.7%</div>
+                  <div className="text-sm text-white">Success Rate</div>
                 </div>
-                <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200 rounded-lg p-4 text-center">
-                  <Zap className="w-8 h-8 mx-auto text-blue-600 mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">$47M</div>
-                  <div className="text-sm text-blue-600">Market Impact</div>
+                <div className="bg-black border-white rounded-lg p-4 text-center border">
+                  <Zap className="w-8 h-8 mx-auto text-white mb-2" />
+                  <div className="text-2xl font-bold text-white">$47M</div>
+                  <div className="text-sm text-white">Market Impact</div>
                 </div>
-                <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 border-yellow-200 rounded-lg p-4 text-center">
-                  <Sparkles className="w-8 h-8 mx-auto text-yellow-600 mb-2" />
-                  <div className="text-2xl font-bold text-yellow-700">23</div>
-                  <div className="text-sm text-yellow-600">Trending Now</div>
+                <div className="bg-black border-white rounded-lg p-4 text-center border">
+                  <Sparkles className="w-8 h-8 mx-auto text-white mb-2" />
+                  <div className="text-2xl font-bold text-white">23</div>
+                  <div className="text-sm text-white">Trending Now</div>
                 </div>
               </div>
             </div>
