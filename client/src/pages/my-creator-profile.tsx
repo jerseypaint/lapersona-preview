@@ -379,9 +379,9 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Enhanced Profile Header */}
-      <div className="container max-w-7xl mx-auto px-6 -mt-24 relative z-10">
-        <div className="bg-white rounded-2xl p-8 shadow-2xl border-2 border-gray-100 backdrop-blur-sm">
-          <div className="flex flex-col xl:flex-row items-start gap-8">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 -mt-24 relative z-10">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border-2 border-black backdrop-blur-sm">
+          <div className="flex flex-col xl:flex-row items-start gap-6 xl:gap-8">
             {/* Enhanced Profile Image Section */}
             <div className="relative group flex-shrink-0">
               <div className="relative">
@@ -448,7 +448,7 @@ export default function MyCreatorProfile() {
               </div>
               
               {/* Enhanced Stats Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
                 <div className="text-center group cursor-pointer bg-white p-4 rounded-xl border-2 border-black hover:border-gray-600 transition-all duration-300">
                   <div className="flex items-center justify-center mb-2">
                     <Users className="h-6 w-6 text-black mr-2" />
@@ -540,8 +540,8 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Enhanced Story Highlights Section */}
-      <div className="container max-w-7xl mx-auto px-6 py-8">
-        <div className="bg-white rounded-2xl p-8 shadow-xl border-2 border-black">
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border-2 border-black">
           <div className="flex items-center justify-between mb-8">
             <div>
               <h2 className="text-2xl font-black text-black">Story Highlights</h2>
@@ -636,64 +636,64 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Enhanced Creator Intelligence Hub */}
-      <div className="container max-w-7xl mx-auto px-6 pb-12">
-        <div className="mb-8">
-          <h2 className="text-3xl font-black text-black mb-2">Creator Dashboard</h2>
+      <div className="container max-w-7xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-black text-black mb-2">Creator Dashboard</h2>
           <p className="text-gray-600">Manage your content, shop, NFTs, and community engagement</p>
         </div>
         
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-7 bg-white border-2 border-black shadow-xl rounded-xl p-3 gap-2">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <Camera className="h-4 w-4 mr-1" />
-              Content
+          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 bg-white border-2 border-black shadow-xl rounded-xl p-2 sm:p-3 gap-1 sm:gap-2">
+            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <Camera className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden sm:inline ml-1">Content</span>
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <ShoppingBag className="h-4 w-4 mr-1" />
-              Shop
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <ShoppingBag className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden sm:inline ml-1">Shop</span>
             </TabsTrigger>
-            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <Diamond className="h-4 w-4 mr-1" />
-              NFTs
+            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <Diamond className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden sm:inline ml-1">NFTs</span>
             </TabsTrigger>
-            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <Coins className="h-4 w-4 mr-1" />
-              Tokens
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <Coins className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden lg:inline ml-1">Tokens</span>
             </TabsTrigger>
-            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <Heart className="h-4 w-4 mr-1" />
-              Charity
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <Heart className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden lg:inline ml-1">Charity</span>
             </TabsTrigger>
-            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
-              <Video className="h-3 w-3 mr-1" />
-              <Gift className="h-3 w-3 mr-1" />
-              Live & Gifts
+            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-1 sm:px-2 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center">
+              <Video className="h-3 w-3 mr-0.5" />
+              <Gift className="h-3 w-3 mr-0.5" />
+              <span className="hidden lg:inline ml-0.5">Live & Gifts</span>
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
-              <BarChart3 className="h-4 w-4 mr-1" />
-              Analytics
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
+              <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
+              <span className="hidden lg:inline ml-1">Analytics</span>
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="posts" className="mt-8">
-            <div className="bg-white rounded-2xl p-8 border-2 border-black shadow-xl">
-              <div className="flex justify-between items-center mb-8">
+          <TabsContent value="posts" className="mt-6 sm:mt-8">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border-2 border-black shadow-xl">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-8 mb-6 sm:mb-8">
                 <div>
-                  <h3 className="text-2xl font-black text-black">Content Gallery</h3>
-                  <p className="text-gray-600 mt-1">Share your latest fashion finds and style inspiration</p>
+                  <h3 className="text-xl sm:text-2xl font-black text-black">Content Gallery</h3>
+                  <p className="text-gray-600 mt-1 text-sm sm:text-base">Share your latest fashion finds and style inspiration</p>
                 </div>
-                <div className="flex gap-3">
-                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Camera className="h-5 w-5 mr-2" />
-                    Upload Photo
+                <div className="flex flex-wrap gap-2 sm:gap-3">
+                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Camera className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Upload </span>Photo
                   </Button>
-                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Video className="h-5 w-5 mr-2" />
-                    Upload Video
+                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Upload </span>Video
                   </Button>
-                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Play className="h-5 w-5 mr-2" />
-                    Create Reel
+                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Play className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Create </span>Reel
                   </Button>
                 </div>
               </div>
@@ -1300,44 +1300,44 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="live-gifts" className="mt-8">
-            <div className="bg-white rounded-2xl p-8 border-2 border-black shadow-xl">
-              <div className="flex justify-between items-center mb-8">
+          <TabsContent value="live-gifts" className="mt-6 sm:mt-8">
+            <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border-2 border-black shadow-xl">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-8 mb-6 sm:mb-8">
                 <div>
-                  <h3 className="text-2xl font-black text-black flex items-center gap-3">
+                  <h3 className="text-xl sm:text-2xl font-black text-black flex items-center gap-2 sm:gap-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 bg-red-500 rounded-full animate-pulse"></div>
-                      Live Streaming & Gift Center
+                      <div className="w-3 h-3 sm:w-4 sm:h-4 bg-red-500 rounded-full animate-pulse"></div>
+                      <span className="text-base sm:text-2xl">Live Streaming & Gift Center</span>
                     </div>
                   </h3>
-                  <p className="text-gray-600 mt-1">Connect with your audience through live streaming and virtual gifts</p>
+                  <p className="text-gray-600 mt-1 text-sm sm:text-base">Connect with your audience through live streaming and virtual gifts</p>
                 </div>
-                <div className="flex gap-3">
-                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Video className="h-5 w-5 mr-2" />
-                    Go Live Now
+                <div className="flex flex-wrap gap-2 sm:gap-3">
+                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    Go Live<span className="hidden sm:inline"> Now</span>
                   </Button>
-                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Gift className="h-5 w-5 mr-2" />
-                    Gift Store
+                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Gift className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    Gift<span className="hidden sm:inline"> Store</span>
                   </Button>
-                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-6 py-3 border-2 border-black">
-                    <Settings className="h-5 w-5 mr-2" />
-                    Stream Settings
+                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Settings className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">Stream </span>Settings
                   </Button>
                 </div>
               </div>
 
               {/* Enhanced Combined Live & Gift Stats */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <Card className="border-2 border-black bg-white p-6 shadow-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-6 sm:mb-8">
+                <Card className="border-2 border-black bg-white p-4 sm:p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-black rounded-full">
-                      <Eye className="h-6 w-6 text-white" />
+                    <div className="p-2 sm:p-3 bg-black rounded-full">
+                      <Eye className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-700">Live Viewers</div>
-                      <div className="text-3xl font-black text-black">2,341</div>
+                      <div className="text-2xl sm:text-3xl font-black text-black">2,341</div>
                       <div className="text-xs text-gray-600 font-medium flex items-center gap-1">
                         <TrendingUp className="h-3 w-3" />
                         +234 in last 10min
@@ -1346,40 +1346,40 @@ export default function MyCreatorProfile() {
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-black bg-white p-6 shadow-lg">
+                <Card className="border-2 border-black bg-white p-4 sm:p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-black rounded-full">
-                      <Clock className="h-6 w-6 text-white" />
+                    <div className="p-2 sm:p-3 bg-black rounded-full">
+                      <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-700">Stream Time</div>
-                      <div className="text-3xl font-black text-black">2h 15m</div>
+                      <div className="text-2xl sm:text-3xl font-black text-black">2h 15m</div>
                       <div className="text-xs text-gray-600 font-medium">Peak: 3,450 viewers</div>
                     </div>
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-black bg-white p-6 shadow-lg">
+                <Card className="border-2 border-black bg-white p-4 sm:p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-black rounded-full">
-                      <Gift className="h-6 w-6 text-white" />
+                    <div className="p-2 sm:p-3 bg-black rounded-full">
+                      <Gift className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-700">Live Gifts</div>
-                      <div className="text-3xl font-black text-black">47</div>
+                      <div className="text-2xl sm:text-3xl font-black text-black">47</div>
                       <div className="text-xs text-gray-600 font-medium">3 super gifts ⭐</div>
                     </div>
                   </div>
                 </Card>
                 
-                <Card className="border-2 border-black bg-white p-6 shadow-lg">
+                <Card className="border-2 border-black bg-white p-4 sm:p-6 shadow-lg">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-black rounded-full">
-                      <DollarSign className="h-6 w-6 text-white" />
+                    <div className="p-2 sm:p-3 bg-black rounded-full">
+                      <DollarSign className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       <div className="text-sm font-semibold text-gray-700">Gift Revenue</div>
-                      <div className="text-3xl font-black text-black">$1.2K</div>
+                      <div className="text-2xl sm:text-3xl font-black text-black">$1.2K</div>
                       <div className="text-xs text-gray-600 font-medium flex items-center gap-1">
                         <TrendingUp className="h-3 w-3" />
                         +28% vs last stream
@@ -1390,35 +1390,35 @@ export default function MyCreatorProfile() {
               </div>
 
               {/* Enhanced Live Chat Interface */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
                 <div className="lg:col-span-2">
                   <Card className="border-2 border-black overflow-hidden">
                     <div className="aspect-video bg-white relative border border-gray-200">
-                      <div className="absolute top-4 left-4 z-10 flex gap-2">
-                        <Badge className="bg-red-500 text-white animate-pulse shadow-lg">● LIVE</Badge>
-                        <Badge className="bg-black/70 text-white backdrop-blur-sm">HD Quality</Badge>
+                      <div className="absolute top-2 sm:top-4 left-2 sm:left-4 z-10 flex gap-1 sm:gap-2">
+                        <Badge className="bg-red-500 text-white animate-pulse shadow-lg text-xs">● LIVE</Badge>
+                        <Badge className="bg-black/70 text-white backdrop-blur-sm text-xs">HD Quality</Badge>
                       </div>
-                      <div className="absolute top-4 right-4 z-10 flex gap-2">
-                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
-                          <Heart className="h-4 w-4 text-red-500" />
+                      <div className="absolute top-2 sm:top-4 right-2 sm:right-4 z-10 flex gap-1 sm:gap-2">
+                        <Button size="icon" variant="ghost" className="h-6 w-6 sm:h-8 sm:w-8 bg-white/90">
+                          <Heart className="h-3 w-3 sm:h-4 sm:w-4 text-red-500" />
                         </Button>
-                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
-                          <Share className="h-4 w-4" />
+                        <Button size="icon" variant="ghost" className="h-6 w-6 sm:h-8 sm:w-8 bg-white/90">
+                          <Share className="h-3 w-3 sm:h-4 sm:w-4" />
                         </Button>
                       </div>
-                      <div className="absolute inset-0 flex items-center justify-center p-8">
-                        <div className="text-center space-y-4 max-w-xs">
+                      <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-8">
+                        <div className="text-center space-y-3 sm:space-y-4 max-w-xs">
                           <div className="relative">
-                            <Video className="h-12 w-12 mx-auto text-gray-400" />
-                            <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center">
-                              <div className="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>
+                            <Video className="h-8 w-8 sm:h-12 sm:w-12 mx-auto text-gray-400" />
+                            <div className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-red-500 rounded-full flex items-center justify-center">
+                              <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 bg-white rounded-full animate-pulse"></div>
                             </div>
                           </div>
-                          <div className="space-y-2">
-                            <h4 className="text-sm font-semibold leading-relaxed">Fashion Q&A Session</h4>
+                          <div className="space-y-1 sm:space-y-2">
+                            <h4 className="text-xs sm:text-sm font-semibold leading-relaxed">Fashion Q&A Session</h4>
                             <p className="text-xs text-gray-600 leading-relaxed">Ask me anything about style & trends!</p>
                           </div>
-                          <div className="flex items-center justify-center gap-4 text-xs">
+                          <div className="flex items-center justify-center gap-3 sm:gap-4 text-xs">
                             <div className="flex items-center gap-1">
                               <Eye className="h-3 w-3" />
                               <span>2,341 watching</span>
@@ -1525,30 +1525,30 @@ export default function MyCreatorProfile() {
               </div>
 
               {/* Recent Gifts & Top Supporters */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 mt-6 sm:mt-8">
                 {/* Recent Gifts */}
-                <div className="space-y-4">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <Gift className="h-5 w-5 text-purple-500" />
+                <div className="space-y-3 sm:space-y-4">
+                  <h4 className="font-semibold flex items-center gap-2 text-sm sm:text-base">
+                    <Gift className="h-4 w-4 sm:h-5 sm:w-5 text-purple-500" />
                     Recent Gifts
                   </h4>
-                  <div className="space-y-3">
+                  <div className="space-y-2 sm:space-y-3">
                     {[
                       { id: 1, name: "Diamond Crown", emoji: "👑", value: 50, sender: "StyleKing", time: "2 min ago", message: "You're stunning!" },
                       { id: 2, name: "Golden Rose", emoji: "🌹", value: 25, sender: "FashionLover", time: "15 min ago", message: "Love your style!" },
                       { id: 3, name: "Sparkle Heart", emoji: "💖", value: 15, sender: "TrendSetter", time: "1 hour ago", message: "Keep inspiring!" }
                     ].map((gift) => (
                       <Card key={gift.id} className="border-2 border-black bg-white p-3 hover:shadow-md transition-all">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="text-xl">{gift.emoji}</div>
-                            <div>
-                              <div className="font-medium text-sm">{gift.name}</div>
-                              <div className="text-xs text-gray-600">from @{gift.sender}</div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                            <div className="text-lg sm:text-xl">{gift.emoji}</div>
+                            <div className="min-w-0 flex-1">
+                              <div className="font-medium text-xs sm:text-sm truncate">{gift.name}</div>
+                              <div className="text-xs text-gray-600 truncate">from @{gift.sender}</div>
                             </div>
                           </div>
-                          <div className="text-right">
-                            <Badge className="bg-purple-500 text-white">${gift.value}</Badge>
+                          <div className="text-right flex-shrink-0">
+                            <Badge className="bg-purple-500 text-white text-xs">${gift.value}</Badge>
                             <div className="text-xs text-gray-500 mt-1">{gift.time}</div>
                           </div>
                         </div>
@@ -1558,25 +1558,25 @@ export default function MyCreatorProfile() {
                 </div>
 
                 {/* Top Supporters */}
-                <div className="space-y-4">
-                  <h4 className="font-semibold flex items-center gap-2">
-                    <Trophy className="h-5 w-5 text-yellow-500" />
+                <div className="space-y-3 sm:space-y-4">
+                  <h4 className="font-semibold flex items-center gap-2 text-sm sm:text-base">
+                    <Trophy className="h-4 w-4 sm:h-5 sm:w-5 text-yellow-500" />
                     Top Supporters
                   </h4>
-                  <div className="space-y-3">
+                  <div className="space-y-2 sm:space-y-3">
                     {[
                       { rank: 1, user: "StyleKing", amount: 450, badge: "👑", color: "bg-gradient-to-r from-yellow-400 to-orange-500" },
                       { rank: 2, user: "FashionLover", amount: 320, badge: "🥈", color: "bg-gradient-to-r from-gray-300 to-gray-500" },
                       { rank: 3, user: "TrendSetter", amount: 280, badge: "🥉", color: "bg-gradient-to-r from-orange-400 to-yellow-600" }
                     ].map((supporter) => (
                       <Card key={supporter.rank} className="border-2 border-black bg-white p-3 text-black">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="text-2xl">{supporter.badge}</div>
-                            <div className="font-bold">@{supporter.user}</div>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                            <div className="text-xl sm:text-2xl">{supporter.badge}</div>
+                            <div className="font-bold text-sm sm:text-base truncate">@{supporter.user}</div>
                           </div>
-                          <div className="text-right">
-                            <div className="font-bold">${supporter.amount}</div>
+                          <div className="text-right flex-shrink-0">
+                            <div className="font-bold text-sm sm:text-base">${supporter.amount}</div>
                             <div className="text-xs text-gray-500">this month</div>
                           </div>
                         </div>
