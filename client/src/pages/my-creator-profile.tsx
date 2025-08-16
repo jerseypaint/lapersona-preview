@@ -643,35 +643,35 @@ export default function MyCreatorProfile() {
         </div>
         
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 bg-white border-2 border-black shadow-xl rounded-xl p-2 sm:p-3 gap-1 sm:gap-2">
-            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <Camera className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden sm:inline ml-1">Content</span>
+          <TabsList className="flex w-full overflow-x-auto bg-white border-2 border-black shadow-xl rounded-xl p-2 gap-1 scrollbar-hide">
+            <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <Camera className="h-3 w-3 mr-1" />
+              <span>Content</span>
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <ShoppingBag className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden sm:inline ml-1">Shop</span>
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <ShoppingBag className="h-3 w-3 mr-1" />
+              <span>Shop</span>
             </TabsTrigger>
-            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <Diamond className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden sm:inline ml-1">NFTs</span>
+            <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <Diamond className="h-3 w-3 mr-1" />
+              <span>NFTs</span>
             </TabsTrigger>
-            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <Coins className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden lg:inline ml-1">Tokens</span>
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <Coins className="h-3 w-3 mr-1" />
+              <span>Tokens</span>
             </TabsTrigger>
-            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <Heart className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden lg:inline ml-1">Charity</span>
+            <TabsTrigger value="charity" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <Heart className="h-3 w-3 mr-1" />
+              <span>Charity</span>
             </TabsTrigger>
-            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-1 sm:px-2 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center">
+            <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
               <Video className="h-3 w-3 mr-0.5" />
               <Gift className="h-3 w-3 mr-0.5" />
-              <span className="hidden lg:inline ml-0.5">Live & Gifts</span>
+              <span>Live & Gifts</span>
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-2 sm:px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs sm:text-sm flex items-center justify-center">
-              <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 sm:mr-1" />
-              <span className="hidden lg:inline ml-1">Analytics</span>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-xs flex items-center justify-center whitespace-nowrap">
+              <BarChart3 className="h-3 w-3 mr-1" />
+              <span>Analytics</span>
             </TabsTrigger>
           </TabsList>
 
