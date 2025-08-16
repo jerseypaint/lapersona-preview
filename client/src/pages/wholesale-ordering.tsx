@@ -11,7 +11,7 @@ import {
   Eye, Star, DollarSign, Truck, Users, CheckCircle, Clock,
   BarChart3, ArrowUpDown, ArrowUp, ArrowDown, RefreshCw,
   PlusCircle, MinusCircle, Activity, Zap, AlertCircle, Target,
-  Catalog, ArrowRight, Grid, List, ShoppingBag, Palette,
+  BookOpen, ArrowRight, Grid, List, ShoppingBag, Palette,
   Layers, Award, Globe, Leaf, Calendar, Info, FileText,
   Calculator, TrendingDown, MessageSquare, Phone, Mail, Video
 } from 'lucide-react';
@@ -47,6 +47,8 @@ interface Brand {
   minimumOrder: number;
   rating: number;
   description: string;
+  productCount: number;
+  categories: string[];
 }
 
 interface TradingUnit {
@@ -88,7 +90,9 @@ const mockBrands: Brand[] = [
     category: 'Women\'s Apparel',
     minimumOrder: 100,
     rating: 4.8,
-    description: 'Leading wholesale supplier of premium women\'s fashion'
+    description: 'Leading wholesale supplier of premium women\'s fashion',
+    productCount: 145,
+    categories: ['Women\'s Apparel', 'Accessories', 'Shoes']
   },
   {
     id: '2',
@@ -97,7 +101,9 @@ const mockBrands: Brand[] = [
     category: 'Men\'s Fashion',
     minimumOrder: 50,
     rating: 4.6,
-    description: 'Contemporary urban fashion for the modern man'
+    description: 'Contemporary urban fashion for the modern man',
+    productCount: 89,
+    categories: ['Men\'s Fashion', 'Streetwear', 'Accessories']
   }
 ];
 
@@ -1803,7 +1809,7 @@ export default function WholesaleOrdering() {
         <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
-              <Catalog className="h-6 w-6" />
+              <BookOpen className="h-6 w-6" />
               Wholesale Product Catalog
             </DialogTitle>
           </DialogHeader>
