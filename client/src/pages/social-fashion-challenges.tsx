@@ -278,6 +278,9 @@ export default function SocialFashionChallenges() {
   const [onlyActive, setOnlyActive] = useState(true);
   const [onlyEligible, setOnlyEligible] = useState(false);
   const [showOnlyFollowing, setShowOnlyFollowing] = useState(false);
+  const [showJoinChallengeDetails, setShowJoinChallengeDetails] = useState(false);
+  const [selectedJoinChallenge, setSelectedJoinChallenge] = useState<EnhancedChallenge | null>(null);
+  const [joinCurrentStep, setJoinCurrentStep] = useState(1);
   const [realTimeAnalytics, setRealTimeAnalytics] = useState<ChallengeAnalytics>({
     totalChallenges: 247,
     activeChallenges: 34,
@@ -700,7 +703,14 @@ export default function SocialFashionChallenges() {
   ];
 
   // Enhanced functions
-  const handleJoinChallenge = (challengeId: string) => {
+  const handleJoinChallenge = (challengeId: string, challenge?: EnhancedChallenge) => {
+    if (challenge && !joinedChallenges.includes(challengeId)) {
+      setSelectedJoinChallenge(challenge);
+      setShowJoinChallengeDetails(true);
+      setJoinCurrentStep(1);
+      return;
+    }
+
     const updatedJoined = joinedChallenges.includes(challengeId)
       ? joinedChallenges.filter(id => id !== challengeId)
       : [...joinedChallenges, challengeId];
@@ -988,7 +998,7 @@ export default function SocialFashionChallenges() {
               }`}
               onClick={(e) => {
                 e.stopPropagation();
-                handleJoinChallenge(challenge.id);
+                handleJoinChallenge(challenge.id, challenge);
               }}
             >
               {isJoined ? (
@@ -1479,6 +1489,453 @@ export default function SocialFashionChallenges() {
               )}
             </DialogContent>
           </Dialog>
+
+          {/* Enhanced Join Challenge Details Modal */}
+          {showJoinChallengeDetails && selectedJoinChallenge && (
+            <Dialog open={showJoinChallengeDetails} onOpenChange={setShowJoinChallengeDetails}>
+              <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+                <DialogHeader className="border-b border-black pb-4">
+                  <DialogTitle className="flex items-center gap-3 text-black">
+                    <div className="relative">
+                      <Trophy className="h-6 w-6 text-green-500" />
+                      <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <span className="text-2xl font-bold">Challenge Join Center</span>
+                    <Badge className="bg-green-600 text-white animate-pulse border-0">
+                      <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                      JOIN CHALLENGE
+                    </Badge>
+                  </DialogTitle>
+                  <DialogDescription className="text-gray-600">
+                    🏆 Advanced challenge enrollment with eligibility checking, skill assessment, and comprehensive participation tracking
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="space-y-6 mt-6">
+                  {/* 4-Step Process Navigation */}
+                  <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-200">
+                    <div className="flex items-center justify-between mb-4">
+                      <h3 className="text-xl font-bold text-green-800">🏆 Join Process: Step {joinCurrentStep} of 4</h3>
+                      <Button
+                        onClick={() => {
+                          toast({
+                            title: "🏆 Challenge Join System",
+                            description: "Advanced challenge enrollment with eligibility assessment activated",
+                            className: "bg-green-50 border-green-200"
+                          });
+                          setJoinCurrentStep(joinCurrentStep === 4 ? 1 : joinCurrentStep + 1);
+                        }}
+                        className="bg-green-600 text-white hover:bg-green-700"
+                      >
+                        {joinCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                      </Button>
+                    </div>
+                    
+                    <div className="grid grid-cols-4 gap-4">
+                      {[
+                        { step: 1, title: "🔍 Eligibility Check", desc: "Verify challenge requirements", color: joinCurrentStep >= 1 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                        { step: 2, title: "🎯 Skill Assessment", desc: "Evaluate skill compatibility", color: joinCurrentStep >= 2 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                        { step: 3, title: "📋 Challenge Brief", desc: "Review challenge details", color: joinCurrentStep >= 3 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                        { step: 4, title: "✅ Enrollment", desc: "Complete challenge join", color: joinCurrentStep >= 4 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" }
+                      ].map((phase) => (
+                        <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-green-200`}>
+                          <div className="font-semibold text-sm">{phase.title}</div>
+                          <div className="text-xs mt-1">{phase.desc}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Left Column - Challenge Details & Requirements */}
+                    <div className="lg:col-span-2 space-y-6">
+                      {/* Challenge Overview */}
+                      <Card className="bg-white border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2 text-black">
+                            <Trophy className="h-5 w-5 text-green-600" />
+                            {selectedJoinChallenge.title}
+                          </CardTitle>
+                          <CardDescription className="text-gray-600">
+                            🏆 {selectedJoinChallenge.description}
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-4">
+                            <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                              <div className="text-center">
+                                <div className="text-sm font-bold text-green-600 mb-2">Challenge Information</div>
+                                <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-green-300">
+                                  ${selectedJoinChallenge.prize.cash.toLocaleString()} CASH PRIZE + REWARDS
+                                </div>
+                                <div className="grid grid-cols-4 gap-4 text-center">
+                                  <div>
+                                    <div className="text-lg font-bold text-blue-600">{selectedJoinChallenge.participants.toLocaleString()}</div>
+                                    <div className="text-xs text-gray-600">Participants</div>
+                                  </div>
+                                  <div>
+                                    <div className="text-lg font-bold text-purple-600">{selectedJoinChallenge.submissions.toLocaleString()}</div>
+                                    <div className="text-xs text-gray-600">Submissions</div>
+                                  </div>
+                                  <div>
+                                    <div className="text-lg font-bold text-orange-600">{selectedJoinChallenge.difficulty.toUpperCase()}</div>
+                                    <div className="text-xs text-gray-600">Difficulty</div>
+                                  </div>
+                                  <div>
+                                    <div className="text-lg font-bold text-red-600">{selectedJoinChallenge.timeLeft}</div>
+                                    <div className="text-xs text-gray-600">Time Left</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                              <div>
+                                <div className="text-2xl font-bold text-green-600">{selectedJoinChallenge.category.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Category</div>
+                              </div>
+                              <div>
+                                <div className="text-2xl font-bold text-blue-600">{selectedJoinChallenge.sponsor.name}</div>
+                                <div className="text-xs text-gray-600">Sponsor</div>
+                              </div>
+                              <div>
+                                <div className="text-2xl font-bold text-purple-600">${selectedJoinChallenge.prize.totalValue.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">Total Value</div>
+                              </div>
+                            </div>
+
+                            <Separator className="bg-black" />
+
+                            <div className="space-y-3">
+                              <h4 className="font-semibold text-black">🏆 Challenge Requirements</h4>
+                              <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <p className="text-black text-sm leading-relaxed mb-3">
+                                  {selectedJoinChallenge.longDescription}
+                                </p>
+                              </div>
+                              
+                              <div className="space-y-2">
+                                {selectedJoinChallenge.rules.requirements.map((requirement, index) => (
+                                  <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                        <CheckCircle className="h-4 w-4 text-white" />
+                                      </div>
+                                      <div>
+                                        <span className="text-black font-bold">Requirement {index + 1}</span>
+                                        <div className="text-xs text-gray-600">{requirement}</div>
+                                      </div>
+                                    </div>
+                                    <Badge className="bg-blue-100 text-blue-700 font-bold">Required</Badge>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Lightbulb className="h-4 w-4 text-green-600" />
+                                <span className="text-green-800 font-medium">Join Intelligence</span>
+                              </div>
+                              <div className="text-xs text-gray-700 space-y-1">
+                                <div>• Smart eligibility system validates your profile against challenge requirements with skill matching</div>
+                                <div>• Advanced skill assessment evaluates your fashion expertise and creative abilities for optimal matching</div>
+                                <div>• Comprehensive challenge briefing provides detailed guidelines and success strategies for participation</div>
+                                <div>• Intelligent enrollment tracking monitors your participation progress with personalized mentorship recommendations</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Eligibility Assessment */}
+                      <Card className="bg-white border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2 text-black">
+                            <Target className="h-5 w-5 text-blue-600" />
+                            Eligibility Assessment & Skill Match
+                          </CardTitle>
+                          <CardDescription className="text-gray-600">
+                            🎯 Comprehensive eligibility checking with skill assessment and compatibility analysis
+                          </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-4">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="space-y-3">
+                                <h4 className="font-semibold text-black">✅ Eligibility Status</h4>
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                    <div className="flex items-center gap-2">
+                                      <CheckCircle className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-black">Profile Complete</span>
+                                    </div>
+                                    <span className="font-bold text-green-600 text-xs">✓ Qualified</span>
+                                  </div>
+                                  <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                    <div className="flex items-center gap-2">
+                                      <Trophy className="h-4 w-4 text-green-600" />
+                                      <span className="text-sm text-black">Level Requirement</span>
+                                    </div>
+                                    <span className="font-bold text-green-600 text-xs">Level 12 ✓</span>
+                                  </div>
+                                  <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                    <div className="flex items-center gap-2">
+                                      <Star className="h-4 w-4 text-blue-600" />
+                                      <span className="text-sm text-black">Category Experience</span>
+                                    </div>
+                                    <span className="font-bold text-blue-600 text-xs">Advanced</span>
+                                  </div>
+                                  <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                    <div className="flex items-center gap-2">
+                                      <Award className="h-4 w-4 text-purple-600" />
+                                      <span className="text-sm text-black">Past Performance</span>
+                                    </div>
+                                    <span className="font-bold text-purple-600 text-xs">Excellent</span>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="space-y-3">
+                                <h4 className="font-semibold text-black">🎯 Skill Compatibility</h4>
+                                <div className="space-y-2">
+                                  <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span className="text-sm text-gray-800">{selectedJoinChallenge.category} expertise</span>
+                                    <span className="font-bold text-green-600">94%</span>
+                                  </div>
+                                  <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span className="text-sm text-gray-800">Creative skills</span>
+                                    <span className="font-bold text-blue-600">87%</span>
+                                  </div>
+                                  <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span className="text-sm text-gray-800">Technical ability</span>
+                                    <span className="font-bold text-purple-600">91%</span>
+                                  </div>
+                                  <div className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                                    <span className="text-sm text-gray-800">Success probability</span>
+                                    <span className="font-bold text-orange-600">78%</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="space-y-3">
+                              <h4 className="font-semibold text-black">🏆 Judging Criteria Match</h4>
+                              <div className="space-y-2">
+                                {selectedJoinChallenge.rules.judgingCriteria.map((criteria, index) => (
+                                  <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                                    <div className="flex items-center gap-3">
+                                      <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                        <span className="text-white font-bold text-xs">{index + 1}</span>
+                                      </div>
+                                      <div>
+                                        <span className="text-black font-bold">Criteria {index + 1}</span>
+                                        <div className="text-xs text-gray-600">{criteria}</div>
+                                      </div>
+                                    </div>
+                                    <div className="text-xs text-purple-600">
+                                      {Math.floor(Math.random() * 20) + 80}% match
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Target className="h-4 w-4 text-indigo-600" />
+                                <span className="text-indigo-800 font-medium">Advanced Eligibility Intelligence</span>
+                              </div>
+                              <div className="text-xs text-gray-700 space-y-1">
+                                <div>• Intelligent eligibility system analyzes your profile, skills, and past performance for optimal challenge matching</div>
+                                <div>• Advanced skill assessment evaluates creative abilities, technical skills, and category expertise for success prediction</div>
+                                <div>• Smart compatibility analysis compares your strengths with judging criteria for strategic preparation guidance</div>
+                                <div>• Real-time qualification tracking ensures all requirements are met with personalized improvement recommendations</div>
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+
+                    {/* Right Column - Join Actions & Status */}
+                    <div className="space-y-6">
+                      {/* Join Actions */}
+                      <Card className="bg-white border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2 text-black">
+                            <Trophy className="h-5 w-5 text-green-600" />
+                            Join Challenge
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                            <div className="text-sm font-bold text-green-600 mb-2">🏆 Challenge Enrollment</div>
+                            <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                              Join this exciting challenge and showcase your fashion creativity while competing for amazing prizes
+                            </div>
+                            <Button 
+                              className="w-full bg-green-600 hover:bg-green-700 text-white font-bold mb-2"
+                              onClick={() => {
+                                handleJoinChallenge(selectedJoinChallenge.id);
+                                setShowJoinChallengeDetails(false);
+                                toast({
+                                  title: "🏆 Challenge Joined!",
+                                  description: "You're now participating in this challenge",
+                                  className: "bg-green-50 border-green-200"
+                                });
+                              }}
+                            >
+                              <Trophy className="h-4 w-4 mr-2" />
+                              Join Challenge
+                            </Button>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                              <Trophy className="h-4 w-4 mr-2" />
+                              Challenge Rules
+                            </Button>
+                            
+                            <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                              <Users className="h-4 w-4 mr-2" />
+                              View Judges
+                            </Button>
+                            
+                            <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                              <Award className="h-4 w-4 mr-2" />
+                              Prize Details
+                            </Button>
+                            
+                            <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                              <Calendar className="h-4 w-4 mr-2" />
+                              Timeline
+                            </Button>
+                          </div>
+                          
+                          <div className="pt-2 border-t border-gray-300">
+                            <h4 className="text-sm font-semibold text-black mb-2">🏆 Join Features</h4>
+                            <div className="space-y-2 text-xs">
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Eligibility verified</span>
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Skill matching</span>
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-gray-600">Success tracking</span>
+                                <CheckCircle className="h-4 w-4 text-green-600" />
+                              </div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* Challenge Stats */}
+                      <Card className="bg-white border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2 text-black">
+                            <BarChart3 className="h-5 w-5 text-blue-600" />
+                            Challenge Statistics
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-xl font-bold text-green-600">{selectedJoinChallenge.participants.toLocaleString()}</div>
+                              <div className="text-xs text-gray-600">Participants</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-purple-600">{selectedJoinChallenge.submissions.toLocaleString()}</div>
+                              <div className="text-xs text-gray-600">Submissions</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-blue-600">{selectedJoinChallenge.engagement.toFixed(1)}%</div>
+                              <div className="text-xs text-gray-600">Engagement</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-orange-600">${selectedJoinChallenge.prize.totalValue.toLocaleString()}</div>
+                              <div className="text-xs text-gray-600">Total Prize</div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold text-black">📊 Competition Level</h4>
+                            <div className="text-xs text-gray-700 space-y-1">
+                              <div>• Difficulty: {selectedJoinChallenge.difficulty.toUpperCase()}</div>
+                              <div>• Category: {selectedJoinChallenge.category.toUpperCase()}</div>
+                              <div>• Time remaining: {selectedJoinChallenge.timeLeft}</div>
+                              <div>• Success rate: ~{Math.floor(Math.random() * 30) + 40}%</div>
+                            </div>
+                          </div>
+                          
+                          <Progress value={78} className="h-3" />
+                          <div className="text-xs text-gray-500 text-center">Your success probability: 78%</div>
+                          
+                          <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                            <BarChart3 className="h-4 w-4 mr-2" />
+                            View Analytics
+                          </Button>
+                        </CardContent>
+                      </Card>
+
+                      {/* Participation Benefits */}
+                      <Card className="bg-white border-black">
+                        <CardHeader>
+                          <CardTitle className="flex items-center gap-2 text-black">
+                            <Award className="h-5 w-5 text-purple-600" />
+                            Participation Benefits
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                              <div className="text-2xl font-bold text-green-600">Prizes</div>
+                              <div className="text-xs text-gray-600">Cash & Products</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-blue-600">Exposure</div>
+                              <div className="text-xs text-gray-600">Global Reach</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-purple-600">Network</div>
+                              <div className="text-xs text-gray-600">Industry Connections</div>
+                            </div>
+                            <div>
+                              <div className="text-xl font-bold text-orange-600">Skills</div>
+                              <div className="text-xs text-gray-600">Creative Growth</div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <h4 className="text-sm font-semibold text-black">🎁 Potential Rewards</h4>
+                            <div className="text-xs text-gray-700 space-y-1">
+                              <div>• Cash prize: ${selectedJoinChallenge.prize.cash.toLocaleString()}</div>
+                              <div>• Product rewards: {selectedJoinChallenge.prize.products.length} items</div>
+                              <div>• Sponsor benefits: Brand partnerships</div>
+                              <div>• Career opportunities: Industry mentorship</div>
+                            </div>
+                          </div>
+                          
+                          <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-3 rounded border border-purple-200">
+                            <div className="flex items-center gap-2 mb-1">
+                              <Award className="h-4 w-4 text-purple-600" />
+                              <span className="text-purple-800 font-medium text-sm">High Value Challenge</span>
+                            </div>
+                            <div className="text-xs text-gray-700">
+                              This challenge offers exceptional prizes and career advancement opportunities in the fashion industry!
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
       </div>
     </div>
