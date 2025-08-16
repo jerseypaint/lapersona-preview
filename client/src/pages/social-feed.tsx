@@ -102,6 +102,8 @@ export default function SocialFeed() {
   const [joinNowDetailsStep, setJoinNowDetailsStep] = useState(1);
   const [isJoinStreamDetailsModalOpen, setIsJoinStreamDetailsModalOpen] = useState(false);
   const [joinStreamDetailsStep, setJoinStreamDetailsStep] = useState(1);
+  const [isJoinEventDetailsModalOpen, setIsJoinEventDetailsModalOpen] = useState(false);
+  const [joinEventDetailsStep, setJoinEventDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -1244,8 +1246,20 @@ export default function SocialFeed() {
                         <Badge variant="outline" className="border-black text-black">
                           {event.price}
                         </Badge>
-                        <Button size="sm" className="bg-black text-white">
-                          {event.price === "Free" ? "Join Event" : "Register"}
+                        <Button 
+                          size="sm" 
+                          className="text-white bg-purple-600 border-4 border-pink-400 hover:bg-purple-700 font-bold shadow-xl animate-pulse"
+                          onClick={() => {
+                            console.log("🎪 JOIN EVENT DETAILS: Opening comprehensive virtual event participation intelligence system...");
+                            setIsJoinEventDetailsModalOpen(true);
+                            setJoinEventDetailsStep(1);
+                            toast({
+                              title: "🎪 Event Intelligence Activated!",
+                              description: "Accessing comprehensive virtual event participation and networking analytics dashboard.",
+                            });
+                          }}
+                        >
+                          🎪 {event.price === "Free" ? "Join Event Details" : "Register Details"}
                         </Button>
                       </div>
                       <p className="text-sm text-black">
@@ -4814,6 +4828,492 @@ export default function SocialFeed() {
                         <>
                           <Play className="h-4 w-4 mr-2" />
                           Join Fashion Stream
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Join Event Details Modal */}
+          <Dialog open={isJoinEventDetailsModalOpen} onOpenChange={setIsJoinEventDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Calendar className="h-6 w-6 mr-2 text-purple-600" />
+                  Event Intelligence Hub - Step {joinEventDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= joinEventDetailsStep ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < joinEventDetailsStep ? 'bg-purple-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {joinEventDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎪 Virtual Event Experience</h3>
+                      <p className="text-gray-600 mb-6">Immersive virtual fashion events with expert sessions, networking opportunities, and exclusive access to industry professionals</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                        <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                          <Monitor className="h-5 w-5 mr-2" />
+                          Event Technology
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Platform:</span>
+                            <span className="font-bold text-purple-900">VR Ready</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Video Quality:</span>
+                            <span className="font-bold text-purple-900">4K Streaming</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Capacity:</span>
+                            <span className="font-bold text-purple-900">Unlimited</span>
+                          </div>
+                          <Progress value={98} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                        <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                          <Star className="h-5 w-5 mr-2" />
+                          Event Features
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Expert Sessions:</span>
+                            <span className="font-bold text-pink-900">Live</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Networking:</span>
+                            <span className="font-bold text-pink-900">Interactive</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-pink-700">Resources:</span>
+                            <span className="font-bold text-pink-900">Premium</span>
+                          </div>
+                          <Progress value={95} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Calendar className="h-5 w-5 mr-2 text-purple-400" />
+                        Real-Time Event Statistics
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-purple-400">45,892</div>
+                          <div className="text-sm text-gray-300">Registered</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-pink-400">247</div>
+                          <div className="text-sm text-gray-300">Expert Speakers</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-green-400">96.8%</div>
+                          <div className="text-sm text-gray-300">Satisfaction Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-blue-400">156</div>
+                          <div className="text-sm text-gray-300">Global Events</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinEventDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎯 Expert Sessions & Workshops</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive learning experiences with industry leaders and hands-on fashion masterclasses</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                        <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                          <GraduationCap className="h-4 w-4 mr-2" />
+                          Masterclasses
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Sessions Available:</span>
+                            <span className="font-medium">24</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Expert Instructors:</span>
+                            <span className="font-medium">18</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Duration:</span>
+                            <span className="font-medium">2-4 hours</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-teal-50 border border-teal-200 rounded-lg">
+                        <h4 className="font-semibold text-teal-800 mb-3 flex items-center">
+                          <Users className="h-4 w-4 mr-2" />
+                          Panel Discussions
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Live Panels:</span>
+                            <span className="font-medium">12</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Industry Leaders:</span>
+                            <span className="font-medium">36</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Q&A Sessions:</span>
+                            <span className="font-medium">Interactive</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3 flex items-center">
+                          <Award className="h-4 w-4 mr-2" />
+                          Certifications
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Certificates:</span>
+                            <span className="font-medium">Professional</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Completion Rate:</span>
+                            <span className="font-medium">89%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Industry Recognition:</span>
+                            <span className="font-medium">Accredited</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Clock className="h-5 w-5 mr-2" />
+                        Session Schedule
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Today's Sessions</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>10:00 AM - Fashion Trends 2025:</span>
+                              <span className="font-medium text-green-600">Live Now</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>2:00 PM - Sustainable Fashion:</span>
+                              <span className="font-medium text-blue-600">Upcoming</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>4:00 PM - Digital Marketing:</span>
+                              <span className="font-medium text-purple-600">Premium</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>6:00 PM - Brand Building:</span>
+                              <span className="font-medium text-orange-600">Workshop</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Featured Speakers</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Anna Wintour:</span>
+                              <span className="font-medium">Vogue Editor</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Virgil Abloh:</span>
+                              <span className="font-medium">Off-White Founder</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Stella McCartney:</span>
+                              <span className="font-medium">Sustainable Fashion</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Marc Jacobs:</span>
+                              <span className="font-medium">Design Innovation</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinEventDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🤝 Networking & Collaboration</h3>
+                      <p className="text-gray-600 mb-6">Professional networking opportunities with AI-powered matchmaking and collaborative project platforms</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                        <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                          <Handshake className="h-5 w-5 mr-2" />
+                          Smart Networking
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-cyan-600 mb-1">AI Matchmaking</div>
+                            <div className="text-lg font-bold text-cyan-800">96% Success</div>
+                            <div className="text-xs text-cyan-600">Professional connections</div>
+                            <Progress value={96} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-cyan-600 mb-1">Active Connections</div>
+                            <div className="text-lg font-bold text-cyan-800">12,847</div>
+                            <div className="text-xs text-cyan-600">Real-time networking</div>
+                            <Progress value={89} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-cyan-600 mb-1">Collaboration Rate</div>
+                            <div className="text-lg font-bold text-cyan-800">84.3%</div>
+                            <div className="text-xs text-cyan-600">Project partnerships</div>
+                            <Progress value={84.3} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
+                        <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                          <Target className="h-5 w-5 mr-2" />
+                          Project Opportunities
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Active Projects</div>
+                            <div className="text-lg font-bold text-emerald-800">347</div>
+                            <div className="text-xs text-emerald-600">Collaboration opportunities</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Success Stories</div>
+                            <div className="text-lg font-bold text-emerald-800">1,847</div>
+                            <div className="text-xs text-emerald-600">Completed collaborations</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-emerald-600 mb-1">Industry Reach</div>
+                            <div className="text-lg font-bold text-emerald-800">Global</div>
+                            <div className="text-xs text-emerald-600">Worldwide connections</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Users className="h-5 w-5 mr-2 text-purple-400" />
+                        Event Networking Intelligence
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Connection Quality</div>
+                          <div className="text-2xl font-bold text-purple-400">Premium</div>
+                          <div className="text-xs text-purple-300">Industry professionals</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Match Accuracy</div>
+                          <div className="text-2xl font-bold text-cyan-400">96%</div>
+                          <div className="text-xs text-cyan-300">AI-powered matching</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Collaboration Rate</div>
+                          <div className="text-2xl font-bold text-emerald-400">84.3%</div>
+                          <div className="text-xs text-emerald-300">Project success rate</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {joinEventDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎁 Exclusive Access & Benefits</h3>
+                      <p className="text-gray-600 mb-6">Premium resources, exclusive content, and post-event benefits for comprehensive fashion education</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                        <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                          <Crown className="h-5 w-5 mr-2" />
+                          Premium Resources
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                            <div className="font-medium text-amber-800 mb-2">Resource Library</div>
+                            <div className="text-2xl font-bold text-amber-600">2,847</div>
+                            <div className="text-sm text-amber-700">Premium materials</div>
+                          </div>
+                          <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                            <div className="font-medium text-amber-800 mb-2">Video Content</div>
+                            <div className="text-lg font-bold text-amber-600">450+ Hours</div>
+                            <div className="text-sm text-amber-700">Exclusive recordings</div>
+                          </div>
+                          <div className="p-4 bg-white border border-amber-200 rounded-lg">
+                            <div className="font-medium text-amber-800 mb-2">Access Duration</div>
+                            <div className="text-lg font-bold text-amber-600">Lifetime</div>
+                            <div className="text-sm text-amber-700">Unlimited access</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                        <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                          <Gift className="h-5 w-5 mr-2" />
+                          Event Benefits
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Certificate</div>
+                            <div className="text-2xl font-bold text-rose-800">Professional</div>
+                            <div className="text-xs text-rose-600">Industry recognized</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Community Access</div>
+                            <div className="text-2xl font-bold text-rose-800">VIP</div>
+                            <div className="text-xs text-rose-600">Exclusive networking</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-rose-600 mb-1">Future Events</div>
+                            <div className="text-2xl font-bold text-rose-800">Priority</div>
+                            <div className="text-xs text-rose-600">Early bird access</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Calendar className="h-5 w-5 mr-2 text-purple-400" />
+                        Event Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-purple-300 mb-3">Key Features</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Event Type:</span>
+                              <span className="text-purple-400 font-medium">Virtual Fashion Week</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Speakers:</span>
+                              <span className="text-pink-400 font-medium">247 Experts</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Networking:</span>
+                              <span className="text-cyan-400 font-medium">AI-Powered</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Resources:</span>
+                              <span className="text-amber-400 font-medium">Premium</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-purple-300 mb-3">Event Benefits</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Expert Masterclasses</div>
+                              <div className="text-sm text-gray-400">24 live sessions with industry leaders</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Professional Networking</div>
+                              <div className="text-sm text-gray-400">Connect with 45,892 fashion professionals</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Lifetime Access</div>
+                              <div className="text-sm text-gray-400">450+ hours of premium content</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {joinEventDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setJoinEventDetailsStep(joinEventDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {joinEventDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to join this exclusive fashion event?</div>
+                        <div className="text-lg font-bold text-black">45,892 registered • 247 experts • Premium resources</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (joinEventDetailsStep < 4) {
+                          setJoinEventDetailsStep(joinEventDetailsStep + 1);
+                        } else {
+                          // Complete event joining
+                          toast({
+                            title: "🎪 Event Registration Successful!",
+                            description: "Registered for virtual fashion event with expert sessions, premium networking, and lifetime access to resources.",
+                          });
+                          setIsJoinEventDetailsModalOpen(false);
+                          setJoinEventDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {joinEventDetailsStep === 4 ? (
+                        <>
+                          <Calendar className="h-4 w-4 mr-2" />
+                          Join Fashion Event
                         </>
                       ) : (
                         <>
