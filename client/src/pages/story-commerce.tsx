@@ -28,7 +28,13 @@ import {
   Camera,
   Video,
   Palette,
-  Sparkles
+  Sparkles,
+  ChevronRight,
+  Award,
+  Target,
+  Gem,
+  Crown,
+  Progress
 } from 'lucide-react';
 
 interface StoryContent {
@@ -105,6 +111,8 @@ export default function StoryCommerce() {
   const [currentTime, setCurrentTime] = useState(0);
   const [selectedCreator, setSelectedCreator] = useState('');
   const [showAnalytics, setShowAnalytics] = useState(false);
+  const [isPhotoStoryModalOpen, setIsPhotoStoryModalOpen] = useState(false);
+  const [photoStoryStep, setPhotoStoryStep] = useState(1);
   const { toast } = useToast();
 
   // Mock data - replace with actual API calls
@@ -571,9 +579,20 @@ export default function StoryCommerce() {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Button className="h-32 bg-black hover:bg-gray-800 text-white flex flex-col items-center justify-center gap-2">
+                  <Button 
+                    className="h-32 bg-gradient-to-r from-rose-600 to-pink-500 text-white hover:from-rose-700 hover:to-pink-600 font-bold shadow-xl animate-pulse border-4 border-yellow-400 flex flex-col items-center justify-center gap-2"
+                    onClick={() => {
+                      console.log("📸 PHOTO STORY DETAILS: Opening comprehensive photo story intelligence system...");
+                      setIsPhotoStoryModalOpen(true);
+                      setPhotoStoryStep(1);
+                      toast({
+                        title: "📸 Photo Story Intelligence Hub Activated!",
+                        description: "Accessing comprehensive photo story creation and monetization intelligence dashboard.",
+                      });
+                    }}
+                  >
                     <Camera size={32} />
-                    <span>Photo Story</span>
+                    <span>📸 Photo Story Details</span>
                   </Button>
                   <Button className="h-32 bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white flex flex-col items-center justify-center gap-2">
                     <Video size={32} />
@@ -605,6 +624,547 @@ export default function StoryCommerce() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Photo Story Details Modal */}
+      <Dialog open={isPhotoStoryModalOpen} onOpenChange={setIsPhotoStoryModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Camera className="h-6 w-6 mr-2 text-rose-600" />
+              Photo Story Intelligence Hub - Step {photoStoryStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= photoStoryStep ? 'bg-gradient-to-r from-rose-600 to-pink-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < photoStoryStep ? 'bg-gradient-to-r from-rose-600 to-pink-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {photoStoryStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">📸 Advanced Photo Story Creation</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive photo story intelligence with advanced creation tools, monetization optimization, and audience engagement analytics</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                    <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                      <Camera className="h-5 w-5 mr-2" />
+                      Visual Creation Suite
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Photo Enhancement:</span>
+                        <span className="font-bold text-rose-900">AI-Powered</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Filter Collection:</span>
+                        <span className="font-bold text-rose-900">347 Premium</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-rose-700">Product Tagging:</span>
+                        <span className="font-bold text-rose-900">Smart Detection</span>
+                      </div>
+                      <div className="w-full bg-rose-200 rounded-full h-2">
+                        <div className="bg-rose-600 h-2 rounded-full w-[94%]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100 border border-pink-200 rounded-lg">
+                    <h4 className="font-bold text-pink-800 text-lg mb-4 flex items-center">
+                      <Sparkles className="h-5 w-5 mr-2" />
+                      Engagement Analytics
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Engagement Rate:</span>
+                        <span className="font-bold text-pink-900">8.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Conversion Score:</span>
+                        <span className="font-bold text-pink-900">94.2%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-pink-700">Audience Reach:</span>
+                        <span className="font-bold text-pink-900">147K</span>
+                      </div>
+                      <div className="w-full bg-pink-200 rounded-full h-2">
+                        <div className="bg-pink-600 h-2 rounded-full w-[87%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2 text-rose-400" />
+                    Photo Story Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-rose-400">347</div>
+                      <div className="text-sm text-gray-300">Premium Filters</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-pink-400">147K</div>
+                      <div className="text-sm text-gray-300">Audience Reach</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">94.2%</div>
+                      <div className="text-sm text-gray-300">Conversion Rate</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">AI</div>
+                      <div className="text-sm text-gray-300">Enhancement</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {photoStoryStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">💰 Monetization Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced monetization strategies with revenue optimization, brand partnerships, and audience conversion analytics</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3 flex items-center">
+                      <DollarSign className="h-4 w-4 mr-2" />
+                      Revenue Streams
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Product Sales:</span>
+                        <span className="font-medium">$2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Brand Partnerships:</span>
+                        <span className="font-medium">$1,250</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-green-700">Premium Content:</span>
+                        <span className="font-medium">$892</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                      <Target className="h-4 w-4 mr-2" />
+                      Conversion Analytics
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Click-Through Rate:</span>
+                        <span className="font-medium">12.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Purchase Rate:</span>
+                        <span className="font-medium">7.8%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-blue-700">Revenue Per View:</span>
+                        <span className="font-medium">$0.84</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                      <Crown className="h-4 w-4 mr-2" />
+                      Premium Features
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">VIP Subscribers:</span>
+                        <span className="font-medium">2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Exclusive Access:</span>
+                        <span className="font-medium">Premium</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Monthly Revenue:</span>
+                        <span className="font-medium">$12,450</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2" />
+                    Revenue Optimization Strategies
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">High-Converting Products</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Luxury Skincare Set:</span>
+                          <span className="font-medium text-green-600">14.2% conversion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Designer Sunglasses:</span>
+                          <span className="font-medium text-blue-600">11.8% conversion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Premium Makeup Kit:</span>
+                          <span className="font-medium text-purple-600">9.4% conversion</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Fashion Accessories:</span>
+                          <span className="font-medium text-rose-600">7.9% conversion</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Optimization Opportunities</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Peak Posting Time:</span>
+                          <span className="font-medium">7-9 PM EST</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Best Performing Tags:</span>
+                          <span className="font-medium">#luxury #beauty</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Audience Demographics:</span>
+                          <span className="font-medium">25-34F Premium</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Engagement Window:</span>
+                          <span className="font-medium">4-6 hours</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {photoStoryStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎯 Advanced Creation Tools</h3>
+                  <p className="text-gray-600 mb-6">Professional photo story creation with AI enhancement, brand collaboration tools, and advanced editing capabilities</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                    <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                      <Palette className="h-5 w-5 mr-2" />
+                      AI Enhancement Suite
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Smart Filters</div>
+                          <div className="text-sm text-indigo-600">347 Available</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">AI-powered filter recommendations based on content</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Enhancement Level</div>
+                          <div className="w-full bg-indigo-200 rounded-full h-2">
+                            <div className="bg-indigo-600 h-2 rounded-full w-[96%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Auto-Enhancement</div>
+                          <div className="text-sm text-indigo-600">Premium</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">Automatic lighting, color, and composition optimization</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Processing Speed</div>
+                          <div className="w-full bg-indigo-200 rounded-full h-2">
+                            <div className="bg-indigo-600 h-2 rounded-full w-[100%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-indigo-800">Product Detection</div>
+                          <div className="text-sm text-indigo-600">AI-Powered</div>
+                        </div>
+                        <div className="text-sm text-indigo-700">Automatic product identification and tagging</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-indigo-600 mb-1">Accuracy Rate</div>
+                          <div className="w-full bg-indigo-200 rounded-full h-2">
+                            <div className="bg-indigo-600 h-2 rounded-full w-[94%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                    <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                      <Gift className="h-5 w-5 mr-2" />
+                      Brand Collaboration
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Active Partnerships</div>
+                        <div className="text-2xl font-bold text-amber-800">12</div>
+                        <div className="text-xs text-amber-600">Premium brand collaborations</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Campaign Revenue</div>
+                        <div className="text-2xl font-bold text-amber-800">$8,470</div>
+                        <div className="text-xs text-amber-600">Monthly partnership earnings</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Brand Rating</div>
+                        <div className="text-2xl font-bold text-amber-800">4.9★</div>
+                        <div className="text-xs text-amber-600">Partner satisfaction score</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-rose-400" />
+                    Creation Tool Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Basic Creation</div>
+                      <div className="text-2xl font-bold text-gray-400">Standard</div>
+                      <div className="text-xs text-gray-500">Basic filters, manual tagging</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Pro Creation</div>
+                      <div className="text-2xl font-bold text-blue-400">Enhanced</div>
+                      <div className="text-xs text-blue-300">Advanced tools, AI assistance</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-rose-400">
+                      <div className="text-sm text-rose-300 mb-2">AI-Powered Creation</div>
+                      <div className="text-2xl font-bold text-rose-400">Ultimate</div>
+                      <div className="text-xs text-rose-300">Full AI suite, brand partnerships</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {photoStoryStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🏆 Complete Story Portfolio</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive photo story intelligence with portfolio analytics, audience insights, and complete monetization management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
+                    <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Portfolio Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Total Story Revenue</div>
+                        <div className="text-2xl font-bold text-cyan-600">$47,290</div>
+                        <div className="text-sm text-cyan-700">Lifetime photo story earnings</div>
+                      </div>
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Engagement Growth</div>
+                        <div className="text-lg font-bold text-cyan-600">287%</div>
+                        <div className="text-sm text-cyan-700">Audience engagement increase</div>
+                      </div>
+                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
+                        <div className="font-medium text-cyan-800 mb-2">Creator Score</div>
+                        <div className="text-lg font-bold text-cyan-600">Elite</div>
+                        <div className="text-sm text-cyan-700">Top-tier creator classification</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
+                    <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Creator Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-emerald-600 mb-1">Creator Tier Level</div>
+                        <div className="text-2xl font-bold text-emerald-800">Elite</div>
+                        <div className="text-xs text-emerald-600">Maximum creation privileges</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-emerald-600 mb-1">Published Stories</div>
+                        <div className="text-2xl font-bold text-emerald-800">247</div>
+                        <div className="text-xs text-emerald-600">Total photo stories created</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-emerald-600 mb-1">Success Rate</div>
+                        <div className="text-2xl font-bold text-emerald-800">94.7%</div>
+                        <div className="text-xs text-emerald-600">Content performance accuracy</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-rose-200 rounded-lg">
+                  <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                    <Camera className="h-5 w-5 mr-2" />
+                    Available Creation Packages
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-rose-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-rose-800 mb-2">Luxury Lifestyle Package</h5>
+                          <div className="text-sm text-rose-700">PREMIUM • 347 filters</div>
+                          <div className="text-xs text-rose-600">AI enhancement suite included</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-rose-800 mb-2">Fashion Elite Collection</h5>
+                          <div className="text-sm text-rose-700">EXCLUSIVE • Brand partnerships</div>
+                          <div className="text-xs text-rose-600">Professional collaboration tools</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-rose-800 mb-2">Creator Pro Studio</h5>
+                          <div className="text-sm text-rose-700">ULTIMATE • Full AI suite</div>
+                          <div className="text-xs text-rose-600">Complete monetization system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Camera className="h-5 w-5 mr-2 text-rose-400" />
+                    Photo Story Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-rose-300 mb-3">Creator Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Creator Tier:</span>
+                          <span className="text-rose-400 font-medium">Elite Level</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">AI Enhancement:</span>
+                          <span className="text-pink-400 font-medium">347 filters</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Revenue Growth:</span>
+                          <span className="text-green-400 font-medium">287%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Success Rate:</span>
+                          <span className="text-blue-400 font-medium">94.7%</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-rose-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Photo Enhancement</div>
+                          <div className="text-sm text-gray-400">AI-powered visual optimization suite</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Brand Partnership Access</div>
+                          <div className="text-sm text-gray-400">Premium collaboration opportunities</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Monetization Analytics</div>
+                          <div className="text-sm text-gray-400">Complete revenue optimization system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {photoStoryStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setPhotoStoryStep(photoStoryStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {photoStoryStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access elite photo story creation?</div>
+                    <div className="text-lg font-bold text-black">
+                      347 AI filters • Elite tier • 94.7% success rate
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-rose-600 to-pink-500 text-white hover:from-rose-700 hover:to-pink-600"
+                  onClick={() => {
+                    if (photoStoryStep < 4) {
+                      setPhotoStoryStep(photoStoryStep + 1);
+                    } else {
+                      // Complete photo story creation activation
+                      toast({
+                        title: "📸 Photo Story Intelligence Activated!",
+                        description: "Elite photo story creation activated with AI enhancement, brand partnerships, and monetization analytics.",
+                      });
+                      setIsPhotoStoryModalOpen(false);
+                      setPhotoStoryStep(1);
+                    }
+                  }}
+                >
+                  {photoStoryStep === 4 ? (
+                    <>
+                      <Crown className="h-4 w-4 mr-2" />
+                      Activate Elite Creation
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
