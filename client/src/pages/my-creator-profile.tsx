@@ -42,7 +42,7 @@ export default function MyCreatorProfile() {
   const [showAnalytics, setShowAnalytics] = useState(false);
   const [showTokenManager, setShowTokenManager] = useState(false);
   const [showContentStudio, setShowContentStudio] = useState(false);
-  const [showCollaborations, setShowCollaborations] = useState(false);
+
   const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
   const [showNFTStudio, setShowNFTStudio] = useState(false);
 
@@ -244,40 +244,7 @@ export default function MyCreatorProfile() {
     }, 4300);
   };
 
-  // Collaboration Hub
-  const handleCollaborations = async () => {
-    setShowCollaborations(true);
-    
-    toast({
-      title: "Collaboration Intelligence",
-      description: "Initializing advanced creator collaboration and partnership management system...",
-      duration: 2100,
-    });
 
-    setTimeout(() => {
-      toast({
-        title: "Network Analysis Processing",
-        description: "Analyzing creator ecosystem and partnership opportunities with social intelligence algorithms...",
-        duration: 2300,
-      });
-    }, 1600);
-
-    setTimeout(() => {
-      toast({
-        title: "Partnership Optimization",
-        description: "Computing optimal collaboration strategies and revenue sharing models...",
-        duration: 2500,
-      });
-    }, 2900);
-
-    setTimeout(() => {
-      toast({
-        title: "Collaboration Hub Ready",
-        description: "Advanced collaboration intelligence activated with comprehensive partnership management features",
-        duration: 2700,
-      });
-    }, 4400);
-  };
 
   // Revenue Dashboard
   const handleRevenueDashboard = async () => {
@@ -446,10 +413,7 @@ export default function MyCreatorProfile() {
                   <Diamond className="h-4 w-4 mr-2" />
                   NFT Studio
                 </Button>
-                <Button onClick={handleCollaborations} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
-                  <Users className="h-4 w-4 mr-2" />
-                  Collaborate
-                </Button>
+
               </div>
             </div>
           </div>
@@ -505,7 +469,7 @@ export default function MyCreatorProfile() {
       {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-7 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <Camera className="h-4 w-4 mr-1" />
               Posts
@@ -529,10 +493,6 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white">
               <DollarSign className="h-4 w-4 mr-1" />
               Revenue
-            </TabsTrigger>
-            <TabsTrigger value="collaborations" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              <Users className="h-4 w-4 mr-1" />
-              Collabs
             </TabsTrigger>
           </TabsList>
 
@@ -694,12 +654,14 @@ export default function MyCreatorProfile() {
           <TabsContent value="analytics" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Performance Analytics</h3>
+                <h3 className="text-lg font-semibold">Performance Analytics & Collaborations</h3>
                 <Button onClick={handleAnalytics} className="bg-black text-white hover:bg-gray-800">
                   <BarChart3 className="h-4 w-4 mr-2" />
                   View Dashboard
                 </Button>
               </div>
+              
+              {/* Performance Metrics */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <Card className="border-2 border-black p-6">
                   <div className="space-y-2">
@@ -724,11 +686,11 @@ export default function MyCreatorProfile() {
                 <Card className="border-2 border-black p-6">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Followers</span>
+                      <span className="text-sm text-gray-600">Collaborations</span>
                       <Users className="h-4 w-4 text-purple-500" />
                     </div>
-                    <div className="text-2xl font-bold">1.2M</div>
-                    <div className="text-sm text-green-600">+12.5K this month</div>
+                    <div className="text-2xl font-bold">23</div>
+                    <div className="text-sm text-green-600">+5 this month</div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-6">
@@ -739,6 +701,75 @@ export default function MyCreatorProfile() {
                     </div>
                     <div className="text-2xl font-bold">$45.2K</div>
                     <div className="text-sm text-green-600">+28% this month</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Collaboration Analytics - Backend Data Only */}
+              <div className="bg-gray-50 p-6 rounded-lg border-2 border-gray-200">
+                <h4 className="font-semibold mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-purple-500" />
+                  Collaboration Analytics (Private Backend Data)
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Card className="border border-gray-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Active Partnerships</div>
+                      <div className="text-xl font-bold">8</div>
+                      <div className="text-xs text-gray-500">2 new this week</div>
+                    </div>
+                  </Card>
+                  <Card className="border border-gray-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Pending Requests</div>
+                      <div className="text-xl font-bold">12</div>
+                      <div className="text-xs text-gray-500">4 high priority</div>
+                    </div>
+                  </Card>
+                  <Card className="border border-gray-300 p-4">
+                    <div className="space-y-2">
+                      <div className="text-sm text-gray-600">Collaboration ROI</div>
+                      <div className="text-xl font-bold">245%</div>
+                      <div className="text-xs text-gray-500">+15% this quarter</div>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+
+              {/* Additional Analytics */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <h4 className="font-semibold mb-4">Content Performance</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Post Reach</span>
+                      <span className="font-medium">1.8M avg</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Story Views</span>
+                      <span className="font-medium">485K avg</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Video Completion</span>
+                      <span className="font-medium">78%</span>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <h4 className="font-semibold mb-4">Audience Insights</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Primary Age Group</span>
+                      <span className="font-medium">25-34 (42%)</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Top Location</span>
+                      <span className="font-medium">United States</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm">Peak Activity</span>
+                      <span className="font-medium">6-8 PM EST</span>
+                    </div>
                   </div>
                 </Card>
               </div>
@@ -789,57 +820,7 @@ export default function MyCreatorProfile() {
             </div>
           </TabsContent>
 
-          <TabsContent value="collaborations" className="mt-6">
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Creator Collaborations</h3>
-                <Button onClick={handleCollaborations} className="bg-black text-white hover:bg-gray-800">
-                  <Users className="h-4 w-4 mr-2" />
-                  Find Collaborators
-                </Button>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Active Collaborations</h4>
-                    <div className="space-y-3">
-                      {[1, 2, 3].map((collab) => (
-                        <div key={collab} className="flex items-center gap-3 p-3 border border-gray-200 rounded">
-                          <Avatar className="h-10 w-10">
-                            <AvatarFallback>C{collab}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1">
-                            <p className="font-medium">Creator Partner {collab}</p>
-                            <p className="text-sm text-gray-600">Fashion Campaign</p>
-                          </div>
-                          <Badge className="bg-green-100 text-green-800">Active</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Card>
-                <Card className="border-2 border-black p-6">
-                  <div className="space-y-4">
-                    <h4 className="font-semibold">Collaboration Requests</h4>
-                    <div className="space-y-3">
-                      {[1, 2].map((request) => (
-                        <div key={request} className="flex items-center gap-3 p-3 border border-gray-200 rounded">
-                          <Avatar className="h-10 w-10">
-                            <AvatarFallback>R{request}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1">
-                            <p className="font-medium">Brand Partner {request}</p>
-                            <p className="text-sm text-gray-600">Product Launch</p>
-                          </div>
-                          <Badge className="bg-yellow-100 text-yellow-800">Pending</Badge>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </Card>
-              </div>
-            </div>
-          </TabsContent>
+
 
 
         </Tabs>
@@ -1127,6 +1108,62 @@ export default function MyCreatorProfile() {
                       <div className="flex items-center justify-between">
                         <span>Marketing</span>
                         <Badge className="bg-gray-100 text-gray-800 text-xs">Off</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Collaboration Management - Private Backend */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold border-b border-gray-200 pb-2 flex items-center gap-2">
+                <Users className="h-5 w-5 text-purple-500" />
+                Collaboration Management (Private)
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Partnership Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Accept New Requests</span>
+                        <Badge className="bg-green-100 text-green-800">Open</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Auto-Approval</span>
+                        <Badge className="bg-gray-100 text-gray-800">Manual</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Partnership Tier</span>
+                        <Badge className="bg-blue-100 text-blue-800">Premium</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Brand Collaboration</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Request Management</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Pending Requests</span>
+                        <Badge className="bg-yellow-100 text-yellow-800">12</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Active Partnerships</span>
+                        <Badge className="bg-green-100 text-green-800">8</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Response Time</span>
+                        <Badge className="bg-blue-100 text-blue-800">24hrs</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Success Rate</span>
+                        <Badge className="bg-green-100 text-green-800">94%</Badge>
                       </div>
                     </div>
                   </div>
