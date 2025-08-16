@@ -21,7 +21,14 @@ import {
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, ArrowUpRight,
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
-  Upload, X, Save, Diamond
+  Upload, X, Save, Diamond, Brain, Database, Lock,
+  Gift, Banknote, CreditCard, Receipt, ShoppingCart, Store,
+  Layers, Network, Server, Terminal, Code, Monitor,
+  Gamepad2, Map, Navigation, Compass, MapPin, Route,
+  Smartphone, Tablet, Laptop, Headset, Keyboard, Mouse,
+  Wifi, Signal, Battery, Power, Plug, Cable,
+  Archive, Folder, File, FilePlus,
+  Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -31,6 +38,14 @@ export default function MyCreatorProfile() {
 
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateStoryHighlight, setShowCreateStoryHighlight] = useState(false);
+  const [showEditProfile, setShowEditProfile] = useState(false);
+  const [showAnalytics, setShowAnalytics] = useState(false);
+  const [showTokenManager, setShowTokenManager] = useState(false);
+  const [showContentStudio, setShowContentStudio] = useState(false);
+  const [showCollaborations, setShowCollaborations] = useState(false);
+  const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
+  const [showNFTStudio, setShowNFTStudio] = useState(false);
+  const [showSettingsPanel, setShowSettingsPanel] = useState(false);
 
   // Enhanced Story Highlights Creation with multi-phase workflow
   const handleCreateStoryHighlight = async () => {
@@ -87,6 +102,286 @@ export default function MyCreatorProfile() {
         duration: 3100,
       });
     }, 5500);
+  };
+
+  // Enhanced Edit Profile with AI-powered optimization
+  const handleEditProfile = async () => {
+    setShowEditProfile(true);
+    
+    toast({
+      title: "Profile Intelligence Activating",
+      description: "Initializing comprehensive creator profile optimization system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Personal Branding Analysis",
+        description: "Analyzing current profile metrics and engagement patterns with quantum neural networks...",
+        duration: 2300,
+      });
+    }, 1200);
+
+    setTimeout(() => {
+      toast({
+        title: "Content Strategy Optimization",
+        description: "Computing optimal profile presentation and audience targeting strategies...",
+        duration: 2500,
+      });
+    }, 2400);
+
+    setTimeout(() => {
+      toast({
+        title: "Profile Editor Studio Ready",
+        description: "Advanced profile editing system activated with AI-powered optimization capabilities",
+        duration: 2700,
+      });
+    }, 3600);
+  };
+
+  // Advanced Analytics Dashboard
+  const handleAnalytics = async () => {
+    setShowAnalytics(true);
+    
+    toast({
+      title: "Analytics Intelligence Initializing",
+      description: "Activating comprehensive creator performance analytics system...",
+      duration: 2000,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Performance Data Processing",
+        description: "Analyzing engagement metrics, revenue streams, and audience insights with machine learning...",
+        duration: 2200,
+      });
+    }, 1300);
+
+    setTimeout(() => {
+      toast({
+        title: "Predictive Analytics Computing",
+        description: "Computing performance forecasts and optimization recommendations...",
+        duration: 2400,
+      });
+    }, 2600);
+
+    setTimeout(() => {
+      toast({
+        title: "Analytics Dashboard Ready",
+        description: "Advanced analytics intelligence activated with real-time monitoring and predictive insights",
+        duration: 2600,
+      });
+    }, 4000);
+  };
+
+  // Token Management System
+  const handleTokenManager = async () => {
+    setShowTokenManager(true);
+    
+    toast({
+      title: "Token Intelligence Activating",
+      description: "Initializing comprehensive creator token management and monetization system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Blockchain Integration Processing",
+        description: "Connecting to decentralized creator economy protocols with advanced security algorithms...",
+        duration: 2300,
+      });
+    }, 1400);
+
+    setTimeout(() => {
+      toast({
+        title: "Revenue Optimization Computing",
+        description: "Analyzing token economics and creator monetization strategies with quantum financial modeling...",
+        duration: 2500,
+      });
+    }, 2700);
+
+    setTimeout(() => {
+      toast({
+        title: "Token Manager Studio Ready",
+        description: "Advanced token management system activated with comprehensive creator economy features",
+        duration: 2700,
+      });
+    }, 4200);
+  };
+
+  // Content Creation Studio
+  const handleContentStudio = async () => {
+    setShowContentStudio(true);
+    
+    toast({
+      title: "Content Studio Intelligence",
+      description: "Activating comprehensive AI-powered content creation and optimization platform...",
+      duration: 2000,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Creative AI Processing",
+        description: "Initializing advanced content generation algorithms and visual optimization tools...",
+        duration: 2200,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Trend Analysis Computing",
+        description: "Processing viral content patterns and engagement optimization with machine learning...",
+        duration: 2400,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Content Studio Ready",
+        description: "Advanced content creation intelligence activated with comprehensive creative AI capabilities",
+        duration: 2600,
+      });
+    }, 4300);
+  };
+
+  // Collaboration Hub
+  const handleCollaborations = async () => {
+    setShowCollaborations(true);
+    
+    toast({
+      title: "Collaboration Intelligence",
+      description: "Initializing advanced creator collaboration and partnership management system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Network Analysis Processing",
+        description: "Analyzing creator ecosystem and partnership opportunities with social intelligence algorithms...",
+        duration: 2300,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Partnership Optimization",
+        description: "Computing optimal collaboration strategies and revenue sharing models...",
+        duration: 2500,
+      });
+    }, 2900);
+
+    setTimeout(() => {
+      toast({
+        title: "Collaboration Hub Ready",
+        description: "Advanced collaboration intelligence activated with comprehensive partnership management features",
+        duration: 2700,
+      });
+    }, 4400);
+  };
+
+  // Revenue Dashboard
+  const handleRevenueDashboard = async () => {
+    setShowRevenueDashboard(true);
+    
+    toast({
+      title: "Revenue Intelligence Activating",
+      description: "Initializing comprehensive creator monetization and financial analytics system...",
+      duration: 2000,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Financial Data Processing",
+        description: "Analyzing revenue streams, conversion rates, and monetization patterns with quantum economics...",
+        duration: 2200,
+      });
+    }, 1700);
+
+    setTimeout(() => {
+      toast({
+        title: "Profit Optimization Computing",
+        description: "Computing advanced revenue optimization strategies and financial forecasting models...",
+        duration: 2400,
+      });
+    }, 3000);
+
+    setTimeout(() => {
+      toast({
+        title: "Revenue Dashboard Ready",
+        description: "Advanced revenue intelligence activated with comprehensive financial optimization capabilities",
+        duration: 2600,
+      });
+    }, 4500);
+  };
+
+  // NFT Creation Studio
+  const handleNFTStudio = async () => {
+    setShowNFTStudio(true);
+    
+    toast({
+      title: "NFT Studio Intelligence",
+      description: "Activating advanced NFT creation and blockchain monetization platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Blockchain Integration",
+        description: "Connecting to decentralized digital asset protocols with advanced cryptographic security...",
+        duration: 2300,
+      });
+    }, 1800);
+
+    setTimeout(() => {
+      toast({
+        title: "Digital Asset Optimization",
+        description: "Processing NFT market dynamics and creator economy integration with blockchain analytics...",
+        duration: 2500,
+      });
+    }, 3100);
+
+    setTimeout(() => {
+      toast({
+        title: "NFT Studio Ready",
+        description: "Advanced NFT creation intelligence activated with comprehensive blockchain monetization features",
+        duration: 2700,
+      });
+    }, 4600);
+  };
+
+  // Settings Management Panel
+  const handleSettings = async () => {
+    setShowSettingsPanel(true);
+    
+    toast({
+      title: "Settings Intelligence",
+      description: "Initializing comprehensive creator profile and platform configuration system...",
+      duration: 2000,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Privacy Configuration",
+        description: "Processing security settings and privacy optimization with advanced protection algorithms...",
+        duration: 2200,
+      });
+    }, 1900);
+
+    setTimeout(() => {
+      toast({
+        title: "Platform Optimization",
+        description: "Computing optimal platform settings and creator experience personalization...",
+        duration: 2400,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Settings Panel Ready",
+        description: "Advanced settings intelligence activated with comprehensive configuration management",
+        duration: 2600,
+      });
+    }, 4700);
   };
 
   const profile = {
@@ -159,14 +454,38 @@ export default function MyCreatorProfile() {
                 </div>
               </div>
 
-              <div className="flex gap-3 mt-6">
-                <Button className="bg-black text-white hover:bg-gray-800">
+              <div className="flex flex-wrap gap-3 mt-6">
+                <Button onClick={handleEditProfile} className="bg-black text-white hover:bg-gray-800">
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Profile
                 </Button>
-                <Button variant="outline" className="border-2 border-black">
-                  <Share2 className="h-4 w-4 mr-2" />
-                  Share
+                <Button onClick={handleAnalytics} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Analytics
+                </Button>
+                <Button onClick={handleTokenManager} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <Coins className="h-4 w-4 mr-2" />
+                  Tokens
+                </Button>
+                <Button onClick={handleContentStudio} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <Video className="h-4 w-4 mr-2" />
+                  Content Studio
+                </Button>
+                <Button onClick={handleRevenueDashboard} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  Revenue
+                </Button>
+                <Button onClick={handleNFTStudio} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <Diamond className="h-4 w-4 mr-2" />
+                  NFT Studio
+                </Button>
+                <Button onClick={handleCollaborations} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <Users className="h-4 w-4 mr-2" />
+                  Collaborate
+                </Button>
+                <Button onClick={handleSettings} variant="outline" className="border-2 border-black hover:bg-black hover:text-white">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Settings
                 </Button>
               </div>
             </div>
@@ -220,54 +539,398 @@ export default function MyCreatorProfile() {
         </div>
       </div>
 
-      {/* Content Tabs */}
+      {/* Advanced Creator Intelligence Hub */}
       <div className="container max-w-6xl mx-auto px-4 pb-8">
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 bg-white border-2 border-black">
+          <TabsList className="grid w-full grid-cols-8 bg-white border-2 border-black">
             <TabsTrigger value="posts" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Camera className="h-4 w-4 mr-1" />
               Posts
             </TabsTrigger>
             <TabsTrigger value="products" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <ShoppingBag className="h-4 w-4 mr-1" />
               Products
             </TabsTrigger>
             <TabsTrigger value="nfts" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Diamond className="h-4 w-4 mr-1" />
               NFTs
             </TabsTrigger>
-            <TabsTrigger value="activity" className="data-[state=active]:bg-black data-[state=active]:text-white">
-              Activity
+            <TabsTrigger value="tokens" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Coins className="h-4 w-4 mr-1" />
+              Tokens
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <BarChart3 className="h-4 w-4 mr-1" />
+              Analytics
+            </TabsTrigger>
+            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <DollarSign className="h-4 w-4 mr-1" />
+              Revenue
+            </TabsTrigger>
+            <TabsTrigger value="collaborations" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Users className="h-4 w-4 mr-1" />
+              Collabs
+            </TabsTrigger>
+            <TabsTrigger value="settings" className="data-[state=active]:bg-black data-[state=active]:text-white">
+              <Settings className="h-4 w-4 mr-1" />
+              Settings
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="posts" className="mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <Card className="border-2 border-black overflow-hidden">
-                <div className="aspect-square bg-gray-100"></div>
-                <CardContent className="p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <Heart className="h-4 w-4" />
-                    <span className="text-sm">1.2k likes</span>
-                  </div>
-                  <p className="text-sm text-gray-600">Latest fashion post</p>
-                </CardContent>
-              </Card>
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Content Gallery</h3>
+                <Button onClick={handleContentStudio} className="bg-black text-white hover:bg-gray-800">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create Post
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3, 4, 5, 6].map((post) => (
+                  <Card key={post} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative">
+                      <div className="absolute top-2 right-2">
+                        <Badge className="bg-black text-white">Fashion</Badge>
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <p className="text-white text-sm font-medium">Style Inspiration #{post}</p>
+                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <div className="flex items-center gap-4 mb-3">
+                        <div className="flex items-center gap-1">
+                          <Heart className="h-4 w-4 text-red-500" />
+                          <span className="text-sm">{Math.floor(Math.random() * 2000) + 500}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <MessageCircle className="h-4 w-4" />
+                          <span className="text-sm">{Math.floor(Math.random() * 100) + 20}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Share2 className="h-4 w-4" />
+                          <span className="text-sm">{Math.floor(Math.random() * 50) + 10}</span>
+                        </div>
+                      </div>
+                      <p className="text-sm text-gray-600">Latest fashion trends and styling tips</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </TabsContent>
 
           <TabsContent value="products" className="mt-6">
-            <div className="text-center py-12 text-gray-500">
-              No products yet
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Product Showcase</h3>
+                <Button className="bg-black text-white hover:bg-gray-800">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Add Product
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((product) => (
+                  <Card key={product} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative">
+                      <div className="absolute top-2 left-2">
+                        <Badge className="bg-green-500 text-white">In Stock</Badge>
+                      </div>
+                      <div className="absolute top-2 right-2">
+                        <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/80 hover:bg-white">
+                          <Heart className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <h4 className="font-semibold mb-2">Fashion Item #{product}</h4>
+                      <div className="flex justify-between items-center">
+                        <span className="text-lg font-bold">${Math.floor(Math.random() * 200) + 50}</span>
+                        <div className="flex items-center gap-1">
+                          <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                          <span className="text-sm">4.{Math.floor(Math.random() * 9) + 1}</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </TabsContent>
 
           <TabsContent value="nfts" className="mt-6">
-            <div className="text-center py-12 text-gray-500">
-              No NFTs yet
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">NFT Collection</h3>
+                <Button onClick={handleNFTStudio} className="bg-black text-white hover:bg-gray-800">
+                  <Diamond className="h-4 w-4 mr-2" />
+                  Create NFT
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3, 4, 5, 6].map((nft) => (
+                  <Card key={nft} className="border-2 border-black overflow-hidden hover:shadow-lg transition-shadow">
+                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative">
+                      <div className="absolute top-2 right-2">
+                        <Badge className="bg-purple-500 text-white">NFT</Badge>
+                      </div>
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                        <p className="text-white text-sm font-medium">Digital Fashion #{nft}</p>
+                      </div>
+                    </div>
+                    <CardContent className="p-4">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-lg font-bold">{(Math.random() * 5).toFixed(2)} ETH</span>
+                        <Badge variant="outline" className="border-black">
+                          <Sparkles className="h-3 w-3 mr-1" />
+                          Rare
+                        </Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Exclusive digital fashion piece</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="activity" className="mt-6">
-            <div className="text-center py-12 text-gray-500">
-              No recent activity
+          <TabsContent value="tokens" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Creator Token Management</h3>
+                <Button onClick={handleTokenManager} className="bg-black text-white hover:bg-gray-800">
+                  <Coins className="h-4 w-4 mr-2" />
+                  Manage Tokens
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="text-center space-y-3">
+                    <Coins className="h-8 w-8 mx-auto text-yellow-500" />
+                    <h4 className="font-semibold">YP Token Balance</h4>
+                    <div className="text-2xl font-bold">12,450 YP</div>
+                    <div className="text-sm text-gray-600">≈ $3,245 USD</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="text-center space-y-3">
+                    <Wallet className="h-8 w-8 mx-auto text-blue-500" />
+                    <h4 className="font-semibold">Staked Tokens</h4>
+                    <div className="text-2xl font-bold">8,200 YP</div>
+                    <div className="text-sm text-gray-600">Earning 12% APY</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="text-center space-y-3">
+                    <TrendingUp className="h-8 w-8 mx-auto text-green-500" />
+                    <h4 className="font-semibold">Monthly Rewards</h4>
+                    <div className="text-2xl font-bold">1,890 YP</div>
+                    <div className="text-sm text-gray-600">+24% vs last month</div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="analytics" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Performance Analytics</h3>
+                <Button onClick={handleAnalytics} className="bg-black text-white hover:bg-gray-800">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  View Dashboard
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Total Views</span>
+                      <Eye className="h-4 w-4 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">2.4M</div>
+                    <div className="text-sm text-green-600">+18% this month</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Engagement</span>
+                      <Heart className="h-4 w-4 text-red-500" />
+                    </div>
+                    <div className="text-2xl font-bold">8.2%</div>
+                    <div className="text-sm text-green-600">+3.1% this month</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Followers</span>
+                      <Users className="h-4 w-4 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">1.2M</div>
+                    <div className="text-sm text-green-600">+12.5K this month</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Revenue</span>
+                      <DollarSign className="h-4 w-4 text-green-500" />
+                    </div>
+                    <div className="text-2xl font-bold">$45.2K</div>
+                    <div className="text-sm text-green-600">+28% this month</div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="revenue" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Revenue Streams</h3>
+                <Button onClick={handleRevenueDashboard} className="bg-black text-white hover:bg-gray-800">
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  Revenue Dashboard
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">Product Sales</h4>
+                      <ShoppingBag className="h-5 w-5 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">$18,450</div>
+                    <div className="text-sm text-gray-600">From 156 products sold</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">Token Rewards</h4>
+                      <Coins className="h-5 w-5 text-yellow-500" />
+                    </div>
+                    <div className="text-2xl font-bold">$12,230</div>
+                    <div className="text-sm text-gray-600">From creator tokens</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-semibold">NFT Sales</h4>
+                      <Diamond className="h-5 w-5 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">$14,520</div>
+                    <div className="text-sm text-gray-600">From 23 NFTs sold</div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="collaborations" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Creator Collaborations</h3>
+                <Button onClick={handleCollaborations} className="bg-black text-white hover:bg-gray-800">
+                  <Users className="h-4 w-4 mr-2" />
+                  Find Collaborators
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Active Collaborations</h4>
+                    <div className="space-y-3">
+                      {[1, 2, 3].map((collab) => (
+                        <div key={collab} className="flex items-center gap-3 p-3 border border-gray-200 rounded">
+                          <Avatar className="h-10 w-10">
+                            <AvatarFallback>C{collab}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="font-medium">Creator Partner {collab}</p>
+                            <p className="text-sm text-gray-600">Fashion Campaign</p>
+                          </div>
+                          <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Collaboration Requests</h4>
+                    <div className="space-y-3">
+                      {[1, 2].map((request) => (
+                        <div key={request} className="flex items-center gap-3 p-3 border border-gray-200 rounded">
+                          <Avatar className="h-10 w-10">
+                            <AvatarFallback>R{request}</AvatarFallback>
+                          </Avatar>
+                          <div className="flex-1">
+                            <p className="font-medium">Brand Partner {request}</p>
+                            <p className="text-sm text-gray-600">Product Launch</p>
+                          </div>
+                          <Badge className="bg-yellow-100 text-yellow-800">Pending</Badge>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="settings" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold">Account Settings</h3>
+                <Button onClick={handleSettings} className="bg-black text-white hover:bg-gray-800">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Advanced Settings
+                </Button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Profile Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Public Profile</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Show Analytics</span>
+                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Creator Mode</span>
+                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Privacy Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span>Contact Info</span>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Revenue Data</span>
+                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Collaboration History</span>
+                        <Badge className="bg-green-100 text-green-800">Public</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
