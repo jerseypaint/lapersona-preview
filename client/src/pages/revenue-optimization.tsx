@@ -25,7 +25,7 @@ import {
   Info, HelpCircle, Star, MapPin, Calendar, Phone, Mail, Globe,
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
-  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb
+  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -115,6 +115,7 @@ export default function RevenueOptimization() {
   const [showExportSettingsDetails, setShowExportSettingsDetails] = useState(false);
   const [showSaveSettingsDetails, setShowSaveSettingsDetails] = useState(false);
   const [showCancelDetails, setShowCancelDetails] = useState(false);
+  const [showMonitorDetails, setShowMonitorDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
@@ -133,6 +134,7 @@ export default function RevenueOptimization() {
   const [exportCurrentStep, setExportCurrentStep] = useState(1);
   const [saveCurrentStep, setSaveCurrentStep] = useState(1);
   const [cancelCurrentStep, setCancelCurrentStep] = useState(1);
+  const [monitorCurrentStep, setMonitorCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -503,6 +505,12 @@ export default function RevenueOptimization() {
   const handleCancel = () => {
     setShowCancelDetails(true);
     setCancelCurrentStep(1);
+  };
+
+  const handleMonitorDetails = (strategy: any) => {
+    setSelectedStrategy(strategy);
+    setShowMonitorDetails(true);
+    setMonitorCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1220,7 +1228,9 @@ export default function RevenueOptimization() {
                               'bg-black hover:bg-gray-800'
                             } text-white`}
                             onClick={() => {
-                              if (strategy.status === 'testing') {
+                              if (strategy.status === 'active') {
+                                handleMonitorDetails(strategy);
+                              } else if (strategy.status === 'testing') {
                                 handleViewStrategyResults(strategy);
                               }
                             }}
@@ -8783,6 +8793,421 @@ export default function RevenueOptimization() {
                   </Card>
                 </div>
               </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Monitor Details Modal */}
+      {showMonitorDetails && selectedStrategy && (
+        <Dialog open={showMonitorDetails} onOpenChange={setShowMonitorDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Monitor className="h-6 w-6 text-cyan-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Real-Time Strategy Monitor</span>
+                <Badge className="bg-cyan-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  MONITORING
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                📊 Advanced real-time monitoring with comprehensive analytics, performance tracking, and intelligent alerts
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg p-6 border border-cyan-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-cyan-800">📊 Monitoring Process: Step {monitorCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "📊 Real-Time Monitor",
+                        description: "Advanced real-time monitoring with comprehensive analytics and intelligent alerts activated",
+                        className: "bg-cyan-50 border-cyan-200"
+                      });
+                      setMonitorCurrentStep(monitorCurrentStep === 4 ? 1 : monitorCurrentStep + 1);
+                    }}
+                    className="bg-cyan-600 text-white hover:bg-cyan-700"
+                  >
+                    {monitorCurrentStep === 4 ? "🔄 Restart Monitor" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📡 Live Data Feed", desc: "Real-time performance metrics", color: monitorCurrentStep >= 1 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "📈 Trend Analysis", desc: "Performance pattern detection", color: monitorCurrentStep >= 2 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🚨 Alert System", desc: "Intelligent threshold monitoring", color: monitorCurrentStep >= 3 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 AI Insights", desc: "Predictive analytics dashboard", color: monitorCurrentStep >= 4 ? "text-cyan-700 bg-cyan-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase, index) => (
+                    <div key={index} className={`p-3 rounded-lg border-2 ${phase.color} transition-all duration-500`}>
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                          monitorCurrentStep >= phase.step ? 'bg-cyan-600 text-white' : 'bg-gray-400 text-white'
+                        }`}>
+                          {phase.step}
+                        </div>
+                        <span className="font-semibold text-sm">{phase.title}</span>
+                      </div>
+                      <p className="text-xs opacity-75">{phase.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Real-Time Performance Dashboard */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card className="bg-gradient-to-br from-cyan-50 to-blue-50 border-cyan-200">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-cyan-700">Live Performance</p>
+                        <p className="text-2xl font-bold text-cyan-800">94.2%</p>
+                      </div>
+                      <Activity className="h-8 w-8 text-cyan-600" />
+                    </div>
+                    <div className="mt-2 flex items-center text-xs text-green-600">
+                      <ArrowUpRight className="h-3 w-3 mr-1" />
+                      +2.3% from baseline
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-green-700">Revenue Rate</p>
+                        <p className="text-2xl font-bold text-green-800">$2.4K/hr</p>
+                      </div>
+                      <DollarSign className="h-8 w-8 text-green-600" />
+                    </div>
+                    <div className="mt-2 flex items-center text-xs text-green-600">
+                      <TrendingUp className="h-3 w-3 mr-1" />
+                      +15.7% hourly growth
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-yellow-700">Alert Status</p>
+                        <p className="text-2xl font-bold text-yellow-800">3 Active</p>
+                      </div>
+                      <Bell className="h-8 w-8 text-yellow-600" />
+                    </div>
+                    <div className="mt-2 flex items-center text-xs text-yellow-600">
+                      <AlertTriangle className="h-3 w-3 mr-1" />
+                      2 high priority alerts
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gradient-to-br from-purple-50 to-indigo-50 border-purple-200">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium text-purple-700">AI Confidence</p>
+                        <p className="text-2xl font-bold text-purple-800">97.6%</p>
+                      </div>
+                      <Brain className="h-8 w-8 text-purple-600" />
+                    </div>
+                    <div className="mt-2 flex items-center text-xs text-purple-600">
+                      <CheckCircle className="h-3 w-3 mr-1" />
+                      High reliability score
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Live Performance Charts */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="bg-white border-cyan-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <LineChart className="h-5 w-5 mr-2 text-cyan-600" />
+                      Real-Time Revenue Stream
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { time: "14:55", revenue: 2420, trend: "+5.2%" },
+                        { time: "14:50", revenue: 2298, trend: "+3.8%" },
+                        { time: "14:45", revenue: 2156, trend: "+2.1%" },
+                        { time: "14:40", revenue: 2089, trend: "+1.4%" },
+                        { time: "14:35", revenue: 1967, trend: "-0.7%" }
+                      ].map((data, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gradient-to-r from-cyan-50 to-blue-50 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-3">
+                            <Badge className="bg-cyan-600 text-white text-xs">{data.time}</Badge>
+                            <span className="font-medium text-black">${data.revenue}</span>
+                          </div>
+                          <span className={`text-sm font-semibold ${
+                            data.trend.startsWith('+') ? 'text-green-600' : 'text-red-600'
+                          }`}>
+                            {data.trend}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-cyan-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Target className="h-5 w-5 mr-2 text-cyan-600" />
+                      Performance Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { metric: "Conversion Rate", value: "3.84%", status: "optimal", change: "+0.12%" },
+                        { metric: "Click-Through Rate", value: "12.7%", status: "good", change: "+1.3%" },
+                        { metric: "Average Order Value", value: "$289", status: "excellent", change: "+$23" },
+                        { metric: "Customer Acquisition", value: "47/hr", status: "good", change: "+3/hr" },
+                        { metric: "Return Rate", value: "2.1%", status: "optimal", change: "-0.3%" }
+                      ].map((metric, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div>
+                            <p className="font-medium text-black text-sm">{metric.metric}</p>
+                            <p className="text-lg font-bold text-black">{metric.value}</p>
+                          </div>
+                          <div className="text-right">
+                            <Badge className={`text-xs ${
+                              metric.status === 'excellent' ? 'bg-green-100 text-green-700 border-green-200' :
+                              metric.status === 'optimal' ? 'bg-blue-100 text-blue-700 border-blue-200' :
+                              'bg-yellow-100 text-yellow-700 border-yellow-200'
+                            }`}>
+                              {metric.status}
+                            </Badge>
+                            <p className="text-sm font-semibold text-green-600 mt-1">{metric.change}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Active Alerts & Monitoring Controls */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2">
+                  <Card className="bg-white border-yellow-200">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Bell className="h-5 w-5 mr-2 text-yellow-600" />
+                        Active Monitoring Alerts
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-3">
+                        {[
+                          { 
+                            priority: "High", 
+                            message: "Revenue rate below threshold for 5 minutes", 
+                            time: "2 min ago",
+                            action: "Auto-scaling triggered",
+                            color: "red"
+                          },
+                          { 
+                            priority: "Medium", 
+                            message: "Conversion rate spike detected (+23%)", 
+                            time: "4 min ago",
+                            action: "Capacity optimization active",
+                            color: "yellow"
+                          },
+                          { 
+                            priority: "Low", 
+                            message: "New traffic pattern identified", 
+                            time: "7 min ago",
+                            action: "AI analysis in progress",
+                            color: "blue"
+                          }
+                        ].map((alert, index) => (
+                          <div key={index} className={`p-4 rounded-lg border-2 ${
+                            alert.color === 'red' ? 'bg-red-50 border-red-200' :
+                            alert.color === 'yellow' ? 'bg-yellow-50 border-yellow-200' :
+                            'bg-blue-50 border-blue-200'
+                          }`}>
+                            <div className="flex items-center justify-between mb-2">
+                              <Badge className={`${
+                                alert.color === 'red' ? 'bg-red-100 text-red-700' :
+                                alert.color === 'yellow' ? 'bg-yellow-100 text-yellow-700' :
+                                'bg-blue-100 text-blue-700'
+                              } text-xs`}>
+                                {alert.priority} Priority
+                              </Badge>
+                              <span className="text-xs text-gray-600">{alert.time}</span>
+                            </div>
+                            <p className="font-medium text-black text-sm">{alert.message}</p>
+                            <p className="text-xs text-gray-600 mt-1">Action: {alert.action}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <div>
+                  <Card className="bg-white border-cyan-200">
+                    <CardHeader>
+                      <CardTitle className="text-black flex items-center">
+                        <Settings className="h-5 w-5 mr-2 text-cyan-600" />
+                        Monitor Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium text-black">Refresh Rate</Label>
+                          <Select defaultValue="5s">
+                            <SelectTrigger className="bg-white border-gray-200">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent className="bg-white border-gray-200">
+                              <SelectItem value="1s">Every 1 second</SelectItem>
+                              <SelectItem value="5s">Every 5 seconds</SelectItem>
+                              <SelectItem value="10s">Every 10 seconds</SelectItem>
+                              <SelectItem value="30s">Every 30 seconds</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+
+                        <div className="space-y-2">
+                          <Label className="text-sm font-medium text-black">Alert Threshold</Label>
+                          <div className="space-y-1">
+                            <Slider defaultValue={[85]} max={100} step={1} className="w-full" />
+                            <div className="flex justify-between text-xs text-gray-600">
+                              <span>0%</span>
+                              <span>85%</span>
+                              <span>100%</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <Label className="text-sm font-medium text-black">Auto-Actions</Label>
+                            <Switch className="data-[state=checked]:bg-cyan-600" defaultChecked />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <Label className="text-sm font-medium text-black">Sound Alerts</Label>
+                            <Switch className="data-[state=checked]:bg-cyan-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <Label className="text-sm font-medium text-black">AI Insights</Label>
+                            <Switch className="data-[state=checked]:bg-cyan-600" defaultChecked />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+
+              {/* AI-Powered Insights */}
+              <Card className="bg-gradient-to-r from-purple-50 to-indigo-50 border-purple-200">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <Brain className="h-6 w-6 mr-2 text-purple-600" />
+                    AI Monitoring Insights
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <TrendingUp className="h-4 w-4 text-purple-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-black">Performance Prediction</h4>
+                            <p className="text-xs text-gray-600">Next 2 hours forecast</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 mb-2">
+                          AI predicts 18% revenue increase based on current trends and historical patterns.
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">High Confidence</Badge>
+                          <span className="text-xs text-gray-600">97.2% accuracy</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-yellow-100 rounded-full flex items-center justify-center">
+                            <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-black">Anomaly Detection</h4>
+                            <p className="text-xs text-gray-600">Pattern analysis</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 mb-2">
+                          Unusual spike in mobile conversions detected. Investigating traffic source patterns.
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-yellow-100 text-yellow-700 text-xs">Monitoring</Badge>
+                          <span className="text-xs text-gray-600">Auto-analysis active</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            <Target className="h-4 w-4 text-blue-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-black">Optimization Opportunity</h4>
+                            <p className="text-xs text-gray-600">Immediate action available</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 mb-2">
+                          Adjusting bid strategy could increase revenue by $340 in the next hour.
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Ready to Apply</Badge>
+                          <span className="text-xs text-gray-600">Auto-approved</span>
+                        </div>
+                      </div>
+
+                      <div className="bg-white rounded-lg p-4 border border-purple-200">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-black">System Health</h4>
+                            <p className="text-xs text-gray-600">Overall status</p>
+                          </div>
+                        </div>
+                        <p className="text-sm text-gray-700 mb-2">
+                          All monitoring systems operational. Performance within optimal ranges.
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <Badge className="bg-green-100 text-green-700 text-xs">Excellent</Badge>
+                          <span className="text-xs text-gray-600">100% uptime</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </DialogContent>
         </Dialog>
