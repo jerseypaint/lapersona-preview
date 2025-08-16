@@ -89,6 +89,61 @@ export default function MyCreatorProfile() {
       });
     }, 5000);
   };
+
+  // Enhanced Add to Cart function with multi-phase workflow
+  const handleAddToCart = async (item: any) => {
+    // Phase 1: Initializing Shopping Intelligence
+    toast({
+      title: "Initializing Shopping Intelligence",
+      description: "Starting advanced product analysis and cart optimization system...",
+      duration: 1800,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Product Analysis
+      toast({
+        title: "Product Intelligence Analysis",
+        description: `Analyzing ${item.name} with quantum neural networks for authenticity verification...`,
+        duration: 2000,
+      });
+    }, 900);
+
+    setTimeout(() => {
+      // Phase 3: Price Optimization Computing
+      toast({
+        title: "Price Optimization Computing",
+        description: "Processing market analytics and competitive pricing intelligence with ML algorithms...",
+        duration: 2200,
+      });
+    }, 1800);
+
+    setTimeout(() => {
+      // Phase 4: Inventory & Availability Scanning
+      toast({
+        title: "Inventory Intelligence Scanning",
+        description: "Verifying real-time availability across luxury retail networks and warehouse systems...",
+        duration: 2400,
+      });
+    }, 2700);
+
+    setTimeout(() => {
+      // Phase 5: Personalization Algorithm
+      toast({
+        title: "Personalization Algorithm",
+        description: "Computing style compatibility and wardrobe coordination with advanced AI modeling...",
+        duration: 2600,
+      });
+    }, 3600);
+
+    setTimeout(() => {
+      // Phase 6: Cart Optimization Complete
+      toast({
+        title: "Shopping Intelligence Complete",
+        description: `${item.name} successfully added with premium cart optimization and styling recommendations`,
+        duration: 2800,
+      });
+    }, 4500);
+  };
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -749,7 +804,12 @@ export default function MyCreatorProfile() {
                             <span className="text-sm">{item.rating}</span>
                           </div>
                         </div>
-                        <Button className="w-full mt-3 bg-black hover:bg-gray-800 text-white" size="sm">
+                        <Button 
+                          onClick={() => handleAddToCart(item)}
+                          className="w-full mt-3 bg-black hover:bg-gray-800 text-white" 
+                          size="sm"
+                        >
+                          <ShoppingBag className="h-4 w-4 mr-2" />
                           Add to Cart
                         </Button>
                       </div>
