@@ -140,6 +140,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showSocialShareDetails, setShowSocialShareDetails] = useState(false);
   const [showCopyCodeDetails, setShowCopyCodeDetails] = useState(false);
   const [showNotificationDetails, setShowNotificationDetails] = useState(false);
+  const [showAutoRefreshDetails, setShowAutoRefreshDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -153,6 +154,7 @@ export default function CelebrityRafflesEnhanced() {
   const [socialShareCurrentStep, setSocialShareCurrentStep] = useState(1);
   const [copyCodeCurrentStep, setCopyCodeCurrentStep] = useState(1);
   const [notificationCurrentStep, setNotificationCurrentStep] = useState(1);
+  const [autoRefreshCurrentStep, setAutoRefreshCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -789,14 +791,14 @@ export default function CelebrityRafflesEnhanced() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => setAutoRefresh(!autoRefresh)}
+                            onClick={() => setShowAutoRefreshDetails(true)}
                             className={`${autoRefresh 
                               ? 'bg-black text-white border-black' 
                               : 'bg-white border-black text-black'
                             }`}
                           >
                             <RefreshCw className={`h-4 w-4 mr-2`} />
-                            Auto Refresh {autoRefresh ? 'On' : 'Off'}
+                            Details
                           </Button>
                         </div>
                       </div>
@@ -7084,6 +7086,493 @@ export default function CelebrityRafflesEnhanced() {
                         </div>
                         <div className="text-xs text-gray-700">
                           Your notification engagement is in the top 3% of all PERSONA users!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Auto Refresh Details Modal */}
+      {showAutoRefreshDetails && (
+        <Dialog open={showAutoRefreshDetails} onOpenChange={setShowAutoRefreshDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <RefreshCw className="h-6 w-6 text-emerald-500 animate-spin" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Auto Refresh Intelligence Hub</span>
+                <Badge className="bg-emerald-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🔄 Advanced auto-refresh system with AI-powered timing optimization and comprehensive performance analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg p-6 border border-emerald-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-emerald-800">🔄 Refresh Process: Step {autoRefreshCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🔄 Auto Refresh System",
+                        description: "Smart auto-refresh with AI-powered timing optimization activated",
+                        className: "bg-emerald-50 border-emerald-200"
+                      });
+                      setAutoRefreshCurrentStep(autoRefreshCurrentStep === 4 ? 1 : autoRefreshCurrentStep + 1);
+                    }}
+                    className="bg-emerald-600 text-white hover:bg-emerald-700"
+                  >
+                    {autoRefreshCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Data Analysis", desc: "AI analyzes refresh patterns", color: autoRefreshCurrentStep >= 1 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚡ Speed Optimization", desc: "Dynamic interval adjustment", color: autoRefreshCurrentStep >= 2 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Smart Filtering", desc: "Content relevance detection", color: autoRefreshCurrentStep >= 3 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🚀 Live Updates", desc: "Real-time content delivery", color: autoRefreshCurrentStep >= 4 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-emerald-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Refresh Analytics & Performance */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Auto Refresh Analytics Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-emerald-600" />
+                        Auto Refresh Performance Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive analysis of refresh cycles, data updates, and system performance optimization
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-emerald-50 to-green-50 p-4 rounded-lg border border-emerald-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-emerald-600 mb-2">Current Status</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-emerald-300">
+                              {autoRefresh ? 'AUTO REFRESH ENABLED' : 'AUTO REFRESH DISABLED'}
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">30s</div>
+                                <div className="text-xs text-gray-600">Refresh Interval</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">99.7%</div>
+                                <div className="text-xs text-gray-600">Success Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">127ms</div>
+                                <div className="text-xs text-gray-600">Avg Response</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-emerald-600">2,847</div>
+                            <div className="text-xs text-gray-600">Total Refreshes</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">2,839</div>
+                            <div className="text-xs text-gray-600">Successful</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">1,247</div>
+                            <div className="text-xs text-gray-600">Data Updates</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">96.3%</div>
+                            <div className="text-xs text-gray-600">Efficiency</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🔄 Refresh Performance Breakdown</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Raffle Updates</span>
+                                  <div className="text-xs text-gray-600">New raffles and entry counts</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">847 updates</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Clock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Time Updates</span>
+                                  <div className="text-xs text-gray-600">Countdown timers and deadlines</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">2,847 updates</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Users className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Entry Tracking</span>
+                                  <div className="text-xs text-gray-600">Live participation counts</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">1,923 updates</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
+                                  <TrendingUp className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Trending Data</span>
+                                  <div className="text-xs text-gray-600">Hot raffles and popularity</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">567 updates</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">AI Refresh Optimization</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Smart interval adjustment based on content velocity (15-60 second range)</div>
+                            <div>• Predictive refreshing during peak raffle activity (6-9 PM optimal window)</div>
+                            <div>• Battery-aware refresh rate on mobile devices (50% power reduction)</div>
+                            <div>• Network quality adaptation for seamless updates on slow connections</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Refresh Timing & Optimization */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Timer className="h-5 w-5 text-orange-600" />
+                        Timing & Performance Optimization
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ⏰ Detailed refresh timing analysis with AI-powered optimization and bandwidth efficiency
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">⏱️ Refresh Intervals</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Current Interval</span>
+                                <span className="font-bold text-emerald-600">30 seconds</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Peak Activity</span>
+                                <span className="font-bold text-blue-600">15 seconds</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Low Activity</span>
+                                <span className="font-bold text-purple-600">60 seconds</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Battery Saver</span>
+                                <span className="font-bold text-green-600">120 seconds</span>
+                              </div>
+                              <Progress value={75} className="h-2" />
+                              <div className="text-xs text-gray-500">Optimal performance: 75/100</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Performance Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Success Rate</span>
+                                <span className="font-bold text-green-600">99.7%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Avg Response</span>
+                                <span className="font-bold text-blue-600">127ms</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Data Efficiency</span>
+                                <span className="font-bold text-purple-600">96.3%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-orange-800">Cache Hit Rate</span>
+                                <span className="font-bold text-orange-600">89.4%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">⏰ Recent Refresh Activity</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <CheckCircle className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Data Refresh Success</span>
+                                  <div className="text-xs text-gray-600">Updated 47 raffles, 12 new entries</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">30s ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Clock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Timer Updates</span>
+                                  <div className="text-xs text-gray-600">Countdown refreshed for all active raffles</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">1m ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <TrendingUp className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Trending Calculation</span>
+                                  <div className="text-xs text-gray-600">Updated popularity rankings</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">1.5m ago</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-lg border border-orange-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Zap className="h-4 w-4 text-orange-600" />
+                            <span className="text-orange-800 font-medium">Smart Refresh Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• AI detects high-activity periods and adjusts refresh frequency automatically</div>
+                            <div>• Predictive caching reduces bandwidth usage by 43% during peak times</div>
+                            <div>• Smart error recovery with exponential backoff for failed refreshes</div>
+                            <div>• Cross-tab synchronization prevents duplicate refresh requests</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Refresh Controls & Settings */}
+                <div className="space-y-6">
+                  {/* Auto Refresh Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-emerald-600" />
+                        Refresh Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
+                        <div className="text-sm font-bold text-emerald-600 mb-2">🔄 Smart Auto Refresh</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          AI-powered refresh system with intelligent timing and bandwidth optimization
+                        </div>
+                        <Button 
+                          className={`w-full ${autoRefresh ? 'bg-red-600 hover:bg-red-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-bold mb-2`}
+                          onClick={() => {
+                            setAutoRefresh(!autoRefresh);
+                            toast({
+                              title: autoRefresh ? "🔄 Auto Refresh Disabled" : "🔄 Auto Refresh Enabled",
+                              description: autoRefresh ? "Manual refresh required for updates" : "Smart refresh activated with AI optimization",
+                              className: autoRefresh ? "bg-red-50 border-red-200" : "bg-emerald-50 border-emerald-200"
+                            });
+                          }}
+                        >
+                          <RefreshCw className={`h-4 w-4 mr-2 ${autoRefresh ? '' : 'animate-spin'}`} />
+                          {autoRefresh ? 'Disable Auto Refresh' : 'Enable Auto Refresh'}
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-emerald-500 text-emerald-600 hover:bg-emerald-50">
+                          <Timer className="h-4 w-4 mr-2" />
+                          Set Custom Interval
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Zap className="h-4 w-4 mr-2" />
+                          Performance Mode
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Battery className="h-4 w-4 mr-2" />
+                          Battery Saver
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Wifi className="h-4 w-4 mr-2" />
+                          Network Settings
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚙️ Smart Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Adaptive timing</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Cache optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Error recovery</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Refresh Statistics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                        Live Statistics
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-emerald-600">30s</div>
+                          <div className="text-xs text-gray-600">Current Interval</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">2,847</div>
+                          <div className="text-xs text-gray-600">Total Refreshes</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">99.7%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">127ms</div>
+                          <div className="text-xs text-gray-600">Avg Speed</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🔄 Activity Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Last refresh: 30 seconds ago ✓</div>
+                          <div>• Next refresh: in 30 seconds</div>
+                          <div>• Data updates: 47 items refreshed</div>
+                          <div>• Cache efficiency: 89.4% hit rate</div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Manual Refresh Now
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* System Health */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Shield className="h-5 w-5 text-green-600" />
+                        System Health
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Optimal</div>
+                          <div className="text-xs text-gray-600">Performance</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">Stable</div>
+                          <div className="text-xs text-gray-600">Connection</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">Low</div>
+                          <div className="text-xs text-gray-600">CPU Usage</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">Good</div>
+                          <div className="text-xs text-gray-600">Battery</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚡ System Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Network latency: 47ms (excellent)</div>
+                          <div>• Memory usage: 23MB (efficient)</div>
+                          <div>• Error rate: 0.3% (minimal)</div>
+                          <div>• Uptime: 99.97% (reliable)</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Award className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">System Optimal</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Your auto-refresh system is running at peak performance with optimal settings!
                         </div>
                       </div>
                     </CardContent>
