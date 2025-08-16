@@ -4675,7 +4675,43 @@ export default function RevenueOptimization() {
                           Schedule Implementation
                         </Button>
                         
-                        <Button variant="outline" className="w-full border-black text-black hover:bg-gray-50">
+                        <Button 
+                          variant="outline" 
+                          className="w-full border-black text-black hover:bg-gray-50"
+                          onClick={() => {
+                            const teamAssignmentDetails = {
+                              assignment: `Strategic team members assigned for ${selectedInsightAction.title} implementation with specialized ${selectedInsightAction.category} expertise`,
+                              roles: `Core team roles allocated: Project Lead, ${selectedInsightAction.type} Specialist, Analytics Expert, ${selectedInsightAction.impact} Impact Coordinator`,
+                              coordination: `Team coordination established with ${selectedInsightAction.confidence}% success probability and ${selectedInsightAction.timeframe} delivery timeline`,
+                              expertise: `Specialized expertise matching: Category focus on ${selectedInsightAction.category} optimization with cross-functional collaboration protocols`,
+                              communication: `Advanced team communication channels activated with real-time collaboration tools and progress synchronization systems`,
+                              accountability: `Performance accountability framework established with individual KPIs, milestone tracking, and team success metrics aligned to project goals`
+                            };
+                            
+                            toast({
+                              title: `👥 ${selectedInsightAction.title} Team Assigned`,
+                              description: `${teamAssignmentDetails.assignment}. ${teamAssignmentDetails.roles}. ${teamAssignmentDetails.coordination}`,
+                              className: "bg-white border-black"
+                            });
+                            
+                            // Simulate team assignment process
+                            setTimeout(() => {
+                              toast({
+                                title: "🤝 Team Coordination Active",
+                                description: `${teamAssignmentDetails.expertise}. ${teamAssignmentDetails.communication}`,
+                                className: "bg-white border-black"
+                              });
+                            }, 2000);
+                            
+                            setTimeout(() => {
+                              toast({
+                                title: "✅ Team Assignment Complete",
+                                description: `${teamAssignmentDetails.accountability}. All team members briefed and ready for implementation kickoff.`,
+                                className: "bg-white border-black"
+                              });
+                            }, 4000);
+                          }}
+                        >
                           <Users className="h-4 w-4 mr-2" />
                           Assign Team Members
                         </Button>
