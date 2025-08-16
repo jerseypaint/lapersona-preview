@@ -25,7 +25,8 @@ import {
   Info, HelpCircle, Star, MapPin, Calendar, Phone, Mail, Globe,
   Facebook, Instagram, Twitter, Youtube, Linkedin, Camera,
   Video, Music, Mic, Headphones, Volume2, Megaphone, Radio, Tv,
-  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play
+  Monitor, Smartphone, Tablet, Laptop, Watch, Gamepad2, Joystick, FileText, Lightbulb, Play,
+  Pause, Shield, Code, X, RotateCcw, Save
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
@@ -116,6 +117,7 @@ export default function RevenueOptimization() {
   const [showSaveSettingsDetails, setShowSaveSettingsDetails] = useState(false);
   const [showCancelDetails, setShowCancelDetails] = useState(false);
   const [showMonitorDetails, setShowMonitorDetails] = useState(false);
+  const [showSettingsDetails, setShowSettingsDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [selectedStrategy, setSelectedStrategy] = useState<any>(null);
@@ -135,6 +137,7 @@ export default function RevenueOptimization() {
   const [saveCurrentStep, setSaveCurrentStep] = useState(1);
   const [cancelCurrentStep, setCancelCurrentStep] = useState(1);
   const [monitorCurrentStep, setMonitorCurrentStep] = useState(1);
+  const [settingsCurrentStep, setSettingsCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -511,6 +514,12 @@ export default function RevenueOptimization() {
     setSelectedStrategy(strategy);
     setShowMonitorDetails(true);
     setMonitorCurrentStep(1);
+  };
+
+  const handleSettingsDetails = (strategy: any) => {
+    setSelectedStrategy(strategy);
+    setShowSettingsDetails(true);
+    setSettingsCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -1256,7 +1265,7 @@ export default function RevenueOptimization() {
                             size="sm" 
                             variant="outline" 
                             className="border-gray-300 text-black"
-                            onClick={() => handleConfigureStrategy(strategy)}
+                            onClick={() => handleSettingsDetails(strategy)}
                           >
                             <Settings className="h-4 w-4" />
                           </Button>
@@ -5360,7 +5369,7 @@ export default function RevenueOptimization() {
                   <Card className="bg-white border-black">
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2 text-black">
-                        <Sliders className="h-5 w-5 text-purple-600" />
+                        <Settings className="h-5 w-5 text-purple-600" />
                         Advanced Configuration Options
                       </CardTitle>
                       <CardDescription className="text-gray-600">
@@ -5511,7 +5520,7 @@ export default function RevenueOptimization() {
                       
                       <div className="space-y-2">
                         <Button variant="outline" className="w-full border-gray-500 text-gray-600 hover:bg-gray-50">
-                          <Sliders className="h-4 w-4 mr-2" />
+                          <Settings className="h-4 w-4 mr-2" />
                           Advanced Settings
                         </Button>
                         
@@ -9204,6 +9213,405 @@ export default function RevenueOptimization() {
                           <span className="text-xs text-gray-600">100% uptime</span>
                         </div>
                       </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Settings Details Modal */}
+      {showSettingsDetails && selectedStrategy && (
+        <Dialog open={showSettingsDetails} onOpenChange={setShowSettingsDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Settings className="h-6 w-6 text-slate-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-slate-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Advanced Strategy Settings</span>
+                <Badge className="bg-slate-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  CONFIGURATION
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                ⚙️ Comprehensive strategy configuration with advanced parameters, optimization settings, and performance controls
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-slate-50 to-gray-50 rounded-lg p-6 border border-slate-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-slate-800">⚙️ Configuration Process: Step {settingsCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "⚙️ Advanced Settings",
+                        description: "Comprehensive strategy configuration with optimization parameters and performance controls activated",
+                        className: "bg-slate-50 border-slate-200"
+                      });
+                      setSettingsCurrentStep(settingsCurrentStep === 4 ? 1 : settingsCurrentStep + 1);
+                    }}
+                    className="bg-slate-600 text-white hover:bg-slate-700"
+                  >
+                    {settingsCurrentStep === 4 ? "🔄 Restart Configuration" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔧 Basic Settings", desc: "Core configuration parameters", color: settingsCurrentStep >= 1 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚡ Performance Tuning", desc: "Optimization and thresholds", color: settingsCurrentStep >= 2 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎛️ Advanced Controls", desc: "Expert configuration options", color: settingsCurrentStep >= 3 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "💾 Save & Apply", desc: "Configuration deployment", color: settingsCurrentStep >= 4 ? "text-slate-700 bg-slate-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase, index) => (
+                    <div key={index} className={`p-3 rounded-lg border-2 ${phase.color} transition-all duration-500`}>
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                          settingsCurrentStep >= phase.step ? 'bg-slate-600 text-white' : 'bg-gray-400 text-white'
+                        }`}>
+                          {phase.step}
+                        </div>
+                        <span className="font-semibold text-sm">{phase.title}</span>
+                      </div>
+                      <p className="text-xs opacity-75">{phase.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Configuration Sections */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Basic Strategy Settings */}
+                <Card className="bg-white border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Settings className="h-5 w-5 mr-2 text-slate-600" />
+                      Core Strategy Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Strategy Name</Label>
+                        <Input 
+                          defaultValue={selectedStrategy.name} 
+                          className="bg-white border-gray-200" 
+                          placeholder="Enter strategy name"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Strategy Type</Label>
+                        <Select defaultValue={selectedStrategy.category || "optimization"}>
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="optimization">Revenue Optimization</SelectItem>
+                            <SelectItem value="targeting">Audience Targeting</SelectItem>
+                            <SelectItem value="engagement">User Engagement</SelectItem>
+                            <SelectItem value="conversion">Conversion Enhancement</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Priority Level</Label>
+                        <Select defaultValue="high">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="critical">Critical</SelectItem>
+                            <SelectItem value="high">High</SelectItem>
+                            <SelectItem value="medium">Medium</SelectItem>
+                            <SelectItem value="low">Low</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Target Revenue Impact</Label>
+                        <div className="space-y-1">
+                          <Slider defaultValue={[selectedStrategy.expectedLift || 25]} max={100} step={5} className="w-full" />
+                          <div className="flex justify-between text-xs text-gray-600">
+                            <span>0%</span>
+                            <span>{selectedStrategy.expectedLift || 25}%</span>
+                            <span>100%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Performance Controls */}
+                <Card className="bg-white border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Gauge className="h-5 w-5 mr-2 text-slate-600" />
+                      Performance Controls
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-sm font-medium text-black">Auto-Optimization</Label>
+                          <p className="text-xs text-gray-600">Enable automatic performance tuning</p>
+                        </div>
+                        <Switch className="data-[state=checked]:bg-slate-600" defaultChecked />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-sm font-medium text-black">Real-Time Analytics</Label>
+                          <p className="text-xs text-gray-600">Live performance tracking</p>
+                        </div>
+                        <Switch className="data-[state=checked]:bg-slate-600" defaultChecked />
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <Label className="text-sm font-medium text-black">Alert Notifications</Label>
+                          <p className="text-xs text-gray-600">Performance threshold alerts</p>
+                        </div>
+                        <Switch className="data-[state=checked]:bg-slate-600" />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Update Frequency</Label>
+                        <Select defaultValue="hourly">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="real-time">Real-time</SelectItem>
+                            <SelectItem value="15min">Every 15 minutes</SelectItem>
+                            <SelectItem value="hourly">Hourly</SelectItem>
+                            <SelectItem value="daily">Daily</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Performance Threshold</Label>
+                        <div className="space-y-1">
+                          <Slider defaultValue={[85]} max={100} step={5} className="w-full" />
+                          <div className="flex justify-between text-xs text-gray-600">
+                            <span>50%</span>
+                            <span>85%</span>
+                            <span>100%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Advanced Configuration Options */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <Card className="bg-white border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Target className="h-5 w-5 mr-2 text-slate-600" />
+                      Targeting Options
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Geographic Focus</Label>
+                        <Select defaultValue="global">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="global">Global</SelectItem>
+                            <SelectItem value="na">North America</SelectItem>
+                            <SelectItem value="eu">Europe</SelectItem>
+                            <SelectItem value="apac">Asia Pacific</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Audience Segments</Label>
+                        <div className="space-y-2">
+                          {['Premium Users', 'New Customers', 'Returning Buyers', 'High-Value'].map((segment, index) => (
+                            <div key={index} className="flex items-center space-x-2">
+                              <input type="checkbox" defaultChecked={index < 2} className="rounded border-gray-300" />
+                              <Label className="text-xs text-gray-700">{segment}</Label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Zap className="h-5 w-5 mr-2 text-slate-600" />
+                      Optimization Rules
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium text-black">Budget Optimization</Label>
+                        <Switch className="data-[state=checked]:bg-slate-600" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium text-black">Bid Adjustment</Label>
+                        <Switch className="data-[state=checked]:bg-slate-600" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium text-black">Creative Testing</Label>
+                        <Switch className="data-[state=checked]:bg-slate-600" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium text-black">Audience Expansion</Label>
+                        <Switch className="data-[state=checked]:bg-slate-600" />
+                      </div>
+
+                      <div className="space-y-2 mt-4">
+                        <Label className="text-sm font-medium text-black">Learning Budget</Label>
+                        <Input 
+                          type="number" 
+                          defaultValue="2500" 
+                          className="bg-white border-gray-200" 
+                          placeholder="Budget amount"
+                        />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-white border-slate-200">
+                  <CardHeader>
+                    <CardTitle className="text-black flex items-center">
+                      <Clock className="h-5 w-5 mr-2 text-slate-600" />
+                      Schedule & Timing
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Start Date</Label>
+                        <Input 
+                          type="date" 
+                          className="bg-white border-gray-200" 
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Duration</Label>
+                        <Select defaultValue="ongoing">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="7days">7 Days</SelectItem>
+                            <SelectItem value="30days">30 Days</SelectItem>
+                            <SelectItem value="90days">90 Days</SelectItem>
+                            <SelectItem value="ongoing">Ongoing</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label className="text-sm font-medium text-black">Time Zone</Label>
+                        <Select defaultValue="utc">
+                          <SelectTrigger className="bg-white border-gray-200">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent className="bg-white border-gray-200">
+                            <SelectItem value="utc">UTC</SelectItem>
+                            <SelectItem value="est">EST</SelectItem>
+                            <SelectItem value="pst">PST</SelectItem>
+                            <SelectItem value="gmt">GMT</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <Label className="text-xs font-medium text-black">Weekend Active</Label>
+                        <Switch className="data-[state=checked]:bg-slate-600" defaultChecked />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Configuration Summary & Actions */}
+              <Card className="bg-gradient-to-r from-slate-50 to-gray-50 border-slate-200">
+                <CardHeader>
+                  <CardTitle className="text-black flex items-center">
+                    <FileText className="h-6 w-6 mr-2 text-slate-600" />
+                    Configuration Summary
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <div className="bg-white rounded-lg p-4 border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-600">Strategy Type</span>
+                        <Badge className="bg-slate-100 text-slate-700 text-xs">Optimization</Badge>
+                      </div>
+                      <div className="text-lg font-bold text-black">Revenue Focused</div>
+                    </div>
+
+                    <div className="bg-white rounded-lg p-4 border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-600">Target Impact</span>
+                        <Badge className="bg-green-100 text-green-700 text-xs">High</Badge>
+                      </div>
+                      <div className="text-lg font-bold text-green-600">+{selectedStrategy.expectedLift || 25}%</div>
+                    </div>
+
+                    <div className="bg-white rounded-lg p-4 border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-600">Configuration</span>
+                        <Badge className="bg-blue-100 text-blue-700 text-xs">Advanced</Badge>
+                      </div>
+                      <div className="text-lg font-bold text-blue-600">12 Settings</div>
+                    </div>
+
+                    <div className="bg-white rounded-lg p-4 border border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm text-gray-600">Status</span>
+                        <Badge className="bg-yellow-100 text-yellow-700 text-xs">Ready</Badge>
+                      </div>
+                      <div className="text-lg font-bold text-yellow-600">Configured</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm text-gray-600">
+                      Configuration includes {selectedStrategy.name} settings with advanced optimization parameters and performance controls.
+                    </div>
+                    <div className="flex gap-3">
+                      <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                        <Copy className="h-4 w-4 mr-2" />
+                        Duplicate
+                      </Button>
+                      <Button variant="outline" className="border-gray-300 text-black hover:bg-gray-50">
+                        <RefreshCw className="h-4 w-4 mr-2" />
+                        Reset
+                      </Button>
+                      <Button className="bg-slate-600 text-white hover:bg-slate-700">
+                        <CheckCircle className="h-4 w-4 mr-2" />
+                        Save Configuration
+                      </Button>
                     </div>
                   </div>
                 </CardContent>
