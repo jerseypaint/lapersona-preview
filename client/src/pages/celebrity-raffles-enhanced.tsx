@@ -139,6 +139,7 @@ export default function CelebrityRafflesEnhanced() {
   const [showTextShareDetails, setShowTextShareDetails] = useState(false);
   const [showSocialShareDetails, setShowSocialShareDetails] = useState(false);
   const [showCopyCodeDetails, setShowCopyCodeDetails] = useState(false);
+  const [showNotificationDetails, setShowNotificationDetails] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
@@ -151,6 +152,7 @@ export default function CelebrityRafflesEnhanced() {
   const [textShareCurrentStep, setTextShareCurrentStep] = useState(1);
   const [socialShareCurrentStep, setSocialShareCurrentStep] = useState(1);
   const [copyCodeCurrentStep, setCopyCodeCurrentStep] = useState(1);
+  const [notificationCurrentStep, setNotificationCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -774,14 +776,14 @@ export default function CelebrityRafflesEnhanced() {
                           <Button
                             variant="outline"
                             size="sm"
-                            onClick={() => setNotifications(!notifications)}
+                            onClick={() => setShowNotificationDetails(true)}
                             className={`${notifications 
                               ? 'bg-black text-white border-black' 
                               : 'bg-white border-black text-black'
                             }`}
                           >
                             <Bell className="h-4 w-4 mr-2" />
-                            {notifications ? 'Notifications On' : 'Notifications Off'}
+                            Details
                           </Button>
                           
                           <Button
@@ -6581,6 +6583,507 @@ export default function CelebrityRafflesEnhanced() {
                         </div>
                         <div className="text-xs text-gray-700">
                           Your code is performing in the top 5% of all PERSONA referral codes!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Notification Details Modal */}
+      {showNotificationDetails && (
+        <Dialog open={showNotificationDetails} onOpenChange={setShowNotificationDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Bell className="h-6 w-6 text-blue-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Notification Intelligence Center</span>
+                <Badge className="bg-blue-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🔔 Advanced notification management system with AI-powered alert optimization and comprehensive delivery analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg p-6 border border-blue-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-blue-800">🔔 Notification Process: Step {notificationCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🔔 Notification System",
+                        description: "Smart notification management with AI-powered delivery optimization activated",
+                        className: "bg-blue-50 border-blue-200"
+                      });
+                      setNotificationCurrentStep(notificationCurrentStep === 4 ? 1 : notificationCurrentStep + 1);
+                    }}
+                    className="bg-blue-600 text-white hover:bg-blue-700"
+                  >
+                    {notificationCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Smart Analysis", desc: "AI analyzes notification patterns", color: notificationCurrentStep >= 1 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚙️ Preference Setup", desc: "Customized delivery settings", color: notificationCurrentStep >= 2 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎯 Optimization", desc: "Timing and relevance tuning", color: notificationCurrentStep >= 3 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📱 Live Delivery", desc: "Real-time notification dispatch", color: notificationCurrentStep >= 4 ? "text-blue-700 bg-blue-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-blue-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Notification Analytics & Settings */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Notification Analytics Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-blue-600" />
+                        Notification Performance Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive analysis of notification delivery, engagement rates, and optimization insights
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 p-4 rounded-lg border border-blue-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-blue-600 mb-2">Current Status</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-blue-300">
+                              {notifications ? 'NOTIFICATIONS ENABLED' : 'NOTIFICATIONS DISABLED'}
+                            </div>
+                            <div className="grid grid-cols-3 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">97.8%</div>
+                                <div className="text-xs text-gray-600">Delivery Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">89.4%</div>
+                                <div className="text-xs text-gray-600">Open Rate</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">76.2%</div>
+                                <div className="text-xs text-gray-600">Click Through</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">1,247</div>
+                            <div className="text-xs text-gray-600">Total Sent</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">1,118</div>
+                            <div className="text-xs text-gray-600">Delivered</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">999</div>
+                            <div className="text-xs text-gray-600">Opened</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">761</div>
+                            <div className="text-xs text-gray-600">Clicked</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📱 Notification Types Performance</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Trophy className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Raffle Alerts</span>
+                                  <div className="text-xs text-gray-600">New raffle notifications</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">94.2% open rate</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Prize Drop Alerts</span>
+                                  <div className="text-xs text-gray-600">Price reduction notifications</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">91.7% open rate</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Gift className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Winner Announcements</span>
+                                  <div className="text-xs text-gray-600">Raffle result notifications</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">98.9% open rate</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
+                                  <Star className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Celebrity Updates</span>
+                                  <div className="text-xs text-gray-600">New celebrity outfit notifications</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">87.3% open rate</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-blue-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Brain className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">AI Notification Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your engagement peaks between 7-9 PM on weekdays (optimal delivery window)</div>
+                            <div>• Fashion-related notifications receive 34% higher interaction rates</div>
+                            <div>• Weekend notifications have 23% lower open rates but 45% higher click-through</div>
+                            <div>• Personalized celebrity updates increase engagement by 67%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Notification Settings & Preferences */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-gray-600" />
+                        Advanced Notification Settings
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ⚙️ Detailed notification preferences with AI-powered timing optimization and content customization
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📱 Notification Categories</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Trophy className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">New Raffles</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs text-green-600">Enabled</span>
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                </div>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Price Drops</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs text-blue-600">Enabled</span>
+                                  <CheckCircle className="h-4 w-4 text-blue-600" />
+                                </div>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Gift className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Winner Alerts</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs text-purple-600">Enabled</span>
+                                  <CheckCircle className="h-4 w-4 text-purple-600" />
+                                </div>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Star className="h-4 w-4 text-yellow-600" />
+                                  <span className="text-sm text-black">Celebrity Updates</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-xs text-yellow-600">Enabled</span>
+                                  <CheckCircle className="h-4 w-4 text-yellow-600" />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">⏰ Delivery Preferences</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-black">Optimal timing</span>
+                                <span className="font-bold text-blue-600">7-9 PM</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-black">Frequency cap</span>
+                                <span className="font-bold text-green-600">5 per day</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-black">Priority filter</span>
+                                <span className="font-bold text-purple-600">High value</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-black">Weekend delivery</span>
+                                <span className="font-bold text-orange-600">Enabled</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">📊 Recent Notification Activity</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Trophy className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">New Zendaya Raffle</span>
+                                  <div className="text-xs text-gray-600">Delivered successfully → Opened</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">2 hours ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Price Drop Alert</span>
+                                  <div className="text-xs text-gray-600">Gucci bag raffle entry reduced</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">5 hours ago</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Gift className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Winner Announcement</span>
+                                  <div className="text-xs text-gray-600">Rihanna dress raffle results</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">1 day ago</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-lg border border-orange-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-orange-600" />
+                            <span className="text-orange-800 font-medium">Smart Delivery Optimization</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• AI learns your interaction patterns to optimize delivery timing</div>
+                            <div>• Smart frequency capping prevents notification fatigue</div>
+                            <div>• Content relevance scoring ensures you see high-value opportunities first</div>
+                            <div>• Cross-device synchronization keeps notifications consistent</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Quick Actions & Controls */}
+                <div className="space-y-6">
+                  {/* Notification Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Smartphone className="h-5 w-5 text-blue-600" />
+                        Notification Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                        <div className="text-sm font-bold text-blue-600 mb-2">🔔 Smart Notifications</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          AI-powered notification system with optimal timing and relevance filtering
+                        </div>
+                        <Button 
+                          className={`w-full ${notifications ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'} text-white font-bold mb-2`}
+                          onClick={() => {
+                            setNotifications(!notifications);
+                            toast({
+                              title: notifications ? "🔕 Notifications Disabled" : "🔔 Notifications Enabled",
+                              description: notifications ? "You will no longer receive push notifications" : "Smart notifications activated with AI optimization",
+                              className: notifications ? "bg-red-50 border-red-200" : "bg-blue-50 border-blue-200"
+                            });
+                          }}
+                        >
+                          <Bell className="h-4 w-4 mr-2" />
+                          {notifications ? 'Turn Off Notifications' : 'Turn On Notifications'}
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Customize Settings
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Clock className="h-4 w-4 mr-2" />
+                          Set Quiet Hours
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Filter className="h-4 w-4 mr-2" />
+                          Priority Filters
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                          <Smartphone className="h-4 w-4 mr-2" />
+                          Device Settings
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🔧 Smart Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">AI timing optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Relevance filtering</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Cross-device sync</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Delivery Channels */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Send className="h-5 w-5 text-green-600" />
+                        Delivery Channels
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">Push</div>
+                          <div className="text-xs text-gray-600">Mobile & Desktop</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Email</div>
+                          <div className="text-xs text-gray-600">Weekly Digest</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">📡 Channel Status</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Push notifications: Active</div>
+                          <div>• Email summaries: Weekly</div>
+                          <div>• SMS alerts: Premium only</div>
+                          <div>• In-app notifications: Enabled</div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                        <Mail className="h-4 w-4 mr-2" />
+                        Configure Channels
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Analytics Summary */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-purple-600" />
+                        Performance Summary
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">97.8%</div>
+                          <div className="text-xs text-gray-600">Delivery Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">89.4%</div>
+                          <div className="text-xs text-gray-600">Open Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">76.2%</div>
+                          <div className="text-xs text-gray-600">Click Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">Top 3%</div>
+                          <div className="text-xs text-gray-600">User Ranking</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🏆 Recent Achievements</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• 30-day engagement streak ✓</div>
+                          <div>• Perfect delivery score ✓</div>
+                          <div>• Zero spam reports ✓</div>
+                          <div>• High-value subscriber ✓</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-3 rounded border border-purple-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <Award className="h-4 w-4 text-purple-600" />
+                          <span className="text-purple-800 font-medium text-sm">Elite User</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Your notification engagement is in the top 3% of all PERSONA users!
                         </div>
                       </div>
                     </CardContent>
