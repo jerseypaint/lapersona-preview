@@ -117,6 +117,8 @@ export default function StoryCommerce() {
   const [videoStoryStep, setVideoStoryStep] = useState(1);
   const [isBeautyTutorialModalOpen, setIsBeautyTutorialModalOpen] = useState(false);
   const [beautyTutorialStep, setBeautyTutorialStep] = useState(1);
+  const [isFashionHaulModalOpen, setIsFashionHaulModalOpen] = useState(false);
+  const [fashionHaulStep, setFashionHaulStep] = useState(1);
   const { toast } = useToast();
 
   // Mock data - replace with actual API calls
@@ -635,9 +637,21 @@ export default function StoryCommerce() {
                         <Palette size={20} className="text-pink-600" />
                         <span className="text-sm font-bold text-pink-800">💄 Beauty Tutorial Details</span>
                       </Button>
-                      <Button variant="outline" className="h-20 flex flex-col gap-1">
-                        <Sparkles size={20} />
-                        <span className="text-sm">Fashion Haul</span>
+                      <Button 
+                        variant="outline" 
+                        className="h-20 flex flex-col gap-1 bg-gradient-to-r from-purple-100 to-indigo-100 hover:from-purple-200 hover:to-indigo-200 border-2 border-purple-400 shadow-lg animate-pulse"
+                        onClick={() => {
+                          console.log("✨ FASHION HAUL DETAILS: Opening comprehensive fashion haul intelligence system...");
+                          setIsFashionHaulModalOpen(true);
+                          setFashionHaulStep(1);
+                          toast({
+                            title: "✨ Fashion Haul Intelligence Hub Activated!",
+                            description: "Accessing comprehensive fashion haul creation and styling intelligence dashboard.",
+                          });
+                        }}
+                      >
+                        <Sparkles size={20} className="text-purple-600" />
+                        <span className="text-sm font-bold text-purple-800">✨ Fashion Haul Details</span>
                       </Button>
                     </div>
                   </div>
@@ -2261,6 +2275,547 @@ export default function StoryCommerce() {
                     <>
                       <Crown className="h-4 w-4 mr-2" />
                       Activate Master Education
+                    </>
+                  ) : (
+                    <>
+                      Next
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </>
+                  )}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Fashion Haul Details Modal */}
+      <Dialog open={isFashionHaulModalOpen} onOpenChange={setIsFashionHaulModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Sparkles className="h-6 w-6 mr-2 text-purple-600" />
+              Fashion Haul Intelligence Hub - Step {fashionHaulStep} of 4
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Step Indicator */}
+            <div className="flex justify-center mb-6">
+              <div className="flex items-center space-x-4">
+                {[1, 2, 3, 4].map((step) => (
+                  <div key={step} className="flex items-center">
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                      step <= fashionHaulStep ? 'bg-gradient-to-r from-purple-600 to-indigo-500 text-white' : 'bg-gray-200 text-gray-600'
+                    }`}>
+                      {step}
+                    </div>
+                    {step < 4 && (
+                      <div className={`w-12 h-1 ${
+                        step < fashionHaulStep ? 'bg-gradient-to-r from-purple-600 to-indigo-500' : 'bg-gray-200'
+                      }`} />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Step Content */}
+            {fashionHaulStep === 1 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">✨ Advanced Fashion Haul Creation</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive fashion haul intelligence with advanced styling tools, trend analysis, and shopping optimization features</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                    <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                      <Sparkles className="h-5 w-5 mr-2" />
+                      Fashion Styling Suite
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Outfit Combinations:</span>
+                        <span className="font-bold text-purple-900">2,847 Ideas</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Trend Analysis:</span>
+                        <span className="font-bold text-purple-900">AI-Powered</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-purple-700">Style Matching:</span>
+                        <span className="font-bold text-purple-900">Smart Algorithm</span>
+                      </div>
+                      <div className="w-full bg-purple-200 rounded-full h-2">
+                        <div className="bg-purple-600 h-2 rounded-full w-[93%]"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
+                    <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                      <TrendingUp className="h-5 w-5 mr-2" />
+                      Trend Intelligence
+                    </h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Trending Pieces:</span>
+                        <span className="font-bold text-indigo-900">847 Items</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Style Forecast:</span>
+                        <span className="font-bold text-indigo-900">97.2% Accuracy</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-indigo-700">Audience Appeal:</span>
+                        <span className="font-bold text-indigo-900">289K Reach</span>
+                      </div>
+                      <div className="w-full bg-indigo-200 rounded-full h-2">
+                        <div className="bg-indigo-600 h-2 rounded-full w-[97%]"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Zap className="h-5 w-5 mr-2 text-purple-400" />
+                    Fashion Haul Impact Metrics
+                  </h4>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-purple-400">2,847</div>
+                      <div className="text-sm text-gray-300">Outfit Ideas</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-indigo-400">289K</div>
+                      <div className="text-sm text-gray-300">Audience Reach</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-green-400">97.2%</div>
+                      <div className="text-sm text-gray-300">Trend Accuracy</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">AI</div>
+                      <div className="text-sm text-gray-300">Style Analysis</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {fashionHaulStep === 2 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🛍️ Shopping Intelligence</h3>
+                  <p className="text-gray-600 mb-6">Advanced shopping optimization with price tracking, brand partnerships, and audience-driven product recommendations</p>
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-3 flex items-center">
+                      <ShoppingBag className="h-4 w-4 mr-2" />
+                      Smart Shopping
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Price Optimization:</span>
+                        <span className="font-medium">47% Savings</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Brand Deals:</span>
+                        <span className="font-medium">184 Active</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-emerald-700">Exclusive Access:</span>
+                        <span className="font-medium">Premium</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                    <h4 className="font-semibold text-orange-800 mb-3 flex items-center">
+                      <DollarSign className="h-4 w-4 mr-2" />
+                      Revenue Tracking
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Haul Revenue:</span>
+                        <span className="font-medium">$12,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Affiliate Earnings:</span>
+                        <span className="font-medium">$4,290</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-orange-700">Brand Partnerships:</span>
+                        <span className="font-medium">$8,450</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-sky-50 border border-sky-200 rounded-lg">
+                    <h4 className="font-semibold text-sky-800 mb-3 flex items-center">
+                      <Target className="h-4 w-4 mr-2" />
+                      Audience Insights
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-sky-700">Purchase Intent:</span>
+                        <span className="font-medium">84.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sky-700">Style Preference:</span>
+                        <span className="font-medium">Trendy/Casual</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sky-700">Budget Range:</span>
+                        <span className="font-medium">$50-200</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                    <Heart className="h-5 w-5 mr-2" />
+                    Shopping Optimization Strategies
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">High-Performing Categories</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Seasonal Trends:</span>
+                          <span className="font-medium text-green-600">92.4% interest</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Designer Dupes:</span>
+                          <span className="font-medium text-blue-600">87.3% interest</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Sustainable Fashion:</span>
+                          <span className="font-medium text-purple-600">81.9% interest</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Vintage Finds:</span>
+                          <span className="font-medium text-orange-600">76.2% interest</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-gray-700 mb-3">Shopping Optimization</h5>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Best Haul Time:</span>
+                          <span className="font-medium">Weekend mornings</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Optimal Price Point:</span>
+                          <span className="font-medium">$75-125 per item</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Trending Hashtags:</span>
+                          <span className="font-medium">#fashionhaul #ootd</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Purchase Window:</span>
+                          <span className="font-medium">24-48 hours</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {fashionHaulStep === 3 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🎨 Style Intelligence Hub</h3>
+                  <p className="text-gray-600 mb-6">Advanced styling platform with virtual try-on, color coordination, and personalized fashion recommendations</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                    <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                      <Eye className="h-5 w-5 mr-2" />
+                      Virtual Styling Studio
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Virtual Try-On</div>
+                          <div className="text-sm text-rose-600">AR-Powered</div>
+                        </div>
+                        <div className="text-sm text-rose-700">Real-time outfit visualization and styling</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Accuracy Rate</div>
+                          <div className="w-full bg-rose-200 rounded-full h-2">
+                            <div className="bg-rose-600 h-2 rounded-full w-[94%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Color Analysis</div>
+                          <div className="text-sm text-rose-600">AI-Enhanced</div>
+                        </div>
+                        <div className="text-sm text-rose-700">Personalized color palette and coordination</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Match Quality</div>
+                          <div className="w-full bg-rose-200 rounded-full h-2">
+                            <div className="bg-rose-600 h-2 rounded-full w-[97%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-white border border-rose-200 rounded-lg">
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="font-medium text-rose-800">Style Recommendations</div>
+                          <div className="text-sm text-rose-600">2,847 Options</div>
+                        </div>
+                        <div className="text-sm text-rose-700">Personalized styling suggestions and trends</div>
+                        <div className="mt-2">
+                          <div className="text-xs text-rose-600 mb-1">Preference Match</div>
+                          <div className="w-full bg-rose-200 rounded-full h-2">
+                            <div className="bg-rose-600 h-2 rounded-full w-[93%]"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                    <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                      <Star className="h-5 w-5 mr-2" />
+                      Fashion Analytics
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Style Score</div>
+                        <div className="text-2xl font-bold text-amber-800">9.4/10</div>
+                        <div className="text-xs text-amber-600">Overall fashion intelligence</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Trend Influence</div>
+                        <div className="text-2xl font-bold text-amber-800">Elite</div>
+                        <div className="text-xs text-amber-600">Fashion trendsetter status</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-amber-600 mb-1">Audience Engagement</div>
+                        <div className="text-2xl font-bold text-amber-800">92.7%</div>
+                        <div className="text-xs text-amber-600">Haul engagement rate</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-purple-400" />
+                    Style Intelligence Comparison
+                  </h4>
+                  <div className="grid md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Basic Styling</div>
+                      <div className="text-2xl font-bold text-gray-400">Standard</div>
+                      <div className="text-xs text-gray-500">Manual outfit selection</div>
+                    </div>
+                    <div className="p-4 bg-gray-800 rounded-lg">
+                      <div className="text-sm text-gray-300 mb-2">Smart Styling</div>
+                      <div className="text-2xl font-bold text-blue-400">Enhanced</div>
+                      <div className="text-xs text-blue-300">AI recommendations, color matching</div>
+                    </div>
+                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-purple-400">
+                      <div className="text-sm text-purple-300 mb-2">Fashion Intelligence</div>
+                      <div className="text-2xl font-bold text-purple-400">Ultimate</div>
+                      <div className="text-xs text-purple-300">AR try-on, 2,847 styles</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {fashionHaulStep === 4 && (
+              <div className="space-y-6">
+                <div className="text-center">
+                  <h3 className="text-xl font-bold text-black mb-4">🏆 Complete Fashion Platform</h3>
+                  <p className="text-gray-600 mb-6">Comprehensive fashion haul intelligence with community features, brand collaborations, and complete style portfolio management</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
+                    <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                      <Crown className="h-5 w-5 mr-2" />
+                      Fashion Portfolio
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Total Haul Revenue</div>
+                        <div className="text-2xl font-bold text-violet-600">$127,390</div>
+                        <div className="text-sm text-violet-700">Lifetime fashion haul earnings</div>
+                      </div>
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Style Influence</div>
+                        <div className="text-lg font-bold text-violet-600">Elite Status</div>
+                        <div className="text-sm text-violet-700">Top-tier fashion influencer</div>
+                      </div>
+                      <div className="p-4 bg-white border border-violet-200 rounded-lg">
+                        <div className="font-medium text-violet-800 mb-2">Trend Accuracy</div>
+                        <div className="text-lg font-bold text-violet-600">97.2%</div>
+                        <div className="text-sm text-violet-700">Fashion prediction success rate</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                    <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                      <Award className="h-5 w-5 mr-2" />
+                      Fashion Intelligence
+                    </h4>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Fashion Authority</div>
+                        <div className="text-2xl font-bold text-teal-800">Elite</div>
+                        <div className="text-xs text-teal-600">Maximum fashion privileges</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Haul Portfolio</div>
+                        <div className="text-2xl font-bold text-teal-800">847</div>
+                        <div className="text-xs text-teal-600">Published fashion hauls</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-lg">
+                        <div className="text-sm text-teal-600 mb-1">Audience Growth</div>
+                        <div className="text-2xl font-bold text-teal-800">457%</div>
+                        <div className="text-xs text-teal-600">Fashion audience expansion</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2" />
+                    Available Fashion Packages
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-purple-50 rounded-lg">
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div>
+                          <h5 className="font-bold text-purple-800 mb-2">Style Explorer Package</h5>
+                          <div className="text-sm text-purple-700">PREMIUM • 2,847 outfits</div>
+                          <div className="text-xs text-purple-600">AI styling suite included</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-purple-800 mb-2">Fashion Authority Collection</h5>
+                          <div className="text-sm text-purple-700">EXCLUSIVE • Brand partnerships</div>
+                          <div className="text-xs text-purple-600">Elite trendsetter access</div>
+                        </div>
+                        <div>
+                          <h5 className="font-bold text-purple-800 mb-2">Complete Fashion Studio</h5>
+                          <div className="text-sm text-purple-700">ULTIMATE • Full platform</div>
+                          <div className="text-xs text-purple-600">Complete fashion intelligence system</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-black text-white rounded-lg">
+                  <h4 className="font-bold text-lg mb-4 flex items-center">
+                    <Sparkles className="h-5 w-5 mr-2 text-purple-400" />
+                    Fashion Haul Intelligence Summary
+                  </h4>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium text-purple-300 mb-3">Fashion Benefits</h5>
+                      <div className="space-y-3">
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Fashion Status:</span>
+                          <span className="text-purple-400 font-medium">Elite Authority</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Style Intelligence:</span>
+                          <span className="text-indigo-400 font-medium">2,847 Outfits</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Revenue Growth:</span>
+                          <span className="text-green-400 font-medium">457%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-300">Trend Accuracy:</span>
+                          <span className="text-blue-400 font-medium">97.2%</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div>
+                      <h5 className="font-medium text-purple-300 mb-3">Intelligence Features</h5>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Advanced Fashion Styling</div>
+                          <div className="text-sm text-gray-400">AR try-on with 2,847 outfit combinations</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Smart Shopping Intelligence</div>
+                          <div className="text-sm text-gray-400">Price optimization and brand partnerships</div>
+                        </div>
+                        <div className="p-3 bg-gray-800 rounded-lg">
+                          <div className="font-medium text-white">Trend Forecasting System</div>
+                          <div className="text-sm text-gray-400">97.2% accurate fashion predictions</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+              <div className="flex items-center gap-2">
+                {fashionHaulStep > 1 && (
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setFashionHaulStep(fashionHaulStep - 1)}
+                    className="border-gray-300"
+                  >
+                    <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                    Previous
+                  </Button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-4">
+                {fashionHaulStep === 4 && (
+                  <div className="text-right">
+                    <div className="text-sm text-gray-600">Ready to access elite fashion haul platform?</div>
+                    <div className="text-lg font-bold text-black">
+                      2,847 outfits • Elite authority • 97.2% trend accuracy
+                    </div>
+                  </div>
+                )}
+                
+                <Button 
+                  className="bg-gradient-to-r from-purple-600 to-indigo-500 text-white hover:from-purple-700 hover:to-indigo-600"
+                  onClick={() => {
+                    if (fashionHaulStep < 4) {
+                      setFashionHaulStep(fashionHaulStep + 1);
+                    } else {
+                      // Complete fashion haul platform activation
+                      toast({
+                        title: "✨ Fashion Haul Intelligence Activated!",
+                        description: "Elite fashion platform activated with AR styling, trend forecasting, and complete shopping intelligence.",
+                      });
+                      setIsFashionHaulModalOpen(false);
+                      setFashionHaulStep(1);
+                    }
+                  }}
+                >
+                  {fashionHaulStep === 4 ? (
+                    <>
+                      <Crown className="h-4 w-4 mr-2" />
+                      Activate Elite Fashion
                     </>
                   ) : (
                     <>
