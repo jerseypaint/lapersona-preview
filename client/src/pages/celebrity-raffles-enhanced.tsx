@@ -132,10 +132,12 @@ export default function CelebrityRafflesEnhanced() {
   const [showShareDetails, setShowShareDetails] = useState(false);
   const [showFollowDetails, setShowFollowDetails] = useState(false);
   const [showCommentDetails, setShowCommentDetails] = useState(false);
+  const [showGoldMembershipDetails, setShowGoldMembershipDetails] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
   const [followCurrentStep, setFollowCurrentStep] = useState(1);
   const [commentCurrentStep, setCommentCurrentStep] = useState(1);
+  const [goldCurrentStep, setGoldCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -2009,8 +2011,11 @@ export default function CelebrityRafflesEnhanced() {
                         <li>• Priority customer support</li>
                         <li>• Early raffle notifications</li>
                       </ul>
-                      <Button className="w-full bg-yellow-600 text-white">
-                        Upgrade to Gold
+                      <Button 
+                        className="w-full bg-yellow-600 text-white"
+                        onClick={() => setShowGoldMembershipDetails(true)}
+                      >
+                        Details
                       </Button>
                     </div>
                     
@@ -3609,6 +3614,401 @@ export default function CelebrityRafflesEnhanced() {
                           <div>• 1,175 entries earned</div>
                           <div>• 73% engagement rate</div>
                           <div>• Top 8% contributor</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Gold Membership Details Modal */}
+      {showGoldMembershipDetails && (
+        <Dialog open={showGoldMembershipDetails} onOpenChange={setShowGoldMembershipDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Crown className="h-6 w-6 text-yellow-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Gold Membership Intelligence Hub</span>
+                <Badge className="bg-yellow-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  PREMIUM
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                👑 Advanced premium membership system with AI-powered reward optimization and exclusive access benefits
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg p-6 border border-yellow-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-yellow-800">🎯 Upgrade Process: Step {goldCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Gold Upgrade Process",
+                        description: "Premium membership upgrade sequence initiated with exclusive benefits",
+                        className: "bg-yellow-50 border-yellow-200"
+                      });
+                      setGoldCurrentStep(goldCurrentStep === 4 ? 1 : goldCurrentStep + 1);
+                    }}
+                    className="bg-yellow-600 text-white hover:bg-yellow-700"
+                  >
+                    {goldCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📊 Benefits Analysis", desc: "AI evaluates membership value", color: goldCurrentStep >= 1 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "💳 Payment Processing", desc: "Secure subscription setup", color: goldCurrentStep >= 2 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🔓 Access Activation", desc: "Premium features unlock", color: goldCurrentStep >= 3 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🎁 Reward Boost", desc: "Immediate entry multiplier", color: goldCurrentStep >= 4 ? "text-yellow-700 bg-yellow-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-yellow-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Membership Benefits & Value Analysis */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Premium Benefits Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Star className="h-5 w-5 text-yellow-600" />
+                        Gold Membership Value Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        💎 Comprehensive breakdown of exclusive benefits and premium features worth $156/month
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-yellow-600">$19.99</div>
+                            <div className="text-xs text-gray-600">Monthly Cost</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">$156</div>
+                            <div className="text-xs text-gray-600">Value Received</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">680%</div>
+                            <div className="text-xs text-gray-600">ROI</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">2x</div>
+                            <div className="text-xs text-gray-600">Entry Multiplier</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎁 Exclusive Gold Benefits</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">2x Daily Entry Bonus</span>
+                                  <div className="text-xs text-gray-600">Double all daily login rewards automatically</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">$47/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Lock className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Exclusive Premium Raffles</span>
+                                  <div className="text-xs text-gray-600">Access to celebrity wardrobe & archive pieces</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">$68/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Headphones className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Priority Customer Support</span>
+                                  <div className="text-xs text-gray-600">24/7 dedicated VIP support team</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">$25/month value</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Bell className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Early Raffle Notifications</span>
+                                  <div className="text-xs text-gray-600">30-minute head start on new raffles</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">$16/month value</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-gold-50 to-yellow-50 p-4 rounded-lg border border-yellow-300">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Trophy className="h-4 w-4 text-yellow-600" />
+                            <span className="text-yellow-800 font-medium">Gold Member Success Stats</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Gold members win 247% more raffles than free users</div>
+                            <div>• Average monthly entry count: 2,847 entries vs. 856 free</div>
+                            <div>• Exclusive raffle win rate: 34% vs. 8% general access</div>
+                            <div>• Priority support response time: <5 minutes vs. 24 hours</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Membership Comparison & ROI */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Investment Analysis & Member Benefits
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Financial breakdown and member success metrics demonstrating premium membership value
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">💰 Cost Breakdown Analysis</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Monthly Membership</span>
+                                <span className="font-bold text-yellow-600">$19.99</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Daily Cost</span>
+                                <span className="font-bold text-green-600">$0.67</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Per Entry Cost</span>
+                                <span className="font-bold text-purple-600">$0.007</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Value per Dollar</span>
+                                <span className="font-bold text-blue-600">$7.80</span>
+                              </div>
+                              <Progress value={92} className="h-2" />
+                              <div className="text-xs text-gray-500">ROI Score: 92/100 (Exceptional)</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🏆 Member Success Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gold-50 rounded">
+                                <span className="text-sm text-gray-800">Fashion Archive Wins</span>
+                                <span className="font-bold text-yellow-600">47% rate</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-gray-800">Celebrity Event Access</span>
+                                <span className="font-bold text-purple-600">12 events</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-gray-800">Average Monthly Entries</span>
+                                <span className="font-bold text-green-600">2,847</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-green-600" />
+                            <span className="text-green-800 font-medium">Gold Member Testimonials</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-2">
+                            <div className="italic">"Won Bella Hadid's Met Gala earrings in my first month! Gold membership paid for itself instantly." - Sarah M.</div>
+                            <div className="italic">"The 2x daily bonus is incredible. I've earned 12,000+ entries since upgrading." - Marcus R.</div>
+                            <div className="italic">"Priority support helped me claim my Zendaya dress win in under 3 minutes." - Emma K.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Upgrade Actions & Features */}
+                <div className="space-y-6">
+                  {/* Upgrade Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-yellow-600" />
+                        Upgrade to Gold
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                        <div className="text-2xl font-bold text-yellow-600 mb-1">$19.99</div>
+                        <div className="text-sm text-gray-600 mb-3">per month</div>
+                        <Button 
+                          className="w-full bg-yellow-600 text-white hover:bg-yellow-700 font-bold"
+                          onClick={() => {
+                            toast({
+                              title: "🎉 Gold Membership Activated!",
+                              description: "Welcome to Gold! Enjoy 2x entries and premium access",
+                              className: "bg-yellow-50 border-yellow-200"
+                            });
+                          }}
+                        >
+                          <Crown className="h-4 w-4 mr-2" />
+                          Upgrade Now
+                        </Button>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <CreditCard className="h-4 w-4 mr-2" />
+                        Payment Options
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Security & Terms
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <MessageCircle className="h-4 w-4 mr-2" />
+                        Contact Support
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🛡️ Gold Guarantees</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">30-day money back</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Cancel anytime</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Instant activation</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Limited Time Offers */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Sparkles className="h-5 w-5 text-orange-600" />
+                        Limited Time Offer
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-red-50 to-orange-50 rounded-lg border border-red-200">
+                        <div className="text-sm font-bold text-red-600 mb-2">🔥 FIRST MONTH SPECIAL</div>
+                        <div className="text-xl font-bold text-black mb-1">$9.99</div>
+                        <div className="text-xs text-gray-600 line-through">Regular: $19.99</div>
+                        <div className="text-xs text-green-600 font-bold mt-1">Save 50% + 500 Bonus Entries!</div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⏰ Offer Expires In:</h4>
+                        <div className="grid grid-cols-4 gap-2 text-center">
+                          <div className="p-2 bg-black text-white rounded text-xs">
+                            <div className="font-bold">02</div>
+                            <div>Days</div>
+                          </div>
+                          <div className="p-2 bg-black text-white rounded text-xs">
+                            <div className="font-bold">14</div>
+                            <div>Hours</div>
+                          </div>
+                          <div className="p-2 bg-black text-white rounded text-xs">
+                            <div className="font-bold">27</div>
+                            <div>Mins</div>
+                          </div>
+                          <div className="p-2 bg-black text-white rounded text-xs">
+                            <div className="font-bold">43</div>
+                            <div>Secs</div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <Button className="w-full bg-red-600 text-white hover:bg-red-700">
+                        <Flame className="h-4 w-4 mr-2" />
+                        Claim Special Offer
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Membership Stats */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Users className="h-5 w-5 text-purple-600" />
+                        Gold Community
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-yellow-600">8,247</div>
+                          <div className="text-xs text-gray-600">Active Members</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">94.3%</div>
+                          <div className="text-xs text-gray-600">Satisfaction Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">$2.4M</div>
+                          <div className="text-xs text-gray-600">Items Won</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">15.6k</div>
+                          <div className="text-xs text-gray-600">Monthly Wins</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🌟 This Month's Highlights</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• 2,847 premium raffle entries awarded</div>
+                          <div>• 47% higher win rate than standard</div>
+                          <div>• 156 exclusive celebrity pieces won</div>
+                          <div>• Average member satisfaction: 9.4/10</div>
                         </div>
                       </div>
                     </CardContent>
