@@ -105,9 +105,11 @@ export default function RevenueOptimization() {
   const [showStrategyModal, setShowStrategyModal] = useState(false);
   const [showOptimizeDetails, setShowOptimizeDetails] = useState(false);
   const [showStreamDetails, setShowStreamDetails] = useState(false);
+  const [showAIOptimizationDetails, setShowAIOptimizationDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
+  const [aiCurrentStep, setAiCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -418,6 +420,15 @@ export default function RevenueOptimization() {
       setSelectedStream(stream);
       setShowStreamDetails(true);
       setStreamCurrentStep(1);
+    }
+  };
+
+  const handleRunAIOptimization = (streamId: string) => {
+    const stream = revenueStreams.find(s => s.id === streamId);
+    if (stream) {
+      setSelectedStream(stream);
+      setShowAIOptimizationDetails(true);
+      setAiCurrentStep(1);
     }
   };
 
@@ -741,7 +752,10 @@ export default function RevenueOptimization() {
                             <p className="text-xs text-gray-600 mt-1">Current optimization: {stream.optimizationScore}%</p>
                           </div>
 
-                          <Button className="w-full bg-black hover:bg-gray-800 text-white">
+                          <Button 
+                            className="w-full bg-black hover:bg-gray-800 text-white"
+                            onClick={() => handleRunAIOptimization(stream.id)}
+                          >
                             <Brain className="h-4 w-4 mr-2" />
                             Run AI Optimization
                           </Button>
@@ -3522,6 +3536,509 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           {selectedStream.name} is performing {selectedStream.optimizationScore > 75 ? 'exceptionally well' : 'effectively'} with strong growth indicators and stable revenue generation.
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced AI Optimization Details Modal */}
+      {showAIOptimizationDetails && selectedStream && (
+        <Dialog open={showAIOptimizationDetails} onOpenChange={setShowAIOptimizationDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Brain className="h-6 w-6 text-purple-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">AI Optimization Engine</span>
+                <Badge className="bg-purple-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  PROCESSING
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🧠 Advanced AI-powered optimization engine with machine learning algorithms and intelligent automation
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg p-6 border border-purple-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-purple-800">🧠 AI Processing: Step {aiCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🧠 AI Optimization Engine",
+                        description: "Advanced machine learning optimization with intelligent automation activated",
+                        className: "bg-purple-50 border-purple-200"
+                      });
+                      setAiCurrentStep(aiCurrentStep === 4 ? 1 : aiCurrentStep + 1);
+                    }}
+                    className="bg-purple-600 text-white hover:bg-purple-700"
+                  >
+                    {aiCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔍 Data Analysis", desc: "AI analyzes performance patterns", color: aiCurrentStep >= 1 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🤖 Algorithm Training", desc: "Machine learning optimization", color: aiCurrentStep >= 2 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⚡ Auto Implementation", desc: "Intelligent system deployment", color: aiCurrentStep >= 3 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Performance Monitoring", desc: "Real-time AI supervision", color: aiCurrentStep >= 4 ? "text-purple-700 bg-purple-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-purple-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - AI Analysis & Machine Learning */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* AI Performance Analysis */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Brain className="h-5 w-5 text-purple-600" />
+                        AI Performance Analysis for {selectedStream.name}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🤖 Advanced machine learning analysis with predictive algorithms and intelligent optimization strategies
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-4 rounded-lg border border-purple-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-purple-600 mb-2">AI Optimization Analysis</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-purple-300">
+                              ADVANCED AI ENGINE - {selectedStream.type.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">${selectedStream.revenue.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">Current Revenue</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">+${selectedStream.potentialGains.toLocaleString()}</div>
+                                <div className="text-xs text-gray-600">AI Projected Gains</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">{selectedStream.optimizationScore}%</div>
+                                <div className="text-xs text-gray-600">Optimization Level</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">97.3%</div>
+                                <div className="text-xs text-gray-600">AI Confidence</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">{(selectedStream.impressions / 1000000).toFixed(1)}M</div>
+                            <div className="text-xs text-gray-600">AI-Analyzed Impressions</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">{(selectedStream.clicks / 1000).toFixed(0)}K</div>
+                            <div className="text-xs text-gray-600">Click Patterns</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">{selectedStream.conversions.toLocaleString()}</div>
+                            <div className="text-xs text-gray-600">Smart Conversions</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">+{Math.round((selectedStream.potentialGains / selectedStream.revenue) * 100)}%</div>
+                            <div className="text-xs text-gray-600">AI Lift Potential</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🤖 AI Optimization Strategies</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Dynamic A/B Testing</span>
+                                  <div className="text-xs text-gray-600">AI-powered multivariate optimization</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">+47% conversion lift</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Brain className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Predictive Audience Targeting</span>
+                                  <div className="text-xs text-gray-600">Machine learning customer profiling</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">+63% reach accuracy</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Activity className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Real-time Bid Optimization</span>
+                                  <div className="text-xs text-gray-600">Intelligent algorithmic pricing</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">+$189 AOV boost</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border border-yellow-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-yellow-600 rounded-full flex items-center justify-center">
+                                  <Settings className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Automated Campaign Management</span>
+                                  <div className="text-xs text-gray-600">Self-optimizing AI workflows</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700 font-bold">+156% efficiency gain</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Activity className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">AI Machine Learning Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Neural network analysis identifies optimal bid timing with 94.7% accuracy</div>
+                            <div>• Deep learning algorithms predict customer lifetime value within $23 margin</div>
+                            <div>• Reinforcement learning optimizes campaign parameters in real-time</div>
+                            <div>• Natural language processing enhances ad copy performance by 67%</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Machine Learning Models */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Settings className="h-5 w-5 text-gray-600" />
+                        Advanced ML Models & Algorithms
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        ⚙️ Sophisticated machine learning models powering intelligent optimization and predictive analytics
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔬 Active ML Models</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Brain className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Neural Network Optimizer</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">97.8% Accuracy</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Activity className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Predictive Analytics Engine</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">94.3% Precision</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Reinforcement Learning</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">92.1% Efficiency</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Target className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Customer Lifetime Value</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">89.7% Accuracy</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Model Performance</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Training Accuracy</span>
+                                <span className="font-bold text-green-600">96.4%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Validation Score</span>
+                                <span className="font-bold text-blue-600">94.8%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Real-time Processing</span>
+                                <span className="font-bold text-purple-600">0.23s avg</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-orange-800">Model Confidence</span>
+                                <span className="font-bold text-orange-600">97.3%</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 AI Implementation Timeline</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Data Collection & Analysis</span>
+                                  <div className="text-xs text-gray-600">AI gathers and processes performance data</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">0-15 minutes</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Algorithm Training & Testing</span>
+                                  <div className="text-xs text-gray-600">Machine learning model optimization</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">15-45 minutes</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Automated Deployment</span>
+                                  <div className="text-xs text-gray-600">Intelligent system implementation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">45-60 minutes</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">AI Optimization Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Advanced ensemble methods combine multiple ML models for superior accuracy</div>
+                            <div>• Automated hyperparameter tuning optimizes model performance continuously</div>
+                            <div>• Transfer learning leverages industry best practices for faster convergence</div>
+                            <div>• Explainable AI provides transparent insights into optimization decisions</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - AI Controls & Results */}
+                <div className="space-y-6">
+                  {/* AI Engine Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Brain className="h-5 w-5 text-purple-600" />
+                        AI Engine Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                        <div className="text-sm font-bold text-purple-600 mb-2">🤖 Advanced AI Optimization</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Intelligent machine learning optimization with real-time performance enhancement for {selectedStream.name}
+                        </div>
+                        <Button 
+                          className="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "🤖 AI Engine Activated",
+                              description: `Machine learning optimization initiated for ${selectedStream.name}`,
+                              className: "bg-purple-50 border-purple-200"
+                            });
+                          }}
+                        >
+                          <Brain className="h-4 w-4 mr-2" />
+                          Start AI Optimization
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Configure Models
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Activity className="h-4 w-4 mr-2" />
+                          Monitor Training
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          Performance Metrics
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                          <Lightbulb className="h-4 w-4 mr-2" />
+                          AI Insights Report
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">🧠 AI Capabilities</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Neural networks</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Predictive analytics</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Real-time optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* AI Performance Projections */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-green-600" />
+                        AI Performance Projections
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">+${selectedStream.potentialGains.toLocaleString()}</div>
+                          <div className="text-xs text-gray-600">AI Projected Gains</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">+{Math.round(selectedStream.potentialGains / selectedStream.revenue * 100)}%</div>
+                          <div className="text-xs text-gray-600">Revenue Boost</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">4.7%</div>
+                          <div className="text-xs text-gray-600">Conv. Improvement</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">$234</div>
+                          <div className="text-xs text-gray-600">AOV Increase</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎯 AI Impact Forecast</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Machine learning models predict +${selectedStream.potentialGains.toLocaleString()}/month revenue</div>
+                          <div>• Neural network optimization: +156% efficiency gain</div>
+                          <div>• Predictive algorithms: +4.7% conversion improvement</div>
+                          <div>• Automated bid management: -34% acquisition cost</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={85} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">AI optimization confidence: 97.3%</div>
+                      
+                      <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                        <Brain className="h-4 w-4 mr-2" />
+                        View AI Performance Report
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* AI Engine Status */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-blue-600" />
+                        Live AI Engine Status
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Active</div>
+                          <div className="text-xs text-gray-600">Engine Status</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">97.3%</div>
+                          <div className="text-xs text-gray-600">AI Confidence</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">6</div>
+                          <div className="text-xs text-gray-600">Active Models</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">Real-time</div>
+                          <div className="text-xs text-gray-600">Processing</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚙️ Current AI Activities</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Neural network training in progress (87% complete)</div>
+                          <div>• Real-time bid optimization active</div>
+                          <div>• Predictive analytics engine running</div>
+                          <div>• Automated A/B testing enabled</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-purple-50 to-indigo-50 p-3 rounded border border-purple-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <CheckCircle className="h-4 w-4 text-purple-600" />
+                          <span className="text-purple-800 font-medium text-sm">AI Engine Active</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          Advanced machine learning optimization is actively improving your {selectedStream.name} performance!
                         </div>
                       </div>
                     </CardContent>
