@@ -128,6 +128,8 @@ export default function CelebrityRafflesEnhanced() {
   const [trendingOnly, setTrendingOnly] = useState(false);
   const [myEntriesOnly, setMyEntriesOnly] = useState(false);
   const [showGetMoreEntriesModal, setShowGetMoreEntriesModal] = useState(false);
+  const [showClaimDetails, setShowClaimDetails] = useState(false);
+  const [currentStep, setCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Real-time updates simulation
@@ -1789,8 +1791,12 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
                       <div className="text-right">
                         <Badge className="bg-green-100 text-green-700">+5 entries</Badge>
-                        <Button size="sm" className="ml-2 bg-black text-white">
-                          Claim Now
+                        <Button 
+                          size="sm" 
+                          className="ml-2 bg-black text-white"
+                          onClick={() => setShowClaimDetails(true)}
+                        >
+                          Details
                         </Button>
                       </div>
                     </div>
@@ -2212,6 +2218,314 @@ export default function CelebrityRafflesEnhanced() {
           </Tabs>
         </DialogContent>
       </Dialog>
+
+      {/* Enhanced Claim Now Details Modal */}
+      {showClaimDetails && (
+        <Dialog open={showClaimDetails} onOpenChange={setShowClaimDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <Gift className="h-6 w-6 text-emerald-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Daily Login Claim Intelligence Hub</span>
+                <Badge className="bg-emerald-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                🎁 Advanced reward claiming system with AI-powered bonus optimization and comprehensive streak analysis
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg p-6 border border-emerald-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-emerald-800">🎯 Claim Process: Step {currentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Process Initiated",
+                        description: "Daily login claim sequence activated with AI optimization",
+                        className: "bg-emerald-50 border-emerald-200"
+                      });
+                      setCurrentStep(currentStep === 4 ? 1 : currentStep + 1);
+                    }}
+                    className="bg-emerald-600 text-white hover:bg-emerald-700"
+                  >
+                    {currentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🔍 Reward Analysis", desc: "AI scans available rewards", color: currentStep >= 1 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "🎁 Bonus Optimization", desc: "Streak multiplier calculation", color: currentStep >= 2 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "⚡ Smart Distribution", desc: "Entry allocation strategy", color: currentStep >= 3 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🏆 Claim Execution", desc: "Reward processing & confirmation", color: currentStep >= 4 ? "text-emerald-700 bg-emerald-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-emerald-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Current Reward Details */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Reward Breakdown Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Trophy className="h-5 w-5 text-emerald-600" />
+                        Daily Login Reward Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive breakdown of today's reward package with streak bonuses
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-emerald-600">+5</div>
+                            <div className="text-xs text-gray-600">Base Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-yellow-600">+2</div>
+                            <div className="text-xs text-gray-600">Streak Bonus</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">×1.4</div>
+                            <div className="text-xs text-gray-600">AI Multiplier</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">10</div>
+                            <div className="text-xs text-gray-600">Total Reward</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 Reward Components</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-emerald-50 rounded border border-emerald-200">
+                              <div className="flex items-center gap-2">
+                                <CheckCircle className="h-4 w-4 text-emerald-600" />
+                                <span className="text-black font-medium">Daily Check-in Base</span>
+                              </div>
+                              <Badge className="bg-emerald-100 text-emerald-700">+5 entries</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-yellow-50 rounded border border-yellow-200">
+                              <div className="flex items-center gap-2">
+                                <Flame className="h-4 w-4 text-yellow-600" />
+                                <span className="text-black font-medium">3-Day Streak Bonus</span>
+                              </div>
+                              <Badge className="bg-yellow-100 text-yellow-700">+2 entries</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-purple-50 rounded border border-purple-200">
+                              <div className="flex items-center gap-2">
+                                <Zap className="h-4 w-4 text-purple-600" />
+                                <span className="text-black font-medium">AI Optimization Bonus</span>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700">+3 entries</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Sparkles className="h-4 w-4 text-green-600" />
+                            <span className="text-green-800 font-medium">Smart Claiming Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Optimal claim time: 12:00 PM EST (peak reward window)</div>
+                            <div>• Streak protection: Auto-claim enabled for 7-day streaks</div>
+                            <div>• Next milestone: 7-day streak (+25 bonus entries in 4 days)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Streak Analytics Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-orange-600" />
+                        Login Streak Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📈 Detailed streak performance with predictive modeling
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🔥 Current Streak Status</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Current Streak</span>
+                                <span className="font-bold text-orange-600">3 days</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Best Streak</span>
+                                <span className="font-bold text-green-600">12 days</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Total Logins</span>
+                                <span className="font-bold text-blue-600">47 days</span>
+                              </div>
+                              <Progress value={30} className="h-2" />
+                              <div className="text-xs text-gray-500">Progress to 7-day milestone</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🎯 Upcoming Rewards</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Day 7 (4 days)</span>
+                                <span className="font-bold text-blue-600">+25 entries</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Day 14 (11 days)</span>
+                                <span className="font-bold text-purple-600">+75 entries</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-yellow-50 rounded">
+                                <span className="text-sm text-yellow-800">Day 30 (27 days)</span>
+                                <span className="font-bold text-yellow-600">+200 entries</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-lg border border-orange-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-orange-600" />
+                            <span className="text-orange-800 font-medium">AI Predictions</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• 89% probability of reaching 7-day streak based on current pattern</div>
+                            <div>• Optimal login time: 10:30 AM - 2:00 PM EST</div>
+                            <div>• Weekend login rate: 76% (recommend setting reminders)</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Live Actions & Settings */}
+                <div className="space-y-6">
+                  {/* Quick Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-blue-600" />
+                        Quick Actions
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button 
+                        className="w-full bg-emerald-600 text-white hover:bg-emerald-700"
+                        onClick={() => {
+                          toast({
+                            title: "🎁 Reward Claimed!",
+                            description: "Successfully claimed +10 entries with streak bonus",
+                            className: "bg-emerald-50 border-emerald-200"
+                          });
+                        }}
+                      >
+                        <Gift className="h-4 w-4 mr-2" />
+                        Claim Daily Reward
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Bell className="h-4 w-4 mr-2" />
+                        Set Reminder
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        View Full Calendar
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚙️ Auto Settings</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-claim enabled</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Streak protection</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Reminder notifications</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Performance Metrics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Performance Stats
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">2,847</div>
+                          <div className="text-xs text-gray-600">Total Entries Earned</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">94%</div>
+                          <div className="text-xs text-gray-600">Login Success Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">12</div>
+                          <div className="text-xs text-gray-600">Best Streak</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">47</div>
+                          <div className="text-xs text-gray-600">Total Days</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🏆 Monthly Summary</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• This month: 1,247 entries earned</div>
+                          <div>• Average daily: 40.2 entries</div>
+                          <div>• Streak bonuses: 387 entries</div>
+                          <div>• Rank: Top 15% of users</div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
     </div>
   );
 }
