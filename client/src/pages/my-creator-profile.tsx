@@ -19732,7 +19732,7 @@ export default function MyCreatorProfile() {
 
       {/* Support Project Dialog */}
       <Dialog open={showSupportProject} onOpenChange={setShowSupportProject}>
-        <DialogContent className="bg-white border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <div className="p-2 bg-black rounded-lg">
@@ -19745,30 +19745,30 @@ export default function MyCreatorProfile() {
           {selectedFundraiser && (
             <div className="space-y-6 mt-6">
               {/* Project Overview */}
-              <div className="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-xl border border-green-200">
+              <div className="bg-white p-6 rounded-xl border-2 border-black">
                 <div className="flex items-start gap-4">
-                  <div className="p-3 bg-green-500 rounded-lg">
+                  <div className="p-3 bg-black rounded-lg">
                     <Target className="h-6 w-6 text-white" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-bold mb-2">{selectedFundraiser.title}</h3>
-                    <p className="text-gray-700 mb-4">{selectedFundraiser.description}</p>
+                    <h3 className="text-xl font-bold text-black mb-2">{selectedFundraiser.title}</h3>
+                    <p className="text-black mb-4">{selectedFundraiser.description}</p>
                     <div className="grid grid-cols-3 gap-4">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-green-600">{selectedFundraiser.raised}</p>
+                        <p className="text-2xl font-bold text-black">{selectedFundraiser.raised}</p>
                         <p className="text-sm text-gray-600">Raised</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-blue-600">{selectedFundraiser.goal}</p>
+                        <p className="text-2xl font-bold text-black">{selectedFundraiser.goal}</p>
                         <p className="text-sm text-gray-600">Goal</p>
                       </div>
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-orange-600">{selectedFundraiser.daysLeft}</p>
+                        <p className="text-2xl font-bold text-black">{selectedFundraiser.daysLeft}</p>
                         <p className="text-sm text-gray-600">Days Left</p>
                       </div>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-3 mt-4">
-                      <div className="bg-green-500 h-3 rounded-full" style={{width: selectedFundraiser.progress}}></div>
+                      <div className="bg-black h-3 rounded-full" style={{width: selectedFundraiser.progress}}></div>
                     </div>
                   </div>
                 </div>
@@ -19784,32 +19784,32 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="border-2 border-green-500 bg-green-50 p-4 rounded-lg cursor-pointer hover:bg-green-100 transition-colors">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-green-600">$10</p>
-                        <p className="text-sm text-green-700">Supporter</p>
-                        <Badge className="mt-2 bg-green-500 text-white">Popular</Badge>
+                        <p className="text-2xl font-bold text-black">$10</p>
+                        <p className="text-sm text-black">Supporter</p>
+                        <Badge className="mt-2 bg-black text-white">Popular</Badge>
                       </div>
                     </div>
 
-                    <div className="border-2 border-gray-300 hover:border-blue-500 bg-gray-50 hover:bg-blue-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border-2 border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-blue-600">$25</p>
-                        <p className="text-sm text-gray-700">Contributor</p>
+                        <p className="text-2xl font-bold text-black">$25</p>
+                        <p className="text-sm text-black">Contributor</p>
                       </div>
                     </div>
 
-                    <div className="border-2 border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border-2 border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-purple-600">$50</p>
-                        <p className="text-sm text-gray-700">Advocate</p>
+                        <p className="text-2xl font-bold text-black">$50</p>
+                        <p className="text-sm text-black">Advocate</p>
                       </div>
                     </div>
 
-                    <div className="border-2 border-gray-300 hover:border-yellow-500 bg-gray-50 hover:bg-yellow-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border-2 border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="text-center">
-                        <p className="text-2xl font-bold text-yellow-600">$100</p>
-                        <p className="text-sm text-gray-700">Champion</p>
+                        <p className="text-2xl font-bold text-black">$100</p>
+                        <p className="text-sm text-black">Champion</p>
                       </div>
                     </div>
                   </div>
@@ -19896,85 +19896,85 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="border border-green-300 bg-green-50 p-4 rounded-lg">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg">
                       <div className="flex items-center gap-3 mb-3">
-                        <Badge className="bg-green-500 text-white">$10+</Badge>
-                        <h4 className="font-semibold text-green-900">Early Supporter</h4>
+                        <Badge className="bg-black text-white">$10+</Badge>
+                        <h4 className="font-semibold text-black">Early Supporter</h4>
                       </div>
-                      <ul className="space-y-2 text-sm text-green-800">
+                      <ul className="space-y-2 text-sm text-black">
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-green-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Supporter badge on profile
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-green-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Exclusive project updates
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-green-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Thank you message
                         </li>
                       </ul>
                     </div>
 
-                    <div className="border border-blue-300 bg-blue-50 p-4 rounded-lg">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg">
                       <div className="flex items-center gap-3 mb-3">
-                        <Badge className="bg-blue-500 text-white">$25+</Badge>
-                        <h4 className="font-semibold text-blue-900">Fashion Friend</h4>
+                        <Badge className="bg-black text-white">$25+</Badge>
+                        <h4 className="font-semibold text-black">Fashion Friend</h4>
                       </div>
-                      <ul className="space-y-2 text-sm text-blue-800">
+                      <ul className="space-y-2 text-sm text-black">
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-blue-600" />
+                          <Check className="h-4 w-4 text-black" />
                           All previous rewards
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-blue-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Behind-the-scenes content
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-blue-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Early access to releases
                         </li>
                       </ul>
                     </div>
 
-                    <div className="border border-purple-300 bg-purple-50 p-4 rounded-lg">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg">
                       <div className="flex items-center gap-3 mb-3">
-                        <Badge className="bg-purple-500 text-white">$50+</Badge>
-                        <h4 className="font-semibold text-purple-900">Style Advocate</h4>
+                        <Badge className="bg-black text-white">$50+</Badge>
+                        <h4 className="font-semibold text-black">Style Advocate</h4>
                       </div>
-                      <ul className="space-y-2 text-sm text-purple-800">
+                      <ul className="space-y-2 text-sm text-black">
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-purple-600" />
+                          <Check className="h-4 w-4 text-black" />
                           All previous rewards
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-purple-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Monthly video call access
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-purple-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Personalized style tips
                         </li>
                       </ul>
                     </div>
 
-                    <div className="border border-yellow-300 bg-yellow-50 p-4 rounded-lg">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg">
                       <div className="flex items-center gap-3 mb-3">
-                        <Badge className="bg-yellow-500 text-white">$100+</Badge>
-                        <h4 className="font-semibold text-yellow-900">Fashion Champion</h4>
+                        <Badge className="bg-black text-white">$100+</Badge>
+                        <h4 className="font-semibold text-black">Fashion Champion</h4>
                       </div>
-                      <ul className="space-y-2 text-sm text-yellow-800">
+                      <ul className="space-y-2 text-sm text-black">
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-yellow-600" />
+                          <Check className="h-4 w-4 text-black" />
                           All previous rewards
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-yellow-600" />
+                          <Check className="h-4 w-4 text-black" />
                           Exclusive merchandise
                         </li>
                         <li className="flex items-center gap-2">
-                          <Check className="h-4 w-4 text-yellow-600" />
+                          <Check className="h-4 w-4 text-black" />
                           1-on-1 styling session
                         </li>
                       </ul>
@@ -19993,43 +19993,43 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="border-2 border-blue-500 bg-blue-50 p-4 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                       <div className="flex items-center gap-3">
-                        <CreditCard className="h-6 w-6 text-blue-600" />
+                        <CreditCard className="h-6 w-6 text-black" />
                         <div>
-                          <p className="font-medium text-blue-900">Credit Card</p>
-                          <p className="text-sm text-blue-700">Visa, MasterCard, Amex</p>
+                          <p className="font-medium text-black">Credit Card</p>
+                          <p className="text-sm text-black">Visa, MasterCard, Amex</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="border border-gray-300 hover:border-green-500 bg-gray-50 hover:bg-green-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="flex items-center gap-3">
-                        <Smartphone className="h-6 w-6 text-green-600" />
+                        <Smartphone className="h-6 w-6 text-black" />
                         <div>
-                          <p className="font-medium">Digital Wallet</p>
-                          <p className="text-sm text-gray-600">Apple Pay, Google Pay</p>
+                          <p className="font-medium text-black">Digital Wallet</p>
+                          <p className="text-sm text-black">Apple Pay, Google Pay</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="border border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="flex items-center gap-3">
-                        <Coins className="h-6 w-6 text-purple-600" />
+                        <Coins className="h-6 w-6 text-black" />
                         <div>
-                          <p className="font-medium">Creator Tokens</p>
-                          <p className="text-sm text-gray-600">Use your earned tokens</p>
+                          <p className="font-medium text-black">Creator Tokens</p>
+                          <p className="text-sm text-black">Use your earned tokens</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <div className="bg-white p-4 rounded-lg border-2 border-black">
                     <div className="flex items-start gap-3">
-                      <Shield className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <Shield className="h-5 w-5 text-black mt-0.5" />
                       <div>
-                        <h4 className="font-medium text-blue-900 mb-2">Secure Payment</h4>
-                        <p className="text-sm text-blue-700">
+                        <h4 className="font-medium text-black mb-2">Secure Payment</h4>
+                        <p className="text-sm text-black">
                           Your payment is protected by bank-level encryption. We never store your payment information, 
                           and you can cancel recurring support anytime from your account settings.
                         </p>
@@ -20049,46 +20049,46 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="border-2 border-green-500 bg-green-50 p-4 rounded-lg cursor-pointer hover:bg-green-100 transition-colors">
+                    <div className="border-2 border-black bg-white p-4 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors">
                       <div className="flex items-start gap-3">
                         <input type="radio" name="supportType" className="w-4 h-4 mt-1" defaultChecked />
                         <div>
-                          <h4 className="font-medium text-green-900 mb-2">One-time Support</h4>
-                          <p className="text-sm text-green-700">Make a single contribution to this project</p>
-                          <Badge className="mt-2 bg-green-500 text-white">Most Popular</Badge>
+                          <h4 className="font-medium text-black mb-2">One-time Support</h4>
+                          <p className="text-sm text-black">Make a single contribution to this project</p>
+                          <Badge className="mt-2 bg-black text-white">Most Popular</Badge>
                         </div>
                       </div>
                     </div>
 
-                    <div className="border border-gray-300 hover:border-purple-500 bg-gray-50 hover:bg-purple-50 p-4 rounded-lg cursor-pointer transition-colors">
+                    <div className="border border-gray-300 hover:border-black bg-white hover:bg-gray-50 p-4 rounded-lg cursor-pointer transition-colors">
                       <div className="flex items-start gap-3">
                         <input type="radio" name="supportType" className="w-4 h-4 mt-1" />
                         <div>
-                          <h4 className="font-medium mb-2">Monthly Supporter</h4>
-                          <p className="text-sm text-gray-600">Ongoing support for Emma's future projects</p>
-                          <Badge className="mt-2 bg-purple-500 text-white">VIP Benefits</Badge>
+                          <h4 className="font-medium text-black mb-2">Monthly Supporter</h4>
+                          <p className="text-sm text-black">Ongoing support for Emma's future projects</p>
+                          <Badge className="mt-2 bg-black text-white">VIP Benefits</Badge>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center justify-between p-3 bg-white rounded-lg border-2 border-black">
                       <div className="flex items-center gap-3">
                         <input type="checkbox" className="w-4 h-4" />
                         <div>
-                          <p className="font-medium text-yellow-900">Share my support publicly</p>
-                          <p className="text-sm text-yellow-700">Show my name in the supporter list</p>
+                          <p className="font-medium text-black">Share my support publicly</p>
+                          <p className="text-sm text-black">Show my name in the supporter list</p>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
                       <div className="flex items-center gap-3">
                         <input type="checkbox" className="w-4 h-4" defaultChecked />
                         <div>
-                          <p className="font-medium text-blue-900">Receive project updates</p>
-                          <p className="text-sm text-blue-700">Get notified about project milestones</p>
+                          <p className="font-medium text-black">Receive project updates</p>
+                          <p className="text-sm text-black">Get notified about project milestones</p>
                         </div>
                       </div>
                     </div>
@@ -20106,44 +20106,44 @@ export default function MyCreatorProfile() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                      <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-black">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
                         S
                       </div>
                       <div className="flex-1">
-                        <p className="font-medium">@sarah_styles</p>
-                        <p className="text-sm text-gray-600">"Love supporting creative projects! 💚"</p>
+                        <p className="font-medium text-black">@sarah_styles</p>
+                        <p className="text-sm text-black">"Love supporting creative projects! 💚"</p>
                       </div>
                       <div className="text-right">
-                        <Badge className="bg-green-100 text-green-800">$25</Badge>
+                        <Badge className="bg-black text-white">$25</Badge>
                         <p className="text-xs text-gray-500 mt-1">2 min ago</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
-                      <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-300">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
                         M
                       </div>
                       <div className="flex-1">
-                        <p className="font-medium">@maya_fashion</p>
-                        <p className="text-sm text-gray-600">"Excited to see this come to life!"</p>
+                        <p className="font-medium text-black">@maya_fashion</p>
+                        <p className="text-sm text-black">"Excited to see this come to life!"</p>
                       </div>
                       <div className="text-right">
-                        <Badge className="bg-blue-100 text-blue-800">$50</Badge>
+                        <Badge className="bg-black text-white">$50</Badge>
                         <p className="text-xs text-gray-500 mt-1">15 min ago</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
-                      <div className="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-300">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
                         A
                       </div>
                       <div className="flex-1">
-                        <p className="font-medium">@alex_trendy</p>
-                        <p className="text-sm text-gray-600">"Amazing vision, happy to contribute!"</p>
+                        <p className="font-medium text-black">@alex_trendy</p>
+                        <p className="text-sm text-black">"Amazing vision, happy to contribute!"</p>
                       </div>
                       <div className="text-right">
-                        <Badge className="bg-purple-100 text-purple-800">$100</Badge>
+                        <Badge className="bg-black text-white">$100</Badge>
                         <p className="text-xs text-gray-500 mt-1">1 hour ago</p>
                       </div>
                     </div>
