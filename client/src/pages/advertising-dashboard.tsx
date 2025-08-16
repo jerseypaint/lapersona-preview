@@ -375,10 +375,10 @@ export default function AdvertisingDashboard() {
 
       {/* Create Campaign Details Modal */}
       <Dialog open={isCreateCampaignModalOpen} onOpenChange={setIsCreateCampaignModalOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-black">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-black flex items-center">
-              <PlusCircle className="h-6 w-6 mr-2 text-emerald-600" />
+              <PlusCircle className="h-6 w-6 mr-2 text-black" />
               Campaign Creation Intelligence Hub - Step {createCampaignStep} of 4
             </DialogTitle>
           </DialogHeader>
@@ -389,14 +389,14 @@ export default function AdvertisingDashboard() {
               <div className="flex items-center space-x-4">
                 {[1, 2, 3, 4].map((step) => (
                   <div key={step} className="flex items-center">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                      step <= createCampaignStep ? 'bg-gradient-to-r from-emerald-600 to-green-500 text-white' : 'bg-gray-200 text-gray-600'
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium border ${
+                      step <= createCampaignStep ? 'bg-black text-white border-black' : 'bg-white text-black border-black'
                     }`}>
                       {step}
                     </div>
                     {step < 4 && (
                       <div className={`w-12 h-1 ${
-                        step < createCampaignStep ? 'bg-gradient-to-r from-emerald-600 to-green-500' : 'bg-gray-200'
+                        step < createCampaignStep ? 'bg-black' : 'bg-gray-300'
                       }`} />
                     )}
                   </div>
@@ -413,76 +413,76 @@ export default function AdvertisingDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
-                    <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <PlusCircle className="h-5 w-5 mr-2" />
                       Campaign Creation Suite
                     </h4>
                     <div className="space-y-3">
                       <div className="flex justify-between">
-                        <span className="text-emerald-700">Campaign Templates:</span>
-                        <span className="font-bold text-emerald-900">147 Premium</span>
+                        <span className="text-gray-700">Campaign Templates:</span>
+                        <span className="font-bold text-black">147 Premium</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-emerald-700">Brand Partnerships:</span>
-                        <span className="font-bold text-emerald-900">AI-Optimized</span>
+                        <span className="text-gray-700">Brand Partnerships:</span>
+                        <span className="font-bold text-black">AI-Optimized</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-emerald-700">Targeting Precision:</span>
-                        <span className="font-bold text-emerald-900">97.8% Accuracy</span>
+                        <span className="text-gray-700">Targeting Precision:</span>
+                        <span className="font-bold text-black">97.8% Accuracy</span>
                       </div>
-                      <div className="w-full bg-emerald-200 rounded-full h-2">
-                        <div className="bg-emerald-600 h-2 rounded-full w-[98%]"></div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full w-[98%]"></div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
-                    <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <Target className="h-5 w-5 mr-2" />
                       Audience Intelligence
                     </h4>
                     <div className="space-y-3">
                       <div className="flex justify-between">
-                        <span className="text-green-700">Target Reach:</span>
-                        <span className="font-bold text-green-900">47.2M Users</span>
+                        <span className="text-gray-700">Target Reach:</span>
+                        <span className="font-bold text-black">47.2M Users</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-green-700">Engagement Rate:</span>
-                        <span className="font-bold text-green-900">12.4%</span>
+                        <span className="text-gray-700">Engagement Rate:</span>
+                        <span className="font-bold text-black">12.4%</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-green-700">Conversion Score:</span>
-                        <span className="font-bold text-green-900">94.7%</span>
+                        <span className="text-gray-700">Conversion Score:</span>
+                        <span className="font-bold text-black">94.7%</span>
                       </div>
-                      <div className="w-full bg-green-200 rounded-full h-2">
-                        <div className="bg-green-600 h-2 rounded-full w-[94%]"></div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full w-[94%]"></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 bg-black text-white rounded-lg">
+                <div className="p-6 bg-white border border-black rounded-lg">
                   <h4 className="font-bold text-lg mb-4 flex items-center">
-                    <Zap className="h-5 w-5 mr-2 text-emerald-400" />
+                    <Zap className="h-5 w-5 mr-2 text-black" />
                     Campaign Creation Impact Metrics
                   </h4>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
                     <div>
-                      <div className="text-2xl font-bold text-emerald-400">147</div>
-                      <div className="text-sm text-gray-300">Premium Templates</div>
+                      <div className="text-2xl font-bold text-black">147</div>
+                      <div className="text-sm text-gray-600">Premium Templates</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-green-400">47.2M</div>
-                      <div className="text-sm text-gray-300">Target Reach</div>
+                      <div className="text-2xl font-bold text-black">47.2M</div>
+                      <div className="text-sm text-gray-600">Target Reach</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-blue-400">97.8%</div>
-                      <div className="text-sm text-gray-300">Targeting Precision</div>
+                      <div className="text-2xl font-bold text-black">97.8%</div>
+                      <div className="text-sm text-gray-600">Targeting Precision</div>
                     </div>
                     <div>
-                      <div className="text-2xl font-bold text-yellow-400">AI</div>
-                      <div className="text-sm text-gray-300">Optimization</div>
+                      <div className="text-2xl font-bold text-black">AI</div>
+                      <div className="text-sm text-gray-600">Optimization</div>
                     </div>
                   </div>
                 </div>
@@ -497,115 +497,115 @@ export default function AdvertisingDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-4">
-                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h4 className="font-semibold text-blue-800 mb-3 flex items-center">
+                  <div className="p-4 bg-white border border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-3 flex items-center">
                       <DollarSign className="h-4 w-4 mr-2" />
                       Revenue Streams
                     </h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-blue-700">Brand Partnerships:</span>
-                        <span className="font-medium">$847K</span>
+                        <span className="text-gray-700">Brand Partnerships:</span>
+                        <span className="font-medium text-black">$847K</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-blue-700">Sponsored Content:</span>
-                        <span className="font-medium">$520K</span>
+                        <span className="text-gray-700">Sponsored Content:</span>
+                        <span className="font-medium text-black">$520K</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-blue-700">Performance Bonuses:</span>
-                        <span className="font-medium">$290K</span>
+                        <span className="text-gray-700">Performance Bonuses:</span>
+                        <span className="font-medium text-black">$290K</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
-                    <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                  <div className="p-4 bg-white border border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-3 flex items-center">
                       <TrendingUp className="h-4 w-4 mr-2" />
                       ROI Analytics
                     </h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-purple-700">Average ROI:</span>
-                        <span className="font-medium">347%</span>
+                        <span className="text-gray-700">Average ROI:</span>
+                        <span className="font-medium text-black">347%</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-purple-700">Best Performing:</span>
-                        <span className="font-medium">520%</span>
+                        <span className="text-gray-700">Best Performing:</span>
+                        <span className="font-medium text-black">520%</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-purple-700">Revenue Per Click:</span>
-                        <span className="font-medium">$2.47</span>
+                        <span className="text-gray-700">Revenue Per Click:</span>
+                        <span className="font-medium text-black">$2.47</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                    <h4 className="font-semibold text-amber-800 mb-3 flex items-center">
+                  <div className="p-4 bg-white border border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-3 flex items-center">
                       <Crown className="h-4 w-4 mr-2" />
                       Premium Features
                     </h4>
                     <div className="space-y-2 text-sm">
                       <div className="flex justify-between">
-                        <span className="text-amber-700">Elite Brands:</span>
-                        <span className="font-medium">47 Partners</span>
+                        <span className="text-gray-700">Elite Brands:</span>
+                        <span className="font-medium text-black">47 Partners</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-amber-700">Exclusive Campaigns:</span>
-                        <span className="font-medium">12 Active</span>
+                        <span className="text-gray-700">Exclusive Campaigns:</span>
+                        <span className="font-medium text-black">12 Active</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-amber-700">Premium Revenue:</span>
-                        <span className="font-medium">$1.2M</span>
+                        <span className="text-gray-700">Premium Revenue:</span>
+                        <span className="font-medium text-black">$1.2M</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
-                  <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                     <Award className="h-5 w-5 mr-2" />
                     Campaign Optimization Strategies
                   </h4>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <h5 className="font-medium text-gray-700 mb-3">High-Converting Campaigns</h5>
+                      <h5 className="font-medium text-black mb-3">High-Converting Campaigns</h5>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span>Luxury Fashion Collections:</span>
-                          <span className="font-medium text-green-600">520% ROI</span>
+                          <span className="text-gray-700">Luxury Fashion Collections:</span>
+                          <span className="font-medium text-black">520% ROI</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Designer Collaborations:</span>
-                          <span className="font-medium text-blue-600">447% ROI</span>
+                          <span className="text-gray-700">Designer Collaborations:</span>
+                          <span className="font-medium text-black">447% ROI</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Exclusive Brand Launches:</span>
-                          <span className="font-medium text-purple-600">389% ROI</span>
+                          <span className="text-gray-700">Exclusive Brand Launches:</span>
+                          <span className="font-medium text-black">389% ROI</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Premium Lifestyle:</span>
-                          <span className="font-medium text-orange-600">312% ROI</span>
+                          <span className="text-gray-700">Premium Lifestyle:</span>
+                          <span className="font-medium text-black">312% ROI</span>
                         </div>
                       </div>
                     </div>
                     <div>
-                      <h5 className="font-medium text-gray-700 mb-3">Optimization Insights</h5>
+                      <h5 className="font-medium text-black mb-3">Optimization Insights</h5>
                       <div className="space-y-2 text-sm">
                         <div className="flex justify-between">
-                          <span>Optimal Campaign Duration:</span>
-                          <span className="font-medium">28-35 days</span>
+                          <span className="text-gray-700">Optimal Campaign Duration:</span>
+                          <span className="font-medium text-black">28-35 days</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Best Launch Time:</span>
-                          <span className="font-medium">Tue-Thu 10AM</span>
+                          <span className="text-gray-700">Best Launch Time:</span>
+                          <span className="font-medium text-black">Tue-Thu 10AM</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Target Demographics:</span>
-                          <span className="font-medium">25-45 Premium</span>
+                          <span className="text-gray-700">Target Demographics:</span>
+                          <span className="font-medium text-black">25-45 Premium</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>Peak Engagement:</span>
-                          <span className="font-medium">7-9 PM EST</span>
+                          <span className="text-gray-700">Peak Engagement:</span>
+                          <span className="font-medium text-black">7-9 PM EST</span>
                         </div>
                       </div>
                     </div>
@@ -622,99 +622,99 @@ export default function AdvertisingDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="p-6 bg-gradient-to-r from-indigo-50 to-indigo-100 border border-indigo-200 rounded-lg">
-                    <h4 className="font-bold text-indigo-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <Eye className="h-5 w-5 mr-2" />
                       Audience Analysis Suite
                     </h4>
                     <div className="space-y-4">
-                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                      <div className="p-4 bg-white border border-black rounded-lg">
                         <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-indigo-800">Demographic Targeting</div>
-                          <div className="text-sm text-indigo-600">AI-Enhanced</div>
+                          <div className="font-medium text-black">Demographic Targeting</div>
+                          <div className="text-sm text-gray-600">AI-Enhanced</div>
                         </div>
-                        <div className="text-sm text-indigo-700">Advanced audience segmentation and targeting</div>
+                        <div className="text-sm text-gray-700">Advanced audience segmentation and targeting</div>
                         <div className="mt-2">
-                          <div className="text-xs text-indigo-600 mb-1">Precision Rate</div>
-                          <div className="w-full bg-indigo-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[97%]"></div>
+                          <div className="text-xs text-gray-600 mb-1">Precision Rate</div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full w-[97%]"></div>
                           </div>
                         </div>
                       </div>
-                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                      <div className="p-4 bg-white border border-black rounded-lg">
                         <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-indigo-800">Behavioral Analysis</div>
-                          <div className="text-sm text-indigo-600">Premium</div>
+                          <div className="font-medium text-black">Behavioral Analysis</div>
+                          <div className="text-sm text-gray-600">Premium</div>
                         </div>
-                        <div className="text-sm text-indigo-700">Purchase patterns and engagement insights</div>
+                        <div className="text-sm text-gray-700">Purchase patterns and engagement insights</div>
                         <div className="mt-2">
-                          <div className="text-xs text-indigo-600 mb-1">Analysis Depth</div>
-                          <div className="w-full bg-indigo-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[94%]"></div>
+                          <div className="text-xs text-gray-600 mb-1">Analysis Depth</div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full w-[94%]"></div>
                           </div>
                         </div>
                       </div>
-                      <div className="p-4 bg-white border border-indigo-200 rounded-lg">
+                      <div className="p-4 bg-white border border-black rounded-lg">
                         <div className="flex items-center justify-between mb-2">
-                          <div className="font-medium text-indigo-800">Conversion Optimization</div>
-                          <div className="text-sm text-indigo-600">47.2M Reach</div>
+                          <div className="font-medium text-black">Conversion Optimization</div>
+                          <div className="text-sm text-gray-600">47.2M Reach</div>
                         </div>
-                        <div className="text-sm text-indigo-700">Real-time campaign optimization and adjustment</div>
+                        <div className="text-sm text-gray-700">Real-time campaign optimization and adjustment</div>
                         <div className="mt-2">
-                          <div className="text-xs text-indigo-600 mb-1">Optimization Rate</div>
-                          <div className="w-full bg-indigo-200 rounded-full h-2">
-                            <div className="bg-indigo-600 h-2 rounded-full w-[96%]"></div>
+                          <div className="text-xs text-gray-600 mb-1">Optimization Rate</div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className="bg-black h-2 rounded-full w-[96%]"></div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
-                    <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <Sparkles className="h-5 w-5 mr-2" />
                       Campaign Performance
                     </h4>
                     <div className="space-y-4">
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-rose-600 mb-1">Campaign Success Rate</div>
-                        <div className="text-2xl font-bold text-rose-800">94.7%</div>
-                        <div className="text-xs text-rose-600">Overall campaign performance</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Campaign Success Rate</div>
+                        <div className="text-2xl font-bold text-black">94.7%</div>
+                        <div className="text-xs text-gray-600">Overall campaign performance</div>
                       </div>
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-rose-600 mb-1">Brand Partnerships</div>
-                        <div className="text-2xl font-bold text-rose-800">47</div>
-                        <div className="text-xs text-rose-600">Active premium brand relationships</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Brand Partnerships</div>
+                        <div className="text-2xl font-bold text-black">47</div>
+                        <div className="text-xs text-gray-600">Active premium brand relationships</div>
                       </div>
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-rose-600 mb-1">Revenue Growth</div>
-                        <div className="text-2xl font-bold text-rose-800">347%</div>
-                        <div className="text-xs text-rose-600">Average campaign ROI increase</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Revenue Growth</div>
+                        <div className="text-2xl font-bold text-black">347%</div>
+                        <div className="text-xs text-gray-600">Average campaign ROI increase</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 bg-black text-white rounded-lg">
+                <div className="p-6 bg-white border border-black rounded-lg">
                   <h4 className="font-bold text-lg mb-4 flex items-center">
-                    <Target className="h-5 w-5 mr-2 text-emerald-400" />
+                    <Target className="h-5 w-5 mr-2 text-black" />
                     Targeting Intelligence Comparison
                   </h4>
                   <div className="grid md:grid-cols-3 gap-4">
-                    <div className="p-4 bg-gray-800 rounded-lg">
-                      <div className="text-sm text-gray-300 mb-2">Basic Targeting</div>
-                      <div className="text-2xl font-bold text-gray-400">Standard</div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-sm text-gray-600 mb-2">Basic Targeting</div>
+                      <div className="text-2xl font-bold text-gray-700">Standard</div>
                       <div className="text-xs text-gray-500">Demographics, basic interests</div>
                     </div>
-                    <div className="p-4 bg-gray-800 rounded-lg">
-                      <div className="text-sm text-gray-300 mb-2">Smart Targeting</div>
-                      <div className="text-2xl font-bold text-blue-400">Enhanced</div>
-                      <div className="text-xs text-blue-300">Behavioral analysis, optimization</div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="text-sm text-gray-600 mb-2">Smart Targeting</div>
+                      <div className="text-2xl font-bold text-black">Enhanced</div>
+                      <div className="text-xs text-gray-600">Behavioral analysis, optimization</div>
                     </div>
-                    <div className="p-4 bg-gray-700 rounded-lg border-2 border-emerald-400">
-                      <div className="text-sm text-emerald-300 mb-2">AI Campaign Intelligence</div>
-                      <div className="text-2xl font-bold text-emerald-400">Ultimate</div>
-                      <div className="text-xs text-emerald-300">47.2M reach, 97.8% precision</div>
+                    <div className="p-4 bg-gray-100 border-2 border-black rounded-lg">
+                      <div className="text-sm text-black mb-2">AI Campaign Intelligence</div>
+                      <div className="text-2xl font-bold text-black">Ultimate</div>
+                      <div className="text-xs text-black">47.2M reach, 97.8% precision</div>
                     </div>
                   </div>
                 </div>
@@ -729,124 +729,124 @@ export default function AdvertisingDashboard() {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="p-6 bg-gradient-to-r from-cyan-50 to-cyan-100 border border-cyan-200 rounded-lg">
-                    <h4 className="font-bold text-cyan-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <Crown className="h-5 w-5 mr-2" />
                       Campaign Portfolio
                     </h4>
                     <div className="space-y-4">
-                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
-                        <div className="font-medium text-cyan-800 mb-2">Total Campaign Revenue</div>
-                        <div className="text-2xl font-bold text-cyan-600">$2.47M</div>
-                        <div className="text-sm text-cyan-700">Lifetime advertising earnings</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black mb-2">Total Campaign Revenue</div>
+                        <div className="text-2xl font-bold text-black">$2.47M</div>
+                        <div className="text-sm text-gray-600">Lifetime advertising earnings</div>
                       </div>
-                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
-                        <div className="font-medium text-cyan-800 mb-2">Success Rate</div>
-                        <div className="text-lg font-bold text-cyan-600">94.7%</div>
-                        <div className="text-sm text-cyan-700">Campaign performance accuracy</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black mb-2">Success Rate</div>
+                        <div className="text-lg font-bold text-black">94.7%</div>
+                        <div className="text-sm text-gray-600">Campaign performance accuracy</div>
                       </div>
-                      <div className="p-4 bg-white border border-cyan-200 rounded-lg">
-                        <div className="font-medium text-cyan-800 mb-2">Brand Authority</div>
-                        <div className="text-lg font-bold text-cyan-600">Elite Status</div>
-                        <div className="text-sm text-cyan-700">Premium advertising access</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black mb-2">Brand Authority</div>
+                        <div className="text-lg font-bold text-black">Elite Status</div>
+                        <div className="text-sm text-gray-600">Premium advertising access</div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-6 bg-gradient-to-r from-violet-50 to-violet-100 border border-violet-200 rounded-lg">
-                    <h4 className="font-bold text-violet-800 text-lg mb-4 flex items-center">
+                  <div className="p-6 bg-white border border-black rounded-lg">
+                    <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                       <Gem className="h-5 w-5 mr-2" />
                       Campaign Intelligence
                     </h4>
                     <div className="space-y-4">
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-violet-600 mb-1">Campaign Authority</div>
-                        <div className="text-2xl font-bold text-violet-800">Elite</div>
-                        <div className="text-xs text-violet-600">Maximum creation privileges</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Campaign Authority</div>
+                        <div className="text-2xl font-bold text-black">Elite</div>
+                        <div className="text-xs text-gray-600">Maximum creation privileges</div>
                       </div>
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-violet-600 mb-1">Active Campaigns</div>
-                        <div className="text-2xl font-bold text-violet-800">147</div>
-                        <div className="text-xs text-violet-600">Premium campaign portfolio</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Active Campaigns</div>
+                        <div className="text-2xl font-bold text-black">147</div>
+                        <div className="text-xs text-gray-600">Premium campaign portfolio</div>
                       </div>
-                      <div className="p-4 bg-white rounded-lg">
-                        <div className="text-sm text-violet-600 mb-1">Brand Networks</div>
-                        <div className="text-2xl font-bold text-violet-800">47</div>
-                        <div className="text-xs text-violet-600">Premium brand partnerships</div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="text-sm text-gray-600 mb-1">Brand Networks</div>
+                        <div className="text-2xl font-bold text-black">47</div>
+                        <div className="text-xs text-gray-600">Premium brand partnerships</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 bg-white border-2 border-emerald-200 rounded-lg">
-                  <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                <div className="p-6 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
                     <PlusCircle className="h-5 w-5 mr-2" />
                     Available Campaign Packages
                   </h4>
                   <div className="space-y-4">
-                    <div className="p-4 bg-emerald-50 rounded-lg">
+                    <div className="p-4 bg-gray-50 rounded-lg">
                       <div className="grid md:grid-cols-3 gap-4">
                         <div>
-                          <h5 className="font-bold text-emerald-800 mb-2">Professional Campaign Suite</h5>
-                          <div className="text-sm text-emerald-700">PREMIUM • 147 templates</div>
-                          <div className="text-xs text-emerald-600">AI optimization suite included</div>
+                          <h5 className="font-bold text-black mb-2">Professional Campaign Suite</h5>
+                          <div className="text-sm text-gray-700">PREMIUM • 147 templates</div>
+                          <div className="text-xs text-gray-600">AI optimization suite included</div>
                         </div>
                         <div>
-                          <h5 className="font-bold text-emerald-800 mb-2">Elite Brand Network</h5>
-                          <div className="text-sm text-emerald-700">EXCLUSIVE • 47 partnerships</div>
-                          <div className="text-xs text-emerald-600">Premium brand collaboration access</div>
+                          <h5 className="font-bold text-black mb-2">Elite Brand Network</h5>
+                          <div className="text-sm text-gray-700">EXCLUSIVE • 47 partnerships</div>
+                          <div className="text-xs text-gray-600">Premium brand collaboration access</div>
                         </div>
                         <div>
-                          <h5 className="font-bold text-emerald-800 mb-2">Campaign Intelligence Platform</h5>
-                          <div className="text-sm text-emerald-700">ULTIMATE • Full AI suite</div>
-                          <div className="text-xs text-emerald-600">Complete advertising intelligence system</div>
+                          <h5 className="font-bold text-black mb-2">Campaign Intelligence Platform</h5>
+                          <div className="text-sm text-gray-700">ULTIMATE • Full AI suite</div>
+                          <div className="text-xs text-gray-600">Complete advertising intelligence system</div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-6 bg-black text-white rounded-lg">
+                <div className="p-6 bg-white border border-black rounded-lg">
                   <h4 className="font-bold text-lg mb-4 flex items-center">
-                    <Sparkles className="h-5 w-5 mr-2 text-emerald-400" />
+                    <Sparkles className="h-5 w-5 mr-2 text-black" />
                     Campaign Creation Intelligence Summary
                   </h4>
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <h5 className="font-medium text-emerald-300 mb-3">Campaign Benefits</h5>
+                      <h5 className="font-medium text-black mb-3">Campaign Benefits</h5>
                       <div className="space-y-3">
                         <div className="flex justify-between">
-                          <span className="text-gray-300">Campaign Authority:</span>
-                          <span className="text-emerald-400 font-medium">Elite Status</span>
+                          <span className="text-gray-600">Campaign Authority:</span>
+                          <span className="text-black font-medium">Elite Status</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-300">Template Access:</span>
-                          <span className="text-green-400 font-medium">147 Premium</span>
+                          <span className="text-gray-600">Template Access:</span>
+                          <span className="text-black font-medium">147 Premium</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-300">Revenue Growth:</span>
-                          <span className="text-blue-400 font-medium">347% ROI</span>
+                          <span className="text-gray-600">Revenue Growth:</span>
+                          <span className="text-black font-medium">347% ROI</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-gray-300">Brand Networks:</span>
-                          <span className="text-purple-400 font-medium">47 Partners</span>
+                          <span className="text-gray-600">Brand Networks:</span>
+                          <span className="text-black font-medium">47 Partners</span>
                         </div>
                       </div>
                     </div>
                     <div>
-                      <h5 className="font-medium text-emerald-300 mb-3">Intelligence Features</h5>
+                      <h5 className="font-medium text-black mb-3">Intelligence Features</h5>
                       <div className="space-y-3">
-                        <div className="p-3 bg-gray-800 rounded-lg">
-                          <div className="font-medium text-white">Advanced Campaign Creation</div>
-                          <div className="text-sm text-gray-400">147 premium templates with AI optimization</div>
+                        <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                          <div className="font-medium text-black">Advanced Campaign Creation</div>
+                          <div className="text-sm text-gray-600">147 premium templates with AI optimization</div>
                         </div>
-                        <div className="p-3 bg-gray-800 rounded-lg">
-                          <div className="font-medium text-white">Revenue Intelligence System</div>
-                          <div className="text-sm text-gray-400">347% ROI with brand partnerships</div>
+                        <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                          <div className="font-medium text-black">Revenue Intelligence System</div>
+                          <div className="text-sm text-gray-600">347% ROI with brand partnerships</div>
                         </div>
-                        <div className="p-3 bg-gray-800 rounded-lg">
-                          <div className="font-medium text-white">Elite Targeting Platform</div>
-                          <div className="text-sm text-gray-400">47.2M reach with 97.8% precision</div>
+                        <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                          <div className="font-medium text-black">Elite Targeting Platform</div>
+                          <div className="text-sm text-gray-600">47.2M reach with 97.8% precision</div>
                         </div>
                       </div>
                     </div>
