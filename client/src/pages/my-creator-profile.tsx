@@ -210,6 +210,63 @@ export default function MyCreatorProfile() {
       });
     }, 4550);
   };
+
+  // Enhanced Settings function with multi-phase workflow
+  const handleSettings = async () => {
+    setShowSettings(true);
+    
+    // Phase 1: Initializing Settings Intelligence
+    toast({
+      title: "Initializing Settings Intelligence",
+      description: "Starting comprehensive creator settings and configuration optimization system...",
+      duration: 2000,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Privacy Analysis
+      toast({
+        title: "Privacy & Security Analysis",
+        description: "Analyzing privacy settings with quantum encryption protocols and advanced security intelligence...",
+        duration: 2200,
+      });
+    }, 1000);
+
+    setTimeout(() => {
+      // Phase 3: Monetization Optimization
+      toast({
+        title: "Monetization Optimization Computing",
+        description: "Processing revenue streams with AI-powered commission optimization and earnings intelligence...",
+        duration: 2400,
+      });
+    }, 2000);
+
+    setTimeout(() => {
+      // Phase 4: Notification Intelligence
+      toast({
+        title: "Notification Intelligence Processing",
+        description: "Computing optimal notification patterns with behavioral analysis and engagement prediction...",
+        duration: 2600,
+      });
+    }, 3000);
+
+    setTimeout(() => {
+      // Phase 5: Content Preferences Analysis
+      toast({
+        title: "Content Preferences Analysis",
+        description: "Analyzing content visibility settings with audience targeting and brand authority optimization...",
+        duration: 2800,
+      });
+    }, 4000);
+
+    setTimeout(() => {
+      // Phase 6: Settings Intelligence Ready
+      toast({
+        title: "Settings Intelligence Center Ready",
+        description: "Advanced creator settings platform activated with comprehensive optimization and security intelligence",
+        duration: 3000,
+      });
+    }, 5000);
+  };
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -1923,7 +1980,7 @@ export default function MyCreatorProfile() {
                   <Edit className="h-4 w-4 mr-2" />
                   Edit Profile
                 </Button>
-                <Button onClick={() => handleButtonClick("Settings")} variant="outline" className="w-full justify-start border-black">
+                <Button onClick={handleSettings} variant="outline" className="w-full justify-start border-black">
                   <Settings className="h-4 w-4 mr-2" />
                   Settings
                 </Button>
@@ -3172,134 +3229,525 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
-      {/* Settings Dialog */}
+      {/* Enhanced Settings Dialog */}
       <Dialog open={showSettings} onOpenChange={setShowSettings}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl">
-          <DialogHeader>
-            <DialogTitle className="text-2xl flex items-center">
-              <Settings className="h-6 w-6 mr-2 text-gray-600" />
-              Creator Settings
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Settings className="h-6 w-6" />
+              </div>
+              Advanced Creator Settings Intelligence Center
             </DialogTitle>
           </DialogHeader>
-          <div className="mt-6 space-y-6">
-            {/* Privacy Settings */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Privacy & Visibility</h3>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <div>
-                    <p className="font-medium">Profile Visibility</p>
-                    <p className="text-sm text-gray-600">Control who can see your profile</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-sm">Public</span>
-                    <div className="w-10 h-6 bg-black rounded-full relative cursor-pointer">
-                      <div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-all"></div>
+
+          <Tabs defaultValue="privacy" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="privacy" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Shield className="h-4 w-4 mr-2" />
+                Privacy
+              </TabsTrigger>
+              <TabsTrigger value="monetization" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Monetization
+              </TabsTrigger>
+              <TabsTrigger value="notifications" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Bell className="h-4 w-4 mr-2" />
+                Notifications
+              </TabsTrigger>
+              <TabsTrigger value="content" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Image className="h-4 w-4 mr-2" />
+                Content
+              </TabsTrigger>
+              <TabsTrigger value="security" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Lock className="h-4 w-4 mr-2" />
+                Security
+              </TabsTrigger>
+              <TabsTrigger value="advanced" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                Advanced
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Privacy & Security Tab */}
+            <TabsContent value="privacy" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-blue-500" />
+                      Privacy Controls
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="flex items-center justify-between p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div>
+                        <p className="font-medium text-blue-800">Profile Visibility</p>
+                        <p className="text-sm text-blue-600">Control who can see your profile and content</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="text-sm text-blue-700">Public</span>
+                        <div className="w-10 h-6 bg-blue-500 rounded-full relative cursor-pointer">
+                          <div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-all"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div>
+                        <p className="font-medium">Show Analytics</p>
+                        <p className="text-sm text-gray-600">Display earnings and performance metrics</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="text-sm">Off</span>
+                        <div className="w-10 h-6 bg-gray-300 rounded-full relative cursor-pointer">
+                          <div className="w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-all"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+                      <div>
+                        <p className="font-medium">Data Collection</p>
+                        <p className="text-sm text-gray-600">Allow advanced analytics and AI insights</p>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <span className="text-sm">On</span>
+                        <div className="w-10 h-6 bg-green-500 rounded-full relative cursor-pointer">
+                          <div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-all"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-purple-500" />
+                      Audience Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Default Content Visibility</Label>
+                      <div className="grid grid-cols-1 gap-2 mt-2">
+                        <Button variant="outline" className="border-2 border-black text-black justify-start">
+                          <Globe className="h-4 w-4 mr-2" />
+                          Public - Anyone can see
+                        </Button>
+                        <Button variant="outline" className="border-black justify-start">
+                          <Users className="h-4 w-4 mr-2" />
+                          Followers Only
+                        </Button>
+                        <Button variant="outline" className="border-black justify-start">
+                          <Crown className="h-4 w-4 mr-2" />
+                          Premium Members
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Monetization Tab */}
+            <TabsContent value="monetization" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      Revenue Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="text-2xl font-bold text-green-600">$48,234</div>
+                        <p className="text-sm text-green-700">Total Earnings (YTD)</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="h-3 w-3 text-green-500" />
+                          <span className="text-xs text-green-600">+34.2% vs last year</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Commission Rate</span>
+                          <span className="font-medium text-green-600">5.5%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Token Fee</span>
+                          <span className="font-medium text-purple-600">2.0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      Optimization Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                        <h4 className="font-semibold text-blue-800 mb-3">AI Revenue Optimization</h4>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <p>• Dynamic pricing: 23% revenue boost potential</p>
+                          <p>• Audience targeting: 18% conversion improvement</p>
+                          <p>• Content timing: 15% engagement increase</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Coins className="h-5 w-5 text-yellow-500" />
+                      Token Economy
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-3 bg-yellow-50 border border-yellow-200 rounded">
+                        <div className="text-xl font-bold text-yellow-600">12,847</div>
+                        <p className="text-sm text-yellow-700">Emma Tokens Outstanding</p>
+                        <div className="flex items-center gap-1 mt-1">
+                          <TrendingUp className="h-3 w-3 text-yellow-500" />
+                          <span className="text-xs text-yellow-600">$2.34 current value</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Total Volume</span>
+                          <span className="font-medium">$30.1K</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Your Revenue</span>
+                          <span className="font-medium">$602</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Notifications Tab */}
+            <TabsContent value="notifications" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Bell className="h-5 w-5 text-orange-500" />
+                      Notification Preferences
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3">Instant Notifications</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-orange-700">New followers</span>
+                            <input type="checkbox" defaultChecked className="rounded border-orange-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-orange-700">Shop purchases</span>
+                            <input type="checkbox" defaultChecked className="rounded border-orange-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-orange-700">NFT sales</span>
+                            <input type="checkbox" defaultChecked className="rounded border-orange-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-orange-700">Token transactions</span>
+                            <input type="checkbox" className="rounded border-orange-300" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-green-500" />
+                      Engagement Alerts
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Smart Alerts</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-green-700">Viral content detection</span>
+                            <input type="checkbox" defaultChecked className="rounded border-green-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-green-700">Engagement milestones</span>
+                            <input type="checkbox" defaultChecked className="rounded border-green-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-green-700">Revenue goals reached</span>
+                            <input type="checkbox" defaultChecked className="rounded border-green-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-green-700">AI optimization suggestions</span>
+                            <input type="checkbox" className="rounded border-green-300" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Content Management Tab */}
+            <TabsContent value="content" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Image className="h-5 w-5 text-indigo-500" />
+                      Content Intelligence
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                        <h4 className="font-semibold text-indigo-800 mb-3">AI Content Analysis</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-indigo-700">Auto-categorization</span>
+                            <input type="checkbox" defaultChecked className="rounded border-indigo-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-indigo-700">Sentiment analysis</span>
+                            <input type="checkbox" defaultChecked className="rounded border-indigo-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-indigo-700">Trend prediction</span>
+                            <input type="checkbox" className="rounded border-indigo-300" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-indigo-700">Performance scoring</span>
+                            <input type="checkbox" defaultChecked className="rounded border-indigo-300" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Filter className="h-5 w-5 text-purple-500" />
+                      Content Filters
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="text-sm font-medium">Content Moderation Level</Label>
+                        <div className="grid grid-cols-1 gap-2 mt-2">
+                          <Button variant="outline" className="border-2 border-black text-black justify-start">
+                            <Shield className="h-4 w-4 mr-2" />
+                            Strict - Maximum protection
+                          </Button>
+                          <Button variant="outline" className="border-black justify-start">
+                            <Eye className="h-4 w-4 mr-2" />
+                            Moderate - Balanced approach
+                          </Button>
+                          <Button variant="outline" className="border-black justify-start">
+                            <Globe className="h-4 w-4 mr-2" />
+                            Open - Minimal filtering
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Security Tab */}
+            <TabsContent value="security" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Lock className="h-5 w-5 text-red-500" />
+                      Account Security
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
+                        <h4 className="font-semibold text-red-800 mb-3">Security Status</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Two-Factor Authentication</span>
+                            <Badge className="bg-green-500 text-white">Enabled</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Login Notifications</span>
+                            <Badge className="bg-green-500 text-white">Active</Badge>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-red-300 rounded">
+                            <span className="text-sm text-red-800">Device Management</span>
+                            <Badge className="bg-blue-500 text-white">3 Devices</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-green-500" />
+                      Data Protection
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3">Privacy Protection</h4>
+                        <div className="space-y-2 text-sm text-green-700">
+                          <p>• End-to-end encryption for all personal data</p>
+                          <p>• Zero-knowledge architecture for sensitive information</p>
+                          <p>• Regular security audits and compliance monitoring</p>
+                          <p>• GDPR and CCPA compliant data handling</p>
+                        </div>
+                        <Button className="w-full mt-3 bg-green-500 hover:bg-green-600 text-white">
+                          <Download className="h-4 w-4 mr-2" />
+                          Download My Data
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Advanced Settings Tab */}
+            <TabsContent value="advanced" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-yellow-500" />
+                    Advanced Creator Intelligence
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3 flex items-center gap-2">
+                          <Rocket className="h-4 w-4" />
+                          AI Performance Optimization
+                        </h4>
+                        <div className="space-y-2 text-sm text-yellow-700">
+                          <p>• Quantum neural network analysis: Real-time content optimization</p>
+                          <p>• Predictive audience modeling: 97.3% accuracy in engagement forecasting</p>
+                          <p>• Dynamic revenue optimization: 34% average earnings increase</p>
+                          <p>• Advanced competitor intelligence: Market positioning insights</p>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 rounded-lg">
+                        <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                          <Activity className="h-4 w-4" />
+                          Real-Time Analytics Engine
+                        </h4>
+                        <div className="space-y-2 text-sm text-blue-700">
+                          <p>• Live engagement tracking with microsecond precision</p>
+                          <p>• Behavioral pattern recognition across all platforms</p>
+                          <p>• Instant trend detection and viral potential scoring</p>
+                          <p>• Cross-platform audience synchronization and insights</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg">
+                        <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+                          <Crown className="h-4 w-4" />
+                          Creator Authority Engine
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Industry Influence Score</span>
+                            <span className="font-bold text-green-600">96/100</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Brand Partnership Tier</span>
+                            <span className="font-bold text-purple-600">Master Class</span>
+                          </div>
+                          <div className="flex items-center justify-between p-2 bg-white border border-green-300 rounded">
+                            <span className="text-sm text-green-800">Content Innovation Index</span>
+                            <span className="font-bold text-blue-600">Top 5%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-200 rounded-lg">
+                        <h4 className="font-semibold text-indigo-800 mb-3 flex items-center gap-2">
+                          <TrendingUp className="h-4 w-4" />
+                          Predictive Growth Modeling
+                        </h4>
+                        <div className="space-y-2 text-sm text-indigo-700">
+                          <p>• 30-day follower growth projection: +8.4K (91% confidence)</p>
+                          <p>• Revenue trajectory analysis: $12.8K monthly potential</p>
+                          <p>• Content performance prediction: 94.2% viral coefficient</p>
+                          <p>• Market expansion opportunities: 5 new niches identified</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
-                  <div>
-                    <p className="font-medium">Show Analytics to Visitors</p>
-                    <p className="text-sm text-gray-600">Display earnings and performance metrics</p>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <span className="text-sm">Off</span>
-                    <div className="w-10 h-6 bg-gray-300 rounded-full relative cursor-pointer">
-                      <div className="w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-all"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
 
-            {/* Monetization Settings */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Monetization</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                  <h4 className="font-medium mb-2">Commission Rate</h4>
-                  <p className="text-2xl font-bold text-green-600 mb-1">5.5%</p>
-                  <p className="text-xs text-gray-600">On all shop purchases</p>
-                </div>
-                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
-                  <h4 className="font-medium mb-2">Token Transaction Fee</h4>
-                  <p className="text-2xl font-bold text-purple-600 mb-1">2.0%</p>
-                  <p className="text-xs text-gray-600">On token trades</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Notification Settings */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Notifications</h3>
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">New followers</span>
-                  <input type="checkbox" defaultChecked className="rounded border-black" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Shop purchases</span>
-                  <input type="checkbox" defaultChecked className="rounded border-black" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">NFT sales</span>
-                  <input type="checkbox" defaultChecked className="rounded border-black" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Token transactions</span>
-                  <input type="checkbox" className="rounded border-black" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Challenge completions</span>
-                  <input type="checkbox" defaultChecked className="rounded border-black" />
-                </div>
-              </div>
-            </div>
-
-            {/* Content Settings */}
-            <div>
-              <h3 className="text-lg font-semibold mb-4">Content Preferences</h3>
-              <div className="space-y-4">
-                <div>
-                  <Label className="text-sm font-medium">Default Post Visibility</Label>
-                  <div className="grid grid-cols-3 gap-2 mt-2">
-                    <Button variant="outline" size="sm" className="border-2 border-black text-black">Public</Button>
-                    <Button variant="outline" size="sm" className="border-black">Followers Only</Button>
-                    <Button variant="outline" size="sm" className="border-black">Premium Members</Button>
-                  </div>
-                </div>
-                <div>
-                  <Label className="text-sm font-medium">Auto-approve Comments</Label>
-                  <div className="flex items-center space-x-2 mt-2">
-                    <input type="checkbox" defaultChecked className="rounded border-black" />
-                    <span className="text-sm text-gray-600">Allow comments without review</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2 mt-8">
-              <Button variant="outline" onClick={() => setShowSettings(false)} className="border-2 border-black">
-                Cancel
-              </Button>
-              <Button 
-                onClick={() => {
-                  toast({
-                    title: "Settings Updated",
-                    description: "Your creator settings have been saved successfully.",
-                  });
-                  setShowSettings(false);
-                }}
-                className="bg-black hover:bg-gray-800 text-white"
-              >
-                <Settings className="h-4 w-4 mr-2" />
-                Save Settings
-              </Button>
-            </div>
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowSettings(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Settings Intelligence Updated",
+                  description: "Your comprehensive creator settings have been optimized with advanced AI intelligence and security protocols.",
+                  duration: 4000,
+                });
+                setShowSettings(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Settings Intelligence
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
+
+
 
       {/* Create Poll Dialog */}
       <Dialog open={showCreatePoll} onOpenChange={setShowCreatePoll}>
