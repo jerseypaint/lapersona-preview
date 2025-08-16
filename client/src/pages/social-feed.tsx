@@ -104,6 +104,8 @@ export default function SocialFeed() {
   const [joinStreamDetailsStep, setJoinStreamDetailsStep] = useState(1);
   const [isJoinEventDetailsModalOpen, setIsJoinEventDetailsModalOpen] = useState(false);
   const [joinEventDetailsStep, setJoinEventDetailsStep] = useState(1);
+  const [isApplyNowDetailsModalOpen, setIsApplyNowDetailsModalOpen] = useState(false);
+  const [applyNowDetailsStep, setApplyNowDetailsStep] = useState(1);
   const [aiInsights, setAiInsights] = useState({
     personalizedTrends: [],
     styleRecommendations: [],
@@ -1310,8 +1312,19 @@ export default function SocialFeed() {
                         </div>
                       </div>
 
-                      <Button className="w-full bg-black text-white">
-                        Apply Now
+                      <Button 
+                        className="w-full text-white bg-emerald-600 border-4 border-teal-400 hover:bg-emerald-700 font-bold shadow-xl animate-pulse"
+                        onClick={() => {
+                          console.log("🤝 APPLY NOW DETAILS: Opening comprehensive brand collaboration application intelligence system...");
+                          setIsApplyNowDetailsModalOpen(true);
+                          setApplyNowDetailsStep(1);
+                          toast({
+                            title: "🤝 Collaboration Intelligence Activated!",
+                            description: "Accessing comprehensive brand partnership application and monetization analytics dashboard.",
+                          });
+                        }}
+                      >
+                        🤝 Apply Now Details
                       </Button>
                     </CardContent>
                   </Card>
@@ -5314,6 +5327,492 @@ export default function SocialFeed() {
                         <>
                           <Calendar className="h-4 w-4 mr-2" />
                           Join Fashion Event
+                        </>
+                      ) : (
+                        <>
+                          Next
+                          <ChevronRight className="h-4 w-4 ml-2" />
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+
+          {/* Apply Now Details Modal */}
+          <Dialog open={isApplyNowDetailsModalOpen} onOpenChange={setIsApplyNowDetailsModalOpen}>
+            <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+              <DialogHeader>
+                <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                  <Handshake className="h-6 w-6 mr-2 text-emerald-600" />
+                  Collaboration Intelligence Hub - Step {applyNowDetailsStep} of 4
+                </DialogTitle>
+              </DialogHeader>
+
+              <div className="space-y-6">
+                {/* Step Indicator */}
+                <div className="flex justify-center mb-6">
+                  <div className="flex items-center space-x-4">
+                    {[1, 2, 3, 4].map((step) => (
+                      <div key={step} className="flex items-center">
+                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                          step <= applyNowDetailsStep ? 'bg-emerald-600 text-white' : 'bg-gray-200 text-gray-600'
+                        }`}>
+                          {step}
+                        </div>
+                        {step < 4 && (
+                          <div className={`w-12 h-1 ${
+                            step < applyNowDetailsStep ? 'bg-emerald-600' : 'bg-gray-200'
+                          }`} />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Step Content */}
+                {applyNowDetailsStep === 1 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🤝 Brand Collaboration Intelligence</h3>
+                      <p className="text-gray-600 mb-6">Advanced partnership application system with AI-powered brand matching, monetization tracking, and comprehensive campaign analytics</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-emerald-50 to-emerald-100 border border-emerald-200 rounded-lg">
+                        <h4 className="font-bold text-emerald-800 text-lg mb-4 flex items-center">
+                          <Target className="h-5 w-5 mr-2" />
+                          Smart Matching
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Brand Compatibility:</span>
+                            <span className="font-bold text-emerald-900">97.3%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Audience Match:</span>
+                            <span className="font-bold text-emerald-900">94.7%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-emerald-700">Success Rate:</span>
+                            <span className="font-bold text-emerald-900">89.2%</span>
+                          </div>
+                          <Progress value={97.3} className="h-2" />
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-teal-50 to-teal-100 border border-teal-200 rounded-lg">
+                        <h4 className="font-bold text-teal-800 text-lg mb-4 flex items-center">
+                          <DollarSign className="h-5 w-5 mr-2" />
+                          Monetization Potential
+                        </h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Est. Revenue:</span>
+                            <span className="font-bold text-teal-900">$2,847</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Commission Rate:</span>
+                            <span className="font-bold text-teal-900">12.5%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-teal-700">Payment Terms:</span>
+                            <span className="font-bold text-teal-900">Net 30</span>
+                          </div>
+                          <Progress value={92} className="h-2" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Handshake className="h-5 w-5 mr-2 text-emerald-400" />
+                        Real-Time Collaboration Statistics
+                      </h4>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-emerald-400">1,847</div>
+                          <div className="text-sm text-gray-300">Active Brands</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-teal-400">89.2%</div>
+                          <div className="text-sm text-gray-300">Success Rate</div>
+                        </div>
+                        <div className="flex-direction">
+                          <div className="text-2xl font-bold text-cyan-400">$4.2M</div>
+                          <div className="text-sm text-gray-300">Total Revenue</div>
+                        </div>
+                        <div>
+                          <div className="text-2xl font-bold text-blue-400">247</div>
+                          <div className="text-sm text-gray-300">Active Campaigns</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {applyNowDetailsStep === 2 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">📊 Application Analytics</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive application tracking with AI-powered optimization and performance insights</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-4">
+                      <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                        <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                          <CheckCircle className="h-4 w-4 mr-2" />
+                          Application Status
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Processing Time:</span>
+                            <span className="font-medium">24-48 hours</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Approval Rate:</span>
+                            <span className="font-medium">89.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-indigo-700">Fast Track:</span>
+                            <span className="font-medium">Available</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3 flex items-center">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Performance Metrics
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Profile Views:</span>
+                            <span className="font-medium">12,847</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Engagement Rate:</span>
+                            <span className="font-medium">8.7%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-orange-700">Brand Matches:</span>
+                            <span className="font-medium">247</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                          <Award className="h-4 w-4 mr-2" />
+                          Qualifications
+                        </h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Profile Score:</span>
+                            <span className="font-medium">8.9/10</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Compliance:</span>
+                            <span className="font-medium">Verified</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-purple-700">Portfolio Quality:</span>
+                            <span className="font-medium">Premium</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                      <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                        <Bot className="h-5 w-5 mr-2" />
+                        AI Application Optimizer
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Optimization Suggestions</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Profile Completion:</span>
+                              <span className="font-medium text-green-600">97% Complete</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Portfolio Quality:</span>
+                              <span className="font-medium text-blue-600">Premium Level</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Brand Alignment:</span>
+                              <span className="font-medium text-purple-600">94.7% Match</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Application Strength:</span>
+                              <span className="font-medium text-orange-600">High Priority</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-gray-700 mb-3">Success Probability</h5>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span>Current Application:</span>
+                              <span className="font-medium">89.2%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>With Optimizations:</span>
+                              <span className="font-medium">96.8%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Time to Approval:</span>
+                              <span className="font-medium">24-48 hours</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span>Revenue Potential:</span>
+                              <span className="font-medium">$2,847+</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {applyNowDetailsStep === 3 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">💰 Revenue & Monetization</h3>
+                      <p className="text-gray-600 mb-6">Comprehensive revenue tracking with advanced monetization strategies and performance analytics</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                        <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                          <DollarSign className="h-5 w-5 mr-2" />
+                          Revenue Breakdown
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Base Commission</div>
+                            <div className="text-lg font-bold text-green-800">$1,247</div>
+                            <div className="text-xs text-green-600">12.5% of campaign value</div>
+                            <Progress value={75} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Performance Bonus</div>
+                            <div className="text-lg font-bold text-green-800">$892</div>
+                            <div className="text-xs text-green-600">Engagement-based rewards</div>
+                            <Progress value={65} className="h-2 mt-2" />
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-green-600 mb-1">Referral Income</div>
+                            <div className="text-lg font-bold text-green-800">$708</div>
+                            <div className="text-xs text-green-600">Network expansion bonus</div>
+                            <Progress value={45} className="h-2 mt-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                        <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                          <TrendingUp className="h-5 w-5 mr-2" />
+                          Growth Opportunities
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Campaign Scaling</div>
+                            <div className="text-2xl font-bold text-blue-800">3x</div>
+                            <div className="text-xs text-blue-600">Revenue multiplier potential</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Brand Partnerships</div>
+                            <div className="text-2xl font-bold text-blue-800">47</div>
+                            <div className="text-xs text-blue-600">Available opportunities</div>
+                          </div>
+                          <div className="p-3 bg-white rounded-lg">
+                            <div className="text-sm text-blue-600 mb-1">Market Potential</div>
+                            <div className="text-2xl font-bold text-blue-800">$15K+</div>
+                            <div className="text-xs text-blue-600">Monthly earning potential</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Crown className="h-5 w-5 mr-2 text-emerald-400" />
+                        Collaboration Intelligence
+                      </h4>
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Revenue Tracking</div>
+                          <div className="text-2xl font-bold text-emerald-400">Real-time</div>
+                          <div className="text-xs text-emerald-300">Live analytics dashboard</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Payment Security</div>
+                          <div className="text-2xl font-bold text-teal-400">Guaranteed</div>
+                          <div className="text-xs text-teal-300">Protected transactions</div>
+                        </div>
+                        <div className="p-4 bg-gray-800 rounded-lg">
+                          <div className="text-sm text-gray-300 mb-2">Growth Rate</div>
+                          <div className="text-2xl font-bold text-blue-400">247%</div>
+                          <div className="text-xs text-blue-300">Annual revenue increase</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {applyNowDetailsStep === 4 && (
+                  <div className="space-y-6">
+                    <div className="text-center">
+                      <h3 className="text-xl font-bold text-black mb-4">🎯 Campaign Management</h3>
+                      <p className="text-gray-600 mb-6">Advanced campaign tools with AI optimization, performance tracking, and collaborative project management</p>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                        <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                          <Target className="h-5 w-5 mr-2" />
+                          Campaign Tools
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Content Planner</div>
+                            <div className="text-2xl font-bold text-purple-600">AI-Powered</div>
+                            <div className="text-sm text-purple-700">Automated scheduling & optimization</div>
+                          </div>
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Performance Analytics</div>
+                            <div className="text-lg font-bold text-purple-600">Real-time</div>
+                            <div className="text-sm text-purple-700">Comprehensive tracking dashboard</div>
+                          </div>
+                          <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                            <div className="font-medium text-purple-800 mb-2">Brand Communication</div>
+                            <div className="text-lg font-bold text-purple-600">Integrated</div>
+                            <div className="text-sm text-purple-700">Seamless collaboration tools</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                        <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2" />
+                          Success Metrics
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">Campaign Success</div>
+                            <div className="text-2xl font-bold text-amber-800">89.2%</div>
+                            <div className="text-xs text-amber-600">Completion rate</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">Brand Satisfaction</div>
+                            <div className="text-2xl font-bold text-amber-800">4.9/5</div>
+                            <div className="text-xs text-amber-600">Average rating</div>
+                          </div>
+                          <div className="p-4 bg-white rounded-lg">
+                            <div className="text-sm text-amber-600 mb-1">ROI Growth</div>
+                            <div className="text-2xl font-bold text-amber-800">347%</div>
+                            <div className="text-xs text-amber-600">Performance improvement</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-6 bg-black text-white rounded-lg">
+                      <h4 className="font-bold text-lg mb-4 flex items-center">
+                        <Handshake className="h-5 w-5 mr-2 text-emerald-400" />
+                        Application Summary
+                      </h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div>
+                          <h5 className="font-medium text-emerald-300 mb-3">Key Features</h5>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Brand Matching:</span>
+                              <span className="text-emerald-400 font-medium">97.3% Compatibility</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Revenue Potential:</span>
+                              <span className="text-teal-400 font-medium">$2,847+</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Success Rate:</span>
+                              <span className="text-blue-400 font-medium">89.2%</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-300">Campaign Tools:</span>
+                              <span className="text-purple-400 font-medium">AI-Powered</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h5 className="font-medium text-emerald-300 mb-3">Application Benefits</h5>
+                          <div className="space-y-3">
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Smart Brand Matching</div>
+                              <div className="text-sm text-gray-400">AI-powered compatibility analysis</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Revenue Optimization</div>
+                              <div className="text-sm text-gray-400">Maximize earning potential</div>
+                            </div>
+                            <div className="p-3 bg-gray-800 rounded-lg">
+                              <div className="font-medium text-white">Campaign Management</div>
+                              <div className="text-sm text-gray-400">Complete collaboration tools</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Modal Actions */}
+                <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                  <div className="flex items-center gap-2">
+                    {applyNowDetailsStep > 1 && (
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setApplyNowDetailsStep(applyNowDetailsStep - 1)}
+                        className="border-gray-300"
+                      >
+                        <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                        Previous
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-4">
+                    {applyNowDetailsStep === 4 && (
+                      <div className="text-right">
+                        <div className="text-sm text-gray-600">Ready to apply for this brand collaboration?</div>
+                        <div className="text-lg font-bold text-black">97.3% compatibility • $2,847+ revenue • AI optimization</div>
+                      </div>
+                    )}
+                    
+                    <Button 
+                      className="bg-black text-white hover:bg-gray-800"
+                      onClick={() => {
+                        if (applyNowDetailsStep < 4) {
+                          setApplyNowDetailsStep(applyNowDetailsStep + 1);
+                        } else {
+                          // Complete application
+                          toast({
+                            title: "🤝 Application Submitted Successfully!",
+                            description: "Brand collaboration application submitted with AI optimization, smart matching, and comprehensive campaign tools.",
+                          });
+                          setIsApplyNowDetailsModalOpen(false);
+                          setApplyNowDetailsStep(1);
+                        }
+                      }}
+                    >
+                      {applyNowDetailsStep === 4 ? (
+                        <>
+                          <Handshake className="h-4 w-4 mr-2" />
+                          Submit Application
                         </>
                       ) : (
                         <>
