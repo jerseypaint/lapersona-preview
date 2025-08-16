@@ -4205,12 +4205,34 @@ export default function RevenueOptimization() {
                   <h3 className="text-xl font-bold text-black">✅ Implementation Process: Step {actionCurrentStep} of 4</h3>
                   <Button
                     onClick={() => {
+                      const stepDetails = {
+                        1: {
+                          title: "📋 Action Planning Initiated",
+                          description: "Strategic implementation roadmap created with comprehensive task breakdown, resource requirements analysis, and detailed timeline planning for optimal execution"
+                        },
+                        2: {
+                          title: "⚙️ Resource Allocation Completed",
+                          description: "Team members assigned with specialized roles, budget approved and allocated across implementation phases, tools and systems prepared for deployment"
+                        },
+                        3: {
+                          title: "🚀 Execution Launch Activated",
+                          description: "Automated implementation workflows deployed, real-time monitoring systems engaged, performance tracking initiated with comprehensive analytics dashboard"
+                        },
+                        4: {
+                          title: "📊 Progress Monitoring Operational",
+                          description: "Success metrics tracking active, performance optimization algorithms running, automated reporting and adjustment protocols fully operational"
+                        }
+                      };
+                      
+                      const nextStep = actionCurrentStep === 4 ? 1 : actionCurrentStep + 1;
+                      const currentStepDetail = stepDetails[nextStep] || stepDetails[1];
+                      
                       toast({
-                        title: "✅ Action Implementation",
-                        description: "Comprehensive action implementation with strategic planning and automated execution activated",
+                        title: currentStepDetail.title,
+                        description: currentStepDetail.description,
                         className: "bg-white border-black"
                       });
-                      setActionCurrentStep(actionCurrentStep === 4 ? 1 : actionCurrentStep + 1);
+                      setActionCurrentStep(nextStep);
                     }}
                     className="bg-black text-white hover:bg-gray-800"
                   >
