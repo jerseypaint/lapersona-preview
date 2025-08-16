@@ -1402,9 +1402,9 @@ export default function CelebrityRafflesEnhanced() {
       {/* Enhanced Live Stream Modal */}
       {showLiveStream && (
         <Dialog open={showLiveStream} onOpenChange={setShowLiveStream}>
-          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-black border-gray-800">
-            <DialogHeader className="border-b border-gray-800 pb-4">
-              <DialogTitle className="flex items-center gap-3 text-white">
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
                 <div className="relative">
                   <Camera className="h-6 w-6 text-red-500" />
                   <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
@@ -1415,43 +1415,43 @@ export default function CelebrityRafflesEnhanced() {
                   LIVE
                 </Badge>
               </DialogTitle>
-              <DialogDescription className="text-gray-300">
+              <DialogDescription className="text-gray-600">
                 Watch authentic celebrity fashion items being drawn live with full transparency
               </DialogDescription>
             </DialogHeader>
 
             <div className="space-y-6 mt-6">
               {/* Main Live Stream Video Area */}
-              <div className="relative bg-gray-900 rounded-lg overflow-hidden">
+              <div className="relative bg-gray-100 border border-black rounded-lg overflow-hidden">
                 {/* Video Player Mock */}
-                <div className="aspect-video bg-gradient-to-br from-purple-900 via-blue-900 to-pink-900 flex items-center justify-center relative">
-                  <div className="absolute inset-0 bg-black/30"></div>
+                <div className="aspect-video bg-gradient-to-br from-purple-100 via-blue-100 to-pink-100 flex items-center justify-center relative">
+                  <div className="absolute inset-0 bg-black/10"></div>
                   
                   {/* Video Content */}
                   <div className="relative z-10 text-center">
-                    <div className="w-16 h-16 mx-auto mb-4 bg-white/20 rounded-full flex items-center justify-center">
-                      <Video className="h-8 w-8 text-white" />
+                    <div className="w-16 h-16 mx-auto mb-4 bg-black/20 rounded-full flex items-center justify-center">
+                      <Video className="h-8 w-8 text-black" />
                     </div>
-                    <h3 className="text-3xl font-bold text-white mb-2">Celebrity Raffle Draw Studio</h3>
-                    <p className="text-xl text-gray-200 mb-6">Live from PERSONA Studios, New York</p>
+                    <h3 className="text-3xl font-bold text-black mb-2">Celebrity Raffle Draw Studio</h3>
+                    <p className="text-xl text-gray-800 mb-6">Live from PERSONA Studios, New York</p>
                     
                     {/* Live Stats Overlay */}
                     <div className="flex justify-center gap-6 text-sm">
-                      <div className="bg-black/60 backdrop-blur-sm rounded-lg px-4 py-2">
-                        <div className="flex items-center gap-2 text-red-400">
+                      <div className="bg-white/60 backdrop-blur-sm rounded-lg px-4 py-2 border border-black">
+                        <div className="flex items-center gap-2 text-red-600">
                           <Eye className="h-4 w-4" />
                           <span className="font-bold">{liveViewerCount.toLocaleString()}</span>
                           <span>watching</span>
                         </div>
                       </div>
-                      <div className="bg-black/60 backdrop-blur-sm rounded-lg px-4 py-2">
-                        <div className="flex items-center gap-2 text-green-400">
+                      <div className="bg-white/60 backdrop-blur-sm rounded-lg px-4 py-2 border border-black">
+                        <div className="flex items-center gap-2 text-green-600">
                           <Clock className="h-4 w-4" />
                           <span className="font-bold">Next draw: 2h 45m</span>
                         </div>
                       </div>
-                      <div className="bg-black/60 backdrop-blur-sm rounded-lg px-4 py-2">
-                        <div className="flex items-center gap-2 text-yellow-400">
+                      <div className="bg-white/60 backdrop-blur-sm rounded-lg px-4 py-2 border border-black">
+                        <div className="flex items-center gap-2 text-yellow-600">
                           <Trophy className="h-4 w-4" />
                           <span className="font-bold">$2.8M+ total value</span>
                         </div>
@@ -1462,19 +1462,19 @@ export default function CelebrityRafflesEnhanced() {
                   {/* Video Controls */}
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <Button size="sm" className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-0">
+                      <Button size="sm" className="bg-black/20 backdrop-blur-sm hover:bg-black/30 text-black border border-black">
                         <Play className="h-4 w-4" />
                       </Button>
-                      <Button size="sm" className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-0">
+                      <Button size="sm" className="bg-black/20 backdrop-blur-sm hover:bg-black/30 text-black border border-black">
                         <Volume2 className="h-4 w-4" />
                       </Button>
-                      <div className="text-white text-sm font-medium">1:23:45 / Live</div>
+                      <div className="text-black text-sm font-medium">1:23:45 / Live</div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button size="sm" className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-0">
+                      <Button size="sm" className="bg-black/20 backdrop-blur-sm hover:bg-black/30 text-black border border-black">
                         <Settings className="h-4 w-4" />
                       </Button>
-                      <Button size="sm" className="bg-white/20 backdrop-blur-sm hover:bg-white/30 text-white border-0">
+                      <Button size="sm" className="bg-black/20 backdrop-blur-sm hover:bg-black/30 text-black border border-black">
                         <Maximize className="h-4 w-4" />
                       </Button>
                     </div>
@@ -1486,13 +1486,13 @@ export default function CelebrityRafflesEnhanced() {
                 {/* Left Column - Current Drawing Info */}
                 <div className="lg:col-span-2 space-y-6">
                   {/* Current Raffle Being Drawn */}
-                  <Card className="bg-gray-900 border-gray-700">
+                  <Card className="bg-white border-black">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-white">
-                        <Sparkles className="h-5 w-5 text-yellow-500" />
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Sparkles className="h-5 w-5 text-yellow-600" />
                         Now Drawing: Bella Hadid's Met Gala Gown
                       </CardTitle>
-                      <CardDescription className="text-gray-300">
+                      <CardDescription className="text-gray-600">
                         Custom Versace Gown from Met Gala 2024 • Retail Value: $45,000
                       </CardDescription>
                     </CardHeader>
@@ -1506,28 +1506,28 @@ export default function CelebrityRafflesEnhanced() {
                         <div className="flex-1">
                           <div className="grid grid-cols-3 gap-4 text-center">
                             <div>
-                              <div className="text-2xl font-bold text-white">234,891</div>
-                              <div className="text-xs text-gray-400">Total Entries</div>
+                              <div className="text-2xl font-bold text-black">234,891</div>
+                              <div className="text-xs text-gray-600">Total Entries</div>
                             </div>
                             <div>
-                              <div className="text-2xl font-bold text-yellow-500">1</div>
-                              <div className="text-xs text-gray-400">Winner</div>
+                              <div className="text-2xl font-bold text-yellow-600">1</div>
+                              <div className="text-xs text-gray-600">Winner</div>
                             </div>
                             <div>
-                              <div className="text-2xl font-bold text-green-500">2:45</div>
-                              <div className="text-xs text-gray-400">Until Draw</div>
+                              <div className="text-2xl font-bold text-green-600">2:45</div>
+                              <div className="text-xs text-gray-600">Until Draw</div>
                             </div>
                           </div>
                         </div>
                       </div>
 
                       {/* Blockchain Verification */}
-                      <div className="bg-blue-900/30 rounded-lg p-4 border border-blue-800">
+                      <div className="bg-blue-50 rounded-lg p-4 border border-blue-300">
                         <div className="flex items-center gap-2 mb-2">
-                          <Shield className="h-4 w-4 text-blue-400" />
-                          <span className="text-blue-300 font-medium">Blockchain Verification</span>
+                          <Shield className="h-4 w-4 text-blue-600" />
+                          <span className="text-blue-800 font-medium">Blockchain Verification</span>
                         </div>
-                        <div className="text-xs text-gray-300 space-y-1">
+                        <div className="text-xs text-gray-700 space-y-1">
                           <div>Transaction Hash: 0x7d3f...8a9c</div>
                           <div>Block Number: 18,293,847</div>
                           <div>Smart Contract: Verified ✅</div>
@@ -1537,10 +1537,10 @@ export default function CelebrityRafflesEnhanced() {
                   </Card>
 
                   {/* Live Draw Schedule */}
-                  <Card className="bg-gray-900 border-gray-700">
+                  <Card className="bg-white border-black">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-white">
-                        <Calendar className="h-5 w-5 text-purple-500" />
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Calendar className="h-5 w-5 text-purple-600" />
                         Today's Live Draw Schedule
                       </CardTitle>
                     </CardHeader>
@@ -1554,24 +1554,24 @@ export default function CelebrityRafflesEnhanced() {
                         ].map((draw, idx) => (
                           <div key={idx} className={`flex items-center justify-between p-3 rounded-lg border ${
                             draw.status === 'current' 
-                              ? 'bg-red-900/30 border-red-800' 
-                              : 'bg-gray-800/30 border-gray-700'
+                              ? 'bg-red-50 border-red-300' 
+                              : 'bg-gray-50 border-gray-300'
                           }`}>
                             <div className="flex items-center gap-3">
                               <div className={`w-2 h-2 rounded-full ${
                                 draw.status === 'current' ? 'bg-red-500 animate-pulse' : 'bg-gray-500'
                               }`}></div>
                               <div>
-                                <div className="text-white font-medium">{draw.time}</div>
-                                <div className="text-sm text-gray-300">{draw.celebrity} • {draw.item}</div>
+                                <div className="text-black font-medium">{draw.time}</div>
+                                <div className="text-sm text-gray-600">{draw.celebrity} • {draw.item}</div>
                               </div>
                             </div>
                             <div className="text-right">
-                              <div className="text-green-400 font-bold">{draw.value}</div>
+                              <div className="text-green-600 font-bold">{draw.value}</div>
                               <Badge className={`text-xs ${
                                 draw.status === 'current' 
                                   ? 'bg-red-600 text-white' 
-                                  : 'bg-gray-700 text-gray-300'
+                                  : 'bg-gray-200 text-gray-700'
                               }`}>
                                 {draw.status === 'current' ? 'LIVE NOW' : 'Upcoming'}
                               </Badge>
@@ -1586,50 +1586,50 @@ export default function CelebrityRafflesEnhanced() {
                 {/* Right Column - Live Chat & Stats */}
                 <div className="space-y-6">
                   {/* Live Stats */}
-                  <Card className="bg-gray-900 border-gray-700">
+                  <Card className="bg-white border-black">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-white">
-                        <BarChart3 className="h-5 w-5 text-green-500" />
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
                         Live Statistics
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-red-400">{liveViewerCount.toLocaleString()}</div>
-                          <div className="text-xs text-gray-400">Live Viewers</div>
+                          <div className="text-2xl font-bold text-red-600">{liveViewerCount.toLocaleString()}</div>
+                          <div className="text-xs text-gray-600">Live Viewers</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-yellow-400">847</div>
-                          <div className="text-xs text-gray-400">Comments/min</div>
+                          <div className="text-2xl font-bold text-yellow-600">847</div>
+                          <div className="text-xs text-gray-600">Comments/min</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-purple-400">2.8M</div>
-                          <div className="text-xs text-gray-400">Total Value</div>
+                          <div className="text-2xl font-bold text-purple-600">2.8M</div>
+                          <div className="text-xs text-gray-600">Total Value</div>
                         </div>
                         <div className="text-center">
-                          <div className="text-2xl font-bold text-blue-400">4</div>
-                          <div className="text-xs text-gray-400">Draws Today</div>
+                          <div className="text-2xl font-bold text-blue-600">4</div>
+                          <div className="text-xs text-gray-600">Draws Today</div>
                         </div>
                       </div>
                       
                       {/* Real-time Activity Feed */}
-                      <div className="border-t border-gray-700 pt-4">
-                        <h4 className="text-sm font-medium text-white mb-3">Recent Activity</h4>
+                      <div className="border-t border-gray-300 pt-4">
+                        <h4 className="text-sm font-medium text-black mb-3">Recent Activity</h4>
                         <div className="space-y-2 text-xs">
-                          <div className="flex items-center gap-2 text-green-400">
+                          <div className="flex items-center gap-2 text-green-600">
                             <div className="w-1 h-1 bg-green-500 rounded-full"></div>
                             <span>Sarah_M just entered with 50 tickets!</span>
                           </div>
-                          <div className="flex items-center gap-2 text-blue-400">
+                          <div className="flex items-center gap-2 text-blue-600">
                             <div className="w-1 h-1 bg-blue-500 rounded-full"></div>
                             <span>Mike_Fashion followed @bellahadid</span>
                           </div>
-                          <div className="flex items-center gap-2 text-purple-400">
+                          <div className="flex items-center gap-2 text-purple-600">
                             <div className="w-1 h-1 bg-purple-500 rounded-full"></div>
                             <span>Emma_Style shared to Instagram</span>
                           </div>
-                          <div className="flex items-center gap-2 text-yellow-400">
+                          <div className="flex items-center gap-2 text-yellow-600">
                             <div className="w-1 h-1 bg-yellow-500 rounded-full"></div>
                             <span>Alex_NYC purchased premium entry</span>
                           </div>
@@ -1639,10 +1639,10 @@ export default function CelebrityRafflesEnhanced() {
                   </Card>
 
                   {/* Live Chat */}
-                  <Card className="bg-gray-900 border-gray-700 flex-1">
+                  <Card className="bg-white border-black flex-1">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 text-white">
-                        <MessageCircle className="h-5 w-5 text-blue-500" />
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <MessageCircle className="h-5 w-5 text-blue-600" />
                         Live Chat
                         <Badge className="bg-blue-600 text-white text-xs">
                           {liveViewerCount > 10000 ? `${Math.floor(liveViewerCount/1000)}K` : liveViewerCount} online
@@ -1651,7 +1651,7 @@ export default function CelebrityRafflesEnhanced() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       {/* Chat Messages */}
-                      <div className="h-64 overflow-y-auto space-y-2 bg-gray-800/30 rounded-lg p-3">
+                      <div className="h-64 overflow-y-auto space-y-2 bg-gray-50 rounded-lg p-3 border border-gray-300">
                         {[
                           { user: "FashionLover23", message: "Can't wait to see who wins! 🔥", verified: false },
                           { user: "StyleQueen", message: "This gown is absolutely stunning!", verified: true },
@@ -1663,12 +1663,12 @@ export default function CelebrityRafflesEnhanced() {
                         ].map((chat, idx) => (
                           <div key={idx} className="text-sm">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className={`font-medium ${chat.verified ? 'text-blue-400' : 'text-white'}`}>
+                              <span className={`font-medium ${chat.verified ? 'text-blue-600' : 'text-black'}`}>
                                 {chat.user}
                               </span>
-                              {chat.verified && <CheckCircle className="h-3 w-3 text-blue-500" />}
+                              {chat.verified && <CheckCircle className="h-3 w-3 text-blue-600" />}
                             </div>
-                            <div className="text-gray-300 text-xs">{chat.message}</div>
+                            <div className="text-gray-700 text-xs">{chat.message}</div>
                           </div>
                         ))}
                       </div>
@@ -1677,7 +1677,7 @@ export default function CelebrityRafflesEnhanced() {
                       <div className="flex gap-2">
                         <Input 
                           placeholder="Type your message..."
-                          className="bg-gray-800 border-gray-700 text-white text-sm"
+                          className="bg-white border-black text-black text-sm"
                         />
                         <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
                           <Send className="h-4 w-4" />
@@ -1686,13 +1686,13 @@ export default function CelebrityRafflesEnhanced() {
 
                       {/* Quick Actions */}
                       <div className="flex gap-2 flex-wrap">
-                        <Button size="sm" variant="outline" className="text-xs border-gray-600 text-gray-300 hover:bg-gray-800">
+                        <Button size="sm" variant="outline" className="text-xs border-black text-black hover:bg-gray-100">
                           🔥 Fire
                         </Button>
-                        <Button size="sm" variant="outline" className="text-xs border-gray-600 text-gray-300 hover:bg-gray-800">
+                        <Button size="sm" variant="outline" className="text-xs border-black text-black hover:bg-gray-100">
                           ❤️ Love
                         </Button>
-                        <Button size="sm" variant="outline" className="text-xs border-gray-600 text-gray-300 hover:bg-gray-800">
+                        <Button size="sm" variant="outline" className="text-xs border-black text-black hover:bg-gray-100">
                           🎉 Celebrate
                         </Button>
                       </div>
