@@ -54,6 +54,7 @@ export default function MyCreatorProfile() {
   const [showGoLiveDialog, setShowGoLiveDialog] = useState(false);
   const [showScheduleStreamDialog, setShowScheduleStreamDialog] = useState(false);
   const [showUploadPhotoDialog, setShowUploadPhotoDialog] = useState(false);
+  const [showUploadVideoDialog, setShowUploadVideoDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -504,7 +505,7 @@ export default function MyCreatorProfile() {
                     <Camera className="h-4 w-4 mr-2" />
                     Upload Photo
                   </Button>
-                  <Button onClick={handleContentStudio} className="bg-purple-600 text-white hover:bg-purple-700">
+                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-purple-600 text-white hover:bg-purple-700">
                     <Video className="h-4 w-4 mr-2" />
                     Upload Video
                   </Button>
@@ -2667,6 +2668,269 @@ export default function MyCreatorProfile() {
             >
               <Camera className="h-4 w-4 mr-2" />
               Post Photo
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Video Dialog */}
+      <Dialog open={showUploadVideoDialog} onOpenChange={setShowUploadVideoDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-5 w-5 text-purple-500" />
+              Upload Video Content
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Video Upload Area */}
+            <div>
+              <Label className="font-medium">Select Video</Label>
+              <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center mt-2 hover:border-purple-500 transition-colors">
+                <Video className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                <p className="text-lg font-medium mb-2">Drop your video here or click to browse</p>
+                <p className="text-sm text-gray-600 mb-4">Supports MP4, MOV, AVI up to 500MB • Max duration: 10 minutes</p>
+                <Button variant="outline" className="border-2 border-black">
+                  <Upload className="h-4 w-4 mr-2" />
+                  Choose Video File
+                </Button>
+              </div>
+            </div>
+
+            {/* Video Preview & Details */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Video Preview</Label>
+                <div className="aspect-video bg-gray-100 rounded-lg border-2 border-gray-300 mt-2 flex items-center justify-center">
+                  <div className="text-center text-gray-500">
+                    <Video className="h-12 w-12 mx-auto mb-3" />
+                    <p className="text-sm">Video preview will appear here</p>
+                    <p className="text-xs text-gray-400 mt-1">Processing: 0%</p>
+                  </div>
+                </div>
+                
+                {/* Video Controls */}
+                <div className="mt-3 flex gap-2">
+                  <Button variant="outline" size="sm" className="border border-gray-300 flex-1">
+                    <Play className="h-3 w-3 mr-1" />
+                    Preview
+                  </Button>
+                  <Button variant="outline" size="sm" className="border border-gray-300 flex-1">
+                    <Scissors className="h-3 w-3 mr-1" />
+                    Trim
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <Label className="font-medium">Video Title</Label>
+                  <Input
+                    placeholder="Give your video a catchy title..."
+                    className="border-2 border-black focus:border-purple-600"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-medium">Video Description</Label>
+                  <textarea
+                    placeholder="Describe your video content..."
+                    className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-purple-600 resize-none"
+                  />
+                </div>
+
+                <div>
+                  <Label className="font-medium">Tags & Hashtags</Label>
+                  <Input
+                    placeholder="#fashion #tutorial #style #ootd"
+                    className="border-2 border-black focus:border-purple-600"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Video Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Video Category</Label>
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50">
+                    <Shirt className="h-4 w-4 mr-1" />
+                    Fashion
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <BookOpen className="h-4 w-4 mr-1" />
+                    Tutorial
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Star className="h-4 w-4 mr-1" />
+                    OOTD
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300">
+                    <Sparkles className="h-4 w-4 mr-1" />
+                    Behind Scenes
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Video Quality</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50 justify-start">
+                    <Monitor className="h-4 w-4 mr-2" />
+                    1080p HD (Recommended)
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Smartphone className="h-4 w-4 mr-2" />
+                    720p HD
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Tablet className="h-4 w-4 mr-2" />
+                    480p SD
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Thumbnail Selection */}
+            <div>
+              <Label className="font-medium">Video Thumbnail</Label>
+              <div className="grid grid-cols-4 gap-3 mt-2">
+                {[1, 2, 3, 4].map((thumb) => (
+                  <div key={thumb} className="aspect-video bg-gray-200 rounded border-2 border-gray-300 hover:border-purple-500 cursor-pointer flex items-center justify-center">
+                    <Camera className="h-6 w-6 text-gray-400" />
+                  </div>
+                ))}
+              </div>
+              <Button variant="outline" className="mt-2 border border-gray-300">
+                <Upload className="h-3 w-3 mr-1" />
+                Custom Thumbnail
+              </Button>
+            </div>
+
+            {/* Video Enhancement */}
+            <div className="bg-purple-50 p-4 rounded-lg border-2 border-purple-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Wand2 className="h-4 w-4 text-purple-500" />
+                Video Enhancement
+              </h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                <Button variant="outline" size="sm" className="border border-gray-300">Auto-Enhance</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Stabilization</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Color Correction</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Noise Reduction</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Brightness</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Contrast</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Saturation</Button>
+                <Button variant="outline" size="sm" className="border border-gray-300">Filters</Button>
+              </div>
+            </div>
+
+            {/* Privacy & Publishing */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Privacy Settings</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50 justify-start">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public - Everyone can watch
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Followers Only
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Lock className="h-4 w-4 mr-2" />
+                    Private - Subscribers Only
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Publishing Options</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-purple-50 justify-start">
+                    <Clock className="h-4 w-4 mr-2" />
+                    Publish Now
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Schedule Later
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <FileText className="h-4 w-4 mr-2" />
+                    Save as Draft
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Settings */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Advanced Settings</h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow comments</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Enable likes</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow shares</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Generate captions automatically</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Enabled</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Age restriction (18+)</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Disabled</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* AI Content Optimization */}
+            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-blue-500" />
+                AI Content Optimization
+              </h4>
+              <div className="space-y-2 text-sm">
+                <p className="text-gray-700">• Optimal upload time: 7-9 PM for fashion content</p>
+                <p className="text-gray-700">• Add trending sounds for 3x more reach</p>
+                <p className="text-gray-700">• Fashion tutorials get 85% more engagement</p>
+                <p className="text-gray-700">• Consider adding closed captions for accessibility</p>
+                <p className="text-gray-700">• Video length 60-90 seconds performs best</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowUploadVideoDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Video Uploaded Successfully",
+                  description: "Your video is processing and will be live shortly!",
+                  duration: 3000,
+                });
+                setShowUploadVideoDialog(false);
+              }}
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Video className="h-4 w-4 mr-2" />
+              Upload Video
             </Button>
           </div>
         </DialogContent>
