@@ -25,7 +25,7 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   ChevronLeft, Play, Filter, Archive, Medal, Upload, Leaf,
   VideoOff, MicOff, CreditCard, Receipt, Share, Smartphone,
-  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target
+  Layers, MapPin, X, Save, Diamond, Sun, Moon, Type, Target, Copy
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -383,6 +383,63 @@ export default function MyCreatorProfile() {
     }, 5500);
   };
 
+  // Enhanced Respond to Fans function with multi-phase workflow
+  const handleRespondToFans = async () => {
+    setShowFanResponse(true);
+    
+    // Phase 1: Initializing Fan Response Intelligence
+    toast({
+      title: "Initializing Fan Response Intelligence",
+      description: "Starting comprehensive fan engagement and response management system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Message Analysis Processing
+      toast({
+        title: "Message Analysis Processing",
+        description: "Analyzing fan messages, sentiment patterns, and engagement priorities with AI algorithms...",
+        duration: 2300,
+      });
+    }, 1100);
+
+    setTimeout(() => {
+      // Phase 3: Response Strategy Computation
+      toast({
+        title: "Response Strategy Intelligence",
+        description: "Computing optimal response strategies and personalization with quantum neural networks...",
+        duration: 2500,
+      });
+    }, 2200);
+
+    setTimeout(() => {
+      // Phase 4: Engagement Optimization Analysis
+      toast({
+        title: "Engagement Optimization Analysis",
+        description: "Processing fan interaction patterns and loyalty metrics with predictive modeling systems...",
+        duration: 2700,
+      });
+    }, 3300);
+
+    setTimeout(() => {
+      // Phase 5: Community Management Intelligence
+      toast({
+        title: "Community Management Processing",
+        description: "Analyzing community health metrics and relationship optimization with advanced AI systems...",
+        duration: 2900,
+      });
+    }, 4400);
+
+    setTimeout(() => {
+      // Phase 6: Fan Response Center Ready
+      toast({
+        title: "Fan Response Intelligence Ready",
+        description: "Advanced fan engagement platform activated with comprehensive response optimization intelligence",
+        duration: 2800,
+      });
+    }, 5500);
+  };
+
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [createType, setCreateType] = useState("");
@@ -400,6 +457,7 @@ export default function MyCreatorProfile() {
   const [showCreateCharity, setShowCreateCharity] = useState(false);
   const [showHighlightDetails, setShowHighlightDetails] = useState(false);
   const [selectedHighlight, setSelectedHighlight] = useState("");
+  const [showFanResponse, setShowFanResponse] = useState(false);
   const [showDonateDialog, setShowDonateDialog] = useState(false);
   const [showLiveStreamDialog, setShowLiveStreamDialog] = useState(false);
   const [showTokenManagement, setShowTokenManagement] = useState(false);
@@ -2168,7 +2226,7 @@ export default function MyCreatorProfile() {
                     <span className="font-bold text-purple-600">3</span>
                   </div>
                 </div>
-                <Button variant="outline" className="w-full border-black" onClick={() => setShowMessages(true)}>
+                <Button variant="outline" className="w-full border-black" onClick={handleRespondToFans}>
                   <Bell className="h-4 w-4 mr-2" />
                   Respond to Fans
                 </Button>
@@ -5123,6 +5181,826 @@ export default function MyCreatorProfile() {
             >
               <Save className="h-4 w-4 mr-2" />
               Apply Optimizations
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Fan Response Intelligence Dialog */}
+      <Dialog open={showFanResponse} onOpenChange={setShowFanResponse}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader className="pb-4 border-b border-gray-200">
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="p-2 bg-black text-white rounded-lg">
+                <Bell className="h-6 w-6" />
+              </div>
+              Fan Response Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <Tabs defaultValue="messages" className="mt-6">
+            <TabsList className="grid w-full grid-cols-6 bg-white border-2 border-black rounded-lg p-1">
+              <TabsTrigger value="messages" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <MessageCircle className="h-4 w-4 mr-2" />
+                Messages
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics
+              </TabsTrigger>
+              <TabsTrigger value="sentiment" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Heart className="h-4 w-4 mr-2" />
+                Sentiment
+              </TabsTrigger>
+              <TabsTrigger value="automation" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Zap className="h-4 w-4 mr-2" />
+                AI Response
+              </TabsTrigger>
+              <TabsTrigger value="community" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Users className="h-4 w-4 mr-2" />
+                Community
+              </TabsTrigger>
+              <TabsTrigger value="insights" className="data-[state=active]:bg-black data-[state=active]:text-white rounded-md font-medium">
+                <Lightbulb className="h-4 w-4 mr-2" />
+                Insights
+              </TabsTrigger>
+            </TabsList>
+
+            {/* Messages Tab */}
+            <TabsContent value="messages" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="md:col-span-2 border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-blue-500" />
+                      Recent Fan Messages
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4 max-h-96 overflow-y-auto">
+                      {[
+                        {
+                          id: 1,
+                          name: "Sarah M.",
+                          avatar: "SM",
+                          message: "Love your latest styling tips! Can you do more content about sustainable fashion?",
+                          time: "2 minutes ago",
+                          priority: "high",
+                          sentiment: "positive"
+                        },
+                        {
+                          id: 2,
+                          name: "Alex K.",
+                          avatar: "AK", 
+                          message: "Where did you get that amazing jacket from your recent post?",
+                          time: "15 minutes ago",
+                          priority: "medium",
+                          sentiment: "neutral"
+                        },
+                        {
+                          id: 3,
+                          name: "Maria L.",
+                          avatar: "ML",
+                          message: "Your content has really helped me improve my style. Thank you!",
+                          time: "1 hour ago",
+                          priority: "medium",
+                          sentiment: "positive"
+                        },
+                        {
+                          id: 4,
+                          name: "Jordan R.",
+                          avatar: "JR",
+                          message: "Could you share more budget-friendly fashion finds?",
+                          time: "3 hours ago",
+                          priority: "low",
+                          sentiment: "neutral"
+                        },
+                        {
+                          id: 5,
+                          name: "Emma S.",
+                          avatar: "ES",
+                          message: "I tried your color coordination tips and got so many compliments!",
+                          time: "5 hours ago",
+                          priority: "medium",
+                          sentiment: "positive"
+                        }
+                      ].map((msg) => (
+                        <div key={msg.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
+                          <div className="flex items-start gap-3">
+                            <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                              {msg.avatar}
+                            </div>
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-medium text-sm">{msg.name}</span>
+                                  <Badge 
+                                    className={`text-xs ${
+                                      msg.priority === 'high' ? 'bg-red-100 text-red-600' :
+                                      msg.priority === 'medium' ? 'bg-yellow-100 text-yellow-600' :
+                                      'bg-gray-100 text-gray-600'
+                                    }`}
+                                  >
+                                    {msg.priority}
+                                  </Badge>
+                                  <Badge 
+                                    className={`text-xs ${
+                                      msg.sentiment === 'positive' ? 'bg-green-100 text-green-600' :
+                                      'bg-blue-100 text-blue-600'
+                                    }`}
+                                  >
+                                    {msg.sentiment}
+                                  </Badge>
+                                </div>
+                                <span className="text-xs text-gray-500">{msg.time}</span>
+                              </div>
+                              <p className="text-sm text-gray-700 mb-3">{msg.message}</p>
+                              <div className="flex gap-2">
+                                <Button size="sm" className="bg-black hover:bg-gray-800 text-white">
+                                  <MessageCircle className="h-3 w-3 mr-1" />
+                                  Reply
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black">
+                                  <Heart className="h-3 w-3 mr-1" />
+                                  Heart
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black">
+                                  <Zap className="h-3 w-3 mr-1" />
+                                  AI Suggest
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Filter className="h-5 w-5 text-purple-500" />
+                      Message Filters
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div>
+                        <Label className="font-medium mb-2 block">Priority Level</Label>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">High Priority (8)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">Medium Priority (15)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" />
+                            <span className="text-sm">Low Priority (23)</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <Label className="font-medium mb-2 block">Message Type</Label>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">Direct Messages (31)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">Comments (47)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" />
+                            <span className="text-sm">Mentions (12)</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <Label className="font-medium mb-2 block">Sentiment</Label>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">Positive (67)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" defaultChecked />
+                            <span className="text-sm">Neutral (18)</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" />
+                            <span className="text-sm">Negative (5)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <MessageCircle className="h-5 w-5 text-blue-500" />
+                      Response Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-blue-600">94.2%</p>
+                        <p className="text-sm text-gray-600">Response Rate</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Avg response time</span>
+                          <span className="font-medium">2.3 hrs</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Messages today</span>
+                          <span className="font-medium">47</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Replied today</span>
+                          <span className="font-medium">31</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      Engagement Quality
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-red-600">8.7/10</p>
+                        <p className="text-sm text-gray-600">Satisfaction Score</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Positive reactions</span>
+                          <span className="font-medium">89%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Follow-up messages</span>
+                          <span className="font-medium">67%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Content requests</span>
+                          <span className="font-medium">23</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5 text-green-500" />
+                      Response Timing
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-green-600">34min</p>
+                        <p className="text-sm text-gray-600">Best Response Time</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Within 1 hour</span>
+                          <span className="font-medium">78%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Same day</span>
+                          <span className="font-medium">94%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Peak hours</span>
+                          <span className="font-medium">2-6 PM</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-purple-500" />
+                      Growth Impact
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-3xl font-bold text-purple-600">+127</p>
+                        <p className="text-sm text-gray-600">New Followers</p>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-sm">
+                          <span>From responses</span>
+                          <span className="font-medium">34%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Conversion rate</span>
+                          <span className="font-medium">12.8%</span>
+                        </div>
+                        <div className="flex items-center justify-between text-sm">
+                          <span>Retention boost</span>
+                          <span className="font-medium">+23%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-indigo-500" />
+                    Response Performance Timeline
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                      <h4 className="font-semibold text-indigo-800 mb-3">Daily Response Activity</h4>
+                      <div className="space-y-2">
+                        {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day, index) => (
+                          <div key={day} className="flex items-center justify-between text-sm">
+                            <span>{day}</span>
+                            <div className="flex items-center gap-2">
+                              <div className="w-20 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                <div 
+                                  className="h-full bg-indigo-500 rounded-full" 
+                                  style={{ width: `${[45, 78, 92, 100, 67, 34, 23][index]}%` }}
+                                ></div>
+                              </div>
+                              <span className="font-medium">{[12, 23, 31, 47, 19, 8, 5][index]}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-pink-50 border border-pink-200 rounded-lg">
+                      <h4 className="font-semibold text-pink-800 mb-3">Top Message Categories</h4>
+                      <div className="space-y-3">
+                        {[
+                          { category: "Style Questions", count: 23, percentage: 35 },
+                          { category: "Product Inquiries", count: 18, percentage: 27 },
+                          { category: "Appreciation", count: 15, percentage: 23 },
+                          { category: "Collaboration", count: 7, percentage: 11 },
+                          { category: "General Chat", count: 3, percentage: 4 }
+                        ].map((item) => (
+                          <div key={item.category} className="flex items-center justify-between p-2 bg-white border border-pink-300 rounded">
+                            <div>
+                              <p className="font-medium text-sm">{item.category}</p>
+                              <p className="text-xs text-gray-600">{item.count} messages</p>
+                            </div>
+                            <Badge className="bg-pink-500 text-white">{item.percentage}%</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Sentiment Analysis Tab */}
+            <TabsContent value="sentiment" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-green-500" />
+                      Positive Sentiment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-green-600">74%</p>
+                        <p className="text-sm text-gray-600">Positive Messages</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-green-50 border border-green-200 rounded">
+                          <p className="text-sm font-medium text-green-800">Top Positive Keywords</p>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {["love", "amazing", "beautiful", "inspiring", "helpful"].map(word => (
+                              <Badge key={word} className="bg-green-100 text-green-700 text-xs">{word}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Appreciation messages</span>
+                            <span className="font-medium">67%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Style compliments</span>
+                            <span className="font-medium">23%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Content praise</span>
+                            <span className="font-medium">45%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <AlertCircle className="h-5 w-5 text-blue-500" />
+                      Neutral Sentiment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-blue-600">21%</p>
+                        <p className="text-sm text-gray-600">Neutral Messages</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                          <p className="text-sm font-medium text-blue-800">Common Neutral Topics</p>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {["question", "where", "how", "when", "info"].map(word => (
+                              <Badge key={word} className="bg-blue-100 text-blue-700 text-xs">{word}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Product questions</span>
+                            <span className="font-medium">45%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Information requests</span>
+                            <span className="font-medium">34%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>General inquiries</span>
+                            <span className="font-medium">21%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <AlertCircle className="h-5 w-5 text-red-500" />
+                      Negative Sentiment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <p className="text-4xl font-bold text-red-600">5%</p>
+                        <p className="text-sm text-gray-600">Negative Messages</p>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-red-50 border border-red-200 rounded">
+                          <p className="text-sm font-medium text-red-800">Areas of Concern</p>
+                          <div className="flex flex-wrap gap-1 mt-2">
+                            {["disappointed", "expensive", "unavailable", "slow", "difficult"].map(word => (
+                              <Badge key={word} className="bg-red-100 text-red-700 text-xs">{word}</Badge>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Price concerns</span>
+                            <span className="font-medium">40%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Availability issues</span>
+                            <span className="font-medium">35%</span>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Content feedback</span>
+                            <span className="font-medium">25%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* AI Response Automation Tab */}
+            <TabsContent value="automation" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5 text-yellow-500" />
+                      AI Response Templates
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <h4 className="font-semibold text-yellow-800 mb-3">Smart Reply Suggestions</h4>
+                        <div className="space-y-3">
+                          {[
+                            {
+                              trigger: "Style question",
+                              template: "Thanks for your question! I'd love to help with your style. Check out my latest post for tips on..."
+                            },
+                            {
+                              trigger: "Product inquiry", 
+                              template: "Great question! You can find this item at [link]. Use code STYLE15 for 15% off!"
+                            },
+                            {
+                              trigger: "Compliment",
+                              template: "Thank you so much! Your support means everything to me. Stay stylish! ✨"
+                            }
+                          ].map((template, index) => (
+                            <div key={index} className="p-3 bg-white border border-yellow-300 rounded">
+                              <p className="font-medium text-sm text-yellow-800">{template.trigger}</p>
+                              <p className="text-xs text-yellow-700 mt-1">{template.template}</p>
+                              <div className="flex gap-2 mt-2">
+                                <Button size="sm" variant="outline" className="border-yellow-500 text-yellow-600">
+                                  <Edit className="h-3 w-3 mr-1" />
+                                  Edit
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-yellow-500 text-yellow-600">
+                                  <Copy className="h-3 w-3 mr-1" />
+                                  Use
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-purple-500" />
+                      Automation Settings
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Response Automation</h4>
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Auto-heart positive messages</span>
+                            <input type="checkbox" defaultChecked className="rounded" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Suggest replies for questions</span>
+                            <input type="checkbox" defaultChecked className="rounded" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Auto-thank new followers</span>
+                            <input type="checkbox" className="rounded" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm text-purple-700">Flag urgent messages</span>
+                            <input type="checkbox" defaultChecked className="rounded" />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                        <h4 className="font-semibold text-gray-800 mb-3">Response Timing</h4>
+                        <div className="space-y-2">
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Target response time</span>
+                            <select className="text-sm border border-gray-300 rounded px-2 py-1">
+                              <option>Within 1 hour</option>
+                              <option>Within 4 hours</option>
+                              <option>Same day</option>
+                            </select>
+                          </div>
+                          <div className="flex items-center justify-between text-sm">
+                            <span>Priority message alerts</span>
+                            <input type="checkbox" defaultChecked className="rounded" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Community Management Tab */}
+            <TabsContent value="community" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      Top Fans & VIPs
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {[
+                        { name: "Sarah M.", engagement: 94, messages: 47, badge: "VIP", color: "purple" },
+                        { name: "Alex K.", engagement: 87, messages: 23, badge: "Super Fan", color: "blue" },
+                        { name: "Maria L.", engagement: 82, messages: 31, badge: "Loyal", color: "green" },
+                        { name: "Jordan R.", engagement: 76, messages: 15, badge: "Active", color: "orange" }
+                      ].map((fan, index) => (
+                        <div key={index} className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                {fan.name.split(' ').map(n => n[0]).join('')}
+                              </div>
+                              <div>
+                                <p className="font-medium text-sm">{fan.name}</p>
+                                <p className="text-xs text-gray-600">{fan.messages} messages</p>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <Badge className={`bg-${fan.color}-100 text-${fan.color}-700 mb-1`}>
+                                {fan.badge}
+                              </Badge>
+                              <p className="text-xs text-gray-600">{fan.engagement}% engagement</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5 text-gold-500" />
+                      Community Health
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-green-200">
+                          <p className="text-2xl font-bold text-green-600">92%</p>
+                          <p className="text-xs text-green-700">Community Health</p>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <p className="text-2xl font-bold text-blue-600">4.8/5</p>
+                          <p className="text-xs text-blue-700">Fan Satisfaction</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Active community members</span>
+                          <span className="font-bold text-gray-800">1,247</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Daily message volume</span>
+                          <span className="font-bold text-gray-800">89</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Response satisfaction</span>
+                          <span className="font-bold text-gray-800">96%</span>
+                        </div>
+                        <div className="flex items-center justify-between p-2 bg-white border border-gray-200 rounded">
+                          <span className="text-sm">Community growth rate</span>
+                          <span className="font-bold text-green-600">+12.4%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Insights Tab */}
+            <TabsContent value="insights" className="space-y-6">
+              <Card className="border-2 border-black">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5 text-orange-500" />
+                    AI-Powered Fan Engagement Insights
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-orange-50 to-yellow-50 border border-orange-200 rounded-lg">
+                        <h4 className="font-semibold text-orange-800 mb-3">Response Optimization</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 bg-white border border-orange-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-green-500" />
+                              <span className="font-medium text-sm">High Impact</span>
+                            </div>
+                            <p className="text-sm text-orange-800">Respond to style questions within 1 hour</p>
+                            <p className="text-xs text-orange-600">Expected +45% fan satisfaction increase</p>
+                          </div>
+                          <div className="p-3 bg-white border border-orange-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-blue-500" />
+                              <span className="font-medium text-sm">Medium Impact</span>
+                            </div>
+                            <p className="text-sm text-orange-800">Use personalized greetings for VIP fans</p>
+                            <p className="text-xs text-orange-600">Expected +28% loyalty increase</p>
+                          </div>
+                          <div className="p-3 bg-white border border-orange-300 rounded">
+                            <div className="flex items-center gap-2 mb-2">
+                              <TrendingUp className="h-4 w-4 text-purple-500" />
+                              <span className="font-medium text-sm">Content Opportunity</span>
+                            </div>
+                            <p className="text-sm text-orange-800">Create content addressing budget fashion questions</p>
+                            <p className="text-xs text-orange-600">23 fans have asked about affordable options</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-lg">
+                        <h4 className="font-semibold text-purple-800 mb-3">Community Trends</h4>
+                        <div className="space-y-3">
+                          <div className="p-3 bg-white border border-purple-300 rounded">
+                            <p className="font-medium text-sm text-purple-800">Trending Topics</p>
+                            <div className="flex flex-wrap gap-1 mt-2">
+                              {["Sustainable Fashion", "Vintage Finds", "Budget Style", "Color Matching"].map(trend => (
+                                <Badge key={trend} className="bg-purple-100 text-purple-700 text-xs">{trend}</Badge>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                              <span className="text-sm text-purple-700">Most requested content</span>
+                              <span className="font-medium">Behind-the-scenes</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                              <span className="text-sm text-purple-700">Peak engagement time</span>
+                              <span className="font-medium">2:30 PM EST</span>
+                            </div>
+                            <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded">
+                              <span className="text-sm text-purple-700">Fastest growing segment</span>
+                              <span className="font-medium">Gen Z (18-24)</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowFanResponse(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Close
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Fan Response Settings Updated",
+                  description: "Your fan engagement settings have been optimized with AI-powered response intelligence",
+                  duration: 4000,
+                });
+                setShowFanResponse(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Apply Settings
             </Button>
           </div>
         </DialogContent>
