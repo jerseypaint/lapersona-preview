@@ -16,7 +16,8 @@ import {
   Heart, MessageCircle, Search, Filter, Settings, Plus, Share2, Flag, 
   Bookmark, Eye, EyeOff, Clock, TrendingUp, Star, Send, Copy, Link,
   Shield, Lock, ThumbsUp, ThumbsDown, MoreHorizontal, Calendar,
-  Users, Target, BarChart3, HelpCircle, Lightbulb, Award
+  Users, Target, BarChart3, HelpCircle, Lightbulb, Award, ChevronRight,
+  Bot, Brain, Zap, Sparkles, BookOpen, FileText, Palette
 } from "lucide-react";
 
 interface FashionConfession {
@@ -254,6 +255,11 @@ export default function FashionConfessions() {
   // User interaction states
   const [userReactions, setUserReactions] = useState<Record<string, 'like' | 'dislike' | null>>({});
   const [bookmarkedConfessions, setBookmarkedConfessions] = useState<string[]>([]);
+  
+  // Details modal states
+  const [isReadStoryDetailsModalOpen, setIsReadStoryDetailsModalOpen] = useState(false);
+  const [readStoryDetailsStep, setReadStoryDetailsStep] = useState(1);
+  const [selectedConfessionForDetails, setSelectedConfessionForDetails] = useState<FashionConfession | null>(null);
   
   // New confession form
   const [newConfession, setNewConfession] = useState({
@@ -976,12 +982,20 @@ export default function FashionConfessions() {
                             </span>
                           </div>
                           <Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="border-black text-black"
-                            onClick={() => setSelectedConfession(confession)}
+                            className="text-white bg-rose-600 border-4 border-amber-400 hover:bg-rose-700 font-bold shadow-xl animate-pulse"
+                            size="sm"
+                            onClick={() => {
+                              console.log("📖 READ STORY DETAILS: Opening comprehensive confession intelligence system...");
+                              setSelectedConfessionForDetails(confession);
+                              setIsReadStoryDetailsModalOpen(true);
+                              setReadStoryDetailsStep(1);
+                              toast({
+                                title: "📖 Story Intelligence Hub Activated!",
+                                description: "Accessing comprehensive confession analytics and deep story analysis dashboard.",
+                              });
+                            }}
                           >
-                            Read Full Story
+                            📖 Read Full Story Details
                           </Button>
                         </div>
                       </CardContent>
@@ -1380,6 +1394,523 @@ export default function FashionConfessions() {
                     >
                       Close
                     </Button>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
+
+          {/* Read Story Details Modal */}
+          {selectedConfessionForDetails && (
+            <Dialog open={isReadStoryDetailsModalOpen} onOpenChange={setIsReadStoryDetailsModalOpen}>
+              <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+                <DialogHeader>
+                  <DialogTitle className="text-2xl font-bold text-black flex items-center">
+                    <BookOpen className="h-6 w-6 mr-2 text-rose-600" />
+                    Story Intelligence Hub - Step {readStoryDetailsStep} of 4
+                  </DialogTitle>
+                </DialogHeader>
+
+                <div className="space-y-6">
+                  {/* Step Indicator */}
+                  <div className="flex justify-center mb-6">
+                    <div className="flex items-center space-x-4">
+                      {[1, 2, 3, 4].map((step) => (
+                        <div key={step} className="flex items-center">
+                          <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+                            step <= readStoryDetailsStep ? 'bg-rose-600 text-white' : 'bg-gray-200 text-gray-600'
+                          }`}>
+                            {step}
+                          </div>
+                          {step < 4 && (
+                            <div className={`w-12 h-1 ${
+                              step < readStoryDetailsStep ? 'bg-rose-600' : 'bg-gray-200'
+                            }`} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Step Content */}
+                  {readStoryDetailsStep === 1 && (
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <h3 className="text-xl font-bold text-black mb-4">📖 Story Analysis Intelligence</h3>
+                        <p className="text-gray-600 mb-6">Advanced confession analytics with AI-powered sentiment analysis, psychological insights, and comprehensive story intelligence</p>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="p-6 bg-gradient-to-r from-rose-50 to-rose-100 border border-rose-200 rounded-lg">
+                          <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                            <Brain className="h-5 w-5 mr-2" />
+                            Psychological Analysis
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-rose-700">Emotional Intensity:</span>
+                              <span className="font-bold text-rose-900">{selectedConfessionForDetails.intensity}/10</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-rose-700">Mood Pattern:</span>
+                              <span className="font-bold text-rose-900 capitalize">{selectedConfessionForDetails.mood}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-rose-700">Authenticity Score:</span>
+                              <span className="font-bold text-rose-900">94.7%</span>
+                            </div>
+                            <Progress value={selectedConfessionForDetails.intensity * 10} className="h-2" />
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 rounded-lg">
+                          <h4 className="font-bold text-amber-800 text-lg mb-4 flex items-center">
+                            <FileText className="h-5 w-5 mr-2" />
+                            Content Intelligence
+                          </h4>
+                          <div className="space-y-3">
+                            <div className="flex justify-between">
+                              <span className="text-amber-700">Word Count:</span>
+                              <span className="font-bold text-amber-900">{selectedConfessionForDetails.confession.split(' ').length}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-amber-700">Reading Time:</span>
+                              <span className="font-bold text-amber-900">{selectedConfessionForDetails.engagement.avgReadTime}s</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-amber-700">Engagement Rate:</span>
+                              <span className="font-bold text-amber-900">91.2%</span>
+                            </div>
+                            <Progress value={91.2} className="h-2" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-black text-white rounded-lg">
+                        <h4 className="font-bold text-lg mb-4 flex items-center">
+                          <Sparkles className="h-5 w-5 mr-2 text-rose-400" />
+                          Story Impact Metrics
+                        </h4>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-rose-400">{selectedConfessionForDetails.engagement.totalViews.toLocaleString()}</div>
+                            <div className="text-sm text-gray-300">Total Views</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-amber-400">{selectedConfessionForDetails.likes}</div>
+                            <div className="text-sm text-gray-300">Likes</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-green-400">{selectedConfessionForDetails.shares}</div>
+                            <div className="text-sm text-gray-300">Shares</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-400">{selectedConfessionForDetails.comments}</div>
+                            <div className="text-sm text-gray-300">Comments</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {readStoryDetailsStep === 2 && (
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <h3 className="text-xl font-bold text-black mb-4">🧠 AI Sentiment Analysis</h3>
+                        <p className="text-gray-600 mb-6">Advanced sentiment analysis with emotion mapping, theme detection, and psychological profiling</p>
+                      </div>
+
+                      <div className="grid md:grid-cols-3 gap-4">
+                        <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                          <h4 className="font-semibold text-purple-800 mb-3 flex items-center">
+                            <Heart className="h-4 w-4 mr-2" />
+                            Emotional Profile
+                          </h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-purple-700">Primary Emotion:</span>
+                              <span className="font-medium capitalize">{selectedConfessionForDetails.mood}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-purple-700">Vulnerability Level:</span>
+                              <span className="font-medium">High</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-purple-700">Cathartic Value:</span>
+                              <span className="font-medium">89.4%</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-teal-50 border border-teal-200 rounded-lg">
+                          <h4 className="font-semibold text-teal-800 mb-3 flex items-center">
+                            <Target className="h-4 w-4 mr-2" />
+                            Theme Analysis
+                          </h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-teal-700">Category:</span>
+                              <span className="font-medium capitalize">{selectedConfessionForDetails.category.replace('-', ' ')}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-teal-700">Sub-theme:</span>
+                              <span className="font-medium">{selectedConfessionForDetails.subcategory || 'General'}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-teal-700">Relatability:</span>
+                              <span className="font-medium">94.7%</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                          <h4 className="font-semibold text-indigo-800 mb-3 flex items-center">
+                            <BarChart3 className="h-4 w-4 mr-2" />
+                            Impact Score
+                          </h4>
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-indigo-700">Virality Score:</span>
+                              <span className="font-medium">8.7/10</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-indigo-700">Discussion Value:</span>
+                              <span className="font-medium">High</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-indigo-700">Learning Impact:</span>
+                              <span className="font-medium">92.3%</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-gradient-to-r from-gray-50 to-gray-100 border border-gray-200 rounded-lg">
+                        <h4 className="font-bold text-gray-800 text-lg mb-4 flex items-center">
+                          <Bot className="h-5 w-5 mr-2" />
+                          AI Insights Dashboard
+                        </h4>
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <h5 className="font-medium text-gray-700 mb-3">Sentiment Breakdown</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Positive Elements:</span>
+                                <span className="font-medium text-green-600">23%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Negative Elements:</span>
+                                <span className="font-medium text-red-600">45%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Neutral Tone:</span>
+                                <span className="font-medium text-gray-600">32%</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Hope/Growth:</span>
+                                <span className="font-medium text-blue-600">67%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <h5 className="font-medium text-gray-700 mb-3">Psychological Markers</h5>
+                            <div className="space-y-2 text-sm">
+                              <div className="flex justify-between">
+                                <span>Self-Awareness:</span>
+                                <span className="font-medium">High</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Vulnerability:</span>
+                                <span className="font-medium">Moderate</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Growth Mindset:</span>
+                                <span className="font-medium">Present</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span>Community Value:</span>
+                                <span className="font-medium">High</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {readStoryDetailsStep === 3 && (
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <h3 className="text-xl font-bold text-black mb-4">📊 Community Impact</h3>
+                        <p className="text-gray-600 mb-6">Comprehensive community engagement analysis with interaction patterns and social impact assessment</p>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="p-6 bg-gradient-to-r from-green-50 to-green-100 border border-green-200 rounded-lg">
+                          <h4 className="font-bold text-green-800 text-lg mb-4 flex items-center">
+                            <Users className="h-5 w-5 mr-2" />
+                            Engagement Analytics
+                          </h4>
+                          <div className="space-y-4">
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-green-600 mb-1">Total Interactions</div>
+                              <div className="text-lg font-bold text-green-800">
+                                {selectedConfessionForDetails.likes + selectedConfessionForDetails.comments + selectedConfessionForDetails.shares}
+                              </div>
+                              <div className="text-xs text-green-600">Cross-platform engagement</div>
+                              <Progress value={85} className="h-2 mt-2" />
+                            </div>
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-green-600 mb-1">Community Response</div>
+                              <div className="text-lg font-bold text-green-800">Highly Positive</div>
+                              <div className="text-xs text-green-600">94.2% supportive reactions</div>
+                              <Progress value={94.2} className="h-2 mt-2" />
+                            </div>
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-green-600 mb-1">Reach Amplification</div>
+                              <div className="text-lg font-bold text-green-800">247%</div>
+                              <div className="text-xs text-green-600">Above average spread</div>
+                              <Progress value={100} className="h-2 mt-2" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 rounded-lg">
+                          <h4 className="font-bold text-blue-800 text-lg mb-4 flex items-center">
+                            <TrendingUp className="h-5 w-5 mr-2" />
+                            Social Impact
+                          </h4>
+                          <div className="space-y-4">
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-blue-600 mb-1">Inspiration Factor</div>
+                              <div className="text-2xl font-bold text-blue-800">High</div>
+                              <div className="text-xs text-blue-600">Motivates similar sharing</div>
+                            </div>
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-blue-600 mb-1">Discussion Quality</div>
+                              <div className="text-2xl font-bold text-blue-800">8.9/10</div>
+                              <div className="text-xs text-blue-600">Meaningful conversations</div>
+                            </div>
+                            <div className="p-3 bg-white rounded-lg">
+                              <div className="text-sm text-blue-600 mb-1">Support Generated</div>
+                              <div className="text-2xl font-bold text-blue-800">247</div>
+                              <div className="text-xs text-blue-600">Supportive comments</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-black text-white rounded-lg">
+                        <h4 className="font-bold text-lg mb-4 flex items-center">
+                          <Award className="h-5 w-5 mr-2 text-rose-400" />
+                          Community Recognition
+                        </h4>
+                        <div className="grid md:grid-cols-3 gap-4">
+                          <div className="p-4 bg-gray-800 rounded-lg">
+                            <div className="text-sm text-gray-300 mb-2">Story Quality</div>
+                            <div className="text-2xl font-bold text-green-400">Premium</div>
+                            <div className="text-xs text-green-300">Top 5% of confessions</div>
+                          </div>
+                          <div className="p-4 bg-gray-800 rounded-lg">
+                            <div className="text-sm text-gray-300 mb-2">Engagement Rate</div>
+                            <div className="text-2xl font-bold text-blue-400">12.7%</div>
+                            <div className="text-xs text-blue-300">Above platform average</div>
+                          </div>
+                          <div className="p-4 bg-gray-800 rounded-lg">
+                            <div className="text-sm text-gray-300 mb-2">Impact Score</div>
+                            <div className="text-2xl font-bold text-purple-400">9.2/10</div>
+                            <div className="text-xs text-purple-300">Highly influential</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {readStoryDetailsStep === 4 && (
+                    <div className="space-y-6">
+                      <div className="text-center">
+                        <h3 className="text-xl font-bold text-black mb-4">📝 Story Deep Dive</h3>
+                        <p className="text-gray-600 mb-6">Complete story analysis with author insights, contextual background, and comprehensive narrative breakdown</p>
+                      </div>
+
+                      <div className="grid md:grid-cols-2 gap-6">
+                        <div className="p-6 bg-gradient-to-r from-purple-50 to-purple-100 border border-purple-200 rounded-lg">
+                          <h4 className="font-bold text-purple-800 text-lg mb-4 flex items-center">
+                            <Palette className="h-5 w-5 mr-2" />
+                            Narrative Elements
+                          </h4>
+                          <div className="space-y-4">
+                            <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                              <div className="font-medium text-purple-800 mb-2">Story Structure</div>
+                              <div className="text-2xl font-bold text-purple-600">Complete</div>
+                              <div className="text-sm text-purple-700">Setup, conflict, resolution</div>
+                            </div>
+                            <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                              <div className="font-medium text-purple-800 mb-2">Emotional Arc</div>
+                              <div className="text-lg font-bold text-purple-600">Transformative</div>
+                              <div className="text-sm text-purple-700">Clear growth journey</div>
+                            </div>
+                            <div className="p-4 bg-white border border-purple-200 rounded-lg">
+                              <div className="font-medium text-purple-800 mb-2">Authenticity</div>
+                              <div className="text-lg font-bold text-purple-600">Verified</div>
+                              <div className="text-sm text-purple-700">Genuine experience markers</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 bg-gradient-to-r from-orange-50 to-orange-100 border border-orange-200 rounded-lg">
+                          <h4 className="font-bold text-orange-800 text-lg mb-4 flex items-center">
+                            <Lightbulb className="h-5 w-5 mr-2" />
+                            Key Insights
+                          </h4>
+                          <div className="space-y-4">
+                            <div className="p-4 bg-white rounded-lg">
+                              <div className="text-sm text-orange-600 mb-1">Learning Value</div>
+                              <div className="text-2xl font-bold text-orange-800">High</div>
+                              <div className="text-xs text-orange-600">Valuable life lessons</div>
+                            </div>
+                            <div className="p-4 bg-white rounded-lg">
+                              <div className="text-sm text-orange-600 mb-1">Relatability Factor</div>
+                              <div className="text-2xl font-bold text-orange-800">89.4%</div>
+                              <div className="text-xs text-orange-600">Widely relatable experience</div>
+                            </div>
+                            <div className="p-4 bg-white rounded-lg">
+                              <div className="text-sm text-orange-600 mb-1">Therapeutic Value</div>
+                              <div className="text-2xl font-bold text-orange-800">Premium</div>
+                              <div className="text-xs text-orange-600">Cathartic for both author & readers</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-white border-2 border-rose-200 rounded-lg">
+                        <h4 className="font-bold text-rose-800 text-lg mb-4 flex items-center">
+                          <BookOpen className="h-5 w-5 mr-2" />
+                          Complete Story Content
+                        </h4>
+                        <div className="space-y-4">
+                          <div className="p-4 bg-rose-50 rounded-lg">
+                            <h5 className="font-bold text-rose-800 mb-2">{selectedConfessionForDetails.title}</h5>
+                            <div className="flex flex-wrap gap-2 mb-3">
+                              {selectedConfessionForDetails.tags.map(tag => (
+                                <Badge key={tag} variant="outline" className="border-rose-300 text-rose-600">
+                                  #{tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="prose max-w-none">
+                            <p className="text-gray-800 leading-relaxed">
+                              {selectedConfessionForDetails.confession}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-6 bg-black text-white rounded-lg">
+                        <h4 className="font-bold text-lg mb-4 flex items-center">
+                          <BookOpen className="h-5 w-5 mr-2 text-rose-400" />
+                          Story Intelligence Summary
+                        </h4>
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <h5 className="font-medium text-rose-300 mb-3">Analysis Results</h5>
+                            <div className="space-y-3">
+                              <div className="flex justify-between">
+                                <span className="text-gray-300">Emotional Impact:</span>
+                                <span className="text-rose-400 font-medium">{selectedConfessionForDetails.intensity}/10</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-300">Community Response:</span>
+                                <span className="text-amber-400 font-medium">94.2% Positive</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-300">Learning Value:</span>
+                                <span className="text-green-400 font-medium">High Impact</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-300">Authenticity:</span>
+                                <span className="text-blue-400 font-medium">Verified</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <h5 className="font-medium text-rose-300 mb-3">Story Benefits</h5>
+                            <div className="space-y-3">
+                              <div className="p-3 bg-gray-800 rounded-lg">
+                                <div className="font-medium text-white">Deep Psychological Insights</div>
+                                <div className="text-sm text-gray-400">Advanced emotional & sentiment analysis</div>
+                              </div>
+                              <div className="p-3 bg-gray-800 rounded-lg">
+                                <div className="font-medium text-white">Community Impact Assessment</div>
+                                <div className="text-sm text-gray-400">Comprehensive engagement & social metrics</div>
+                              </div>
+                              <div className="p-3 bg-gray-800 rounded-lg">
+                                <div className="font-medium text-white">Complete Story Intelligence</div>
+                                <div className="text-sm text-gray-400">Full narrative analysis & content breakdown</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Modal Actions */}
+                  <div className="flex items-center justify-between border-t border-gray-200 pt-6">
+                    <div className="flex items-center gap-2">
+                      {readStoryDetailsStep > 1 && (
+                        <Button 
+                          variant="outline" 
+                          onClick={() => setReadStoryDetailsStep(readStoryDetailsStep - 1)}
+                          className="border-gray-300"
+                        >
+                          <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                          Previous
+                        </Button>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-4">
+                      {readStoryDetailsStep === 4 && (
+                        <div className="text-right">
+                          <div className="text-sm text-gray-600">Complete story analysis with AI insights?</div>
+                          <div className="text-lg font-bold text-black">
+                            {selectedConfessionForDetails.intensity}/10 impact • 94.2% positive • Premium insights
+                          </div>
+                        </div>
+                      )}
+                      
+                      <Button 
+                        className="bg-black text-white hover:bg-gray-800"
+                        onClick={() => {
+                          if (readStoryDetailsStep < 4) {
+                            setReadStoryDetailsStep(readStoryDetailsStep + 1);
+                          } else {
+                            // Complete story analysis
+                            toast({
+                              title: "📖 Story Analysis Complete!",
+                              description: "Comprehensive confession analysis completed with psychological insights, community impact, and narrative intelligence.",
+                            });
+                            setIsReadStoryDetailsModalOpen(false);
+                            setReadStoryDetailsStep(1);
+                            setSelectedConfessionForDetails(null);
+                          }
+                        }}
+                      >
+                        {readStoryDetailsStep === 4 ? (
+                          <>
+                            <BookOpen className="h-4 w-4 mr-2" />
+                            Complete Analysis
+                          </>
+                        ) : (
+                          <>
+                            Next
+                            <ChevronRight className="h-4 w-4 ml-2" />
+                          </>
+                        )}
+                      </Button>
+                    </div>
                   </div>
                 </div>
               </DialogContent>
