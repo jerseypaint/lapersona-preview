@@ -55,6 +55,7 @@ export default function MyCreatorProfile() {
   const [showScheduleStreamDialog, setShowScheduleStreamDialog] = useState(false);
   const [showUploadPhotoDialog, setShowUploadPhotoDialog] = useState(false);
   const [showUploadVideoDialog, setShowUploadVideoDialog] = useState(false);
+  const [showCreateReelDialog, setShowCreateReelDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -509,7 +510,7 @@ export default function MyCreatorProfile() {
                     <Video className="h-4 w-4 mr-2" />
                     Upload Video
                   </Button>
-                  <Button onClick={handleContentStudio} className="bg-pink-600 text-white hover:bg-pink-700">
+                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-pink-600 text-white hover:bg-pink-700">
                     <Play className="h-4 w-4 mr-2" />
                     Create Reel
                   </Button>
@@ -2931,6 +2932,317 @@ export default function MyCreatorProfile() {
             >
               <Video className="h-4 w-4 mr-2" />
               Upload Video
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Reel Dialog */}
+      <Dialog open={showCreateReelDialog} onOpenChange={setShowCreateReelDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Play className="h-5 w-5 text-pink-500" />
+              Create Reel Content
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Reel Upload or Record Area */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Upload Existing Video</Label>
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mt-2 hover:border-pink-500 transition-colors">
+                  <Upload className="h-10 w-10 mx-auto mb-3 text-gray-400" />
+                  <p className="text-lg font-medium mb-2">Drop your video here</p>
+                  <p className="text-sm text-gray-600 mb-3">MP4, MOV up to 100MB • 15-90 seconds</p>
+                  <Button variant="outline" className="border-2 border-black">
+                    <Upload className="h-4 w-4 mr-2" />
+                    Choose Video
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Record New Reel</Label>
+                <div className="border-2 border-dashed border-pink-300 rounded-lg p-6 text-center mt-2 hover:border-pink-500 transition-colors">
+                  <Video className="h-10 w-10 mx-auto mb-3 text-pink-400" />
+                  <p className="text-lg font-medium mb-2">Record with camera</p>
+                  <p className="text-sm text-gray-600 mb-3">Use your device camera</p>
+                  <Button className="bg-pink-600 hover:bg-pink-700 text-white">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Start Recording
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Reel Preview & Editing */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-1">
+                <Label className="font-medium">Reel Preview</Label>
+                <div className="aspect-[9/16] bg-gray-100 rounded-lg border-2 border-gray-300 mt-2 flex items-center justify-center max-w-xs mx-auto">
+                  <div className="text-center text-gray-500">
+                    <Play className="h-16 w-16 mx-auto mb-4" />
+                    <p className="text-sm">Reel preview</p>
+                    <p className="text-xs text-gray-400 mt-1">0:00 / 0:15</p>
+                  </div>
+                </div>
+                
+                {/* Reel Controls */}
+                <div className="mt-4 space-y-2">
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="border border-gray-300 flex-1">
+                      <Play className="h-3 w-3 mr-1" />
+                      Play
+                    </Button>
+                    <Button variant="outline" size="sm" className="border border-gray-300 flex-1">
+                      <Scissors className="h-3 w-3 mr-1" />
+                      Trim
+                    </Button>
+                  </div>
+                  <Button variant="outline" size="sm" className="border border-gray-300 w-full">
+                    <Wand2 className="h-3 w-3 mr-1" />
+                    Effects
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-2 space-y-6">
+                {/* Reel Details */}
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Reel Caption</Label>
+                    <textarea
+                      placeholder="Write a catchy caption for your reel..."
+                      className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-pink-600 resize-none"
+                    />
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Hashtags & Music</Label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <Input
+                        placeholder="#reels #fashion #ootd #trending"
+                        className="border-2 border-black focus:border-pink-600"
+                      />
+                      <Button variant="outline" className="border-2 border-black hover:bg-pink-50">
+                        <Music className="h-4 w-4 mr-2" />
+                        Add Music
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Reel Style & Effects */}
+                <div className="bg-pink-50 p-4 rounded-lg border-2 border-pink-200">
+                  <h4 className="font-semibold mb-3 flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-pink-500" />
+                    Reel Style & Effects
+                  </h4>
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-sm font-medium">Transition Effects</Label>
+                      <div className="grid grid-cols-3 gap-2 mt-2">
+                        <Button variant="outline" size="sm" className="border border-gray-300">Fade</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Slide</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Zoom</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Spin</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Flash</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Custom</Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-sm font-medium">Video Filters</Label>
+                      <div className="grid grid-cols-4 gap-2 mt-2">
+                        <Button variant="outline" size="sm" className="border border-gray-300">Original</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Vintage</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Warm</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Cool</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Bright</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Dramatic</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">B&W</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">Neon</Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-sm font-medium">Speed Controls</Label>
+                      <div className="grid grid-cols-5 gap-2 mt-2">
+                        <Button variant="outline" size="sm" className="border border-gray-300">0.5x</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">0.7x</Button>
+                        <Button variant="outline" size="sm" className="border-2 border-black">1.0x</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">1.5x</Button>
+                        <Button variant="outline" size="sm" className="border border-gray-300">2.0x</Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Content Type & Category */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="font-medium">Reel Category</Label>
+                    <div className="grid grid-cols-2 gap-2 mt-2">
+                      <Button variant="outline" className="border-2 border-black hover:bg-pink-50">
+                        <Shirt className="h-4 w-4 mr-1" />
+                        Fashion
+                      </Button>
+                      <Button variant="outline" className="border border-gray-300">
+                        <Star className="h-4 w-4 mr-1" />
+                        OOTD
+                      </Button>
+                      <Button variant="outline" className="border border-gray-300">
+                        <BookOpen className="h-4 w-4 mr-1" />
+                        Tutorial
+                      </Button>
+                      <Button variant="outline" className="border border-gray-300">
+                        <Camera className="h-4 w-4 mr-1" />
+                        Transition
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Duration</Label>
+                    <div className="grid grid-cols-3 gap-2 mt-2">
+                      <Button variant="outline" className="border-2 border-black hover:bg-pink-50">15s</Button>
+                      <Button variant="outline" className="border border-gray-300">30s</Button>
+                      <Button variant="outline" className="border border-gray-300">60s</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Reel Settings */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <Label className="font-medium">Privacy & Audience</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-pink-50 justify-start">
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public - Everyone can watch
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Users className="h-4 w-4 mr-2" />
+                    Followers Only
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Lock className="h-4 w-4 mr-2" />
+                    Private - Subscribers Only
+                  </Button>
+                </div>
+              </div>
+
+              <div>
+                <Label className="font-medium">Publishing Options</Label>
+                <div className="grid grid-cols-1 gap-2 mt-2">
+                  <Button variant="outline" className="border-2 border-black hover:bg-pink-50 justify-start">
+                    <Clock className="h-4 w-4 mr-2" />
+                    Share Now
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Schedule Later
+                  </Button>
+                  <Button variant="outline" className="border border-gray-300 justify-start">
+                    <FileText className="h-4 w-4 mr-2" />
+                    Save as Draft
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Reel Engagement Settings */}
+            <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+              <h4 className="font-semibold mb-3">Reel Engagement Settings</h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow comments</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">On</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow likes</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">On</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Allow shares</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">On</Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm">Remix enabled</span>
+                  <Button variant="outline" size="sm" className="border border-gray-300">On</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Music & Sound Selection */}
+            <div className="bg-blue-50 p-4 rounded-lg border-2 border-blue-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Music className="h-4 w-4 text-blue-500" />
+                Music & Sound
+              </h4>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-3 bg-white rounded border border-gray-200">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded"></div>
+                    <div>
+                      <p className="font-medium text-sm">Trending Fashion Beat</p>
+                      <p className="text-xs text-gray-600">Popular in Fashion • 2.3M uses</p>
+                    </div>
+                  </div>
+                  <Button size="sm" className="bg-pink-600 hover:bg-pink-700 text-white">Use</Button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                  <Button variant="outline" size="sm" className="border border-gray-300">Trending</Button>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Fashion</Button>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Upbeat</Button>
+                  <Button variant="outline" size="sm" className="border border-gray-300">Upload Audio</Button>
+                </div>
+              </div>
+            </div>
+
+            {/* AI Content Optimization for Reels */}
+            <div className="bg-purple-50 p-4 rounded-lg border-2 border-purple-200">
+              <h4 className="font-semibold mb-3 flex items-center gap-2">
+                <Sparkles className="h-4 w-4 text-purple-500" />
+                AI Reel Optimization
+              </h4>
+              <div className="space-y-2 text-sm">
+                <p className="text-gray-700">• Peak engagement time: 6-9 PM for fashion reels</p>
+                <p className="text-gray-700">• Use trending audio for 5x more discovery</p>
+                <p className="text-gray-700">• OOTD transitions get 12x more engagement</p>
+                <p className="text-gray-700">• Add captions for 40% better accessibility</p>
+                <p className="text-gray-700">• 15-30 second reels perform best</p>
+                <p className="text-gray-700">• Hook viewers in first 3 seconds</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateReelDialog(false)} 
+              className="border-2 border-black"
+            >
+              <X className="h-4 w-4 mr-2" />
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Reel Created Successfully",
+                  description: "Your reel is processing and will be live soon!",
+                  duration: 3000,
+                });
+                setShowCreateReelDialog(false);
+              }}
+              className="bg-pink-600 hover:bg-pink-700 text-white"
+            >
+              <Play className="h-4 w-4 mr-2" />
+              Create Reel
             </Button>
           </div>
         </DialogContent>
