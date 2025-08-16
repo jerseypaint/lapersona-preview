@@ -131,9 +131,11 @@ export default function CelebrityRafflesEnhanced() {
   const [showClaimDetails, setShowClaimDetails] = useState(false);
   const [showShareDetails, setShowShareDetails] = useState(false);
   const [showFollowDetails, setShowFollowDetails] = useState(false);
+  const [showCommentDetails, setShowCommentDetails] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [shareCurrentStep, setShareCurrentStep] = useState(1);
   const [followCurrentStep, setFollowCurrentStep] = useState(1);
+  const [commentCurrentStep, setCommentCurrentStep] = useState(1);
   const [selectedPlatformForFollow, setSelectedPlatformForFollow] = useState("");
   const { toast } = useToast();
 
@@ -1956,8 +1958,13 @@ export default function CelebrityRafflesEnhanced() {
                       </div>
                       <div className="text-right">
                         <Badge className="bg-purple-100 text-purple-700">+25 entries</Badge>
-                        <Button size="sm" variant="outline" className="ml-2 border-black text-black">
-                          Start
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          className="ml-2 border-black text-black"
+                          onClick={() => setShowCommentDetails(true)}
+                        >
+                          Details
                         </Button>
                       </div>
                     </div>
@@ -3238,6 +3245,372 @@ export default function CelebrityRafflesEnhanced() {
                         <BarChart3 className="h-4 w-4 mr-2" />
                         View Full Analytics
                       </Button>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Comment Details Modal */}
+      {showCommentDetails && (
+        <Dialog open={showCommentDetails} onOpenChange={setShowCommentDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <MessageCircle className="h-6 w-6 text-orange-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Comment Engagement Intelligence Hub</span>
+                <Badge className="bg-orange-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  ACTIVE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                💬 Advanced commenting system with AI-powered content optimization and community engagement analytics
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg p-6 border border-orange-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-orange-800">🎯 Comment Process: Step {commentCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "🚀 Comment Process Initiated",
+                        description: "Intelligent commenting sequence activated with engagement optimization",
+                        className: "bg-orange-50 border-orange-200"
+                      });
+                      setCommentCurrentStep(commentCurrentStep === 4 ? 1 : commentCurrentStep + 1);
+                    }}
+                    className="bg-orange-600 text-white hover:bg-orange-700"
+                  >
+                    {commentCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "🎯 Content Analysis", desc: "AI analyzes raffle posts", color: commentCurrentStep >= 1 ? "text-orange-700 bg-orange-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "✍️ Comment Generation", desc: "Smart response creation", color: commentCurrentStep >= 2 ? "text-orange-700 bg-orange-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🎪 Engagement Optimization", desc: "Community interaction boost", color: commentCurrentStep >= 3 ? "text-orange-700 bg-orange-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "🏆 Reward Processing", desc: "Entry allocation & tracking", color: commentCurrentStep >= 4 ? "text-orange-700 bg-orange-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-orange-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Comment Strategy & Analytics */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Comment Strategy Card */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Brain className="h-5 w-5 text-orange-600" />
+                        AI Comment Strategy Analysis
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🤖 Intelligent comment optimization with engagement prediction and community insight analysis
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                          <div>
+                            <div className="text-3xl font-bold text-orange-600">+25</div>
+                            <div className="text-xs text-gray-600">Reward Entries</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-green-600">87%</div>
+                            <div className="text-xs text-gray-600">Engagement Rate</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-purple-600">94</div>
+                            <div className="text-xs text-gray-600">Quality Score</div>
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600">156</div>
+                            <div className="text-xs text-gray-600">Total Comments</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">💡 AI-Generated Comment Suggestions</h4>
+                          
+                          <div className="space-y-2">
+                            <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Sparkles className="h-4 w-4 text-purple-600" />
+                                <span className="text-purple-800 font-medium">High-Engagement Option</span>
+                                <Badge className="bg-purple-100 text-purple-700 ml-auto">94% predicted engagement</Badge>
+                              </div>
+                              <p className="text-sm text-gray-700 italic">
+                                "This Bella Hadid Met Gala piece is absolutely stunning! 😍 The way Versace crafted those gold details is pure artistry. Would love to see more archive pieces like this in future raffles! 🔥✨"
+                              </p>
+                            </div>
+                            
+                            <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Heart className="h-4 w-4 text-blue-600" />
+                                <span className="text-blue-800 font-medium">Community-Focused Option</span>
+                                <Badge className="bg-blue-100 text-blue-700 ml-auto">89% predicted engagement</Badge>
+                              </div>
+                              <p className="text-sm text-gray-700 italic">
+                                "Love how PERSONA always finds the most iconic pieces! 💫 This raffle community has the best taste in fashion. Good luck everyone! 🍀👗"
+                              </p>
+                            </div>
+                            
+                            <div className="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-2 mb-2">
+                                <Trophy className="h-4 w-4 text-green-600" />
+                                <span className="text-green-800 font-medium">Expert Insight Option</span>
+                                <Badge className="bg-green-100 text-green-700 ml-auto">82% predicted engagement</Badge>
+                              </div>
+                              <p className="text-sm text-gray-700 italic">
+                                "The craftsmanship on this Versace piece is incredible - notice how the beadwork follows the natural draping lines? This is why Met Gala pieces are so special. Amazing find! 👑"
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-4 rounded-lg border border-yellow-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Target className="h-4 w-4 text-yellow-600" />
+                            <span className="text-yellow-800 font-medium">Engagement Optimization Tips</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Comments with emojis get 34% more replies</div>
+                            <div>• Questions increase community interaction by 67%</div>
+                            <div>• Fashion expertise comments receive 2.1x more likes</div>
+                            <div>• Optimal comment length: 15-30 words for maximum engagement</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Comment Performance Analytics */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <BarChart3 className="h-5 w-5 text-green-600" />
+                        Comment Performance Analytics
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📊 Comprehensive analytics of your commenting history and community engagement patterns
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📈 Comment Statistics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Total Comments Posted</span>
+                                <span className="font-bold text-orange-600">156 comments</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Entries Earned</span>
+                                <span className="font-bold text-green-600">3,900 entries</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Average Likes per Comment</span>
+                                <span className="font-bold text-purple-600">12.7 likes</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-gray-600">Reply Rate</span>
+                                <span className="font-bold text-blue-600">67%</span>
+                              </div>
+                              <Progress value={78} className="h-2" />
+                              <div className="text-xs text-gray-500">Monthly goal progress: 156/200 comments</div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🏆 Top Performing Comments</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-gold-50 rounded">
+                                <span className="text-sm text-gray-800">Zendaya Archive Outfit</span>
+                                <span className="font-bold text-yellow-600">47 likes</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-pink-50 rounded">
+                                <span className="text-sm text-gray-800">Rihanna Designer Bag</span>
+                                <span className="font-bold text-pink-600">34 likes</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-gray-800">Travis Scott Sneakers</span>
+                                <span className="font-bold text-blue-600">29 likes</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-green-50 to-teal-50 p-4 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <TrendingUp className="h-4 w-4 text-green-600" />
+                            <span className="text-green-800 font-medium">Community Insights</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Your comments generate 43% more engagement than average</div>
+                            <div>• Fashion expertise comments perform 2.8x better than casual ones</div>
+                            <div>• Peak commenting time: 6-8 PM EST for maximum visibility</div>
+                            <div>• You're ranked in top 12% of community commenters</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Quick Actions & Tools */}
+                <div className="space-y-6">
+                  {/* Comment Actions */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Zap className="h-5 w-5 text-orange-600" />
+                        Smart Comment Tools
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <Button 
+                        className="w-full bg-orange-600 text-white hover:bg-orange-700"
+                        onClick={() => {
+                          toast({
+                            title: "✍️ AI Comment Generated",
+                            description: "Optimized comment created and posted successfully",
+                            className: "bg-orange-50 border-orange-200"
+                          });
+                        }}
+                      >
+                        <Sparkles className="h-4 w-4 mr-2" />
+                        Generate AI Comment
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Edit className="h-4 w-4 mr-2" />
+                        Custom Comment
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <MessageSquare className="h-4 w-4 mr-2" />
+                        Reply to Comments
+                      </Button>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Copy className="h-4 w-4 mr-2" />
+                        Copy Template
+                      </Button>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚙️ Comment Settings</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">AI optimization</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Auto-emojis</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Engagement tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Comment Templates */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <FileText className="h-5 w-5 text-purple-600" />
+                        Comment Templates
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">12</div>
+                          <div className="text-xs text-gray-600">Templates Available</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">94%</div>
+                          <div className="text-xs text-gray-600">Success Rate</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">💬 Popular Templates</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Fashion expertise comments</div>
+                          <div>• Supportive community messages</div>
+                          <div>• Technical analysis comments</div>
+                          <div>• Encouraging good luck wishes</div>
+                          <div>• Celebrity appreciation posts</div>
+                        </div>
+                      </div>
+                      
+                      <Button variant="outline" className="w-full border-black text-black">
+                        <Library className="h-4 w-4 mr-2" />
+                        Browse All Templates
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Community Engagement */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Users className="h-5 w-5 text-blue-600" />
+                        Community Stats
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">156</div>
+                          <div className="text-xs text-gray-600">Comments Posted</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-green-600">3,900</div>
+                          <div className="text-xs text-gray-600">Entries Earned</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">67%</div>
+                          <div className="text-xs text-gray-600">Reply Rate</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">12</div>
+                          <div className="text-xs text-gray-600">Community Rank</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎯 This Month</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• 47 comments posted</div>
+                          <div>• 1,175 entries earned</div>
+                          <div>• 73% engagement rate</div>
+                          <div>• Top 8% contributor</div>
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
                 </div>
