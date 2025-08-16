@@ -106,10 +106,13 @@ export default function RevenueOptimization() {
   const [showOptimizeDetails, setShowOptimizeDetails] = useState(false);
   const [showStreamDetails, setShowStreamDetails] = useState(false);
   const [showAIOptimizationDetails, setShowAIOptimizationDetails] = useState(false);
+  const [showTakeActionDetails, setShowTakeActionDetails] = useState(false);
   const [selectedStream, setSelectedStream] = useState<RevenueStream | null>(null);
+  const [selectedInsightAction, setSelectedInsightAction] = useState<AIInsight | null>(null);
   const [optimizeCurrentStep, setOptimizeCurrentStep] = useState(1);
   const [streamCurrentStep, setStreamCurrentStep] = useState(1);
   const [aiCurrentStep, setAiCurrentStep] = useState(1);
+  const [actionCurrentStep, setActionCurrentStep] = useState(1);
   const { toast } = useToast();
 
   // Mock revenue streams data
@@ -430,6 +433,12 @@ export default function RevenueOptimization() {
       setShowAIOptimizationDetails(true);
       setAiCurrentStep(1);
     }
+  };
+
+  const handleTakeAction = (insight: AIInsight) => {
+    setSelectedInsightAction(insight);
+    setShowTakeActionDetails(true);
+    setActionCurrentStep(1);
   };
 
   const handleApplyStrategy = (strategyId: string) => {
@@ -851,7 +860,11 @@ export default function RevenueOptimization() {
                         </div>
 
                         {insight.actionable && (
-                          <Button size="sm" className="w-full mt-4 bg-black hover:bg-gray-800 text-white">
+                          <Button 
+                            size="sm" 
+                            className="w-full mt-4 bg-black hover:bg-gray-800 text-white"
+                            onClick={() => handleTakeAction(insight)}
+                          >
                             <CheckCircle className="h-4 w-4 mr-2" />
                             Take Action
                           </Button>
@@ -4039,6 +4052,514 @@ export default function RevenueOptimization() {
                         </div>
                         <div className="text-xs text-gray-700">
                           Advanced machine learning optimization is actively improving your {selectedStream.name} performance!
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
+      )}
+
+      {/* Enhanced Take Action Details Modal */}
+      {showTakeActionDetails && selectedInsightAction && (
+        <Dialog open={showTakeActionDetails} onOpenChange={setShowTakeActionDetails}>
+          <DialogContent className="max-w-6xl max-h-[95vh] overflow-y-auto bg-white border-black">
+            <DialogHeader className="border-b border-black pb-4">
+              <DialogTitle className="flex items-center gap-3 text-black">
+                <div className="relative">
+                  <CheckCircle className="h-6 w-6 text-green-500" />
+                  <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                </div>
+                <span className="text-2xl font-bold">Action Implementation Center</span>
+                <Badge className="bg-green-600 text-white animate-pulse border-0">
+                  <div className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></div>
+                  READY TO EXECUTE
+                </Badge>
+              </DialogTitle>
+              <DialogDescription className="text-gray-600">
+                ✅ Comprehensive action implementation with strategic planning and automated execution workflows
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6 mt-6">
+              {/* 4-Step Process Navigation */}
+              <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-6 border border-green-200">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xl font-bold text-green-800">✅ Implementation Process: Step {actionCurrentStep} of 4</h3>
+                  <Button
+                    onClick={() => {
+                      toast({
+                        title: "✅ Action Implementation",
+                        description: "Comprehensive action implementation with strategic planning and automated execution activated",
+                        className: "bg-green-50 border-green-200"
+                      });
+                      setActionCurrentStep(actionCurrentStep === 4 ? 1 : actionCurrentStep + 1);
+                    }}
+                    className="bg-green-600 text-white hover:bg-green-700"
+                  >
+                    {actionCurrentStep === 4 ? "🔄 Restart Process" : "⏭️ Next Step"}
+                  </Button>
+                </div>
+                
+                <div className="grid grid-cols-4 gap-4">
+                  {[
+                    { step: 1, title: "📋 Action Planning", desc: "Strategic implementation roadmap", color: actionCurrentStep >= 1 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 2, title: "⚙️ Resource Allocation", desc: "Team and budget assignment", color: actionCurrentStep >= 2 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 3, title: "🚀 Execution Launch", desc: "Automated implementation start", color: actionCurrentStep >= 3 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" },
+                    { step: 4, title: "📊 Progress Monitoring", desc: "Real-time success tracking", color: actionCurrentStep >= 4 ? "text-green-700 bg-green-100" : "text-gray-500 bg-gray-100" }
+                  ].map((phase) => (
+                    <div key={phase.step} className={`p-3 rounded-lg border text-center ${phase.color} border-green-200`}>
+                      <div className="font-semibold text-sm">{phase.title}</div>
+                      <div className="text-xs mt-1">{phase.desc}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Action Details & Implementation */}
+                <div className="lg:col-span-2 space-y-6">
+                  {/* Action Overview */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Target className="h-5 w-5 text-green-600" />
+                        Action: {selectedInsightAction.title}
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        🎯 Comprehensive implementation plan with strategic execution and performance tracking
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-lg border border-green-200">
+                          <div className="text-center">
+                            <div className="text-sm font-bold text-green-600 mb-2">Action Implementation Overview</div>
+                            <div className="text-2xl font-bold text-black mb-3 p-3 bg-white rounded border border-green-300">
+                              {selectedInsightAction.title.toUpperCase()}
+                            </div>
+                            <div className="grid grid-cols-4 gap-4 text-center">
+                              <div>
+                                <div className="text-lg font-bold text-green-600">
+                                  {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()}
+                                </div>
+                                <div className="text-xs text-gray-600">Revenue Impact</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-blue-600">{selectedInsightAction.confidence}%</div>
+                                <div className="text-xs text-gray-600">Success Probability</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-purple-600">{selectedInsightAction.impact.toUpperCase()}</div>
+                                <div className="text-xs text-gray-600">Impact Level</div>
+                              </div>
+                              <div>
+                                <div className="text-lg font-bold text-orange-600">{selectedInsightAction.timeframe}</div>
+                                <div className="text-xs text-gray-600">Timeline</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                          <div>
+                            <div className="text-2xl font-bold text-green-600">{selectedInsightAction.category}</div>
+                            <div className="text-xs text-gray-600">Action Category</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-blue-600">{selectedInsightAction.type.toUpperCase()}</div>
+                            <div className="text-xs text-gray-600">Action Type</div>
+                          </div>
+                          <div>
+                            <div className="text-2xl font-bold text-purple-600">Ready</div>
+                            <div className="text-xs text-gray-600">Status</div>
+                          </div>
+                        </div>
+
+                        <Separator className="bg-black" />
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🎯 Implementation Strategy</h4>
+                          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p className="text-black text-sm leading-relaxed">{selectedInsightAction.description}</p>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <Target className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Strategic Planning</span>
+                                  <div className="text-xs text-gray-600">Detailed implementation roadmap creation</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-blue-100 text-blue-700 font-bold">2-3 hours</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <Settings className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Resource Preparation</span>
+                                  <div className="text-xs text-gray-600">Team allocation and budget approval</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-purple-100 text-purple-700 font-bold">1-2 days</Badge>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <Zap className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Execution Launch</span>
+                                  <div className="text-xs text-gray-600">Automated implementation deployment</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-green-100 text-green-700 font-bold">Immediate</Badge>
+                            </div>
+
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-orange-600 rounded-full flex items-center justify-center">
+                                  <Activity className="h-4 w-4 text-white" />
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Performance Monitoring</span>
+                                  <div className="text-xs text-gray-600">Real-time tracking and optimization</div>
+                                </div>
+                              </div>
+                              <Badge className="bg-orange-100 text-orange-700 font-bold">Ongoing</Badge>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-lg border border-cyan-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Lightbulb className="h-4 w-4 text-cyan-600" />
+                            <span className="text-cyan-800 font-medium">Implementation Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Automated workflow management ensures seamless execution across all implementation phases</div>
+                            <div>• Real-time performance tracking provides immediate feedback and optimization opportunities</div>
+                            <div>• Resource allocation algorithms optimize team efficiency and budget utilization</div>
+                            <div>• Success probability models predict outcome accuracy with {selectedInsightAction.confidence}% confidence</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Implementation Timeline & Milestones */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Calendar className="h-5 w-5 text-blue-600" />
+                        Implementation Timeline & Milestones
+                      </CardTitle>
+                      <CardDescription className="text-gray-600">
+                        📅 Detailed execution schedule with key milestones and deliverable tracking
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">🗓️ Key Milestones</h4>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between p-2 bg-green-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <CheckCircle className="h-4 w-4 text-green-600" />
+                                  <span className="text-sm text-black">Planning Complete</span>
+                                </div>
+                                <span className="font-bold text-green-600 text-xs">Day 1</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-blue-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Clock className="h-4 w-4 text-blue-600" />
+                                  <span className="text-sm text-black">Resource Allocation</span>
+                                </div>
+                                <span className="font-bold text-blue-600 text-xs">Day 2-3</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-purple-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <Zap className="h-4 w-4 text-purple-600" />
+                                  <span className="text-sm text-black">Implementation Start</span>
+                                </div>
+                                <span className="font-bold text-purple-600 text-xs">Day 4</span>
+                              </div>
+                              <div className="flex items-center justify-between p-2 bg-orange-50 rounded">
+                                <div className="flex items-center gap-2">
+                                  <TrendingUp className="h-4 w-4 text-orange-600" />
+                                  <span className="text-sm text-black">Results Tracking</span>
+                                </div>
+                                <span className="font-bold text-orange-600 text-xs">Ongoing</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <h4 className="font-semibold text-black">📊 Success Metrics</h4>
+                            <div className="space-y-2">
+                              <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                                <span className="text-sm text-green-800">Revenue Target</span>
+                                <span className="font-bold text-green-600">
+                                  {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()}
+                                </span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                                <span className="text-sm text-blue-800">Success Probability</span>
+                                <span className="font-bold text-blue-600">{selectedInsightAction.confidence}%</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                                <span className="text-sm text-purple-800">Implementation Time</span>
+                                <span className="font-bold text-purple-600">{selectedInsightAction.timeframe}</span>
+                              </div>
+                              <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                                <span className="text-sm text-orange-800">Impact Level</span>
+                                <span className="font-bold text-orange-600">{selectedInsightAction.impact.toUpperCase()}</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h4 className="font-semibold text-black">🚀 Execution Phases</h4>
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">1</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Preparation Phase</span>
+                                  <div className="text-xs text-gray-600">Strategic planning and resource preparation</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-green-600">2-3 days</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">2</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Launch Phase</span>
+                                  <div className="text-xs text-gray-600">Implementation deployment and initial monitoring</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-blue-600">1 week</div>
+                            </div>
+                            
+                            <div className="flex items-center justify-between p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                              <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                                  <span className="text-white font-bold text-xs">3</span>
+                                </div>
+                                <div>
+                                  <span className="text-black font-bold">Optimization Phase</span>
+                                  <div className="text-xs text-gray-600">Performance tuning and continuous improvement</div>
+                                </div>
+                              </div>
+                              <div className="text-xs text-purple-600">2-4 weeks</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-4 rounded-lg border border-indigo-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Calendar className="h-4 w-4 text-indigo-600" />
+                            <span className="text-indigo-800 font-medium">Timeline Intelligence</span>
+                          </div>
+                          <div className="text-xs text-gray-700 space-y-1">
+                            <div>• Automated milestone tracking ensures on-schedule delivery with real-time progress updates</div>
+                            <div>• Resource optimization algorithms adapt team allocation based on actual progress metrics</div>
+                            <div>• Predictive analytics forecast completion dates with 95% accuracy confidence intervals</div>
+                            <div>• Risk assessment models identify potential delays and suggest mitigation strategies</div>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                {/* Right Column - Action Controls & Status */}
+                <div className="space-y-6">
+                  {/* Action Launch Controls */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        Launch Controls
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                        <div className="text-sm font-bold text-green-600 mb-2">✅ Action Implementation Ready</div>
+                        <div className="text-xs text-black mb-3 p-2 bg-white rounded border">
+                          Strategic implementation system ready to execute {selectedInsightAction.title} with automated workflows
+                        </div>
+                        <Button 
+                          className="w-full bg-green-600 hover:bg-green-700 text-white font-bold mb-2"
+                          onClick={() => {
+                            toast({
+                              title: "✅ Action Launched",
+                              description: `Implementation started for ${selectedInsightAction.title}`,
+                              className: "bg-green-50 border-green-200"
+                            });
+                          }}
+                        >
+                          <CheckCircle className="h-4 w-4 mr-2" />
+                          Launch Implementation
+                        </Button>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50">
+                          <Settings className="h-4 w-4 mr-2" />
+                          Configure Parameters
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                          <Calendar className="h-4 w-4 mr-2" />
+                          Schedule Implementation
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                          <Users className="h-4 w-4 mr-2" />
+                          Assign Team Members
+                        </Button>
+                        
+                        <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                          <BarChart3 className="h-4 w-4 mr-2" />
+                          View Success Metrics
+                        </Button>
+                      </div>
+                      
+                      <div className="pt-2 border-t border-gray-300">
+                        <h4 className="text-sm font-semibold text-black mb-2">⚡ Implementation Features</h4>
+                        <div className="space-y-2 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Automated workflows</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Real-time monitoring</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-gray-600">Success tracking</span>
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+
+                  {/* Expected Results */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <TrendingUp className="h-5 w-5 text-blue-600" />
+                        Expected Results
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-1 gap-4 text-center">
+                        <div>
+                          <div className="text-2xl font-bold text-green-600">
+                            {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()}
+                          </div>
+                          <div className="text-xs text-gray-600">Revenue Impact</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">{selectedInsightAction.confidence}%</div>
+                          <div className="text-xs text-gray-600">Success Probability</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">{selectedInsightAction.timeframe}</div>
+                          <div className="text-xs text-gray-600">Implementation Time</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">{selectedInsightAction.impact.toUpperCase()}</div>
+                          <div className="text-xs text-gray-600">Impact Level</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">🎯 Success Indicators</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Revenue increase: {selectedInsightAction.estimatedRevenue >= 0 ? '+' : ''}${selectedInsightAction.estimatedRevenue.toLocaleString()} within {selectedInsightAction.timeframe}</div>
+                          <div>• Implementation success: {selectedInsightAction.confidence}% probability</div>
+                          <div>• Performance impact: {selectedInsightAction.impact} level improvement</div>
+                          <div>• Category optimization: {selectedInsightAction.category} enhancement</div>
+                        </div>
+                      </div>
+                      
+                      <Progress value={selectedInsightAction.confidence} className="h-3" />
+                      <div className="text-xs text-gray-500 text-center">Implementation confidence: {selectedInsightAction.confidence}%</div>
+                      
+                      <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                        <TrendingUp className="h-4 w-4 mr-2" />
+                        View Detailed Projections
+                      </Button>
+                    </CardContent>
+                  </Card>
+
+                  {/* Implementation Status */}
+                  <Card className="bg-white border-black">
+                    <CardHeader>
+                      <CardTitle className="flex items-center gap-2 text-black">
+                        <Activity className="h-5 w-5 text-purple-600" />
+                        Implementation Status
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                          <div className="text-xl font-bold text-green-600">Ready</div>
+                          <div className="text-xs text-gray-600">System Status</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-blue-600">{selectedInsightAction.type.toUpperCase()}</div>
+                          <div className="text-xs text-gray-600">Action Type</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-purple-600">0</div>
+                          <div className="text-xs text-gray-600">Active Tasks</div>
+                        </div>
+                        <div>
+                          <div className="text-xl font-bold text-orange-600">Pending</div>
+                          <div className="text-xs text-gray-600">Execution State</div>
+                        </div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <h4 className="text-sm font-semibold text-black">⚙️ System Readiness</h4>
+                        <div className="text-xs text-gray-700 space-y-1">
+                          <div>• Implementation framework: Ready</div>
+                          <div>• Resource allocation: Available</div>
+                          <div>• Monitoring systems: Active</div>
+                          <div>• Success tracking: Enabled</div>
+                        </div>
+                      </div>
+                      
+                      <div className="bg-gradient-to-r from-green-50 to-emerald-50 p-3 rounded border border-green-200">
+                        <div className="flex items-center gap-2 mb-1">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span className="text-green-800 font-medium text-sm">Ready to Launch</span>
+                        </div>
+                        <div className="text-xs text-gray-700">
+                          All systems are prepared for implementing {selectedInsightAction.title} with comprehensive tracking and optimization!
                         </div>
                       </div>
                     </CardContent>
