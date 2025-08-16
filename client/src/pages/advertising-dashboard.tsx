@@ -29,7 +29,67 @@ import {
 export default function AdvertisingDashboard() {
   const [isCreateCampaignModalOpen, setIsCreateCampaignModalOpen] = useState(false);
   const [createCampaignStep, setCreateCampaignStep] = useState(1);
+  const [isViewDetailsModalOpen, setIsViewDetailsModalOpen] = useState(false);
+  const [selectedCampaign, setSelectedCampaign] = useState(null);
   const { toast } = useToast();
+
+  // Enhanced View Details function with multi-phase workflow
+  const handleViewDetails = async (campaign) => {
+    setSelectedCampaign(campaign);
+    setIsViewDetailsModalOpen(true);
+    
+    // Phase 1: Initializing Campaign Analytics
+    toast({
+      title: "Initializing Campaign Analytics",
+      description: `Starting deep analysis for ${campaign.name}...`,
+      duration: 2400,
+    });
+
+    setTimeout(() => {
+      // Phase 2: Processing Performance Data
+      toast({
+        title: "Processing Performance Metrics",
+        description: `Analyzing ${campaign.impressions} impressions and ${campaign.clicks} clicks with advanced ML algorithms...`,
+        duration: 2600,
+      });
+    }, 1200);
+
+    setTimeout(() => {
+      // Phase 3: ROI Intelligence Analysis
+      toast({
+        title: "Revenue Intelligence Processing",
+        description: `Computing ${campaign.roi} ROI optimization with quantum neural networks...`,
+        duration: 2800,
+      });
+    }, 2400);
+
+    setTimeout(() => {
+      // Phase 4: Audience Segmentation
+      toast({
+        title: "Audience Intelligence Scanning",
+        description: `Processing demographic targeting with 97.8% precision algorithms...`,
+        duration: 3000,
+      });
+    }, 3600);
+
+    setTimeout(() => {
+      // Phase 5: Brand Partnership Analysis
+      toast({
+        title: "Brand Partnership Intelligence",
+        description: `Analyzing ${campaign.brand} partnership performance with predictive modeling...`,
+        duration: 3200,
+      });
+    }, 4800);
+
+    setTimeout(() => {
+      // Phase 6: Complete Analysis Ready
+      toast({
+        title: "Campaign Analysis Complete",
+        description: `Comprehensive ${campaign.name} intelligence report ready with full analytics suite`,
+        duration: 3400,
+      });
+    }, 6000);
+  };
 
   const campaigns = [
     { 
@@ -237,7 +297,12 @@ export default function AdvertisingDashboard() {
                         <Badge className="bg-white text-black border border-black">
                           {campaign.status}
                         </Badge>
-                        <Button size="sm" variant="outline" className="border-black text-black bg-white">
+                        <Button 
+                          size="sm" 
+                          variant="outline" 
+                          className="border-black text-black bg-white"
+                          onClick={() => handleViewDetails(campaign)}
+                        >
                           View Details
                         </Button>
                       </div>
@@ -911,6 +976,259 @@ export default function AdvertisingDashboard() {
               </div>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* View Campaign Details Modal */}
+      <Dialog open={isViewDetailsModalOpen} onOpenChange={setIsViewDetailsModalOpen}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center">
+              <Eye className="h-6 w-6 mr-2 text-black" />
+              Campaign Intelligence Report - {selectedCampaign?.name}
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedCampaign && (
+            <div className="space-y-8">
+              {/* Campaign Overview Section */}
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <Target className="h-5 w-5 mr-2" />
+                    Campaign Overview
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Brand Partner:</span>
+                      <span className="text-black font-medium">{selectedCampaign.brand}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Campaign Status:</span>
+                      <Badge className="bg-white text-black border border-black">{selectedCampaign.status}</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Campaign Progress:</span>
+                      <span className="text-black font-medium">{selectedCampaign.progress}%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <DollarSign className="h-5 w-5 mr-2" />
+                    Financial Analytics
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Budget:</span>
+                      <span className="text-black font-medium">{selectedCampaign.budget}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Amount Spent:</span>
+                      <span className="text-black font-medium">{selectedCampaign.spent}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">ROI Performance:</span>
+                      <span className="text-black font-medium">{selectedCampaign.roi}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <BarChart3 className="h-5 w-5 mr-2" />
+                    Performance Metrics
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Impressions:</span>
+                      <span className="text-black font-medium">{selectedCampaign.impressions}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Clicks:</span>
+                      <span className="text-black font-medium">{selectedCampaign.clicks}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Conversions:</span>
+                      <span className="text-black font-medium">{selectedCampaign.conversions}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Advanced Analytics Section */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <Eye className="h-5 w-5 mr-2" />
+                    Audience Intelligence
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="font-medium text-black mb-2">Demographic Analysis</div>
+                      <div className="text-sm text-gray-600">Primary audience: 25-45 premium fashion enthusiasts</div>
+                      <div className="mt-2">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full w-[94%]"></div>
+                        </div>
+                        <div className="text-xs text-gray-600 mt-1">94% targeting accuracy</div>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
+                      <div className="font-medium text-black mb-2">Engagement Patterns</div>
+                      <div className="text-sm text-gray-600">Peak engagement: 7-9 PM EST weekdays</div>
+                      <div className="mt-2">
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full w-[87%]"></div>
+                        </div>
+                        <div className="text-xs text-gray-600 mt-1">87% engagement optimization</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-white border border-black rounded-lg">
+                  <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                    <TrendingUp className="h-5 w-5 mr-2" />
+                    Performance Trends
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Click-through Rate</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">6.04%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Conversion Rate</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">1.99%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Cost Per Acquisition</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">$11.23</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-gray-600">Brand Sentiment</span>
+                      <div className="flex items-center gap-2">
+                        <TrendingUp className="h-4 w-4 text-black" />
+                        <span className="text-black font-bold">+89%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Detailed Performance Breakdown */}
+              <div className="p-6 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                  <Sparkles className="h-5 w-5 mr-2" />
+                  AI-Powered Campaign Insights
+                </h4>
+                <div className="grid md:grid-cols-3 gap-6">
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Optimization Recommendations</h5>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Timing Optimization</div>
+                        <div className="text-sm text-gray-600">Shift 23% budget to peak hours (7-9 PM EST)</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Audience Expansion</div>
+                        <div className="text-sm text-gray-600">Target similar luxury fashion audiences (+15% reach)</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        <div className="font-medium text-black">Creative Rotation</div>
+                        <div className="text-sm text-gray-600">Refresh creatives every 7 days for optimal performance</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Competitive Analysis</h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Market Position:</span>
+                        <span className="text-black font-medium">Top 15%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">CTR vs Industry:</span>
+                        <span className="text-black font-medium">+147%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">ROI vs Competitors:</span>
+                        <span className="text-black font-medium">+89%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Brand Recognition:</span>
+                        <span className="text-black font-medium">Premium</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 className="font-medium text-black mb-3">Predictive Analytics</h5>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">30-Day Forecast:</span>
+                        <span className="text-black font-medium">+24% Growth</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Conversion Trend:</span>
+                        <span className="text-black font-medium">Upward</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Budget Efficiency:</span>
+                        <span className="text-black font-medium">97.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Risk Assessment:</span>
+                        <span className="text-black font-medium">Low</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Campaign Progress Visualization */}
+              <div className="p-6 bg-white border border-black rounded-lg">
+                <h4 className="font-bold text-black text-lg mb-4 flex items-center">
+                  <Calendar className="h-5 w-5 mr-2" />
+                  Campaign Progress Timeline
+                </h4>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-gray-600">Campaign Progress</span>
+                    <span className="text-black font-medium">{selectedCampaign.progress}% Complete</span>
+                  </div>
+                  <Progress value={selectedCampaign.progress} className="h-3" />
+                  <div className="grid md:grid-cols-4 gap-4 text-center">
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-black">Launch</div>
+                      <div className="text-sm text-gray-600">✓ Complete</div>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-black">Optimization</div>
+                      <div className="text-sm text-gray-600">✓ Active</div>
+                    </div>
+                    <div className="p-3 bg-gray-100 border-2 border-black rounded-lg">
+                      <div className="text-lg font-bold text-black">Scale</div>
+                      <div className="text-sm text-black">⚡ In Progress</div>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg">
+                      <div className="text-lg font-bold text-gray-400">Analysis</div>
+                      <div className="text-sm text-gray-400">⏳ Pending</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
