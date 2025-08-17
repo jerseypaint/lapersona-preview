@@ -37,8 +37,12 @@ import {
   UserX, AlertTriangle, TestTube, UserPlus,
   MousePointer, Instagram, Twitter, Youtube, Linkedin,
   MicIcon, AudioLines, Waves, Sliders,
-  QrCode
+  QrCode, Search, Calculator, Link, Vote, Droplets, 
+  ArrowDownLeft, GraduationCap, Leaf, Mail, UserCheck,
+  MoreHorizontal, Maximize, Film, MessageSquareX, Gavel,
+  History
 } from "lucide-react";
+import { Link } from "wouter";
 import { motion } from "framer-motion";
 
 export default function MyCreatorProfile() {
@@ -86,16 +90,10 @@ export default function MyCreatorProfile() {
     buyNFTDialog: false,
     bidNFTDialog: false,
     tokenManagerDialog: false,
-    tokenDetailsDialog: false,
     stakeTokensDialog: false,
-    createCampaign: false,
-    donateDialog: false,
-    goLiveDialog: false,
     giftStoreDialog: false,
     streamSettingsDialog: false,
     virtualGiftDialog: false,
-    createChallengeDialog: false,
-    challengeManagerDialog: false,
     viewEntriesDialog: false,
     editChallengeDialog: false,
     challengeStatsDialog: false,
@@ -426,40 +424,7 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
-  // Create Story Highlight Handler
-  const handleCreateStoryHighlight = useCallback(async () => {
-    openDialog('createStoryHighlight');
-    
-    toast({
-      title: "Story Creation Intelligence",
-      description: "Activating advanced story highlight creation and curation platform...",
-      duration: 2100,
-    });
 
-    setTimeout(() => {
-      toast({
-        title: "Content Optimization Engine",
-        description: "Processing story templates and engaging narrative structures with AI assistance...",
-        duration: 2300,
-      });
-    }, 1500);
-
-    setTimeout(() => {
-      toast({
-        title: "Visual Enhancement Processing",
-        description: "Analyzing visual assets and optimizing story flow with machine learning algorithms...",
-        duration: 2500,
-      });
-    }, 2800);
-
-    setTimeout(() => {
-      toast({
-        title: "Story Highlight Studio Ready",
-        description: "Advanced story creation intelligence activated with comprehensive curation and engagement features",
-        duration: 2700,
-      });
-    }, 4300);
-  }, [openDialog, toast]);
 
   // Upload Photo Handler
   const handleUploadPhoto = useCallback(async () => {
@@ -849,40 +814,7 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast, setSelectedProduct]);
 
-  // Token Manager Handler with Comprehensive Token Economics
-  const handleTokenManager = useCallback(async () => {
-    openDialog('tokenManagerDialog');
-    
-    toast({
-      title: "Token Economics System Initializing",
-      description: "Launching comprehensive creator token management platform...",
-      duration: 2100,
-    });
 
-    setTimeout(() => {
-      toast({
-        title: "Blockchain Integration Active",
-        description: "Connecting smart contracts and token economics infrastructure...",
-        duration: 2300,
-      });
-    }, 1500);
-
-    setTimeout(() => {
-      toast({
-        title: "Token Analytics Engine Ready",
-        description: "Loading token performance metrics and market analysis...",
-        duration: 2500,
-      });
-    }, 2800);
-
-    setTimeout(() => {
-      toast({
-        title: "Creator Token Platform Ready",
-        description: "Advanced token management system activated with comprehensive economics, analytics, and distribution tools",
-        duration: 2700,
-      });
-    }, 4300);
-  }, [openDialog, toast]);
 
   // Token Analytics Handler with Advanced Analytics Dashboard
   const handleTokenAnalytics = useCallback(async () => {
