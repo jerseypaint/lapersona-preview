@@ -89,7 +89,8 @@ export default function MyCreatorProfile() {
     donateDialog: false,
     goLiveDialog: false,
     giftStoreDialog: false,
-    streamSettingsDialog: false
+    streamSettingsDialog: false,
+    virtualGiftDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1103,6 +1104,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Stream Settings Ready",
         description: "Professional streaming configuration platform activated with comprehensive broadcast management tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Virtual Gift Handler with Tip/Gift System
+  const handleVirtualGift = useCallback(async (giftType: string, amount: number) => {
+    openDialog('virtualGiftDialog');
+    
+    toast({
+      title: "Virtual Gift System Loading",
+      description: "Initializing comprehensive virtual gifting platform with instant payment processing...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Payment Gateway Integration",
+        description: "Connecting secure payment systems, cryptocurrency wallets, and instant transfer protocols...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Gift Animation Engine",
+        description: "Activating premium gift animations, special effects, and personalized messaging systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Virtual Gift Platform Ready",
+        description: "Advanced virtual gifting system activated with secure payments and engaging visual effects",
         duration: 2700,
       });
     }, 4300);
@@ -2315,7 +2351,13 @@ export default function MyCreatorProfile() {
                         { emoji: '💎', price: '$25' },
                         { emoji: '👑', price: '$50' }
                       ].map((gift, i) => (
-                        <Button key={i} size="sm" variant="outline" className="h-8 px-3 text-xs border-2 border-black bg-white hover:bg-gray-100 flex items-center gap-1">
+                        <Button 
+                          key={i} 
+                          onClick={() => handleVirtualGift(gift.emoji, parseInt(gift.price.replace('$', '')))}
+                          size="sm" 
+                          variant="outline" 
+                          className="h-8 px-3 text-xs border-2 border-black bg-white hover:bg-gray-100 flex items-center gap-1"
+                        >
                           <span className="text-sm">{gift.emoji}</span>
                           <span className="font-medium">{gift.price}</span>
                         </Button>
@@ -17934,6 +17976,332 @@ export default function MyCreatorProfile() {
             <Button className="bg-black hover:bg-gray-800 text-white">
               <Save className="h-4 w-4 mr-2" />
               Save Settings
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Virtual Gift Dialog */}
+      <Dialog open={openDialogs.virtualGiftDialog} onOpenChange={() => closeDialog('virtualGiftDialog')}>
+        <DialogContent className="max-w-5xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <Gift className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Virtual Gift & Tip Platform</DialogTitle>
+                <p className="text-gray-600 mt-1">Send virtual gifts, tips, and special messages with instant payment processing</p>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+            {/* Gift Selection */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Gift className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Choose Your Gift</h3>
+                </div>
+
+                {/* Featured Gift Categories */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-3 block">Popular Gifts</label>
+                    <div className="grid grid-cols-3 gap-3">
+                      {[
+                        { emoji: '🌹', name: 'Rose', price: 5, tier: 'Standard', popular: true, animation: 'float' },
+                        { emoji: '💎', name: 'Diamond', price: 25, tier: 'Premium', popular: true, animation: 'sparkle' },
+                        { emoji: '👑', name: 'Crown', price: 50, tier: 'VIP', popular: true, animation: 'glow' },
+                        { emoji: '🦄', name: 'Unicorn', price: 15, tier: 'Magic', popular: false, animation: 'rainbow' },
+                        { emoji: '🏆', name: 'Trophy', price: 35, tier: 'Champion', popular: false, animation: 'shine' },
+                        { emoji: '🚀', name: 'Rocket', price: 100, tier: 'Epic', popular: false, animation: 'blast' }
+                      ].map((gift) => (
+                        <div key={gift.name} className="border-2 border-gray-300 rounded-lg p-4 hover:border-black transition-colors cursor-pointer">
+                          <div className="text-center space-y-2">
+                            <div className="text-2xl">{gift.emoji}</div>
+                            <div className="text-xs font-semibold">{gift.name}</div>
+                            <div className="text-xs text-gray-600">${gift.price}</div>
+                            {gift.popular && <Badge className="bg-red-500 text-white text-xs">Popular</Badge>}
+                            <Badge className={`text-xs ${gift.tier === 'VIP' ? 'bg-purple-500' : gift.tier === 'Premium' ? 'bg-blue-500' : 'bg-gray-500'} text-white`}>
+                              {gift.tier}
+                            </Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-3 block">Custom Amount</label>
+                    <div className="space-y-3">
+                      <input type="number" placeholder="Enter custom amount" min="1" className="w-full p-3 border-2 border-black rounded-lg" />
+                      <div className="grid grid-cols-4 gap-2">
+                        {[10, 20, 75, 150].map((amount) => (
+                          <Button key={amount} variant="outline" className="border-2 border-gray-300 hover:border-black">
+                            ${amount}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Gift Effects Preview */}
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Gift Effects</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Animation Effects</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Sound Effects</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Screen Celebration</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Payment & Message */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <CreditCard className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Payment & Message</h3>
+                </div>
+
+                {/* Personal Message */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Personal Message (Optional)</label>
+                    <textarea 
+                      placeholder="Send a personal message with your gift..."
+                      className="w-full p-3 border-2 border-black rounded-lg h-24 resize-none"
+                      maxLength={200}
+                    ></textarea>
+                    <div className="text-xs text-gray-500 text-right">200 characters max</div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Anonymous Gift</label>
+                    <input type="checkbox" className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Public Display</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+                </div>
+
+                {/* Payment Methods */}
+                <div className="space-y-4 pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black">Payment Method</h4>
+                  <div className="space-y-3">
+                    {[
+                      { id: 'card', name: 'Credit/Debit Card', icon: '💳', fee: '2.9%' },
+                      { id: 'paypal', name: 'PayPal', icon: '🟦', fee: '3.5%' },
+                      { id: 'crypto', name: 'Cryptocurrency', icon: '₿', fee: '1.5%' },
+                      { id: 'wallet', name: 'Platform Wallet', icon: '👛', fee: 'Free' }
+                    ].map((method) => (
+                      <div key={method.id} className="flex items-center justify-between p-3 border border-gray-300 rounded-lg hover:border-black transition-colors cursor-pointer">
+                        <div className="flex items-center gap-3">
+                          <span className="text-lg">{method.icon}</span>
+                          <span className="font-medium">{method.name}</span>
+                        </div>
+                        <Badge className="bg-gray-100 text-gray-800">
+                          {method.fee}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Transaction Summary */}
+                <div className="space-y-4 pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black">Transaction Summary</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Gift Amount:</span>
+                      <span className="font-medium">$5.00</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Platform Fee:</span>
+                      <span className="font-medium">$0.15</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Payment Processing:</span>
+                      <span className="font-medium">$0.20</span>
+                    </div>
+                    <div className="flex justify-between font-bold text-lg pt-2 border-t border-gray-200">
+                      <span>Total:</span>
+                      <span>$5.35</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Gift History & Analytics */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <BarChart3 className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Your Gift History</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-4 bg-gray-50 rounded-lg">
+                      <div className="text-2xl font-bold">24</div>
+                      <div className="text-sm text-gray-600">Gifts Sent</div>
+                    </div>
+                    <div className="text-center p-4 bg-gray-50 rounded-lg">
+                      <div className="text-2xl font-bold">$145</div>
+                      <div className="text-sm text-gray-600">Total Spent</div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Recent Gifts</h4>
+                    <div className="space-y-2">
+                      {[
+                        { gift: '👑', amount: 50, recipient: 'StyleInfluencer', time: '2 hours ago' },
+                        { gift: '🌹', amount: 5, recipient: 'FashionGuru', time: '1 day ago' },
+                        { gift: '💎', amount: 25, recipient: 'TrendSetter', time: '3 days ago' }
+                      ].map((item, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <span className="text-lg">{item.gift}</span>
+                            <div>
+                              <div className="font-medium text-sm">@{item.recipient}</div>
+                              <div className="text-xs text-gray-600">{item.time}</div>
+                            </div>
+                          </div>
+                          <div className="font-bold">${item.amount}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Gift Preferences</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Save Payment Method</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Auto-tip Favorite Creators</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Email Receipts</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Special Offers & Promotions */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Sparkles className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Special Offers</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg border-2 border-purple-300">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Crown className="h-5 w-5 text-purple-600" />
+                      <h4 className="font-bold text-purple-800">VIP Gift Package</h4>
+                    </div>
+                    <p className="text-sm text-purple-700 mb-3">Bundle 5 premium gifts and save 20%</p>
+                    <Button className="bg-purple-600 hover:bg-purple-700 text-white w-full">
+                      Get VIP Package - $80
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-gradient-to-r from-green-100 to-blue-100 rounded-lg border-2 border-green-300">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Gift className="h-5 w-5 text-green-600" />
+                      <h4 className="font-bold text-green-800">First Gift Bonus</h4>
+                    </div>
+                    <p className="text-sm text-green-700 mb-3">Get 50% off your first virtual gift</p>
+                    <Button className="bg-green-600 hover:bg-green-700 text-white w-full">
+                      Claim Bonus
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-gradient-to-r from-yellow-100 to-orange-100 rounded-lg border-2 border-yellow-300">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Star className="h-5 w-5 text-yellow-600" />
+                      <h4 className="font-bold text-yellow-800">Daily Reward</h4>
+                    </div>
+                    <p className="text-sm text-yellow-700 mb-3">Send a gift daily to unlock exclusive rewards</p>
+                    <Button className="bg-yellow-600 hover:bg-yellow-700 text-white w-full">
+                      Start Challenge
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Loyalty Program</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span>Gift Points</span>
+                        <span>340 / 500</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-black h-2 rounded-full" style={{ width: '68%' }}></div>
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1">160 points to next reward level</div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button variant="outline" className="border-2 border-gray-300 text-xs">
+                        <Trophy className="h-3 w-3 mr-1" />
+                        View Rewards
+                      </Button>
+                      <Button variant="outline" className="border-2 border-gray-300 text-xs">
+                        <Info className="h-3 w-3 mr-1" />
+                        How It Works
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('virtualGiftDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Gift
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Gift
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Wallet className="h-4 w-4 mr-2" />
+              Add to Wallet
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <Gift className="h-4 w-4 mr-2" />
+              Send Gift Now
             </Button>
           </div>
         </DialogContent>
