@@ -31,7 +31,8 @@ import {
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
-  MessageSquareText, Users2, Hash, Mic2, VideoIcon, Phone, PhoneCall
+  MessageSquareText, Users2, Hash, Mic2, Phone, PhoneCall,
+  Tv, Users3, Clock3, Pause, SkipForward, Volume2
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -68,6 +69,8 @@ export default function MyCreatorProfile() {
   const [showChallengeManagerDialog, setShowChallengeManagerDialog] = useState(false);
   const [showCreateChatRoomDialog, setShowCreateChatRoomDialog] = useState(false);
   const [showChatRoomManagerDialog, setShowChatRoomManagerDialog] = useState(false);
+  const [showCreateWatchPartyDialog, setShowCreateWatchPartyDialog] = useState(false);
+  const [showWatchPartyManagerDialog, setShowWatchPartyManagerDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -681,6 +684,10 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="chatrooms" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <MessageSquare className="h-4 w-4 mr-1" />
               <span>Chat Rooms</span>
+            </TabsTrigger>
+            <TabsTrigger value="watchparty" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
+              <Tv className="h-4 w-4 mr-1" />
+              <span>Watch Party</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <BarChart3 className="h-4 w-4 mr-1" />
@@ -2249,6 +2256,388 @@ export default function MyCreatorProfile() {
                   </div>
                 </div>
               </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="watchparty" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-black">Watch Party Central</h3>
+                <div className="flex gap-3">
+                  <Button onClick={() => setShowCreateWatchPartyDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Start Watch Party
+                  </Button>
+                  <Button onClick={() => setShowWatchPartyManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Manage Parties
+                  </Button>
+                </div>
+              </div>
+
+              {/* Watch Party Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Active Parties</span>
+                      <Tv className="h-4 w-4 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">3</div>
+                    <div className="text-sm text-green-600">+1 this hour</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Total Viewers</span>
+                      <Users3 className="h-4 w-4 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">1,247</div>
+                    <div className="text-sm text-blue-600">+89 watching now</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Chat Messages</span>
+                      <MessageSquareText className="h-4 w-4 text-green-500" />
+                    </div>
+                    <div className="text-2xl font-bold">4,521</div>
+                    <div className="text-sm text-green-600">+234 this session</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Watch Time</span>
+                      <Clock3 className="h-4 w-4 text-orange-500" />
+                    </div>
+                    <div className="text-2xl font-bold">8.4h</div>
+                    <div className="text-sm text-orange-600">Total today</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Active Watch Parties */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Active Watch Parties</h4>
+                  <Badge className="bg-black text-white">3 Live</Badge>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {[
+                    {
+                      id: 1,
+                      title: "Fashion Week Runway Shows",
+                      show: "Milan Fashion Week 2025 - Versace Show",
+                      viewers: 456,
+                      status: "live",
+                      duration: "2h 15m",
+                      category: "Fashion Shows",
+                      chatActive: true,
+                      startTime: "Started 1h ago",
+                      thumbnail: "🎭",
+                      progress: 65
+                    },
+                    {
+                      id: 2,
+                      title: "Style Documentary Night",
+                      show: "The September Issue - Behind the Scenes",
+                      viewers: 289,
+                      status: "live", 
+                      duration: "1h 48m",
+                      category: "Documentary",
+                      chatActive: true,
+                      startTime: "Started 30m ago",
+                      thumbnail: "📽️",
+                      progress: 28
+                    },
+                    {
+                      id: 3,
+                      title: "Luxury Brand Stories",
+                      show: "Chanel: Inside the Maison",
+                      viewers: 502,
+                      status: "scheduled",
+                      duration: "2h 00m",
+                      category: "Brand Stories",
+                      chatActive: false,
+                      startTime: "Starts in 15m",
+                      thumbnail: "👑",
+                      progress: 0
+                    },
+                    {
+                      id: 4,
+                      title: "Sustainable Fashion Focus",
+                      show: "The True Cost - Environmental Impact",
+                      viewers: 178,
+                      status: "ended",
+                      duration: "1h 32m",
+                      category: "Documentary",
+                      chatActive: false,
+                      startTime: "Ended 2h ago",
+                      thumbnail: "🌱",
+                      progress: 100
+                    },
+                    {
+                      id: 5,
+                      title: "Designer Masterclass",
+                      show: "Valentino Garavani: Master of Couture",
+                      viewers: 734,
+                      status: "paused",
+                      duration: "3h 12m",
+                      category: "Masterclass",
+                      chatActive: true,
+                      startTime: "Paused 5m ago",
+                      thumbnail: "🎨",
+                      progress: 42
+                    },
+                    {
+                      id: 6,
+                      title: "Fashion History Deep Dive",
+                      show: "Dior and I - The Legacy Continues",
+                      viewers: 345,
+                      status: "live",
+                      duration: "2h 24m",
+                      category: "History",
+                      chatActive: true,
+                      startTime: "Started 45m ago",
+                      thumbnail: "📚",
+                      progress: 31
+                    }
+                  ].map((party) => (
+                    <Card key={party.id} className="border border-gray-200 hover:shadow-lg transition-all">
+                      <CardContent className="p-6">
+                        <div className="space-y-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <span className="text-2xl">{party.thumbnail}</span>
+                                <div>
+                                  <h5 className="font-bold text-lg">{party.title}</h5>
+                                  <Badge className={`text-xs ${
+                                    party.status === 'live' ? 'bg-red-500 text-white animate-pulse' :
+                                    party.status === 'scheduled' ? 'bg-blue-500 text-white' :
+                                    party.status === 'paused' ? 'bg-yellow-500 text-white' :
+                                    'bg-gray-500 text-white'
+                                  }`}>
+                                    {party.status === 'live' ? '🔴 Live' :
+                                     party.status === 'scheduled' ? '📅 Scheduled' :
+                                     party.status === 'paused' ? '⏸️ Paused' : '✅ Ended'}
+                                  </Badge>
+                                </div>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-3 font-medium">{party.show}</p>
+                              <div className="flex flex-wrap gap-2 mb-3">
+                                <Badge className="bg-black text-white text-xs">{party.category}</Badge>
+                                <Badge className="bg-purple-100 text-purple-800 text-xs">{party.duration}</Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex items-center gap-1">
+                                <Users3 className="h-4 w-4 text-blue-500" />
+                                <span>{party.viewers} viewers</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Circle className={`h-2 w-2 ${party.chatActive ? 'text-green-500 fill-current' : 'text-gray-400'}`} />
+                                <span className={party.chatActive ? 'text-green-600' : 'text-gray-500'}>
+                                  Chat {party.chatActive ? 'Active' : 'Inactive'}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="text-xs text-gray-500">
+                              <span>{party.startTime}</span>
+                            </div>
+
+                            {/* Progress Bar */}
+                            <div className="space-y-1">
+                              <div className="flex justify-between text-xs text-gray-500">
+                                <span>Progress</span>
+                                <span>{party.progress}%</span>
+                              </div>
+                              <div className="w-full bg-gray-200 rounded-full h-2">
+                                <div 
+                                  className={`h-2 rounded-full ${
+                                    party.status === 'live' ? 'bg-red-500' :
+                                    party.status === 'scheduled' ? 'bg-blue-500' :
+                                    party.status === 'paused' ? 'bg-yellow-500' :
+                                    'bg-gray-500'
+                                  }`}
+                                  style={{width: `${party.progress}%`}}
+                                ></div>
+                              </div>
+                            </div>
+
+                            <div className="pt-2 border-t border-gray-100">
+                              <div className="flex gap-2">
+                                {party.status === 'live' ? (
+                                  <>
+                                    <Button size="sm" className="bg-red-500 text-white hover:bg-red-600 flex-1">
+                                      <Play className="h-4 w-4 mr-1" />
+                                      Join Live
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                      <Pause className="h-4 w-4" />
+                                    </Button>
+                                  </>
+                                ) : party.status === 'scheduled' ? (
+                                  <>
+                                    <Button size="sm" className="bg-blue-500 text-white hover:bg-blue-600 flex-1">
+                                      <Clock3 className="h-4 w-4 mr-1" />
+                                      Set Reminder
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                      <Edit className="h-4 w-4" />
+                                    </Button>
+                                  </>
+                                ) : party.status === 'paused' ? (
+                                  <>
+                                    <Button size="sm" className="bg-yellow-500 text-white hover:bg-yellow-600 flex-1">
+                                      <Play className="h-4 w-4 mr-1" />
+                                      Resume
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                      <Settings className="h-4 w-4" />
+                                    </Button>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Button size="sm" className="bg-gray-500 text-white flex-1">
+                                      <Eye className="h-4 w-4 mr-1" />
+                                      View Recap
+                                    </Button>
+                                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                      <BarChart3 className="h-4 w-4" />
+                                    </Button>
+                                  </>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Recent Watch Party Activity */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Recent Party Activity</h4>
+                  <Badge className="bg-black text-white">Last Hour</Badge>
+                </div>
+                <div className="space-y-4">
+                  {[
+                    {
+                      user: "@fashion_lover_emma",
+                      party: "Fashion Week Runway Shows",
+                      action: "reacted with 🔥",
+                      time: "2 min ago",
+                      content: "That Versace finale look is absolutely stunning!"
+                    },
+                    {
+                      user: "@style_critic_james",
+                      party: "Style Documentary Night", 
+                      action: "started a discussion",
+                      time: "5 min ago",
+                      content: "Anna Wintour's editorial vision really shaped modern fashion journalism"
+                    },
+                    {
+                      user: "@sustainable_sarah",
+                      party: "Sustainable Fashion Focus",
+                      action: "shared insights",
+                      time: "12 min ago",
+                      content: "This documentary changed my entire perspective on fast fashion"
+                    },
+                    {
+                      user: "@luxury_enthusiast",
+                      party: "Designer Masterclass",
+                      action: "asked a question",
+                      time: "18 min ago",
+                      content: "How did Valentino maintain such consistency in his aesthetic?"
+                    },
+                    {
+                      user: "@fashion_historian",
+                      party: "Fashion History Deep Dive",
+                      action: "provided context",
+                      time: "25 min ago",
+                      content: "The influence of Christian Dior's New Look still resonates today"
+                    }
+                  ].map((activity, index) => (
+                    <div key={index} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                      <Avatar className="h-10 w-10 border-2 border-black">
+                        <AvatarFallback className="bg-gray-100">
+                          {activity.user.slice(1, 3).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold">{activity.user}</span>
+                          <span className="text-sm text-gray-500">{activity.action} in</span>
+                          <Badge className="bg-black text-white text-xs">{activity.party}</Badge>
+                          <span className="text-xs text-gray-400">{activity.time}</span>
+                        </div>
+                        <p className="text-sm text-gray-700">{activity.content}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Watch Party Analytics */}
+              <Card className="border-2 border-black p-6">
+                <h4 className="text-lg font-bold text-black mb-6">Watch Party Performance</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">4.2h</div>
+                      <div className="text-sm text-gray-600">Avg Watch Time</div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Fashion Week Shows</span>
+                        <span className="font-medium">5.1h</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-purple-600 h-2 rounded-full" style={{width: '85%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-blue-600">89%</div>
+                      <div className="text-sm text-gray-600">Completion Rate</div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Designer Masterclass</span>
+                        <span className="font-medium">94%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '94%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">4.8</div>
+                      <div className="text-sm text-gray-600">Party Rating</div>
+                    </div>
+                    <div className="flex justify-center">
+                      <div className="flex gap-1">
+                        {[1,2,3,4,5].map((star) => (
+                          <Star key={star} className={`h-4 w-4 ${star <= 5 ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
             </div>
           </TabsContent>
 
@@ -5695,6 +6084,567 @@ export default function MyCreatorProfile() {
               Close
             </Button>
             <Button className="bg-black hover:bg-gray-800 text-white">
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Refresh Data
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Watch Party Dialog */}
+      <Dialog open={showCreateWatchPartyDialog} onOpenChange={setShowCreateWatchPartyDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Tv className="h-5 w-5 text-purple-500" />
+              Create Watch Party
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="md:col-span-2">
+                <Label className="font-medium">Party Title</Label>
+                <Input
+                  placeholder="Enter party name (e.g., Fashion Week Runway Shows)"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Label className="font-medium">Show/Content Selection</Label>
+                <div className="space-y-3">
+                  <Input
+                    placeholder="Search for shows, documentaries, or paste video URL"
+                    className="border-2 border-black focus:border-purple-600"
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <Button variant="outline" className="border-black text-left justify-start">
+                      <span className="mr-2">🎭</span>
+                      Fashion Week Shows
+                    </Button>
+                    <Button variant="outline" className="border-black text-left justify-start">
+                      <span className="mr-2">📽️</span>
+                      Style Documentaries
+                    </Button>
+                    <Button variant="outline" className="border-black text-left justify-start">
+                      <span className="mr-2">👑</span>
+                      Brand Stories
+                    </Button>
+                    <Button variant="outline" className="border-black text-left justify-start">
+                      <span className="mr-2">🎨</span>
+                      Designer Masterclasses
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <Label className="font-medium">Category</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-purple-600">
+                  <option value="">Select Category</option>
+                  <option value="fashion-shows">Fashion Shows</option>
+                  <option value="documentaries">Documentaries</option>
+                  <option value="brand-stories">Brand Stories</option>
+                  <option value="masterclasses">Designer Masterclasses</option>
+                  <option value="history">Fashion History</option>
+                  <option value="interviews">Designer Interviews</option>
+                  <option value="tutorials">Style Tutorials</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Party Type</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-purple-600">
+                  <option value="public">Public (Open to all)</option>
+                  <option value="followers">Followers Only</option>
+                  <option value="vip">VIP Members Only</option>
+                  <option value="private">Private (Invite only)</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Max Viewers</Label>
+                <Input
+                  placeholder="500"
+                  type="number"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Estimated Duration</Label>
+                <Input
+                  placeholder="2h 30m"
+                  className="border-2 border-black focus:border-purple-600"
+                />
+              </div>
+            </div>
+
+            {/* Watch Party Features */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-blue-500" />
+                Party Features & Controls
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Viewing Features</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Synchronized playback</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Real-time chat</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Viewer reactions (emojis)</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Screen sharing permissions</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Picture-in-picture mode</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Host Controls</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Pause/play control</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Skip/rewind permissions</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Volume synchronization</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Allow viewer requests</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Chat moderation</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Chat & Interaction Settings */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <MessageSquareText className="h-5 w-5 text-green-500" />
+                Chat & Interaction Settings
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Chat Features</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Live chat during playback</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Timestamped comments</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Voice chat option</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Polls and voting</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Interaction Controls</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Q&A sessions</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Trivia questions</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Fashion item spotting</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Shopping links integration</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Scheduling */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-orange-500" />
+                Schedule Settings
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Start Time</Label>
+                  <div className="space-y-2 mt-2">
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="timing" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Start immediately</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="timing" className="w-4 h-4" />
+                      <span className="text-sm">Schedule for later</span>
+                    </label>
+                    <div className="ml-6 space-y-2">
+                      <Input type="datetime-local" className="border border-gray-300 rounded" />
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Pre-Party Setup</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Send invitations</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Create countdown</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Social media announcements</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Email reminders</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Party Description */}
+            <div>
+              <Label className="font-medium">Party Description</Label>
+              <textarea
+                placeholder="Describe what viewers can expect from this watch party. Include any special guests, discussion topics, or interactive elements..."
+                className="w-full h-32 p-3 border-2 border-black rounded-lg focus:border-purple-600 resize-none mt-2"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateWatchPartyDialog(false)} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Watch Party Created!",
+                  description: "Your watch party is ready and invitations have been sent.",
+                  duration: 4000,
+                });
+                setShowCreateWatchPartyDialog(false);
+              }}
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Tv className="h-4 w-4 mr-2" />
+              Create Watch Party
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Watch Party Manager Dialog */}
+      <Dialog open={showWatchPartyManagerDialog} onOpenChange={setShowWatchPartyManagerDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Settings className="h-5 w-5 text-purple-500" />
+              Watch Party Management Hub
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Quick Stats Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+              <Card className="border-2 border-black p-4 text-center">
+                <Tv className="h-6 w-6 mx-auto text-purple-500 mb-2" />
+                <div className="text-xl font-bold">12</div>
+                <div className="text-xs text-gray-600">Total Parties</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Play className="h-6 w-6 mx-auto text-red-500 mb-2" />
+                <div className="text-xl font-bold">3</div>
+                <div className="text-xs text-gray-600">Live Now</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Users3 className="h-6 w-6 mx-auto text-blue-500 mb-2" />
+                <div className="text-xl font-bold">1,247</div>
+                <div className="text-xs text-gray-600">Total Viewers</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Clock3 className="h-6 w-6 mx-auto text-orange-500 mb-2" />
+                <div className="text-xl font-bold">34.2h</div>
+                <div className="text-xs text-gray-600">Watch Time</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <MessageSquareText className="h-6 w-6 mx-auto text-green-500 mb-2" />
+                <div className="text-xl font-bold">8.5K</div>
+                <div className="text-xs text-gray-600">Chat Messages</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Star className="h-6 w-6 mx-auto text-yellow-500 mb-2" />
+                <div className="text-xl font-bold">4.8</div>
+                <div className="text-xs text-gray-600">Avg Rating</div>
+              </Card>
+            </div>
+
+            {/* Party Management Table */}
+            <Card className="border-2 border-black p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="font-bold text-lg">All Watch Parties</h4>
+                <div className="flex gap-2">
+                  <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                    <Filter className="h-4 w-4 mr-1" />
+                    Filter
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-black">
+                    <Download className="h-4 w-4 mr-1" />
+                    Export
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    id: 1,
+                    title: "Fashion Week Runway Shows",
+                    show: "Milan Fashion Week 2025",
+                    status: "Live",
+                    viewers: 456,
+                    duration: "2h 15m",
+                    category: "Fashion Shows",
+                    progress: 65,
+                    chatMessages: 234
+                  },
+                  {
+                    id: 2,
+                    title: "Style Documentary Night",
+                    show: "The September Issue",
+                    status: "Live",
+                    viewers: 289,
+                    duration: "1h 48m",
+                    category: "Documentary",
+                    progress: 28,
+                    chatMessages: 156
+                  },
+                  {
+                    id: 3,
+                    title: "Luxury Brand Stories",
+                    show: "Chanel: Inside the Maison",
+                    status: "Scheduled",
+                    viewers: 502,
+                    duration: "2h 00m",
+                    category: "Brand Stories",
+                    progress: 0,
+                    chatMessages: 0
+                  },
+                  {
+                    id: 4,
+                    title: "Designer Masterclass",
+                    show: "Valentino Garavani",
+                    status: "Paused",
+                    viewers: 734,
+                    duration: "3h 12m",
+                    category: "Masterclass",
+                    progress: 42,
+                    chatMessages: 567
+                  },
+                  {
+                    id: 5,
+                    title: "Fashion History Deep Dive",
+                    show: "Dior and I",
+                    status: "Live",
+                    viewers: 345,
+                    duration: "2h 24m",
+                    category: "History",
+                    progress: 31,
+                    chatMessages: 198
+                  },
+                  {
+                    id: 6,
+                    title: "Sustainable Fashion Focus",
+                    show: "The True Cost",
+                    status: "Ended",
+                    viewers: 178,
+                    duration: "1h 32m",
+                    category: "Documentary",
+                    progress: 100,
+                    chatMessages: 89
+                  }
+                ].map((party) => (
+                  <div key={party.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        <h5 className="font-semibold">{party.title}</h5>
+                        <Badge className={`text-xs ${
+                          party.status === 'Live' ? 'bg-red-500 text-white animate-pulse' :
+                          party.status === 'Scheduled' ? 'bg-blue-500 text-white' :
+                          party.status === 'Paused' ? 'bg-yellow-500 text-white' :
+                          'bg-gray-500 text-white'
+                        }`}>
+                          {party.status}
+                        </Badge>
+                        <Badge className="bg-purple-100 text-purple-800 text-xs">{party.category}</Badge>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm text-gray-600 mt-2">
+                        <span className="font-medium">{party.show}</span>
+                        <span>{party.viewers} viewers</span>
+                        <span>{party.duration}</span>
+                        <span>{party.chatMessages} messages</span>
+                        <div className="flex items-center gap-1">
+                          <span>Progress: {party.progress}%</span>
+                          <div className="w-12 bg-gray-200 rounded-full h-1">
+                            <div 
+                              className={`h-1 rounded-full ${
+                                party.status === 'Live' ? 'bg-red-500' :
+                                party.status === 'Scheduled' ? 'bg-blue-500' :
+                                party.status === 'Paused' ? 'bg-yellow-500' :
+                                'bg-gray-500'
+                              }`}
+                              style={{width: `${party.progress}%`}}
+                            ></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex gap-1">
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Join Party">
+                        <Play className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Edit Party">
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Party Settings">
+                        <Settings className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="View Analytics">
+                        <BarChart3 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Quick Actions */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4">Quick Actions & Bulk Management</h4>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline" className="border-purple-600 text-purple-600 hover:bg-purple-50">
+                  <Play className="h-4 w-4 mr-2" />
+                  Start All Scheduled
+                </Button>
+                <Button variant="outline" className="border-red-600 text-red-600 hover:bg-red-50">
+                  <Pause className="h-4 w-4 mr-2" />
+                  Pause All Live
+                </Button>
+                <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
+                  <Users3 className="h-4 w-4 mr-2" />
+                  Invite All Followers
+                </Button>
+                <Button variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
+                  <MessageSquareText className="h-4 w-4 mr-2" />
+                  Broadcast Message
+                </Button>
+                <Button variant="outline" className="border-orange-600 text-orange-600 hover:bg-orange-50">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Generate Reports
+                </Button>
+                <Button variant="outline" className="border-gray-600 text-gray-600 hover:bg-gray-50">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export Data
+                </Button>
+              </div>
+            </Card>
+
+            {/* Recent Activity Feed */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4">Recent Activity</h4>
+              <div className="space-y-3 max-h-60 overflow-y-auto">
+                {[
+                  {
+                    action: "New viewer joined",
+                    party: "Fashion Week Runway Shows",
+                    user: "@style_enthusiast_maya",
+                    time: "1 min ago"
+                  },
+                  {
+                    action: "Chat message",
+                    party: "Style Documentary Night",
+                    user: "@fashion_critic_alex",
+                    time: "3 min ago"
+                  },
+                  {
+                    action: "Party paused",
+                    party: "Designer Masterclass",
+                    user: "Host",
+                    time: "5 min ago"
+                  },
+                  {
+                    action: "Party ended",
+                    party: "Sustainable Fashion Focus",
+                    user: "System",
+                    time: "2h ago"
+                  }
+                ].map((activity, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Badge className={`text-xs ${
+                        activity.action.includes('joined') ? 'bg-green-100 text-green-800' :
+                        activity.action.includes('message') ? 'bg-blue-100 text-blue-800' :
+                        activity.action.includes('paused') ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>
+                        {activity.action}
+                      </Badge>
+                      <span className="text-sm">in <strong>{activity.party}</strong></span>
+                      <span className="text-sm text-gray-600">by {activity.user}</span>
+                    </div>
+                    <div className="text-xs text-gray-500">{activity.time}</div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowWatchPartyManagerDialog(false)} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh Data
             </Button>
