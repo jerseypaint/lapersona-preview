@@ -1646,27 +1646,27 @@ export default function MyCreatorProfile() {
               </div>
 
               {/* Revenue Analytics - Backend Data Only */}
-              <div className="bg-green-50 p-6 rounded-lg border-2 border-green-200">
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
                 <h4 className="font-semibold mb-4 flex items-center gap-2">
                   <DollarSign className="h-5 w-5 text-green-500" />
                   Revenue Analytics (Private Backend Data)
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card className="border border-green-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Product Sales</div>
                       <div className="text-xl font-bold">$18,450</div>
                       <div className="text-xs text-gray-500">156 products sold</div>
                     </div>
                   </Card>
-                  <Card className="border border-green-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Token Rewards</div>
                       <div className="text-xl font-bold">$12,230</div>
                       <div className="text-xs text-gray-500">Creator tokens</div>
                     </div>
                   </Card>
-                  <Card className="border border-green-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">NFT Sales</div>
                       <div className="text-xl font-bold">$14,520</div>
@@ -1675,14 +1675,14 @@ export default function MyCreatorProfile() {
                   </Card>
                 </div>
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Card className="border border-green-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Monthly Revenue</div>
                       <div className="text-xl font-bold">$45,200</div>
                       <div className="text-xs text-gray-500">+28% this month</div>
                     </div>
                   </Card>
-                  <Card className="border border-green-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Revenue Growth</div>
                       <div className="text-xl font-bold">+156%</div>
@@ -1693,27 +1693,27 @@ export default function MyCreatorProfile() {
               </div>
 
               {/* Collaboration Analytics - Backend Data Only */}
-              <div className="bg-gray-50 p-6 rounded-lg border-2 border-gray-200">
+              <div className="bg-white p-6 rounded-lg border-2 border-black">
                 <h4 className="font-semibold mb-4 flex items-center gap-2">
                   <Users className="h-5 w-5 text-purple-500" />
                   Collaboration Analytics (Private Backend Data)
                 </h4>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <Card className="border border-gray-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Active Partnerships</div>
                       <div className="text-xl font-bold">8</div>
                       <div className="text-xs text-gray-500">2 new this week</div>
                     </div>
                   </Card>
-                  <Card className="border border-gray-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Pending Requests</div>
                       <div className="text-xl font-bold">12</div>
                       <div className="text-xs text-gray-500">4 high priority</div>
                     </div>
                   </Card>
-                  <Card className="border border-gray-300 p-4">
+                  <Card className="border-2 border-black p-4">
                     <div className="space-y-2">
                       <div className="text-sm text-gray-600">Collaboration ROI</div>
                       <div className="text-xl font-bold">245%</div>
