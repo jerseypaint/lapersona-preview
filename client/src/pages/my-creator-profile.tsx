@@ -32,7 +32,7 @@ import {
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
-  Tv, Clock3, Pause, SkipForward, Volume2, Square
+  Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -282,8 +282,10 @@ export default function MyCreatorProfile() {
 
 
 
-  // Revenue Analytics (Integrated with Analytics Dashboard)
+  // Revenue Analytics Dashboard
   const handleRevenueDashboard = useCallback(async () => {
+    openDialog('revenueDashboard');
+    
     toast({
       title: "Revenue Analytics Processing",
       description: "Accessing comprehensive creator monetization and financial analytics data...",
@@ -292,12 +294,28 @@ export default function MyCreatorProfile() {
 
     setTimeout(() => {
       toast({
-        title: "Financial Intelligence Ready",
-        description: "Revenue analytics integrated into Analytics dashboard with complete financial overview",
-        duration: 2200,
+        title: "Financial Intelligence Computing",
+        description: "Processing earnings, commissions, and monetization streams with advanced analytics...",
+        duration: 2300,
       });
-    }, 1800);
-  }, [toast]);
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Revenue Optimization Analysis",
+        description: "Computing revenue forecasts and monetization optimization with machine learning intelligence...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Revenue Dashboard Ready",
+        description: "Advanced financial analytics activated with comprehensive monetization insights and optimization",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
 
   // NFT Creation Studio
   const handleNFTStudio = useCallback(async () => {
@@ -4984,6 +5002,330 @@ export default function MyCreatorProfile() {
               Close
             </Button>
             <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              Export Report
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Revenue Dashboard Dialog */}
+      <Dialog open={dialogStates.revenueDashboard} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, revenueDashboard: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-500" />
+              Advanced Revenue Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Revenue Overview */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <DollarSign className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">$12,847</div>
+                    <div className="text-sm text-gray-600">Total Revenue</div>
+                    <div className="text-xs text-green-600">+18.4% this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">$3,247</div>
+                    <div className="text-sm text-gray-600">Monthly Revenue</div>
+                    <div className="text-xs text-blue-600">+24.7% growth</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <ShoppingBag className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">$1,923</div>
+                    <div className="text-sm text-gray-600">Shop Sales</div>
+                    <div className="text-xs text-purple-600">347 orders</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Coins className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">$4,156</div>
+                    <div className="text-sm text-gray-600">Token Revenue</div>
+                    <div className="text-xs text-yellow-600">+31.2% growth</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Revenue Streams */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Revenue Breakdown
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center p-3 bg-green-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <ShoppingBag className="h-5 w-5 text-green-600" />
+                      <span className="font-medium">Product Sales</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-green-600">$4,847</div>
+                      <div className="text-xs text-gray-600">37.7% of total</div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-blue-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <Coins className="h-5 w-5 text-blue-600" />
+                      <span className="font-medium">Token Sales</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-blue-600">$4,156</div>
+                      <div className="text-xs text-gray-600">32.3% of total</div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <Diamond className="h-5 w-5 text-purple-600" />
+                      <span className="font-medium">NFT Sales</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-purple-600">$2,234</div>
+                      <div className="text-xs text-gray-600">17.4% of total</div>
+                    </div>
+                  </div>
+                  <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <Gift className="h-5 w-5 text-yellow-600" />
+                      <span className="font-medium">Virtual Gifts</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-yellow-600">$1,610</div>
+                      <div className="text-xs text-gray-600">12.5% of total</div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-blue-500" />
+                  Monthly Performance
+                </h3>
+                <div className="space-y-3">
+                  {[
+                    { month: "Current Month", revenue: "$3,247", growth: "+24.7%", color: "green" },
+                    { month: "Last Month", revenue: "$2,603", growth: "+15.2%", color: "blue" },
+                    { month: "2 Months Ago", revenue: "$2,259", growth: "+8.9%", color: "purple" },
+                    { month: "3 Months Ago", revenue: "$2,074", growth: "+12.1%", color: "yellow" }
+                  ].map((month, i) => (
+                    <div key={i} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg border">
+                      <div>
+                        <div className="font-medium text-sm">{month.month}</div>
+                        <div className="text-xs text-gray-600">{month.growth} growth</div>
+                      </div>
+                      <div className={`font-bold text-${month.color}-600`}>
+                        {month.revenue}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </div>
+
+            {/* Payment Analytics */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-purple-500" />
+                Payment Analytics
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="text-center space-y-2">
+                    <CreditCard className="h-8 w-8 text-purple-600 mx-auto" />
+                    <h4 className="font-semibold">Payment Success Rate</h4>
+                    <div className="text-2xl font-bold text-purple-600">97.3%</div>
+                    <p className="text-xs text-gray-600">847 successful / 870 total</p>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="text-center space-y-2">
+                    <Clock className="h-8 w-8 text-green-600 mx-auto" />
+                    <h4 className="font-semibold">Average Order Value</h4>
+                    <div className="text-2xl font-bold text-green-600">$47.23</div>
+                    <p className="text-xs text-gray-600">+12.4% from last month</p>
+                  </div>
+                </div>
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="text-center space-y-2">
+                    <Repeat className="h-8 w-8 text-blue-600 mx-auto" />
+                    <h4 className="font-semibold">Repeat Customers</h4>
+                    <div className="text-2xl font-bold text-blue-600">68.9%</div>
+                    <p className="text-xs text-gray-600">Strong loyalty rate</p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recent Transactions */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Clock className="h-5 w-5 text-gray-500" />
+                Recent Revenue Activity
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { type: "Product Sale", item: "Vintage Denim Jacket", amount: "$129.00", customer: "@fashionlover_23", time: "1 hour ago", status: "Completed" },
+                  { type: "Token Purchase", item: "Creator Tokens", amount: "$245.00", customer: "@style_enthusiast", time: "2 hours ago", status: "Completed" },
+                  { type: "NFT Sale", item: "Exclusive Style Collection #3", amount: "$478.00", customer: "@crypto_collector", time: "3 hours ago", status: "Completed" },
+                  { type: "Virtual Gift", item: "Golden Rose Bundle", amount: "$34.99", customer: "@trendsetter_vip", time: "4 hours ago", status: "Completed" },
+                  { type: "Product Sale", item: "Premium Handbag", amount: "$389.00", customer: "@luxury_shopper", time: "5 hours ago", status: "Completed" }
+                ].map((transaction, i) => (
+                  <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-2 h-2 rounded-full ${
+                        transaction.type === 'Product Sale' ? 'bg-green-500' :
+                        transaction.type === 'Token Purchase' ? 'bg-blue-500' :
+                        transaction.type === 'NFT Sale' ? 'bg-purple-500' : 'bg-yellow-500'
+                      }`} />
+                      <div>
+                        <div className="font-medium text-sm">{transaction.type}</div>
+                        <div className="text-xs text-gray-600">{transaction.item}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-medium text-sm text-green-600">{transaction.amount}</div>
+                      <div className="text-xs text-gray-600">{transaction.customer}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-600">{transaction.time}</div>
+                      <Badge className="bg-green-100 text-green-700 text-xs">{transaction.status}</Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Revenue Goals & Predictions */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-red-500" />
+                  Revenue Goals
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Monthly Goal</span>
+                      <span className="text-red-600 font-bold">$5,000</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-red-500 h-2 rounded-full" style={{ width: '65%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">$3,247 achieved (65% complete)</div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Quarterly Goal</span>
+                      <span className="text-blue-600 font-bold">$12,000</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '72%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">$8,640 achieved (72% complete)</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-green-500" />
+                  Revenue Predictions
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="font-medium mb-2">Next Month Forecast</div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">$4,156</div>
+                    <div className="text-sm text-gray-600">Based on current trends (+28% growth)</div>
+                  </div>
+                  <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="font-medium mb-2">AI Optimization Potential</div>
+                    <div className="text-2xl font-bold text-purple-600 mb-1">+$847</div>
+                    <div className="text-sm text-gray-600">Additional monthly revenue with AI recommendations</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Revenue Optimization Tools */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5 text-yellow-500" />
+                Revenue Optimization Tools
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <div className="text-center space-y-2">
+                    <Zap className="h-8 w-8 text-yellow-600 mx-auto" />
+                    <h4 className="font-semibold">Price Optimization</h4>
+                    <p className="text-xs text-gray-600">AI-powered pricing recommendations</p>
+                    <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
+                      Optimize Prices
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="text-center space-y-2">
+                    <Target className="h-8 w-8 text-green-600 mx-auto" />
+                    <h4 className="font-semibold">Campaign Manager</h4>
+                    <p className="text-xs text-gray-600">Revenue-focused marketing campaigns</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      Create Campaign
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="text-center space-y-2">
+                    <BarChart3 className="h-8 w-8 text-blue-600 mx-auto" />
+                    <h4 className="font-semibold">Analytics Export</h4>
+                    <p className="text-xs text-gray-600">Detailed revenue reports and insights</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      Export Data
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('revenueDashboard')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
               Export Report
             </Button>
           </div>
