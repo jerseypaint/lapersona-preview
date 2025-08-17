@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SingleSpaceReminder } from '@/components/single-space-reminder';
 import {
   Video, Users, Play, Pause, Volume2, MessageSquare, Gift, Heart,
   Crown, Star, Activity, Eye, Clock, Zap, Settings, Monitor
@@ -18,6 +19,9 @@ export default function SingleSpaceWatchParty() {
   return (
     <div className="min-h-screen bg-white text-black">
       <div className="max-w-7xl mx-auto p-6 space-y-8">
+        {/* Single Space Confirmation */}
+        <SingleSpaceReminder />
+
         {/* Header - Single Space Focus */}
         <div className="flex justify-between items-center">
           <div>
