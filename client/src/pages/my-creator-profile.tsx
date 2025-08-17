@@ -1211,7 +1211,7 @@ export default function MyCreatorProfile() {
                     <Coins className="h-4 w-4 mr-2" />
                     Manage Tokens
                   </Button>
-                  <Button onClick={() => setShowTokenDetailsDialog(true)} className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Button onClick={() => openDialog('tokenDetailsDialog')} className="bg-blue-600 text-white hover:bg-blue-700">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Token Analytics
                   </Button>
@@ -1255,11 +1255,11 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Charity & Fundraising</h3>
                 <div className="flex gap-2">
-                  <Button onClick={() => setShowCreateCampaign(true)} className="bg-red-600 text-white hover:bg-red-700">
+                  <Button onClick={() => openDialog('createCampaign')} className="bg-red-600 text-white hover:bg-red-700">
                     <Heart className="h-4 w-4 mr-2" />
                     Start Campaign
                   </Button>
-                  <Button onClick={() => setShowDonateDialog(true)} className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={() => openDialog('donateDialog')} className="bg-green-600 text-white hover:bg-green-700">
                     <DollarSign className="h-4 w-4 mr-2" />
                     Donate
                   </Button>
@@ -1342,7 +1342,7 @@ export default function MyCreatorProfile() {
                   <p className="text-gray-600 mt-1 text-sm sm:text-base">Connect with your audience through live streaming and virtual gifts</p>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <Button onClick={() => setShowGoLiveDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={() => openDialog('goLiveDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     Go Live<span className="hidden sm:inline"> Now</span>
                   </Button>
@@ -1625,11 +1625,11 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-xl font-bold text-black">Creator Challenges Hub</h3>
                 <div className="flex gap-3">
-                  <Button onClick={() => setShowCreateChallengeDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={() => openDialog('createChallengeDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Plus className="h-4 w-4 mr-2" />
                     Create Challenge
                   </Button>
-                  <Button onClick={() => setShowChallengeManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={() => openDialog('challengeManagerDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Settings className="h-4 w-4 mr-2" />
                     Manage Challenges
                   </Button>
@@ -2991,7 +2991,7 @@ export default function MyCreatorProfile() {
                   description: "Your profile and settings have been saved with advanced AI optimization.",
                   duration: 3000,
                 });
-                setShowEditProfile(false);
+                closeDialog('editProfile');
               }}
               className="bg-black hover:bg-gray-800 text-white"
             >
@@ -3003,7 +3003,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Create Campaign Dialog */}
-      <Dialog open={showCreateCampaign} onOpenChange={setShowCreateCampaign}>
+      <Dialog open={dialogStates.createCampaign} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createCampaign: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -3147,7 +3147,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateCampaign(false)} 
+              onClick={() => closeDialog('createCampaign')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -3160,7 +3160,7 @@ export default function MyCreatorProfile() {
                   description: "Your charity campaign is now live and accepting donations.",
                   duration: 3000,
                 });
-                setShowCreateCampaign(false);
+                closeDialog('createCampaign');
               }}
               className="bg-red-600 hover:bg-red-700 text-white"
             >
@@ -3172,7 +3172,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Donate Dialog */}
-      <Dialog open={showDonateDialog} onOpenChange={setShowDonateDialog}>
+      <Dialog open={dialogStates.donateDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, donateDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -3306,7 +3306,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowDonateDialog(false)} 
+              onClick={() => closeDialog('donateDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
