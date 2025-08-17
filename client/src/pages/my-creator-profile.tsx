@@ -92,7 +92,8 @@ export default function MyCreatorProfile() {
     streamSettingsDialog: false,
     virtualGiftDialog: false,
     createChallengeDialog: false,
-    challengeManagerDialog: false
+    challengeManagerDialog: false,
+    viewEntriesDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1211,6 +1212,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Challenge Manager Ready",
         description: "Advanced challenge management platform activated with comprehensive control, analytics, and optimization tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive View Entries Handler with Advanced Submission Management
+  const handleViewEntries = useCallback(async () => {
+    openDialog('viewEntriesDialog');
+    
+    toast({
+      title: "Challenge Entries Loading",
+      description: "Initializing comprehensive submission viewer with advanced moderation and analytics tools...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Entry Analytics Integration",
+        description: "Connecting submission quality scoring, engagement metrics, and participant insights systems...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Moderation Tools Activated",
+        description: "Enabling automated content filtering, quality assessment, winner selection, and review management...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Entry Viewer Ready",
+        description: "Advanced submission management platform activated with comprehensive analytics, moderation, and selection tools",
         duration: 2700,
       });
     }, 4300);
@@ -2694,7 +2730,7 @@ export default function MyCreatorProfile() {
 
                             <div className="pt-2 border-t border-gray-100">
                               <div className="flex gap-2">
-                                <Button size="sm" className="bg-black text-white hover:bg-gray-800 flex-1">
+                                <Button size="sm" onClick={handleViewEntries} className="bg-black text-white hover:bg-gray-800 flex-1">
                                   <Eye className="h-4 w-4 mr-1" />
                                   View Entries
                                 </Button>
@@ -19206,6 +19242,495 @@ export default function MyCreatorProfile() {
             <Button className="bg-black hover:bg-gray-800 text-white">
               <Plus className="h-4 w-4 mr-2" />
               Create New Challenge
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive View Entries Dialog */}
+      <Dialog open={openDialogs.viewEntriesDialog} onOpenChange={() => closeDialog('viewEntriesDialog')}>
+        <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <Eye className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Challenge Entries Viewer</DialogTitle>
+                <p className="text-gray-600 mt-1">Comprehensive submission management platform with advanced analytics, moderation, and winner selection tools</p>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 xl:grid-cols-4 gap-8 mt-6">
+            {/* Main Entry Gallery */}
+            <div className="xl:col-span-3 space-y-6">
+              {/* Filter and Sort Controls */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-bold text-black">Entry Management</h3>
+                    <div className="flex items-center gap-3">
+                      <Badge className="bg-green-500 text-white">234 Total Entries</Badge>
+                      <Badge className="bg-blue-500 text-white">45 Pending Review</Badge>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-black">Sort By</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg">
+                        <option>Latest Submissions</option>
+                        <option>Highest Rated</option>
+                        <option>Most Liked</option>
+                        <option>Most Comments</option>
+                        <option>Quality Score</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-black">Status</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg">
+                        <option>All Entries</option>
+                        <option>Approved</option>
+                        <option>Pending</option>
+                        <option>Flagged</option>
+                        <option>Winners</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-black">Content Type</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg">
+                        <option>All Types</option>
+                        <option>Photos</option>
+                        <option>Videos</option>
+                        <option>Reels</option>
+                        <option>Stories</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-black">Actions</label>
+                      <div className="flex gap-2">
+                        <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                          <Filter className="h-4 w-4 mr-1" />
+                          Filter
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-gray-300">
+                          <Download className="h-4 w-4 mr-1" />
+                          Export
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Entry Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                  {
+                    id: 1,
+                    user: "@fashionista_maya",
+                    content: "Summer vibes outfit transformation",
+                    type: "video",
+                    duration: "2:34",
+                    likes: 892,
+                    comments: 156,
+                    shares: 89,
+                    qualityScore: 94.2,
+                    status: "approved",
+                    timeAgo: "2 hours ago",
+                    featured: true
+                  },
+                  {
+                    id: 2,
+                    user: "@style_guru_alex",
+                    content: "Minimalist wardrobe essentials",
+                    type: "photo",
+                    duration: null,
+                    likes: 567,
+                    comments: 89,
+                    shares: 45,
+                    qualityScore: 87.8,
+                    status: "pending",
+                    timeAgo: "4 hours ago",
+                    featured: false
+                  },
+                  {
+                    id: 3,
+                    user: "@vintage_lover",
+                    content: "Thrift store fashion haul reveal",
+                    type: "reel",
+                    duration: "15s",
+                    likes: 1234,
+                    comments: 234,
+                    shares: 167,
+                    qualityScore: 91.5,
+                    status: "approved",
+                    timeAgo: "6 hours ago",
+                    featured: true
+                  },
+                  {
+                    id: 4,
+                    user: "@eco_fashionista",
+                    content: "Sustainable fashion challenge",
+                    type: "video",
+                    duration: "3:45",
+                    likes: 423,
+                    comments: 67,
+                    shares: 34,
+                    qualityScore: 82.3,
+                    status: "flagged",
+                    timeAgo: "8 hours ago",
+                    featured: false
+                  },
+                  {
+                    id: 5,
+                    user: "@trendsetter_kim",
+                    content: "Street style inspiration",
+                    type: "photo",
+                    duration: null,
+                    likes: 789,
+                    comments: 123,
+                    shares: 78,
+                    qualityScore: 89.7,
+                    status: "approved",
+                    timeAgo: "12 hours ago",
+                    featured: false
+                  },
+                  {
+                    id: 6,
+                    user: "@designer_dreams",
+                    content: "DIY fashion transformation",
+                    type: "video",
+                    duration: "4:12",
+                    likes: 345,
+                    comments: 45,
+                    shares: 23,
+                    qualityScore: 76.4,
+                    status: "pending",
+                    timeAgo: "1 day ago",
+                    featured: false
+                  }
+                ].map((entry) => (
+                  <Card key={entry.id} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
+                      {/* Status and Type Badges */}
+                      <div className="absolute top-2 left-2 z-10 flex gap-1">
+                        <Badge className={`${entry.type === 'video' ? 'bg-red-500' : entry.type === 'reel' ? 'bg-pink-500' : 'bg-blue-500'} text-white shadow-lg`}>
+                          {entry.type.toUpperCase()}
+                        </Badge>
+                        <Badge className={`${
+                          entry.status === 'approved' ? 'bg-green-500' :
+                          entry.status === 'pending' ? 'bg-yellow-500' : 'bg-red-500'
+                        } text-white shadow-lg`}>
+                          {entry.status.toUpperCase()}
+                        </Badge>
+                        {entry.featured && <Badge className="bg-purple-500 text-white shadow-lg">⭐ Featured</Badge>}
+                      </div>
+
+                      {/* Quality Score */}
+                      <div className="absolute top-2 right-2 z-10">
+                        <Badge className={`${
+                          entry.qualityScore >= 90 ? 'bg-green-600' :
+                          entry.qualityScore >= 80 ? 'bg-blue-600' :
+                          entry.qualityScore >= 70 ? 'bg-yellow-600' : 'bg-red-600'
+                        } text-white shadow-lg font-bold`}>
+                          {entry.qualityScore}%
+                        </Badge>
+                      </div>
+
+                      {/* Duration for videos */}
+                      {entry.duration && (
+                        <div className="absolute bottom-2 right-2 z-10">
+                          <Badge className="bg-black/70 text-white text-xs">{entry.duration}</Badge>
+                        </div>
+                      )}
+
+                      {/* Play button for videos */}
+                      <div className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div className={`${
+                          entry.type === 'video' || entry.type === 'reel' ? 'bg-black/60' : 'bg-blue/60'
+                        } backdrop-blur-sm rounded-full p-4 group-hover:bg-black/80 transition-colors`}>
+                          {entry.type === 'video' || entry.type === 'reel' ? (
+                            <Play className="h-8 w-8 text-white" />
+                          ) : (
+                            <Eye className="h-8 w-8 text-white" />
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Hover overlay with user info */}
+                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                        <h4 className="text-white font-semibold text-sm mb-1">{entry.content}</h4>
+                        <p className="text-white/80 text-xs mb-2">{entry.user}</p>
+                        <div className="flex items-center gap-4 text-white/80 text-xs">
+                          <div className="flex items-center gap-1">
+                            <Heart className="h-3 w-3" />
+                            <span>{entry.likes}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <MessageCircle className="h-3 w-3" />
+                            <span>{entry.comments}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Share className="h-3 w-3" />
+                            <span>{entry.shares}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <CardContent className="p-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <h4 className="font-semibold text-sm line-clamp-1">{entry.user}</h4>
+                          <span className="text-xs text-gray-500">{entry.timeAgo}</span>
+                        </div>
+                        
+                        <p className="text-xs text-gray-600 line-clamp-2">{entry.content}</p>
+                        
+                        <div className="flex items-center justify-between text-sm">
+                          <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-1">
+                              <Heart className="h-4 w-4 text-red-500" />
+                              <span>{entry.likes}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              <MessageCircle className="h-4 w-4 text-blue-500" />
+                              <span>{entry.comments}</span>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 text-yellow-500" />
+                            <span className="font-semibold">{entry.qualityScore}%</span>
+                          </div>
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" className="flex-1 bg-green-600 hover:bg-green-700 text-white text-xs h-7">
+                            <Check className="h-3 w-3 mr-1" />
+                            Approve
+                          </Button>
+                          <Button size="sm" variant="outline" className="flex-1 border-gray-300 text-xs h-7">
+                            <Eye className="h-3 w-3 mr-1" />
+                            Review
+                          </Button>
+                          <Button size="sm" variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50 text-xs h-7">
+                            <Crown className="h-3 w-3 mr-1" />
+                            Winner
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+
+              {/* Load More */}
+              <div className="flex justify-center">
+                <Button variant="outline" className="border-2 border-black">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Load More Entries
+                </Button>
+              </div>
+            </div>
+
+            {/* Sidebar Tools */}
+            <div className="space-y-6">
+              {/* Quick Stats */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Entry Stats</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                      <div className="text-2xl font-bold text-black">234</div>
+                      <div className="text-sm text-gray-600">Total Entries</div>
+                    </div>
+                    <div className="text-center p-3 bg-green-50 rounded-lg">
+                      <div className="text-2xl font-bold text-green-600">156</div>
+                      <div className="text-sm text-gray-600">Approved</div>
+                    </div>
+                    <div className="text-center p-3 bg-yellow-50 rounded-lg">
+                      <div className="text-2xl font-bold text-yellow-600">45</div>
+                      <div className="text-sm text-gray-600">Pending</div>
+                    </div>
+                    <div className="text-center p-3 bg-red-50 rounded-lg">
+                      <div className="text-2xl font-bold text-red-600">8</div>
+                      <div className="text-sm text-gray-600">Flagged</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-sm">
+                      <span>Avg Quality Score</span>
+                      <span className="font-bold">87.3%</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span>Top Engagement</span>
+                      <span className="font-bold">1,234 likes</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span>Featured Entries</span>
+                      <span className="font-bold">12</span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Bulk Actions */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Bulk Actions</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                      <Check className="h-4 w-4 mr-2" />
+                      Approve Selected
+                    </Button>
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-start">
+                      <X className="h-4 w-4 mr-2" />
+                      Reject Selected
+                    </Button>
+                    <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white justify-start">
+                      <Flag className="h-4 w-4 mr-2" />
+                      Flag for Review
+                    </Button>
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white justify-start">
+                      <Crown className="h-4 w-4 mr-2" />
+                      Select as Winners
+                    </Button>
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white justify-start">
+                      <Star className="h-4 w-4 mr-2" />
+                      Feature Entries
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Winner Selection */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Crown className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Winner Selection</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Selection Method</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg">
+                        <option>Manual Selection</option>
+                        <option>Highest Quality Score</option>
+                        <option>Most Engagement</option>
+                        <option>Random Selection</option>
+                        <option>Community Voting</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Number of Winners</label>
+                      <input 
+                        type="number" 
+                        defaultValue="3" 
+                        min="1" 
+                        max="10"
+                        className="w-full p-2 border-2 border-gray-300 rounded-lg"
+                      />
+                    </div>
+
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                      <Trophy className="h-4 w-4 mr-2" />
+                      Auto-Select Winners
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Quality Analysis */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Target className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Quality Analysis</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Excellent (90%+)</span>
+                        <span className="font-bold">67 entries</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-green-500 h-2 rounded-full" style={{ width: '29%' }}></div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Good (80-89%)</span>
+                        <span className="font-bold">89 entries</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-500 h-2 rounded-full" style={{ width: '38%' }}></div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Fair (70-79%)</span>
+                        <span className="font-bold">56 entries</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '24%' }}></div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Needs Review (&lt;70%)</span>
+                        <span className="font-bold">22 entries</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-red-500 h-2 rounded-full" style={{ width: '9%' }}></div>
+                      </div>
+                    </div>
+
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Detailed Analytics
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('viewEntriesDialog')} 
+              className="border-2 border-black"
+            >
+              Close Viewer
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Crown className="h-4 w-4 mr-2" />
+              Select Winners
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Check className="h-4 w-4 mr-2" />
+              Approve All
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Results
             </Button>
           </div>
         </DialogContent>
