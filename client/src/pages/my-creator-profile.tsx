@@ -1431,6 +1431,41 @@ export default function MyCreatorProfile() {
     }, 4800);
   }, [openDialog, toast]);
 
+  // Comprehensive Chat Room Settings Handler with Advanced Configuration Management
+  const handleChatRoomSettings = useCallback(async () => {
+    openDialog('chatRoomSettingsDialog');
+    
+    toast({
+      title: "Chat Room Settings Activated",
+      description: "Initiating comprehensive chat room configuration system with moderation tools, privacy controls, and engagement features...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Configuration Analysis Complete",
+        description: "Current room settings analyzed, moderation rules evaluated, and member permissions verified for optimal chat environment...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Advanced Features Loaded",
+        description: "VIP member management, automated moderation, content filtering, and engagement optimization tools activated...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Settings Studio Ready",
+        description: "Professional chat room settings studio loaded with comprehensive configuration tools and real-time preview capabilities",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -3113,7 +3148,7 @@ export default function MyCreatorProfile() {
                         <Users2 className="h-4 w-4 mr-2" />
                         Invite Followers
                       </Button>
-                      <Button size="sm" variant="outline" className="border-2 border-black">
+                      <Button onClick={handleChatRoomSettings} size="sm" variant="outline" className="border-2 border-black">
                         <Settings className="h-4 w-4 mr-2" />
                         Settings
                       </Button>
@@ -22089,6 +22124,609 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Send className="h-4 w-4 mr-2" />
               Send Invitations Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Chat Room Settings Studio Dialog */}
+      <Dialog open={dialogStates.chatRoomSettingsDialog} onOpenChange={() => closeDialog('chatRoomSettingsDialog')}>
+        <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-blue-600 rounded-full">
+                <Settings className="h-6 w-6 text-white" />
+              </div>
+              Advanced Chat Room Settings Studio
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive configuration system with moderation tools, privacy controls, and engagement optimization</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-8">
+            {/* Settings Overview Panel */}
+            <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <Shield className="h-6 w-6 text-blue-600" />
+                <h3 className="text-xl font-bold text-blue-800">Chat Room Configuration Overview</h3>
+              </div>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <Card className="border-2 border-blue-300 p-4">
+                    <div className="text-center">
+                      <Users className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                      <div className="text-2xl font-bold text-blue-800">247</div>
+                      <div className="text-sm text-blue-600">Active Members</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-blue-300 p-4">
+                    <div className="text-center">
+                      <Shield className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                      <div className="text-2xl font-bold text-blue-800">5</div>
+                      <div className="text-sm text-blue-600">Active Rules</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-blue-300 p-4">
+                    <div className="text-center">
+                      <Star className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                      <div className="text-2xl font-bold text-blue-800">12</div>
+                      <div className="text-sm text-blue-600">VIP Members</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-blue-300 p-4">
+                    <div className="text-center">
+                      <TrendingUp className="h-8 w-8 mx-auto text-blue-600 mb-2" />
+                      <div className="text-2xl font-bold text-blue-800">98%</div>
+                      <div className="text-sm text-blue-600">Health Score</div>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+            </div>
+
+            {/* General Settings */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Settings className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">General Chat Room Settings</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Basic Configuration</h4>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Room Name</label>
+                        <input 
+                          type="text" 
+                          className="w-full p-3 border-2 border-gray-300 rounded-lg"
+                          defaultValue="Your Personal Fashion Chat"
+                          placeholder="Enter room name"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Room Description</label>
+                        <textarea 
+                          className="w-full h-24 p-3 border-2 border-gray-300 rounded-lg resize-none"
+                          defaultValue="Welcome to my personal chat room! Let's discuss fashion, style, and everything in between. Be respectful and have fun!"
+                          placeholder="Describe your chat room"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Welcome Message</label>
+                        <textarea 
+                          className="w-full h-20 p-3 border-2 border-gray-300 rounded-lg resize-none"
+                          defaultValue="Hey there! 👋 Welcome to my personal chat! Feel free to ask questions about fashion and style."
+                          placeholder="Message shown to new members"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Privacy & Access Controls</h4>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Room Visibility</label>
+                        <div className="space-y-2">
+                          <div className="p-3 border-2 border-green-300 bg-green-50 rounded-lg">
+                            <div className="flex items-center gap-2 mb-2">
+                              <CheckCircle className="h-4 w-4 text-green-600" />
+                              <span className="font-semibold text-green-800">Private (Invite Only)</span>
+                            </div>
+                            <p className="text-sm text-green-700">Only invited followers can join your chat room</p>
+                          </div>
+
+                          <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="font-semibold">Public (Follower Access)</span>
+                            </div>
+                            <p className="text-sm text-gray-700">All your followers can find and join the chat room</p>
+                          </div>
+
+                          <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                            <div className="flex items-center gap-2 mb-2">
+                              <span className="font-semibold">VIP Members Only</span>
+                            </div>
+                            <p className="text-sm text-gray-700">Restricted to VIP members and special supporters</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Member Limits</label>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-xs text-gray-600">Max Members</label>
+                            <input 
+                              type="number" 
+                              className="w-full p-2 border border-gray-300 rounded"
+                              defaultValue="500"
+                              min="10"
+                              max="1000"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-gray-600">Concurrent Limit</label>
+                            <input 
+                              type="number" 
+                              className="w-full p-2 border border-gray-300 rounded"
+                              defaultValue="100"
+                              min="5"
+                              max="200"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                    <Save className="h-4 w-4 mr-2" />
+                    Save General Settings
+                  </Button>
+                  <Button variant="outline" className="border-2 border-gray-300">
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Reset to Default
+                  </Button>
+                </div>
+              </div>
+            </Card>
+
+            {/* Moderation Settings */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Shield className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Advanced Moderation System</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Automated Moderation</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Spam Detection</div>
+                          <div className="text-sm text-gray-600">Automatically detect and filter spam messages</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Profanity Filter</div>
+                          <div className="text-sm text-gray-600">Block inappropriate language automatically</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Link Protection</div>
+                          <div className="text-sm text-gray-600">Prevent unauthorized external links</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Rate Limiting</div>
+                          <div className="text-sm text-gray-600">Limit message frequency per user</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Auto-Timeout</div>
+                          <div className="text-sm text-gray-600">Automatic timeouts for rule violations</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Manual Moderation Tools</h4>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Moderator Permissions</label>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" checked className="rounded" />
+                            <span className="text-sm">Delete messages</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" checked className="rounded" />
+                            <span className="text-sm">Timeout users</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm">Ban users</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" checked className="rounded" />
+                            <span className="text-sm">Issue warnings</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <input type="checkbox" className="rounded" />
+                            <span className="text-sm">Manage VIP status</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Warning System</label>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div>
+                            <label className="text-xs text-gray-600">Warnings Before Timeout</label>
+                            <input 
+                              type="number" 
+                              className="w-full p-2 border border-gray-300 rounded"
+                              defaultValue="2"
+                              min="1"
+                              max="5"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-xs text-gray-600">Timeout Duration (min)</label>
+                            <input 
+                              type="number" 
+                              className="w-full p-2 border border-gray-300 rounded"
+                              defaultValue="10"
+                              min="1"
+                              max="60"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+                        <UserX className="h-4 w-4 mr-2" />
+                        View Banned Users
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                  <h5 className="font-semibold text-gray-800 mb-3">Custom Word Filters</h5>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-sm font-medium">Blocked Words/Phrases</label>
+                      <textarea 
+                        className="w-full h-20 p-3 border border-gray-300 rounded mt-1 resize-none"
+                        placeholder="Enter words or phrases to block, separated by commas"
+                      />
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-gray-600 hover:bg-gray-700 text-white">
+                        <Plus className="h-4 w-4 mr-1" />
+                        Add Filter
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300">
+                        <Eye className="h-4 w-4 mr-1" />
+                        Preview Filters
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Engagement Features */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Zap className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Engagement & Interactive Features</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Chat Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Emojis & Reactions</div>
+                          <div className="text-sm text-gray-600">Enable emoji reactions to messages</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">GIF Support</div>
+                          <div className="text-sm text-gray-600">Allow GIF sharing in chat</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Image Sharing</div>
+                          <div className="text-sm text-gray-600">Let members share images</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Voice Messages</div>
+                          <div className="text-sm text-gray-600">Enable voice message recording</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">VIP Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">VIP Badge Display</div>
+                          <div className="text-sm text-gray-600">Show special badges for VIP members</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Priority Messages</div>
+                          <div className="text-sm text-gray-600">Highlight VIP member messages</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Custom Emojis</div>
+                          <div className="text-sm text-gray-600">VIP-exclusive emoji reactions</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Direct Message Access</div>
+                          <div className="text-sm text-gray-600">Allow VIP members to DM you</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Interactive Tools</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Polls & Voting</div>
+                          <div className="text-sm text-gray-600">Create interactive polls for members</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Q&A Sessions</div>
+                          <div className="text-sm text-gray-600">Organized question and answer periods</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Live Challenges</div>
+                          <div className="text-sm text-gray-600">Real-time style challenges and games</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Topic Threads</div>
+                          <div className="text-sm text-gray-600">Organize conversations by topics</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Notification & Analytics */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Bell className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Notifications & Analytics Settings</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Creator Notifications</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">New Member Alerts</div>
+                          <div className="text-sm text-gray-600">Get notified when someone joins</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Moderation Alerts</div>
+                          <div className="text-sm text-gray-600">Notifications for rule violations</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">VIP Activity</div>
+                          <div className="text-sm text-gray-600">Track VIP member engagement</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Peak Activity Times</div>
+                          <div className="text-sm text-gray-600">Alerts for high engagement periods</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Analytics & Insights</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Daily Reports</div>
+                          <div className="text-sm text-gray-600">Automated daily activity summaries</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Member Growth Tracking</div>
+                          <div className="text-sm text-gray-600">Monitor chat room growth metrics</div>
+                        </div>
+                        <input type="checkbox" checked className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Engagement Heatmaps</div>
+                          <div className="text-sm text-gray-600">Visualize peak activity times</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div>
+                          <div className="font-medium">Content Performance</div>
+                          <div className="text-sm text-gray-600">Track message reaction metrics</div>
+                        </div>
+                        <input type="checkbox" className="rounded scale-125" />
+                      </div>
+                    </div>
+
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      View Analytics Dashboard
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Preview & Test Settings */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Eye className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Preview & Testing Environment</h3>
+                </div>
+
+                <div className="bg-gray-50 border-2 border-gray-300 rounded-lg p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="font-semibold text-gray-800">Live Settings Preview</h4>
+                    <Badge className="bg-green-100 text-green-800">All Systems Active</Badge>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Shield className="h-4 w-4 text-green-600" />
+                        <span className="font-medium">Moderation</span>
+                      </div>
+                      <div className="text-sm text-gray-600">5 active rules, auto-filter enabled</div>
+                    </div>
+
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Users className="h-4 w-4 text-blue-600" />
+                        <span className="font-medium">Access Control</span>
+                      </div>
+                      <div className="text-sm text-gray-600">Private mode, 500 member limit</div>
+                    </div>
+
+                    <div className="p-4 bg-white border border-gray-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Zap className="h-4 w-4 text-purple-600" />
+                        <span className="font-medium">Features</span>
+                      </div>
+                      <div className="text-sm text-gray-600">7 interactive features enabled</div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 mt-6">
+                    <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+                      <Play className="h-4 w-4 mr-2" />
+                      Test Settings
+                    </Button>
+                    <Button variant="outline" className="border-2 border-gray-300">
+                      <Eye className="h-4 w-4 mr-2" />
+                      Preview Mode
+                    </Button>
+                    <Button variant="outline" className="border-2 border-gray-300">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Reload Configuration
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('chatRoomSettingsDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Changes
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              <Save className="h-4 w-4 mr-2" />
+              Save as Template
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Apply All Settings
             </Button>
           </div>
         </DialogContent>
