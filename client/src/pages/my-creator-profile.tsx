@@ -31,7 +31,7 @@ import {
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
-  MessageSquareText, Users2, Hash, Mic2, Phone, PhoneCall,
+  MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2
 } from "lucide-react";
 import { motion } from "framer-motion";
