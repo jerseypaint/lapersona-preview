@@ -85,7 +85,8 @@ export default function MyCreatorProfile() {
     tokenDetailsDialog: false,
     stakeTokensDialog: false,
     createCampaign: false,
-    donateDialog: false
+    donateDialog: false,
+    goLiveDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -994,6 +995,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Donation Platform Ready",
         description: "Advanced donation platform activated with secure payments, impact tracking, and charity verification",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Go Live Handler with Advanced Live Streaming Platform
+  const handleGoLive = useCallback(async () => {
+    openDialog('goLiveDialog');
+    
+    toast({
+      title: "Live Streaming Platform Activating",
+      description: "Launching comprehensive live streaming and audience engagement platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Stream Configuration Loading",
+        description: "Initializing multi-camera setup, quality optimization, and audience interaction tools...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Real-Time Engagement Systems",
+        description: "Connecting live chat, virtual gifts, audience analytics, and monetization tools...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Live Streaming Studio Ready",
+        description: "Advanced live streaming platform activated with professional broadcasting and engagement features",
         duration: 2700,
       });
     }, 4300);
@@ -2010,7 +2046,7 @@ export default function MyCreatorProfile() {
                   <p className="text-gray-600 mt-1 text-sm sm:text-base">Connect with your audience through live streaming and virtual gifts</p>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <Button onClick={() => openDialog('goLiveDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={handleGoLive} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     Go Live<span className="hidden sm:inline"> Now</span>
                   </Button>
@@ -16297,6 +16333,619 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <DollarSign className="h-4 w-4 mr-2" />
               Make Donation
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Go Live Dialog */}
+      <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goLiveDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[95vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-5 w-5 text-red-500" />
+              Advanced Live Streaming & Broadcasting Platform
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Live Streaming Overview Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-red-50 to-red-100">
+                <div className="text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <Video className="h-6 w-6 text-red-600" />
+                    <Badge className="bg-red-500 text-white text-xs animate-pulse">LIVE</Badge>
+                  </div>
+                  <h4 className="font-bold text-sm">Current Viewers</h4>
+                  <div className="text-3xl font-black text-red-600">2,341</div>
+                  <div className="text-xs text-red-600 font-medium">+234 last 10min</div>
+                  <div className="text-xs text-gray-600">Peak: 3,450</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="text-center space-y-2">
+                  <Clock className="h-6 w-6 text-blue-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Stream Duration</h4>
+                  <div className="text-3xl font-black text-blue-600">2:15:43</div>
+                  <div className="text-xs text-blue-600 font-medium">HD Quality</div>
+                  <div className="text-xs text-gray-600">60 FPS stable</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-green-50 to-green-100">
+                <div className="text-center space-y-2">
+                  <Gift className="h-6 w-6 text-green-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Gifts Received</h4>
+                  <div className="text-3xl font-black text-green-600">47</div>
+                  <div className="text-xs text-green-600 font-medium">$1,247 value</div>
+                  <div className="text-xs text-gray-600">3 super gifts ⭐</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-purple-50 to-purple-100">
+                <div className="text-center space-y-2">
+                  <MessageSquare className="h-6 w-6 text-purple-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Chat Messages</h4>
+                  <div className="text-3xl font-black text-purple-600">892</div>
+                  <div className="text-xs text-purple-600 font-medium">+45/min rate</div>
+                  <div className="text-xs text-gray-600">High engagement</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Main Live Streaming Interface */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Live Stream Setup & Controls */}
+              <Card className="border-2 border-black p-6 lg:col-span-2">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Video className="h-5 w-5 text-red-500" />
+                  Live Stream Studio
+                </h3>
+                <div className="space-y-6">
+                  {/* Stream Preview */}
+                  <div className="aspect-video bg-black rounded-lg relative overflow-hidden border-2 border-gray-300">
+                    <div className="absolute top-4 left-4 z-10 flex gap-2">
+                      <Badge className="bg-red-500 text-white animate-pulse">● LIVE</Badge>
+                      <Badge className="bg-black/70 text-white backdrop-blur-sm">HD 1080p</Badge>
+                      <Badge className="bg-black/70 text-white backdrop-blur-sm">60 FPS</Badge>
+                    </div>
+                    <div className="absolute top-4 right-4 z-10 flex gap-2">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
+                        <Settings className="h-4 w-4" />
+                      </Button>
+                      <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90">
+                        <Volume2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                    
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center space-y-4 text-white">
+                        <div className="relative">
+                          <Video className="h-16 w-16 mx-auto text-white/80" />
+                          <div className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center">
+                            <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <h4 className="text-lg font-semibold">Fashion Q&A Live Session</h4>
+                          <p className="text-white/80 text-sm">Ask me anything about style trends!</p>
+                        </div>
+                        <div className="flex items-center justify-center gap-6 text-sm">
+                          <div className="flex items-center gap-2">
+                            <Eye className="h-4 w-4" />
+                            <span>2,341 watching</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Clock className="h-4 w-4" />
+                            <span>2:15:43</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Live Chat Overlay */}
+                    <div className="absolute bottom-4 right-4 w-80 max-h-40 bg-black/60 backdrop-blur-sm rounded-lg p-3 overflow-y-auto">
+                      <div className="space-y-2 text-xs">
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center text-white text-xs font-bold">S</div>
+                          <div>
+                            <div className="text-blue-400 font-medium">StyleQueen23</div>
+                            <div className="text-white">Love your outfit today! 💖</div>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs font-bold">F</div>
+                          <div>
+                            <div className="text-green-400 font-medium">FashionLover89</div>
+                            <div className="text-white">Where did you get that blazer?</div>
+                          </div>
+                        </div>
+                        <div className="flex items-start gap-2">
+                          <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">T</div>
+                          <div>
+                            <div className="text-purple-400 font-medium">TrendSetter</div>
+                            <div className="text-white">🎁 Sent a super gift!</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stream Controls */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Broadcasting Controls */}
+                    <Card className="border border-gray-200 p-4">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <Settings className="h-4 w-4" />
+                        Stream Controls
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Camera</span>
+                          <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">
+                            <Camera className="h-3 w-3 mr-1" />
+                            ON
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Microphone</span>
+                          <Button size="sm" className="bg-green-500 hover:bg-green-600 text-white">
+                            <Mic className="h-3 w-3 mr-1" />
+                            ON
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Screen Share</span>
+                          <Button size="sm" variant="outline" className="border border-gray-300">
+                            <Monitor className="h-3 w-3 mr-1" />
+                            OFF
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Chat Moderation</span>
+                          <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
+                            <Shield className="h-3 w-3 mr-1" />
+                            AUTO
+                          </Button>
+                        </div>
+                      </div>
+                    </Card>
+
+                    {/* Stream Quality Settings */}
+                    <Card className="border border-gray-200 p-4">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <Zap className="h-4 w-4" />
+                        Quality Settings
+                      </h4>
+                      <div className="space-y-3">
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium">Resolution</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>1920x1080 (HD)</option>
+                            <option>1280x720 (HD)</option>
+                            <option>854x480 (SD)</option>
+                          </select>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium">Frame Rate</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>60 FPS</option>
+                            <option>30 FPS</option>
+                            <option>24 FPS</option>
+                          </select>
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-sm font-medium">Bitrate</label>
+                          <select className="w-full p-2 border border-gray-300 rounded text-sm">
+                            <option>6000 kbps (Ultra)</option>
+                            <option>4500 kbps (High)</option>
+                            <option>3000 kbps (Medium)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+
+                  {/* Stream Information */}
+                  <Card className="border border-gray-200 p-4">
+                    <h4 className="font-semibold mb-3">Stream Information</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <label className="text-sm font-medium">Stream Title</label>
+                          <input 
+                            type="text" 
+                            defaultValue="Fashion Q&A Live Session"
+                            className="w-full p-3 border border-gray-300 rounded"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-sm font-medium">Category</label>
+                          <select className="w-full p-3 border border-gray-300 rounded">
+                            <option>Fashion & Style</option>
+                            <option>Lifestyle</option>
+                            <option>Shopping</option>
+                            <option>Beauty</option>
+                            <option>Education</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div className="space-y-1">
+                          <label className="text-sm font-medium">Tags</label>
+                          <input 
+                            type="text" 
+                            placeholder="fashion, style, Q&A, trends"
+                            className="w-full p-3 border border-gray-300 rounded"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-sm font-medium">Language</label>
+                          <select className="w-full p-3 border border-gray-300 rounded">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+
+                  {/* Stream Actions */}
+                  <div className="flex gap-3">
+                    <Button className="flex-1 bg-red-600 hover:bg-red-700 text-white">
+                      <Video className="h-4 w-4 mr-2" />
+                      Start Streaming
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Settings
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Test Stream
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Live Chat & Engagement */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <MessageSquare className="h-5 w-5 text-blue-500" />
+                  Live Engagement
+                </h3>
+                <div className="space-y-4">
+                  {/* Live Chat */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Live Chat</h4>
+                    <div className="h-64 bg-gray-50 rounded-lg border p-3 overflow-y-auto">
+                      <div className="space-y-3 text-sm">
+                        {[
+                          { 
+                            id: 1, 
+                            user: 'StyleQueen23', 
+                            message: 'Love your outfit today! 💖', 
+                            time: '2m ago',
+                            verified: true,
+                            gift: null
+                          },
+                          { 
+                            id: 2, 
+                            user: 'FashionLover89', 
+                            message: 'Where did you get that blazer?', 
+                            time: '3m ago',
+                            verified: false,
+                            gift: null
+                          },
+                          { 
+                            id: 3, 
+                            user: 'TrendSetter', 
+                            message: 'Amazing styling tips!', 
+                            time: '4m ago',
+                            verified: true,
+                            gift: { type: 'super', value: '$25' }
+                          },
+                          { 
+                            id: 4, 
+                            user: 'StyleGuru', 
+                            message: 'Can you show more sustainable brands?', 
+                            time: '5m ago',
+                            verified: false,
+                            gift: null
+                          },
+                          { 
+                            id: 5, 
+                            user: 'FashionFan', 
+                            message: 'This is so helpful! Thank you!', 
+                            time: '6m ago',
+                            verified: false,
+                            gift: { type: 'regular', value: '$5' }
+                          }
+                        ].map((chat) => (
+                          <div key={chat.id} className="flex items-start gap-2">
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ${
+                              chat.user.includes('Queen') ? 'bg-blue-500' :
+                              chat.user.includes('Lover') ? 'bg-green-500' :
+                              chat.user.includes('Setter') ? 'bg-purple-500' :
+                              chat.user.includes('Guru') ? 'bg-orange-500' :
+                              'bg-pink-500'
+                            }`}>
+                              {chat.user[0]}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-sm">{chat.user}</span>
+                                {chat.verified && (
+                                  <Badge className="bg-blue-100 text-blue-600 text-xs">✓</Badge>
+                                )}
+                                {chat.gift && (
+                                  <Badge className={`text-xs ${
+                                    chat.gift.type === 'super' ? 'bg-purple-100 text-purple-600' :
+                                    'bg-yellow-100 text-yellow-600'
+                                  }`}>
+                                    🎁 {chat.gift.value}
+                                  </Badge>
+                                )}
+                                <span className="text-xs text-gray-500">{chat.time}</span>
+                              </div>
+                              <div className="text-sm text-gray-700 mt-1">{chat.message}</div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    
+                    {/* Chat Input */}
+                    <div className="flex gap-2">
+                      <input 
+                        type="text" 
+                        placeholder="Message your audience..."
+                        className="flex-1 p-2 border border-gray-300 rounded text-sm"
+                      />
+                      <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                        <Send className="h-3 w-3" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Gift Store Quick Access */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Virtual Gifts</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { name: 'Heart', emoji: '💖', price: '$1' },
+                        { name: 'Rose', emoji: '🌹', price: '$5' },
+                        { name: 'Crown', emoji: '👑', price: '$10' },
+                        { name: 'Diamond', emoji: '💎', price: '$25' }
+                      ].map((gift) => (
+                        <Card key={gift.name} className="border border-gray-200 p-3 text-center cursor-pointer hover:border-purple-500 hover:bg-purple-50">
+                          <div className="text-2xl mb-1">{gift.emoji}</div>
+                          <div className="text-xs font-medium">{gift.name}</div>
+                          <div className="text-xs text-gray-600">{gift.price}</div>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Moderator Tools */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Moderation</h4>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button size="sm" variant="outline" className="text-xs">
+                        <Shield className="h-3 w-3 mr-1" />
+                        Auto Mod
+                      </Button>
+                      <Button size="sm" variant="outline" className="text-xs">
+                        <Users className="h-3 w-3 mr-1" />
+                        Followers Only
+                      </Button>
+                      <Button size="sm" variant="outline" className="text-xs">
+                        <Clock className="h-3 w-3 mr-1" />
+                        Slow Mode
+                      </Button>
+                      <Button size="sm" variant="outline" className="text-xs">
+                        <AlertCircle className="h-3 w-3 mr-1" />
+                        Report User
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Streaming Features */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  Advanced Features
+                </h3>
+                <div className="space-y-4">
+                  {/* Multi-Camera Setup */}
+                  <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Camera className="h-4 w-4 text-purple-600" />
+                      Multi-Camera Studio
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="text-gray-600">
+                        Switch between multiple camera angles during your stream for professional broadcasting.
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white text-xs">
+                          <Camera className="h-3 w-3 mr-1" />
+                          Main
+                        </Button>
+                        <Button size="sm" variant="outline" className="text-xs">
+                          <Camera className="h-3 w-3 mr-1" />
+                          Close-up
+                        </Button>
+                        <Button size="sm" variant="outline" className="text-xs">
+                          <Camera className="h-3 w-3 mr-1" />
+                          Wide
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Background Effects */}
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-blue-600" />
+                      Background Effects
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="text-gray-600">
+                        Apply virtual backgrounds and effects to enhance your stream.
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <Button size="sm" variant="outline" className="text-xs">
+                          <Sparkles className="h-3 w-3 mr-1" />
+                          Blur
+                        </Button>
+                        <Button size="sm" variant="outline" className="text-xs">
+                          <Sparkles className="h-3 w-3 mr-1" />
+                          Studio
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stream Recording */}
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Camera className="h-4 w-4 text-green-600" />
+                      Stream Recording
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Auto-record streams:</span>
+                        <span className="font-medium text-green-600">Enabled</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Storage used:</span>
+                        <span className="font-medium">2.3 GB / 10 GB</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-green-600 hover:bg-green-700 text-white text-xs">
+                        <Download className="h-3 w-3 mr-1" />
+                        Download Past Streams
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-orange-500" />
+                  Live Analytics
+                </h3>
+                <div className="space-y-4">
+                  {/* Real-time Metrics */}
+                  <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-orange-600" />
+                      Real-time Metrics
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Average watch time:</span>
+                        <span className="font-bold text-orange-600">8m 34s</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Engagement rate:</span>
+                        <span className="font-medium text-green-600">94.2%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>New followers:</span>
+                        <span className="font-medium text-blue-600">+156</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div className="bg-orange-500 h-2 rounded-full" style={{ width: '84%' }} />
+                      </div>
+                      <div className="text-xs text-gray-600 text-center">Stream health: Excellent</div>
+                    </div>
+                  </div>
+
+                  {/* Revenue Tracking */}
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-teal-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-green-600" />
+                      Live Revenue
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>This stream:</span>
+                        <span className="font-bold text-green-600">$1,247</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Gifts received:</span>
+                        <span className="font-medium">47 gifts</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Super gifts:</span>
+                        <span className="font-medium text-purple-600">3 × $25</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Tips total:</span>
+                        <span className="font-medium text-blue-600">$892</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Audience Insights */}
+                  <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Users className="h-4 w-4 text-indigo-600" />
+                      Audience Insights
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Top countries:</span>
+                        <span className="font-medium">US, UK, CA</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Age group:</span>
+                        <span className="font-medium">18-34 (68%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Return viewers:</span>
+                        <span className="font-medium text-indigo-600">78%</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs">
+                        <BarChart3 className="h-3 w-3 mr-1" />
+                        Detailed Analytics
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('goLiveDialog')} 
+              className="border-2 border-black"
+            >
+              Close Stream Studio
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Advanced Settings
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Stream Analytics
+            </Button>
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              <Video className="h-4 w-4 mr-2" />
+              Go Live Now
             </Button>
           </div>
         </DialogContent>
