@@ -9,6 +9,7 @@ Development mode: Auto-login enabled for faster development (bypasses authentica
 Design approach: User absolutely requires clean, static designs without ANY animations or hover effects whatsoever.
 Color scheme: Black backgrounds with white text and white accents consistently applied across all platform components.
 Single Personal Spaces Philosophy: ALL interactive features must use single personal space approach only (never multiple spaces) - this is critical for maintaining intimate creator-follower connections and preventing creator overwhelm.
+Watch Party Design: Only ONE personal watch party allowed per creator - multiple parties would be overwhelming for creators to manage and destroy the intimate, personal connection with followers.
 
 ## Recent Changes
 - **PERSONAL WATCH PARTY PLATFORM - January 2025**: Single intimate synchronized viewing experience for creator-follower connections:
