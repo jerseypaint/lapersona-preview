@@ -5332,6 +5332,379 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* NFT Studio Dialog */}
+      <Dialog open={dialogStates.nftStudio} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, nftStudio: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Diamond className="h-5 w-5 text-purple-500" />
+              Advanced NFT Creation Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* NFT Overview Stats */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Diamond className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">47</div>
+                    <div className="text-sm text-gray-600">Total NFTs Created</div>
+                    <div className="text-xs text-purple-600">+12 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <DollarSign className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">$8,247</div>
+                    <div className="text-sm text-gray-600">Total NFT Revenue</div>
+                    <div className="text-xs text-green-600">+34.2% growth</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Users className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">234</div>
+                    <div className="text-sm text-gray-600">Unique Collectors</div>
+                    <div className="text-xs text-blue-600">+18 new</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">$175</div>
+                    <div className="text-sm text-gray-600">Average Sale Price</div>
+                    <div className="text-xs text-yellow-600">+22% increase</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* NFT Creation Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  AI-Powered NFT Creation
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Brain className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Style Transfer Generator</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Transform your fashion photos into unique artistic NFTs using AI style transfer technology</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <Wand2 className="h-4 w-4 mr-2" />
+                      Generate Art
+                    </Button>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Palette className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Fashion Portrait AI</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Create stunning fashion portraits and style variations with advanced AI modeling</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Create Portrait
+                    </Button>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Sparkles className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Generative Fashion NFTs</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Generate unique fashion-themed NFT collections with algorithmic design patterns</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Generate Collection
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Upload className="h-5 w-5 text-green-500" />
+                  Traditional NFT Upload
+                </h3>
+                <div className="space-y-4">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                    <Upload className="h-12 w-12 mx-auto mb-3 text-gray-400" />
+                    <h4 className="font-semibold text-lg mb-2">Upload Your Artwork</h4>
+                    <p className="text-sm text-gray-600 mb-4">Support for images, videos, audio, and 3D models</p>
+                    <Button className="bg-black text-white hover:bg-gray-800">
+                      <Upload className="h-4 w-4 mr-2" />
+                      Choose Files
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                      <Image className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                      <p className="text-sm font-medium">Images</p>
+                      <p className="text-xs text-gray-600">JPG, PNG, GIF</p>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                      <Video className="h-8 w-8 mx-auto mb-2 text-gray-600" />
+                      <p className="text-sm font-medium">Videos</p>
+                      <p className="text-xs text-gray-600">MP4, MOV</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* NFT Collections Management */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Layers className="h-5 w-5 text-blue-500" />
+                Your NFT Collections
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  { 
+                    id: 1, 
+                    name: "Fashion Essentials", 
+                    items: 12, 
+                    totalRevenue: "$2,340", 
+                    floorPrice: "$145",
+                    status: "Active",
+                    image: "fashion-collection.jpg"
+                  },
+                  { 
+                    id: 2, 
+                    name: "Vintage Vibes", 
+                    items: 8, 
+                    totalRevenue: "$1,890", 
+                    floorPrice: "$120",
+                    status: "Active",
+                    image: "vintage-collection.jpg"
+                  },
+                  { 
+                    id: 3, 
+                    name: "Street Style", 
+                    items: 15, 
+                    totalRevenue: "$3,456", 
+                    floorPrice: "$98",
+                    status: "Active",
+                    image: "street-collection.jpg"
+                  }
+                ].map((collection) => (
+                  <div key={collection.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center">
+                      <Diamond className="h-12 w-12 text-purple-600" />
+                    </div>
+                    <h4 className="font-semibold mb-2">{collection.name}</h4>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Items:</span>
+                        <span className="font-medium">{collection.items}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Revenue:</span>
+                        <span className="font-medium text-green-600">{collection.totalRevenue}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Floor:</span>
+                        <span className="font-medium">{collection.floorPrice}</span>
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center mt-3">
+                      <Badge className="bg-green-100 text-green-700">{collection.status}</Badge>
+                      <Button size="sm" variant="outline" className="border-gray-300">
+                        Manage
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4">
+                <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Create New Collection
+                </Button>
+              </div>
+            </Card>
+
+            {/* Recent NFT Activity */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5 text-green-500" />
+                Recent NFT Activity
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { type: "Sale", item: "Fashion Portrait #23", price: "$245.00", buyer: "@crypto_fashionista", time: "2 hours ago", status: "Completed" },
+                  { type: "Mint", item: "Vintage Style #15", price: "$180.00", buyer: "@nft_collector_1", time: "4 hours ago", status: "Completed" },
+                  { type: "Offer", item: "Street Wear #8", price: "$125.00", buyer: "@urban_collector", time: "6 hours ago", status: "Pending" },
+                  { type: "Sale", item: "Luxury Collection #5", price: "$395.00", buyer: "@digital_investor", time: "1 day ago", status: "Completed" },
+                  { type: "Mint", item: "AI Generated #12", price: "$220.00", buyer: "@tech_enthusiast", time: "1 day ago", status: "Completed" }
+                ].map((activity, i) => (
+                  <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-2 h-2 rounded-full ${
+                        activity.type === 'Sale' ? 'bg-green-500' :
+                        activity.type === 'Mint' ? 'bg-blue-500' : 'bg-yellow-500'
+                      }`} />
+                      <div>
+                        <div className="font-medium text-sm">{activity.type}</div>
+                        <div className="text-xs text-gray-600">{activity.item}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-medium text-sm text-green-600">{activity.price}</div>
+                      <div className="text-xs text-gray-600">{activity.buyer}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-600">{activity.time}</div>
+                      <Badge className={`text-xs ${
+                        activity.status === 'Completed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                      }`}>
+                        {activity.status}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* NFT Market Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
+                  Market Performance
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Monthly Sales Volume</span>
+                      <span className="text-blue-600 font-bold">$3,247</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '68%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">68% of monthly goal achieved</div>
+                  </div>
+                  <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Collection Value</span>
+                      <span className="text-purple-600 font-bold">$12,847</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '85%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">+24.3% increase this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-red-500" />
+                  NFT Goals & Trends
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 rounded-lg">
+                    <div className="font-medium mb-2">Monthly Minting Goal</div>
+                    <div className="text-2xl font-bold text-red-600 mb-1">15 NFTs</div>
+                    <div className="text-sm text-gray-600">12 minted, 3 remaining</div>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="font-medium mb-2">Top Trending Style</div>
+                    <div className="text-2xl font-bold text-green-600 mb-1">AI Fashion</div>
+                    <div className="text-sm text-gray-600">+156% demand increase</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced NFT Tools */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5 text-yellow-500" />
+                Advanced NFT Tools
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <div className="text-center space-y-2">
+                    <Database className="h-8 w-8 text-yellow-600 mx-auto" />
+                    <h4 className="font-semibold">Batch Minting</h4>
+                    <p className="text-xs text-gray-600">Mint multiple NFTs at once</p>
+                    <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
+                      Batch Mint
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="text-center space-y-2">
+                    <Lock className="h-8 w-8 text-purple-600 mx-auto" />
+                    <h4 className="font-semibold">Rarity Engine</h4>
+                    <p className="text-xs text-gray-600">Calculate NFT rarity scores</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      Analyze Rarity
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="text-center space-y-2">
+                    <TrendingUp className="h-8 w-8 text-blue-600 mx-auto" />
+                    <h4 className="font-semibold">Price Oracle</h4>
+                    <p className="text-xs text-gray-600">AI-powered pricing suggestions</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      Get Price
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="text-center space-y-2">
+                    <Share className="h-8 w-8 text-green-600 mx-auto" />
+                    <h4 className="font-semibold">Cross-Platform</h4>
+                    <p className="text-xs text-gray-600">List on multiple marketplaces</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      List Everywhere
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('nftStudio')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Diamond className="h-4 w-4 mr-2" />
+              Create NFT
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
