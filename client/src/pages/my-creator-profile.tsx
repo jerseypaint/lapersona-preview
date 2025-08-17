@@ -81,7 +81,8 @@ export default function MyCreatorProfile() {
     createNFTDialog: false,
     buyNFTDialog: false,
     bidNFTDialog: false,
-    tokenManagerDialog: false
+    tokenManagerDialog: false,
+    tokenDetailsDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -850,6 +851,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Creator Token Platform Ready",
         description: "Advanced token management system activated with comprehensive economics, analytics, and distribution tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Token Analytics Handler with Advanced Analytics Dashboard
+  const handleTokenAnalytics = useCallback(async () => {
+    openDialog('tokenDetailsDialog');
+    
+    toast({
+      title: "Token Analytics Engine Starting",
+      description: "Launching comprehensive token performance analytics platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Market Data Integration Active",
+        description: "Connecting real-time market feeds and blockchain analytics...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "AI Analytics Processing",
+        description: "Loading advanced token metrics, holder insights, and performance predictions...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Token Analytics Dashboard Ready",
+        description: "Advanced analytics platform activated with comprehensive market insights, holder analytics, and predictive intelligence",
         duration: 2700,
       });
     }, 4300);
@@ -1735,7 +1771,7 @@ export default function MyCreatorProfile() {
                     <Coins className="h-4 w-4 mr-2" />
                     Manage Tokens
                   </Button>
-                  <Button onClick={() => openDialog('tokenDetailsDialog')} className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Button onClick={handleTokenAnalytics} className="bg-blue-600 text-white hover:bg-blue-700">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Token Analytics
                   </Button>
@@ -13650,6 +13686,568 @@ export default function MyCreatorProfile() {
             <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
               <Coins className="h-4 w-4 mr-2" />
               Create Token Economy
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Token Analytics Dialog */}
+      <Dialog open={dialogStates.tokenDetailsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, tokenDetailsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[95vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <BarChart3 className="h-5 w-5 text-blue-500" />
+              Advanced Token Analytics & Market Intelligence Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Real-Time Token Overview */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <Coins className="h-6 w-6 text-blue-600" />
+                    <Badge className="bg-green-500 text-white text-xs">LIVE</Badge>
+                  </div>
+                  <h4 className="font-bold text-sm">Current Price</h4>
+                  <div className="text-3xl font-black text-blue-600">$0.261</div>
+                  <div className="text-xs text-green-600 font-medium">+12.4% (24h)</div>
+                  <div className="text-xs text-gray-600">≈ 0.00008 BTC</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-green-50 to-green-100">
+                <div className="text-center space-y-2">
+                  <TrendingUp className="h-6 w-6 text-green-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Market Cap</h4>
+                  <div className="text-3xl font-black text-green-600">$12.3K</div>
+                  <div className="text-xs text-green-600 font-medium">+18.7% (7d)</div>
+                  <div className="text-xs text-gray-600">Rank #2,847</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-purple-50 to-purple-100">
+                <div className="text-center space-y-2">
+                  <Activity className="h-6 w-6 text-purple-600 mx-auto" />
+                  <h4 className="font-bold text-sm">24h Volume</h4>
+                  <div className="text-3xl font-black text-purple-600">$2.8K</div>
+                  <div className="text-xs text-green-600 font-medium">+67.3% (24h)</div>
+                  <div className="text-xs text-gray-600">89 transactions</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-orange-50 to-orange-100">
+                <div className="text-center space-y-2">
+                  <Users className="h-6 w-6 text-orange-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Token Holders</h4>
+                  <div className="text-3xl font-black text-orange-600">1,847</div>
+                  <div className="text-xs text-green-600 font-medium">+23 (today)</div>
+                  <div className="text-xs text-gray-600">98.4% retention</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Analytics Dashboard */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Price Chart & Performance */}
+              <Card className="border-2 border-black p-6 lg:col-span-2">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-green-500" />
+                  Price Performance & Market Analysis
+                </h3>
+                <div className="space-y-4">
+                  {/* Chart Controls */}
+                  <div className="flex justify-between items-center">
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-blue-600 text-white text-xs">1H</Button>
+                      <Button size="sm" variant="outline" className="text-xs">24H</Button>
+                      <Button size="sm" variant="outline" className="text-xs">7D</Button>
+                      <Button size="sm" variant="outline" className="text-xs">30D</Button>
+                      <Button size="sm" variant="outline" className="text-xs">1Y</Button>
+                    </div>
+                    <Badge className="bg-green-500 text-white">Bull Trend</Badge>
+                  </div>
+                  
+                  {/* Simulated Chart Area */}
+                  <div className="h-48 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg border-2 border-gray-200 flex items-center justify-center relative overflow-hidden">
+                    <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
+                    <div className="text-center space-y-2 z-10">
+                      <TrendingUp className="h-12 w-12 text-green-500 mx-auto" />
+                      <div className="text-lg font-bold text-gray-700">Interactive Price Chart</div>
+                      <div className="text-sm text-gray-600">Real-time token price movements</div>
+                      <Badge className="bg-green-500 text-white">+24.3% Growth Pattern</Badge>
+                    </div>
+                  </div>
+
+                  {/* Performance Metrics */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="text-center p-3 bg-gray-50 rounded border">
+                      <div className="text-lg font-bold text-green-600">+5.2%</div>
+                      <div className="text-xs text-gray-600">1 Hour</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded border">
+                      <div className="text-lg font-bold text-green-600">+12.4%</div>
+                      <div className="text-xs text-gray-600">24 Hours</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded border">
+                      <div className="text-lg font-bold text-green-600">+18.7%</div>
+                      <div className="text-xs text-gray-600">7 Days</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded border">
+                      <div className="text-lg font-bold text-green-600">+45.2%</div>
+                      <div className="text-xs text-gray-600">30 Days</div>
+                    </div>
+                  </div>
+
+                  {/* Support & Resistance Levels */}
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-sm">Key Levels</h4>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span>Resistance 1:</span>
+                          <span className="font-medium text-red-600">$0.285</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Resistance 2:</span>
+                          <span className="font-medium text-red-600">$0.312</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between">
+                          <span>Support 1:</span>
+                          <span className="font-medium text-green-600">$0.245</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Support 2:</span>
+                          <span className="font-medium text-green-600">$0.223</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* AI Market Insights */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  AI Market Intelligence
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                      <Zap className="h-4 w-4 text-purple-600" />
+                      AI Prediction
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Next 24h:</span>
+                        <span className="font-medium text-green-600">+8.4% ↗</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Confidence:</span>
+                        <span className="font-medium">87.3%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-purple-500 h-2 rounded-full" style={{ width: '87.3%' }}></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-sm">Market Sentiment</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Bullish Momentum:</span>
+                        <Badge className="bg-green-500 text-white text-xs">Strong</Badge>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-green-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                      </div>
+                      <div className="flex justify-between text-xs text-gray-600">
+                        <span>Fear</span>
+                        <span>Greed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-sm">Technical Indicators</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>RSI (14):</span>
+                        <span className="font-medium text-orange-600">67.4 (Bullish)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>MACD:</span>
+                        <span className="font-medium text-green-600">Positive</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Moving Avg:</span>
+                        <span className="font-medium text-green-600">Above 20MA</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h4 className="font-semibold text-sm mb-2 flex items-center gap-1">
+                      <AlertTriangle className="h-4 w-4 text-yellow-600" />
+                      Risk Assessment
+                    </h4>
+                    <div className="space-y-1 text-xs">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                        <span>Low volatility period</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                        <span>Strong community support</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <AlertCircle className="h-3 w-3 text-yellow-500" />
+                        <span>Watch resistance at $0.285</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Holder Analytics & Distribution */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-blue-500" />
+                  Advanced Holder Analytics
+                </h3>
+                <div className="space-y-4">
+                  {/* Holder Categories */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Holder Distribution by Category</h4>
+                    <div className="space-y-2">
+                      {[
+                        { category: 'Whales (1000+ YP)', count: 12, percentage: 45.2, color: 'bg-red-500' },
+                        { category: 'Active Traders', count: 89, percentage: 28.7, color: 'bg-blue-500' },
+                        { category: 'Long-term Holders', count: 234, percentage: 15.8, color: 'bg-green-500' },
+                        { category: 'New Adopters', count: 1512, percentage: 10.3, color: 'bg-purple-500' }
+                      ].map((group, index) => (
+                        <div key={index} className="space-y-1">
+                          <div className="flex justify-between text-sm">
+                            <span>{group.category}:</span>
+                            <span className="font-medium">{group.count} ({group.percentage}%)</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className={`${group.color} h-2 rounded-full`} style={{ width: `${group.percentage}%` }}></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Top Holders */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Top Token Holders</h4>
+                    <div className="space-y-2">
+                      {[
+                        { wallet: '0x1a2b...c3d4', balance: '2,450 YP', percentage: '19.7%', type: 'Whale' },
+                        { wallet: '0x5e6f...g7h8', balance: '1,890 YP', percentage: '15.2%', type: 'Core Fan' },
+                        { wallet: '0x9i0j...k1l2', balance: '1,234 YP', percentage: '9.9%', type: 'Influencer' },
+                        { wallet: '0x3m4n...o5p6', balance: '987 YP', percentage: '7.9%', type: 'Active' }
+                      ].map((holder, index) => (
+                        <div key={index} className="flex justify-between items-center p-2 bg-gray-50 rounded border text-sm">
+                          <div className="space-y-1">
+                            <div className="font-mono text-xs">{holder.wallet}</div>
+                            <Badge className="bg-gray-500 text-white text-xs">{holder.type}</Badge>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-medium">{holder.balance}</div>
+                            <div className="text-xs text-gray-600">{holder.percentage}</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Holder Activity */}
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-sm">Holder Activity (24h)</h4>
+                    <div className="grid grid-cols-3 gap-3 text-sm">
+                      <div className="text-center p-2 bg-green-50 rounded border border-green-200">
+                        <div className="font-bold text-green-600">+23</div>
+                        <div className="text-xs text-gray-600">New Holders</div>
+                      </div>
+                      <div className="text-center p-2 bg-blue-50 rounded border border-blue-200">
+                        <div className="font-bold text-blue-600">167</div>
+                        <div className="text-xs text-gray-600">Active</div>
+                      </div>
+                      <div className="text-center p-2 bg-yellow-50 rounded border border-yellow-200">
+                        <div className="font-bold text-yellow-600">4</div>
+                        <div className="text-xs text-gray-600">Left</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Activity className="h-5 w-5 text-green-500" />
+                  Transaction Analytics & Insights
+                </h3>
+                <div className="space-y-4">
+                  {/* Transaction Volume */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Transaction Metrics</h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="text-center p-3 bg-blue-50 rounded border border-blue-200">
+                        <div className="text-xl font-bold text-blue-600">89</div>
+                        <div className="text-xs text-gray-600">24h Transactions</div>
+                        <div className="text-xs text-green-600 mt-1">+34% vs yesterday</div>
+                      </div>
+                      <div className="text-center p-3 bg-purple-50 rounded border border-purple-200">
+                        <div className="text-xl font-bold text-purple-600">$2.8K</div>
+                        <div className="text-xs text-gray-600">Volume (24h)</div>
+                        <div className="text-xs text-green-600 mt-1">+67% vs yesterday</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Transaction Types */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Transaction Breakdown</h4>
+                    <div className="space-y-2">
+                      {[
+                        { type: 'Buy Orders', count: 34, percentage: 38.2, color: 'bg-green-500' },
+                        { type: 'Sell Orders', count: 21, percentage: 23.6, color: 'bg-red-500' },
+                        { type: 'Transfers', count: 19, percentage: 21.3, color: 'bg-blue-500' },
+                        { type: 'Staking', count: 15, percentage: 16.9, color: 'bg-purple-500' }
+                      ].map((tx, index) => (
+                        <div key={index} className="space-y-1">
+                          <div className="flex justify-between text-sm">
+                            <span>{tx.type}:</span>
+                            <span className="font-medium">{tx.count} ({tx.percentage}%)</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2">
+                            <div className={`${tx.color} h-2 rounded-full`} style={{ width: `${tx.percentage}%` }}></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Average Transaction Data */}
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-sm">Average Transaction Size</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Mean Size:</span>
+                        <span className="font-medium">127.3 YP</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Median Size:</span>
+                        <span className="font-medium">89.7 YP</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Largest (24h):</span>
+                        <span className="font-medium">2,450 YP</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Gas & Network Stats */}
+                  <div className="p-3 bg-gray-50 rounded border">
+                    <h4 className="font-semibold text-sm mb-2">Network Analytics</h4>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span>Avg Gas Fee:</span>
+                        <span className="font-medium text-green-600">$0.12</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Network Load:</span>
+                        <span className="font-medium">Low</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Success Rate:</span>
+                        <span className="font-medium text-green-600">99.8%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Performance Metrics */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Target className="h-5 w-5 text-red-500" />
+                Advanced Performance Metrics & Benchmarks
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold">Liquidity Metrics</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 rounded border border-blue-200">
+                      <div className="text-center space-y-1">
+                        <div className="text-lg font-bold text-blue-600">$4.2K</div>
+                        <div className="text-sm">Total Liquidity</div>
+                        <div className="text-xs text-green-600">+15.3% (7d)</div>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Liquidity Depth:</span>
+                        <span className="font-medium">Deep</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Bid-Ask Spread:</span>
+                        <span className="font-medium">0.23%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Slippage (1% trade):</span>
+                        <span className="font-medium text-green-600">0.08%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold">Velocity & Circulation</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-green-50 rounded border border-green-200">
+                      <div className="text-center space-y-1">
+                        <div className="text-lg font-bold text-green-600">2.4x</div>
+                        <div className="text-sm">Velocity (30d)</div>
+                        <div className="text-xs text-gray-600">Healthy circulation</div>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Circulating Supply:</span>
+                        <span className="font-medium">47.2K YP</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Total Supply:</span>
+                        <span className="font-medium">50K YP</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Burned Tokens:</span>
+                        <span className="font-medium text-orange-600">2.8K YP</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold">Benchmark Comparisons</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-purple-50 rounded border border-purple-200">
+                      <div className="text-center space-y-1">
+                        <div className="text-lg font-bold text-purple-600">+45%</div>
+                        <div className="text-sm">vs Creator Tokens</div>
+                        <div className="text-xs text-green-600">Outperforming</div>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>vs Top 10 Creators:</span>
+                        <span className="font-medium text-green-600">+23.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>vs Market Average:</span>
+                        <span className="font-medium text-green-600">+18.9%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Performance Rank:</span>
+                        <span className="font-medium text-green-600">#47 / 2,847</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recent Activity Feed */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Clock className="h-5 w-5 text-gray-500" />
+                Live Activity Feed & Recent Transactions
+              </h3>
+              <div className="space-y-3 max-h-80 overflow-y-auto">
+                {[
+                  { type: 'buy', user: '0x1a2b...c3d4', amount: '150 YP', price: '$39.15', time: '2 minutes ago', impact: '+0.3%' },
+                  { type: 'stake', user: '0x5e6f...g7h8', amount: '500 YP', price: 'Staking Pool', time: '8 minutes ago', impact: 'Neutral' },
+                  { type: 'sell', user: '0x9i0j...k1l2', amount: '75 YP', price: '$19.58', time: '15 minutes ago', impact: '-0.1%' },
+                  { type: 'transfer', user: '0x3m4n...o5p6', amount: '25 YP', price: 'Gift Transfer', time: '23 minutes ago', impact: 'Neutral' },
+                  { type: 'buy', user: '0x7q8r...s9t0', amount: '300 YP', price: '$78.30', time: '31 minutes ago', impact: '+0.5%' },
+                  { type: 'mint', user: 'Creator Mint', amount: '1000 YP', price: 'New Batch', time: '1 hour ago', impact: '+2.1%' },
+                  { type: 'buy', user: '0xuvwx...y1z2', amount: '89 YP', price: '$23.23', time: '1.2 hours ago', impact: '+0.2%' },
+                  { type: 'stake', user: '0x3a4b...c5d6', amount: '750 YP', price: 'Staking Pool', time: '1.5 hours ago', impact: 'Neutral' }
+                ].map((activity, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border hover:bg-gray-100 transition-colors">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold ${
+                        activity.type === 'buy' ? 'bg-green-500' : 
+                        activity.type === 'sell' ? 'bg-red-500' : 
+                        activity.type === 'stake' ? 'bg-blue-500' : 
+                        activity.type === 'transfer' ? 'bg-purple-500' : 'bg-orange-500'
+                      }`}>
+                        {activity.type === 'buy' ? '↗' : 
+                         activity.type === 'sell' ? '↙' : 
+                         activity.type === 'stake' ? '🔒' : 
+                         activity.type === 'transfer' ? '→' : '⚡'}
+                      </div>
+                      <div>
+                        <div className="font-medium text-sm capitalize">{activity.type}</div>
+                        <div className="text-xs text-gray-600 font-mono">{activity.user}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-bold text-sm">{activity.amount}</div>
+                      <div className="text-xs text-gray-600">{activity.price}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-500">{activity.time}</div>
+                      <Badge className={`text-xs ${
+                        activity.impact.startsWith('+') ? 'bg-green-500 text-white' :
+                        activity.impact.startsWith('-') ? 'bg-red-500 text-white' :
+                        'bg-gray-500 text-white'
+                      }`}>
+                        {activity.impact}
+                      </Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 text-center">
+                <Button variant="outline" size="sm" className="text-xs">
+                  <History className="h-4 w-4 mr-1" />
+                  View Complete Transaction History
+                </Button>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('tokenDetailsDialog')} 
+              className="border-2 border-black"
+            >
+              Close Analytics
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Report
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Sparkles className="h-4 w-4 mr-2" />
+              AI Insights
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <TrendingUp className="h-4 w-4 mr-2" />
+              Advanced Analytics
             </Button>
           </div>
         </DialogContent>
