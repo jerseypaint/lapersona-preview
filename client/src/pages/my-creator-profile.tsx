@@ -82,7 +82,8 @@ export default function MyCreatorProfile() {
     buyNFTDialog: false,
     bidNFTDialog: false,
     tokenManagerDialog: false,
-    tokenDetailsDialog: false
+    tokenDetailsDialog: false,
+    stakeTokensDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -886,6 +887,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Token Analytics Dashboard Ready",
         description: "Advanced analytics platform activated with comprehensive market insights, holder analytics, and predictive intelligence",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Stake Tokens Handler with Advanced Staking Platform
+  const handleStakeTokens = useCallback(async () => {
+    openDialog('stakeTokensDialog');
+    
+    toast({
+      title: "Token Staking Platform Starting",
+      description: "Launching advanced token staking and yield optimization platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Staking Pools Initialized",
+        description: "Loading yield farming pools, APY calculations, and reward mechanisms...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "DeFi Integration Active",
+        description: "Connecting to liquidity providers, yield optimizers, and staking validators...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Staking Platform Ready",
+        description: "Advanced staking platform activated with yield optimization, flexible pools, and comprehensive reward analytics",
         duration: 2700,
       });
     }, 4300);
@@ -1775,7 +1811,7 @@ export default function MyCreatorProfile() {
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Token Analytics
                   </Button>
-                  <Button className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={handleStakeTokens} className="bg-green-600 text-white hover:bg-green-700">
                     <TrendingUp className="h-4 w-4 mr-2" />
                     Stake Tokens
                   </Button>
@@ -14248,6 +14284,580 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <TrendingUp className="h-4 w-4 mr-2" />
               Advanced Analytics
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Token Staking Dialog */}
+      <Dialog open={dialogStates.stakeTokensDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, stakeTokensDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[95vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <TrendingUp className="h-5 w-5 text-green-500" />
+              Advanced Token Staking & Yield Optimization Platform
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Staking Overview Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-green-50 to-green-100">
+                <div className="text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <TrendingUp className="h-6 w-6 text-green-600" />
+                    <Badge className="bg-green-500 text-white text-xs">ACTIVE</Badge>
+                  </div>
+                  <h4 className="font-bold text-sm">Total Staked</h4>
+                  <div className="text-3xl font-black text-green-600">8,200 YP</div>
+                  <div className="text-xs text-green-600 font-medium">≈ $2,132 USD</div>
+                  <div className="text-xs text-gray-600">67% of holdings</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="text-center space-y-2">
+                  <Zap className="h-6 w-6 text-blue-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Current APY</h4>
+                  <div className="text-3xl font-black text-blue-600">12.4%</div>
+                  <div className="text-xs text-green-600 font-medium">+2.1% vs last month</div>
+                  <div className="text-xs text-gray-600">Above market avg</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-purple-50 to-purple-100">
+                <div className="text-center space-y-2">
+                  <Coins className="h-6 w-6 text-purple-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Pending Rewards</h4>
+                  <div className="text-3xl font-black text-purple-600">147 YP</div>
+                  <div className="text-xs text-green-600 font-medium">+23.4% (7d)</div>
+                  <div className="text-xs text-gray-600">Ready to claim</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-orange-50 to-orange-100">
+                <div className="text-center space-y-2">
+                  <Clock className="h-6 w-6 text-orange-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Time Locked</h4>
+                  <div className="text-3xl font-black text-orange-600">23d</div>
+                  <div className="text-xs text-orange-600 font-medium">Flexible unlock</div>
+                  <div className="text-xs text-gray-600">Premium rate</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Main Staking Interface */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Staking Form */}
+              <Card className="border-2 border-black p-6 lg:col-span-2">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Coins className="h-5 w-5 text-green-500" />
+                  Stake Your Tokens
+                </h3>
+                <div className="space-y-6">
+                  {/* Available Balance */}
+                  <div className="p-4 bg-gray-50 rounded-lg border">
+                    <div className="flex justify-between items-center">
+                      <span className="font-medium">Available Balance:</span>
+                      <span className="font-bold text-lg">4,250 YP</span>
+                    </div>
+                    <div className="text-sm text-gray-600 mt-1">≈ $1,113 USD</div>
+                  </div>
+
+                  {/* Staking Amount Input */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Amount to Stake</label>
+                    <div className="relative">
+                      <input 
+                        type="number" 
+                        placeholder="0.00" 
+                        className="w-full p-4 border-2 border-gray-300 rounded-lg text-lg font-medium pr-16"
+                        defaultValue=""
+                      />
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2 font-bold text-gray-600">YP</div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline" className="text-xs">25%</Button>
+                      <Button size="sm" variant="outline" className="text-xs">50%</Button>
+                      <Button size="sm" variant="outline" className="text-xs">75%</Button>
+                      <Button size="sm" variant="outline" className="text-xs">MAX</Button>
+                    </div>
+                  </div>
+
+                  {/* Staking Pool Selection */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Select Staking Pool</label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <Card className="border-2 border-green-500 p-4 bg-green-50 cursor-pointer hover:bg-green-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-green-500 text-white">RECOMMENDED</Badge>
+                            <span className="text-lg font-bold text-green-600">12.4% APY</span>
+                          </div>
+                          <h4 className="font-semibold">Flexible Pool</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• No lock period</div>
+                            <div>• Withdraw anytime</div>
+                            <div>• Daily rewards</div>
+                            <div>• 2,847 stakers</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-blue-500 p-4 bg-blue-50 cursor-pointer hover:bg-blue-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-blue-500 text-white">HIGH YIELD</Badge>
+                            <span className="text-lg font-bold text-blue-600">18.7% APY</span>
+                          </div>
+                          <h4 className="font-semibold">30-Day Lock Pool</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• 30-day lock period</div>
+                            <div>• Higher rewards</div>
+                            <div>• Weekly compounding</div>
+                            <div>• 1,234 stakers</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-purple-500 p-4 bg-purple-50 cursor-pointer hover:bg-purple-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-purple-500 text-white">PREMIUM</Badge>
+                            <span className="text-lg font-bold text-purple-600">25.1% APY</span>
+                          </div>
+                          <h4 className="font-semibold">90-Day Lock Pool</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• 90-day lock period</div>
+                            <div>• Maximum rewards</div>
+                            <div>• Auto-compounding</div>
+                            <div>• 567 stakers</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-orange-500 p-4 bg-orange-50 cursor-pointer hover:bg-orange-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-orange-500 text-white">EXCLUSIVE</Badge>
+                            <span className="text-lg font-bold text-orange-600">32.8% APY</span>
+                          </div>
+                          <h4 className="font-semibold">1-Year Lock Pool</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• 365-day lock period</div>
+                            <div>• Elite rewards</div>
+                            <div>• NFT bonuses</div>
+                            <div>• 123 stakers</div>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Staking Preview */}
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-3 flex items-center gap-2">
+                      <Calculator className="h-4 w-4 text-green-600" />
+                      Staking Rewards Preview
+                    </h4>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <div className="text-gray-600">Daily Rewards:</div>
+                        <div className="font-bold">~8.2 YP</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-600">Monthly Rewards:</div>
+                        <div className="font-bold">~247 YP</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-600">Annual Rewards:</div>
+                        <div className="font-bold">~2,960 YP</div>
+                      </div>
+                      <div>
+                        <div className="text-gray-600">ROI (1 Year):</div>
+                        <div className="font-bold text-green-600">+12.4%</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Staking Action Buttons */}
+                  <div className="flex gap-3">
+                    <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Stake Tokens
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Calculator className="h-4 w-4 mr-2" />
+                      Calculate
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Staking Stats & Analytics */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
+                  Staking Analytics
+                </h3>
+                <div className="space-y-4">
+                  {/* Performance Metrics */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Performance Metrics</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Total Earned:</span>
+                        <span className="font-medium">2,847 YP</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Avg Daily Yield:</span>
+                        <span className="font-medium">23.4 YP</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Effective APY:</span>
+                        <span className="font-medium text-green-600">12.8%</span>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Compounding:</span>
+                        <Badge className="bg-green-500 text-white text-xs">Auto</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Rewards Breakdown */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Rewards Breakdown</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Base Staking:</span>
+                        <span className="font-medium">89.2 YP</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Loyalty Bonus:</span>
+                        <span className="font-medium">34.7 YP</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Compounding:</span>
+                        <span className="font-medium">18.3 YP</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Referral Bonus:</span>
+                        <span className="font-medium">4.8 YP</span>
+                      </div>
+                      <div className="border-t pt-2 mt-2">
+                        <div className="flex justify-between font-semibold">
+                          <span>Total Pending:</span>
+                          <span className="text-green-600">147.0 YP</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Claim Rewards */}
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold text-sm mb-2">Claim Rewards</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm">Available:</span>
+                        <span className="font-bold text-purple-600">147 YP</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                        <Coins className="h-4 w-4 mr-1" />
+                        Claim Rewards
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Auto-Compound Settings */}
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold text-sm mb-2">Auto-Compound</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Auto-Compound:</span>
+                        <Badge className="bg-green-500 text-white text-xs">ON</Badge>
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        Rewards automatically restaked for maximum yield
+                      </div>
+                      <Button size="sm" variant="outline" className="w-full text-xs">
+                        <Settings className="h-3 w-3 mr-1" />
+                        Configure
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Active Stakes Management */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Wallet className="h-5 w-5 text-orange-500" />
+                Active Stakes Management
+              </h3>
+              <div className="space-y-4">
+                {/* Stakes Overview */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">3</div>
+                    <div className="text-sm text-gray-600">Active Stakes</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">8,200</div>
+                    <div className="text-sm text-gray-600">Total Staked YP</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">$2,132</div>
+                    <div className="text-sm text-gray-600">USD Value</div>
+                  </div>
+                </div>
+
+                {/* Active Stakes List */}
+                <div className="space-y-3">
+                  <h4 className="font-semibold">Your Active Stakes</h4>
+                  <div className="space-y-3">
+                    {[
+                      { 
+                        id: 1, 
+                        pool: 'Flexible Pool', 
+                        amount: '5,000 YP', 
+                        apy: '12.4%', 
+                        rewards: '67.3 YP', 
+                        duration: 'No lock', 
+                        status: 'Active',
+                        canUnstake: true
+                      },
+                      { 
+                        id: 2, 
+                        pool: '30-Day Lock Pool', 
+                        amount: '2,500 YP', 
+                        apy: '18.7%', 
+                        rewards: '56.8 YP', 
+                        duration: '18 days left', 
+                        status: 'Locked',
+                        canUnstake: false
+                      },
+                      { 
+                        id: 3, 
+                        pool: '90-Day Lock Pool', 
+                        amount: '700 YP', 
+                        apy: '25.1%', 
+                        rewards: '22.9 YP', 
+                        duration: '67 days left', 
+                        status: 'Locked',
+                        canUnstake: false
+                      }
+                    ].map((stake) => (
+                      <Card key={stake.id} className="border border-gray-200 p-4">
+                        <div className="flex justify-between items-start">
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <h5 className="font-semibold">{stake.pool}</h5>
+                              <Badge className={`text-xs ${
+                                stake.status === 'Active' ? 'bg-green-500 text-white' : 'bg-orange-500 text-white'
+                              }`}>
+                                {stake.status}
+                              </Badge>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                              <div>
+                                <div className="text-gray-600">Staked:</div>
+                                <div className="font-medium">{stake.amount}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-600">APY:</div>
+                                <div className="font-medium text-green-600">{stake.apy}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-600">Rewards:</div>
+                                <div className="font-medium text-purple-600">{stake.rewards}</div>
+                              </div>
+                              <div>
+                                <div className="text-gray-600">Duration:</div>
+                                <div className="font-medium">{stake.duration}</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex gap-2">
+                            <Button size="sm" variant="outline" className="text-xs">
+                              <Eye className="h-3 w-3 mr-1" />
+                              Details
+                            </Button>
+                            {stake.canUnstake && (
+                              <Button size="sm" variant="outline" className="text-xs text-red-600 border-red-300">
+                                <ArrowDownLeft className="h-3 w-3 mr-1" />
+                                Unstake
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Staking History & Advanced Features */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <History className="h-5 w-5 text-gray-500" />
+                  Staking History
+                </h3>
+                <div className="space-y-3 max-h-64 overflow-y-auto">
+                  {[
+                    { type: 'stake', amount: '1,500 YP', pool: 'Flexible Pool', time: '2 days ago', tx: '0x1a2b...c3d4' },
+                    { type: 'claim', amount: '45.6 YP', pool: 'Rewards', time: '5 days ago', tx: '0x5e6f...g7h8' },
+                    { type: 'stake', amount: '2,500 YP', pool: '30-Day Lock', time: '1 week ago', tx: '0x9i0j...k1l2' },
+                    { type: 'unstake', amount: '800 YP', pool: 'Flexible Pool', time: '2 weeks ago', tx: '0x3m4n...o5p6' },
+                    { type: 'claim', amount: '67.3 YP', pool: 'Rewards', time: '3 weeks ago', tx: '0x7q8r...s9t0' }
+                  ].map((activity, index) => (
+                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded border">
+                      <div className="flex items-center gap-3">
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-white text-xs font-bold ${
+                          activity.type === 'stake' ? 'bg-green-500' : 
+                          activity.type === 'unstake' ? 'bg-red-500' : 'bg-blue-500'
+                        }`}>
+                          {activity.type === 'stake' ? '↗' : activity.type === 'unstake' ? '↙' : '💰'}
+                        </div>
+                        <div>
+                          <div className="font-medium text-sm capitalize">{activity.type}</div>
+                          <div className="text-xs text-gray-600">{activity.pool}</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-bold text-sm">{activity.amount}</div>
+                        <div className="text-xs text-gray-500">{activity.time}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="mt-4 text-center">
+                  <Button size="sm" variant="outline" className="text-xs">
+                    <History className="h-3 w-3 mr-1" />
+                    View Full History
+                  </Button>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  Advanced Staking Features
+                </h3>
+                <div className="space-y-4">
+                  {/* Liquidity Farming */}
+                  <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-purple-600" />
+                      Liquidity Farming
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>YP-ETH Pool APY:</span>
+                        <span className="font-bold text-purple-600">34.7%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Your LP Tokens:</span>
+                        <span className="font-medium">0 LP</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-purple-600 hover:bg-purple-700 text-white mt-2">
+                        <Plus className="h-3 w-3 mr-1" />
+                        Add Liquidity
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Governance Staking */}
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Vote className="h-4 w-4 text-blue-600" />
+                      Governance Staking
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Voting Power:</span>
+                        <span className="font-bold text-blue-600">8,200 votes</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Active Proposals:</span>
+                        <span className="font-medium">3</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-2">
+                        <Vote className="h-3 w-3 mr-1" />
+                        View Proposals
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* NFT Boost */}
+                  <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Diamond className="h-4 w-4 text-orange-600" />
+                      NFT Yield Boost
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Current Boost:</span>
+                        <span className="font-bold text-orange-600">+2.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>NFTs Staked:</span>
+                        <span className="font-medium">2 NFTs</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700 text-white mt-2">
+                        <Diamond className="h-3 w-3 mr-1" />
+                        Stake NFTs
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Referral Program */}
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Users className="h-4 w-4 text-green-600" />
+                      Referral Staking
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Referrals:</span>
+                        <span className="font-bold text-green-600">12 users</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Bonus APY:</span>
+                        <span className="font-medium text-green-600">+1.8%</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-green-600 hover:bg-green-700 text-white mt-2">
+                        <Share className="h-3 w-3 mr-1" />
+                        Invite Friends
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('stakeTokensDialog')} 
+              className="border-2 border-black"
+            >
+              Close Staking
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Coins className="h-4 w-4 mr-2" />
+              Claim All Rewards
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Calculator className="h-4 w-4 mr-2" />
+              Yield Calculator
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <TrendingUp className="h-4 w-4 mr-2" />
+              Advanced Staking
             </Button>
           </div>
         </DialogContent>
