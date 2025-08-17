@@ -3319,7 +3319,7 @@ export default function MyCreatorProfile() {
                   description: "Thank you for your generous donation! You'll receive a confirmation email shortly.",
                   duration: 3000,
                 });
-                setShowDonateDialog(false);
+                closeDialog('donateDialog');
               }}
               className="bg-green-600 hover:bg-green-700 text-white"
             >
@@ -3331,7 +3331,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Go Live Dialog */}
-      <Dialog open={showGoLiveDialog} onOpenChange={setShowGoLiveDialog}>
+      <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goLiveDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -3520,7 +3520,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowGoLiveDialog(false)} 
+              onClick={() => closeDialog('goLiveDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -3533,7 +3533,7 @@ export default function MyCreatorProfile() {
                   description: "You're now live! Your audience can join your stream.",
                   duration: 3000,
                 });
-                setShowGoLiveDialog(false);
+                closeDialog('goLiveDialog');
               }}
               className="bg-red-600 hover:bg-red-700 text-white"
             >
@@ -3545,7 +3545,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Schedule Stream Dialog */}
-      <Dialog open={showScheduleStreamDialog} onOpenChange={setShowScheduleStreamDialog}>
+      <Dialog open={dialogStates.scheduleStreamDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, scheduleStreamDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -3739,7 +3739,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowScheduleStreamDialog(false)} 
+              onClick={() => closeDialog('scheduleStreamDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -3752,7 +3752,7 @@ export default function MyCreatorProfile() {
                   description: "Your stream has been scheduled. Followers will be notified automatically.",
                   duration: 3000,
                 });
-                setShowScheduleStreamDialog(false);
+                closeDialog('scheduleStreamDialog');
               }}
               className="bg-purple-600 hover:bg-purple-700 text-white"
             >
@@ -3764,7 +3764,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Upload Photo Dialog */}
-      <Dialog open={showUploadPhotoDialog} onOpenChange={setShowUploadPhotoDialog}>
+      <Dialog open={dialogStates.uploadPhotoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, uploadPhotoDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -3940,7 +3940,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowUploadPhotoDialog(false)} 
+              onClick={() => closeDialog('uploadPhotoDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -3953,7 +3953,7 @@ export default function MyCreatorProfile() {
                   description: "Your photo has been uploaded and shared with your audience!",
                   duration: 3000,
                 });
-                setShowUploadPhotoDialog(false);
+                closeDialog('uploadPhotoDialog');
               }}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
@@ -3965,7 +3965,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Upload Video Dialog */}
-      <Dialog open={showUploadVideoDialog} onOpenChange={setShowUploadVideoDialog}>
+      <Dialog open={dialogStates.uploadVideoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, uploadVideoDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4203,7 +4203,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowUploadVideoDialog(false)} 
+              onClick={() => closeDialog('uploadVideoDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -4216,7 +4216,7 @@ export default function MyCreatorProfile() {
                   description: "Your video is processing and will be live shortly!",
                   duration: 3000,
                 });
-                setShowUploadVideoDialog(false);
+                closeDialog('uploadVideoDialog');
               }}
               className="bg-purple-600 hover:bg-purple-700 text-white"
             >
@@ -4228,7 +4228,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Create Reel Dialog */}
-      <Dialog open={showCreateReelDialog} onOpenChange={setShowCreateReelDialog}>
+      <Dialog open={dialogStates.createReelDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createReelDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4514,7 +4514,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateReelDialog(false)} 
+              onClick={() => closeDialog('createReelDialog')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -4527,7 +4527,7 @@ export default function MyCreatorProfile() {
                   description: "Your reel is processing and will be live soon!",
                   duration: 3000,
                 });
-                setShowCreateReelDialog(false);
+                closeDialog('createReelDialog');
               }}
               className="bg-pink-600 hover:bg-pink-700 text-white"
             >
@@ -4539,7 +4539,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Enhanced Profile Editor Dialog */}
-      <Dialog open={showEditProfileDialog} onOpenChange={setShowEditProfileDialog}>
+      <Dialog open={dialogStates.editProfileDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, editProfileDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4609,7 +4609,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowEditProfileDialog(false)} 
+              onClick={() => closeDialog('editProfileDialog')} 
               className="border-2 border-black"
             >
               Cancel
@@ -4621,7 +4621,7 @@ export default function MyCreatorProfile() {
                   description: "Your profile has been updated successfully!",
                   duration: 3000,
                 });
-                setShowEditProfileDialog(false);
+                closeDialog('editProfileDialog');
               }}
               className="bg-blue-600 hover:bg-blue-700 text-white"
             >
@@ -4632,7 +4632,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Advanced Analytics Dialog */}
-      <Dialog open={showAnalyticsDialog} onOpenChange={setShowAnalyticsDialog}>
+      <Dialog open={dialogStates.analyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, analyticsDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4715,7 +4715,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowAnalyticsDialog(false)} 
+              onClick={() => closeDialog('analyticsDialog')} 
               className="border-2 border-black"
             >
               Close
@@ -4728,7 +4728,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Add Product Dialog */}
-      <Dialog open={showAddProductDialog} onOpenChange={setShowAddProductDialog}>
+      <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4789,7 +4789,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowAddProductDialog(false)} 
+              onClick={() => closeDialog('addProductDialog')} 
               className="border-2 border-black"
             >
               Cancel
@@ -4801,7 +4801,7 @@ export default function MyCreatorProfile() {
                   description: "Your product has been added to your shop!",
                   duration: 3000,
                 });
-                setShowAddProductDialog(false);
+                closeDialog('addProductDialog');
               }}
               className="bg-green-600 hover:bg-green-700 text-white"
             >
@@ -4812,7 +4812,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Token Details Dialog */}
-      <Dialog open={showTokenDetailsDialog} onOpenChange={setShowTokenDetailsDialog}>
+      <Dialog open={dialogStates.tokenDetailsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, tokenDetailsDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -4885,7 +4885,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowTokenDetailsDialog(false)} 
+              onClick={() => closeDialog('tokenDetailsDialog')} 
               className="border-2 border-black"
             >
               Close
@@ -4898,7 +4898,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Create Challenge Dialog */}
-      <Dialog open={showCreateChallengeDialog} onOpenChange={setShowCreateChallengeDialog}>
+      <Dialog open={dialogStates.createChallengeDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createChallengeDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -5094,7 +5094,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateChallengeDialog(false)} 
+              onClick={() => closeDialog('createChallengeDialog')} 
               className="border-2 border-black"
             >
               Cancel
@@ -5106,7 +5106,7 @@ export default function MyCreatorProfile() {
                   description: "Your challenge has been created and will go live shortly.",
                   duration: 4000,
                 });
-                setShowCreateChallengeDialog(false);
+                closeDialog('createChallengeDialog');
               }}
               className="bg-black hover:bg-gray-800 text-white"
             >
@@ -5118,7 +5118,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Challenge Manager Dialog */}
-      <Dialog open={showChallengeManagerDialog} onOpenChange={setShowChallengeManagerDialog}>
+      <Dialog open={dialogStates.challengeManagerDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, challengeManagerDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -5283,7 +5283,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowChallengeManagerDialog(false)} 
+              onClick={() => closeDialog('challengeManagerDialog')} 
               className="border-2 border-black"
             >
               Close
@@ -5297,7 +5297,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Create Chat Room Dialog */}
-      <Dialog open={showCreateChatRoomDialog} onOpenChange={setShowCreateChatRoomDialog}>
+      <Dialog open={dialogStates.createChatRoomDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createChatRoomDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -5499,7 +5499,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateChatRoomDialog(false)} 
+              onClick={() => closeDialog('createChatRoomDialog')} 
               className="border-2 border-black"
             >
               Cancel
@@ -5511,7 +5511,7 @@ export default function MyCreatorProfile() {
                   description: "Your chat room has been created and is now active.",
                   duration: 4000,
                 });
-                setShowCreateChatRoomDialog(false);
+                closeDialog('createChatRoomDialog');
               }}
               className="bg-black hover:bg-gray-800 text-white"
             >
@@ -5523,7 +5523,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Chat Room Manager Dialog */}
-      <Dialog open={showChatRoomManagerDialog} onOpenChange={setShowChatRoomManagerDialog}>
+      <Dialog open={dialogStates.chatRoomManagerDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, chatRoomManagerDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -5768,7 +5768,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowChatRoomManagerDialog(false)} 
+              onClick={() => closeDialog('chatRoomManagerDialog')} 
               className="border-2 border-black"
             >
               Close
