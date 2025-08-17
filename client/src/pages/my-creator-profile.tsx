@@ -33,7 +33,7 @@ import {
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
-  Type, Frame, Palette
+  Type, Frame
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -494,6 +494,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Create Reel Handler
+  const handleCreateReel = useCallback(async () => {
+    openDialog('createReelDialog');
+    
+    toast({
+      title: "Reel Creation Intelligence",
+      description: "Activating advanced reel creation and viral optimization platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "AI Reel Processing",
+        description: "Initializing intelligent reel optimization and trend analysis algorithms...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Viral Content Engine",
+        description: "Analyzing viral patterns and applying AI-powered engagement optimization...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Reel Creation Studio Ready",
+        description: "Advanced reel creation intelligence activated with comprehensive viral features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -873,7 +908,7 @@ export default function MyCreatorProfile() {
                     <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Video
                   </Button>
-                  <Button onClick={() => openDialog('createReelDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={handleCreateReel} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Play className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Create </span>Reel
                   </Button>
@@ -7419,6 +7454,481 @@ export default function MyCreatorProfile() {
             >
               <Video className="h-4 w-4 mr-2" />
               Upload & Publish Video
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Reel Dialog */}
+      <Dialog open={dialogStates.createReelDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createReelDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Play className="h-5 w-5 text-pink-500" />
+              Advanced Reel Creation & Viral Optimization Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Reel Analytics Dashboard */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-pink-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Play className="h-8 w-8 text-pink-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-pink-600">156</div>
+                    <div className="text-sm text-gray-600">Reels Created</div>
+                    <div className="text-xs text-pink-600">+32 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">2.4M</div>
+                    <div className="text-sm text-gray-600">Total Views</div>
+                    <div className="text-xs text-purple-600">+456K this week</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-orange-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Flame className="h-8 w-8 text-orange-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-orange-600">18</div>
+                    <div className="text-sm text-gray-600">Viral Reels</div>
+                    <div className="text-xs text-orange-600">+5 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Heart className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">94.7%</div>
+                    <div className="text-sm text-gray-600">Engagement Rate</div>
+                    <div className="text-xs text-green-600">Above average</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Reel Creation Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Video className="h-5 w-5 text-pink-500" />
+                  Create New Reel
+                </h3>
+                <div className="space-y-4">
+                  {/* Video Selection */}
+                  <div className="border-2 border-dashed border-pink-300 rounded-lg p-8 text-center hover:border-pink-500 transition-colors cursor-pointer bg-pink-50">
+                    <Play className="h-12 w-12 mx-auto text-pink-400 mb-4" />
+                    <div className="text-lg font-semibold text-pink-600 mb-2">Upload Video or Select from Library</div>
+                    <div className="text-sm text-gray-600 mb-4">Vertical format (9:16) recommended for maximum engagement</div>
+                    <div className="flex gap-3 justify-center">
+                      <Button className="bg-pink-600 text-white hover:bg-pink-700">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Upload New
+                      </Button>
+                      <Button variant="outline" className="border-2 border-pink-600 text-pink-600 hover:bg-pink-50">
+                        <Folder className="h-4 w-4 mr-2" />
+                        From Library
+                      </Button>
+                    </div>
+                    <div className="text-xs text-gray-500 mt-3">
+                      Max 90 seconds • MP4, MOV formats
+                    </div>
+                  </div>
+
+                  {/* Reel Details */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Reel Title</Label>
+                      <Input
+                        placeholder="Create an engaging, viral-ready title..."
+                        className="border-2 border-black focus:border-pink-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Caption</Label>
+                      <textarea
+                        placeholder="Write a compelling caption that hooks viewers and encourages engagement..."
+                        className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-pink-600 resize-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="font-medium">Duration</Label>
+                        <select className="w-full p-3 border-2 border-black rounded-lg focus:border-pink-600">
+                          <option value="15">15 seconds</option>
+                          <option value="30" defaultValue>30 seconds</option>
+                          <option value="60">60 seconds</option>
+                          <option value="90">90 seconds</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="font-medium">Aspect Ratio</Label>
+                        <select className="w-full p-3 border-2 border-black rounded-lg focus:border-pink-600">
+                          <option value="9:16" defaultValue>9:16 (Vertical)</option>
+                          <option value="1:1">1:1 (Square)</option>
+                          <option value="16:9">16:9 (Horizontal)</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Hashtags</Label>
+                      <Input
+                        placeholder="#viral #fashion #trending #style #reels"
+                        className="border-2 border-black focus:border-pink-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Reel Category</Label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg focus:border-pink-600">
+                        <option value="">Select Category</option>
+                        <option value="transition">Style Transition</option>
+                        <option value="tutorial">Quick Tutorial</option>
+                        <option value="grwm">Get Ready With Me</option>
+                        <option value="transformation">Transformation</option>
+                        <option value="ootd">Outfit of the Day</option>
+                        <option value="haul">Fashion Haul</option>
+                        <option value="behind-scenes">Behind the Scenes</option>
+                        <option value="trend">Trending Challenge</option>
+                        <option value="dance">Fashion Dance</option>
+                        <option value="comedy">Fashion Comedy</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  AI Viral Optimization
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-pink-50 rounded-lg border border-pink-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <TrendingUp className="h-6 w-6 text-pink-600" />
+                      <h4 className="font-semibold">Viral Pattern Analysis</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI analyzes viral reels to optimize your content for maximum reach and engagement</p>
+                    <Button size="sm" className="bg-pink-600 text-white hover:bg-pink-700">
+                      <Brain className="h-4 w-4 mr-2" />
+                      Analyze Viral Potential
+                    </Button>
+                  </div>
+                  
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Music className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Trending Audio Matching</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Automatically match your reel with trending audio tracks for maximum viral potential</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <Music className="h-4 w-4 mr-2" />
+                      Find Trending Audio
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Hash className="h-6 w-6 text-orange-600" />
+                      <h4 className="font-semibold">Smart Hashtag Generator</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Generate optimal hashtag combinations based on trending topics and your content</p>
+                    <Button size="sm" className="bg-orange-600 text-white hover:bg-orange-700">
+                      <Hash className="h-4 w-4 mr-2" />
+                      Generate Hashtags
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Clock className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Optimal Timing</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI determines the best time to post based on your audience's activity patterns</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Timer className="h-4 w-4 mr-2" />
+                      Schedule Optimal Post
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Reel Editing Tools */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Scissors className="h-5 w-5 text-blue-500" />
+                Advanced Reel Editing Tools
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Quick Edits</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Trim & Cut</Label>
+                      <Button size="sm" variant="outline">Edit</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Speed Control</Label>
+                      <Button size="sm" variant="outline">Adjust</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Reverse Play</Label>
+                      <Button size="sm" variant="outline">Apply</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Jump Cuts</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Transitions & Effects</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Style Transitions</Label>
+                      <Button size="sm" variant="outline">Browse</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Visual Effects</Label>
+                      <Button size="sm" variant="outline">Apply</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Color Filters</Label>
+                      <Button size="sm" variant="outline">Choose</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Beauty Mode</Label>
+                      <Button size="sm" variant="outline">Enable</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Text & Graphics</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Text Overlays</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Animated Text</Label>
+                      <Button size="sm" variant="outline">Create</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Stickers</Label>
+                      <Button size="sm" variant="outline">Browse</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Brand Logo</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Audio & Music</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Trending Music</Label>
+                      <Button size="sm" variant="outline">Browse</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Voice Over</Label>
+                      <Button size="sm" variant="outline">Record</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Sound Effects</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Audio Sync</Label>
+                      <Button size="sm" variant="outline">Fix</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Viral Performance Insights */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Flame className="h-5 w-5 text-red-500" />
+                  Viral Content Strategy
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Style Transitions</span>
+                      <span className="text-red-600 font-bold">98% Viral Rate</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-red-500 h-2 rounded-full" style={{ width: '98%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Quick outfit changes drive maximum engagement</div>
+                  </div>
+                  
+                  <div className="p-4 bg-orange-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Fashion Tutorials</span>
+                      <span className="text-orange-600 font-bold">89% Viral Rate</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-orange-500 h-2 rounded-full" style={{ width: '89%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Step-by-step styling tips perform exceptionally well</div>
+                  </div>
+                  
+                  <div className="p-4 bg-yellow-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Behind the Scenes</span>
+                      <span className="text-yellow-600 font-bold">76% Viral Rate</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Authentic content builds strong audience connection</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-purple-500" />
+                  Trending Topics & Challenges
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-purple-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">#FashionTransition</span>
+                      <span className="text-purple-600 font-bold text-sm">🔥 Trending</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '94%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">2.3M posts • High engagement potential</div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">#StyleChallenge</span>
+                      <span className="text-blue-600 font-bold text-sm">📈 Rising</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">890K posts • Growing rapidly</div>
+                  </div>
+                  
+                  <div className="p-3 bg-green-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">#SustainableFashion</span>
+                      <span className="text-green-600 font-bold text-sm">💚 Stable</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '82%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">1.1M posts • Consistent performance</div>
+                  </div>
+                  
+                  <div className="p-3 bg-pink-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">#GetReadyWithMe</span>
+                      <span className="text-pink-600 font-bold text-sm">💎 Premium</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-pink-500 h-2 rounded-full" style={{ width: '91%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">3.7M posts • Always performs well</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Recent Viral Reels */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Star className="h-5 w-5 text-yellow-500" />
+                Your Viral Reels Collection
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <div key={i} className="relative group cursor-pointer">
+                    <div className="aspect-[9/16] bg-gradient-to-br from-pink-100 to-purple-100 rounded-lg overflow-hidden border-2 border-transparent hover:border-pink-500 transition-colors">
+                      <div className="w-full h-full flex items-center justify-center relative">
+                        <Play className="h-6 w-6 text-gray-400" />
+                        <div className="absolute top-2 left-2">
+                          {i < 6 && <Badge className="bg-red-500 text-white text-xs">🔥 Viral</Badge>}
+                        </div>
+                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-1 py-0.5 rounded">
+                          {Math.floor(Math.random() * 30 + 15)}s
+                        </div>
+                        <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-1 py-0.5 rounded">
+                          {Math.floor(Math.random() * 500 + 100)}K
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-lg" />
+                    <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center">
+                        <Play className="h-5 w-5 text-white" />
+                      </div>
+                    </div>
+                    <div className="mt-2">
+                      <div className="text-xs font-medium line-clamp-2">Reel {i + 1}</div>
+                      <div className="text-xs text-gray-600">{Math.floor(Math.random() * 7 + 1)} days ago</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('createReelDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Reel Created Successfully!",
+                  description: "Your viral-optimized reel has been created and published to your profile",
+                  duration: 3000,
+                });
+                closeDialog('createReelDialog');
+              }}
+              className="bg-pink-600 hover:bg-pink-700 text-white"
+            >
+              <Play className="h-4 w-4 mr-2" />
+              Create & Publish Reel
             </Button>
           </div>
         </DialogContent>
