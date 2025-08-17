@@ -177,7 +177,7 @@ export default function MyCreatorProfile() {
 
   // Advanced Analytics Dashboard
   const handleAnalytics = useCallback(async () => {
-    openDialog('analytics');
+    openDialog('analyticsDialog');
     
     toast({
       title: "Analytics Intelligence Initializing",
@@ -521,7 +521,7 @@ export default function MyCreatorProfile() {
                     <Edit className="h-5 w-5 mr-2" />
                     Edit Profile & Settings
                   </Button>
-                  <Button onClick={() => openDialog('analyticsDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
+                  <Button onClick={handleAnalytics} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <BarChart3 className="h-5 w-5 mr-2" />
                     Analytics Hub
                   </Button>
