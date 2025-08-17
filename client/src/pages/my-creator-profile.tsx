@@ -1004,7 +1004,7 @@ export default function MyCreatorProfile() {
                   <Card key={product.id} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
                     <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 relative overflow-hidden">
                       <div className="absolute top-2 left-2 z-10 flex gap-1">
-                        <Badge className={`${product.stock > 10 ? 'bg-green-500' : product.stock > 5 ? 'bg-yellow-500' : 'bg-red-500'} text-white shadow-lg`}>
+                        <Badge className="bg-black text-white shadow-lg">
                           {product.stock > 10 ? 'In Stock' : product.stock > 5 ? 'Low Stock' : 'Few Left'}
                         </Badge>
 
