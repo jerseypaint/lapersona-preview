@@ -979,11 +979,11 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Creator Shop</h3>
                 <div className="flex gap-2">
-                  <Button onClick={() => setShowAddProductDialog(true)} className="bg-black text-white hover:bg-gray-800">
+                  <Button onClick={() => openDialog('addProductDialog')} className="bg-black text-white hover:bg-gray-800">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Product
                   </Button>
-                  <Button onClick={() => setShowInventoryDialog(true)} className="bg-black text-white hover:bg-gray-800">
+                  <Button onClick={() => openDialog('inventoryDialog')} className="bg-black text-white hover:bg-gray-800">
                     <Package className="h-4 w-4 mr-2" />
                     Manage Inventory
                   </Button>
@@ -2514,7 +2514,7 @@ export default function MyCreatorProfile() {
       </div>
 
       {/* Enhanced Story Highlights Creation Dialog */}
-      <Dialog open={showCreateStoryHighlight} onOpenChange={setShowCreateStoryHighlight}>
+      <Dialog open={dialogStates.createStoryHighlight} onOpenChange={(open) => closeDialog('createStoryHighlight')}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -2553,7 +2553,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateStoryHighlight(false)} 
+              onClick={() => closeDialog('createStoryHighlight')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -2566,7 +2566,7 @@ export default function MyCreatorProfile() {
                   description: "Your story highlight has been created successfully.",
                   duration: 3000,
                 });
-                setShowCreateStoryHighlight(false);
+                closeDialog('createStoryHighlight');
               }}
               className="bg-black hover:bg-gray-800 text-white"
             >
@@ -2578,7 +2578,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Enhanced Edit Profile Dialog with Settings */}
-      <Dialog open={showEditProfile} onOpenChange={setShowEditProfile}>
+      <Dialog open={dialogStates.editProfile} onOpenChange={(open) => !open && closeDialog('editProfile')}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -2974,7 +2974,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowEditProfile(false)} 
+              onClick={() => closeDialog('editProfile')} 
               className="border-2 border-black"
             >
               <X className="h-4 w-4 mr-2" />
@@ -5778,7 +5778,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Create Watch Party Dialog */}
-      <Dialog open={showCreateWatchPartyDialog} onOpenChange={setShowCreateWatchPartyDialog}>
+      <Dialog open={dialogStates.createWatchPartyDialog} onOpenChange={(open) => !open && closeDialog('createWatchPartyDialog')}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -6034,7 +6034,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowCreateWatchPartyDialog(false)} 
+              onClick={() => closeDialog('createWatchPartyDialog')} 
               className="border-2 border-black"
             >
               Cancel
@@ -6046,7 +6046,7 @@ export default function MyCreatorProfile() {
                   description: "Your watch party is ready and invitations have been sent.",
                   duration: 4000,
                 });
-                setShowCreateWatchPartyDialog(false);
+                closeDialog('createWatchPartyDialog');
               }}
               className="bg-purple-600 hover:bg-purple-700 text-white"
             >
@@ -6058,7 +6058,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Watch Party Manager Dialog */}
-      <Dialog open={showWatchPartyManagerDialog} onOpenChange={setShowWatchPartyManagerDialog}>
+      <Dialog open={dialogStates.watchPartyManagerDialog} onOpenChange={(open) => !open && closeDialog('watchPartyManagerDialog')}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
@@ -6256,7 +6256,7 @@ export default function MyCreatorProfile() {
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
             <Button 
               variant="outline" 
-              onClick={() => setShowWatchPartyManagerDialog(false)} 
+              onClick={() => closeDialog('watchPartyManagerDialog')} 
               className="border-2 border-black"
             >
               Close
