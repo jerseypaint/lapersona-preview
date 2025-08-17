@@ -6105,7 +6105,7 @@ export default function MyCreatorProfile() {
             {/* Personal Watch Party Controls */}
             <Card className="border-2 border-black p-6">
               <div className="flex items-center justify-between mb-6">
-                <h4 className="font-bold text-lg">Your Personal Watch Party</h4>
+                <h4 className="font-bold text-lg">Your One Personal Watch Party</h4>
                 <div className="flex gap-2">
                   <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
                     <Play className="h-4 w-4 mr-1" />
@@ -6126,7 +6126,7 @@ export default function MyCreatorProfile() {
                     <div>
                       <h5 className="font-semibold text-lg">Fashion Week Runway Shows</h5>
                       <p className="text-sm text-gray-600">Milan Fashion Week 2025 - Live Now</p>
-                      <p className="text-xs text-gray-500">All your followers are watching together</p>
+                      <p className="text-xs text-gray-500">Your single intimate space - all followers watch together</p>
                     </div>
                   </div>
                   <Badge className="bg-red-100 text-red-800 px-3 py-1">Live</Badge>
@@ -6160,7 +6160,7 @@ export default function MyCreatorProfile() {
 
                 <div className="flex justify-between items-center">
                   <div className="text-sm text-gray-600">
-                    One intimate space - everyone watches together
+                    Only one party - personal connection with all followers
                   </div>
                   <div className="flex gap-2">
                     <Button size="sm" variant="outline" className="border-purple-600 text-purple-600">
