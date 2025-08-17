@@ -33,7 +33,7 @@ import {
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
-  Type, Frame, Copy
+  Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -560,6 +560,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "AI Studio Ready",
         description: "Advanced AI content creation intelligence activated with comprehensive creative features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Add Product Handler
+  const handleAddProduct = useCallback(async () => {
+    openDialog('addProductDialog');
+    
+    toast({
+      title: "Product Studio Activated",
+      description: "Launching comprehensive product creation and management platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Product Intelligence Loading",
+        description: "Initializing AI-powered product optimization and market analysis tools...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Shop Integration Ready",
+        description: "Connecting to inventory management and sales analytics systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Product Studio Ready",
+        description: "Advanced product creation platform activated with comprehensive management features",
         duration: 2700,
       });
     }, 4300);
@@ -1206,7 +1241,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Your Personal Creator Shop</h3>
                 <div className="flex gap-2">
-                  <Button onClick={() => openDialog('addProductDialog')} className="bg-black text-white hover:bg-gray-800">
+                  <Button onClick={handleAddProduct} className="bg-black text-white hover:bg-gray-800">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Product
                   </Button>
@@ -8519,61 +8554,540 @@ export default function MyCreatorProfile() {
 
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Plus className="h-5 w-5 text-green-500" />
-              Add New Product
+              Advanced Product Creation & Management Studio
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-6 mt-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="font-medium">Product Name</Label>
-                <Input
-                  placeholder="Enter product name"
-                  className="border-2 border-black focus:border-green-600"
-                />
-              </div>
-              <div>
-                <Label className="font-medium">Price</Label>
-                <Input
-                  placeholder="$0.00"
-                  className="border-2 border-black focus:border-green-600"
-                />
-              </div>
-              <div className="md:col-span-2">
-                <Label className="font-medium">Description</Label>
-                <textarea
-                  placeholder="Product description..."
-                  className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-green-600 resize-none"
-                />
-              </div>
-              <div>
-                <Label className="font-medium">Category</Label>
-                <Button variant="outline" className="w-full border-2 border-black justify-start">
-                  Select Category
-                </Button>
-              </div>
-              <div>
-                <Label className="font-medium">Stock Quantity</Label>
-                <Input
-                  placeholder="0"
-                  type="number"
-                  className="border-2 border-black focus:border-green-600"
-                />
-              </div>
+            {/* Product Analytics Preview */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <ShoppingCart className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">247</div>
+                    <div className="text-sm text-gray-600">Products Created</div>
+                    <div className="text-xs text-green-600">+23 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <DollarSign className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">$12.4K</div>
+                    <div className="text-sm text-gray-600">Monthly Revenue</div>
+                    <div className="text-xs text-blue-600">+18% vs last month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">4.2%</div>
+                    <div className="text-sm text-gray-600">Conversion Rate</div>
+                    <div className="text-xs text-purple-600">Above average</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-orange-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Star className="h-8 w-8 text-orange-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-orange-600">4.7</div>
+                    <div className="text-sm text-gray-600">Avg Rating</div>
+                    <div className="text-xs text-orange-600">Excellent quality</div>
+                  </div>
+                </div>
+              </Card>
             </div>
 
-            <div>
-              <Label className="font-medium">Product Images</Label>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mt-2">
-                <Upload className="h-10 w-10 mx-auto mb-3 text-gray-400" />
-                <p className="text-lg font-medium mb-2">Upload product images</p>
-                <p className="text-sm text-gray-600">PNG, JPG up to 10MB each</p>
-              </div>
+            {/* Main Product Information */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Package className="h-5 w-5 text-green-500" />
+                  Product Details
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Product Name</Label>
+                    <Input
+                      placeholder="e.g., Vintage Designer Leather Jacket"
+                      className="border-2 border-black focus:border-green-600 mt-2"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="font-medium">Regular Price</Label>
+                      <Input
+                        placeholder="$299.00"
+                        className="border-2 border-black focus:border-green-600 mt-2"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">Sale Price (Optional)</Label>
+                      <Input
+                        placeholder="$199.00"
+                        className="border-2 border-black focus:border-green-600 mt-2"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Product Description</Label>
+                    <textarea
+                      placeholder="Describe your product in detail - materials, features, styling tips, care instructions..."
+                      className="w-full h-32 p-3 border-2 border-black rounded-lg focus:border-green-600 resize-none mt-2"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="font-medium">Category</Label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg focus:border-green-600 mt-2">
+                        <option value="">Select Category</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="shoes">Shoes</option>
+                        <option value="bags">Bags</option>
+                        <option value="jewelry">Jewelry</option>
+                        <option value="beauty">Beauty</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="digital">Digital Products</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="font-medium">Brand</Label>
+                      <Input
+                        placeholder="e.g., Your Brand Name"
+                        className="border-2 border-black focus:border-green-600 mt-2"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Product Tags</Label>
+                    <Input
+                      placeholder="vintage, designer, leather, fashion, limited-edition"
+                      className="border-2 border-black focus:border-green-600 mt-2"
+                    />
+                    <div className="text-xs text-gray-600 mt-1">Separate tags with commas for better discoverability</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Camera className="h-5 w-5 text-blue-500" />
+                  Product Media & Presentation
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Product Images</Label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center mt-2 hover:border-blue-500 transition-colors cursor-pointer">
+                      <Upload className="h-10 w-10 mx-auto mb-3 text-gray-400" />
+                      <p className="text-lg font-medium mb-2">Upload Product Images</p>
+                      <p className="text-sm text-gray-600">PNG, JPG up to 10MB each • Recommended: 1200x1200px</p>
+                      <p className="text-xs text-blue-600 mt-2">First image will be the main product photo</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3">
+                    {[1, 2, 3].map((i) => (
+                      <div key={i} className="aspect-square bg-gray-100 rounded-lg border-2 border-gray-300 flex items-center justify-center">
+                        <div className="text-center">
+                          <ImageIcon className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                          <div className="text-xs text-gray-500">Image {i}</div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Product Video (Optional)</Label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center mt-2 hover:border-purple-500 transition-colors cursor-pointer">
+                      <Video className="h-8 w-8 mx-auto mb-2 text-gray-400" />
+                      <p className="text-sm font-medium mb-1">Upload Product Video</p>
+                      <p className="text-xs text-gray-600">MP4, MOV up to 50MB • Max 30 seconds</p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">360° View (Premium)</Label>
+                    <div className="border-2 border-dashed border-yellow-300 rounded-lg p-4 text-center mt-2">
+                      <RotateCw className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
+                      <p className="text-sm font-medium mb-1 text-yellow-700">360° Product View</p>
+                      <p className="text-xs text-yellow-600">Upload multiple angles for interactive viewing</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
             </div>
+
+            {/* Inventory & Variants */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Package className="h-5 w-5 text-purple-500" />
+                  Inventory & Stock Management
+                </h3>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="font-medium">Stock Quantity</Label>
+                      <Input
+                        placeholder="50"
+                        type="number"
+                        className="border-2 border-black focus:border-purple-600 mt-2"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium">SKU (Optional)</Label>
+                      <Input
+                        placeholder="PRD-001-VLJ"
+                        className="border-2 border-black focus:border-purple-600 mt-2"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Stock Alert Level</Label>
+                    <Input
+                      placeholder="5"
+                      type="number"
+                      className="border-2 border-black focus:border-purple-600 mt-2"
+                    />
+                    <div className="text-xs text-gray-600 mt-1">Get notified when stock falls below this level</div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Track Inventory</Label>
+                    <div className="w-10 h-6 bg-purple-500 rounded-full p-1 cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Allow Backorders</Label>
+                    <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Limited Edition</Label>
+                    <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Settings className="h-5 w-5 text-orange-500" />
+                  Product Variants & Options
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Size Options</Label>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((size) => (
+                        <label key={size} className="flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" className="rounded border-2 border-black" />
+                          <span className="text-sm">{size}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Color Options</Label>
+                    <div className="grid grid-cols-4 gap-2 mt-2">
+                      {[
+                        { name: 'Black', color: 'bg-black' },
+                        { name: 'White', color: 'bg-white border-2 border-gray-300' },
+                        { name: 'Red', color: 'bg-red-500' },
+                        { name: 'Blue', color: 'bg-blue-500' },
+                        { name: 'Green', color: 'bg-green-500' },
+                        { name: 'Yellow', color: 'bg-yellow-500' },
+                        { name: 'Purple', color: 'bg-purple-500' },
+                        { name: 'Pink', color: 'bg-pink-500' }
+                      ].map((color) => (
+                        <label key={color.name} className="flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" className="rounded border-2 border-black" />
+                          <div className={`w-4 h-4 rounded-full ${color.color}`}></div>
+                          <span className="text-xs">{color.name}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Custom Options</Label>
+                    <div className="space-y-2 mt-2">
+                      <Input
+                        placeholder="e.g., Material (Cotton, Silk, Blend)"
+                        className="border-2 border-black focus:border-orange-600"
+                      />
+                      <Input
+                        placeholder="e.g., Style (Regular, Slim, Oversized)"
+                        className="border-2 border-black focus:border-orange-600"
+                      />
+                    </div>
+                  </div>
+
+                  <Button variant="outline" className="w-full border-2 border-black text-sm">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Custom Variant
+                  </Button>
+                </div>
+              </Card>
+            </div>
+
+            {/* Shipping & Advanced Settings */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Truck className="h-5 w-5 text-blue-500" />
+                  Shipping & Fulfillment
+                </h3>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-4">
+                    <div>
+                      <Label className="font-medium text-sm">Weight (lbs)</Label>
+                      <Input
+                        placeholder="1.5"
+                        type="number"
+                        step="0.1"
+                        className="border-2 border-black focus:border-blue-600 mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium text-sm">Length (in)</Label>
+                      <Input
+                        placeholder="12"
+                        type="number"
+                        className="border-2 border-black focus:border-blue-600 mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium text-sm">Width (in)</Label>
+                      <Input
+                        placeholder="8"
+                        type="number"
+                        className="border-2 border-black focus:border-blue-600 mt-1"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Shipping Class</Label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600 mt-2">
+                      <option value="standard">Standard Shipping</option>
+                      <option value="expedited">Expedited Shipping</option>
+                      <option value="overnight">Overnight Shipping</option>
+                      <option value="free">Free Shipping</option>
+                      <option value="pickup">Local Pickup Only</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Processing Time</Label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600 mt-2">
+                      <option value="1-2">1-2 business days</option>
+                      <option value="3-5">3-5 business days</option>
+                      <option value="1-2-weeks">1-2 weeks</option>
+                      <option value="custom">Custom timeframe</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Require Signature</Label>
+                    <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">International Shipping</Label>
+                    <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                      <div className="w-4 h-4 bg-white rounded-full"></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-red-500" />
+                  AI-Powered Optimization
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Brain className="h-6 w-6 text-red-600" />
+                      <h5 className="font-semibold text-red-800">Smart Pricing Suggestion</h5>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI recommends $219-$249 based on similar products and market trends</p>
+                    <Button size="sm" className="bg-red-600 text-white hover:bg-red-700">
+                      <Wand2 className="h-4 w-4 mr-2" />
+                      Apply AI Pricing
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Target className="h-6 w-6 text-green-600" />
+                      <h5 className="font-semibold text-green-800">SEO Optimization</h5>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Optimize title and description for search visibility</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Search className="h-4 w-4 mr-2" />
+                      Optimize SEO
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <TrendingUp className="h-6 w-6 text-purple-600" />
+                      <h5 className="font-semibold text-purple-800">Trend Analysis</h5>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">This product type is trending +23% this season</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      View Trends
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Lightbulb className="h-6 w-6 text-yellow-600" />
+                      <h5 className="font-semibold text-yellow-800">Marketing Suggestions</h5>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI suggests hashtags and cross-sell opportunities</p>
+                    <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Generate Ideas
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Settings */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-gray-500" />
+                Advanced Product Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Visibility & Features</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Featured Product</Label>
+                      <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full"></div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Searchable</Label>
+                      <div className="w-10 h-6 bg-green-500 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Allow Reviews</Label>
+                      <div className="w-10 h-6 bg-green-500 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Digital Product</Label>
+                      <div className="w-10 h-6 bg-gray-300 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Sales & Discounts</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <Label className="font-medium text-sm">Discount Type</Label>
+                      <select className="w-full p-2 border border-gray-300 rounded-lg text-sm mt-1">
+                        <option value="none">No Discount</option>
+                        <option value="percentage">Percentage Off</option>
+                        <option value="fixed">Fixed Amount Off</option>
+                        <option value="bogo">Buy One Get One</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="font-medium text-sm">Sale Start Date</Label>
+                      <Input
+                        type="date"
+                        className="border border-gray-300 focus:border-green-600 text-sm mt-1"
+                      />
+                    </div>
+                    <div>
+                      <Label className="font-medium text-sm">Sale End Date</Label>
+                      <Input
+                        type="date"
+                        className="border border-gray-300 focus:border-green-600 text-sm mt-1"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Analytics & Tracking</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Track Conversions</Label>
+                      <div className="w-10 h-6 bg-blue-500 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Email Notifications</Label>
+                      <div className="w-10 h-6 bg-blue-500 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium text-sm">Social Media Sync</Label>
+                      <div className="w-10 h-6 bg-blue-500 rounded-full p-1 cursor-pointer">
+                        <div className="w-4 h-4 bg-white rounded-full ml-auto"></div>
+                      </div>
+                    </div>
+                    <Button size="sm" variant="outline" className="w-full text-xs">
+                      <Download className="h-3 w-3 mr-1" />
+                      Export Product Data
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
           </div>
 
           <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
@@ -8585,17 +9099,31 @@ export default function MyCreatorProfile() {
               Cancel
             </Button>
             <Button 
+              variant="outline"
+              className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+            >
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Product
+            </Button>
+            <Button 
+              className="bg-gray-600 hover:bg-gray-700 text-white"
+            >
+              <Save className="h-4 w-4 mr-2" />
+              Save Draft
+            </Button>
+            <Button 
               onClick={() => {
                 toast({
-                  title: "Product Added",
-                  description: "Your product has been added to your shop!",
+                  title: "Product Created Successfully!",
+                  description: "Your product has been added to your shop with advanced optimization features activated",
                   duration: 3000,
                 });
                 closeDialog('addProductDialog');
               }}
               className="bg-green-600 hover:bg-green-700 text-white"
             >
-              Add Product
+              <Plus className="h-4 w-4 mr-2" />
+              Create Product
             </Button>
           </div>
         </DialogContent>
