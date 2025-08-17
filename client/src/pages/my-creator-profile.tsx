@@ -2255,7 +2255,7 @@ export default function MyCreatorProfile() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Card>
             </div>
           </TabsContent>
 
