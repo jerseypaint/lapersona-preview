@@ -18128,7 +18128,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Stream Settings Dialog */}
-      <Dialog open={openDialogs.streamSettingsDialog} onOpenChange={() => closeDialog('streamSettingsDialog')}>
+      <Dialog open={dialogStates.streamSettingsDialog} onOpenChange={() => closeDialog('streamSettingsDialog')}>
         <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -18522,7 +18522,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Virtual Gift Dialog */}
-      <Dialog open={openDialogs.virtualGiftDialog} onOpenChange={() => closeDialog('virtualGiftDialog')}>
+      <Dialog open={dialogStates.virtualGiftDialog} onOpenChange={() => closeDialog('virtualGiftDialog')}>
         <DialogContent className="max-w-5xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -18848,7 +18848,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Create Challenge Dialog */}
-      <Dialog open={openDialogs.createChallengeDialog} onOpenChange={() => closeDialog('createChallengeDialog')}>
+      <Dialog open={dialogStates.createChallengeDialog} onOpenChange={() => closeDialog('createChallengeDialog')}>
         <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -19313,7 +19313,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Challenge Manager Dialog */}
-      <Dialog open={openDialogs.challengeManagerDialog} onOpenChange={() => closeDialog('challengeManagerDialog')}>
+      <Dialog open={dialogStates.challengeManagerDialog} onOpenChange={() => closeDialog('challengeManagerDialog')}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -19680,7 +19680,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive View Entries Dialog */}
-      <Dialog open={openDialogs.viewEntriesDialog} onOpenChange={() => closeDialog('viewEntriesDialog')}>
+      <Dialog open={dialogStates.viewEntriesDialog} onOpenChange={() => closeDialog('viewEntriesDialog')}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -20169,7 +20169,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Edit Challenge Dialog */}
-      <Dialog open={openDialogs.editChallengeDialog} onOpenChange={() => closeDialog('editChallengeDialog')}>
+      <Dialog open={dialogStates.editChallengeDialog} onOpenChange={() => closeDialog('editChallengeDialog')}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -20684,7 +20684,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Challenge Stats Dialog */}
-      <Dialog open={openDialogs.challengeStatsDialog} onOpenChange={() => closeDialog('challengeStatsDialog')}>
+      <Dialog open={dialogStates.challengeStatsDialog} onOpenChange={() => closeDialog('challengeStatsDialog')}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
@@ -21217,7 +21217,7 @@ export default function MyCreatorProfile() {
       </Dialog>
 
       {/* Comprehensive Personal Chat Room Dialog */}
-      <Dialog open={openDialogs.chatRoomDialog} onOpenChange={() => closeDialog('chatRoomDialog')}>
+      <Dialog open={dialogStates.chatRoomDialog} onOpenChange={() => closeDialog('chatRoomDialog')}>
         <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
           <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
             <div className="flex items-center gap-3">
