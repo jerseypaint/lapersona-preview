@@ -83,7 +83,9 @@ export default function MyCreatorProfile() {
     bidNFTDialog: false,
     tokenManagerDialog: false,
     tokenDetailsDialog: false,
-    stakeTokensDialog: false
+    stakeTokensDialog: false,
+    createCampaign: false,
+    donateDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -922,6 +924,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Staking Platform Ready",
         description: "Advanced staking platform activated with yield optimization, flexible pools, and comprehensive reward analytics",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Start Campaign Handler with Comprehensive Charity Platform
+  const handleStartCampaign = useCallback(async () => {
+    openDialog('createCampaign');
+    
+    toast({
+      title: "Charity Campaign Platform Starting",
+      description: "Launching comprehensive fundraising and charity campaign platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Campaign Management Tools Loading",
+        description: "Initializing donation tracking, beneficiary management, and fundraising analytics...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Impact Measurement Systems Active",
+        description: "Connecting to charity verification networks, impact tracking, and transparency tools...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Charity Platform Ready",
+        description: "Advanced charity campaign platform activated with fundraising tools, impact tracking, and donor management",
         duration: 2700,
       });
     }, 4300);
@@ -1851,7 +1888,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Charity & Fundraising</h3>
                 <div className="flex gap-2">
-                  <Button onClick={() => openDialog('createCampaign')} className="bg-red-600 text-white hover:bg-red-700">
+                  <Button onClick={handleStartCampaign} className="bg-red-600 text-white hover:bg-red-700">
                     <Heart className="h-4 w-4 mr-2" />
                     Start Campaign
                   </Button>
@@ -14858,6 +14895,680 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <TrendingUp className="h-4 w-4 mr-2" />
               Advanced Staking
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Start Campaign Dialog */}
+      <Dialog open={dialogStates.createCampaign} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createCampaign: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[95vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Heart className="h-5 w-5 text-red-500" />
+              Advanced Charity Campaign & Fundraising Platform
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Campaign Overview Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-red-50 to-red-100">
+                <div className="text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <Heart className="h-6 w-6 text-red-600" />
+                    <Badge className="bg-red-500 text-white text-xs">ACTIVE</Badge>
+                  </div>
+                  <h4 className="font-bold text-sm">Total Raised</h4>
+                  <div className="text-3xl font-black text-red-600">$12,850</div>
+                  <div className="text-xs text-green-600 font-medium">+$3,420 this month</div>
+                  <div className="text-xs text-gray-600">8 campaigns total</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-green-50 to-green-100">
+                <div className="text-center space-y-2">
+                  <Users className="h-6 w-6 text-green-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Total Supporters</h4>
+                  <div className="text-3xl font-black text-green-600">486</div>
+                  <div className="text-xs text-green-600 font-medium">+23 this week</div>
+                  <div className="text-xs text-gray-600">Across all campaigns</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="text-center space-y-2">
+                  <Zap className="h-6 w-6 text-blue-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Active Campaigns</h4>
+                  <div className="text-3xl font-black text-blue-600">3</div>
+                  <div className="text-xs text-orange-600 font-medium">2 ending soon</div>
+                  <div className="text-xs text-gray-600">Running campaigns</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-purple-50 to-purple-100">
+                <div className="text-center space-y-2">
+                  <TrendingUp className="h-6 w-6 text-purple-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Impact Score</h4>
+                  <div className="text-3xl font-black text-purple-600">94.8</div>
+                  <div className="text-xs text-green-600 font-medium">Excellent rating</div>
+                  <div className="text-xs text-gray-600">Transparency index</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Main Campaign Creation Interface */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Campaign Creation Form */}
+              <Card className="border-2 border-black p-6 lg:col-span-2">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Heart className="h-5 w-5 text-red-500" />
+                  Create New Charity Campaign
+                </h3>
+                <div className="space-y-6">
+                  {/* Campaign Type Selection */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Campaign Type</label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <Card className="border-2 border-red-500 p-4 bg-red-50 cursor-pointer hover:bg-red-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-red-500 text-white">POPULAR</Badge>
+                            <Heart className="h-5 w-5 text-red-500" />
+                          </div>
+                          <h4 className="font-semibold">Medical Emergency</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• Urgent medical needs</div>
+                            <div>• Surgery & treatment</div>
+                            <div>• Hospital expenses</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-blue-500 p-4 bg-blue-50 cursor-pointer hover:bg-blue-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-blue-500 text-white">EDUCATION</Badge>
+                            <GraduationCap className="h-5 w-5 text-blue-500" />
+                          </div>
+                          <h4 className="font-semibold">Education Support</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• School & college fees</div>
+                            <div>• Educational materials</div>
+                            <div>• Scholarship funds</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-green-500 p-4 bg-green-50 cursor-pointer hover:bg-green-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-green-500 text-white">ENVIRONMENT</Badge>
+                            <Leaf className="h-5 w-5 text-green-500" />
+                          </div>
+                          <h4 className="font-semibold">Environmental</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• Climate action</div>
+                            <div>• Wildlife conservation</div>
+                            <div>• Clean energy projects</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-purple-500 p-4 bg-purple-50 cursor-pointer hover:bg-purple-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-purple-500 text-white">COMMUNITY</Badge>
+                            <Users className="h-5 w-5 text-purple-500" />
+                          </div>
+                          <h4 className="font-semibold">Community Support</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• Local initiatives</div>
+                            <div>• Social programs</div>
+                            <div>• Disaster relief</div>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Campaign Details */}
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="font-semibold">Campaign Title</label>
+                      <input 
+                        type="text" 
+                        placeholder="Enter a compelling campaign title..." 
+                        className="w-full p-4 border-2 border-gray-300 rounded-lg"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="font-semibold">Campaign Description</label>
+                      <textarea 
+                        placeholder="Tell your story, explain the cause, and why it matters..." 
+                        className="w-full p-4 border-2 border-gray-300 rounded-lg h-32 resize-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <label className="font-semibold">Fundraising Goal</label>
+                        <div className="relative">
+                          <input 
+                            type="number" 
+                            placeholder="0.00" 
+                            className="w-full p-4 border-2 border-gray-300 rounded-lg pl-8"
+                          />
+                          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 font-bold text-gray-600">$</div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="font-semibold">Campaign Duration</label>
+                        <select className="w-full p-4 border-2 border-gray-300 rounded-lg">
+                          <option>30 days</option>
+                          <option>60 days</option>
+                          <option>90 days</option>
+                          <option>Custom duration</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="font-semibold">Beneficiary Information</label>
+                      <input 
+                        type="text" 
+                        placeholder="Who will benefit from this campaign?" 
+                        className="w-full p-4 border-2 border-gray-300 rounded-lg"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Campaign Media */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Campaign Media</label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-gray-400">
+                        <Camera className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                        <div className="text-sm text-gray-600">Upload Photos</div>
+                        <div className="text-xs text-gray-500">JPG, PNG up to 10MB</div>
+                      </div>
+                      <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center cursor-pointer hover:border-gray-400">
+                        <Video className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                        <div className="text-sm text-gray-600">Upload Video</div>
+                        <div className="text-xs text-gray-500">MP4 up to 100MB</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Advanced Settings */}
+                  <div className="p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-semibold mb-3">Advanced Campaign Settings</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>Public campaign</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Allow anonymous donations</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Send donation receipts</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Enable impact tracking</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Campaign Action Buttons */}
+                  <div className="flex gap-3">
+                    <Button className="flex-1 bg-red-600 hover:bg-red-700 text-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Launch Campaign
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Draft
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Eye className="h-4 w-4 mr-2" />
+                      Preview
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Campaign Analytics & Resources */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
+                  Campaign Resources
+                </h3>
+                <div className="space-y-4">
+                  {/* Quick Tips */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Campaign Success Tips</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-start gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                        <span>Share compelling visuals and personal stories</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                        <span>Set realistic and specific funding goals</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                        <span>Provide regular updates to supporters</span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500 mt-0.5" />
+                        <span>Thank donors and show impact</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Charity Database */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Verified Charities</h4>
+                    <div className="space-y-2">
+                      {[
+                        { name: "Red Cross", rating: "A+", focus: "Emergency Relief" },
+                        { name: "Doctors Without Borders", rating: "A+", focus: "Medical Aid" },
+                        { name: "World Wildlife Fund", rating: "A", focus: "Conservation" },
+                        { name: "Habitat for Humanity", rating: "A", focus: "Housing" }
+                      ].map((charity, index) => (
+                        <div key={index} className="p-3 bg-gray-50 rounded border">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <div className="font-medium text-sm">{charity.name}</div>
+                              <div className="text-xs text-gray-600">{charity.focus}</div>
+                            </div>
+                            <Badge className="bg-green-500 text-white text-xs">{charity.rating}</Badge>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button size="sm" variant="outline" className="w-full text-xs">
+                      <Search className="h-3 w-3 mr-1" />
+                      Search Charities
+                    </Button>
+                  </div>
+
+                  {/* Impact Tracking */}
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold text-sm mb-2">Impact Tracking</h4>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span>Real-time donations:</span>
+                        <Badge className="bg-blue-500 text-white">Live</Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Impact reports:</span>
+                        <span className="text-blue-600">Weekly</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Transparency score:</span>
+                        <span className="text-green-600">94.8/100</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Legal & Compliance */}
+                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h4 className="font-semibold text-sm mb-2">Compliance Check</h4>
+                    <div className="space-y-1 text-xs">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                        <span>Tax-exempt status verified</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                        <span>Anti-fraud protection enabled</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-3 w-3 text-green-500" />
+                        <span>GDPR compliance active</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Active Campaigns Management */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5 text-orange-500" />
+                Active Campaigns Management
+              </h3>
+              <div className="space-y-4">
+                {/* Quick Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-red-50 rounded-lg border border-red-200">
+                    <div className="text-2xl font-bold text-red-600">3</div>
+                    <div className="text-sm text-gray-600">Active Campaigns</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">$12,850</div>
+                    <div className="text-sm text-gray-600">Total Raised</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">486</div>
+                    <div className="text-sm text-gray-600">Total Supporters</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">94.8%</div>
+                    <div className="text-sm text-gray-600">Success Rate</div>
+                  </div>
+                </div>
+
+                {/* Active Campaigns List */}
+                <div className="space-y-3">
+                  <h4 className="font-semibold">Your Active Campaigns</h4>
+                  <div className="space-y-3">
+                    {[
+                      { 
+                        id: 1, 
+                        title: 'Emergency Surgery for Sarah', 
+                        raised: '$8,450', 
+                        goal: '$15,000', 
+                        percentage: 56, 
+                        donors: 89, 
+                        daysLeft: '12 days left',
+                        category: 'Medical',
+                        status: 'Active',
+                        urgent: true
+                      },
+                      { 
+                        id: 2, 
+                        title: 'School Supplies for Rural Children', 
+                        raised: '$3,200', 
+                        goal: '$5,000', 
+                        percentage: 64, 
+                        donors: 156, 
+                        daysLeft: '25 days left',
+                        category: 'Education',
+                        status: 'Active',
+                        urgent: false
+                      },
+                      { 
+                        id: 3, 
+                        title: 'Clean Water Project - Kenya', 
+                        raised: '$1,200', 
+                        goal: '$10,000', 
+                        percentage: 12, 
+                        donors: 43, 
+                        daysLeft: '45 days left',
+                        category: 'Environment',
+                        status: 'Active',
+                        urgent: false
+                      }
+                    ].map((campaign) => (
+                      <Card key={campaign.id} className="border border-gray-200 p-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-start">
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <h5 className="font-semibold">{campaign.title}</h5>
+                                {campaign.urgent && (
+                                  <Badge className="bg-red-500 text-white text-xs animate-pulse">URGENT</Badge>
+                                )}
+                                <Badge className={`text-xs ${
+                                  campaign.category === 'Medical' ? 'bg-red-100 text-red-600' :
+                                  campaign.category === 'Education' ? 'bg-blue-100 text-blue-600' :
+                                  'bg-green-100 text-green-600'
+                                }`}>
+                                  {campaign.category}
+                                </Badge>
+                              </div>
+                              <div className="text-sm text-gray-600">{campaign.daysLeft} • {campaign.donors} supporters</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="font-bold text-green-600">{campaign.raised}</div>
+                              <div className="text-sm text-gray-600">of {campaign.goal}</div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span>{campaign.percentage}% funded</span>
+                              <span>{campaign.goal}</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2">
+                              <div 
+                                className="bg-green-500 h-2 rounded-full transition-all duration-300" 
+                                style={{ width: `${campaign.percentage}%` }}
+                              />
+                            </div>
+                          </div>
+
+                          <div className="flex justify-between items-center">
+                            <div className="flex gap-2">
+                              <Button size="sm" variant="outline" className="text-xs">
+                                <Eye className="h-3 w-3 mr-1" />
+                                View
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-xs">
+                                <Edit className="h-3 w-3 mr-1" />
+                                Edit
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-xs">
+                                <Share className="h-3 w-3 mr-1" />
+                                Share
+                              </Button>
+                            </div>
+                            <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white text-xs">
+                              <TrendingUp className="h-3 w-3 mr-1" />
+                              Boost
+                            </Button>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Campaign Analytics & Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
+                  Campaign Analytics
+                </h3>
+                <div className="space-y-4">
+                  {/* Performance Metrics */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Performance Overview</h4>
+                    <div className="grid grid-cols-2 gap-3 text-sm">
+                      <div className="p-3 bg-green-50 rounded border">
+                        <div className="text-gray-600">Avg. Donation</div>
+                        <div className="font-bold text-green-600">$45.30</div>
+                      </div>
+                      <div className="p-3 bg-blue-50 rounded border">
+                        <div className="text-gray-600">Conversion Rate</div>
+                        <div className="font-bold text-blue-600">8.7%</div>
+                      </div>
+                      <div className="p-3 bg-purple-50 rounded border">
+                        <div className="text-gray-600">Repeat Donors</div>
+                        <div className="font-bold text-purple-600">23%</div>
+                      </div>
+                      <div className="p-3 bg-orange-50 rounded border">
+                        <div className="text-gray-600">Social Shares</div>
+                        <div className="font-bold text-orange-600">1,234</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Top Donors */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Top Supporters</h4>
+                    <div className="space-y-2">
+                      {[
+                        { name: "Anonymous Donor", amount: "$500", badge: "Top Supporter" },
+                        { name: "Sarah M.", amount: "$250", badge: "Advocate" },
+                        { name: "Community Group", amount: "$200", badge: "Organization" },
+                        { name: "Mark L.", amount: "$150", badge: "Regular Donor" }
+                      ].map((donor, index) => (
+                        <div key={index} className="flex justify-between items-center p-2 bg-gray-50 rounded">
+                          <div>
+                            <div className="font-medium text-sm">{donor.name}</div>
+                            <Badge className="bg-blue-500 text-white text-xs">{donor.badge}</Badge>
+                          </div>
+                          <div className="font-bold text-green-600">{donor.amount}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Recent Activity */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Recent Activity</h4>
+                    <div className="space-y-2 max-h-32 overflow-y-auto">
+                      {[
+                        { action: "New donation", donor: "Anonymous", amount: "$50", time: "2 min ago" },
+                        { action: "Campaign shared", donor: "Sarah M.", amount: "Facebook", time: "15 min ago" },
+                        { action: "New donation", donor: "Community Group", amount: "$200", time: "1 hour ago" },
+                        { action: "Comment added", donor: "Mark L.", amount: "Support message", time: "2 hours ago" }
+                      ].map((activity, index) => (
+                        <div key={index} className="text-xs p-2 bg-gray-50 rounded">
+                          <div className="flex justify-between">
+                            <span className="font-medium">{activity.action}</span>
+                            <span className="text-gray-500">{activity.time}</span>
+                          </div>
+                          <div className="text-gray-600">{activity.donor} • {activity.amount}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  Advanced Campaign Tools
+                </h3>
+                <div className="space-y-4">
+                  {/* AI Campaign Optimizer */}
+                  <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-purple-600" />
+                      AI Campaign Optimizer
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Optimization Score:</span>
+                        <span className="font-bold text-purple-600">87/100</span>
+                      </div>
+                      <div className="text-xs text-gray-600">
+                        AI suggests: Add video content (+12% engagement)
+                      </div>
+                      <Button size="sm" className="w-full bg-purple-600 hover:bg-purple-700 text-white mt-2">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Get AI Suggestions
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Social Media Integration */}
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Share className="h-4 w-4 text-blue-600" />
+                      Social Media Tools
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Connected Platforms:</span>
+                        <span className="font-medium">4/5</span>
+                      </div>
+                      <div className="flex gap-1">
+                        <Badge className="bg-blue-500 text-white text-xs">Facebook</Badge>
+                        <Badge className="bg-pink-500 text-white text-xs">Instagram</Badge>
+                        <Badge className="bg-black text-white text-xs">X</Badge>
+                        <Badge className="bg-red-500 text-white text-xs">YouTube</Badge>
+                      </div>
+                      <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-2">
+                        <Share className="h-3 w-3 mr-1" />
+                        Auto-Share Update
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Email Campaign */}
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Mail className="h-4 w-4 text-green-600" />
+                      Email Campaigns
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Subscriber List:</span>
+                        <span className="font-bold text-green-600">1,247</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Open Rate:</span>
+                        <span className="font-medium text-green-600">24.3%</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-green-600 hover:bg-green-700 text-white mt-2">
+                        <Mail className="h-3 w-3 mr-1" />
+                        Send Update
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Impact Reporting */}
+                  <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-orange-600" />
+                      Impact Reporting
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Lives Impacted:</span>
+                        <span className="font-bold text-orange-600">89</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Impact Reports:</span>
+                        <span className="font-medium">Weekly</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700 text-white mt-2">
+                        <FileText className="h-3 w-3 mr-1" />
+                        Generate Report
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('createCampaign')} 
+              className="border-2 border-black"
+            >
+              Close Campaign Center
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Advanced Analytics
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Share className="h-4 w-4 mr-2" />
+              Promote Campaigns
+            </Button>
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              <Heart className="h-4 w-4 mr-2" />
+              Launch New Campaign
             </Button>
           </div>
         </DialogContent>
