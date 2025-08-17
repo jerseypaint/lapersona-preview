@@ -948,15 +948,15 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">Creator Shop</h3>
                 <div className="flex gap-2">
-                  <Button onClick={() => setShowAddProductDialog(true)} className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={() => setShowAddProductDialog(true)} className="bg-black text-white hover:bg-gray-800">
                     <Plus className="h-4 w-4 mr-2" />
                     Add Product
                   </Button>
-                  <Button onClick={() => setShowInventoryDialog(true)} className="bg-blue-600 text-white hover:bg-blue-700">
+                  <Button onClick={() => setShowInventoryDialog(true)} className="bg-black text-white hover:bg-gray-800">
                     <Package className="h-4 w-4 mr-2" />
                     Manage Inventory
                   </Button>
-                  <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                  <Button className="bg-black text-white hover:bg-gray-800">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Shop Analytics
                   </Button>
