@@ -2120,15 +2120,18 @@ export default function MyCreatorProfile() {
           <TabsContent value="watchparty" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-xl font-bold text-black">Your Personal Watch Party</h3>
+                <div>
+                  <h3 className="text-xl font-bold text-black">Your Personal Watch Party</h3>
+                  <p className="text-sm text-gray-600 mt-1">One intimate space where all your followers watch together</p>
+                </div>
                 <div className="flex gap-3">
                   <Button onClick={() => setShowCreateWatchPartyDialog(true)} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
                     <Play className="h-4 w-4 mr-2" />
-                    Start Watch Party
+                    Start Your Party
                   </Button>
                   <Button onClick={() => setShowWatchPartyManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Settings className="h-4 w-4 mr-2" />
-                    Settings
+                    Party Settings
                   </Button>
                 </div>
               </div>
