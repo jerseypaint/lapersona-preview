@@ -91,6 +91,7 @@ const LuxuryCollections = lazy(() => import("@/pages/luxury-collections"));
 const AdvertisingDashboard = lazy(() => import("@/pages/advertising-dashboard"));
 const Shop = lazy(() => import("@/pages/shop"));
 const LuxuryMarketplace = lazy(() => import("@/pages/luxury-marketplace"));
+const AdvancedRevenueDashboard = lazy(() => import("@/pages/advanced-revenue-dashboard"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -153,6 +154,7 @@ function Router() {
           <Route path="/revenue-optimization" component={RevenueOptimization} />
           <Route path="/affiliate-dashboard" component={AffiliateDashboard} />
           <Route path="/revenue-dashboard" component={RevenueDashboard} />
+          <Route path="/advanced-revenue" component={AdvancedRevenueDashboard} />
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
           <Route path="/ultimate-fashion-platform" component={UltimateFashionPlatform} />
