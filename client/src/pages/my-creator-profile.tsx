@@ -1091,18 +1091,13 @@ export default function MyCreatorProfile() {
                   { id: 6, name: "Sustainable Future", price: 1.23, currency: "ETH", rarity: "Epic", owners: 1, views: 2890, likes: 678, collection: "Green Fashion", verified: true }
                 ].map((nft) => (
                   <Card key={nft.id} className="border-2 border-black overflow-hidden hover:shadow-xl transition-all group cursor-pointer transform hover:-translate-y-1">
-                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative overflow-hidden">
+                    <div className="aspect-square bg-white relative overflow-hidden">
                       <div className="absolute top-2 left-2 z-10 flex gap-1">
-                        <Badge className="bg-purple-500 text-white shadow-lg">NFT</Badge>
-                        {nft.verified && <Badge className="bg-blue-500 text-white shadow-lg">✓ Verified</Badge>}
+                        <Badge className="bg-black text-white shadow-lg">NFT</Badge>
+                        {nft.verified && <Badge className="bg-black text-white shadow-lg">✓ Verified</Badge>}
                       </div>
                       <div className="absolute top-2 right-2 z-10">
-                        <Badge className={`${
-                          nft.rarity === 'Mythic' ? 'bg-gradient-to-r from-yellow-400 to-orange-500' :
-                          nft.rarity === 'Legendary' ? 'bg-gradient-to-r from-purple-500 to-pink-500' :
-                          nft.rarity === 'Epic' ? 'bg-gradient-to-r from-blue-500 to-indigo-500' :
-                          'bg-gradient-to-r from-green-500 to-emerald-500'
-                        } text-white shadow-lg`}>
+                        <Badge className="bg-black text-white shadow-lg">
                           {nft.rarity}
                         </Badge>
                       </div>
