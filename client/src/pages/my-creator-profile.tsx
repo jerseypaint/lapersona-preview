@@ -2135,8 +2135,8 @@ export default function MyCreatorProfile() {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <div>
-                  <h3 className="text-xl font-bold text-black">Your Personal Watch Party</h3>
-                  <p className="text-sm text-gray-600 mt-1">One intimate space where all your followers watch together</p>
+                  <h3 className="text-xl font-bold text-black">Your ONE Personal Watch Party</h3>
+                  <p className="text-sm text-gray-600 mt-1">Single intimate space where ALL followers watch together - prevents creator overwhelm</p>
                 </div>
                 <div className="flex gap-3">
                   <Button onClick={() => openDialog('createWatchPartyDialog')} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
