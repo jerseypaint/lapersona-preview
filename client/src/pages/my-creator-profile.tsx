@@ -100,7 +100,8 @@ export default function MyCreatorProfile() {
     closeChatDialog: false,
     inviteFollowersDialog: false,
     chatRoomSettingsDialog: false,
-    watchReelDialog: false
+    watchReelDialog: false,
+    startWatchPartyDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1499,6 +1500,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Reel Studio Ready",
         description: "Professional reel viewing studio loaded with HD playback, engagement analytics, and comprehensive interaction tools",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Start Your Party Handler with Single Personal Space Management
+  const handleStartYourParty = useCallback(async () => {
+    openDialog('startWatchPartyDialog');
+    
+    toast({
+      title: "Party Creation Initiated",
+      description: "Starting your ONE personal watch party space - the intimate viewing experience that prevents creator overwhelm and maximizes follower engagement...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Single Space Architecture Loading",
+        description: "Configuring unified viewing environment with advanced synchronization, real-time chat integration, and exclusive follower access controls...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Interactive Features Activating",
+        description: "Enabling synchronized viewing controls, live emoji reactions, exclusive creator-follower interactions, and monetization systems...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Watch Party Studio Ready",
+        description: "Your personal watch party space is live with 347 unified followers ready for intimate, synchronized viewing experiences",
         duration: 2800,
       });
     }, 4800);
@@ -3311,7 +3347,7 @@ export default function MyCreatorProfile() {
                   <p className="text-sm text-gray-600 mt-1">Single intimate space where ALL followers watch together - prevents creator overwhelm</p>
                 </div>
                 <div className="flex gap-3">
-                  <Button onClick={() => openDialog('createWatchPartyDialog')} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
+                  <Button onClick={handleStartYourParty} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
                     <Play className="h-4 w-4 mr-2" />
                     Start Your Party
                   </Button>
@@ -23223,6 +23259,415 @@ export default function MyCreatorProfile() {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               <BarChart3 className="h-4 w-4 mr-2" />
               Detailed Analytics
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Start Watch Party Studio Dialog */}
+      <Dialog open={dialogStates.startWatchPartyDialog} onOpenChange={() => closeDialog('startWatchPartyDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-purple-600 rounded-full">
+                <Play className="h-6 w-6 text-white" />
+              </div>
+              Single Personal Watch Party Studio
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Launch your ONE exclusive watch party space - designed for intimate creator-follower connections with 347 unified followers</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Party Configuration Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Settings className="h-6 w-6 text-purple-600" />
+                    <h3 className="text-xl font-bold text-black">Party Setup & Configuration</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Content Selection</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button className="bg-purple-100 hover:bg-purple-200 text-purple-800 border-2 border-purple-300 justify-start h-12">
+                          <Video className="h-4 w-4 mr-2" />
+                          Fashion Reels
+                        </Button>
+                        <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 border-2 border-blue-300 justify-start h-12">
+                          <Film className="h-4 w-4 mr-2" />
+                          Style Videos
+                        </Button>
+                        <Button className="bg-green-100 hover:bg-green-200 text-green-800 border-2 border-green-300 justify-start h-12">
+                          <Tv className="h-4 w-4 mr-2" />
+                          Live Sessions
+                        </Button>
+                        <Button className="bg-orange-100 hover:bg-orange-200 text-orange-800 border-2 border-orange-300 justify-start h-12">
+                          <Music className="h-4 w-4 mr-2" />
+                          Fashion Music
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Party Privacy Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
+                          <div>
+                            <div className="font-medium">Followers Only</div>
+                            <div className="text-sm text-gray-600">Exclusive access for your 347 followers</div>
+                          </div>
+                          <div className="w-4 h-4 bg-purple-600 rounded-full"></div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border">
+                          <div>
+                            <div className="font-medium">VIP Access</div>
+                            <div className="text-sm text-gray-600">Premium followers get priority features</div>
+                          </div>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Interactive Features</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                          <span className="text-sm font-medium">Live Chat</span>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                          <span className="text-sm font-medium">Emoji Reactions</span>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                          <span className="text-sm font-medium">Virtual Gifts</span>
+                        </div>
+                        <div className="flex items-center space-x-2 p-3 bg-gray-50 rounded-lg">
+                          <input type="checkbox" className="w-4 h-4" />
+                          <span className="text-sm font-medium">Voice Chat</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Users className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-black">Live Follower Activity</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="text-center p-4 bg-purple-50 rounded-lg border-2 border-purple-200">
+                      <div className="text-3xl font-black text-purple-600">347</div>
+                      <div className="text-sm font-semibold text-purple-800">Unified Followers Ready</div>
+                      <div className="text-xs text-purple-600 mt-1">All in ONE intimate space</div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-gray-800">Recent Follower Activity</h4>
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {[
+                          { name: "StyleQueen✨", status: "online", activity: "Ready for party!", time: "now" },
+                          { name: "FashionLover", status: "online", activity: "Can't wait to watch together!", time: "2m" },
+                          { name: "TrendWatcher", status: "online", activity: "Love these watch parties", time: "5m" },
+                          { name: "Fashionista23", status: "online", activity: "First time joining!", time: "8m" },
+                          { name: "StyleGuru", status: "online", activity: "Always here for your content", time: "12m" },
+                          { name: "ChicVibes", status: "online", activity: "Excited for tonight's session", time: "15m" }
+                        ].map((follower, index) => (
+                          <div key={index} className="flex items-center gap-3 p-2 bg-gray-50 rounded-lg">
+                            <div className="w-8 h-8 bg-purple-300 rounded-full flex items-center justify-center">
+                              <span className="text-xs font-bold">{follower.name.charAt(0)}</span>
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-sm">{follower.name}</span>
+                                <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                              </div>
+                              <div className="text-xs text-gray-600 truncate">{follower.activity}</div>
+                            </div>
+                            <span className="text-xs text-gray-500">{follower.time}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Party Preview Interface */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Monitor className="h-6 w-6 text-gray-600" />
+                  <h3 className="text-xl font-bold text-black">Watch Party Interface Preview</h3>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-2">
+                    <div className="aspect-video bg-black rounded-lg relative overflow-hidden border-2 border-gray-300">
+                      {/* Video Player Preview */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-purple-900/50 to-blue-900/50">
+                        <div className="absolute top-4 left-4 flex gap-2">
+                          <Badge className="bg-red-500 text-white animate-pulse">
+                            <div className="w-2 h-2 bg-white rounded-full mr-2"></div>
+                            LIVE PARTY
+                          </Badge>
+                          <Badge className="bg-black/70 text-white backdrop-blur-sm">347 Watching</Badge>
+                        </div>
+
+                        <div className="absolute top-4 right-4 flex gap-2">
+                          <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/20 hover:bg-white/30">
+                            <Heart className="h-4 w-4 text-white" />
+                          </Button>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/20 hover:bg-white/30">
+                            <Share className="h-4 w-4 text-white" />
+                          </Button>
+                        </div>
+
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="text-center space-y-4">
+                            <div className="relative">
+                              <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <Play className="h-8 w-8 text-white ml-1" />
+                              </div>
+                              <div className="absolute inset-0 rounded-full border-2 border-white/30 animate-pulse"></div>
+                            </div>
+                            <div className="space-y-2">
+                              <h3 className="text-white font-semibold">Fashion Week 2024 Highlights</h3>
+                              <p className="text-white/80 text-sm">Synchronized viewing with all 347 followers</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Floating reactions */}
+                        <div className="absolute right-4 bottom-20 flex flex-col gap-2">
+                          {['💖', '🔥', '👑', '✨'].map((emoji, i) => (
+                            <div key={i} className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm animate-bounce" style={{animationDelay: `${i * 0.5}s`}}>
+                              <span className="text-sm">{emoji}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Sync controls */}
+                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+                          <div className="flex items-center gap-4 text-white">
+                            <Button size="icon" variant="ghost" className="h-8 w-8 text-white">
+                              <Play className="h-4 w-4" />
+                            </Button>
+                            <span className="text-sm">12:34</span>
+                            <div className="flex-1 h-1 bg-white/30 rounded-full">
+                              <div className="h-full bg-purple-500 w-1/3 rounded-full"></div>
+                            </div>
+                            <span className="text-sm">45:20</span>
+                            <Button size="icon" variant="ghost" className="h-8 w-8 text-white">
+                              <Volume2 className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    {/* Live Chat Preview */}
+                    <Card className="border border-gray-300 p-4">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4 text-blue-500" />
+                        Live Chat (347 active)
+                      </h4>
+                      <div className="space-y-2 max-h-48 overflow-y-auto">
+                        {[
+                          { user: "StyleQueen✨", msg: "This look is incredible! 💖", time: "now" },
+                          { user: "FashionLover", msg: "Where can I get this dress?", time: "2s" },
+                          { user: "TrendWatcher", msg: "Perfect timing for fashion week!", time: "5s" },
+                          { user: "Fashionista23", msg: "Love watching together! 🔥", time: "8s" }
+                        ].map((chat, index) => (
+                          <div key={index} className="text-xs">
+                            <span className="font-medium text-purple-600">{chat.user}</span>
+                            <span className="text-gray-700 ml-2">{chat.msg}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </Card>
+
+                    {/* Party Controls */}
+                    <Card className="border border-gray-300 p-4">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <Crown className="h-4 w-4 text-yellow-500" />
+                        Creator Controls
+                      </h4>
+                      <div className="space-y-2">
+                        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white text-xs h-8">
+                          <Pause className="h-3 w-3 mr-1" />
+                          Sync Pause
+                        </Button>
+                        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs h-8">
+                          <MessageSquareText className="h-3 w-3 mr-1" />
+                          Chat Spotlight
+                        </Button>
+                        <Button className="w-full bg-green-600 hover:bg-green-700 text-white text-xs h-8">
+                          <Gift className="h-3 w-3 mr-1" />
+                          Enable Gifts
+                        </Button>
+                      </div>
+                    </Card>
+
+                    {/* Quick Stats */}
+                    <Card className="border border-gray-300 p-4">
+                      <h4 className="font-semibold mb-3 flex items-center gap-2">
+                        <BarChart3 className="h-4 w-4 text-gray-600" />
+                        Live Stats
+                      </h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>Viewers</span>
+                          <span className="font-bold">347</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Chat Messages</span>
+                          <span className="font-bold">1,234</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Reactions</span>
+                          <span className="font-bold">856</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Watch Time</span>
+                          <span className="font-bold">24.5 min</span>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Monetization & Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Party Monetization</h3>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-2xl font-bold text-green-600">$89.20</div>
+                      <div className="text-sm text-green-800">Expected Revenue</div>
+                      <div className="text-xs text-green-600 mt-1">From virtual gifts</div>
+                    </div>
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-2xl font-bold text-blue-600">23</div>
+                      <div className="text-sm text-blue-800">Premium Viewers</div>
+                      <div className="text-xs text-blue-600 mt-1">VIP subscribers</div>
+                    </div>
+                    <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-2xl font-bold text-purple-600">156</div>
+                      <div className="text-sm text-purple-800">Shop Clicks</div>
+                      <div className="text-xs text-purple-600 mt-1">During party</div>
+                    </div>
+                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-2xl font-bold text-orange-600">94%</div>
+                      <div className="text-sm text-orange-800">Engagement Rate</div>
+                      <div className="text-xs text-orange-600 mt-1">Above average</div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Revenue Opportunities</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Virtual Gifts</span>
+                        <span className="text-sm text-green-600 font-bold">+$45.30</span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Shop Integration</span>
+                        <span className="text-sm text-blue-600 font-bold">+$28.90</span>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Premium Access</span>
+                        <span className="text-sm text-purple-600 font-bold">+$15.00</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Target className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Success Metrics</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Crown className="h-4 w-4 text-red-600" />
+                        <span className="font-semibold text-red-800">Intimacy Effectiveness</span>
+                      </div>
+                      <div className="text-2xl font-bold text-red-600">98%</div>
+                      <div className="text-xs text-red-600">Single space creates deeper connections</div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <h4 className="font-semibold text-gray-800">Platform Advantages</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span className="text-sm font-medium">No Creator Overwhelm</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                          <CheckCircle className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm font-medium">24.3% Revenue Premium</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                          <CheckCircle className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm font-medium">Unified Follower Experience</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                          <CheckCircle className="h-4 w-4 text-orange-600" />
+                          <span className="text-sm font-medium">Intimate Creator-Follower Bond</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 rounded-lg">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-gray-800">347 Followers</div>
+                        <div className="text-sm text-gray-600">Ready in Single Intimate Space</div>
+                        <div className="text-xs text-green-600 mt-1">✓ Prevents Multiple Party Overwhelm</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('startWatchPartyDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Setup
+            </Button>
+            <Button className="bg-gray-600 hover:bg-gray-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Party
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Play className="h-4 w-4 mr-2" />
+              Launch Watch Party
             </Button>
           </div>
         </DialogContent>
