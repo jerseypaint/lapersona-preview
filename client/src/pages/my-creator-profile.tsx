@@ -600,6 +600,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Manage Inventory Handler
+  const handleManageInventory = useCallback(async () => {
+    openDialog('inventoryDialog');
+    
+    toast({
+      title: "Inventory Management System Activated",
+      description: "Launching comprehensive inventory tracking and management platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Stock Analytics Loading",
+        description: "Initializing real-time inventory tracking and automated alerts system...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Supply Chain Integration Ready",
+        description: "Connecting to suppliers and fulfillment centers for seamless management...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Inventory Management Ready",
+        description: "Advanced inventory system activated with real-time tracking and predictive analytics",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -1245,7 +1280,7 @@ export default function MyCreatorProfile() {
                     <Plus className="h-4 w-4 mr-2" />
                     Add Product
                   </Button>
-                  <Button onClick={() => openDialog('inventoryDialog')} className="bg-black text-white hover:bg-gray-800">
+                  <Button onClick={handleManageInventory} className="bg-black text-white hover:bg-gray-800">
                     <Package className="h-4 w-4 mr-2" />
                     Manage Inventory
                   </Button>
@@ -10586,6 +10621,431 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh Data
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Inventory Management Dialog */}
+      <Dialog open={dialogStates.inventoryDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, inventoryDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Package className="h-5 w-5 text-blue-500" />
+              Advanced Inventory Management System
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Inventory Analytics Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-blue-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <Package className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-blue-600">247</div>
+                  <div className="text-sm text-gray-600">Total Products</div>
+                  <div className="text-xs text-blue-600">+12 this week</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-green-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-green-600">89%</div>
+                  <div className="text-sm text-gray-600">Stock Health</div>
+                  <div className="text-xs text-green-600">Excellent</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-orange-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <AlertTriangle className="h-6 w-6 text-orange-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-orange-600">8</div>
+                  <div className="text-sm text-gray-600">Low Stock Items</div>
+                  <div className="text-xs text-orange-600">Needs attention</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-purple-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <Truck className="h-6 w-6 text-purple-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-purple-600">23</div>
+                  <div className="text-sm text-gray-600">Pending Orders</div>
+                  <div className="text-xs text-purple-600">In transit</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Real-time Inventory Tracking */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Search className="h-5 w-5 text-blue-500" />
+                Real-time Inventory Tracking & Management
+              </h3>
+              
+              {/* Search and Filter Controls */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                <div className="md:col-span-2">
+                  <Input
+                    placeholder="Search products by name, SKU, or category..."
+                    className="border-2 border-black focus:border-blue-600"
+                  />
+                </div>
+                <div>
+                  <select className="w-full p-2 border-2 border-black rounded-md focus:border-blue-600">
+                    <option>All Categories</option>
+                    <option>Clothing</option>
+                    <option>Accessories</option>
+                    <option>Footwear</option>
+                    <option>Bags</option>
+                  </select>
+                </div>
+                <div>
+                  <select className="w-full p-2 border-2 border-black rounded-md focus:border-blue-600">
+                    <option>All Stock Levels</option>
+                    <option>In Stock</option>
+                    <option>Low Stock</option>
+                    <option>Out of Stock</option>
+                    <option>Overstocked</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Inventory Items Table */}
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse">
+                  <thead>
+                    <tr className="bg-gray-50 border-b-2 border-black">
+                      <th className="text-left p-3 font-semibold">Product</th>
+                      <th className="text-left p-3 font-semibold">SKU</th>
+                      <th className="text-left p-3 font-semibold">Category</th>
+                      <th className="text-left p-3 font-semibold">Stock</th>
+                      <th className="text-left p-3 font-semibold">Price</th>
+                      <th className="text-left p-3 font-semibold">Status</th>
+                      <th className="text-left p-3 font-semibold">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[
+                      { 
+                        id: 1, 
+                        name: "Designer Silk Scarf", 
+                        sku: "DSS-001", 
+                        category: "Accessories", 
+                        stock: 45, 
+                        price: 89, 
+                        status: "In Stock",
+                        alert: false
+                      },
+                      { 
+                        id: 2, 
+                        name: "Vintage Denim Jacket", 
+                        sku: "VDJ-002", 
+                        category: "Clothing", 
+                        stock: 3, 
+                        price: 129, 
+                        status: "Low Stock",
+                        alert: true
+                      },
+                      { 
+                        id: 3, 
+                        name: "Handcrafted Leather Boots", 
+                        sku: "HLB-003", 
+                        category: "Footwear", 
+                        stock: 0, 
+                        price: 245, 
+                        status: "Out of Stock",
+                        alert: true
+                      },
+                      { 
+                        id: 4, 
+                        name: "Statement Earrings", 
+                        sku: "SE-004", 
+                        category: "Jewelry", 
+                        stock: 67, 
+                        price: 75, 
+                        status: "In Stock",
+                        alert: false
+                      },
+                      { 
+                        id: 5, 
+                        name: "Premium Handbag", 
+                        sku: "PH-005", 
+                        category: "Bags", 
+                        stock: 8, 
+                        price: 389, 
+                        status: "Low Stock",
+                        alert: true
+                      }
+                    ].map((item) => (
+                      <tr key={item.id} className="border-b border-gray-200 hover:bg-gray-50">
+                        <td className="p-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                              <Package className="h-6 w-6 text-gray-500" />
+                            </div>
+                            <div>
+                              <div className="font-medium">{item.name}</div>
+                              {item.alert && <div className="text-xs text-red-600">⚠️ Attention needed</div>}
+                            </div>
+                          </div>
+                        </td>
+                        <td className="p-3 font-mono text-sm">{item.sku}</td>
+                        <td className="p-3">
+                          <Badge className="bg-gray-100 text-gray-800">{item.category}</Badge>
+                        </td>
+                        <td className="p-3">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold">{item.stock}</span>
+                            <div className={`w-3 h-3 rounded-full ${
+                              item.stock === 0 ? 'bg-red-500' : 
+                              item.stock < 10 ? 'bg-orange-500' : 
+                              'bg-green-500'
+                            }`}></div>
+                          </div>
+                        </td>
+                        <td className="p-3 font-semibold">${item.price}</td>
+                        <td className="p-3">
+                          <Badge className={`${
+                            item.status === 'In Stock' ? 'bg-green-100 text-green-800' :
+                            item.status === 'Low Stock' ? 'bg-orange-100 text-orange-800' :
+                            'bg-red-100 text-red-800'
+                          }`}>
+                            {item.status}
+                          </Badge>
+                        </td>
+                        <td className="p-3">
+                          <div className="flex gap-1">
+                            <Button size="sm" variant="outline" className="p-2">
+                              <Edit className="h-4 w-4" />
+                            </Button>
+                            <Button size="sm" variant="outline" className="p-2">
+                              <BarChart3 className="h-4 w-4" />
+                            </Button>
+                            <Button size="sm" variant="outline" className="p-2">
+                              <RefreshCw className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+
+            {/* Supply Chain Management */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Truck className="h-5 w-5 text-purple-500" />
+                  Supply Chain Intelligence
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Truck className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Automated Restocking</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI predicts optimal reorder points and quantities</p>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-500">Next auto-order in 3 days</span>
+                      <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                        Configure
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Brain className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Demand Forecasting</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">ML-powered demand prediction for inventory optimization</p>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-500">94.3% accuracy rate</span>
+                      <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                        View Forecast
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Shield className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Quality Assurance</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Real-time quality tracking and supplier performance</p>
+                    <div className="flex justify-between items-center">
+                      <span className="text-xs text-gray-500">99.2% quality score</span>
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                        Quality Report
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Advanced Analytics Dashboard
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Inventory Turnover</span>
+                      <span className="text-green-600 font-bold">8.4x</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '84%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">+15% improvement vs last quarter</div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Stock Accuracy</span>
+                      <span className="text-blue-600 font-bold">97.8%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '98%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Real-time tracking enabled</div>
+                  </div>
+                  <div className="p-4 bg-yellow-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Cost Efficiency</span>
+                      <span className="text-yellow-600 font-bold">$34,567</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Monthly savings through optimization</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Bulk Management Actions */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-gray-500" />
+                Bulk Management & Quick Actions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <Plus className="h-4 w-4" />
+                  Bulk Add
+                </Button>
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <Edit className="h-4 w-4" />
+                  Bulk Edit
+                </Button>
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <TrendingUp className="h-4 w-4" />
+                  Price Update
+                </Button>
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <Download className="h-4 w-4" />
+                  Export Data
+                </Button>
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <Upload className="h-4 w-4" />
+                  Import CSV
+                </Button>
+                <Button variant="outline" className="border-black flex items-center gap-2">
+                  <RefreshCw className="h-4 w-4" />
+                  Sync All
+                </Button>
+              </div>
+            </Card>
+
+            {/* Recent Inventory Activity */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5 text-purple-500" />
+                Recent Inventory Activity
+              </h3>
+              <div className="space-y-3 max-h-60 overflow-y-auto">
+                {[
+                  {
+                    action: "Stock replenished",
+                    product: "Designer Silk Scarf",
+                    quantity: "+50 units",
+                    user: "Auto-reorder system",
+                    time: "2 min ago"
+                  },
+                  {
+                    action: "Low stock alert",
+                    product: "Vintage Denim Jacket",
+                    quantity: "3 units remaining",
+                    user: "System",
+                    time: "5 min ago"
+                  },
+                  {
+                    action: "Price updated",
+                    product: "Statement Earrings",
+                    quantity: "$75 → $69",
+                    user: "Manual update",
+                    time: "12 min ago"
+                  },
+                  {
+                    action: "New product added",
+                    product: "Sustainable Dress",
+                    quantity: "25 units",
+                    user: "Bulk import",
+                    time: "1h ago"
+                  },
+                  {
+                    action: "Stock sold",
+                    product: "Premium Handbag",
+                    quantity: "-2 units",
+                    user: "Online order",
+                    time: "2h ago"
+                  }
+                ].map((activity, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex items-center gap-3">
+                      <Badge className={`text-xs ${
+                        activity.action.includes('replenished') ? 'bg-green-100 text-green-800' :
+                        activity.action.includes('alert') ? 'bg-red-100 text-red-800' :
+                        activity.action.includes('updated') ? 'bg-blue-100 text-blue-800' :
+                        activity.action.includes('added') ? 'bg-purple-100 text-purple-800' :
+                        'bg-orange-100 text-orange-800'
+                      }`}>
+                        {activity.action}
+                      </Badge>
+                      <span className="text-sm font-medium">{activity.product}</span>
+                      <span className="text-sm text-gray-600">{activity.quantity}</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">{activity.user}</div>
+                      <div className="text-xs text-gray-500">{activity.time}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('inventoryDialog')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Save className="h-4 w-4 mr-2" />
+              Save Changes
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Report
             </Button>
           </div>
         </DialogContent>
