@@ -4722,6 +4722,274 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* Token Manager Dialog */}
+      <Dialog open={dialogStates.tokenManager} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, tokenManager: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Coins className="h-5 w-5 text-yellow-500" />
+              Advanced Token Manager
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Token Overview */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Coins className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">$3.24</div>
+                    <div className="text-sm text-gray-600">Token Value</div>
+                    <div className="text-xs text-green-600">+5.8% 24h</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Wallet className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">47,832</div>
+                    <div className="text-sm text-gray-600">Tokens Issued</div>
+                    <div className="text-xs text-blue-600">Total Supply</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">$18.4K</div>
+                    <div className="text-sm text-gray-600">Market Cap</div>
+                    <div className="text-xs text-green-600">+12.3% growth</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Users className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">1,247</div>
+                    <div className="text-sm text-gray-600">Holders</div>
+                    <div className="text-xs text-purple-600">Active Community</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Token Management Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Rocket className="h-5 w-5 text-blue-500" />
+                  Token Issuance
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Issue New Tokens</Label>
+                    <div className="flex gap-2 mt-1">
+                      <Input
+                        placeholder="Enter amount"
+                        className="border-2 border-black focus:border-blue-600"
+                      />
+                      <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                        Issue
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                      <Gift className="h-4 w-4 mr-2" />
+                      Airdrop to Followers
+                    </Button>
+                    <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                      <Award className="h-4 w-4 mr-2" />
+                      Reward Engagement
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Token Analytics
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">24h Volume</span>
+                    <span className="font-medium">$2,847</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">7d Price Change</span>
+                    <span className="font-medium text-green-600">+23.4%</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">Liquidity Pool</span>
+                    <span className="font-medium">$45.2K</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-sm text-gray-600">Burn Rate</span>
+                    <span className="font-medium text-orange-600">2.1%/month</span>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Token Utilities */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5 text-yellow-500" />
+                Token Utilities
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="text-center space-y-2">
+                    <Crown className="h-8 w-8 text-blue-600 mx-auto" />
+                    <h4 className="font-semibold">VIP Access</h4>
+                    <p className="text-xs text-gray-600">Exclusive content and early access</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      Configure
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="text-center space-y-2">
+                    <ShoppingBag className="h-8 w-8 text-green-600 mx-auto" />
+                    <h4 className="font-semibold">Shop Discounts</h4>
+                    <p className="text-xs text-gray-600">Token-based purchase rewards</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      Set Rates
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="text-center space-y-2">
+                    <MessageSquare className="h-8 w-8 text-purple-600 mx-auto" />
+                    <h4 className="font-semibold">Chat Perks</h4>
+                    <p className="text-xs text-gray-600">Premium chat features</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      Activate
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recent Transactions */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Clock className="h-5 w-5 text-gray-500" />
+                Recent Token Activity
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { type: "Purchase", user: "@fashionista_24", amount: "150 tokens", value: "$486", time: "2 hours ago", status: "Completed" },
+                  { type: "Reward", user: "@styleinfluencer", amount: "50 tokens", value: "$162", time: "4 hours ago", status: "Completed" },
+                  { type: "Airdrop", user: "Community", amount: "1,000 tokens", value: "$3,240", time: "1 day ago", status: "Completed" },
+                  { type: "Burn", user: "System", amount: "25 tokens", value: "$81", time: "2 days ago", status: "Completed" }
+                ].map((transaction, i) => (
+                  <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-2 h-2 rounded-full ${
+                        transaction.type === 'Purchase' ? 'bg-green-500' :
+                        transaction.type === 'Reward' ? 'bg-blue-500' :
+                        transaction.type === 'Airdrop' ? 'bg-purple-500' : 'bg-red-500'
+                      }`} />
+                      <div>
+                        <div className="font-medium text-sm">{transaction.type}</div>
+                        <div className="text-xs text-gray-600">{transaction.user}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-medium text-sm">{transaction.amount}</div>
+                      <div className="text-xs text-gray-600">{transaction.value}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-600">{transaction.time}</div>
+                      <Badge className="bg-green-100 text-green-700 text-xs">{transaction.status}</Badge>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Staking & Governance */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Lock className="h-5 w-5 text-purple-500" />
+                  Token Staking
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">30-Day Pool</span>
+                      <span className="text-purple-600 font-bold">12% APY</span>
+                    </div>
+                    <div className="text-sm text-gray-600 mb-3">Lock tokens for guaranteed returns</div>
+                    <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                      Stake Tokens
+                    </Button>
+                  </div>
+                  <div className="text-center text-sm text-gray-600">
+                    Currently Staked: <span className="font-medium">2,450 tokens</span>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-blue-500" />
+                  Community Governance
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="font-medium mb-2">Active Proposal</div>
+                    <div className="text-sm text-gray-600 mb-3">"Increase content creator rewards by 15%"</div>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                        Vote Yes
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-2 border-black">
+                        Vote No
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="text-center text-sm text-gray-600">
+                    Voting Power: <span className="font-medium">3,247 tokens</span>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('tokenManager')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              Export Report
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
