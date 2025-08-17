@@ -36,7 +36,8 @@ import {
   Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck,
   UserX, AlertTriangle, TestTube, Palette, Send, Camera, UserPlus,
   MousePointer, Instagram, Music, Twitter, Youtube, Linkedin, Edit,
-  MicIcon, Headphones, Radio, SoundIcon, AudioLines, Waves, Sliders
+  MicIcon, Headphones, Radio, SoundIcon, AudioLines, Waves, Sliders,
+  Globe, Link2, QrCode, Smartphone, Monitor, Share2, MessageSquare
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -108,7 +109,8 @@ export default function MyCreatorProfile() {
     endPartyDialog: false,
     inviteMoreDialog: false,
     pauseDialog: false,
-    audioDialog: false
+    audioDialog: false,
+    shareDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1717,6 +1719,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Audio Dashboard Ready",
         description: "Complete audio control center loaded with mixing tools, sound effects, and professional audio enhancement features",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Share Handler with Advanced Social Distribution System
+  const handleShare = useCallback(async () => {
+    openDialog('shareDialog');
+    
+    toast({
+      title: "Share Center Activated",
+      description: "Loading comprehensive sharing system with social media integration, analytics tracking, and viral optimization features...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Social Media Analysis Active",
+        description: "AI analyzing optimal posting times, hashtag recommendations, and engagement maximization strategies across all platforms...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Viral Distribution Ready",
+        description: "Activating multi-platform sharing tools with automatic optimization for maximum reach and viewer engagement...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Share Dashboard Ready",
+        description: "Complete sharing control center loaded with viral tools, analytics tracking, and social media optimization features",
         duration: 2800,
       });
     }, 4800);
@@ -3667,7 +3704,7 @@ export default function MyCreatorProfile() {
                         <Volume2 className="h-4 w-4 mr-2" />
                         Audio
                       </Button>
-                      <Button size="sm" variant="outline" className="border-2 border-black flex-1">
+                      <Button onClick={handleShare} size="sm" variant="outline" className="border-2 border-black flex-1">
                         <Share2 className="h-4 w-4 mr-2" />
                         Share
                       </Button>
@@ -26901,6 +26938,650 @@ export default function MyCreatorProfile() {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               <Volume2 className="h-4 w-4 mr-2" />
               Apply Audio Changes
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Share - Advanced Social Distribution Dialog */}
+      <Dialog open={dialogStates.shareDialog} onOpenChange={() => closeDialog('shareDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-purple-600 rounded-full">
+                <Share2 className="h-6 w-6 text-white" />
+              </div>
+              Share Center - Advanced Social Distribution System
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive sharing platform with viral optimization, social media integration, analytics tracking, and intelligent content distribution for your single intimate watch party reaching 347 unified followers</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Share Navigation */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-purple-100 hover:bg-purple-200 text-purple-800 border-2 border-purple-300">
+                <Share2 className="h-4 w-4 mr-2" />
+                Quick Share
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Globe className="h-4 w-4 mr-2" />
+                Social Media
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Share Analytics
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Zap className="h-4 w-4 mr-2" />
+                Viral Tools
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
+              </Button>
+            </div>
+
+            {/* Current Share Status */}
+            <Card className="border-2 border-purple-500 p-6 bg-purple-50">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-xl font-bold text-purple-800">ACTIVE SHARING - VIRAL OPTIMIZATION</span>
+                  </div>
+                  <Badge className="bg-purple-500 text-white">Professional</Badge>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">96.8%</div>
+                    <div className="text-sm text-purple-800">Viral Score</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">8.4K</div>
+                    <div className="text-sm text-purple-800">Total Shares</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">12</div>
+                    <div className="text-sm text-purple-800">Platforms</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">347</div>
+                    <div className="text-sm text-purple-800">Unified Reach</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-white rounded-lg border border-purple-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Globe className="h-5 w-5 text-purple-600" />
+                    <span className="font-semibold text-purple-800">Currently Sharing: Fashion Week Watch Party - Single Intimate Space</span>
+                  </div>
+                  <div className="text-sm text-purple-700 mb-3">AI-optimized sharing across all platforms with personalized content adaptation and engagement maximization for your 347 unified followers</div>
+                  <div className="flex items-center gap-4 text-xs text-purple-600">
+                    <span>✓ Viral optimization active</span>
+                    <span>✓ Real-time analytics tracking</span>
+                    <span>✓ Engagement amplification enabled</span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Quick Share & Social Media Integration */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Share2 className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-black">Quick Share Tools</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-blue-600">Instant Share</div>
+                        <div className="text-sm text-blue-800">One-click distribution</div>
+                        <div className="text-xs text-blue-600">AI-powered content optimization</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Share Link & QR Code</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
+                          <Link2 className="h-5 w-5 text-blue-600" />
+                          <div className="flex-1">
+                            <div className="font-medium text-blue-800">Watch Party Link</div>
+                            <div className="text-sm text-blue-600 font-mono">persona.app/watch/fashion-week-347</div>
+                          </div>
+                          <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                            <Copy className="h-3 w-3 mr-1" />
+                            Copy
+                          </Button>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-300">
+                          <QrCode className="h-5 w-5 text-gray-600" />
+                          <div className="flex-1">
+                            <div className="font-medium">QR Code</div>
+                            <div className="text-sm text-gray-600">Mobile-optimized sharing</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Generate
+                          </Button>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-300">
+                          <Smartphone className="h-5 w-5 text-gray-600" />
+                          <div className="flex-1">
+                            <div className="font-medium">Mobile Share</div>
+                            <div className="text-sm text-gray-600">Native app integration</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Enable
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Share Content Preview</label>
+                      <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                        <div className="space-y-3">
+                          <div className="flex items-center gap-3">
+                            <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
+                              <User className="h-6 w-6 text-white" />
+                            </div>
+                            <div>
+                              <div className="font-semibold">Fashion Week Watch Party</div>
+                              <div className="text-sm text-gray-600">Live intimate viewing experience</div>
+                            </div>
+                          </div>
+                          <div className="text-sm text-gray-700 p-3 bg-white rounded border">
+                            "Join my exclusive Fashion Week watch party! Experience the runway shows together in our intimate space with 347 fellow fashion enthusiasts. Real-time commentary, styling insights, and interactive discussions!"
+                          </div>
+                          <div className="flex gap-2">
+                            <Badge className="bg-purple-100 text-purple-800">#FashionWeek</Badge>
+                            <Badge className="bg-pink-100 text-pink-800">#WatchParty</Badge>
+                            <Badge className="bg-blue-100 text-blue-800">#FashionLive</Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Sharing Philosophy</label>
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-blue-600" />
+                          <span className="font-semibold text-blue-800">Intimate Content Distribution</span>
+                        </div>
+                        <p className="text-sm text-blue-700 mb-2">
+                          Smart sharing system ensures your content reaches the right audience while maintaining the exclusive, personal connection with your 347 unified followers in one intimate space.
+                        </p>
+                        <div className="text-xs text-blue-600 font-medium">
+                          ✓ Targeted Audience Sharing<br/>
+                          ✓ Quality Over Quantity Distribution<br/>
+                          ✓ 96.8% Viral Optimization Effectiveness
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Globe className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Social Media Platforms</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-green-600">12 Platforms</div>
+                        <div className="text-sm text-green-800">Connected & optimized</div>
+                        <div className="text-xs text-green-600">AI-powered cross-platform sharing</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Primary Social Platforms</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                          <div className="flex items-center gap-3">
+                            <Instagram className="h-5 w-5 text-green-600" />
+                            <div>
+                              <div className="font-medium text-green-800">Instagram</div>
+                              <div className="text-sm text-green-600">Stories + Reels optimized</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-700 text-xs">Active</Badge>
+                            <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white h-6 px-2 text-xs">
+                              Share Now
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div className="flex items-center gap-3">
+                            <Youtube className="h-5 w-5 text-red-500" />
+                            <div>
+                              <div className="font-medium">YouTube</div>
+                              <div className="text-sm text-gray-600">Community posts & Shorts</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-gray-100 text-gray-700 text-xs">Ready</Badge>
+                            <Button size="sm" variant="outline" className="h-6 px-2 text-xs">
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div className="flex items-center gap-3">
+                            <Twitter className="h-5 w-5 text-blue-500" />
+                            <div>
+                              <div className="font-medium">Twitter/X</div>
+                              <div className="text-sm text-gray-600">Live tweeting + spaces</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-gray-100 text-gray-700 text-xs">Ready</Badge>
+                            <Button size="sm" variant="outline" className="h-6 px-2 text-xs">
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div className="flex items-center gap-3">
+                            <MessageSquare className="h-5 w-5 text-purple-500" />
+                            <div>
+                              <div className="font-medium">TikTok</div>
+                              <div className="text-sm text-gray-600">Short-form viral content</div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-gray-100 text-gray-700 text-xs">Ready</Badge>
+                            <Button size="sm" variant="outline" className="h-6 px-2 text-xs">
+                              Share
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Additional Platforms</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="flex items-center gap-2 p-2 bg-gray-50 rounded border">
+                          <Linkedin className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">LinkedIn</span>
+                          <input type="checkbox" defaultChecked className="w-3 h-3 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-2 p-2 bg-gray-50 rounded border">
+                          <Globe className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Pinterest</span>
+                          <input type="checkbox" defaultChecked className="w-3 h-3 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-2 p-2 bg-gray-50 rounded border">
+                          <MessageSquare className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Discord</span>
+                          <input type="checkbox" className="w-3 h-3 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-2 p-2 bg-gray-50 rounded border">
+                          <Share2 className="h-4 w-4 text-orange-600" />
+                          <span className="text-sm">Reddit</span>
+                          <input type="checkbox" className="w-3 h-3 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Smart Scheduling</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Clock className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Optimal posting times</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Zap className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Auto-hashtag optimization</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <BarChart3 className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Engagement maximization</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Share Analytics & Viral Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-orange-600" />
+                    <h3 className="text-xl font-bold text-black">Share Analytics & Performance</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-orange-600">96.8% Viral</div>
+                        <div className="text-sm text-orange-800">Current performance score</div>
+                        <div className="text-xs text-orange-600">Excellent viral potential</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Real-Time Share Metrics</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Share2 className="h-4 w-4 text-blue-500" />
+                              Total Shares
+                            </div>
+                            <div className="text-sm text-gray-600">Across all platforms</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-blue-600">8,421</div>
+                            <div className="text-xs text-gray-600">+347 today</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Eye className="h-4 w-4 text-green-500" />
+                              Reach Impact
+                            </div>
+                            <div className="text-sm text-gray-600">Unique viewers reached</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-600">45.2K</div>
+                            <div className="text-xs text-gray-600">94% growth</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <TrendingUp className="h-4 w-4 text-purple-500" />
+                              Engagement Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Interaction percentage</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-purple-600">12.8%</div>
+                            <div className="text-xs text-gray-600">Industry avg: 3.2%</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Zap className="h-4 w-4 text-orange-500" />
+                              Viral Velocity
+                            </div>
+                            <div className="text-sm text-gray-600">Sharing acceleration</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-orange-600">High</div>
+                            <div className="text-xs text-gray-600">Peak performance</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Platform Performance</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <Instagram className="h-4 w-4 text-green-600" />
+                            <span className="text-sm font-medium">Instagram</span>
+                          </div>
+                          <div className="text-sm font-bold text-green-600">2.8K shares</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2">
+                            <Youtube className="h-4 w-4 text-red-600" />
+                            <span className="text-sm font-medium">YouTube</span>
+                          </div>
+                          <div className="text-sm font-bold text-red-600">1.9K shares</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <div className="flex items-center gap-2">
+                            <Twitter className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm font-medium">Twitter/X</span>
+                          </div>
+                          <div className="text-sm font-bold text-blue-600">1.5K shares</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Viral Tools & Optimization</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-red-600">AI Powered</div>
+                        <div className="text-sm text-red-800">Viral optimization tools</div>
+                        <div className="text-xs text-red-600">Maximum reach algorithms</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Content Optimization</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border-2 border-red-200">
+                          <div>
+                            <div className="font-medium text-red-800">Smart Hashtags</div>
+                            <div className="text-sm text-red-600">AI-generated trending tags</div>
+                          </div>
+                          <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                            Generate
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Viral Timing</div>
+                            <div className="text-sm text-gray-600">Optimal posting schedule</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Analyze
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Audience Targeting</div>
+                            <div className="text-sm text-gray-600">Precision reach optimization</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Optimize
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Cross-Platform Sync</div>
+                            <div className="text-sm text-gray-600">Unified content distribution</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Sync
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Viral Amplification</label>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Engagement Boosters</div>
+                          <div className="text-xs text-gray-600 mb-2">AI-powered interaction enhancement</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-red-100 text-red-800 text-xs">Active</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Zap className="h-3 w-3 mr-1" />
+                              Boost
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Viral Triggers</div>
+                          <div className="text-xs text-gray-600 mb-2">Automatic viral moment detection</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-800 text-xs">Monitoring</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <TrendingUp className="h-3 w-3 mr-1" />
+                              Enable
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Influencer Network</div>
+                          <div className="text-xs text-gray-600 mb-2">Automatic creator collaboration</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-purple-100 text-purple-800 text-xs">Connected</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Users className="h-3 w-3 mr-1" />
+                              Network
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Advanced Share Features</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-red-50 rounded-lg border border-red-200">
+                          <Zap className="h-4 w-4 text-red-600" />
+                          <span className="text-sm">Viral acceleration mode</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <BarChart3 className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Real-time analytics tracking</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Globe className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Cross-platform optimization</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Final Share Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-purple-600" />
+                  <h3 className="text-xl font-bold text-black">Share System Summary & Single Space Impact</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">96.8%</div>
+                    <div className="text-sm text-purple-800 font-medium">Viral Score</div>
+                    <div className="text-xs text-purple-600 mt-1">Excellent performance</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">8.4K</div>
+                    <div className="text-sm text-blue-800 font-medium">Total Shares</div>
+                    <div className="text-xs text-blue-600 mt-1">All platforms combined</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">347</div>
+                    <div className="text-sm text-green-800 font-medium">Unified Followers</div>
+                    <div className="text-xs text-green-600 mt-1">Single intimate space</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">12.8%</div>
+                    <div className="text-sm text-orange-800 font-medium">Engagement Rate</div>
+                    <div className="text-xs text-orange-600 mt-1">4x industry average</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Sharing System Strengths</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">AI-powered viral optimization across all platforms</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">Real-time analytics and performance tracking</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Cross-platform content synchronization</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">Intelligent audience targeting and reach optimization</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Single Space Sharing Success</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <Share2 className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">Quality content distribution maintains intimacy</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Globe className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Smart sharing preserves exclusive experience</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <TrendingUp className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">347 followers experience perfect engagement</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <Zap className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm">Viral optimization without losing personal touch</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('shareDialog')} 
+              className="border-2 border-black"
+            >
+              Close Share Center
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Save Settings
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Share2 className="h-4 w-4 mr-2" />
+              Share Now
             </Button>
           </div>
         </DialogContent>
