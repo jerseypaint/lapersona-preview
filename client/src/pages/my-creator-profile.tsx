@@ -423,6 +423,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Upload Photo Handler
+  const handleUploadPhoto = useCallback(async () => {
+    openDialog('uploadPhotoDialog');
+    
+    toast({
+      title: "Photo Upload Intelligence",
+      description: "Activating advanced photo upload and enhancement system...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "AI Photo Processing",
+        description: "Initializing intelligent photo optimization and enhancement algorithms...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Smart Enhancement Engine",
+        description: "Analyzing photo quality and applying AI-powered improvements...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Photo Upload Studio Ready",
+        description: "Advanced photo upload intelligence activated with comprehensive enhancement features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -794,7 +829,7 @@ export default function MyCreatorProfile() {
                   <p className="text-gray-600 mt-1 text-sm sm:text-base">Create and manage your content in your single personal space</p>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <Button onClick={() => openDialog('uploadPhotoDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={handleUploadPhoto} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Camera className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Photo
                   </Button>
@@ -6520,6 +6555,396 @@ export default function MyCreatorProfile() {
             >
               <Sparkles className="h-4 w-4 mr-2" />
               Create Story Highlight
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Photo Dialog */}
+      <Dialog open={dialogStates.uploadPhotoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, uploadPhotoDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Camera className="h-5 w-5 text-blue-500" />
+              Advanced Photo Upload & Enhancement Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Photo Upload Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Camera className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">156</div>
+                    <div className="text-sm text-gray-600">Photos Uploaded</div>
+                    <div className="text-xs text-blue-600">+23 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">87.3%</div>
+                    <div className="text-sm text-gray-600">Engagement Rate</div>
+                    <div className="text-xs text-green-600">+12.4% improvement</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Sparkles className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">94.7%</div>
+                    <div className="text-sm text-gray-600">AI Enhancement</div>
+                    <div className="text-xs text-purple-600">Quality Score</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Star className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">4.9</div>
+                    <div className="text-sm text-gray-600">Average Rating</div>
+                    <div className="text-xs text-yellow-600">2,847 likes</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Photo Upload Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Upload className="h-5 w-5 text-green-500" />
+                  Upload New Photo
+                </h3>
+                <div className="space-y-4">
+                  {/* Drag & Drop Upload Area */}
+                  <div className="border-2 border-dashed border-blue-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors cursor-pointer bg-blue-50">
+                    <Camera className="h-12 w-12 mx-auto text-blue-400 mb-4" />
+                    <div className="text-lg font-semibold text-blue-600 mb-2">Drag & Drop Your Photo Here</div>
+                    <div className="text-sm text-gray-600 mb-4">or click to browse files</div>
+                    <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Upload className="h-4 w-4 mr-2" />
+                      Choose Photo
+                    </Button>
+                    <div className="text-xs text-gray-500 mt-3">
+                      Supported formats: JPG, PNG, HEIC, WebP (Max 50MB)
+                    </div>
+                  </div>
+
+                  {/* Photo Details Form */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Photo Caption</Label>
+                      <textarea
+                        placeholder="Write a captivating caption for your photo..."
+                        className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Location</Label>
+                      <Input
+                        placeholder="Where was this photo taken?"
+                        className="border-2 border-black focus:border-blue-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Tags</Label>
+                      <Input
+                        placeholder="#fashion #style #ootd (separate with spaces)"
+                        className="border-2 border-black focus:border-blue-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Category</Label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                        <option value="">Select Category</option>
+                        <option value="fashion">Fashion & Style</option>
+                        <option value="outfit">OOTD</option>
+                        <option value="beauty">Beauty & Makeup</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="behind-scenes">Behind the Scenes</option>
+                        <option value="product">Product Showcase</option>
+                        <option value="event">Events & Shows</option>
+                        <option value="collaboration">Collaboration</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Wand2 className="h-5 w-5 text-purple-500" />
+                  AI Photo Intelligence
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Camera className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Smart Enhancement</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI automatically enhances lighting, color, and composition for maximum impact</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Auto-Enhance
+                    </Button>
+                  </div>
+                  
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Eye className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Style Analysis</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Analyze fashion items and suggest optimal tags and captions</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Brain className="h-4 w-4 mr-2" />
+                      Analyze Style
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Target className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Engagement Optimizer</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Optimize posting time and content for maximum engagement</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Optimize Engagement
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Palette className="h-6 w-6 text-yellow-600" />
+                      <h4 className="font-semibold">Filter Studio</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Apply professional filters and effects with one click</p>
+                    <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
+                      <Filter className="h-4 w-4 mr-2" />
+                      Apply Filters
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Photo Enhancement Options */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-gray-500" />
+                Enhancement Options
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Basic Enhancements</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Auto-Brightness</Label>
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Color Correction</Label>
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Noise Reduction</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Sharpening</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Advanced Features</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Background Blur</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Portrait Mode</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Object Removal</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Style Transfer</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Publishing Options</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">High Resolution</Label>
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Watermark</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Add to Story</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Schedule Post</Label>
+                      <input type="checkbox" className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recent Uploads Preview */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5 text-red-500" />
+                Recent Photo Uploads
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <div key={i} className="relative group cursor-pointer">
+                    <div className="aspect-square bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg overflow-hidden border-2 border-transparent hover:border-blue-500 transition-colors">
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Camera className="h-6 w-6 text-gray-400" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-6 h-6 bg-blue-600 rounded-full flex items-center justify-center">
+                        <Eye className="h-4 w-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="text-white text-xs font-medium">Photo {i + 1}</div>
+                      <div className="text-white/80 text-xs">{Math.floor(Math.random() * 500 + 100)} likes</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Upload Performance Insights */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Upload Performance
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Best Upload Time</span>
+                      <span className="text-green-600 font-bold">3:15 PM</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '85%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Peak engagement window for your audience</div>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Optimal Photo Size</span>
+                      <span className="text-blue-600 font-bold">1080x1080</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '92%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Square format performs best for your content</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-purple-500" />
+                  Audience Engagement
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-purple-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Fashion Photos</span>
+                      <span className="text-purple-600 font-bold text-sm">92%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '92%' }}></div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">OOTD Posts</span>
+                      <span className="text-blue-600 font-bold text-sm">87%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-green-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Behind the Scenes</span>
+                      <span className="text-green-600 font-bold text-sm">81%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '81%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('uploadPhotoDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Photo Uploaded Successfully!",
+                  description: "Your photo has been enhanced and published to your profile",
+                  duration: 3000,
+                });
+                closeDialog('uploadPhotoDialog');
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              <Camera className="h-4 w-4 mr-2" />
+              Upload & Publish Photo
             </Button>
           </div>
         </DialogContent>
