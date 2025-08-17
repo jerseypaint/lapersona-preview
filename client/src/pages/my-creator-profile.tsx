@@ -101,7 +101,8 @@ export default function MyCreatorProfile() {
     inviteFollowersDialog: false,
     chatRoomSettingsDialog: false,
     watchReelDialog: false,
-    startWatchPartyDialog: false
+    startWatchPartyDialog: false,
+    partySettingsDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1535,6 +1536,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Watch Party Studio Ready",
         description: "Your personal watch party space is live with 347 unified followers ready for intimate, synchronized viewing experiences",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Party Settings Handler with Advanced Configuration Management
+  const handlePartySettings = useCallback(async () => {
+    openDialog('partySettingsDialog');
+    
+    toast({
+      title: "Party Settings Loading",
+      description: "Opening comprehensive watch party configuration dashboard with advanced privacy controls, monetization settings, and follower management...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Single Space Management Ready",
+        description: "Configuring exclusive settings for your ONE personal watch party space - preventing creator overwhelm while maximizing intimate connections...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Advanced Controls Activated",
+        description: "Loading monetization settings, privacy controls, follower permissions, content curation, and real-time party management tools...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Party Settings Dashboard Ready",
+        description: "Complete configuration center loaded for managing your single intimate watch party space with 347 unified followers",
         duration: 2800,
       });
     }, 4800);
@@ -3351,7 +3387,7 @@ export default function MyCreatorProfile() {
                     <Play className="h-4 w-4 mr-2" />
                     Start Your Party
                   </Button>
-                  <Button onClick={() => openDialog('watchPartyManagerDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={handlePartySettings} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Settings className="h-4 w-4 mr-2" />
                     Party Settings
                   </Button>
@@ -23668,6 +23704,541 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Play className="h-4 w-4 mr-2" />
               Launch Watch Party
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Party Settings Configuration Dialog */}
+      <Dialog open={dialogStates.partySettingsDialog} onOpenChange={() => closeDialog('partySettingsDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-black rounded-full">
+                <Settings className="h-6 w-6 text-white" />
+              </div>
+              Watch Party Settings & Configuration Center
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Complete control center for your ONE personal watch party space - manage privacy, monetization, followers, and intimate viewing experiences</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Settings Navigation Tabs */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-purple-100 hover:bg-purple-200 text-purple-800 border-2 border-purple-300">
+                <Shield className="h-4 w-4 mr-2" />
+                Privacy & Access
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Monetization
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Users className="h-4 w-4 mr-2" />
+                Follower Management
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Film className="h-4 w-4 mr-2" />
+                Content Controls
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Bell className="h-4 w-4 mr-2" />
+                Notifications
+              </Button>
+            </div>
+
+            {/* Privacy & Access Settings */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Shield className="h-6 w-6 text-purple-600" />
+                    <h3 className="text-xl font-bold text-black">Privacy & Access Controls</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Party Access Level</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border-2 border-purple-200">
+                          <div>
+                            <div className="font-medium text-purple-800">Followers Only</div>
+                            <div className="text-sm text-purple-600">Exclusive access for your 347 verified followers</div>
+                          </div>
+                          <div className="w-5 h-5 bg-purple-600 rounded-full flex items-center justify-center">
+                            <div className="w-2 h-2 bg-white rounded-full"></div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">VIP Subscribers</div>
+                            <div className="text-sm text-gray-600">Premium tier followers (23 members)</div>
+                          </div>
+                          <input type="radio" name="access" className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Public Viewing</div>
+                            <div className="text-sm text-gray-600">Anyone can join (breaks single space philosophy)</div>
+                          </div>
+                          <input type="radio" name="access" className="w-4 h-4" disabled />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Advanced Privacy Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Hide Viewer List</div>
+                            <div className="text-sm text-gray-600">Keep follower identities private</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Anonymous Chat Mode</div>
+                            <div className="text-sm text-gray-600">Allow anonymous messaging</div>
+                          </div>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Recording Protection</div>
+                            <div className="text-sm text-gray-600">Prevent screen recording</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Philosophy</label>
+                      <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <span className="font-semibold text-green-800">ONE Personal Space Active</span>
+                        </div>
+                        <p className="text-sm text-green-700">
+                          Your single intimate watch party prevents creator overwhelm while maintaining 98% intimacy effectiveness with all 347 followers in unified space.
+                        </p>
+                        <div className="mt-3 text-xs text-green-600 font-medium">
+                          ✓ Prevents Multiple Party Overwhelm<br/>
+                          ✓ Maximizes Creator-Follower Intimacy<br/>
+                          ✓ Generates 24.3% Revenue Premium
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Monetization Settings</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-green-600">$1,234.50</div>
+                        <div className="text-sm text-green-800">Monthly Party Revenue</div>
+                        <div className="text-xs text-green-600">+24.3% vs standard parties</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Revenue Streams</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Gift className="h-4 w-4 text-purple-500" />
+                              Virtual Gifts
+                            </div>
+                            <div className="text-sm text-gray-600">$89.20 average per party</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Crown className="h-4 w-4 text-yellow-500" />
+                              VIP Access Fees
+                            </div>
+                            <div className="text-sm text-gray-600">$15.00 per VIP member</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <ShoppingCart className="h-4 w-4 text-blue-500" />
+                              Shop Integration
+                            </div>
+                            <div className="text-sm text-gray-600">Commission on sales</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Pricing Configuration</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-xs text-gray-600">VIP Access Price</label>
+                          <input type="number" defaultValue="15" className="w-full p-2 border rounded-lg text-sm" />
+                        </div>
+                        <div>
+                          <label className="text-xs text-gray-600">Gift Commission %</label>
+                          <input type="number" defaultValue="30" className="w-full p-2 border rounded-lg text-sm" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Payment Processing</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <CreditCard className="h-4 w-4 text-blue-600" />
+                          <div>
+                            <div className="font-medium text-blue-800">Stripe Connected</div>
+                            <div className="text-xs text-blue-600">Processing fees: 2.9% + $0.30</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <Wallet className="h-4 w-4 text-purple-600" />
+                          <div>
+                            <div className="font-medium text-purple-800">Crypto Payments</div>
+                            <div className="text-xs text-purple-600">ETH, BTC, USDC accepted</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Follower Management & Content Controls */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Users className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-black">Follower Management</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-3 gap-4">
+                      <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="text-2xl font-bold text-blue-600">347</div>
+                        <div className="text-xs text-blue-800">Total Followers</div>
+                      </div>
+                      <div className="text-center p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div className="text-2xl font-bold text-green-600">23</div>
+                        <div className="text-xs text-green-800">VIP Members</div>
+                      </div>
+                      <div className="text-center p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="text-2xl font-bold text-purple-600">324</div>
+                        <div className="text-xs text-purple-800">Regular Access</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Follower Permissions</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Chat Participation</div>
+                            <div className="text-sm text-gray-600">Allow live messaging</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Emoji Reactions</div>
+                            <div className="text-sm text-gray-600">Real-time emoji responses</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Gift Sending</div>
+                            <div className="text-sm text-gray-600">Virtual gift purchases</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Voice Requests</div>
+                            <div className="text-sm text-gray-600">Request to speak (VIP only)</div>
+                          </div>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Moderation Tools</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button className="bg-red-100 hover:bg-red-200 text-red-800 border-2 border-red-300 justify-start h-10">
+                          <UserX className="h-4 w-4 mr-2" />
+                          Block User
+                        </Button>
+                        <Button className="bg-orange-100 hover:bg-orange-200 text-orange-800 border-2 border-orange-300 justify-start h-10">
+                          <MessageSquareX className="h-4 w-4 mr-2" />
+                          Mute Chat
+                        </Button>
+                        <Button className="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 border-2 border-yellow-300 justify-start h-10">
+                          <Clock className="h-4 w-4 mr-2" />
+                          Timeout
+                        </Button>
+                        <Button className="bg-purple-100 hover:bg-purple-200 text-purple-800 border-2 border-purple-300 justify-start h-10">
+                          <Crown className="h-4 w-4 mr-2" />
+                          Promote VIP
+                        </Button>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Auto-Moderation</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Profanity Filter</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Spam Detection</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Link Blocking</span>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Film className="h-6 w-6 text-orange-600" />
+                    <h3 className="text-xl font-bold text-black">Content Controls & Notifications</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Content Preferences</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="p-3 bg-purple-50 rounded-lg border-2 border-purple-200 text-center">
+                          <Video className="h-6 w-6 mx-auto text-purple-600 mb-2" />
+                          <div className="text-sm font-medium text-purple-800">Fashion Reels</div>
+                          <div className="text-xs text-purple-600">Primary content</div>
+                        </div>
+                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 text-center">
+                          <Music className="h-6 w-6 mx-auto text-blue-600 mb-2" />
+                          <div className="text-sm font-medium text-blue-800">Style Music</div>
+                          <div className="text-xs text-blue-600">Background audio</div>
+                        </div>
+                        <div className="p-3 bg-green-50 rounded-lg border border-green-200 text-center">
+                          <Tv className="h-6 w-6 mx-auto text-green-600 mb-2" />
+                          <div className="text-sm font-medium text-green-800">Live Sessions</div>
+                          <div className="text-xs text-green-600">Interactive content</div>
+                        </div>
+                        <div className="p-3 bg-orange-50 rounded-lg border border-orange-200 text-center">
+                          <Camera className="h-6 w-6 mx-auto text-orange-600 mb-2" />
+                          <div className="text-sm font-medium text-orange-800">Photo Galleries</div>
+                          <div className="text-xs text-orange-600">Static content</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Quality Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Video Quality</div>
+                            <div className="text-sm text-gray-600">Auto-adjust based on connection</div>
+                          </div>
+                          <select className="border rounded px-2 py-1 text-sm">
+                            <option>Auto (Recommended)</option>
+                            <option>1080p HD</option>
+                            <option>720p</option>
+                            <option>480p</option>
+                          </select>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Audio Quality</div>
+                            <div className="text-sm text-gray-600">Crystal clear sound</div>
+                          </div>
+                          <select className="border rounded px-2 py-1 text-sm">
+                            <option>High Quality</option>
+                            <option>Standard</option>
+                            <option>Low Bandwidth</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Notification Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Bell className="h-4 w-4 text-blue-500" />
+                              Party Start Alerts
+                            </div>
+                            <div className="text-sm text-gray-600">Notify followers when party begins</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Gift className="h-4 w-4 text-purple-500" />
+                              Gift Notifications
+                            </div>
+                            <div className="text-sm text-gray-600">Alert on virtual gift received</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <MessageCircle className="h-4 w-4 text-green-500" />
+                              Chat Highlights
+                            </div>
+                            <div className="text-sm text-gray-600">Important message notifications</div>
+                          </div>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Scheduling</label>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2 mb-2">
+                            <Calendar className="h-4 w-4 text-blue-600" />
+                            <span className="font-medium text-blue-800">Next Scheduled Party</span>
+                          </div>
+                          <div className="text-sm text-blue-700">
+                            Today, 8:00 PM - Fashion Week Highlights<br/>
+                            <span className="text-xs">347 followers will be notified</span>
+                          </div>
+                        </div>
+                        <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                          <Plus className="h-4 w-4 mr-2" />
+                          Schedule New Party
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Analytics & Performance Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <BarChart3 className="h-6 w-6 text-gray-600" />
+                  <h3 className="text-xl font-bold text-black">Settings Impact & Performance Analytics</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">98%</div>
+                    <div className="text-sm text-green-800 font-medium">Intimacy Effectiveness</div>
+                    <div className="text-xs text-green-600 mt-1">Single space optimization</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">24.3%</div>
+                    <div className="text-sm text-blue-800 font-medium">Revenue Premium</div>
+                    <div className="text-xs text-blue-600 mt-1">vs multi-party systems</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">347</div>
+                    <div className="text-sm text-purple-800 font-medium">Unified Followers</div>
+                    <div className="text-xs text-purple-600 mt-1">Single intimate space</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">0%</div>
+                    <div className="text-sm text-orange-800 font-medium">Creator Overwhelm</div>
+                    <div className="text-xs text-orange-600 mt-1">Platform prevents burnout</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Current Configuration Benefits</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Single Personal Space Active</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">Monetization Optimized</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">Privacy Controls Enabled</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">Auto-Moderation Active</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Recommended Optimizations</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <Lightbulb className="h-4 w-4 text-yellow-600" />
+                        <span className="text-sm">Enable VIP voice requests for premium engagement</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <TrendingUp className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Schedule regular parties to increase follower retention</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <DollarSign className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">Increase VIP pricing to $20 based on demand</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('partySettingsDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Changes
+            </Button>
+            <Button className="bg-gray-600 hover:bg-gray-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Settings
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <Save className="h-4 w-4 mr-2" />
+              Save Configuration
             </Button>
           </div>
         </DialogContent>
