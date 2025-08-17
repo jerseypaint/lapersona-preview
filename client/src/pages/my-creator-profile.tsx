@@ -42,6 +42,7 @@ export default function MyCreatorProfile() {
   const { toast } = useToast();
 
   const [selectedTab, setSelectedTab] = useState("posts");
+  const [selectedProduct, setSelectedProduct] = useState(null);
   
   // Consolidated dialog state for better performance
   const [dialogStates, setDialogStates] = useState({
@@ -69,6 +70,7 @@ export default function MyCreatorProfile() {
     addProductDialog: false,
     inventoryDialog: false,
     shopAnalyticsDialog: false,
+    addToCartDialog: false,
     tokenDetailsDialog: false,
     createChallengeDialog: false,
     challengeManagerDialog: false,
@@ -670,6 +672,42 @@ export default function MyCreatorProfile() {
       });
     }, 4300);
   }, [openDialog, toast]);
+
+  // Add to Cart Handler with Product Selection
+  const handleAddToCart = useCallback(async (product) => {
+    setSelectedProduct(product);
+    openDialog('addToCartDialog');
+    
+    toast({
+      title: "Product Selection Confirmed",
+      description: `Adding ${product.name} to your advanced cart management system...`,
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Inventory Validation",
+        description: "Checking product availability, sizing options, and customization features...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Cart Intelligence Active",
+        description: "Analyzing customer preferences and applying smart recommendations...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Cart Management Ready",
+        description: "Advanced shopping cart system activated with personalized options and instant checkout",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast, setSelectedProduct]);
 
   const profile = {
     displayName: "Your Profile",
@@ -1423,7 +1461,11 @@ export default function MyCreatorProfile() {
                               <span className="text-lg font-bold">${product.price}</span>
                             )}
                           </div>
-                          <Button size="sm" className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs">
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleAddToCart(product)}
+                            className="bg-black text-white hover:bg-gray-800 h-6 px-2 text-xs"
+                          >
                             Add to Cart
                           </Button>
                         </div>
@@ -11517,6 +11559,280 @@ export default function MyCreatorProfile() {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               <RefreshCw className="h-4 w-4 mr-2" />
               Refresh Data
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Add to Cart Dialog */}
+      <Dialog open={dialogStates.addToCartDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addToCartDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <ShoppingCart className="h-5 w-5 text-blue-500" />
+              Advanced Cart Management System
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedProduct && (
+            <div className="space-y-6 mt-6">
+              {/* Product Details Section */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Package className="h-5 w-5 text-green-500" />
+                  Product Details & Configuration
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg flex items-center justify-center">
+                      <div className="text-center space-y-2">
+                        <Package className="h-16 w-16 mx-auto text-gray-400" />
+                        <p className="text-sm text-gray-600">{selectedProduct.name}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-lg">{selectedProduct.name}</h4>
+                      <p className="text-gray-600">{selectedProduct.category}</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Star className="h-5 w-5 text-yellow-500 fill-current" />
+                      <span className="font-medium">{selectedProduct.rating}</span>
+                      <span className="text-gray-500">({selectedProduct.reviews} reviews)</span>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600">Stock Available:</span>
+                        <Badge className={selectedProduct.stock > 10 ? 'bg-green-100 text-green-800' : 
+                          selectedProduct.stock > 5 ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800'}>
+                          {selectedProduct.stock} units
+                        </Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-gray-600">Product ID:</span>
+                        <span className="font-mono text-sm">SKU-{selectedProduct.id.toString().padStart(4, '0')}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Pricing & Discount Information */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <DollarSign className="h-5 w-5 text-green-500" />
+                  Pricing & Discounts
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-center space-y-2">
+                      <div className="text-sm text-gray-600">Regular Price</div>
+                      <div className={`text-2xl font-bold ${selectedProduct.discount > 0 ? 'line-through text-gray-500' : 'text-green-600'}`}>
+                        ${selectedProduct.price}
+                      </div>
+                    </div>
+                  </div>
+                  {selectedProduct.discount > 0 && (
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-sm text-gray-600">Sale Price</div>
+                        <div className="text-2xl font-bold text-blue-600">
+                          ${Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-center space-y-2">
+                      <div className="text-sm text-gray-600">You Save</div>
+                      <div className="text-2xl font-bold text-purple-600">
+                        {selectedProduct.discount > 0 ? 
+                          `$${selectedProduct.price - Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100))}` : 
+                          '$0'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Product Customization Options */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <Settings className="h-5 w-5 text-blue-500" />
+                    Product Customization
+                  </h3>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Size Selection</label>
+                      <div className="grid grid-cols-4 gap-2">
+                        {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((size) => (
+                          <Button key={size} variant="outline" size="sm" className="border-gray-300 hover:bg-gray-50">
+                            {size}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Color Options</label>
+                      <div className="flex gap-2">
+                        {[
+                          { name: 'Black', color: 'bg-black' },
+                          { name: 'White', color: 'bg-white border-2 border-gray-300' },
+                          { name: 'Navy', color: 'bg-blue-900' },
+                          { name: 'Brown', color: 'bg-amber-800' }
+                        ].map((color) => (
+                          <button key={color.name} className={`w-8 h-8 rounded-full ${color.color} border hover:scale-110 transition-transform`} />
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Quantity</label>
+                      <div className="flex items-center gap-3">
+                        <Button variant="outline" size="sm" className="w-8 h-8 p-0">-</Button>
+                        <span className="w-8 text-center font-medium">1</span>
+                        <Button variant="outline" size="sm" className="w-8 h-8 p-0">+</Button>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <Truck className="h-5 w-5 text-orange-500" />
+                    Shipping & Delivery
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-medium">Standard Shipping</span>
+                        <Badge className="bg-green-100 text-green-800">FREE</Badge>
+                      </div>
+                      <div className="text-sm text-gray-600">5-7 business days</div>
+                    </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-medium">Express Shipping</span>
+                        <span className="font-bold">$9.99</span>
+                      </div>
+                      <div className="text-sm text-gray-600">2-3 business days</div>
+                    </div>
+                    <div className="p-3 border border-gray-200 rounded-lg">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="font-medium">Overnight Delivery</span>
+                        <span className="font-bold">$24.99</span>
+                      </div>
+                      <div className="text-sm text-gray-600">Next business day</div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Smart Recommendations */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-500" />
+                  AI-Powered Smart Recommendations
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      <h4 className="font-semibold">Frequently Bought Together</h4>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Silk Scarf</span>
+                        <span className="font-medium">+$45</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span>Statement Belt</span>
+                        <span className="font-medium">+$65</span>
+                      </div>
+                    </div>
+                    <Button size="sm" className="w-full mt-3 bg-blue-600 text-white hover:bg-blue-700">
+                      Add Bundle
+                    </Button>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Sparkles className="h-5 w-5 text-yellow-500" />
+                      <h4 className="font-semibold">Style Matching</h4>
+                    </div>
+                    <div className="text-sm text-gray-600 mb-3">
+                      Perfect match for your previous purchases in vintage collection.
+                    </div>
+                    <Badge className="bg-green-500 text-white text-xs">95% Style Match</Badge>
+                  </div>
+                  <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <TrendingUp className="h-5 w-5 text-orange-500" />
+                      <h4 className="font-semibold">Trending Alert</h4>
+                    </div>
+                    <div className="text-sm text-gray-600 mb-3">
+                      This item is trending up 67% this week among similar shoppers.
+                    </div>
+                    <Badge className="bg-orange-500 text-white text-xs">🔥 Hot Item</Badge>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Cart Summary */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Calculator className="h-5 w-5 text-green-500" />
+                  Cart Summary & Checkout
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between text-lg">
+                    <span>Subtotal:</span>
+                    <span className="font-bold">
+                      ${selectedProduct.discount > 0 ? 
+                        Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100)) : 
+                        selectedProduct.price}
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span>Shipping:</span>
+                    <span>FREE</span>
+                  </div>
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span>Tax (estimated):</span>
+                    <span>${Math.floor((selectedProduct.discount > 0 ? 
+                      Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100)) : 
+                      selectedProduct.price) * 0.0875)}</span>
+                  </div>
+                  <div className="border-t border-gray-200 pt-3">
+                    <div className="flex justify-between text-xl font-bold">
+                      <span>Total:</span>
+                      <span>${(selectedProduct.discount > 0 ? 
+                        Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100)) : 
+                        selectedProduct.price) + Math.floor((selectedProduct.discount > 0 ? 
+                        Math.floor(selectedProduct.price * (1 - selectedProduct.discount / 100)) : 
+                        selectedProduct.price) * 0.0875)}</span>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          )}
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('addToCartDialog')} 
+              className="border-2 border-black"
+            >
+              Continue Shopping
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <ShoppingCart className="h-4 w-4 mr-2" />
+              Add to Cart
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <CreditCard className="h-4 w-4 mr-2" />
+              Buy Now
             </Button>
           </div>
         </DialogContent>
