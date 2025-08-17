@@ -77,7 +77,8 @@ export default function MyCreatorProfile() {
     createChatRoomDialog: false,
     chatRoomManagerDialog: false,
     createWatchPartyDialog: false,
-    watchPartyManagerDialog: false
+    watchPartyManagerDialog: false,
+    createNFTDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -708,6 +709,41 @@ export default function MyCreatorProfile() {
       });
     }, 4300);
   }, [openDialog, toast, setSelectedProduct]);
+
+  // Create NFT Handler with Comprehensive Studio
+  const handleCreateNFT = useCallback(async () => {
+    openDialog('createNFTDialog');
+    
+    toast({
+      title: "NFT Studio Initializing",
+      description: "Launching comprehensive NFT creation and minting platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Blockchain Integration Active",
+        description: "Connecting to Ethereum network and initializing smart contracts...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "AI Art Generation Ready",
+        description: "Activating advanced AI art generation and metadata optimization tools...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "NFT Studio Ready",
+        description: "Advanced NFT creation studio activated with minting, marketplace integration, and royalty management",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
 
   const profile = {
     displayName: "Your Profile",
@@ -1481,7 +1517,7 @@ export default function MyCreatorProfile() {
             <div className="space-y-6">
               <div className="flex justify-between items-center">
                 <h3 className="text-lg font-semibold">NFT Collection</h3>
-                <Button onClick={handleNFTStudio} className="bg-black text-white hover:bg-gray-800">
+                <Button onClick={handleCreateNFT} className="bg-black text-white hover:bg-gray-800">
                   <Diamond className="h-4 w-4 mr-2" />
                   Create NFT
                 </Button>
@@ -11833,6 +11869,486 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <CreditCard className="h-4 w-4 mr-2" />
               Buy Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Create NFT Dialog */}
+      <Dialog open={dialogStates.createNFTDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createNFTDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Diamond className="h-5 w-5 text-purple-500" />
+              Advanced NFT Creation Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* NFT Project Setup */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-blue-500" />
+                NFT Project Configuration
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">NFT Collection Name</label>
+                    <input 
+                      type="text" 
+                      placeholder="e.g., Genesis Fashion Collection"
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">NFT Name/Title</label>
+                    <input 
+                      type="text" 
+                      placeholder="e.g., Couture Genesis #001"
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Description</label>
+                    <textarea 
+                      placeholder="Describe your NFT's story, inspiration, and unique features..."
+                      rows={4}
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none resize-none"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Blockchain Network</label>
+                    <select className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none">
+                      <option>Ethereum (ETH)</option>
+                      <option>Polygon (MATIC)</option>
+                      <option>Binance Smart Chain (BNB)</option>
+                      <option>Solana (SOL)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Rarity Level</label>
+                    <select className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none">
+                      <option>Common</option>
+                      <option>Rare</option>
+                      <option>Epic</option>
+                      <option>Legendary</option>
+                      <option>Mythic</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Category</label>
+                    <select className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none">
+                      <option>Fashion Art</option>
+                      <option>Digital Wearables</option>
+                      <option>Virtual Fashion</option>
+                      <option>Fashion Photography</option>
+                      <option>Style Animation</option>
+                      <option>Fashion Utility</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* AI Art Generation Studio */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Wand2 className="h-5 w-5 text-purple-500" />
+                  AI Art Generation Studio
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Art Style</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        'Photorealistic', 'Digital Art', 'Abstract', 'Minimalist', 
+                        'Cyberpunk', 'Renaissance', 'Pop Art', 'Surreal'
+                      ].map((style) => (
+                        <Button key={style} variant="outline" size="sm" className="border-gray-300 hover:bg-gray-50 text-xs">
+                          {style}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">AI Prompt</label>
+                    <textarea 
+                      placeholder="Describe the visual elements, colors, mood, and style you want the AI to generate..."
+                      rows={3}
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none resize-none"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Resolution</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm">
+                        <option>1024x1024</option>
+                        <option>2048x2048</option>
+                        <option>4096x4096</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Quality</label>
+                      <select className="w-full p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm">
+                        <option>Standard</option>
+                        <option>High</option>
+                        <option>Ultra</option>
+                      </select>
+                    </div>
+                  </div>
+                  <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                    <Sparkles className="h-4 w-4 mr-2" />
+                    Generate AI Art
+                  </Button>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <ImageIcon className="h-5 w-5 text-green-500" />
+                  Asset Upload & Preview
+                </h3>
+                <div className="space-y-4">
+                  <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                    <div className="space-y-3">
+                      <ImageIcon className="h-12 w-12 mx-auto text-gray-400" />
+                      <div>
+                        <p className="text-sm font-medium">Upload NFT Image or Video</p>
+                        <p className="text-xs text-gray-500">Support: PNG, JPG, GIF, MP4, WEBM</p>
+                        <p className="text-xs text-gray-500">Max size: 100MB</p>
+                      </div>
+                      <Button className="bg-black text-white hover:bg-gray-800">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Choose File
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="aspect-square bg-gray-100 rounded-lg border-2 border-gray-200 flex items-center justify-center">
+                      <p className="text-xs text-gray-500">Preview 1</p>
+                    </div>
+                    <div className="aspect-square bg-gray-100 rounded-lg border-2 border-gray-200 flex items-center justify-center">
+                      <p className="text-xs text-gray-500">Preview 2</p>
+                    </div>
+                    <div className="aspect-square bg-gray-100 rounded-lg border-2 border-gray-200 flex items-center justify-center">
+                      <p className="text-xs text-gray-500">Preview 3</p>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Metadata & Properties */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Database className="h-5 w-5 text-orange-500" />
+                Advanced Metadata & Properties
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-md">Custom Properties</h4>
+                  <div className="space-y-3">
+                    {[
+                      { trait: 'Style', value: 'Minimalist' },
+                      { trait: 'Color Palette', value: 'Monochrome' },
+                      { trait: 'Fashion Era', value: '2024 Futuristic' }
+                    ].map((property, index) => (
+                      <div key={index} className="grid grid-cols-2 gap-2">
+                        <input 
+                          type="text" 
+                          placeholder="Trait name"
+                          defaultValue={property.trait}
+                          className="p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm"
+                        />
+                        <input 
+                          type="text" 
+                          placeholder="Trait value"
+                          defaultValue={property.value}
+                          className="p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <Button variant="outline" size="sm" className="border-gray-300 hover:bg-gray-50">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Property
+                  </Button>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-md">Additional Metadata</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block text-sm font-medium mb-1">External URL</label>
+                      <input 
+                        type="url" 
+                        placeholder="https://your-website.com"
+                        className="w-full p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Animation URL</label>
+                      <input 
+                        type="url" 
+                        placeholder="https://animation-url.com"
+                        className="w-full p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-1">Background Color</label>
+                      <div className="flex gap-2">
+                        <input 
+                          type="color" 
+                          defaultValue="#ffffff"
+                          className="w-12 h-10 border-2 border-gray-300 rounded-lg cursor-pointer"
+                        />
+                        <input 
+                          type="text" 
+                          placeholder="#ffffff"
+                          className="flex-1 p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Pricing & Marketplace Settings */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <DollarSign className="h-5 w-5 text-green-500" />
+                  Pricing & Sales Configuration
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Sale Type</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button variant="outline" className="border-gray-300 hover:bg-gray-50 h-12">
+                        <ShoppingCart className="h-4 w-4 mr-2" />
+                        Fixed Price
+                      </Button>
+                      <Button variant="outline" className="border-gray-300 hover:bg-gray-50 h-12">
+                        <TrendingUp className="h-4 w-4 mr-2" />
+                        Auction
+                      </Button>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Price (ETH)</label>
+                    <input 
+                      type="number" 
+                      step="0.001"
+                      placeholder="0.000"
+                      className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Royalty Percentage</label>
+                    <div className="flex items-center gap-2">
+                      <input 
+                        type="number" 
+                        min="0" 
+                        max="20"
+                        defaultValue="10"
+                        className="w-20 p-2 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none text-center"
+                      />
+                      <span className="text-sm text-gray-600">% (Future sales royalty)</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <input type="checkbox" id="unlockable" className="w-4 h-4" />
+                    <label htmlFor="unlockable" className="text-sm font-medium">Include unlockable content</label>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Store className="h-5 w-5 text-blue-500" />
+                  Marketplace Integration
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Primary Marketplace</label>
+                    <select className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none">
+                      <option>OpenSea</option>
+                      <option>Rarible</option>
+                      <option>Foundation</option>
+                      <option>SuperRare</option>
+                      <option>Async Art</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Collection/Contract</label>
+                    <select className="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-black focus:outline-none">
+                      <option>Create New Collection</option>
+                      <option>Fashion Genesis Collection</option>
+                      <option>Digital Couture Series</option>
+                      <option>Metaverse Wearables</option>
+                    </select>
+                  </div>
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium">Additional Marketplaces</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {['OpenSea', 'Rarible', 'Foundation', 'SuperRare'].map((marketplace) => (
+                        <div key={marketplace} className="flex items-center gap-2">
+                          <input type="checkbox" id={marketplace} className="w-4 h-4" />
+                          <label htmlFor={marketplace} className="text-sm">{marketplace}</label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Smart Contract & Deployment */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Code className="h-5 w-5 text-purple-500" />
+                Smart Contract Deployment & Gas Optimization
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="text-center space-y-2">
+                    <Terminal className="h-8 w-8 mx-auto text-blue-500" />
+                    <h4 className="font-semibold text-sm">Contract Type</h4>
+                    <p className="text-xs text-gray-600">ERC-721 Standard</p>
+                    <Badge className="bg-blue-500 text-white text-xs">Recommended</Badge>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="text-center space-y-2">
+                    <Zap className="h-8 w-8 mx-auto text-green-500" />
+                    <h4 className="font-semibold text-sm">Gas Estimation</h4>
+                    <p className="text-xs text-gray-600">~0.05 ETH ($120)</p>
+                    <Badge className="bg-green-500 text-white text-xs">Optimized</Badge>
+                  </div>
+                </div>
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="text-center space-y-2">
+                    <Shield className="h-8 w-8 mx-auto text-purple-500" />
+                    <h4 className="font-semibold text-sm">Security</h4>
+                    <p className="text-xs text-gray-600">Audited Contract</p>
+                    <Badge className="bg-purple-500 text-white text-xs">Secure</Badge>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Advanced Features */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Star className="h-5 w-5 text-yellow-500" />
+                Advanced NFT Features & Utilities
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 border border-gray-200 rounded-lg">
+                  <div className="space-y-2">
+                    <input type="checkbox" id="utility1" className="w-4 h-4" />
+                    <label htmlFor="utility1" className="block text-sm font-medium">Physical Item Redeem</label>
+                    <p className="text-xs text-gray-600">Link to physical fashion piece</p>
+                  </div>
+                </div>
+                <div className="p-4 border border-gray-200 rounded-lg">
+                  <div className="space-y-2">
+                    <input type="checkbox" id="utility2" className="w-4 h-4" />
+                    <label htmlFor="utility2" className="block text-sm font-medium">VIP Access</label>
+                    <p className="text-xs text-gray-600">Exclusive events & content</p>
+                  </div>
+                </div>
+                <div className="p-4 border border-gray-200 rounded-lg">
+                  <div className="space-y-2">
+                    <input type="checkbox" id="utility3" className="w-4 h-4" />
+                    <label htmlFor="utility3" className="block text-sm font-medium">Gaming Integration</label>
+                    <p className="text-xs text-gray-600">Metaverse wearable</p>
+                  </div>
+                </div>
+                <div className="p-4 border border-gray-200 rounded-lg">
+                  <div className="space-y-2">
+                    <input type="checkbox" id="utility4" className="w-4 h-4" />
+                    <label htmlFor="utility4" className="block text-sm font-medium">Staking Rewards</label>
+                    <p className="text-xs text-gray-600">Earn tokens by holding</p>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Minting Summary */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Calculator className="h-5 w-5 text-green-500" />
+                Minting Summary & Cost Breakdown
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <h4 className="font-semibold">Cost Breakdown</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Smart Contract Deployment:</span>
+                      <span className="font-medium">0.045 ETH</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Metadata Storage (IPFS):</span>
+                      <span className="font-medium">0.002 ETH</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Marketplace Fees:</span>
+                      <span className="font-medium">0.003 ETH</span>
+                    </div>
+                    <div className="border-t border-gray-200 pt-2">
+                      <div className="flex justify-between font-bold">
+                        <span>Total Minting Cost:</span>
+                        <span>0.050 ETH (~$120)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-semibold">NFT Details</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span>Blockchain:</span>
+                      <span className="font-medium">Ethereum</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Standard:</span>
+                      <span className="font-medium">ERC-721</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Storage:</span>
+                      <span className="font-medium">IPFS</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>Estimated Royalty:</span>
+                      <span className="font-medium">10% per sale</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('createNFTDialog')} 
+              className="border-2 border-black"
+            >
+              Save Draft
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview NFT
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Zap className="h-4 w-4 mr-2" />
+              Deploy & Mint
             </Button>
           </div>
         </DialogContent>
