@@ -3696,7 +3696,7 @@ export default function MyCreatorProfile() {
 
                     {/* Controls */}
                     <div className="flex gap-3">
-                      <Button onClick={handlePause} size="sm" className="bg-purple-600 hover:bg-purple-700 text-white flex-1">
+                      <Button onClick={handlePause} size="sm" className="bg-black hover:bg-gray-800 text-white flex-1">
                         <Pause className="h-4 w-4 mr-2" />
                         Pause
                       </Button>
