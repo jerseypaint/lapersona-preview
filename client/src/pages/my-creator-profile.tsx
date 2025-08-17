@@ -35,7 +35,8 @@ import {
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
   Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck,
   UserX, AlertTriangle, TestTube, Palette, Send, Camera, UserPlus,
-  MousePointer, Instagram, Music, Twitter, Youtube, Linkedin, Edit
+  MousePointer, Instagram, Music, Twitter, Youtube, Linkedin, Edit,
+  MicIcon, Headphones, Radio, SoundIcon, AudioLines, Waves, Sliders
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -106,7 +107,8 @@ export default function MyCreatorProfile() {
     partySettingsDialog: false,
     endPartyDialog: false,
     inviteMoreDialog: false,
-    pauseDialog: false
+    pauseDialog: false,
+    audioDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1680,6 +1682,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Pause Dashboard Ready",
         description: "Complete session control center loaded with smart pause timing, viewer retention tools, and intimacy preservation features",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Audio Handler with Advanced Sound Control System
+  const handleAudio = useCallback(async () => {
+    openDialog('audioDialog');
+    
+    toast({
+      title: "Audio Control System Initiated",
+      description: "Loading comprehensive audio management center with advanced sound controls, mixing tools, and audio enhancement features...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Audio Analysis Active",
+        description: "AI analyzing audio quality, sound patterns, and optimal mixing settings for enhanced viewer experience...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Sound Enhancement Ready",
+        description: "Activating professional audio processing tools with noise reduction, echo cancellation, and sound optimization...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Audio Dashboard Ready",
+        description: "Complete audio control center loaded with mixing tools, sound effects, and professional audio enhancement features",
         duration: 2800,
       });
     }, 4800);
@@ -3626,7 +3663,7 @@ export default function MyCreatorProfile() {
                         <Pause className="h-4 w-4 mr-2" />
                         Pause
                       </Button>
-                      <Button size="sm" variant="outline" className="border-2 border-black flex-1">
+                      <Button onClick={handleAudio} size="sm" variant="outline" className="border-2 border-black flex-1">
                         <Volume2 className="h-4 w-4 mr-2" />
                         Audio
                       </Button>
@@ -26222,6 +26259,648 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Pause className="h-4 w-4 mr-2" />
               Pause Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Audio - Advanced Sound Control Dialog */}
+      <Dialog open={dialogStates.audioDialog} onOpenChange={() => closeDialog('audioDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-blue-600 rounded-full">
+                <Volume2 className="h-6 w-6 text-white" />
+              </div>
+              Audio Control - Professional Sound Management Center
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive audio system for managing sound quality, mixing, effects, and professional audio enhancement during your single intimate watch party while maintaining 98% intimacy effectiveness</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Audio Control Navigation */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 border-2 border-blue-300">
+                <Volume2 className="h-4 w-4 mr-2" />
+                Audio Mixing
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Sliders className="h-4 w-4 mr-2" />
+                Sound Effects
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Headphones className="h-4 w-4 mr-2" />
+                Enhancement
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Audio Analytics
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Settings className="h-4 w-4 mr-2" />
+                Settings
+              </Button>
+            </div>
+
+            {/* Current Audio Status */}
+            <Card className="border-2 border-blue-500 p-6 bg-blue-50">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <span className="text-xl font-bold text-blue-800">LIVE AUDIO - PROFESSIONAL QUALITY</span>
+                  </div>
+                  <Badge className="bg-blue-500 text-white">High Definition</Badge>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">98.5%</div>
+                    <div className="text-sm text-blue-800">Audio Quality</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">-12dB</div>
+                    <div className="text-sm text-blue-800">Audio Level</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">48kHz</div>
+                    <div className="text-sm text-blue-800">Sample Rate</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">0.2ms</div>
+                    <div className="text-sm text-blue-800">Latency</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-white rounded-lg border border-blue-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Headphones className="h-5 w-5 text-blue-600" />
+                    <span className="font-semibold text-blue-800">Current Audio: Fashion Week Commentary & Background Music</span>
+                  </div>
+                  <div className="text-sm text-blue-700 mb-3">Professional audio mixing with crystal clear voice and perfectly balanced background music enhancing viewer experience</div>
+                  <div className="flex items-center gap-4 text-xs text-blue-600">
+                    <span>✓ Noise reduction active</span>
+                    <span>✓ Echo cancellation enabled</span>
+                    <span>✓ Dynamic range optimization</span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Audio Mixing & Sound Quality Control */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Sliders className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Professional Audio Mixing Console</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-green-600">Studio Quality</div>
+                        <div className="text-sm text-green-800">Audio processing active</div>
+                        <div className="text-xs text-green-600">AI-optimized sound enhancement</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Audio Input Levels</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                          <div>
+                            <div className="font-medium text-green-800">Microphone</div>
+                            <div className="text-sm text-green-600">Primary voice input</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-700">-12dB</div>
+                            <div className="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                              <div className="bg-green-600 h-2 rounded-full" style={{width: '75%'}}></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Background Music</div>
+                            <div className="text-sm text-gray-600">Fashion Week soundtrack</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">-18dB</div>
+                            <div className="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                              <div className="bg-blue-600 h-2 rounded-full" style={{width: '60%'}}></div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">System Audio</div>
+                            <div className="text-sm text-gray-600">Video & interface sounds</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">-25dB</div>
+                            <div className="w-20 bg-gray-200 rounded-full h-2 mt-1">
+                              <div className="bg-purple-600 h-2 rounded-full" style={{width: '40%'}}></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Audio Quality Controls</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Noise Reduction</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-green-600 h-2 rounded-full" style={{width: '85%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">85%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Echo Cancellation</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-blue-600 h-2 rounded-full" style={{width: '92%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">92%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Dynamic Range</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-purple-600 h-2 rounded-full" style={{width: '78%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">78%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Audio Philosophy</label>
+                      <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <span className="font-semibold text-green-800">Intimate Audio Experience</span>
+                        </div>
+                        <p className="text-sm text-green-700 mb-2">
+                          Professional audio system creates warm, intimate soundscape that makes each of your 347 viewers feel personally connected to your content and voice.
+                        </p>
+                        <div className="text-xs text-green-600 font-medium">
+                          ✓ Crystal Clear Voice Quality<br/>
+                          ✓ Perfect Background Balance<br/>
+                          ✓ 98% Intimacy Audio Effectiveness
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Waves className="h-6 w-6 text-orange-600" />
+                    <h3 className="text-xl font-bold text-black">Sound Effects & Audio Enhancement</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-orange-600">12 Effects</div>
+                        <div className="text-sm text-orange-800">Available sound enhancements</div>
+                        <div className="text-xs text-orange-600">Professional audio processing</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Active Sound Effects</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border-2 border-orange-200">
+                          <div>
+                            <div className="font-medium text-orange-800">Voice Enhancement</div>
+                            <div className="text-sm text-orange-600">Clarity and warmth boost</div>
+                          </div>
+                          <Button size="sm" className="bg-orange-600 hover:bg-orange-700 text-white">
+                            Active
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Ambient Reverb</div>
+                            <div className="text-sm text-gray-600">Natural room atmosphere</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Enable
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Bass Enhancement</div>
+                            <div className="text-sm text-gray-600">Rich, full sound depth</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Enable
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Stereo Widening</div>
+                            <div className="text-sm text-gray-600">Immersive spatial audio</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Enable
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Quick Audio Presets</label>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Fashion Commentary</div>
+                          <div className="text-xs text-gray-600 mb-2">Optimized for clear voice with subtle background enhancement</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">Voice: +15%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Apply
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Music & Talk</div>
+                          <div className="text-xs text-gray-600 mb-2">Balanced mix perfect for commentary over fashion music</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-800 text-xs">Balanced</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Apply
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Interactive Chat</div>
+                          <div className="text-xs text-gray-600 mb-2">Enhanced for viewer interaction and chat reading</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-purple-100 text-purple-800 text-xs">Interactive</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Apply
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Advanced Audio Features</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Headphones className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">3D Spatial Audio</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Volume2 className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Auto-level adjustment</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <Radio className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Real-time audio analysis</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Audio Performance & Viewer Experience */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Audio Analytics & Performance</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-red-600">98.5% Quality</div>
+                        <div className="text-sm text-red-800">Current audio performance</div>
+                        <div className="text-xs text-red-600">Professional studio quality</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Real-Time Audio Metrics</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Volume2 className="h-4 w-4 text-blue-500" />
+                              Audio Clarity
+                            </div>
+                            <div className="text-sm text-gray-600">Voice & music clarity score</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-blue-600">98.5%</div>
+                            <div className="text-xs text-gray-600">Excellent</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Waves className="h-4 w-4 text-green-500" />
+                              Audio Balance
+                            </div>
+                            <div className="text-sm text-gray-600">Voice to music ratio</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-600">Perfect</div>
+                            <div className="text-xs text-gray-600">3:1 ratio</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Radio className="h-4 w-4 text-purple-500" />
+                              Latency
+                            </div>
+                            <div className="text-sm text-gray-600">Audio delay measurement</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-purple-600">0.2ms</div>
+                            <div className="text-xs text-gray-600">Real-time</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Headphones className="h-4 w-4 text-orange-500" />
+                              Viewer Satisfaction
+                            </div>
+                            <div className="text-sm text-gray-600">Audio experience rating</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-orange-600">97.8%</div>
+                            <div className="text-xs text-gray-600">347 listeners</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Audio Performance History</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-sm font-medium">Best Quality</span>
+                          </div>
+                          <div className="text-sm font-bold text-green-600">99.2% clarity</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2">
+                            <BarChart3 className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm font-medium">Average Quality</span>
+                          </div>
+                          <div className="text-sm font-bold text-blue-600">96.8% clarity</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-200">
+                          <div className="flex items-center gap-2">
+                            <TrendingUp className="h-4 w-4 text-orange-600" />
+                            <span className="text-sm font-medium">Improvement</span>
+                          </div>
+                          <div className="text-sm font-bold text-orange-600">+4.2% this month</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Settings className="h-6 w-6 text-purple-600" />
+                    <h3 className="text-xl font-bold text-black">Audio Settings & Configuration</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-purple-600">Professional</div>
+                        <div className="text-sm text-purple-800">Audio configuration</div>
+                        <div className="text-xs text-purple-600">Studio-grade settings</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Device Configuration</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border-2 border-purple-200">
+                          <div>
+                            <div className="font-medium text-purple-800">Primary Microphone</div>
+                            <div className="text-sm text-purple-600">Audio-Technica AT2020USB+</div>
+                          </div>
+                          <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
+                            Configure
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Audio Interface</div>
+                            <div className="text-sm text-gray-600">Focusrite Scarlett 2i2</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Setup
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Monitor Headphones</div>
+                            <div className="text-sm text-gray-600">Sony WH-1000XM5</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Test
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Output Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Sample Rate</span>
+                          <select className="text-sm border rounded px-2 py-1">
+                            <option value="48000">48kHz (Professional)</option>
+                            <option value="44100">44.1kHz (CD Quality)</option>
+                            <option value="96000">96kHz (Studio)</option>
+                          </select>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Bit Depth</span>
+                          <select className="text-sm border rounded px-2 py-1">
+                            <option value="24">24-bit (Professional)</option>
+                            <option value="16">16-bit (Standard)</option>
+                            <option value="32">32-bit (Studio)</option>
+                          </select>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Audio Codec</span>
+                          <select className="text-sm border rounded px-2 py-1">
+                            <option value="opus">Opus (Recommended)</option>
+                            <option value="aac">AAC (High Quality)</option>
+                            <option value="mp3">MP3 (Compatible)</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Audio Processing Options</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Volume2 className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Auto-gain control</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Waves className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Real-time compression</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <Radio className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Adaptive bitrate streaming</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Emergency Audio Controls</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button variant="outline" className="border-red-300 text-red-600 hover:bg-red-50">
+                          <Volume2 className="h-4 w-4 mr-1" />
+                          Mute All
+                        </Button>
+                        <Button variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50">
+                          <Headphones className="h-4 w-4 mr-1" />
+                          Test Audio
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Final Audio Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-blue-600" />
+                  <h3 className="text-xl font-bold text-black">Audio System Summary & Single Space Impact</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">98.5%</div>
+                    <div className="text-sm text-blue-800 font-medium">Audio Quality</div>
+                    <div className="text-xs text-blue-600 mt-1">Professional studio grade</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">347</div>
+                    <div className="text-sm text-green-800 font-medium">Crystal Clear Audio</div>
+                    <div className="text-xs text-green-600 mt-1">Every viewer hears perfectly</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">98%</div>
+                    <div className="text-sm text-purple-800 font-medium">Intimacy Enhanced</div>
+                    <div className="text-xs text-purple-600 mt-1">Voice connection optimized</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">0.2ms</div>
+                    <div className="text-sm text-orange-800 font-medium">Real-Time Audio</div>
+                    <div className="text-xs text-orange-600 mt-1">No noticeable delay</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Audio System Strengths</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">Professional studio-quality sound processing</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Real-time noise reduction and enhancement</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">Perfect voice-to-music balance optimization</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">Ultra-low latency for real-time interaction</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Single Space Audio Philosophy Success</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Heart className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">Warm, intimate voice quality creates personal connection</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Volume2 className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Crystal clear audio ensures every word is heard</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <Users className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">347 viewers experience perfect audio quality</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <TrendingUp className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm">Enhanced intimacy through superior sound design</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('audioDialog')} 
+              className="border-2 border-black"
+            >
+              Close Audio Center
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Save Settings
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Volume2 className="h-4 w-4 mr-2" />
+              Apply Audio Changes
             </Button>
           </div>
         </DialogContent>
