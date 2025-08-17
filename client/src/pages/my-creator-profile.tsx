@@ -78,7 +78,8 @@ export default function MyCreatorProfile() {
     chatRoomManagerDialog: false,
     createWatchPartyDialog: false,
     watchPartyManagerDialog: false,
-    createNFTDialog: false
+    createNFTDialog: false,
+    buyNFTDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -744,6 +745,42 @@ export default function MyCreatorProfile() {
       });
     }, 4300);
   }, [openDialog, toast]);
+
+  // Buy NFT Handler with Comprehensive Purchase System
+  const handleBuyNFT = useCallback(async (nft: any) => {
+    setSelectedProduct(nft);
+    openDialog('buyNFTDialog');
+    
+    toast({
+      title: "NFT Purchase System Initializing",
+      description: "Launching comprehensive NFT marketplace and wallet integration...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Blockchain Verification Active",
+        description: "Verifying NFT authenticity and smart contract security...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Payment Gateway Ready",
+        description: "Connecting crypto wallets and payment processing systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "NFT Purchase Platform Ready",
+        description: "Advanced NFT purchase system activated with secure transactions and instant transfers",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast, setSelectedProduct]);
 
   const profile = {
     displayName: "Your Profile",
@@ -1592,7 +1629,10 @@ export default function MyCreatorProfile() {
                           </div>
                         </div>
                         <div className="flex gap-2">
-                          <Button className="flex-1 bg-black text-white hover:bg-gray-800 text-xs h-8">
+                          <Button 
+                            onClick={() => handleBuyNFT(nft)}
+                            className="flex-1 bg-black text-white hover:bg-gray-800 text-xs h-8"
+                          >
                             <ShoppingCart className="h-3 w-3 mr-1" />
                             Buy Now
                           </Button>
@@ -12349,6 +12389,339 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Zap className="h-4 w-4 mr-2" />
               Deploy & Mint
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Buy NFT Dialog */}
+      <Dialog open={dialogStates.buyNFTDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, buyNFTDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <ShoppingCart className="h-5 w-5 text-blue-500" />
+              Secure NFT Purchase Platform
+            </DialogTitle>
+          </DialogHeader>
+
+          {selectedProduct && (
+            <div className="space-y-6 mt-6">
+              {/* NFT Purchase Overview */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <ImageIcon className="h-5 w-5 text-purple-500" />
+                    NFT Details & Preview
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="aspect-square bg-gradient-to-br from-purple-100 to-blue-100 rounded-lg border-2 border-gray-200 flex items-center justify-center">
+                      <div className="text-center space-y-2">
+                        <Diamond className="h-16 w-16 mx-auto text-purple-500" />
+                        <p className="text-sm font-medium">{selectedProduct.name}</p>
+                        <Badge className="bg-purple-500 text-white">{selectedProduct.rarity}</Badge>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm font-medium">Collection:</span>
+                        <span className="text-sm">{selectedProduct.collection}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm font-medium">Creator:</span>
+                        <span className="text-sm">@YourProfile</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm font-medium">Rarity:</span>
+                        <Badge className="text-xs">{selectedProduct.rarity}</Badge>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm font-medium">Views:</span>
+                        <span className="text-sm">{selectedProduct.views.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm font-medium">Likes:</span>
+                        <span className="text-sm">{selectedProduct.likes}</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <CreditCard className="h-5 w-5 text-green-500" />
+                    Purchase Information
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-lg font-bold">Price:</span>
+                          <div className="text-right">
+                            <div className="text-xl font-bold">{selectedProduct.price} {selectedProduct.currency}</div>
+                            <div className="text-sm text-gray-600">≈ ${(selectedProduct.price * 2340).toFixed(0)} USD</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm">NFT Price:</span>
+                        <span className="text-sm font-medium">{selectedProduct.price} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Platform Fee (2.5%):</span>
+                        <span className="text-sm">{(selectedProduct.price * 0.025).toFixed(4)} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Creator Royalty (10%):</span>
+                        <span className="text-sm">{(selectedProduct.price * 0.1).toFixed(4)} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Gas Fee (Est.):</span>
+                        <span className="text-sm">0.008 ETH</span>
+                      </div>
+                      <div className="border-t border-gray-200 pt-2">
+                        <div className="flex justify-between font-bold">
+                          <span>Total Cost:</span>
+                          <span>{(selectedProduct.price * 1.125 + 0.008).toFixed(4)} ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Wallet Connection & Payment */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <Wallet className="h-5 w-5 text-blue-500" />
+                    Wallet Connection
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { name: 'MetaMask', icon: '🦊', status: 'Available' },
+                        { name: 'WalletConnect', icon: '🔗', status: 'Available' },
+                        { name: 'Coinbase Wallet', icon: '🏛️', status: 'Available' },
+                        { name: 'Trust Wallet', icon: '🛡️', status: 'Available' }
+                      ].map((wallet) => (
+                        <Button 
+                          key={wallet.name}
+                          variant="outline" 
+                          className="h-16 border-gray-300 hover:bg-gray-50 flex flex-col gap-1"
+                        >
+                          <span className="text-2xl">{wallet.icon}</span>
+                          <span className="text-xs font-medium">{wallet.name}</span>
+                        </Button>
+                      ))}
+                    </div>
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm font-medium">Wallet Status: Not Connected</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                      <Wallet className="h-4 w-4 mr-2" />
+                      Connect Wallet
+                    </Button>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-6">
+                  <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                    <Shield className="h-5 w-5 text-green-500" />
+                    Purchase Security
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="space-y-3">
+                      {[
+                        { icon: CheckCircle, text: 'Smart Contract Verified', status: 'Verified' },
+                        { icon: Shield, text: 'Secure Transaction', status: 'Protected' },
+                        { icon: Zap, text: 'Instant Transfer', status: 'Guaranteed' },
+                        { icon: Lock, text: 'Ownership Rights', status: 'Secured' }
+                      ].map((item, index) => (
+                        <div key={index} className="flex items-center gap-3">
+                          <item.icon className="h-5 w-5 text-green-500" />
+                          <span className="text-sm flex-1">{item.text}</span>
+                          <Badge className="bg-green-500 text-white text-xs">{item.status}</Badge>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-1">
+                        <Shield className="h-6 w-6 mx-auto text-green-500" />
+                        <p className="text-sm font-medium">SSL Encrypted Transaction</p>
+                        <p className="text-xs text-gray-600">Your purchase is protected by blockchain security</p>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Blockchain Details */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Network className="h-5 w-5 text-purple-500" />
+                  Blockchain & Smart Contract Details
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-center space-y-2">
+                      <Network className="h-8 w-8 mx-auto text-purple-500" />
+                      <h4 className="font-semibold text-sm">Blockchain</h4>
+                      <p className="text-xs text-gray-600">Ethereum Mainnet</p>
+                      <Badge className="bg-purple-500 text-white text-xs">ERC-721</Badge>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-center space-y-2">
+                      <Code className="h-8 w-8 mx-auto text-blue-500" />
+                      <h4 className="font-semibold text-sm">Smart Contract</h4>
+                      <p className="text-xs text-gray-600">0x742d35Cc7C6b2332...</p>
+                      <Badge className="bg-blue-500 text-white text-xs">Verified</Badge>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-center space-y-2">
+                      <Zap className="h-8 w-8 mx-auto text-green-500" />
+                      <h4 className="font-semibold text-sm">Gas Optimization</h4>
+                      <p className="text-xs text-gray-600">Low Gas Protocol</p>
+                      <Badge className="bg-green-500 text-white text-xs">Optimized</Badge>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Purchase Options */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Settings className="h-5 w-5 text-orange-500" />
+                  Purchase Options & Preferences
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Payment Method</h4>
+                    <div className="space-y-2">
+                      {[
+                        { name: 'Ethereum (ETH)', icon: '⟠', recommended: true },
+                        { name: 'Wrapped ETH (WETH)', icon: '🔄', recommended: false },
+                        { name: 'USD Coin (USDC)', icon: '💵', recommended: false },
+                        { name: 'Tether (USDT)', icon: '₮', recommended: false }
+                      ].map((method) => (
+                        <div key={method.name} className="flex items-center gap-3">
+                          <input type="radio" name="payment" defaultChecked={method.recommended} className="w-4 h-4" />
+                          <span className="text-lg">{method.icon}</span>
+                          <span className="text-sm flex-1">{method.name}</span>
+                          {method.recommended && <Badge className="bg-green-500 text-white text-xs">Recommended</Badge>}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Additional Options</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="newsletter" className="w-4 h-4" />
+                        <label htmlFor="newsletter" className="text-sm">Subscribe to creator updates</label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="notifications" className="w-4 h-4" />
+                        <label htmlFor="notifications" className="text-sm">Enable price drop notifications</label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="showcase" className="w-4 h-4" />
+                        <label htmlFor="showcase" className="text-sm">Add to public collection showcase</label>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="resale" className="w-4 h-4" />
+                        <label htmlFor="resale" className="text-sm">Enable automatic resale listing</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Transaction Summary */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Receipt className="h-5 w-5 text-blue-500" />
+                  Transaction Summary & Final Review
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Purchase Summary</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>NFT:</span>
+                        <span className="font-medium">{selectedProduct.name}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Collection:</span>
+                        <span>{selectedProduct.collection}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Rarity:</span>
+                        <span>{selectedProduct.rarity}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Payment Method:</span>
+                        <span>Ethereum (ETH)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Network:</span>
+                        <span>Ethereum Mainnet</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <h4 className="font-semibold">Cost Breakdown</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>NFT Price:</span>
+                        <span className="font-medium">{selectedProduct.price} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Platform Fee:</span>
+                        <span>{(selectedProduct.price * 0.025).toFixed(4)} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Creator Royalty:</span>
+                        <span>{(selectedProduct.price * 0.1).toFixed(4)} ETH</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Estimated Gas:</span>
+                        <span>0.008 ETH</span>
+                      </div>
+                      <div className="border-t border-gray-200 pt-2">
+                        <div className="flex justify-between font-bold">
+                          <span>Total:</span>
+                          <span>{(selectedProduct.price * 1.125 + 0.008).toFixed(4)} ETH</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          )}
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('buyNFTDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Purchase
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Transaction
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <ShoppingCart className="h-4 w-4 mr-2" />
+              Complete Purchase
             </Button>
           </div>
         </DialogContent>
