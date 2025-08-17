@@ -32,7 +32,7 @@ import {
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Hash, Mic2, Phone, PhoneCall,
-  Tv, Users3, Clock3, Pause, SkipForward, Volume2
+  Tv, Clock3, Pause, SkipForward, Volume2
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -2291,7 +2291,7 @@ export default function MyCreatorProfile() {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-gray-600">Total Viewers</span>
-                      <Users3 className="h-4 w-4 text-blue-500" />
+                      <Users className="h-4 w-4 text-blue-500" />
                     </div>
                     <div className="text-2xl font-bold">1,247</div>
                     <div className="text-sm text-blue-600">+89 watching now</div>
@@ -2438,7 +2438,7 @@ export default function MyCreatorProfile() {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between text-sm">
                               <div className="flex items-center gap-1">
-                                <Users3 className="h-4 w-4 text-blue-500" />
+                                <Users className="h-4 w-4 text-blue-500" />
                                 <span>{party.viewers} viewers</span>
                               </div>
                               <div className="flex items-center gap-1">
@@ -6395,7 +6395,7 @@ export default function MyCreatorProfile() {
                 <div className="text-xs text-gray-600">Live Now</div>
               </Card>
               <Card className="border-2 border-black p-4 text-center">
-                <Users3 className="h-6 w-6 mx-auto text-blue-500 mb-2" />
+                <Users className="h-6 w-6 mx-auto text-blue-500 mb-2" />
                 <div className="text-xl font-bold">1,247</div>
                 <div className="text-xs text-gray-600">Total Viewers</div>
               </Card>
@@ -6568,7 +6568,7 @@ export default function MyCreatorProfile() {
                   Pause All Live
                 </Button>
                 <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
-                  <Users3 className="h-4 w-4 mr-2" />
+                  <Users className="h-4 w-4 mr-2" />
                   Invite All Followers
                 </Button>
                 <Button variant="outline" className="border-green-600 text-green-600 hover:bg-green-50">
