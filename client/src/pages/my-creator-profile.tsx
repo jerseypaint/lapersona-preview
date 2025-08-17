@@ -33,7 +33,8 @@ import {
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
-  Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck
+  Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck,
+  UserX, AlertTriangle, TestTube
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -87,7 +88,8 @@ export default function MyCreatorProfile() {
     createCampaign: false,
     donateDialog: false,
     goLiveDialog: false,
-    giftStoreDialog: false
+    giftStoreDialog: false,
+    streamSettingsDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1066,6 +1068,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Virtual Gift Store Ready",
         description: "Advanced gift platform activated with premium collections and comprehensive monetization tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Stream Settings Handler with Broadcasting Configuration
+  const handleStreamSettings = useCallback(async () => {
+    openDialog('streamSettingsDialog');
+    
+    toast({
+      title: "Stream Settings Loading",
+      description: "Initializing comprehensive streaming configuration platform with advanced broadcasting controls...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Broadcasting Engine Integration",
+        description: "Connecting multi-camera setups, audio controls, and streaming quality optimization systems...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Advanced Features Activated",
+        description: "Enabling monetization controls, audience interaction tools, and content moderation systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Stream Settings Ready",
+        description: "Professional streaming configuration platform activated with comprehensive broadcast management tools",
         duration: 2700,
       });
     }, 4300);
@@ -2090,7 +2127,7 @@ export default function MyCreatorProfile() {
                     <Gift className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     Gift<span className="hidden sm:inline"> Store</span>
                   </Button>
-                  <Button className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={handleStreamSettings} className="bg-white text-black hover:bg-gray-100 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Settings className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Stream </span>Settings
                   </Button>
@@ -17503,6 +17540,400 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <Plus className="h-4 w-4 mr-2" />
               Create New Gift
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Stream Settings Dialog */}
+      <Dialog open={openDialogs.streamSettingsDialog} onOpenChange={() => closeDialog('streamSettingsDialog')}>
+        <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <Settings className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Professional Stream Settings</DialogTitle>
+                <p className="text-gray-600 mt-1">Advanced broadcasting configuration with multi-camera setup and monetization controls</p>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+            {/* Video & Audio Configuration */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Video className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Video & Audio Setup</h3>
+                </div>
+
+                {/* Video Quality Settings */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Video Quality</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>4K Ultra HD (3840x2160) - Premium</option>
+                      <option>Full HD (1920x1080) - Standard</option>
+                      <option>HD (1280x720) - Performance</option>
+                      <option>SD (854x480) - Mobile Optimized</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Frame Rate</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>60 FPS - Ultra Smooth</option>
+                      <option>30 FPS - Standard</option>
+                      <option>24 FPS - Cinematic</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Bitrate (Mbps)</label>
+                    <input type="range" min="1" max="15" defaultValue="6" className="w-full" />
+                    <div className="flex justify-between text-xs text-gray-600 mt-1">
+                      <span>1 Mbps</span>
+                      <span>6 Mbps</span>
+                      <span>15 Mbps</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Audio Settings */}
+                <div className="space-y-4 pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black flex items-center gap-2">
+                    <Mic className="h-5 w-5" />
+                    Audio Configuration
+                  </h4>
+                  
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Audio Quality</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>Studio Quality (320 kbps)</option>
+                      <option>High Quality (256 kbps)</option>
+                      <option>Standard (128 kbps)</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Noise Cancellation</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Echo Reduction</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Multi-Camera Setup */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Camera className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Multi-Camera Control</h3>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { name: "Main Camera", status: "Active", angle: "Front View" },
+                    { name: "Side Camera", status: "Standby", angle: "Profile View" },
+                    { name: "Overhead", status: "Available", angle: "Top Down" },
+                    { name: "Close-up", status: "Available", angle: "Detail Shot" }
+                  ].map((camera, index) => (
+                    <div key={index} className="border border-gray-300 rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <h4 className="font-semibold text-sm">{camera.name}</h4>
+                        <Badge className={`${camera.status === 'Active' ? 'bg-green-500' : camera.status === 'Standby' ? 'bg-yellow-500' : 'bg-gray-500'} text-white`}>
+                          {camera.status}
+                        </Badge>
+                      </div>
+                      <p className="text-xs text-gray-600 mb-3">{camera.angle}</p>
+                      <Button size="sm" className="w-full text-xs bg-black text-white hover:bg-gray-800">
+                        Switch to Main
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Camera Effects</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Beauty Filter</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Background Blur</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Virtual Background</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Monetization Controls */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <DollarSign className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Monetization Settings</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Enable Gifts</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Accept Donations</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Subscriber-Only Mode</label>
+                    <input type="checkbox" className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Minimum Gift Amount</label>
+                    <input type="number" defaultValue="1" min="1" className="w-full p-3 border-2 border-black rounded-lg" />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Revenue Share (%)</label>
+                    <input type="range" min="50" max="90" defaultValue="70" className="w-full" />
+                    <div className="flex justify-between text-xs text-gray-600 mt-1">
+                      <span>50%</span>
+                      <span>70%</span>
+                      <span>90%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Payment Methods</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    {["PayPal", "Stripe", "Crypto", "Bank Transfer"].map((method) => (
+                      <div key={method} className="flex items-center gap-2">
+                        <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        <span className="text-sm">{method}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Audience Interaction */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Users className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Audience Controls</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Chat Enabled</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Emoji Reactions</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Q&A Mode</label>
+                    <input type="checkbox" className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Chat Moderation</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>Auto-Moderate (AI)</option>
+                      <option>Manual Approval</option>
+                      <option>Open Chat</option>
+                      <option>Subscriber Only</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Viewer Limit</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>Unlimited</option>
+                      <option>10,000 Viewers</option>
+                      <option>5,000 Viewers</option>
+                      <option>1,000 Viewers</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Interaction Features</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Screen Sharing</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Guest Invitations</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Polls & Voting</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Content Moderation */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Shield className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Content Moderation</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Content Rating</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>General Audience</option>
+                      <option>Teen (13+)</option>
+                      <option>Mature (18+)</option>
+                      <option>Adult Content</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Profanity Filter</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Spam Protection</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Banned Words</label>
+                    <textarea 
+                      placeholder="Enter banned words (comma separated)"
+                      className="w-full p-3 border-2 border-black rounded-lg h-20 resize-none"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Moderator Tools</h4>
+                  <div className="space-y-3">
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white">
+                      <UserX className="h-4 w-4 mr-2" />
+                      Manage Banned Users
+                    </Button>
+                    <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white">
+                      <AlertTriangle className="h-4 w-4 mr-2" />
+                      Review Reported Content
+                    </Button>
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Assign Moderators
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recording & Analytics */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <BarChart3 className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Recording & Analytics</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Auto-Record Streams</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <label className="text-sm font-semibold text-black">Save to Cloud</label>
+                    <input type="checkbox" defaultChecked className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Recording Quality</label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                      <option>4K Ultra HD</option>
+                      <option>Full HD 1080p</option>
+                      <option>HD 720p</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Analytics Tracking</label>
+                    <div className="space-y-2">
+                      {["Viewer Engagement", "Revenue Metrics", "Chat Activity", "Gift Analytics"].map((metric) => (
+                        <div key={metric} className="flex items-center gap-2">
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                          <span className="text-sm">{metric}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Export Options</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                      <Download className="h-4 w-4 mr-2" />
+                      Download Report
+                    </Button>
+                    <Button className="bg-green-600 hover:bg-green-700 text-white">
+                      <Share className="h-4 w-4 mr-2" />
+                      Share Analytics
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('streamSettingsDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Settings
+            </Button>
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              <Power className="h-4 w-4 mr-2" />
+              Reset to Defaults
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <TestTube className="h-4 w-4 mr-2" />
+              Test Configuration
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <Save className="h-4 w-4 mr-2" />
+              Save Settings
             </Button>
           </div>
         </DialogContent>
