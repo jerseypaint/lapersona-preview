@@ -220,6 +220,7 @@ export default function MyCreatorProfile() {
   const [enhancementProgress, setEnhancementProgress] = useState(0);
   const [currentEnhancementPhase, setCurrentEnhancementPhase] = useState('');
   const [styleAnalysisResults, setStyleAnalysisResults] = useState<any>(null);
+  const [engagementOptimizationResults, setEngagementOptimizationResults] = useState<any>(null);
   const [aiEnhancementOptions, setAiEnhancementOptions] = useState({
     autoEnhance: true,
     colorCorrection: true,
@@ -511,6 +512,59 @@ export default function MyCreatorProfile() {
           engagementPrediction: 87.3,
           bestPostingTime: "3:15 PM",
           audienceMatch: 96.2
+        });
+      } else if (enhancementType === 'engagementOptimizer') {
+        // Auto-populate suggested engagement optimizations
+        setPhotoMetadata(prev => ({
+          ...prev,
+          caption: prev.caption || 'Ready to elevate your style game? ✨ This look combines timeless elegance with modern edge - what do you think? Let me know in the comments! 💭',
+          tags: prev.tags || '#engagement #stylegoals #fashioninspo #ootd #getready #motivation #confidence #fashionblogger'
+        }));
+        
+        // Set comprehensive engagement optimization results
+        setEngagementOptimizationResults({
+          currentEngagement: 72.4,
+          optimizedEngagement: 94.8,
+          improvement: 22.4,
+          bestPostingTime: "3:47 PM",
+          peakEngagementWindow: "3:30 PM - 4:15 PM",
+          audienceActivity: 87.6,
+          captionScore: 91.3,
+          hashtagEffectiveness: 88.9,
+          visualAppealScore: 95.2,
+          recommendations: [
+            {
+              category: "Timing",
+              suggestion: "Post during peak audience activity (3:30-4:15 PM)",
+              impact: "+15% engagement",
+              priority: "High"
+            },
+            {
+              category: "Caption",
+              suggestion: "Add call-to-action and question to boost comments",
+              impact: "+23% comments",
+              priority: "Medium"
+            },
+            {
+              category: "Hashtags",
+              suggestion: "Mix trending and niche hashtags for better reach",
+              impact: "+18% reach",
+              priority: "Medium"
+            },
+            {
+              category: "Visual",
+              suggestion: "Crop for optimal mobile viewing experience",
+              impact: "+12% saves",
+              priority: "Low"
+            }
+          ],
+          competitorBenchmark: 76.3,
+          trendingHashtags: ["#styleinspo", "#fashiondaily", "#ootdinspo", "#trendsetter"],
+          audiencePreferences: {
+            contentType: "Tutorial/Behind-the-scenes content",
+            postingStyle: "Authentic and relatable",
+            interactionStyle: "Questions and polls"
+          }
         });
       }
       
@@ -8633,15 +8687,158 @@ export default function MyCreatorProfile() {
                       <h4 className="font-semibold">Engagement Optimizer</h4>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">Optimize posting time and content for maximum engagement</p>
+                    
+                    {/* Real-time Engagement Optimization Status */}
+                    {isProcessing && currentEnhancementPhase && currentEnhancementPhase.includes('Engagement') && (
+                      <div className="mb-3 p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="animate-spin w-3 h-3 border-2 border-purple-600 border-t-transparent rounded-full"></div>
+                          <span className="text-xs font-medium text-purple-800">{currentEnhancementPhase}</span>
+                        </div>
+                        <div className="w-full bg-purple-200 rounded-full h-1.5">
+                          <div 
+                            className="bg-purple-600 h-1.5 rounded-full transition-all duration-300"
+                            style={{ width: `${enhancementProgress}%` }}
+                          ></div>
+                        </div>
+                        <div className="text-xs text-purple-600 mt-1">{Math.round(enhancementProgress)}% Complete</div>
+                      </div>
+                    )}
+                    
                     <Button 
                       size="sm" 
-                      className="bg-black text-white hover:bg-gray-800"
+                      className="bg-black text-white hover:bg-gray-800 relative"
                       onClick={() => handleSmartEnhancement('engagementOptimizer')}
                       disabled={!selectedPhoto || isProcessing}
                     >
-                      <TrendingUp className="h-4 w-4 mr-2" />
-                      Optimize Engagement
+                      {isProcessing && currentEnhancementPhase?.includes('Engagement') ? (
+                        <>
+                          <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"></div>
+                          Optimizing...
+                        </>
+                      ) : (
+                        <>
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Optimize Engagement
+                        </>
+                      )}
+                      {selectedPhoto && !isProcessing && (
+                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                      )}
                     </Button>
+                    
+                    {/* Engagement Optimization Results Display */}
+                    {engagementOptimizationResults && (
+                      <div className="mt-4 p-4 bg-white border-2 border-purple-300 rounded-lg">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Target className="h-5 w-5 text-purple-600" />
+                          <h5 className="font-bold text-purple-800">Optimization Complete</h5>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          {/* Engagement Improvement Overview */}
+                          <div className="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                            <div>
+                              <div className="font-semibold text-purple-800">Engagement Boost</div>
+                              <div className="text-sm text-purple-600">
+                                {engagementOptimizationResults.currentEngagement}% → {engagementOptimizationResults.optimizedEngagement}%
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-xl font-bold text-green-600">+{engagementOptimizationResults.improvement}%</div>
+                              <div className="text-xs text-green-600">Improvement</div>
+                            </div>
+                          </div>
+                          
+                          {/* Performance Scores */}
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="p-3 bg-blue-50 rounded-lg text-center">
+                              <div className="text-lg font-bold text-blue-600">{engagementOptimizationResults.captionScore}%</div>
+                              <div className="text-xs text-blue-600">Caption Score</div>
+                            </div>
+                            <div className="p-3 bg-green-50 rounded-lg text-center">
+                              <div className="text-lg font-bold text-green-600">{engagementOptimizationResults.hashtagEffectiveness}%</div>
+                              <div className="text-xs text-green-600">Hashtag Power</div>
+                            </div>
+                          </div>
+                          
+                          {/* Optimal Posting Time */}
+                          <div className="p-3 bg-yellow-50 rounded-lg text-center">
+                            <div className="font-semibold text-yellow-800">Peak Engagement Window</div>
+                            <div className="text-lg font-bold text-yellow-600">{engagementOptimizationResults.peakEngagementWindow}</div>
+                            <div className="text-xs text-yellow-600">Best posting time: {engagementOptimizationResults.bestPostingTime}</div>
+                          </div>
+                          
+                          {/* AI Recommendations */}
+                          <div>
+                            <div className="font-medium text-sm mb-2 text-purple-800">AI Recommendations:</div>
+                            <div className="space-y-2">
+                              {engagementOptimizationResults.recommendations.map((rec: any, index: number) => (
+                                <div key={index} className="p-2 bg-purple-50 rounded text-sm border-l-4 border-purple-400">
+                                  <div className="flex justify-between items-start">
+                                    <div>
+                                      <span className="font-medium">{rec.category}:</span>
+                                      <div className="text-gray-700 mt-1">{rec.suggestion}</div>
+                                    </div>
+                                    <div className="text-right">
+                                      <span className="text-green-600 font-medium text-xs">{rec.impact}</span>
+                                      <div className={`text-xs ${rec.priority === 'High' ? 'text-red-600' : rec.priority === 'Medium' ? 'text-yellow-600' : 'text-gray-600'}`}>
+                                        {rec.priority}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          {/* Competitor Benchmark */}
+                          <div className="p-3 bg-gray-50 rounded-lg text-center">
+                            <div className="font-semibold text-gray-800">vs Competitor Average</div>
+                            <div className="text-lg font-bold text-purple-600">
+                              {engagementOptimizationResults.optimizedEngagement}% vs {engagementOptimizationResults.competitorBenchmark}%
+                            </div>
+                            <div className="text-xs text-green-600">
+                              +{(engagementOptimizationResults.optimizedEngagement - engagementOptimizationResults.competitorBenchmark).toFixed(1)}% above average
+                            </div>
+                          </div>
+                          
+                          {/* Apply Optimization Button */}
+                          <div className="flex gap-2 pt-3 border-t border-purple-200">
+                            <Button 
+                              size="sm" 
+                              className="bg-purple-600 hover:bg-purple-700 text-white flex-1"
+                              onClick={() => {
+                                setPhotoMetadata(prev => ({
+                                  ...prev,
+                                  caption: engagementOptimizationResults.audiencePreferences.contentType.includes('Tutorial') 
+                                    ? 'Want to master this look? ✨ Here\'s my step-by-step process! Save this post and try it yourself - tag me when you do! 🎯 What style should I break down next?'
+                                    : prev.caption,
+                                  tags: engagementOptimizationResults.trendingHashtags.map((tag: string) => `#${tag}`).join(' ')
+                                }));
+                                toast({
+                                  title: "Optimization Applied!",
+                                  description: "Caption and hashtags have been optimized for maximum engagement",
+                                  duration: 3000,
+                                });
+                              }}
+                            >
+                              <Target className="h-4 w-4 mr-2" />
+                              Apply Optimization
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              className="border-purple-300 text-purple-700 hover:bg-purple-50"
+                              onClick={() => setEngagementOptimizationResults(null)}
+                            >
+                              <X className="h-4 w-4 mr-2" />
+                              Dismiss
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
