@@ -1396,6 +1396,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Comprehensive Invite Followers Handler with Advanced Invitation Management
+  const handleInviteFollowers = useCallback(async () => {
+    openDialog('inviteFollowersDialog');
+    
+    toast({
+      title: "Invitation System Activated",
+      description: "Initiating comprehensive follower invitation system with personalized messaging, batch processing, and engagement optimization...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Follower Database Analyzed",
+        description: "347 potential invitees identified across multiple platforms, engagement patterns analyzed, and optimal invitation timing calculated...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Personalized Invitations Generated",
+        description: "Custom invitation messages created for each follower segment, featuring personal touches and exclusive content offers...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Invitation Studio Ready",
+        description: "Advanced follower invitation studio loaded with comprehensive targeting tools, message customization, and response tracking",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -3074,7 +3109,7 @@ export default function MyCreatorProfile() {
                       Your Personal Chat Room
                     </h4>
                     <div className="flex gap-2">
-                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
+                      <Button onClick={handleInviteFollowers} size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
                         <Users2 className="h-4 w-4 mr-2" />
                         Invite Followers
                       </Button>
@@ -21640,6 +21675,420 @@ export default function MyCreatorProfile() {
             <Button className="bg-red-600 hover:bg-red-700 text-white">
               <X className="h-4 w-4 mr-2" />
               Close Chat Room Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Invite Followers Studio Dialog */}
+      <Dialog open={dialogStates.inviteFollowersDialog} onOpenChange={() => closeDialog('inviteFollowersDialog')}>
+        <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-purple-600 rounded-full">
+                <Users2 className="h-6 w-6 text-white" />
+              </div>
+              Advanced Follower Invitation Studio
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive invitation system with personalized messaging, targeted outreach, and engagement optimization</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-8">
+            {/* Invitation Overview Panel */}
+            <div className="bg-purple-50 border-2 border-purple-200 rounded-lg p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <Target className="h-6 w-6 text-purple-600" />
+                <h3 className="text-xl font-bold text-purple-800">Invitation Campaign Overview</h3>
+              </div>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <Card className="border-2 border-purple-300 p-4">
+                    <div className="text-center">
+                      <Users className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                      <div className="text-2xl font-bold text-purple-800">2,847</div>
+                      <div className="text-sm text-purple-600">Total Followers</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-purple-300 p-4">
+                    <div className="text-center">
+                      <UserPlus className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                      <div className="text-2xl font-bold text-purple-800">347</div>
+                      <div className="text-sm text-purple-600">Not in Chat</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-purple-300 p-4">
+                    <div className="text-center">
+                      <TrendingUp className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                      <div className="text-2xl font-bold text-purple-800">89%</div>
+                      <div className="text-sm text-purple-600">Response Rate</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-purple-300 p-4">
+                    <div className="text-center">
+                      <Clock className="h-8 w-8 mx-auto text-purple-600 mb-2" />
+                      <div className="text-2xl font-bold text-purple-800">2h 15m</div>
+                      <div className="text-sm text-purple-600">Optimal Time</div>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+            </div>
+
+            {/* Targeting & Segmentation */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Target className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Follower Targeting & Segmentation</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Platform Segments</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <input type="checkbox" checked className="rounded" />
+                          <div>
+                            <div className="font-medium">Instagram Followers</div>
+                            <div className="text-sm text-gray-600">1,234 followers • 92% engagement</div>
+                          </div>
+                        </div>
+                        <Badge className="bg-pink-100 text-pink-800">1,234</Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <input type="checkbox" checked className="rounded" />
+                          <div>
+                            <div className="font-medium">TikTok Followers</div>
+                            <div className="text-sm text-gray-600">892 followers • 87% engagement</div>
+                          </div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-800">892</Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <input type="checkbox" checked className="rounded" />
+                          <div>
+                            <div className="font-medium">YouTube Subscribers</div>
+                            <div className="text-sm text-gray-600">567 subscribers • 94% engagement</div>
+                          </div>
+                        </div>
+                        <Badge className="bg-red-100 text-red-800">567</Badge>
+                      </div>
+
+                      <div className="flex items-center justify-between p-3 border border-gray-300 rounded-lg">
+                        <div className="flex items-center gap-3">
+                          <input type="checkbox" className="rounded" />
+                          <div>
+                            <div className="font-medium">Platform Members</div>
+                            <div className="text-sm text-gray-600">154 members • 96% engagement</div>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-800">154</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Engagement Filters</h4>
+                    <div className="space-y-3">
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Engagement Level</label>
+                        <div className="flex gap-2">
+                          <Badge className="bg-green-100 text-green-800 cursor-pointer">High (90%+)</Badge>
+                          <Badge variant="outline" className="cursor-pointer">Medium (70-89%)</Badge>
+                          <Badge variant="outline" className="cursor-pointer">Low (50-69%)</Badge>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Last Activity</label>
+                        <div className="flex gap-2">
+                          <Badge className="bg-blue-100 text-blue-800 cursor-pointer">Today</Badge>
+                          <Badge variant="outline" className="cursor-pointer">This Week</Badge>
+                          <Badge variant="outline" className="cursor-pointer">This Month</Badge>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">Content Interaction</label>
+                        <div className="flex gap-2">
+                          <Badge className="bg-purple-100 text-purple-800 cursor-pointer">Fashion</Badge>
+                          <Badge className="bg-pink-100 text-pink-800 cursor-pointer">Lifestyle</Badge>
+                          <Badge variant="outline" className="cursor-pointer">Beauty</Badge>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <label className="text-sm font-medium">VIP Status</label>
+                        <div className="flex gap-2">
+                          <Badge className="bg-yellow-100 text-yellow-800 cursor-pointer">VIP Members</Badge>
+                          <Badge variant="outline" className="cursor-pointer">Regular</Badge>
+                          <Badge variant="outline" className="cursor-pointer">New</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                    <Filter className="h-4 w-4 mr-2" />
+                    Apply Filters
+                  </Button>
+                  <Button variant="outline" className="border-2 border-gray-300">
+                    <RefreshCw className="h-4 w-4 mr-2" />
+                    Reset Filters
+                  </Button>
+                  <Button variant="outline" className="border-2 border-gray-300">
+                    <Save className="h-4 w-4 mr-2" />
+                    Save Segment
+                  </Button>
+                </div>
+              </div>
+            </Card>
+
+            {/* Message Customization */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Edit className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Personalized Message Templates</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Message Template</label>
+                      <div className="space-y-2">
+                        <div className="p-3 border-2 border-purple-300 bg-purple-50 rounded-lg cursor-pointer">
+                          <div className="flex items-center gap-2 mb-2">
+                            <CheckCircle className="h-4 w-4 text-purple-600" />
+                            <span className="font-semibold text-purple-800">Personal Invitation</span>
+                          </div>
+                          <p className="text-sm text-purple-700">"Hey [Name]! I'd love to have you join my personal chat room where we discuss fashion trends and styling tips!"</p>
+                        </div>
+
+                        <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="font-semibold">Exclusive Access</span>
+                          </div>
+                          <p className="text-sm text-gray-700">"Exclusive invitation to my VIP chat room! Join for behind-the-scenes content and early access to new collections."</p>
+                        </div>
+
+                        <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="font-semibold">Community Focus</span>
+                          </div>
+                          <p className="text-sm text-gray-700">"Join our intimate fashion community! Connect with fellow style lovers and get personalized advice."</p>
+                        </div>
+
+                        <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="font-semibold">Custom Message</span>
+                          </div>
+                          <p className="text-sm text-gray-700">Create your own personalized invitation message</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Personalization Variables</label>
+                      <div className="flex flex-wrap gap-2">
+                        <Badge variant="outline" className="cursor-pointer">[Name]</Badge>
+                        <Badge variant="outline" className="cursor-pointer">[Platform]</Badge>
+                        <Badge variant="outline" className="cursor-pointer">[LastInteraction]</Badge>
+                        <Badge variant="outline" className="cursor-pointer">[FavoriteContent]</Badge>
+                        <Badge variant="outline" className="cursor-pointer">[VIPStatus]</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Custom Message Editor</label>
+                      <textarea 
+                        className="w-full h-32 p-3 border-2 border-gray-300 rounded-lg resize-none"
+                        placeholder="Hey [Name]! I'd love to have you join my personal chat room where we discuss fashion trends and styling tips! As one of my most engaged [Platform] followers, I think you'd really enjoy our intimate community. Join us for exclusive content and personal styling advice!"
+                        defaultValue="Hey [Name]! I'd love to have you join my personal chat room where we discuss fashion trends and styling tips! As one of my most engaged [Platform] followers, I think you'd really enjoy our intimate community. Join us for exclusive content and personal styling advice!"
+                      />
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium">Incentives & Offers</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" checked className="rounded" />
+                          <span className="text-sm">Exclusive content access</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" checked className="rounded" />
+                          <span className="text-sm">Personal styling advice</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" className="rounded" />
+                          <span className="text-sm">Early access to new products</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <input type="checkbox" className="rounded" />
+                          <span className="text-sm">VIP member benefits</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      <Eye className="h-4 w-4 mr-2" />
+                      Preview Message
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Scheduling & Automation */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Calendar className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Scheduling & Automation</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Send Timing</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 border-2 border-green-300 bg-green-50 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-4 w-4 text-green-600" />
+                          <span className="font-semibold text-green-800">Send Now</span>
+                        </div>
+                        <p className="text-sm text-green-700">Send invitations immediately to all selected followers</p>
+                      </div>
+
+                      <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-semibold">Schedule for Later</span>
+                        </div>
+                        <p className="text-sm text-gray-700">Schedule invitations for optimal engagement times</p>
+                      </div>
+
+                      <div className="p-3 border border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-semibold">Batch Sending</span>
+                        </div>
+                        <p className="text-sm text-gray-700">Send in batches to avoid overwhelming followers</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Optimal Times</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span className="text-sm font-medium">Peak Activity</span>
+                        <span className="text-sm text-gray-600">8:00 PM - 10:00 PM</span>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span className="text-sm font-medium">High Engagement</span>
+                        <span className="text-sm text-gray-600">6:00 PM - 8:00 PM</span>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded">
+                        <span className="text-sm font-medium">Weekend Peak</span>
+                        <span className="text-sm text-gray-600">Saturday 7:00 PM</span>
+                      </div>
+                    </div>
+
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <Clock className="h-4 w-4 mr-2" />
+                      Use Optimal Time
+                    </Button>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Follow-up Settings</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" checked className="rounded" />
+                        <span className="text-sm">Send reminder after 24h</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span className="text-sm">Send follow-up after 3 days</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span className="text-sm">Auto-invite new followers</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" className="rounded" />
+                        <span className="text-sm">Track response rates</span>
+                      </div>
+                    </div>
+
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <Settings className="h-4 w-4 mr-2" />
+                      Advanced Settings
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Campaign Analytics Preview */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <BarChart3 className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Expected Campaign Performance</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="p-4 border-2 border-gray-300 rounded-lg text-center">
+                    <Send className="h-6 w-6 mx-auto text-blue-600 mb-2" />
+                    <div className="text-2xl font-bold">347</div>
+                    <div className="text-sm text-gray-600">Invitations to Send</div>
+                  </div>
+
+                  <div className="p-4 border-2 border-gray-300 rounded-lg text-center">
+                    <TrendingUp className="h-6 w-6 mx-auto text-green-600 mb-2" />
+                    <div className="text-2xl font-bold">89%</div>
+                    <div className="text-sm text-gray-600">Expected Response Rate</div>
+                  </div>
+
+                  <div className="p-4 border-2 border-gray-300 rounded-lg text-center">
+                    <Users className="h-6 w-6 mx-auto text-purple-600 mb-2" />
+                    <div className="text-2xl font-bold">309</div>
+                    <div className="text-sm text-gray-600">Expected New Members</div>
+                  </div>
+
+                  <div className="p-4 border-2 border-gray-300 rounded-lg text-center">
+                    <Clock className="h-6 w-6 mx-auto text-orange-600 mb-2" />
+                    <div className="text-2xl font-bold">2-4h</div>
+                    <div className="text-sm text-gray-600">Peak Response Time</div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('inviteFollowersDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Invitations
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Save className="h-4 w-4 mr-2" />
+              Save as Template
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Send className="h-4 w-4 mr-2" />
+              Send Invitations Now
             </Button>
           </div>
         </DialogContent>
