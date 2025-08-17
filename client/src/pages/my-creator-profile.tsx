@@ -415,10 +415,7 @@ export default function MyCreatorProfile() {
                 <div className="absolute -top-3 -left-3 bg-black text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg">
                   VERIFIED ✓
                 </div>
-                <div className="absolute top-32 -right-6 bg-black text-white rounded-full px-3 py-1 text-xs font-bold border-2 border-white shadow-lg flex items-center gap-1 animate-pulse">
-                  <div className="w-2 h-2 bg-white rounded-full"></div>
-                  LIVE
-                </div>
+
               </div>
               
               {/* Photo Edit Button */}
