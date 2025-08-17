@@ -3630,7 +3630,7 @@ export default function MyCreatorProfile() {
                       Your ONE Personal Party: Fashion Week Highlights
                     </h4>
                     <div className="flex gap-2">
-                      <Button onClick={handleEndParty} size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                      <Button onClick={handleEndParty} size="sm" className="bg-black hover:bg-gray-800 text-white">
                         <Square className="h-4 w-4 mr-2" />
                         End Party
                       </Button>
