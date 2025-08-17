@@ -32,7 +32,8 @@ import {
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
-  Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat
+  Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
+  Type, Frame, Palette
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -458,6 +459,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Upload Video Handler
+  const handleUploadVideo = useCallback(async () => {
+    openDialog('uploadVideoDialog');
+    
+    toast({
+      title: "Video Upload Intelligence",
+      description: "Activating advanced video upload and editing platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "AI Video Processing",
+        description: "Initializing intelligent video optimization and enhancement algorithms...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Smart Editing Engine",
+        description: "Analyzing video quality and applying AI-powered improvements...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Video Upload Studio Ready",
+        description: "Advanced video upload intelligence activated with comprehensive editing features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -833,7 +869,7 @@ export default function MyCreatorProfile() {
                     <Camera className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Photo
                   </Button>
-                  <Button onClick={() => openDialog('uploadVideoDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={handleUploadVideo} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Video
                   </Button>
@@ -6945,6 +6981,444 @@ export default function MyCreatorProfile() {
             >
               <Camera className="h-4 w-4 mr-2" />
               Upload & Publish Photo
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Upload Video Dialog */}
+      <Dialog open={dialogStates.uploadVideoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, uploadVideoDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-5 w-5 text-purple-500" />
+              Advanced Video Upload & Editing Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Video Upload Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Video className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">89</div>
+                    <div className="text-sm text-gray-600">Videos Uploaded</div>
+                    <div className="text-xs text-purple-600">+15 this month</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Play className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">456K</div>
+                    <div className="text-sm text-gray-600">Total Views</div>
+                    <div className="text-xs text-blue-600">+89K this week</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Clock className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">3:47</div>
+                    <div className="text-sm text-gray-600">Avg Watch Time</div>
+                    <div className="text-xs text-green-600">+23% improvement</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-red-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-red-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-red-600">92.1%</div>
+                    <div className="text-sm text-gray-600">Completion Rate</div>
+                    <div className="text-xs text-red-600">Industry leading</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Video Upload Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Upload className="h-5 w-5 text-green-500" />
+                  Upload New Video
+                </h3>
+                <div className="space-y-4">
+                  {/* Drag & Drop Upload Area */}
+                  <div className="border-2 border-dashed border-purple-300 rounded-lg p-8 text-center hover:border-purple-500 transition-colors cursor-pointer bg-purple-50">
+                    <Video className="h-12 w-12 mx-auto text-purple-400 mb-4" />
+                    <div className="text-lg font-semibold text-purple-600 mb-2">Drag & Drop Your Video Here</div>
+                    <div className="text-sm text-gray-600 mb-4">or click to browse files</div>
+                    <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                      <Upload className="h-4 w-4 mr-2" />
+                      Choose Video
+                    </Button>
+                    <div className="text-xs text-gray-500 mt-3">
+                      Supported formats: MP4, MOV, AVI, WebM (Max 2GB)
+                    </div>
+                  </div>
+
+                  {/* Video Details Form */}
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="font-medium">Video Title</Label>
+                      <Input
+                        placeholder="Enter an engaging title for your video..."
+                        className="border-2 border-black focus:border-purple-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Video Description</Label>
+                      <textarea
+                        placeholder="Describe your video content and what viewers will learn..."
+                        className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-purple-600 resize-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="font-medium">Duration</Label>
+                        <Input
+                          placeholder="e.g., 2:45"
+                          className="border-2 border-black focus:border-purple-600"
+                        />
+                      </div>
+                      <div>
+                        <Label className="font-medium">Video Quality</Label>
+                        <select className="w-full p-3 border-2 border-black rounded-lg focus:border-purple-600">
+                          <option value="4k">4K (2160p)</option>
+                          <option value="1080p" defaultValue>1080p HD</option>
+                          <option value="720p">720p HD</option>
+                          <option value="480p">480p</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Tags</Label>
+                      <Input
+                        placeholder="#fashion #tutorial #styling (separate with spaces)"
+                        className="border-2 border-black focus:border-purple-600"
+                      />
+                    </div>
+
+                    <div>
+                      <Label className="font-medium">Video Category</Label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg focus:border-purple-600">
+                        <option value="">Select Category</option>
+                        <option value="tutorial">Tutorial & How-To</option>
+                        <option value="grwm">Get Ready With Me</option>
+                        <option value="haul">Fashion Haul</option>
+                        <option value="review">Product Review</option>
+                        <option value="styling">Styling Tips</option>
+                        <option value="behind-scenes">Behind the Scenes</option>
+                        <option value="q-and-a">Q&A Session</option>
+                        <option value="collaboration">Collaboration</option>
+                        <option value="live-stream">Live Stream</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Wand2 className="h-5 w-5 text-blue-500" />
+                  AI Video Intelligence
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Video className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Smart Video Enhancement</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI automatically enhances video quality, stabilization, and audio for professional results</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Auto-Enhance Video
+                    </Button>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Scissors className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Smart Editing</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Intelligent video editing with auto-cuts, transitions, and highlight detection</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Edit className="h-4 w-4 mr-2" />
+                      Smart Edit
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <MessageSquare className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Auto Captions</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Generate accurate captions and subtitles automatically in multiple languages</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Type className="h-4 w-4 mr-2" />
+                      Generate Captions
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Image className="h-6 w-6 text-yellow-600" />
+                      <h4 className="font-semibold">Thumbnail Generator</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI creates eye-catching thumbnails optimized for maximum click-through rates</p>
+                    <Button size="sm" className="bg-yellow-600 text-white hover:bg-yellow-700">
+                      <Frame className="h-4 w-4 mr-2" />
+                      Generate Thumbnails
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Video Editing Tools */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Edit className="h-5 w-5 text-orange-500" />
+                Professional Editing Tools
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Basic Editing</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Trim & Cut</Label>
+                      <Button size="sm" variant="outline">Edit</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Speed Control</Label>
+                      <Button size="sm" variant="outline">Adjust</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Audio Sync</Label>
+                      <Button size="sm" variant="outline">Fix</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Transitions</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Effects & Filters</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Color Grading</Label>
+                      <Button size="sm" variant="outline">Apply</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Visual Effects</Label>
+                      <Button size="sm" variant="outline">Browse</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Text Overlays</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Logo Placement</Label>
+                      <Button size="sm" variant="outline">Position</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-700">Audio Enhancement</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Noise Removal</Label>
+                      <Button size="sm" variant="outline">Clean</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Music Library</Label>
+                      <Button size="sm" variant="outline">Browse</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Voice Enhancement</Label>
+                      <Button size="sm" variant="outline">Enhance</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <Label className="font-medium">Sound Effects</Label>
+                      <Button size="sm" variant="outline">Add</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Video Performance Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Upload Performance Insights
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Optimal Upload Time</span>
+                      <span className="text-green-600 font-bold">7:30 PM</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Peak viewing hours for video content</div>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Best Video Length</span>
+                      <span className="text-blue-600 font-bold">3-5 minutes</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '85%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Sweet spot for maximum engagement</div>
+                  </div>
+                  
+                  <div className="p-4 bg-purple-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Trending Format</span>
+                      <span className="text-purple-600 font-bold">Vertical (9:16)</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '94%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Mobile-first viewing preferences</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-purple-500" />
+                  Content Strategy Recommendations
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-red-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Tutorial Videos</span>
+                      <span className="text-red-600 font-bold text-sm">High Demand</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-red-500 h-2 rounded-full" style={{ width: '96%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">Your audience loves step-by-step content</div>
+                  </div>
+                  
+                  <div className="p-3 bg-orange-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Behind the Scenes</span>
+                      <span className="text-orange-600 font-bold text-sm">Growing</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-orange-500 h-2 rounded-full" style={{ width: '88%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">Authentic content resonates well</div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Product Reviews</span>
+                      <span className="text-blue-600 font-bold text-sm">Steady</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '82%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">Trusted recommendations drive engagement</div>
+                  </div>
+                  
+                  <div className="p-3 bg-green-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Live Q&A Sessions</span>
+                      <span className="text-green-600 font-bold text-sm">Opportunity</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                    </div>
+                    <div className="text-xs text-gray-600">Real-time interaction potential</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Recent Video Uploads */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5 text-red-500" />
+                Recent Video Uploads
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {Array.from({ length: 8 }, (_, i) => (
+                  <div key={i} className="relative group cursor-pointer">
+                    <div className="aspect-video bg-gradient-to-br from-purple-100 to-blue-100 rounded-lg overflow-hidden border-2 border-transparent hover:border-purple-500 transition-colors">
+                      <div className="w-full h-full flex items-center justify-center relative">
+                        <Video className="h-8 w-8 text-gray-400" />
+                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                          {Math.floor(Math.random() * 5 + 1)}:{Math.floor(Math.random() * 60).toString().padStart(2, '0')}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center">
+                        <Play className="h-4 w-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="mt-2">
+                      <div className="text-sm font-medium line-clamp-2">Video Tutorial {i + 1}</div>
+                      <div className="text-xs text-gray-600">{Math.floor(Math.random() * 50 + 10)}K views • {Math.floor(Math.random() * 7 + 1)} days ago</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('uploadVideoDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Video Uploaded Successfully!",
+                  description: "Your video has been processed and published to your profile",
+                  duration: 3000,
+                });
+                closeDialog('uploadVideoDialog');
+              }}
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Video className="h-4 w-4 mr-2" />
+              Upload & Publish Video
             </Button>
           </div>
         </DialogContent>
