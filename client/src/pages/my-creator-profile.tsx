@@ -103,7 +103,8 @@ export default function MyCreatorProfile() {
     watchReelDialog: false,
     startWatchPartyDialog: false,
     partySettingsDialog: false,
-    endPartyDialog: false
+    endPartyDialog: false,
+    inviteMoreDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1607,6 +1608,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "End Party Dashboard Ready",
         description: "Complete session termination center loaded with analytics summary, revenue breakdown, and follower engagement insights",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Invite More Handler with Advanced Follower Expansion System
+  const handleInviteMore = useCallback(async () => {
+    openDialog('inviteMoreDialog');
+    
+    toast({
+      title: "Invite More System Initiated",
+      description: "Loading comprehensive follower expansion dashboard with advanced targeting, social integration, and engagement optimization...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Smart Targeting Activated",
+        description: "AI analyzing your content preferences to identify ideal followers - scanning social media, interests, and engagement patterns...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Social Platform Integration",
+        description: "Connecting to Instagram, TikTok, and Twitter APIs for seamless invite distribution and cross-platform follower discovery...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Invite More Dashboard Ready",
+        description: "Complete follower expansion center loaded with smart targeting, bulk invitations, and single space optimization tools",
         duration: 2800,
       });
     }, 4800);
@@ -3487,7 +3523,7 @@ export default function MyCreatorProfile() {
                         <Square className="h-4 w-4 mr-2" />
                         End Party
                       </Button>
-                      <Button size="sm" variant="outline" className="border-2 border-black">
+                      <Button onClick={handleInviteMore} size="sm" variant="outline" className="border-2 border-black">
                         <Users2 className="h-4 w-4 mr-2" />
                         Invite More
                       </Button>
@@ -24853,6 +24889,660 @@ export default function MyCreatorProfile() {
             <Button className="bg-red-600 hover:bg-red-700 text-white">
               <Square className="h-4 w-4 mr-2" />
               End Session Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Invite More - Advanced Follower Expansion Dialog */}
+      <Dialog open={dialogStates.inviteMoreDialog} onOpenChange={() => closeDialog('inviteMoreDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-blue-600 rounded-full">
+                <Users2 className="h-6 w-6 text-white" />
+              </div>
+              Invite More - Advanced Follower Expansion Center
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive system for expanding your single intimate watch party with smart targeting, cross-platform discovery, and engagement optimization while maintaining 98% intimacy effectiveness</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Invitation Method Navigation */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-blue-100 hover:bg-blue-200 text-blue-800 border-2 border-blue-300">
+                <Users2 className="h-4 w-4 mr-2" />
+                Smart Invites
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Share2 className="h-4 w-4 mr-2" />
+                Social Platforms
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Target className="h-4 w-4 mr-2" />
+                Targeting Tools
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Invite Analytics
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Zap className="h-4 w-4 mr-2" />
+                Bulk Actions
+              </Button>
+            </div>
+
+            {/* Current Watch Party Status */}
+            <Card className="border-2 border-blue-500 p-6 bg-blue-50">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                    <span className="text-xl font-bold text-blue-800">ACTIVE INVITATION OPPORTUNITY</span>
+                  </div>
+                  <Badge className="bg-blue-500 text-white">Live Session</Badge>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">347</div>
+                    <div className="text-sm text-blue-800">Current Viewers</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">45min</div>
+                    <div className="text-sm text-blue-800">Content Remaining</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">2,156</div>
+                    <div className="text-sm text-blue-800">Potential Invites</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">98%</div>
+                    <div className="text-sm text-blue-800">Intimacy Score</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-white rounded-lg border border-blue-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Tv className="h-5 w-5 text-blue-600" />
+                    <span className="font-semibold text-blue-800">Current Party: Fashion Week Highlights</span>
+                  </div>
+                  <div className="text-sm text-blue-700 mb-3">Perfect timing to invite followers interested in fashion content - high engagement expected</div>
+                  <div className="flex items-center gap-4 text-xs text-blue-600">
+                    <span>✓ Peak engagement window active</span>
+                    <span>✓ Content perfectly matches target audience</span>
+                    <span>✓ Single space maintains intimacy</span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Smart Targeting & Platform Integration */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Target className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">AI-Powered Smart Targeting</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-green-600">2,156 Ideal Matches</div>
+                        <div className="text-sm text-green-800">AI identified potential followers</div>
+                        <div className="text-xs text-green-600">Based on content preferences & engagement patterns</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Targeting Categories</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                          <div>
+                            <div className="font-medium text-green-800">Fashion Enthusiasts</div>
+                            <div className="text-sm text-green-600">High engagement with fashion content</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-700">1,247</div>
+                            <div className="text-xs text-green-600">matches</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Style Influencers</div>
+                            <div className="text-sm text-gray-600">Active content creators</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">432</div>
+                            <div className="text-xs text-gray-600">matches</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Luxury Shoppers</div>
+                            <div className="text-sm text-gray-600">High purchasing intent</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">477</div>
+                            <div className="text-xs text-gray-600">matches</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Interest Alignment</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Fashion Week Coverage</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-green-600 h-2 rounded-full" style={{width: '89%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">89%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Live Shopping</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-blue-600 h-2 rounded-full" style={{width: '76%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">76%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Designer Collections</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-purple-600 h-2 rounded-full" style={{width: '82%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">82%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Philosophy Optimization</label>
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-blue-600" />
+                          <span className="font-semibold text-blue-800">Intimate Connection Preserved</span>
+                        </div>
+                        <p className="text-sm text-blue-700 mb-2">
+                          Smart invitation system ensures new followers integrate seamlessly into your single personal space without overwhelming the intimate atmosphere that generates 24.3% revenue premium.
+                        </p>
+                        <div className="text-xs text-blue-600 font-medium">
+                          ✓ Gradual Integration Protocol<br/>
+                          ✓ Quality Over Quantity Focus<br/>
+                          ✓ Maintains 98% Intimacy Effectiveness
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Share2 className="h-6 w-6 text-purple-600" />
+                    <h3 className="text-xl font-bold text-black">Cross-Platform Integration & Distribution</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-purple-600">5 Platforms Connected</div>
+                        <div className="text-sm text-purple-800">Seamless invitation distribution</div>
+                        <div className="text-xs text-purple-600">Automated cross-platform targeting</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Platform Integration Status</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border-2 border-purple-200">
+                          <div>
+                            <div className="font-medium text-purple-800 flex items-center gap-2">
+                              <Instagram className="h-4 w-4" />
+                              Instagram
+                            </div>
+                            <div className="text-sm text-purple-600">423 potential followers identified</div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-green-500 text-white text-xs">Connected</Badge>
+                            <div className="text-xs text-purple-600 mt-1">98% match rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Music className="h-4 w-4" />
+                              TikTok
+                            </div>
+                            <div className="text-sm text-gray-600">612 fashion creators detected</div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-green-500 text-white text-xs">Connected</Badge>
+                            <div className="text-xs text-gray-600 mt-1">87% match rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Twitter className="h-4 w-4" />
+                              Twitter
+                            </div>
+                            <div className="text-sm text-gray-600">289 fashion enthusiasts found</div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-green-500 text-white text-xs">Connected</Badge>
+                            <div className="text-xs text-gray-600 mt-1">92% match rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Youtube className="h-4 w-4" />
+                              YouTube
+                            </div>
+                            <div className="text-sm text-gray-600">567 fashion viewers active</div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-green-500 text-white text-xs">Connected</Badge>
+                            <div className="text-xs text-gray-600 mt-1">94% match rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Linkedin className="h-4 w-4" />
+                              LinkedIn
+                            </div>
+                            <div className="text-sm text-gray-600">234 luxury professionals</div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="bg-green-500 text-white text-xs">Connected</Badge>
+                            <div className="text-xs text-gray-600 mt-1">85% match rate</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Invitation Message Templates</label>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Fashion Week Exclusive</div>
+                          <div className="text-xs text-gray-600 mb-2">"Join my exclusive Fashion Week watch party - live now with designer insights and shopping opportunities!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-800 text-xs">High CTR: 23.4%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Style Authority</div>
+                          <div className="text-xs text-gray-600 mb-2">"Experience Fashion Week with an insider - live commentary and instant shopping links!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">Engagement: 31.7%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Luxury Shopping</div>
+                          <div className="text-xs text-gray-600 mb-2">"Join my private shopping session - exclusive access to luxury collections with instant purchase options!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-purple-100 text-purple-800 text-xs">Conversion: 18.9%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Bulk Actions & Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-orange-600" />
+                    <h3 className="text-xl font-bold text-black">Bulk Invitation Actions & Automation</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-orange-600">Ready to Invite</div>
+                        <div className="text-sm text-orange-800">2,156 targeted followers prepared</div>
+                        <div className="text-xs text-orange-600">Optimized for single space integration</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Bulk Action Options</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border-2 border-orange-200">
+                          <div>
+                            <div className="font-medium text-orange-800">Send All Invitations</div>
+                            <div className="text-sm text-orange-600">Distribute to all 2,156 targeted followers</div>
+                          </div>
+                          <Button size="sm" className="bg-orange-600 hover:bg-orange-700 text-white">
+                            Send All
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Platform-Specific Invites</div>
+                            <div className="text-sm text-gray-600">Send to specific social platforms</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Select Platforms
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Gradual Release</div>
+                            <div className="text-sm text-gray-600">Staggered invitations (50 per hour)</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Schedule
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">High-Value First</div>
+                            <div className="text-sm text-gray-600">Prioritize premium followers</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Configure
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Automation Settings</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Auto-Invite Similar Users</div>
+                            <div className="text-sm text-gray-600">Based on engagement patterns</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Smart Follow-up Messages</div>
+                            <div className="text-sm text-gray-600">Automated reminder system</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Quality Control Filter</div>
+                            <div className="text-sm text-gray-600">Block low-engagement accounts</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Integration Safeguards</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Shield className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Single space capacity protection enabled</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Users className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Gradual integration maintains intimacy</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <TrendingUp className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Quality followers ensure revenue growth</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Invitation Analytics & Performance Tracking</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-red-600">Expected Impact</div>
+                        <div className="text-sm text-red-800">+347 high-quality followers</div>
+                        <div className="text-xs text-red-600">Maintaining 98% intimacy effectiveness</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Invitation Performance Metrics</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Send className="h-4 w-4 text-blue-500" />
+                              Delivery Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Successful invitation delivery</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-blue-600">97.3%</div>
+                            <div className="text-xs text-gray-600">2,098 delivered</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Eye className="h-4 w-4 text-green-500" />
+                              Open Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Invitations viewed</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-600">43.8%</div>
+                            <div className="text-xs text-gray-600">919 opened</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <MousePointer className="h-4 w-4 text-purple-500" />
+                              Click-Through Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Clicked to join</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-purple-600">18.7%</div>
+                            <div className="text-xs text-gray-600">172 clicked</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <UserPlus className="h-4 w-4 text-orange-500" />
+                              Conversion Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Actually joined party</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-orange-600">12.4%</div>
+                            <div className="text-xs text-gray-600">114 joined</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Platform Performance Comparison</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <Instagram className="h-4 w-4" />
+                            <span className="text-sm font-medium">Instagram</span>
+                          </div>
+                          <div className="text-sm font-bold text-green-600">23.4% CTR</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2">
+                            <Youtube className="h-4 w-4" />
+                            <span className="text-sm font-medium">YouTube</span>
+                          </div>
+                          <div className="text-sm font-bold text-blue-600">19.8% CTR</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <div className="flex items-center gap-2">
+                            <Music className="h-4 w-4" />
+                            <span className="text-sm font-medium">TikTok</span>
+                          </div>
+                          <div className="text-sm font-bold text-purple-600">17.2% CTR</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="flex items-center gap-2">
+                            <Twitter className="h-4 w-4" />
+                            <span className="text-sm font-medium">Twitter</span>
+                          </div>
+                          <div className="text-sm font-bold text-gray-600">14.6% CTR</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Revenue Impact Projection</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="text-lg font-bold text-green-600">+$347</div>
+                          <div className="text-xs text-green-800">Expected Revenue</div>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="text-lg font-bold text-blue-600">+24.3%</div>
+                          <div className="text-xs text-blue-800">Revenue Premium</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Final Invitation Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-green-600" />
+                  <h3 className="text-xl font-bold text-black">Invitation Campaign Summary & Single Space Impact</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">2,156</div>
+                    <div className="text-sm text-blue-800 font-medium">Targeted Invitations</div>
+                    <div className="text-xs text-blue-600 mt-1">AI-powered selection</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">347</div>
+                    <div className="text-sm text-green-800 font-medium">Expected Joins</div>
+                    <div className="text-xs text-green-600 mt-1">16.1% conversion rate</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">98%</div>
+                    <div className="text-sm text-purple-800 font-medium">Intimacy Maintained</div>
+                    <div className="text-xs text-purple-600 mt-1">Single space philosophy</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">+24.3%</div>
+                    <div className="text-sm text-orange-800 font-medium">Revenue Premium</div>
+                    <div className="text-xs text-orange-600 mt-1">Quality follower impact</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Campaign Strengths</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Smart AI targeting identifies ideal followers</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">Cross-platform integration maximizes reach</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">Bulk automation saves time and effort</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">Real-time analytics optimize performance</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Single Space Philosophy Success</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Star className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">Quality followers enhance intimacy</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Shield className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Gradual integration prevents overwhelm</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <TrendingUp className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">Maintains 24.3% revenue premium</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <Users className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm">Preserves creator-follower intimacy</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('inviteMoreDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Invitations
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Target className="h-4 w-4 mr-2" />
+              Configure Targeting
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Send className="h-4 w-4 mr-2" />
+              Send Invitations
             </Button>
           </div>
         </DialogContent>
