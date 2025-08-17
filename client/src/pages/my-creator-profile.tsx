@@ -1910,11 +1910,11 @@ export default function MyCreatorProfile() {
                     </div>
                     <div className="flex items-center justify-between">
                       <span>Token Rewards</span>
-                      <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                      <Badge className="bg-black text-white">Enabled</Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>Staking Program</span>
-                      <Badge className="bg-green-100 text-green-800">Active</Badge>
+                      <Badge className="bg-black text-white">Active</Badge>
                     </div>
                   </div>
                 </Card>
@@ -1922,15 +1922,15 @@ export default function MyCreatorProfile() {
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <span>Auto-Staking</span>
-                      <Badge className="bg-blue-100 text-blue-800">Enabled</Badge>
+                      <Badge className="bg-black text-white">Enabled</Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>Reward Notifications</span>
-                      <Badge className="bg-green-100 text-green-800">On</Badge>
+                      <Badge className="bg-black text-white">On</Badge>
                     </div>
                     <div className="flex items-center justify-between">
                       <span>Token Vesting</span>
-                      <Badge className="bg-gray-100 text-gray-800">12 months</Badge>
+                      <Badge className="bg-black text-white">12 months</Badge>
                     </div>
                   </div>
                 </Card>
@@ -1950,19 +1950,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Public Profile</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Show Analytics</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Creator Mode</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge className="bg-black text-white">Active</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Search Visibility</span>
-                        <Badge className="bg-green-100 text-green-800">Public</Badge>
+                        <Badge className="bg-black text-white">Public</Badge>
                       </div>
                     </div>
                   </div>
@@ -1973,19 +1973,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Contact Info</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                        <Badge className="bg-black text-white">Private</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Revenue Data</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                        <Badge className="bg-black text-white">Private</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Collaboration History</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                        <Badge className="bg-black text-white">Private</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Token Transactions</span>
-                        <Badge className="bg-gray-100 text-gray-800">Private</Badge>
+                        <Badge className="bg-black text-white">Private</Badge>
                       </div>
                     </div>
                   </div>
@@ -2006,19 +2006,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Auto Revenue Reports</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Monthly Statements</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge className="bg-black text-white">Active</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Tax Document Generation</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Revenue Notifications</span>
-                        <Badge className="bg-green-100 text-green-800">On</Badge>
+                        <Badge className="bg-black text-white">On</Badge>
                       </div>
                     </div>
                   </div>
@@ -2029,19 +2029,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Product Sales</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge className="bg-black text-white">Active</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>NFT Trading</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Token Rewards</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge className="bg-black text-white">Active</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Commission Tracking</span>
-                        <Badge className="bg-blue-100 text-blue-800">Auto</Badge>
+                        <Badge className="bg-black text-white">Auto</Badge>
                       </div>
                     </div>
                   </div>
@@ -2062,15 +2062,15 @@ export default function MyCreatorProfile() {
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center justify-between">
                         <span>New Followers</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Likes & Comments</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Mentions</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                     </div>
                   </div>
@@ -2081,15 +2081,15 @@ export default function MyCreatorProfile() {
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center justify-between">
                         <span>Sales Alerts</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Token Rewards</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Collaborations</span>
-                        <Badge className="bg-blue-100 text-blue-800 text-xs">Weekly</Badge>
+                        <Badge className="bg-black text-white text-xs">Weekly</Badge>
                       </div>
                     </div>
                   </div>
@@ -2100,15 +2100,15 @@ export default function MyCreatorProfile() {
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center justify-between">
                         <span>Feature Updates</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Security Alerts</span>
-                        <Badge className="bg-green-100 text-green-800 text-xs">On</Badge>
+                        <Badge className="bg-black text-white text-xs">On</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Marketing</span>
-                        <Badge className="bg-gray-100 text-gray-800 text-xs">Off</Badge>
+                        <Badge className="bg-black text-white text-xs">Off</Badge>
                       </div>
                     </div>
                   </div>
@@ -2129,19 +2129,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Accept New Requests</span>
-                        <Badge className="bg-green-100 text-green-800">Open</Badge>
+                        <Badge className="bg-black text-white">Open</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Auto-Approval</span>
-                        <Badge className="bg-gray-100 text-gray-800">Manual</Badge>
+                        <Badge className="bg-black text-white">Manual</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Partnership Tier</span>
-                        <Badge className="bg-blue-100 text-blue-800">Premium</Badge>
+                        <Badge className="bg-black text-white">Premium</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Brand Collaboration</span>
-                        <Badge className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge className="bg-black text-white">Active</Badge>
                       </div>
                     </div>
                   </div>
@@ -2152,19 +2152,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Pending Requests</span>
-                        <Badge className="bg-yellow-100 text-yellow-800">12</Badge>
+                        <Badge className="bg-black text-white">12</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Active Partnerships</span>
-                        <Badge className="bg-green-100 text-green-800">8</Badge>
+                        <Badge className="bg-black text-white">8</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Response Time</span>
-                        <Badge className="bg-blue-100 text-blue-800">24hrs</Badge>
+                        <Badge className="bg-black text-white">24hrs</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Success Rate</span>
-                        <Badge className="bg-green-100 text-green-800">94%</Badge>
+                        <Badge className="bg-black text-white">94%</Badge>
                       </div>
                     </div>
                   </div>
@@ -2185,19 +2185,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Auto-Publishing</span>
-                        <Badge className="bg-blue-100 text-blue-800">Scheduled</Badge>
+                        <Badge className="bg-black text-white">Scheduled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Content Approval</span>
-                        <Badge className="bg-green-100 text-green-800">Required</Badge>
+                        <Badge className="bg-black text-white">Required</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>AI Content Assistant</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Analytics Tracking</span>
-                        <Badge className="bg-green-100 text-green-800">Full</Badge>
+                        <Badge className="bg-black text-white">Full</Badge>
                       </div>
                     </div>
                   </div>
@@ -2208,19 +2208,19 @@ export default function MyCreatorProfile() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <span>Revenue Sharing</span>
-                        <Badge className="bg-green-100 text-green-800">80/20</Badge>
+                        <Badge className="bg-black text-white">80/20</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>NFT Creation</span>
-                        <Badge className="bg-green-100 text-green-800">Enabled</Badge>
+                        <Badge className="bg-black text-white">Enabled</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Brand Partnerships</span>
-                        <Badge className="bg-green-100 text-green-800">Open</Badge>
+                        <Badge className="bg-black text-white">Open</Badge>
                       </div>
                       <div className="flex items-center justify-between">
                         <span>Premium Content</span>
-                        <Badge className="bg-blue-100 text-blue-800">Tier 3</Badge>
+                        <Badge className="bg-black text-white">Tier 3</Badge>
                       </div>
                     </div>
                   </div>
