@@ -29,7 +29,8 @@ import {
   Wifi, Signal, Battery, Power, Plug, Cable,
   Archive, Folder, File, FilePlus,
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
-  Play, Grid, Share, Info, Scissors, Wand2, Music
+  Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
+  Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -62,6 +63,8 @@ export default function MyCreatorProfile() {
   const [showAddProductDialog, setShowAddProductDialog] = useState(false);
   const [showInventoryDialog, setShowInventoryDialog] = useState(false);
   const [showTokenDetailsDialog, setShowTokenDetailsDialog] = useState(false);
+  const [showCreateChallengeDialog, setShowCreateChallengeDialog] = useState(false);
+  const [showChallengeManagerDialog, setShowChallengeManagerDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -667,6 +670,10 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="live-gifts" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <Video className="h-4 w-4 mr-1" />
               <span>Live</span>
+            </TabsTrigger>
+            <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
+              <Trophy className="h-4 w-4 mr-1" />
+              <span>Challenges</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <BarChart3 className="h-4 w-4 mr-1" />
@@ -1584,6 +1591,313 @@ export default function MyCreatorProfile() {
           </TabsContent>
 
 
+
+          <TabsContent value="challenges" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-black">Creator Challenges Hub</h3>
+                <div className="flex gap-3">
+                  <Button onClick={() => setShowCreateChallengeDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Challenge
+                  </Button>
+                  <Button onClick={() => setShowChallengeManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Manage Challenges
+                  </Button>
+                </div>
+              </div>
+
+              {/* Challenge Stats Overview */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Active Challenges</span>
+                      <Flag className="h-4 w-4 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">8</div>
+                    <div className="text-sm text-green-600">+3 this week</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Total Participants</span>
+                      <Users className="h-4 w-4 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">1,247</div>
+                    <div className="text-sm text-green-600">+156 today</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Rewards Given</span>
+                      <Gift className="h-4 w-4 text-yellow-500" />
+                    </div>
+                    <div className="text-2xl font-bold">$3,450</div>
+                    <div className="text-sm text-blue-600">45 winners this month</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Engagement Rate</span>
+                      <TrendingUp className="h-4 w-4 text-green-500" />
+                    </div>
+                    <div className="text-2xl font-bold">24.8%</div>
+                    <div className="text-sm text-green-600">+8.2% this month</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Active Challenges */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Active Challenges</h4>
+                  <Badge className="bg-black text-white">8 Active</Badge>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {[
+                    {
+                      id: 1,
+                      title: "OOTD Style Challenge",
+                      description: "Share your best outfit of the day using #OOTDChallenge",
+                      participants: 456,
+                      duration: "5 days left",
+                      reward: "$500 Cash Prize",
+                      rewardType: "cash",
+                      status: "hot",
+                      submissions: 234,
+                      category: "Fashion",
+                      difficulty: "Easy"
+                    },
+                    {
+                      id: 2,
+                      title: "Sustainable Fashion Hunt",
+                      description: "Find and showcase the best sustainable fashion pieces",
+                      participants: 189,
+                      duration: "12 days left",
+                      reward: "Exclusive NFT Collection",
+                      rewardType: "nft",
+                      status: "trending",
+                      submissions: 89,
+                      category: "Sustainability",
+                      difficulty: "Medium"
+                    },
+                    {
+                      id: 3,
+                      title: "Designer Haul Transformation",
+                      description: "Transform a budget outfit with one designer piece",
+                      participants: 278,
+                      duration: "8 days left",
+                      reward: "Creator Tokens (1000 CTK)",
+                      rewardType: "token",
+                      status: "new",
+                      submissions: 156,
+                      category: "Styling",
+                      difficulty: "Hard"
+                    },
+                    {
+                      id: 4,
+                      title: "Vintage Revival Challenge",
+                      description: "Style vintage pieces in modern looks",
+                      participants: 342,
+                      duration: "2 days left",
+                      reward: "Personal Styling Session",
+                      rewardType: "service",
+                      status: "ending",
+                      submissions: 298,
+                      category: "Vintage",
+                      difficulty: "Medium"
+                    }
+                  ].map((challenge) => (
+                    <Card key={challenge.id} className="border border-gray-200 hover:shadow-lg transition-all">
+                      <CardContent className="p-6">
+                        <div className="space-y-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <h5 className="font-bold text-lg">{challenge.title}</h5>
+                                <Badge className={`text-xs ${
+                                  challenge.status === 'hot' ? 'bg-red-500 text-white' :
+                                  challenge.status === 'trending' ? 'bg-blue-500 text-white' :
+                                  challenge.status === 'new' ? 'bg-green-500 text-white' :
+                                  'bg-orange-500 text-white'
+                                }`}>
+                                  {challenge.status === 'hot' ? '🔥 Hot' :
+                                   challenge.status === 'trending' ? '📈 Trending' :
+                                   challenge.status === 'new' ? '✨ New' : '⏰ Ending Soon'}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-3">{challenge.description}</p>
+                              <div className="flex flex-wrap gap-2 mb-3">
+                                <Badge className="bg-black text-white text-xs">{challenge.category}</Badge>
+                                <Badge className={`text-xs ${
+                                  challenge.difficulty === 'Easy' ? 'bg-green-100 text-green-800' :
+                                  challenge.difficulty === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                                  'bg-red-100 text-red-800'
+                                }`}>
+                                  {challenge.difficulty}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex items-center gap-1">
+                                <Users className="h-4 w-4 text-purple-500" />
+                                <span>{challenge.participants.toLocaleString()} participants</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Upload className="h-4 w-4 text-blue-500" />
+                                <span>{challenge.submissions} submissions</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-1 text-sm">
+                                <Timer className="h-4 w-4 text-orange-500" />
+                                <span className="font-medium">{challenge.duration}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Gift className={`h-4 w-4 ${
+                                  challenge.rewardType === 'cash' ? 'text-green-500' :
+                                  challenge.rewardType === 'nft' ? 'text-purple-500' :
+                                  challenge.rewardType === 'token' ? 'text-blue-500' :
+                                  'text-yellow-500'
+                                }`} />
+                                <span className="text-sm font-semibold">{challenge.reward}</span>
+                              </div>
+                            </div>
+
+                            <div className="pt-2 border-t border-gray-100">
+                              <div className="flex gap-2">
+                                <Button size="sm" className="bg-black text-white hover:bg-gray-800 flex-1">
+                                  <Eye className="h-4 w-4 mr-1" />
+                                  View Entries
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                  <Edit className="h-4 w-4 mr-1" />
+                                  Edit
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                  <BarChart3 className="h-4 w-4 mr-1" />
+                                  Stats
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Recent Winners */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Recent Challenge Winners</h4>
+                  <Badge className="bg-black text-white">Last 7 Days</Badge>
+                </div>
+                <div className="space-y-4">
+                  {[
+                    {
+                      username: "@fashionista_maya",
+                      challenge: "Summer Vibes Challenge",
+                      reward: "$200 Cash Prize",
+                      timeAgo: "2 days ago",
+                      entry: "Stunning beach-to-bar outfit transformation"
+                    },
+                    {
+                      username: "@style_guru_alex",
+                      challenge: "Minimalist Wardrobe",
+                      reward: "Exclusive NFT",
+                      timeAgo: "4 days ago",
+                      entry: "10-piece capsule wardrobe showcase"
+                    },
+                    {
+                      username: "@vintage_collector",
+                      challenge: "Thrift Flip Challenge",
+                      reward: "500 Creator Tokens",
+                      timeAgo: "6 days ago",
+                      entry: "90s blazer transformed into modern fit"
+                    }
+                  ].map((winner, index) => (
+                    <div key={index} className="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                      <div className="flex items-center gap-2">
+                        <Medal className="h-5 w-5 text-yellow-500" />
+                        <Avatar className="h-10 w-10 border-2 border-black">
+                          <AvatarFallback className="bg-gray-100">
+                            {winner.username.slice(1, 3).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold">{winner.username}</span>
+                          <Badge className="bg-black text-white text-xs">Winner</Badge>
+                        </div>
+                        <p className="text-sm text-gray-600">{winner.entry}</p>
+                        <div className="flex items-center gap-3 text-xs text-gray-500 mt-1">
+                          <span>Challenge: {winner.challenge}</span>
+                          <span>•</span>
+                          <span>{winner.timeAgo}</span>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="flex items-center gap-1 text-sm font-semibold text-green-600">
+                          <Gift className="h-4 w-4" />
+                          <span>{winner.reward}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Challenge Performance Analytics */}
+              <Card className="border-2 border-black p-6">
+                <h4 className="text-lg font-bold text-black mb-6">Challenge Performance Analytics</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">92%</div>
+                      <div className="text-sm text-gray-600">Completion Rate</div>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '92%'}}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-blue-600">4.8</div>
+                      <div className="text-sm text-gray-600">Average Rating</div>
+                    </div>
+                    <div className="flex justify-center">
+                      <div className="flex gap-1">
+                        {[1,2,3,4,5].map((star) => (
+                          <Star key={star} className={`h-4 w-4 ${star <= 5 ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">67%</div>
+                      <div className="text-sm text-gray-600">Return Rate</div>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-600 h-2 rounded-full" style={{width: '67%'}}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
 
           <TabsContent value="analytics" className="mt-6">
             <div className="space-y-6">
@@ -4146,6 +4460,405 @@ export default function MyCreatorProfile() {
             </Button>
             <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
               Manage Tokens
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Challenge Dialog */}
+      <Dialog open={showCreateChallengeDialog} onOpenChange={setShowCreateChallengeDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Trophy className="h-5 w-5 text-yellow-500" />
+              Create New Challenge
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="md:col-span-2">
+                <Label className="font-medium">Challenge Title</Label>
+                <Input
+                  placeholder="Enter challenge title (e.g., OOTD Style Challenge)"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Label className="font-medium">Description</Label>
+                <textarea
+                  placeholder="Describe your challenge and what participants need to do..."
+                  className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Category</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                  <option value="">Select Category</option>
+                  <option value="fashion">Fashion</option>
+                  <option value="styling">Styling</option>
+                  <option value="sustainability">Sustainability</option>
+                  <option value="vintage">Vintage</option>
+                  <option value="accessories">Accessories</option>
+                  <option value="footwear">Footwear</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Difficulty Level</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                  <option value="">Select Difficulty</option>
+                  <option value="easy">Easy</option>
+                  <option value="medium">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Duration (Days)</Label>
+                <Input
+                  placeholder="7"
+                  type="number"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Hashtag</Label>
+                <Input
+                  placeholder="#OOTDChallenge"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+            </div>
+
+            {/* Reward Configuration */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Gift className="h-5 w-5 text-purple-500" />
+                Configure Rewards
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Reward Type</Label>
+                  <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600 mt-2">
+                    <option value="">Select Reward Type</option>
+                    <option value="cash">Cash Prize</option>
+                    <option value="token">Creator Tokens</option>
+                    <option value="nft">NFT Collection</option>
+                    <option value="product">Physical Product</option>
+                    <option value="service">Personal Service</option>
+                  </select>
+                </div>
+                <div>
+                  <Label className="font-medium">Reward Value</Label>
+                  <Input
+                    placeholder="$500 or 1000 tokens or service description"
+                    className="border-2 border-black focus:border-blue-600 mt-2"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Number of Winners</Label>
+                  <Input
+                    placeholder="1"
+                    type="number"
+                    className="border-2 border-black focus:border-blue-600"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Winner Selection</Label>
+                  <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                    <option value="votes">Community Votes</option>
+                    <option value="creator">Creator Choice</option>
+                    <option value="random">Random Selection</option>
+                    <option value="judges">Panel of Judges</option>
+                  </select>
+                </div>
+              </div>
+            </Card>
+
+            {/* Challenge Rules */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <FileText className="h-5 w-5 text-blue-500" />
+                Challenge Rules & Guidelines
+              </h4>
+              <div className="space-y-4">
+                <div>
+                  <Label className="font-medium">Submission Requirements</Label>
+                  <textarea
+                    placeholder="List what participants need to include in their submissions..."
+                    className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none mt-2"
+                  />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="font-medium">Content Type</Label>
+                    <div className="space-y-2 mt-2">
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Photos</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Videos</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Reels</span>
+                      </label>
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="font-medium">Additional Requirements</Label>
+                    <div className="space-y-2 mt-2">
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Must tag creator</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Must use hashtag</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" className="w-4 h-4" />
+                        <span className="text-sm">Original content only</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Launch Settings */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Rocket className="h-5 w-5 text-green-500" />
+                Launch Settings
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Launch Immediately?</Label>
+                  <div className="flex gap-4 mt-2">
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="launch" className="w-4 h-4" />
+                      <span className="text-sm">Yes, launch now</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="launch" className="w-4 h-4" />
+                      <span className="text-sm">Schedule for later</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Visibility</Label>
+                  <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                    <option value="public">Public (Everyone can join)</option>
+                    <option value="followers">Followers Only</option>
+                    <option value="private">Private (Invite only)</option>
+                  </select>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateChallengeDialog(false)} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Challenge Created!",
+                  description: "Your challenge has been created and will go live shortly.",
+                  duration: 4000,
+                });
+                setShowCreateChallengeDialog(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <Trophy className="h-4 w-4 mr-2" />
+              Create Challenge
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Challenge Manager Dialog */}
+      <Dialog open={showChallengeManagerDialog} onOpenChange={setShowChallengeManagerDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Settings className="h-5 w-5 text-purple-500" />
+              Challenge Management Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Quick Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 text-center">
+                <Flag className="h-6 w-6 mx-auto text-blue-500 mb-2" />
+                <div className="text-xl font-bold">12</div>
+                <div className="text-xs text-gray-600">Total Challenges</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <CheckCircle className="h-6 w-6 mx-auto text-green-500 mb-2" />
+                <div className="text-xl font-bold">8</div>
+                <div className="text-xs text-gray-600">Active</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Medal className="h-6 w-6 mx-auto text-yellow-500 mb-2" />
+                <div className="text-xl font-bold">67</div>
+                <div className="text-xs text-gray-600">Winners</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Users className="h-6 w-6 mx-auto text-purple-500 mb-2" />
+                <div className="text-xl font-bold">2,847</div>
+                <div className="text-xs text-gray-600">Participants</div>
+              </Card>
+            </div>
+
+            {/* Challenge Management Table */}
+            <Card className="border-2 border-black p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="font-bold text-lg">All Challenges</h4>
+                <div className="flex gap-2">
+                  <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+                    <Filter className="h-4 w-4 mr-1" />
+                    Filter
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-black">
+                    <Download className="h-4 w-4 mr-1" />
+                    Export
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    id: 1,
+                    title: "OOTD Style Challenge",
+                    status: "Active",
+                    participants: 456,
+                    submissions: 234,
+                    duration: "5 days left",
+                    reward: "$500",
+                    engagement: 24.8
+                  },
+                  {
+                    id: 2,
+                    title: "Sustainable Fashion Hunt",
+                    status: "Active",
+                    participants: 189,
+                    submissions: 89,
+                    duration: "12 days left", 
+                    reward: "NFT Collection",
+                    engagement: 18.2
+                  },
+                  {
+                    id: 3,
+                    title: "Summer Vibes Challenge",
+                    status: "Completed",
+                    participants: 623,
+                    submissions: 445,
+                    duration: "Ended 2 days ago",
+                    reward: "$200",
+                    engagement: 31.5
+                  },
+                  {
+                    id: 4,
+                    title: "Designer Haul Transformation",
+                    status: "Draft",
+                    participants: 0,
+                    submissions: 0,
+                    duration: "Scheduled",
+                    reward: "1000 CTK",
+                    engagement: 0
+                  }
+                ].map((challenge) => (
+                  <div key={challenge.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        <h5 className="font-semibold">{challenge.title}</h5>
+                        <Badge className={`text-xs ${
+                          challenge.status === 'Active' ? 'bg-green-500 text-white' :
+                          challenge.status === 'Completed' ? 'bg-blue-500 text-white' :
+                          'bg-gray-500 text-white'
+                        }`}>
+                          {challenge.status}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm text-gray-600 mt-2">
+                        <span>{challenge.participants} participants</span>
+                        <span>{challenge.submissions} submissions</span>
+                        <span>{challenge.duration}</span>
+                        <span className="font-medium text-green-600">{challenge.reward}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <div className="text-center">
+                        <div className="text-sm font-semibold">{challenge.engagement}%</div>
+                        <div className="text-xs text-gray-500">Engagement</div>
+                      </div>
+                      <div className="flex gap-1">
+                        <Button size="sm" variant="outline" className="border-gray-300 p-2">
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-gray-300 p-2">
+                          <Edit className="h-4 w-4" />
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-gray-300 p-2">
+                          <BarChart3 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Bulk Actions */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4">Bulk Management Actions</h4>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline" className="border-black">
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Bulk Activate
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <XCircle className="h-4 w-4 mr-2" />
+                  Bulk Pause
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <Medal className="h-4 w-4 mr-2" />
+                  Select Winners
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <PartyPopper className="h-4 w-4 mr-2" />
+                  Send Rewards
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <MessageSquare className="h-4 w-4 mr-2" />
+                  Message Participants
+                </Button>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowChallengeManagerDialog(false)} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Refresh Data
             </Button>
           </div>
         </DialogContent>
