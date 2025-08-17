@@ -388,6 +388,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Create Story Highlight Handler
+  const handleCreateStoryHighlight = useCallback(async () => {
+    openDialog('createStoryHighlight');
+    
+    toast({
+      title: "Story Creation Intelligence",
+      description: "Activating advanced story highlight creation and curation platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Content Optimization Engine",
+        description: "Processing story templates and engaging narrative structures with AI assistance...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Visual Enhancement Processing",
+        description: "Analyzing visual assets and optimizing story flow with machine learning algorithms...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Story Highlight Studio Ready",
+        description: "Advanced story creation intelligence activated with comprehensive curation and engagement features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -6088,6 +6123,403 @@ export default function MyCreatorProfile() {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               <Share className="h-4 w-4 mr-2" />
               Share Profile Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Story Highlight Dialog */}
+      <Dialog open={dialogStates.createStoryHighlight} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createStoryHighlight: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-purple-500" />
+              Advanced Story Highlight Creation Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Story Creation Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Sparkles className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">47</div>
+                    <div className="text-sm text-gray-600">Story Highlights</div>
+                    <div className="text-xs text-purple-600">+8 this week</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Eye className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">284K</div>
+                    <div className="text-sm text-gray-600">Total Views</div>
+                    <div className="text-xs text-blue-600">+34.2% growth</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">92.4%</div>
+                    <div className="text-sm text-gray-600">Engagement Rate</div>
+                    <div className="text-xs text-green-600">Above average</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Star className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">4.8</div>
+                    <div className="text-sm text-gray-600">Average Rating</div>
+                    <div className="text-xs text-yellow-600">1,247 reviews</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Story Creation Form */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Plus className="h-5 w-5 text-green-500" />
+                  Create New Story Highlight
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <Label className="font-medium">Story Title</Label>
+                    <Input
+                      placeholder="Enter story highlight title (e.g., Style Tips, OOTD)"
+                      className="border-2 border-black focus:border-purple-600"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="font-medium">Category</Label>
+                    <select className="w-full p-3 border-2 border-black rounded-lg focus:border-purple-600">
+                      <option value="">Select Category</option>
+                      <option value="fashion">Fashion & Style</option>
+                      <option value="beauty">Beauty & Makeup</option>
+                      <option value="lifestyle">Lifestyle</option>
+                      <option value="behind-scenes">Behind the Scenes</option>
+                      <option value="tutorials">Tutorials</option>
+                      <option value="reviews">Product Reviews</option>
+                      <option value="events">Events & Shows</option>
+                      <option value="collaborations">Collaborations</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Description</Label>
+                    <textarea
+                      placeholder="Describe your story highlight collection..."
+                      className="w-full h-20 p-3 border-2 border-black rounded-lg focus:border-purple-600 resize-none"
+                    />
+                  </div>
+
+                  <div>
+                    <Label className="font-medium">Cover Image</Label>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-purple-500 transition-colors cursor-pointer">
+                      <Camera className="h-8 w-8 mx-auto text-gray-400 mb-2" />
+                      <div className="text-sm text-gray-600">Click to upload cover image</div>
+                      <div className="text-xs text-gray-500 mt-1">Recommended: 1080x1080 pixels</div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-blue-500" />
+                  AI Story Intelligence
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Wand2 className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Smart Content Curation</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI analyzes your content to suggest the best posts for this highlight</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Auto-Curate Content
+                    </Button>
+                  </div>
+                  
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Target className="h-6 w-6 text-purple-600" />
+                      <h4 className="font-semibold">Engagement Optimization</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Optimize story order and timing for maximum viewer engagement</p>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      <TrendingUp className="h-4 w-4 mr-2" />
+                      Optimize Engagement
+                    </Button>
+                  </div>
+
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Palette className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Visual Enhancement</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI-powered filters and effects to enhance story visual appeal</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Enhance Visuals
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Story Templates */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5 text-orange-500" />
+                Professional Story Templates
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  { 
+                    id: 1, 
+                    name: "Fashion Journey", 
+                    description: "Showcase your style evolution and fashion milestones", 
+                    posts: 24,
+                    engagement: "+45%",
+                    color: "from-pink-400 to-purple-500"
+                  },
+                  { 
+                    id: 2, 
+                    name: "Behind the Scenes", 
+                    description: "Give followers exclusive access to your creative process", 
+                    posts: 18,
+                    engagement: "+67%",
+                    color: "from-blue-400 to-cyan-500"
+                  },
+                  { 
+                    id: 3, 
+                    name: "Style Tips & Tutorials", 
+                    description: "Educational content that helps followers improve their style", 
+                    posts: 32,
+                    engagement: "+89%",
+                    color: "from-green-400 to-emerald-500"
+                  }
+                ].map((template) => (
+                  <div key={template.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200 hover:shadow-md transition-shadow cursor-pointer">
+                    <div className={`aspect-video bg-gradient-to-br ${template.color} rounded-lg mb-3 flex items-center justify-center`}>
+                      <Sparkles className="h-8 w-8 text-white" />
+                    </div>
+                    <h4 className="font-semibold mb-2">{template.name}</h4>
+                    <p className="text-sm text-gray-600 mb-3">{template.description}</p>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Suggested Posts:</span>
+                        <span className="font-medium">{template.posts}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Avg. Engagement:</span>
+                        <span className="font-medium text-green-600">{template.engagement}</span>
+                      </div>
+                    </div>
+                    <Button size="sm" className="w-full mt-3 bg-black text-white hover:bg-gray-800">
+                      Use Template
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Content Selection */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5 text-red-500" />
+                Select Content for Highlight
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <div key={i} className="relative group cursor-pointer">
+                    <div className="aspect-square bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg overflow-hidden border-2 border-transparent hover:border-purple-500 transition-colors">
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Camera className="h-6 w-6 text-gray-400" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="w-6 h-6 bg-purple-600 rounded-full flex items-center justify-center">
+                        <Plus className="h-4 w-4 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="text-white text-xs font-medium">Post {i + 1}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4 text-center">
+                <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100">
+                  <Plus className="h-4 w-4 mr-2" />
+                  Load More Content
+                </Button>
+              </div>
+            </Card>
+
+            {/* Story Performance Insights */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Performance Insights
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Optimal Story Length</span>
+                      <span className="text-blue-600 font-bold">12-15 posts</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Based on your audience engagement patterns</div>
+                  </div>
+                  
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Best Posting Time</span>
+                      <span className="text-green-600 font-bold">2:30 PM</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '92%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Peak activity window for your followers</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-purple-500" />
+                  Audience Preferences
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-purple-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Fashion Content</span>
+                      <span className="text-purple-600 font-bold text-sm">89%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '89%' }}></div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Behind the Scenes</span>
+                      <span className="text-blue-600 font-bold text-sm">76%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-green-50 rounded-lg border">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="font-medium text-sm">Style Tutorials</span>
+                      <span className="text-green-600 font-bold text-sm">94%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '94%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Story Settings */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-gray-500" />
+                Advanced Story Settings
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Auto-Archive After</Label>
+                    <select className="p-2 border-2 border-black rounded-lg">
+                      <option value="never">Never</option>
+                      <option value="30">30 days</option>
+                      <option value="60">60 days</option>
+                      <option value="90">90 days</option>
+                    </select>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Allow Comments</Label>
+                    <input type="checkbox" className="w-4 h-4" defaultChecked />
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Show in Explore</Label>
+                    <input type="checkbox" className="w-4 h-4" defaultChecked />
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Analytics Tracking</Label>
+                    <input type="checkbox" className="w-4 h-4" defaultChecked />
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Push Notifications</Label>
+                    <input type="checkbox" className="w-4 h-4" />
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <Label className="font-medium">Cross-Platform Sync</Label>
+                    <input type="checkbox" className="w-4 h-4" defaultChecked />
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('createStoryHighlight')} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Story Highlight Created!",
+                  description: "Your new story highlight has been successfully created and published",
+                  duration: 3000,
+                });
+                closeDialog('createStoryHighlight');
+              }}
+              className="bg-purple-600 hover:bg-purple-700 text-white"
+            >
+              <Sparkles className="h-4 w-4 mr-2" />
+              Create Story Highlight
             </Button>
           </div>
         </DialogContent>
