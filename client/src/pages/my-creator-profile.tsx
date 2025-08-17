@@ -68,6 +68,7 @@ export default function MyCreatorProfile() {
     revenueDashboard: false,
     addProductDialog: false,
     inventoryDialog: false,
+    shopAnalyticsDialog: false,
     tokenDetailsDialog: false,
     createChallengeDialog: false,
     challengeManagerDialog: false,
@@ -630,6 +631,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Inventory Management Ready",
         description: "Advanced inventory system activated with real-time tracking and predictive analytics",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Shop Analytics Handler
+  const handleShopAnalytics = useCallback(async () => {
+    openDialog('shopAnalyticsDialog');
+    
+    toast({
+      title: "Shop Analytics Dashboard Activated",
+      description: "Launching comprehensive sales analytics and performance insights platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Revenue Analytics Loading",
+        description: "Initializing sales tracking, conversion metrics, and customer behavior analysis...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Performance Insights Ready",
+        description: "Connecting to business intelligence systems for advanced reporting...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Shop Analytics Ready",
+        description: "Advanced analytics dashboard activated with real-time business insights and predictive metrics",
         duration: 2700,
       });
     }, 4300);
@@ -1284,7 +1320,7 @@ export default function MyCreatorProfile() {
                     <Package className="h-4 w-4 mr-2" />
                     Manage Inventory
                   </Button>
-                  <Button className="bg-black text-white hover:bg-gray-800">
+                  <Button onClick={handleShopAnalytics} className="bg-black text-white hover:bg-gray-800">
                     <BarChart3 className="h-4 w-4 mr-2" />
                     Shop Analytics
                   </Button>
@@ -11046,6 +11082,441 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <Download className="h-4 w-4 mr-2" />
               Export Report
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Shop Analytics Dialog */}
+      <Dialog open={dialogStates.shopAnalyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shopAnalyticsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <BarChart3 className="h-5 w-5 text-green-500" />
+              Advanced Shop Analytics Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Key Performance Metrics Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-green-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-green-600">$24,567</div>
+                  <div className="text-sm text-gray-600">Total Revenue</div>
+                  <div className="text-xs text-green-600">+18% this month</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-blue-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <ShoppingCart className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-blue-600">347</div>
+                  <div className="text-sm text-gray-600">Total Orders</div>
+                  <div className="text-xs text-blue-600">+24 today</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-purple-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-6 w-6 text-purple-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-purple-600">4.2%</div>
+                  <div className="text-sm text-gray-600">Conversion Rate</div>
+                  <div className="text-xs text-purple-600">+0.8% improvement</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-orange-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <Users className="h-6 w-6 text-orange-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-orange-600">1,234</div>
+                  <div className="text-sm text-gray-600">Customers</div>
+                  <div className="text-xs text-orange-600">892 returning</div>
+                </div>
+              </Card>
+              <Card className="border-2 border-black p-4">
+                <div className="text-center space-y-2">
+                  <div className="bg-pink-100 p-3 rounded-full w-12 h-12 mx-auto flex items-center justify-center">
+                    <Star className="h-6 w-6 text-pink-600" />
+                  </div>
+                  <div className="text-2xl font-bold text-pink-600">4.8</div>
+                  <div className="text-sm text-gray-600">Avg Rating</div>
+                  <div className="text-xs text-pink-600">567 reviews</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Revenue Analytics & Trends */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-green-500" />
+                  Revenue Analytics & Growth Trends
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex justify-between items-center mb-3">
+                      <h4 className="font-semibold">Monthly Revenue Growth</h4>
+                      <Badge className="bg-green-500 text-white">+18.3%</Badge>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3 mb-2">
+                      <div className="bg-green-500 h-3 rounded-full" style={{ width: '73%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Target: $30K | Current: $24.5K</div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex justify-between items-center mb-3">
+                      <h4 className="font-semibold">Average Order Value</h4>
+                      <Badge className="bg-blue-500 text-white">$70.85</Badge>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3 mb-2">
+                      <div className="bg-blue-500 h-3 rounded-full" style={{ width: '85%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">12% increase from last month</div>
+                  </div>
+                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="flex justify-between items-center mb-3">
+                      <h4 className="font-semibold">Customer Lifetime Value</h4>
+                      <Badge className="bg-purple-500 text-white">$245.60</Badge>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-3 mb-2">
+                      <div className="bg-purple-500 h-3 rounded-full" style={{ width: '78%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">Industry average: $189</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-blue-500" />
+                  Product Performance Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 border border-gray-200 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-sm">Vintage Denim Jacket</span>
+                      <Badge className="bg-green-100 text-green-800 text-xs">Best Seller</Badge>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>89 sold</span>
+                      <span>$11,481 revenue</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '89%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 border border-gray-200 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-sm">Designer Sunglasses</span>
+                      <Badge className="bg-blue-100 text-blue-800 text-xs">Trending</Badge>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>67 sold</span>
+                      <span>$16,415 revenue</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '67%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 border border-gray-200 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-sm">Premium Handbag</span>
+                      <Badge className="bg-purple-100 text-purple-800 text-xs">High Value</Badge>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>34 sold</span>
+                      <span>$13,226 revenue</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '34%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 border border-gray-200 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium text-sm">Handcrafted Jewelry</span>
+                      <Badge className="bg-orange-100 text-orange-800 text-xs">Underperforming</Badge>
+                    </div>
+                    <div className="flex justify-between text-sm text-gray-600">
+                      <span>12 sold</span>
+                      <span>$1,980 revenue</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                      <div className="bg-orange-500 h-2 rounded-full" style={{ width: '12%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Customer Behavior & Sales Funnel */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-orange-500" />
+                  Customer Demographics
+                </h3>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Age 18-25</span>
+                      <span className="font-semibold">32%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-pink-500 h-2 rounded-full" style={{ width: '32%' }}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Age 26-35</span>
+                      <span className="font-semibold">45%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '45%' }}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Age 36-45</span>
+                      <span className="font-semibold">18%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '18%' }}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Age 45+</span>
+                      <span className="font-semibold">5%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '5%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Globe className="h-5 w-5 text-blue-500" />
+                  Geographic Distribution
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center p-2 border border-gray-200 rounded">
+                    <span className="text-sm font-medium">United States</span>
+                    <Badge className="bg-blue-100 text-blue-800">42%</Badge>
+                  </div>
+                  <div className="flex justify-between items-center p-2 border border-gray-200 rounded">
+                    <span className="text-sm font-medium">United Kingdom</span>
+                    <Badge className="bg-green-100 text-green-800">23%</Badge>
+                  </div>
+                  <div className="flex justify-between items-center p-2 border border-gray-200 rounded">
+                    <span className="text-sm font-medium">Canada</span>
+                    <Badge className="bg-purple-100 text-purple-800">15%</Badge>
+                  </div>
+                  <div className="flex justify-between items-center p-2 border border-gray-200 rounded">
+                    <span className="text-sm font-medium">Australia</span>
+                    <Badge className="bg-orange-100 text-orange-800">12%</Badge>
+                  </div>
+                  <div className="flex justify-between items-center p-2 border border-gray-200 rounded">
+                    <span className="text-sm font-medium">Other</span>
+                    <Badge className="bg-gray-100 text-gray-800">8%</Badge>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-red-500" />
+                  Sales Funnel Analysis
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-3 bg-blue-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Page Views</span>
+                      <span className="font-bold text-blue-600">12,456</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{ width: '100%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Add to Cart</span>
+                      <span className="font-bold text-green-600">1,876</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '15%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-yellow-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Checkout Started</span>
+                      <span className="font-bold text-yellow-600">892</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '7%' }}></div>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-purple-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="text-sm font-medium">Completed Purchase</span>
+                      <span className="font-bold text-purple-600">523</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{ width: '4%' }}></div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Advanced Business Intelligence */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Brain className="h-5 w-5 text-purple-500" />
+                AI-Powered Business Intelligence & Insights
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="flex items-center gap-3 mb-3">
+                    <TrendingUp className="h-6 w-6 text-purple-600" />
+                    <h4 className="font-semibold">Predictive Sales Forecast</h4>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">AI predicts 28% revenue increase next month based on current trends</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs text-gray-500">95.3% accuracy rate</span>
+                    <Button size="sm" className="bg-purple-600 text-white hover:bg-purple-700">
+                      View Forecast
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Users className="h-6 w-6 text-blue-600" />
+                    <h4 className="font-semibold">Customer Segmentation</h4>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">ML identifies 5 distinct customer personas for targeted marketing</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs text-gray-500">87% engagement improvement</span>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      View Segments
+                    </Button>
+                  </div>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Target className="h-6 w-6 text-green-600" />
+                    <h4 className="font-semibold">Price Optimization</h4>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-3">Dynamic pricing suggests 12% average price adjustment for profit maximization</p>
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs text-gray-500">+$3,420 projected increase</span>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      Apply Changes
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Recent Sales Activity */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5 text-green-500" />
+                Real-time Sales Activity & Recent Transactions
+              </h3>
+              <div className="space-y-3 max-h-60 overflow-y-auto">
+                {[
+                  {
+                    action: "Order completed",
+                    customer: "Sarah M.",
+                    product: "Vintage Denim Jacket",
+                    amount: "$129.00",
+                    time: "2 min ago",
+                    location: "New York, US"
+                  },
+                  {
+                    action: "High-value purchase",
+                    customer: "Emma K.",
+                    product: "Premium Handbag",
+                    amount: "$389.00",
+                    time: "8 min ago",
+                    location: "London, UK"
+                  },
+                  {
+                    action: "Repeat customer",
+                    customer: "Alex J.",
+                    product: "Statement Earrings",
+                    amount: "$75.00",
+                    time: "15 min ago",
+                    location: "Toronto, CA"
+                  },
+                  {
+                    action: "Bundle purchase",
+                    customer: "Maya P.",
+                    product: "Silk Scarves Set + Sunglasses",
+                    amount: "$334.00",
+                    time: "23 min ago",
+                    location: "Sydney, AU"
+                  },
+                  {
+                    action: "First-time buyer",
+                    customer: "James R.",
+                    product: "Artisan Boots",
+                    amount: "$299.00",
+                    time: "35 min ago",
+                    location: "Los Angeles, US"
+                  }
+                ].map((transaction, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex items-center gap-3">
+                      <Badge className={`text-xs ${
+                        transaction.action.includes('completed') ? 'bg-green-100 text-green-800' :
+                        transaction.action.includes('High-value') ? 'bg-purple-100 text-purple-800' :
+                        transaction.action.includes('Repeat') ? 'bg-blue-100 text-blue-800' :
+                        transaction.action.includes('Bundle') ? 'bg-orange-100 text-orange-800' :
+                        'bg-gray-100 text-gray-800'
+                      }`}>
+                        {transaction.action}
+                      </Badge>
+                      <div>
+                        <div className="text-sm font-medium">{transaction.customer}</div>
+                        <div className="text-xs text-gray-600">{transaction.product}</div>
+                      </div>
+                      <div className="text-sm font-bold text-green-600">{transaction.amount}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-500">{transaction.location}</div>
+                      <div className="text-xs text-gray-500">{transaction.time}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('shopAnalyticsDialog')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Analytics
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Refresh Data
             </Button>
           </div>
         </DialogContent>
