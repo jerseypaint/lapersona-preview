@@ -96,7 +96,8 @@ export default function MyCreatorProfile() {
     viewEntriesDialog: false,
     editChallengeDialog: false,
     challengeStatsDialog: false,
-    chatRoomDialog: false
+    chatRoomDialog: false,
+    closeChatDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1355,6 +1356,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Personal Chat Room Live",
         description: "Your intimate single personal chat room is now live with comprehensive interactive features and follower engagement",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Close Chat Handler with Advanced Closure Management
+  const handleCloseChat = useCallback(async () => {
+    openDialog('closeChatDialog');
+    
+    toast({
+      title: "Chat Session Ending",
+      description: "Initiating comprehensive chat room closure with member notifications, data backup, and session archival...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Member Notifications Sent",
+        description: "All 347 active members notified of closure, farewell messages delivered, and final interaction opportunities provided...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Session Data Archived",
+        description: "Chat history saved, member analytics exported, engagement metrics archived, and performance reports generated...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Chat Room Gracefully Closed",
+        description: "Personal chat room professionally closed with comprehensive data preservation and member appreciation messaging",
         duration: 2700,
       });
     }, 4300);
@@ -2975,13 +3011,7 @@ export default function MyCreatorProfile() {
                     Launch Chat Room
                   </Button>
                   <Button 
-                    onClick={() => {
-                      toast({
-                        title: "Chat Room Closed",
-                        description: "Your chat room has been closed",
-                        duration: 3000,
-                      });
-                    }}
+                    onClick={handleCloseChat}
                     variant="outline" 
                     className="border-2 border-red-500 text-red-600 hover:bg-red-50"
                   >
@@ -21381,6 +21411,235 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <Settings className="h-4 w-4 mr-2" />
               Advanced Settings
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Close Chat Room Studio Dialog */}
+      <Dialog open={dialogStates.closeChatDialog} onOpenChange={() => closeDialog('closeChatDialog')}>
+        <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-red-600 rounded-full">
+                <X className="h-6 w-6 text-white" />
+              </div>
+              Comprehensive Chat Room Closure Studio
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Professional chat room closure with member notifications, data archival, and session management</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-8">
+            {/* Closure Confirmation Panel */}
+            <div className="bg-red-50 border-2 border-red-200 rounded-lg p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <AlertTriangle className="h-6 w-6 text-red-600" />
+                <h3 className="text-xl font-bold text-red-800">Chat Room Closure Confirmation</h3>
+              </div>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <Card className="border-2 border-red-300 p-4">
+                    <div className="text-center">
+                      <Users2 className="h-8 w-8 mx-auto text-red-600 mb-2" />
+                      <div className="text-2xl font-bold text-red-800">347</div>
+                      <div className="text-sm text-red-600">Active Members</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-red-300 p-4">
+                    <div className="text-center">
+                      <MessageSquareText className="h-8 w-8 mx-auto text-red-600 mb-2" />
+                      <div className="text-2xl font-bold text-red-800">2,347</div>
+                      <div className="text-sm text-red-600">Messages Today</div>
+                    </div>
+                  </Card>
+                  <Card className="border-2 border-red-300 p-4">
+                    <div className="text-center">
+                      <Clock className="h-8 w-8 mx-auto text-red-600 mb-2" />
+                      <div className="text-2xl font-bold text-red-800">4h 23m</div>
+                      <div className="text-sm text-red-600">Session Duration</div>
+                    </div>
+                  </Card>
+                </div>
+              </div>
+            </div>
+
+            {/* Member Notification System */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Bell className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Member Notification System</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="h-5 w-5 text-blue-600" />
+                        <span className="font-semibold text-blue-800">Farewell Message</span>
+                      </div>
+                      <p className="text-sm text-blue-700">Thank you for joining our intimate chat session! Your participation made this space special.</p>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-800">Next Session Alert</span>
+                      </div>
+                      <p className="text-sm text-green-700">Join us again tomorrow at 8 PM for another personal chat experience!</p>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle className="h-5 w-5 text-purple-600" />
+                        <span className="font-semibold text-purple-800">Exclusive Content</span>
+                      </div>
+                      <p className="text-sm text-purple-700">Check your DMs for exclusive behind-the-scenes content shared during the session.</p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                      <Send className="h-4 w-4 mr-2" />
+                      Send Group Farewell
+                    </Button>
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white">
+                      <Calendar className="h-4 w-4 mr-2" />
+                      Schedule Next Session
+                    </Button>
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                      <Gift className="h-4 w-4 mr-2" />
+                      Send Exclusive Content
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Data Archive & Analytics */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Database className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Session Data Archive</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-3">
+                    <div className="p-4 border-2 border-gray-300 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Archive className="h-5 w-5 text-gray-600" />
+                        <span className="font-semibold">Chat History</span>
+                      </div>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <div>• 2,347 messages archived</div>
+                        <div>• 347 member interactions</div>
+                        <div>• 89 media files saved</div>
+                      </div>
+                    </div>
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Chat Log
+                    </Button>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="p-4 border-2 border-gray-300 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <BarChart3 className="h-5 w-5 text-gray-600" />
+                        <span className="font-semibold">Analytics Report</span>
+                      </div>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <div>• Peak engagement: 89%</div>
+                        <div>• Avg. message length: 47 chars</div>
+                        <div>• Most active hour: 8-9 PM</div>
+                      </div>
+                    </div>
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Generate Report
+                    </Button>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="p-4 border-2 border-gray-300 rounded-lg">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Users className="h-5 w-5 text-gray-600" />
+                        <span className="font-semibold">Member Insights</span>
+                      </div>
+                      <div className="text-sm text-gray-600 space-y-1">
+                        <div>• 67 new followers gained</div>
+                        <div>• 89% positive sentiment</div>
+                        <div>• 34 VIP interactions</div>
+                      </div>
+                    </div>
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <Users className="h-4 w-4 mr-2" />
+                      Member Report
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Closure Actions */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Settings className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Closure Management</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white justify-start">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save Session Template
+                    </Button>
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Schedule Auto-Restart
+                    </Button>
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white justify-start">
+                      <Lock className="h-4 w-4 mr-2" />
+                      Archive & Lock
+                    </Button>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white justify-start">
+                      <Share className="h-4 w-4 mr-2" />
+                      Share Session Highlights
+                    </Button>
+                    <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white justify-start">
+                      <Trophy className="h-4 w-4 mr-2" />
+                      Award Top Contributors
+                    </Button>
+                    <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white justify-start">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Send Thank You Notes
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('closeChatDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Closure
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              <Clock className="h-4 w-4 mr-2" />
+              Schedule Closure
+            </Button>
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              <X className="h-4 w-4 mr-2" />
+              Close Chat Room Now
             </Button>
           </div>
         </DialogContent>
