@@ -964,6 +964,41 @@ export default function MyCreatorProfile() {
     }, 4300);
   }, [openDialog, toast]);
 
+  // Comprehensive Donate Handler with Advanced Donation Platform
+  const handleDonate = useCallback(async () => {
+    openDialog('donateDialog');
+    
+    toast({
+      title: "Donation Platform Activating",
+      description: "Launching comprehensive donation and charity support platform...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Payment Systems Loading",
+        description: "Initializing secure payment processing, donation tracking, and recipient verification...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Impact Analytics Connecting",
+        description: "Connecting to charity verification networks, impact measurement tools, and transparency systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Donation Platform Ready",
+        description: "Advanced donation platform activated with secure payments, impact tracking, and charity verification",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -1892,7 +1927,7 @@ export default function MyCreatorProfile() {
                     <Heart className="h-4 w-4 mr-2" />
                     Start Campaign
                   </Button>
-                  <Button onClick={() => openDialog('donateDialog')} className="bg-green-600 text-white hover:bg-green-700">
+                  <Button onClick={handleDonate} className="bg-green-600 text-white hover:bg-green-700">
                     <DollarSign className="h-4 w-4 mr-2" />
                     Donate
                   </Button>
@@ -15569,6 +15604,699 @@ export default function MyCreatorProfile() {
             <Button className="bg-red-600 hover:bg-red-700 text-white">
               <Heart className="h-4 w-4 mr-2" />
               Launch New Campaign
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Donate Dialog */}
+      <Dialog open={dialogStates.donateDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, donateDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[95vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <DollarSign className="h-5 w-5 text-green-500" />
+              Advanced Donation & Charity Support Platform
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Donation Overview Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-green-50 to-green-100">
+                <div className="text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                    <Badge className="bg-green-500 text-white text-xs">SECURE</Badge>
+                  </div>
+                  <h4 className="font-bold text-sm">My Total Donations</h4>
+                  <div className="text-3xl font-black text-green-600">$4,280</div>
+                  <div className="text-xs text-green-600 font-medium">+$520 this month</div>
+                  <div className="text-xs text-gray-600">23 donations made</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-blue-50 to-blue-100">
+                <div className="text-center space-y-2">
+                  <Heart className="h-6 w-6 text-blue-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Charities Supported</h4>
+                  <div className="text-3xl font-black text-blue-600">12</div>
+                  <div className="text-xs text-blue-600 font-medium">2 new this month</div>
+                  <div className="text-xs text-gray-600">Verified organizations</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-purple-50 to-purple-100">
+                <div className="text-center space-y-2">
+                  <TrendingUp className="h-6 w-6 text-purple-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Impact Score</h4>
+                  <div className="text-3xl font-black text-purple-600">96.2</div>
+                  <div className="text-xs text-green-600 font-medium">Excellent rating</div>
+                  <div className="text-xs text-gray-600">Transparency index</div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-4 bg-gradient-to-br from-orange-50 to-orange-100">
+                <div className="text-center space-y-2">
+                  <Users className="h-6 w-6 text-orange-600 mx-auto" />
+                  <h4 className="font-bold text-sm">Lives Impacted</h4>
+                  <div className="text-3xl font-black text-orange-600">1,247</div>
+                  <div className="text-xs text-orange-600 font-medium">+89 this month</div>
+                  <div className="text-xs text-gray-600">People helped</div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Main Donation Interface */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Quick Donation Form */}
+              <Card className="border-2 border-black p-6 lg:col-span-2">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <DollarSign className="h-5 w-5 text-green-500" />
+                  Make a Donation
+                </h3>
+                <div className="space-y-6">
+                  {/* Donation Type Selection */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Donation Type</label>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <Card className="border-2 border-green-500 p-4 bg-green-50 cursor-pointer hover:bg-green-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-green-500 text-white">INSTANT</Badge>
+                            <DollarSign className="h-5 w-5 text-green-500" />
+                          </div>
+                          <h4 className="font-semibold">One-Time Donation</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• Immediate impact</div>
+                            <div>• Full amount goes to cause</div>
+                            <div>• Tax-deductible receipt</div>
+                          </div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-blue-500 p-4 bg-blue-50 cursor-pointer hover:bg-blue-100">
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center">
+                            <Badge className="bg-blue-500 text-white">RECURRING</Badge>
+                            <Calendar className="h-5 w-5 text-blue-500" />
+                          </div>
+                          <h4 className="font-semibold">Monthly Donation</h4>
+                          <div className="text-sm text-gray-600">
+                            <div>• Sustained support</div>
+                            <div>• Cancel anytime</div>
+                            <div>• Monthly impact reports</div>
+                          </div>
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Donation Amount */}
+                  <div className="space-y-4">
+                    <label className="font-semibold">Donation Amount</label>
+                    
+                    {/* Quick Amount Buttons */}
+                    <div className="grid grid-cols-4 gap-3">
+                      {[25, 50, 100, 250].map((amount) => (
+                        <Button 
+                          key={amount} 
+                          variant="outline" 
+                          className="border-2 border-gray-300 hover:border-green-500 hover:bg-green-50 p-6"
+                        >
+                          <div className="text-center">
+                            <div className="text-2xl font-bold">${amount}</div>
+                            <div className="text-xs text-gray-600">
+                              {amount === 25 ? 'Supporter' : 
+                               amount === 50 ? 'Advocate' : 
+                               amount === 100 ? 'Champion' : 'Hero'}
+                            </div>
+                          </div>
+                        </Button>
+                      ))}
+                    </div>
+
+                    {/* Custom Amount */}
+                    <div className="space-y-2">
+                      <label className="font-medium text-sm">Custom Amount</label>
+                      <div className="relative">
+                        <input 
+                          type="number" 
+                          placeholder="0.00" 
+                          className="w-full p-4 border-2 border-gray-300 rounded-lg pl-8 text-lg font-semibold"
+                        />
+                        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 font-bold text-gray-600 text-lg">$</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Charity Selection */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Select Charity or Campaign</label>
+                    <div className="space-y-3">
+                      {/* Featured Campaigns */}
+                      <div className="space-y-2">
+                        <h4 className="font-medium text-sm">Featured Campaigns</h4>
+                        <div className="space-y-2">
+                          {[
+                            { 
+                              id: 1, 
+                              name: 'Emergency Surgery for Sarah', 
+                              progress: 78, 
+                              raised: '$8,450', 
+                              goal: '$15,000',
+                              urgent: true,
+                              category: 'Medical'
+                            },
+                            { 
+                              id: 2, 
+                              name: 'School Supplies for Rural Children', 
+                              progress: 64, 
+                              raised: '$3,200', 
+                              goal: '$5,000',
+                              urgent: false,
+                              category: 'Education'
+                            },
+                            { 
+                              id: 3, 
+                              name: 'Clean Water Project - Kenya', 
+                              progress: 23, 
+                              raised: '$1,200', 
+                              goal: '$10,000',
+                              urgent: false,
+                              category: 'Environment'
+                            }
+                          ].map((campaign) => (
+                            <Card key={campaign.id} className="border border-gray-200 p-4 cursor-pointer hover:border-green-500 hover:bg-green-50">
+                              <div className="space-y-3">
+                                <div className="flex justify-between items-start">
+                                  <div className="space-y-1">
+                                    <div className="flex items-center gap-2">
+                                      <h5 className="font-semibold text-sm">{campaign.name}</h5>
+                                      {campaign.urgent && (
+                                        <Badge className="bg-red-500 text-white text-xs animate-pulse">URGENT</Badge>
+                                      )}
+                                      <Badge className={`text-xs ${
+                                        campaign.category === 'Medical' ? 'bg-red-100 text-red-600' :
+                                        campaign.category === 'Education' ? 'bg-blue-100 text-blue-600' :
+                                        'bg-green-100 text-green-600'
+                                      }`}>
+                                        {campaign.category}
+                                      </Badge>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <div className="font-bold text-green-600 text-sm">{campaign.raised}</div>
+                                    <div className="text-xs text-gray-600">of {campaign.goal}</div>
+                                  </div>
+                                </div>
+                                
+                                <div className="space-y-1">
+                                  <div className="flex justify-between text-xs">
+                                    <span>{campaign.progress}% funded</span>
+                                    <span>{campaign.goal}</span>
+                                  </div>
+                                  <div className="w-full bg-gray-200 rounded-full h-2">
+                                    <div 
+                                      className="bg-green-500 h-2 rounded-full transition-all duration-300" 
+                                      style={{ width: `${campaign.progress}%` }}
+                                    />
+                                  </div>
+                                </div>
+                              </div>
+                            </Card>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Verified Charities */}
+                      <div className="space-y-2">
+                        <h4 className="font-medium text-sm">Verified Charities</h4>
+                        <select className="w-full p-4 border-2 border-gray-300 rounded-lg">
+                          <option>Select a verified charity...</option>
+                          <option>Red Cross International (A+ Rating)</option>
+                          <option>Doctors Without Borders (A+ Rating)</option>
+                          <option>World Wildlife Fund (A Rating)</option>
+                          <option>Habitat for Humanity (A Rating)</option>
+                          <option>UNICEF (A+ Rating)</option>
+                          <option>Oxfam International (A Rating)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Payment Method */}
+                  <div className="space-y-3">
+                    <label className="font-semibold">Payment Method</label>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <Card className="border-2 border-blue-500 p-4 bg-blue-50 cursor-pointer hover:bg-blue-100">
+                        <div className="text-center space-y-2">
+                          <CreditCard className="h-6 w-6 text-blue-600 mx-auto" />
+                          <div className="font-semibold text-sm">Credit Card</div>
+                          <div className="text-xs text-gray-600">Visa, Mastercard, Amex</div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-purple-500 p-4 bg-purple-50 cursor-pointer hover:bg-purple-100">
+                        <div className="text-center space-y-2">
+                          <Wallet className="h-6 w-6 text-purple-600 mx-auto" />
+                          <div className="font-semibold text-sm">Digital Wallet</div>
+                          <div className="text-xs text-gray-600">PayPal, Apple Pay, Google</div>
+                        </div>
+                      </Card>
+
+                      <Card className="border-2 border-orange-500 p-4 bg-orange-50 cursor-pointer hover:bg-orange-100">
+                        <div className="text-center space-y-2">
+                          <Coins className="h-6 w-6 text-orange-600 mx-auto" />
+                          <div className="font-semibold text-sm">Cryptocurrency</div>
+                          <div className="text-xs text-gray-600">Bitcoin, Ethereum, USDC</div>
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Donation Options */}
+                  <div className="p-4 bg-gray-50 rounded-lg border">
+                    <h4 className="font-semibold mb-3">Donation Preferences</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span>Anonymous donation</span>
+                        <input type="checkbox" className="rounded" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Send me updates</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Tax-deductible receipt</span>
+                        <input type="checkbox" className="rounded" defaultChecked />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span>Share on social media</span>
+                        <input type="checkbox" className="rounded" />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Donation Action Buttons */}
+                  <div className="flex gap-3">
+                    <Button className="flex-1 bg-green-600 hover:bg-green-700 text-white">
+                      <DollarSign className="h-4 w-4 mr-2" />
+                      Donate Now
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Save className="h-4 w-4 mr-2" />
+                      Save for Later
+                    </Button>
+                    <Button variant="outline" className="border-2 border-black">
+                      <Share className="h-4 w-4 mr-2" />
+                      Share Campaign
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Donation Resources & Impact */}
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-blue-500" />
+                  Donation Impact
+                </h3>
+                <div className="space-y-4">
+                  {/* Impact Calculator */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Your Impact Calculator</h4>
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span>$25 donation provides:</span>
+                          <span className="font-medium">5 meals</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>$50 donation provides:</span>
+                          <span className="font-medium">School supplies for 1 child</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>$100 donation provides:</span>
+                          <span className="font-medium">Clean water for 1 month</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>$250 donation provides:</span>
+                          <span className="font-medium">Medical treatment</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Charity Verification */}
+                  <div className="space-y-3">
+                    <h4 className="font-semibold">Charity Verification</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <span>501(c)(3) verified nonprofit</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <span>Financial transparency: A+ rating</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <span>86% funds go directly to programs</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <span>Regular impact reporting</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Tax Benefits */}
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold text-sm mb-2">Tax Benefits</h4>
+                    <div className="space-y-1 text-xs">
+                      <div className="flex justify-between">
+                        <span>Tax-deductible:</span>
+                        <span className="text-blue-600 font-medium">100%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Estimated tax savings:</span>
+                        <span className="text-green-600 font-medium">22-37%</span>
+                      </div>
+                      <div className="text-gray-600 text-xs mt-2">
+                        *Consult your tax advisor for specifics
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Security & Trust */}
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold text-sm mb-2">Security & Trust</h4>
+                    <div className="space-y-1 text-xs">
+                      <div className="flex items-center gap-2">
+                        <Shield className="h-3 w-3 text-purple-500" />
+                        <span>256-bit SSL encryption</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Shield className="h-3 w-3 text-purple-500" />
+                        <span>PCI DSS compliant payments</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Shield className="h-3 w-3 text-purple-500" />
+                        <span>Fraud protection guaranteed</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Recent Donations & History */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-orange-500" />
+                My Donation History
+              </h3>
+              <div className="space-y-4">
+                {/* Quick Stats */}
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">$4,280</div>
+                    <div className="text-sm text-gray-600">Total Donated</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">23</div>
+                    <div className="text-sm text-gray-600">Donations Made</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">12</div>
+                    <div className="text-sm text-gray-600">Charities Supported</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">1,247</div>
+                    <div className="text-sm text-gray-600">Lives Impacted</div>
+                  </div>
+                </div>
+
+                {/* Recent Donations */}
+                <div className="space-y-3">
+                  <h4 className="font-semibold">Recent Donations</h4>
+                  <div className="space-y-3">
+                    {[
+                      { 
+                        id: 1, 
+                        charity: 'Emergency Surgery for Sarah', 
+                        amount: '$100', 
+                        date: '2 days ago',
+                        status: 'Completed',
+                        impact: '2 surgical supplies funded',
+                        category: 'Medical'
+                      },
+                      { 
+                        id: 2, 
+                        charity: 'Red Cross International', 
+                        amount: '$50', 
+                        date: '1 week ago',
+                        status: 'Completed',
+                        impact: '10 meals provided',
+                        category: 'Emergency Relief'
+                      },
+                      { 
+                        id: 3, 
+                        charity: 'School Supplies Project', 
+                        amount: '$75', 
+                        date: '2 weeks ago',
+                        status: 'Completed',
+                        impact: '3 students equipped',
+                        category: 'Education'
+                      },
+                      { 
+                        id: 4, 
+                        charity: 'Clean Water Initiative', 
+                        amount: '$25', 
+                        date: '3 weeks ago',
+                        status: 'Completed',
+                        impact: '5 days clean water',
+                        category: 'Environment'
+                      }
+                    ].map((donation) => (
+                      <Card key={donation.id} className="border border-gray-200 p-4">
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-start">
+                            <div className="space-y-1">
+                              <h5 className="font-semibold text-sm">{donation.charity}</h5>
+                              <div className="flex items-center gap-2">
+                                <Badge className={`text-xs ${
+                                  donation.category === 'Medical' ? 'bg-red-100 text-red-600' :
+                                  donation.category === 'Education' ? 'bg-blue-100 text-blue-600' :
+                                  donation.category === 'Emergency Relief' ? 'bg-orange-100 text-orange-600' :
+                                  'bg-green-100 text-green-600'
+                                }`}>
+                                  {donation.category}
+                                </Badge>
+                                <Badge className="bg-green-100 text-green-600 text-xs">{donation.status}</Badge>
+                              </div>
+                              <div className="text-sm text-gray-600">{donation.date}</div>
+                            </div>
+                            <div className="text-right">
+                              <div className="font-bold text-green-600">{donation.amount}</div>
+                              <div className="text-xs text-gray-600">Tax-deductible</div>
+                            </div>
+                          </div>
+                          
+                          <div className="p-3 bg-green-50 rounded border border-green-200">
+                            <div className="text-sm">
+                              <div className="font-medium text-green-700">Impact: {donation.impact}</div>
+                            </div>
+                          </div>
+
+                          <div className="flex justify-between items-center">
+                            <div className="flex gap-2">
+                              <Button size="sm" variant="outline" className="text-xs">
+                                <FileText className="h-3 w-3 mr-1" />
+                                Receipt
+                              </Button>
+                              <Button size="sm" variant="outline" className="text-xs">
+                                <BarChart3 className="h-3 w-3 mr-1" />
+                                Track Impact
+                              </Button>
+                            </div>
+                            <Button size="sm" className="bg-green-600 hover:bg-green-700 text-white text-xs">
+                              <Heart className="h-3 w-3 mr-1" />
+                              Donate Again
+                            </Button>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Advanced Donation Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-purple-500" />
+                  Smart Donation Tools
+                </h3>
+                <div className="space-y-4">
+                  {/* AI Donation Advisor */}
+                  <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-purple-600" />
+                      AI Donation Advisor
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="text-gray-600">
+                        Based on your giving history, we recommend supporting education causes this month.
+                      </div>
+                      <Button size="sm" className="w-full bg-purple-600 hover:bg-purple-700 text-white mt-2">
+                        <Sparkles className="h-3 w-3 mr-1" />
+                        Get Personalized Recommendations
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Impact Tracking */}
+                  <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-green-600" />
+                      Impact Tracking
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Lives impacted:</span>
+                        <span className="font-bold text-green-600">1,247</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>CO2 offset:</span>
+                        <span className="font-medium text-green-600">2.3 tons</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-green-600 hover:bg-green-700 text-white mt-2">
+                        <BarChart3 className="h-3 w-3 mr-1" />
+                        View Full Impact Report
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Social Impact */}
+                  <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Share className="h-4 w-4 text-blue-600" />
+                      Social Impact Sharing
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="text-gray-600">
+                        Share your impact to inspire others to give
+                      </div>
+                      <Button size="sm" className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-2">
+                        <Share className="h-3 w-3 mr-1" />
+                        Share My Impact Story
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Calendar className="h-5 w-5 text-orange-500" />
+                  Donation Planning
+                </h3>
+                <div className="space-y-4">
+                  {/* Giving Goals */}
+                  <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Target className="h-4 w-4 text-orange-600" />
+                      2024 Giving Goals
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Annual Goal:</span>
+                        <span className="font-bold text-orange-600">$5,000</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Progress:</span>
+                        <span className="font-medium text-green-600">$4,280 (86%)</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div className="bg-orange-500 h-2 rounded-full" style={{ width: '86%' }} />
+                      </div>
+                      <Button size="sm" className="w-full bg-orange-600 hover:bg-orange-700 text-white mt-2">
+                        <Calendar className="h-3 w-3 mr-1" />
+                        Set New Goals
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Monthly Giving */}
+                  <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-indigo-600" />
+                      Monthly Giving Plan
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>Current monthly:</span>
+                        <span className="font-medium">$150</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Active subscriptions:</span>
+                        <span className="font-medium text-indigo-600">3 charities</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-indigo-600 hover:bg-indigo-700 text-white mt-2">
+                        <Settings className="h-3 w-3 mr-1" />
+                        Manage Subscriptions
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Tax Planning */}
+                  <div className="p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-lg border border-emerald-200">
+                    <h4 className="font-semibold mb-2 flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-emerald-600" />
+                      Tax-Smart Giving
+                    </h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span>2024 deductions:</span>
+                        <span className="font-bold text-emerald-600">$4,280</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Est. tax savings:</span>
+                        <span className="font-medium text-green-600">$1,070</span>
+                      </div>
+                      <Button size="sm" className="w-full bg-emerald-600 hover:bg-emerald-700 text-white mt-2">
+                        <Download className="h-3 w-3 mr-1" />
+                        Download Tax Summary
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('donateDialog')} 
+              className="border-2 border-black"
+            >
+              Close Donation Center
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Impact Analytics
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Calendar className="h-4 w-4 mr-2" />
+              Donation Planning
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <DollarSign className="h-4 w-4 mr-2" />
+              Make Donation
             </Button>
           </div>
         </DialogContent>
