@@ -4545,6 +4545,183 @@ export default function MyCreatorProfile() {
         </DialogContent>
       </Dialog>
 
+      {/* Content Studio Dialog */}
+      <Dialog open={dialogStates.contentStudio} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, contentStudio: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-5 w-5 text-blue-500" />
+              Advanced Content Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Content Creation Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-4">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Camera className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <h3 className="font-bold text-lg">Photo Studio</h3>
+                  <p className="text-sm text-gray-600">AI-powered photo editing and enhancement tools</p>
+                  <div className="space-y-2">
+                    <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                      <Camera className="h-4 w-4 mr-2" />
+                      Upload Photo
+                    </Button>
+                    <Button variant="outline" className="w-full border-2 border-black">
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      AI Enhance
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-4">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Video className="h-8 w-8 text-green-600" />
+                  </div>
+                  <h3 className="font-bold text-lg">Video Studio</h3>
+                  <p className="text-sm text-gray-600">Professional video editing with AI automation</p>
+                  <div className="space-y-2">
+                    <Button className="w-full bg-green-600 text-white hover:bg-green-700">
+                      <Video className="h-4 w-4 mr-2" />
+                      Upload Video
+                    </Button>
+                    <Button variant="outline" className="w-full border-2 border-black">
+                      <Edit className="h-4 w-4 mr-2" />
+                      Edit Video
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-4">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Play className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <h3 className="font-bold text-lg">Reel Creator</h3>
+                  <p className="text-sm text-gray-600">Viral short-form content with trending templates</p>
+                  <div className="space-y-2">
+                    <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                      <Play className="h-4 w-4 mr-2" />
+                      Create Reel
+                    </Button>
+                    <Button variant="outline" className="w-full border-2 border-black">
+                      <Zap className="h-4 w-4 mr-2" />
+                      Trending
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* AI Content Suggestions */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-yellow-500" />
+                AI Content Recommendations
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <h4 className="font-semibold text-sm mb-2">Trending Topic</h4>
+                  <p className="text-xs text-gray-600 mb-3">"OOTD Transitions" are getting 2.3x more engagement this week</p>
+                  <Button size="sm" className="bg-yellow-500 text-white hover:bg-yellow-600">
+                    Create Content
+                  </Button>
+                </div>
+                <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <h4 className="font-semibold text-sm mb-2">Best Time to Post</h4>
+                  <p className="text-xs text-gray-600 mb-3">Your audience is most active at 7:30 PM today</p>
+                  <Button size="sm" className="bg-blue-500 text-white hover:bg-blue-600">
+                    Schedule Post
+                  </Button>
+                </div>
+                <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <h4 className="font-semibold text-sm mb-2">Content Gap</h4>
+                  <p className="text-xs text-gray-600 mb-3">Consider creating "Style Tips" content - high demand</p>
+                  <Button size="sm" className="bg-green-500 text-white hover:bg-green-600">
+                    Get Ideas
+                  </Button>
+                </div>
+              </div>
+            </Card>
+
+            {/* Content Templates */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5 text-purple-500" />
+                Content Templates
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {[
+                  { name: "OOTD Reveal", icon: "👗", engagement: "+45%" },
+                  { name: "Get Ready", icon: "✨", engagement: "+32%" },
+                  { name: "Style Tips", icon: "💡", engagement: "+28%" },
+                  { name: "Haul Video", icon: "🛍️", engagement: "+38%" },
+                  { name: "Before/After", icon: "🔄", engagement: "+41%" },
+                  { name: "Styling Challenge", icon: "🎯", engagement: "+35%" },
+                  { name: "Fashion Review", icon: "⭐", engagement: "+29%" },
+                  { name: "Trend Alert", icon: "🔥", engagement: "+52%" }
+                ].map((template, i) => (
+                  <div key={i} className="p-3 border-2 border-gray-200 rounded-lg hover:border-black transition-colors cursor-pointer text-center">
+                    <div className="text-2xl mb-1">{template.icon}</div>
+                    <div className="font-medium text-sm">{template.name}</div>
+                    <div className="text-xs text-green-600">{template.engagement}</div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Analytics Preview */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <BarChart3 className="h-5 w-5 text-green-500" />
+                Content Performance
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">127</div>
+                  <div className="text-sm text-gray-600">Total Posts</div>
+                  <div className="text-xs text-green-600">+12 this week</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">2.4M</div>
+                  <div className="text-sm text-gray-600">Total Views</div>
+                  <div className="text-xs text-green-600">+23% growth</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">8.7%</div>
+                  <div className="text-sm text-gray-600">Avg Engagement</div>
+                  <div className="text-xs text-green-600">+1.2% vs avg</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-yellow-600">92%</div>
+                  <div className="text-sm text-gray-600">Quality Score</div>
+                  <div className="text-xs text-green-600">Top 5% creators</div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('contentStudio')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              Start Creating
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
         <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[80vh] overflow-y-auto">
