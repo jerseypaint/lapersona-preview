@@ -517,7 +517,7 @@ export default function MyCreatorProfile() {
               {/* Enhanced Action Buttons */}
               <div className="space-y-4 mt-8">
                 <div className="flex flex-wrap gap-3">
-                  <Button onClick={() => openDialog('editProfileDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
+                  <Button onClick={handleEditProfile} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Edit className="h-5 w-5 mr-2" />
                     Edit Profile & Settings
                   </Button>
