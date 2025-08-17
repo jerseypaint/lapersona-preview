@@ -1916,49 +1916,68 @@ export default function MyCreatorProfile() {
           <TabsContent value="chatrooms" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-xl font-bold text-black">Creator Chat Rooms</h3>
+                <h3 className="text-xl font-bold text-black">Personal Chat Room</h3>
                 <div className="flex gap-3">
-                  <Button onClick={() => setShowCreateChatRoomDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
-                    <Plus className="h-4 w-4 mr-2" />
-                    Create Room
+                  <Button 
+                    onClick={() => {
+                      toast({
+                        title: "Chat Room Launched!",
+                        description: "Your personal chat room is now live for followers to join",
+                        duration: 3000,
+                      });
+                    }}
+                    className="bg-green-600 text-white hover:bg-green-700 shadow-lg font-semibold"
+                  >
+                    <MessageSquare className="h-4 w-4 mr-2" />
+                    Launch Chat Room
                   </Button>
-                  <Button onClick={() => setShowChatRoomManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
-                    <Settings className="h-4 w-4 mr-2" />
-                    Manage Rooms
+                  <Button 
+                    onClick={() => {
+                      toast({
+                        title: "Chat Room Closed",
+                        description: "Your chat room has been closed",
+                        duration: 3000,
+                      });
+                    }}
+                    variant="outline" 
+                    className="border-2 border-red-500 text-red-600 hover:bg-red-50"
+                  >
+                    <X className="h-4 w-4 mr-2" />
+                    Close Chat
                   </Button>
                 </div>
               </div>
 
-              {/* Chat Room Stats */}
+              {/* Chat Room Status */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <Card className="border-2 border-black p-6">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Active Rooms</span>
-                      <MessageSquare className="h-4 w-4 text-blue-500" />
+                      <span className="text-sm text-gray-600">Room Status</span>
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                     </div>
-                    <div className="text-2xl font-bold">6</div>
-                    <div className="text-sm text-green-600">+2 this week</div>
+                    <div className="text-2xl font-bold text-green-600">Live</div>
+                    <div className="text-sm text-gray-600">Started 2h ago</div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-6">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-gray-600">Total Members</span>
+                      <span className="text-sm text-gray-600">Active Members</span>
                       <Users2 className="h-4 w-4 text-purple-500" />
                     </div>
-                    <div className="text-2xl font-bold">3,247</div>
-                    <div className="text-sm text-green-600">+234 today</div>
+                    <div className="text-2xl font-bold">247</div>
+                    <div className="text-sm text-green-600">+34 joined recently</div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-6">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-gray-600">Messages Today</span>
-                      <MessageSquareText className="h-4 w-4 text-green-500" />
+                      <MessageSquareText className="h-4 w-4 text-blue-500" />
                     </div>
-                    <div className="text-2xl font-bold">1,847</div>
-                    <div className="text-sm text-blue-600">+156 from yesterday</div>
+                    <div className="text-2xl font-bold">1,247</div>
+                    <div className="text-sm text-green-600">Very active chat!</div>
                   </div>
                 </Card>
                 <Card className="border-2 border-black p-6">
@@ -1973,284 +1992,123 @@ export default function MyCreatorProfile() {
                 </Card>
               </div>
 
-              {/* Active Chat Rooms */}
-              <Card className="border-2 border-black p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h4 className="text-lg font-bold text-black">Active Chat Rooms</h4>
-                  <Badge className="bg-black text-white">6 Active</Badge>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {[
-                    {
-                      id: 1,
-                      name: "Fashion Talk Daily",
-                      topic: "Daily fashion discussions and tips",
-                      members: 892,
-                      activeUsers: 47,
-                      status: "live",
-                      category: "General",
-                      privacy: "Public",
-                      lastActivity: "2 min ago",
-                      messagesCount: 234,
-                      moderators: 3
-                    },
-                    {
-                      id: 2,
-                      name: "Sustainable Style Circle",
-                      topic: "Eco-friendly fashion and sustainable brands",
-                      members: 456,
-                      activeUsers: 23,
-                      status: "active",
-                      category: "Sustainability",
-                      privacy: "Public",
-                      lastActivity: "5 min ago",
-                      messagesCount: 89,
-                      moderators: 2
-                    },
-                    {
-                      id: 3,
-                      name: "VIP Styling Lounge",
-                      topic: "Exclusive styling advice and premium content",
-                      members: 127,
-                      activeUsers: 18,
-                      status: "private",
-                      category: "VIP",
-                      privacy: "Private",
-                      lastActivity: "1 min ago",
-                      messagesCount: 156,
-                      moderators: 4
-                    },
-                    {
-                      id: 4,
-                      name: "Thrift Finds Central",
-                      topic: "Share your best thrift and vintage discoveries",
-                      members: 634,
-                      activeUsers: 31,
-                      status: "trending",
-                      category: "Vintage",
-                      privacy: "Public",
-                      lastActivity: "just now",
-                      messagesCount: 298,
-                      moderators: 2
-                    },
-                    {
-                      id: 5,
-                      name: "Designer Deals Alert",
-                      topic: "Share and discuss luxury fashion sales and deals",
-                      members: 1203,
-                      activeUsers: 64,
-                      status: "hot",
-                      category: "Luxury",
-                      privacy: "Public",
-                      lastActivity: "30 sec ago",
-                      messagesCount: 567,
-                      moderators: 5
-                    },
-                    {
-                      id: 6,
-                      name: "Q&A with Creator",
-                      topic: "Weekly Q&A session - Ask me anything!",
-                      members: 2184,
-                      activeUsers: 89,
-                      status: "scheduled",
-                      category: "Q&A",
-                      privacy: "Public",
-                      lastActivity: "in 2 hours",
-                      messagesCount: 0,
-                      moderators: 1
-                    }
-                  ].map((room) => (
-                    <Card key={room.id} className="border border-gray-200 hover:shadow-lg transition-all">
-                      <CardContent className="p-6">
-                        <div className="space-y-4">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-2">
-                                <h5 className="font-bold text-lg">{room.name}</h5>
-                                <Badge className={`text-xs ${
-                                  room.status === 'live' ? 'bg-red-500 text-white animate-pulse' :
-                                  room.status === 'hot' ? 'bg-orange-500 text-white' :
-                                  room.status === 'trending' ? 'bg-blue-500 text-white' :
-                                  room.status === 'private' ? 'bg-purple-500 text-white' :
-                                  room.status === 'scheduled' ? 'bg-yellow-500 text-white' :
-                                  'bg-green-500 text-white'
-                                }`}>
-                                  {room.status === 'live' ? '🔴 Live' :
-                                   room.status === 'hot' ? '🔥 Hot' :
-                                   room.status === 'trending' ? '📈 Trending' :
-                                   room.status === 'private' ? '🔒 Private' :
-                                   room.status === 'scheduled' ? '📅 Scheduled' : '✅ Active'}
-                                </Badge>
-                              </div>
-                              <p className="text-sm text-gray-600 mb-3">{room.topic}</p>
-                              <div className="flex flex-wrap gap-2 mb-3">
-                                <Badge className="bg-black text-white text-xs">{room.category}</Badge>
-                                <Badge className={`text-xs ${room.privacy === 'Private' ? 'bg-purple-100 text-purple-800' : 'bg-green-100 text-green-800'}`}>
-                                  {room.privacy}
-                                </Badge>
-                              </div>
-                            </div>
-                          </div>
+              {/* Personal Chat Room Interface */}
+              <Card className="border-2 border-black">
+                <div className="p-6">
+                  <div className="flex justify-between items-center mb-4">
+                    <h4 className="font-semibold text-lg flex items-center gap-2">
+                      <MessageSquare className="h-5 w-5 text-green-500" />
+                      Your Personal Chat Room
+                    </h4>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
+                        <Users2 className="h-4 w-4 mr-2" />
+                        Invite Followers
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-2 border-black">
+                        <Settings className="h-4 w-4 mr-2" />
+                        Settings
+                      </Button>
+                    </div>
+                  </div>
 
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between text-sm">
-                              <div className="flex items-center gap-1">
-                                <Users2 className="h-4 w-4 text-purple-500" />
-                                <span>{room.members.toLocaleString()} members</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <Circle className={`h-2 w-2 ${room.activeUsers > 0 ? 'text-green-500 fill-current' : 'text-gray-400'}`} />
-                                <span className="text-green-600 font-medium">{room.activeUsers} online</span>
-                              </div>
-                            </div>
+                  {/* Chat Room Preview */}
+                  <div className="bg-gray-50 rounded-lg p-4 border-2 border-gray-200 min-h-96">
+                    <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-300">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-black text-white rounded-full flex items-center justify-center font-bold">
+                          YOU
+                        </div>
+                        <div>
+                          <div className="font-semibold">Your Personal Chat</div>
+                          <div className="text-sm text-gray-600">247 followers online</div>
+                        </div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-800">Live</Badge>
+                    </div>
 
-                            <div className="flex items-center justify-between text-sm">
-                              <div className="flex items-center gap-1">
-                                <MessageSquareText className="h-4 w-4 text-blue-500" />
-                                <span>{room.messagesCount} messages</span>
-                              </div>
-                              <div className="flex items-center gap-1">
-                                <Shield className="h-4 w-4 text-gray-500" />
-                                <span>{room.moderators} mods</span>
-                              </div>
+                    {/* Sample Chat Messages */}
+                    <div className="space-y-3 mb-4 max-h-64 overflow-y-auto">
+                      {[
+                        { user: "fashionista_alex", message: "Love your latest styling video! ✨", time: "2 min ago", isCreator: false },
+                        { user: "YOU", message: "Thank you Alex! What's your favorite piece from today's look?", time: "1 min ago", isCreator: true },
+                        { user: "style_maven23", message: "The blazer is everything! Where did you get it?", time: "1 min ago", isCreator: false },
+                        { user: "luxury_lover", message: "Can you do a tutorial on layering?", time: "30s ago", isCreator: false }
+                      ].map((msg, index) => (
+                        <div key={index} className={`flex gap-3 ${msg.isCreator ? 'justify-end' : 'justify-start'}`}>
+                          <div className={`flex gap-2 max-w-xs ${msg.isCreator ? 'flex-row-reverse' : 'flex-row'}`}>
+                            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${
+                              msg.isCreator ? 'bg-purple-600 text-white' : 'bg-black text-white'
+                            }`}>
+                              {msg.user.charAt(0)}
                             </div>
-
-                            <div className="flex items-center justify-between text-xs text-gray-500">
-                              <span>Last activity: {room.lastActivity}</span>
-                            </div>
-
-                            <div className="pt-2 border-t border-gray-100">
-                              <div className="flex gap-2">
-                                <Button size="sm" className="bg-black text-white hover:bg-gray-800 flex-1">
-                                  <MessageSquare className="h-4 w-4 mr-1" />
-                                  Enter Room
-                                </Button>
-                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
-                                  <Edit className="h-4 w-4 mr-1" />
-                                  Edit
-                                </Button>
-                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
-                                  <BarChart3 className="h-4 w-4 mr-1" />
-                                  Stats
-                                </Button>
+                            <div className={`rounded-lg p-3 ${
+                              msg.isCreator 
+                                ? 'bg-purple-600 text-white' 
+                                : 'bg-white border border-gray-200'
+                            }`}>
+                              <div className="text-sm font-medium mb-1">{msg.user}</div>
+                              <div className="text-sm">{msg.message}</div>
+                              <div className={`text-xs mt-1 ${msg.isCreator ? 'text-purple-200' : 'text-gray-500'}`}>
+                                {msg.time}
                               </div>
                             </div>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
+                      ))}
+                    </div>
+
+                    {/* Chat Input */}
+                    <div className="flex gap-2 pt-3 border-t border-gray-300">
+                      <Input 
+                        placeholder="Type your message to followers..."
+                        className="flex-1 border-2 border-black"
+                      />
+                      <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               </Card>
 
-              {/* Recent Activity */}
-              <Card className="border-2 border-black p-6">
-                <div className="flex items-center justify-between mb-6">
-                  <h4 className="text-lg font-bold text-black">Recent Room Activity</h4>
-                  <Badge className="bg-black text-white">Last 2 Hours</Badge>
-                </div>
-                <div className="space-y-4">
-                  {[
-                    {
-                      user: "@style_maven_sara",
-                      room: "Fashion Talk Daily",
-                      action: "shared a styling tip",
-                      time: "2 min ago",
-                      content: "Layering different textures can instantly elevate any outfit!"
-                    },
-                    {
-                      user: "@sustainable_sam",
-                      room: "Sustainable Style Circle", 
-                      action: "started a discussion",
-                      time: "8 min ago",
-                      content: "What are your favorite sustainable brands under $100?"
-                    },
-                    {
-                      user: "@thrift_queen_anna",
-                      room: "Thrift Finds Central",
-                      action: "shared a find",
-                      time: "15 min ago",
-                      content: "Found this vintage Chanel blazer for $25! 💎"
-                    },
-                    {
-                      user: "@designer_deals_pro",
-                      room: "Designer Deals Alert",
-                      action: "posted a deal",
-                      time: "23 min ago",
-                      content: "Balenciaga Triple S 40% off at Ssense - limited time!"
-                    },
-                    {
-                      user: "@luxury_lifestyle_lea",
-                      room: "VIP Styling Lounge",
-                      action: "asked for advice",
-                      time: "45 min ago",
-                      content: "Need help styling this Hermès scarf for a business meeting"
-                    }
-                  ].map((activity, index) => (
-                    <div key={index} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                      <Avatar className="h-10 w-10 border-2 border-black">
-                        <AvatarFallback className="bg-gray-100">
-                          {activity.user.slice(1, 3).toUpperCase()}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="font-semibold">{activity.user}</span>
-                          <span className="text-sm text-gray-500">{activity.action} in</span>
-                          <Badge className="bg-black text-white text-xs">{activity.room}</Badge>
-                          <span className="text-xs text-gray-400">{activity.time}</span>
+              {/* Chat Engagement Stats */}
+              <Card className="border-2 border-black">
+                <div className="p-6">
+                  <h4 className="font-semibold text-lg mb-4">Chat Engagement Insights</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <h5 className="font-medium mb-3">Recent Activity</h5>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span>Peak hours</span>
+                          <span className="font-medium">7-9 PM</span>
                         </div>
-                        <p className="text-sm text-gray-700">{activity.content}</p>
+                        <div className="flex justify-between text-sm">
+                          <span>Average session</span>
+                          <span className="font-medium">45 minutes</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span>Most active day</span>
+                          <span className="font-medium">Sunday</span>
+                        </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </Card>
-
-              {/* Room Performance */}
-              <Card className="border-2 border-black p-6">
-                <h4 className="text-lg font-bold text-black mb-6">Room Performance Analytics</h4>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="space-y-4">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-blue-600">847</div>
-                      <div className="text-sm text-gray-600">Avg Messages/Day</div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>Fashion Talk Daily</span>
-                        <span className="font-medium">324 msg</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '85%'}}></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-purple-600">73%</div>
-                      <div className="text-sm text-gray-600">Active Users Rate</div>
-                    </div>
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span>VIP Styling Lounge</span>
-                        <span className="font-medium">89%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div className="bg-purple-600 h-2 rounded-full" style={{width: '89%'}}></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-green-600">4.9</div>
-                      <div className="text-sm text-gray-600">Community Rating</div>
-                    </div>
-                    <div className="flex justify-center">
-                      <div className="flex gap-1">
-                        {[1,2,3,4,5].map((star) => (
-                          <Star key={star} className={`h-4 w-4 ${star <= 5 ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} />
-                        ))}
+                    <div>
+                      <h5 className="font-medium mb-3">Top Topics</h5>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span>Style advice</span>
+                          <span className="text-green-600 font-medium">45%</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span>Product questions</span>
+                          <span className="text-blue-600 font-medium">32%</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span>General chat</span>
+                          <span className="text-purple-600 font-medium">23%</span>
+                        </div>
                       </div>
                     </div>
                   </div>
