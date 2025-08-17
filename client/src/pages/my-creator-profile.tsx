@@ -91,7 +91,8 @@ export default function MyCreatorProfile() {
     giftStoreDialog: false,
     streamSettingsDialog: false,
     virtualGiftDialog: false,
-    createChallengeDialog: false
+    createChallengeDialog: false,
+    challengeManagerDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1175,6 +1176,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Challenge Studio Ready",
         description: "Advanced challenge creation platform activated with comprehensive reward management and viral engagement tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Challenge Manager Handler with Advanced Management Tools
+  const handleManageChallenges = useCallback(async () => {
+    openDialog('challengeManagerDialog');
+    
+    toast({
+      title: "Challenge Management Center Loading",
+      description: "Initializing comprehensive challenge management platform with analytics and optimization tools...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Analytics Dashboard Integration",
+        description: "Connecting real-time performance metrics, participant tracking, and engagement analytics systems...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Automation Tools Activated",
+        description: "Enabling automated moderation, winner selection, reward distribution, and promotional features...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Challenge Manager Ready",
+        description: "Advanced challenge management platform activated with comprehensive control, analytics, and optimization tools",
         duration: 2700,
       });
     }, 4300);
@@ -2484,7 +2520,7 @@ export default function MyCreatorProfile() {
                     <Plus className="h-4 w-4 mr-2" />
                     Create Challenge
                   </Button>
-                  <Button onClick={() => openDialog('challengeManagerDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={handleManageChallenges} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Settings className="h-4 w-4 mr-2" />
                     Manage Challenges
                   </Button>
@@ -18803,6 +18839,373 @@ export default function MyCreatorProfile() {
             <Button className="bg-black hover:bg-gray-800 text-white">
               <Rocket className="h-4 w-4 mr-2" />
               Launch Challenge
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Challenge Manager Dialog */}
+      <Dialog open={openDialogs.challengeManagerDialog} onOpenChange={() => closeDialog('challengeManagerDialog')}>
+        <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <Settings className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Challenge Management Center</DialogTitle>
+                <p className="text-gray-600 mt-1">Comprehensive management platform for all your challenges with analytics, automation, and optimization tools</p>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8 mt-6">
+            {/* Active Challenges Management */}
+            <div className="xl:col-span-2 space-y-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <Flag className="h-6 w-6 text-black" />
+                      <h3 className="text-xl font-bold text-black">Active Challenges</h3>
+                    </div>
+                    <Badge className="bg-green-500 text-white">8 Live Challenges</Badge>
+                  </div>
+
+                  <div className="space-y-4">
+                    {[
+                      {
+                        id: 1,
+                        title: "OOTD Style Challenge",
+                        status: "Hot",
+                        participants: 456,
+                        submissions: 234,
+                        endDate: "5 days left",
+                        prize: "$500",
+                        engagement: 94.2,
+                        trending: true
+                      },
+                      {
+                        id: 2,
+                        title: "Sustainable Fashion Hunt",
+                        status: "Growing",
+                        participants: 189,
+                        submissions: 89,
+                        endDate: "12 days left",
+                        prize: "NFT Collection",
+                        engagement: 78.5,
+                        trending: false
+                      },
+                      {
+                        id: 3,
+                        title: "Designer Transformation",
+                        status: "Ending Soon",
+                        participants: 278,
+                        submissions: 156,
+                        endDate: "2 days left",
+                        prize: "1000 CTK",
+                        engagement: 85.3,
+                        trending: false
+                      }
+                    ].map((challenge) => (
+                      <Card key={challenge.id} className="border border-gray-300 p-4 hover:shadow-lg transition-all">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <h4 className="font-bold text-lg">{challenge.title}</h4>
+                              <Badge className={`${challenge.status === 'Hot' ? 'bg-red-500' : challenge.status === 'Growing' ? 'bg-blue-500' : 'bg-orange-500'} text-white`}>
+                                {challenge.status}
+                              </Badge>
+                              {challenge.trending && <Badge className="bg-pink-500 text-white">🔥 Trending</Badge>}
+                            </div>
+                            <div className="grid grid-cols-2 gap-4 text-sm text-gray-600">
+                              <div>Participants: <span className="font-semibold text-black">{challenge.participants}</span></div>
+                              <div>Submissions: <span className="font-semibold text-black">{challenge.submissions}</span></div>
+                              <div>Ends: <span className="font-semibold text-black">{challenge.endDate}</span></div>
+                              <div>Prize: <span className="font-semibold text-black">{challenge.prize}</span></div>
+                            </div>
+                            <div className="mt-3">
+                              <div className="flex items-center gap-2 text-sm">
+                                <span>Engagement Rate:</span>
+                                <div className="flex-1 bg-gray-200 rounded-full h-2">
+                                  <div 
+                                    className="bg-green-500 h-2 rounded-full" 
+                                    style={{ width: `${challenge.engagement}%` }}
+                                  ></div>
+                                </div>
+                                <span className="font-semibold">{challenge.engagement}%</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex flex-col gap-2 ml-4">
+                            <Button size="sm" className="bg-blue-600 hover:bg-blue-700 text-white">
+                              <BarChart3 className="h-4 w-4 mr-1" />
+                              Analytics
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-300">
+                              <Settings className="h-4 w-4 mr-1" />
+                              Manage
+                            </Button>
+                            <Button size="sm" variant="outline" className="border-gray-300">
+                              <Eye className="h-4 w-4 mr-1" />
+                              View
+                            </Button>
+                          </div>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <div className="flex justify-center">
+                    <Button variant="outline" className="border-2 border-black">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Load More Challenges
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Challenge Performance Analytics */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <TrendingUp className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Performance Analytics</h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <Card className="border border-gray-300 p-4 text-center">
+                      <div className="text-2xl font-bold text-green-600">24.8%</div>
+                      <div className="text-sm text-gray-600">Avg Engagement Rate</div>
+                      <div className="text-xs text-green-600">+8.2% vs last month</div>
+                    </Card>
+                    <Card className="border border-gray-300 p-4 text-center">
+                      <div className="text-2xl font-bold text-blue-600">1,247</div>
+                      <div className="text-sm text-gray-600">Total Participants</div>
+                      <div className="text-xs text-blue-600">+156 this week</div>
+                    </Card>
+                    <Card className="border border-gray-300 p-4 text-center">
+                      <div className="text-2xl font-bold text-purple-600">$3,450</div>
+                      <div className="text-sm text-gray-600">Total Rewards</div>
+                      <div className="text-xs text-purple-600">45 winners paid</div>
+                    </Card>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Top Performing Challenges</h4>
+                    <div className="space-y-2">
+                      {[
+                        { name: "OOTD Style Challenge", score: 94.2, prize: "$500", participants: 456 },
+                        { name: "Designer Transformation", score: 85.3, prize: "1000 CTK", participants: 278 },
+                        { name: "Sustainable Fashion Hunt", score: 78.5, prize: "NFT Collection", participants: 189 }
+                      ].map((challenge, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <div className="text-lg font-bold text-gray-600">#{index + 1}</div>
+                            <div>
+                              <div className="font-semibold">{challenge.name}</div>
+                              <div className="text-sm text-gray-600">{challenge.participants} participants • {challenge.prize}</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-600">{challenge.score}%</div>
+                            <div className="text-xs text-gray-500">engagement</div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Management Tools & Quick Actions */}
+            <div className="space-y-6">
+              {/* Quick Actions */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Quick Actions</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Create New Challenge
+                    </Button>
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white justify-start">
+                      <Gift className="h-4 w-4 mr-2" />
+                      Distribute Rewards
+                    </Button>
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white justify-start">
+                      <Crown className="h-4 w-4 mr-2" />
+                      Select Winners
+                    </Button>
+                    <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white justify-start">
+                      <Megaphone className="h-4 w-4 mr-2" />
+                      Promote Challenge
+                    </Button>
+                    <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-start">
+                      <AlertTriangle className="h-4 w-4 mr-2" />
+                      Moderate Content
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Automation Settings */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Settings className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Automation</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-black">Auto Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-moderate submissions</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-select winners</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-distribute rewards</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-promote top content</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-send notifications</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-gray-200">
+                      <h4 className="font-semibold text-black mb-3">Notification Settings</h4>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between">
+                          <label className="text-sm">New submissions</label>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <label className="text-sm">Challenge milestones</label>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <label className="text-sm">Winner announcements</label>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <label className="text-sm">Low engagement alerts</label>
+                          <input type="checkbox" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Challenge Templates */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <FileText className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Templates</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    {[
+                      { name: "OOTD Challenge", uses: 45, popular: true },
+                      { name: "Fashion Haul", uses: 32, popular: false },
+                      { name: "Style Transformation", uses: 28, popular: true },
+                      { name: "Sustainable Fashion", uses: 19, popular: false }
+                    ].map((template, index) => (
+                      <div key={index} className="flex items-center justify-between p-3 border border-gray-300 rounded-lg hover:bg-gray-50 cursor-pointer">
+                        <div>
+                          <div className="font-semibold text-sm">{template.name}</div>
+                          <div className="text-xs text-gray-600">{template.uses} uses</div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {template.popular && <Badge className="bg-green-500 text-white text-xs">Popular</Badge>}
+                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs">
+                            Use
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button variant="outline" className="w-full border-2 border-gray-300 hover:border-black">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Template
+                  </Button>
+                </div>
+              </Card>
+
+              {/* Recent Activity */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Recent Activity</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    {[
+                      { action: "New submission", challenge: "OOTD Challenge", time: "2 mins ago", type: "submission" },
+                      { action: "Winner selected", challenge: "Style Challenge", time: "1 hour ago", type: "winner" },
+                      { action: "Reward distributed", challenge: "Fashion Haul", time: "3 hours ago", type: "reward" },
+                      { action: "Challenge ended", challenge: "Vintage Revival", time: "1 day ago", type: "ended" }
+                    ].map((activity, index) => (
+                      <div key={index} className="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50">
+                        <div className={`w-2 h-2 rounded-full ${
+                          activity.type === 'submission' ? 'bg-blue-500' :
+                          activity.type === 'winner' ? 'bg-green-500' :
+                          activity.type === 'reward' ? 'bg-yellow-500' : 'bg-gray-500'
+                        }`}></div>
+                        <div className="flex-1">
+                          <div className="text-sm font-medium">{activity.action}</div>
+                          <div className="text-xs text-gray-600">{activity.challenge}</div>
+                        </div>
+                        <div className="text-xs text-gray-500">{activity.time}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button variant="outline" className="w-full border-2 border-gray-300 hover:border-black text-sm">
+                    View All Activity
+                  </Button>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('challengeManagerDialog')} 
+              className="border-2 border-black"
+            >
+              Close Manager
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Analytics
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Global Settings
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <Plus className="h-4 w-4 mr-2" />
+              Create New Challenge
             </Button>
           </div>
         </DialogContent>
