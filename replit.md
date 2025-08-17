@@ -8,6 +8,7 @@ Preferred communication style: Simple, everyday language.
 Development mode: Auto-login enabled for faster development (bypasses authentication in non-production environments).
 Design approach: User absolutely requires clean, static designs without ANY animations or hover effects whatsoever.
 Color scheme: Black backgrounds with white text and white accents consistently applied across all platform components.
+Single Personal Spaces Philosophy: ALL interactive features must use single personal space approach only (never multiple spaces) - this is critical for maintaining intimate creator-follower connections and preventing creator overwhelm.
 
 ## Recent Changes
 - **PERSONAL WATCH PARTY PLATFORM - January 2025**: Single intimate synchronized viewing experience for creator-follower connections:

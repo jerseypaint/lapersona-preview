@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -41,41 +41,51 @@ export default function MyCreatorProfile() {
   const { toast } = useToast();
 
   const [selectedTab, setSelectedTab] = useState("posts");
-  const [showCreateStoryHighlight, setShowCreateStoryHighlight] = useState(false);
-  const [showEditProfile, setShowEditProfile] = useState(false);
-  const [showAnalytics, setShowAnalytics] = useState(false);
-  const [showTokenManager, setShowTokenManager] = useState(false);
-  const [showContentStudio, setShowContentStudio] = useState(false);
+  
+  // Consolidated dialog state for better performance
+  const [dialogStates, setDialogStates] = useState({
+    createStoryHighlight: false,
+    editProfile: false,
+    analytics: false,
+    tokenManager: false,
+    contentStudio: false,
+    nftStudio: false,
+    charityManager: false,
+    liveStudio: false,
+    giftStore: false,
+    createCampaign: false,
+    donateDialog: false,
+    goLiveDialog: false,
+    scheduleStreamDialog: false,
+    uploadPhotoDialog: false,
+    uploadVideoDialog: false,
+    createReelDialog: false,
+    editProfileDialog: false,
+    analyticsDialog: false,
+    revenueDashboard: false,
+    addProductDialog: false,
+    inventoryDialog: false,
+    tokenDetailsDialog: false,
+    createChallengeDialog: false,
+    challengeManagerDialog: false,
+    createChatRoomDialog: false,
+    chatRoomManagerDialog: false,
+    createWatchPartyDialog: false,
+    watchPartyManagerDialog: false
+  });
 
+  const openDialog = useCallback((dialogName: string) => {
+    setDialogStates(prev => ({ ...prev, [dialogName]: true }));
+  }, []);
 
-  const [showNFTStudio, setShowNFTStudio] = useState(false);
-  const [showCharityManager, setShowCharityManager] = useState(false);
-  const [showLiveStudio, setShowLiveStudio] = useState(false);
-  const [showGiftStore, setShowGiftStore] = useState(false);
-  const [showCreateCampaign, setShowCreateCampaign] = useState(false);
-  const [showDonateDialog, setShowDonateDialog] = useState(false);
-  const [showGoLiveDialog, setShowGoLiveDialog] = useState(false);
-  const [showScheduleStreamDialog, setShowScheduleStreamDialog] = useState(false);
-  const [showUploadPhotoDialog, setShowUploadPhotoDialog] = useState(false);
-  const [showUploadVideoDialog, setShowUploadVideoDialog] = useState(false);
-  const [showCreateReelDialog, setShowCreateReelDialog] = useState(false);
-  const [showEditProfileDialog, setShowEditProfileDialog] = useState(false);
-  const [showAnalyticsDialog, setShowAnalyticsDialog] = useState(false);
-  const [showRevenueDashboard, setShowRevenueDashboard] = useState(false);
-  const [showAddProductDialog, setShowAddProductDialog] = useState(false);
-  const [showInventoryDialog, setShowInventoryDialog] = useState(false);
-  const [showTokenDetailsDialog, setShowTokenDetailsDialog] = useState(false);
-  const [showCreateChallengeDialog, setShowCreateChallengeDialog] = useState(false);
-  const [showChallengeManagerDialog, setShowChallengeManagerDialog] = useState(false);
-  const [showCreateChatRoomDialog, setShowCreateChatRoomDialog] = useState(false);
-  const [showChatRoomManagerDialog, setShowChatRoomManagerDialog] = useState(false);
-  const [showCreateWatchPartyDialog, setShowCreateWatchPartyDialog] = useState(false);
-  const [showWatchPartyManagerDialog, setShowWatchPartyManagerDialog] = useState(false);
+  const closeDialog = useCallback((dialogName: string) => {
+    setDialogStates(prev => ({ ...prev, [dialogName]: false }));
+  }, []);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
-  const handleCreateStoryHighlight = async () => {
-    setShowCreateStoryHighlight(true);
+  const handleCreateStoryHighlight = useCallback(async () => {
+    openDialog('createStoryHighlight');
     
     // Phase 1: Initializing Story Highlights Intelligence
     toast({
@@ -128,11 +138,11 @@ export default function MyCreatorProfile() {
         duration: 3100,
       });
     }, 5500);
-  };
+  }, [openDialog, toast]);
 
   // Enhanced Edit Profile with AI-powered optimization
-  const handleEditProfile = async () => {
-    setShowEditProfile(true);
+  const handleEditProfile = useCallback(async () => {
+    openDialog('editProfile');
     
     toast({
       title: "Profile Intelligence Activating",
@@ -163,11 +173,11 @@ export default function MyCreatorProfile() {
         duration: 2700,
       });
     }, 3600);
-  };
+  }, [openDialog, toast]);
 
   // Advanced Analytics Dashboard
-  const handleAnalytics = async () => {
-    setShowAnalytics(true);
+  const handleAnalytics = useCallback(async () => {
+    openDialog('analytics');
     
     toast({
       title: "Analytics Intelligence Initializing",
@@ -202,7 +212,7 @@ export default function MyCreatorProfile() {
 
   // Token Management System
   const handleTokenManager = async () => {
-    setShowTokenManager(true);
+    openDialog('tokenManager');
     
     toast({
       title: "Token Intelligence Activating",
@@ -237,7 +247,7 @@ export default function MyCreatorProfile() {
 
   // Content Creation Studio
   const handleContentStudio = async () => {
-    setShowContentStudio(true);
+    openDialog('contentStudio');
     
     toast({
       title: "Content Studio Intelligence",
@@ -291,7 +301,7 @@ export default function MyCreatorProfile() {
 
   // NFT Creation Studio
   const handleNFTStudio = async () => {
-    setShowNFTStudio(true);
+    openDialog('nftStudio');
     
     toast({
       title: "NFT Studio Intelligence",
@@ -510,11 +520,11 @@ export default function MyCreatorProfile() {
               {/* Enhanced Action Buttons */}
               <div className="space-y-4 mt-8">
                 <div className="flex flex-wrap gap-3">
-                  <Button onClick={() => setShowEditProfileDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
+                  <Button onClick={() => openDialog('editProfileDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <Edit className="h-5 w-5 mr-2" />
                     Edit Profile & Settings
                   </Button>
-                  <Button onClick={() => setShowAnalyticsDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
+                  <Button onClick={() => openDialog('analyticsDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-6 py-3 border-2 border-black">
                     <BarChart3 className="h-5 w-5 mr-2" />
                     Analytics Hub
                   </Button>
@@ -2125,11 +2135,11 @@ export default function MyCreatorProfile() {
                   <p className="text-sm text-gray-600 mt-1">One intimate space where all your followers watch together</p>
                 </div>
                 <div className="flex gap-3">
-                  <Button onClick={() => setShowCreateWatchPartyDialog(true)} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
+                  <Button onClick={() => openDialog('createWatchPartyDialog')} className="bg-purple-600 hover:bg-purple-700 text-white shadow-lg font-semibold">
                     <Play className="h-4 w-4 mr-2" />
                     Start Your Party
                   </Button>
-                  <Button onClick={() => setShowWatchPartyManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={() => openDialog('watchPartyManagerDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Settings className="h-4 w-4 mr-2" />
                     Party Settings
                   </Button>
