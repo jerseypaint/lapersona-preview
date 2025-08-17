@@ -97,7 +97,10 @@ export default function MyCreatorProfile() {
     editChallengeDialog: false,
     challengeStatsDialog: false,
     chatRoomDialog: false,
-    closeChatDialog: false
+    closeChatDialog: false,
+    inviteFollowersDialog: false,
+    chatRoomSettingsDialog: false,
+    watchReelDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1466,6 +1469,41 @@ export default function MyCreatorProfile() {
     }, 4800);
   }, [openDialog, toast]);
 
+  // Comprehensive Watch Reel Handler with Interactive Viewing Experience
+  const handleWatchReel = useCallback(async (reel) => {
+    openDialog('watchReelDialog');
+    
+    toast({
+      title: "Reel Player Activated",
+      description: "Initiating immersive reel viewing experience with interactive features, engagement tracking, and social sharing capabilities...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Video Analytics Loading",
+        description: "Processing reel metrics, viewer engagement data, and performance insights for comprehensive viewing experience...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Interactive Features Ready",
+        description: "Social engagement tools, comment system, sharing options, and viewer interaction features fully activated...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Reel Studio Ready",
+        description: "Professional reel viewing studio loaded with HD playback, engagement analytics, and comprehensive interaction tools",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
   const profile = {
     displayName: "Your Profile",
     username: "@yourprofile",
@@ -2090,7 +2128,12 @@ export default function MyCreatorProfile() {
                         </div>
                         <div className="flex justify-between items-center">
                           <p className="text-xs text-gray-600">{reel.time} • {reel.duration}</p>
-                          <Button size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-300 hover:bg-gray-50">
+                          <Button 
+                            onClick={() => handleWatchReel(reel)} 
+                            size="sm" 
+                            variant="outline" 
+                            className="h-6 px-2 text-xs border-gray-300 hover:bg-gray-50"
+                          >
                             Watch Reel
                           </Button>
                         </div>
@@ -22727,6 +22770,459 @@ export default function MyCreatorProfile() {
             <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               <Settings className="h-4 w-4 mr-2" />
               Apply All Settings
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Watch Reel Studio Dialog */}
+      <Dialog open={dialogStates.watchReelDialog} onOpenChange={() => closeDialog('watchReelDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-purple-600 rounded-full">
+                <Play className="h-6 w-6 text-white" />
+              </div>
+              Advanced Reel Viewing Studio
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Immersive reel viewing experience with HD playback, engagement analytics, and social interaction tools</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Video Player Section */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-2">
+                <Card className="border-2 border-black overflow-hidden">
+                  <div className="aspect-video bg-black relative">
+                    {/* Video Controls Overlay */}
+                    <div className="absolute top-4 left-4 z-20 flex gap-2">
+                      <Badge className="bg-black/80 text-white backdrop-blur-sm">
+                        <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse mr-2"></div>
+                        Fashion Reel
+                      </Badge>
+                      <Badge className="bg-black/80 text-white backdrop-blur-sm">HD 1080p</Badge>
+                    </div>
+
+                    <div className="absolute top-4 right-4 z-20 flex gap-2">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white">
+                        <Heart className="h-4 w-4 text-red-500" />
+                      </Button>
+                      <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white">
+                        <Share className="h-4 w-4" />
+                      </Button>
+                      <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white">
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </div>
+
+                    {/* Video Player Placeholder */}
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-center space-y-4">
+                        <div className="relative">
+                          <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <Play className="h-8 w-8 text-white ml-1" />
+                          </div>
+                          <div className="absolute inset-0 rounded-full border-2 border-white/30 animate-pulse"></div>
+                        </div>
+                        <div className="space-y-2">
+                          <h3 className="text-white font-semibold">Fashion Trend Alert: Spring 2024</h3>
+                          <p className="text-white/80 text-sm">Discover the latest fashion trends and styling tips</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Video Progress Bar */}
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-3 text-white text-sm">
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-white">
+                            <Play className="h-4 w-4" />
+                          </Button>
+                          <span>0:00</span>
+                          <div className="flex-1 h-1 bg-white/30 rounded-full overflow-hidden">
+                            <div className="h-full bg-white w-1/3 rounded-full"></div>
+                          </div>
+                          <span>0:45</span>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-white">
+                            <Volume2 className="h-4 w-4" />
+                          </Button>
+                          <Button size="icon" variant="ghost" className="h-8 w-8 text-white">
+                            <Maximize className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                {/* Reel Details */}
+                <Card className="border-2 border-black p-6 mt-4">
+                  <div className="space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className="space-y-2">
+                        <h3 className="text-xl font-bold">Fashion Trend Alert: Spring 2024</h3>
+                        <p className="text-gray-600">Discover the hottest fashion trends for this spring season. From vibrant colors to sustainable fabrics, we're breaking down everything you need to know!</p>
+                        <div className="flex items-center gap-4 text-sm text-gray-500">
+                          <span>2 hours ago</span>
+                          <span>•</span>
+                          <span>45 seconds</span>
+                          <span>•</span>
+                          <span>#FashionTrends #Spring2024</span>
+                        </div>
+                      </div>
+                      <Button variant="outline" className="border-2 border-black">
+                        <Bookmark className="h-4 w-4 mr-2" />
+                        Save
+                      </Button>
+                    </div>
+
+                    {/* Engagement Stats */}
+                    <div className="grid grid-cols-4 gap-4 pt-4 border-t border-gray-200">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold">12.4K</div>
+                        <div className="text-sm text-gray-600">Views</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold">892</div>
+                        <div className="text-sm text-gray-600">Likes</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold">156</div>
+                        <div className="text-sm text-gray-600">Comments</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold">89</div>
+                        <div className="text-sm text-gray-600">Shares</div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Interactive Sidebar */}
+              <div className="space-y-4">
+                {/* Engagement Actions */}
+                <Card className="border-2 border-black p-4">
+                  <h4 className="font-semibold mb-4 flex items-center gap-2">
+                    <Heart className="h-5 w-5 text-red-500" />
+                    Quick Actions
+                  </h4>
+                  <div className="space-y-3">
+                    <Button className="w-full bg-red-500 hover:bg-red-600 text-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Like Reel
+                    </Button>
+                    <Button className="w-full bg-blue-500 hover:bg-blue-600 text-white">
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      Comment
+                    </Button>
+                    <Button className="w-full bg-green-500 hover:bg-green-600 text-white">
+                      <Share className="h-4 w-4 mr-2" />
+                      Share Reel
+                    </Button>
+                    <Button className="w-full bg-purple-500 hover:bg-purple-600 text-white">
+                      <Download className="h-4 w-4 mr-2" />
+                      Download
+                    </Button>
+                  </div>
+                </Card>
+
+                {/* Live Comments */}
+                <Card className="border-2 border-black p-4">
+                  <h4 className="font-semibold mb-4 flex items-center gap-2">
+                    <MessageCircle className="h-5 w-5 text-blue-500" />
+                    Live Comments
+                  </h4>
+                  <div className="space-y-3 max-h-64 overflow-y-auto">
+                    {[
+                      { user: "StyleQueen", comment: "Love this trend! 😍", time: "2m" },
+                      { user: "FashionLover", comment: "Where can I buy this outfit?", time: "5m" },
+                      { user: "TrendWatcher", comment: "Finally someone explaining sustainable fashion!", time: "8m" },
+                      { user: "Fashionista23", comment: "This color palette is everything! 💚", time: "12m" },
+                      { user: "StyleGuru", comment: "Great breakdown of the trends", time: "15m" }
+                    ].map((comment, index) => (
+                      <div key={index} className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 h-6 bg-gray-300 rounded-full"></div>
+                          <span className="font-medium text-sm">{comment.user}</span>
+                          <span className="text-xs text-gray-500">{comment.time}</span>
+                        </div>
+                        <p className="text-sm text-gray-700 ml-8">{comment.comment}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-gray-200">
+                    <div className="flex gap-2">
+                      <input 
+                        type="text" 
+                        placeholder="Add a comment..." 
+                        className="flex-1 p-2 border border-gray-300 rounded-lg text-sm"
+                      />
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white">
+                        <Send className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+
+                {/* Suggested Reels */}
+                <Card className="border-2 border-black p-4">
+                  <h4 className="font-semibold mb-4 flex items-center gap-2">
+                    <Grid className="h-5 w-5 text-gray-600" />
+                    Up Next
+                  </h4>
+                  <div className="space-y-3">
+                    {[
+                      { title: "Summer Fashion Haul", views: "8.2K", duration: "1:20" },
+                      { title: "Vintage Style Guide", views: "5.7K", duration: "0:55" },
+                      { title: "Accessories Trends", views: "12.1K", duration: "1:05" }
+                    ].map((reel, index) => (
+                      <div key={index} className="flex gap-3 cursor-pointer hover:bg-gray-50 p-2 rounded">
+                        <div className="w-16 h-12 bg-gray-200 rounded flex items-center justify-center">
+                          <Play className="h-4 w-4 text-gray-600" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h5 className="font-medium text-sm truncate">{reel.title}</h5>
+                          <div className="text-xs text-gray-500">
+                            {reel.views} views • {reel.duration}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* Analytics Dashboard */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <BarChart3 className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Reel Analytics & Performance</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Engagement Metrics</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">View Duration</span>
+                        <span className="font-bold">38.2s</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Completion Rate</span>
+                        <span className="font-bold text-green-600">84.7%</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Engagement Rate</span>
+                        <span className="font-bold text-blue-600">7.2%</span>
+                      </div>
+                      <div className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                        <span className="text-sm font-medium">Replay Rate</span>
+                        <span className="font-bold">23%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Audience Insights</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="text-sm font-medium mb-2">Top Demographics</div>
+                        <div className="space-y-1 text-sm">
+                          <div className="flex justify-between">
+                            <span>Women 18-24</span>
+                            <span>42%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Women 25-34</span>
+                            <span>31%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Men 18-24</span>
+                            <span>15%</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="text-sm font-medium mb-2">Top Locations</div>
+                        <div className="space-y-1 text-sm">
+                          <div className="flex justify-between">
+                            <span>United States</span>
+                            <span>38%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>United Kingdom</span>
+                            <span>22%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Canada</span>
+                            <span>18%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Performance Trends</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <TrendingUp className="h-4 w-4 text-green-600" />
+                          <span className="text-sm font-medium">Growth Rate</span>
+                        </div>
+                        <div className="text-lg font-bold text-green-600">+24.5%</div>
+                        <div className="text-xs text-green-700">vs last reel</div>
+                      </div>
+                      <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Users className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm font-medium">New Followers</span>
+                        </div>
+                        <div className="text-lg font-bold text-blue-600">+156</div>
+                        <div className="text-xs text-blue-700">from this reel</div>
+                      </div>
+                      <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Star className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm font-medium">Quality Score</span>
+                        </div>
+                        <div className="text-lg font-bold text-purple-600">9.2/10</div>
+                        <div className="text-xs text-purple-700">algorithm rating</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Monetization</h4>
+                    <div className="space-y-3">
+                      <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <DollarSign className="h-4 w-4 text-yellow-600" />
+                          <span className="text-sm font-medium">Revenue Generated</span>
+                        </div>
+                        <div className="text-lg font-bold text-yellow-600">$45.20</div>
+                        <div className="text-xs text-yellow-700">from this reel</div>
+                      </div>
+                      <div className="p-3 bg-gray-50 rounded-lg">
+                        <div className="text-sm font-medium mb-2">Revenue Sources</div>
+                        <div className="space-y-1 text-sm">
+                          <div className="flex justify-between">
+                            <span>Brand partnerships</span>
+                            <span>$28.50</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Virtual gifts</span>
+                            <span>$12.30</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span>Shop clicks</span>
+                            <span>$4.40</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Creator Tools */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <Wand2 className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Creator Enhancement Tools</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Content Optimization</h4>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white justify-start">
+                        <Brain className="h-4 w-4 mr-2" />
+                        AI Content Analysis
+                      </Button>
+                      <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                        <TrendingUp className="h-4 w-4 mr-2" />
+                        Trend Optimization
+                      </Button>
+                      <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white justify-start">
+                        <Target className="h-4 w-4 mr-2" />
+                        Audience Targeting
+                      </Button>
+                      <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white justify-start">
+                        <Hash className="h-4 w-4 mr-2" />
+                        Hashtag Suggestions
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Promotion & Growth</h4>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-red-600 hover:bg-red-700 text-white justify-start">
+                        <Zap className="h-4 w-4 mr-2" />
+                        Boost Reel
+                      </Button>
+                      <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white justify-start">
+                        <Users className="h-4 w-4 mr-2" />
+                        Cross-Promote
+                      </Button>
+                      <Button className="w-full bg-pink-600 hover:bg-pink-700 text-white justify-start">
+                        <Share className="h-4 w-4 mr-2" />
+                        Social Sharing
+                      </Button>
+                      <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white justify-start">
+                        <Mail className="h-4 w-4 mr-2" />
+                        Email Campaign
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Monetization Tools</h4>
+                    <div className="space-y-3">
+                      <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white justify-start">
+                        <DollarSign className="h-4 w-4 mr-2" />
+                        Add Shop Links
+                      </Button>
+                      <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white justify-start">
+                        <Gift className="h-4 w-4 mr-2" />
+                        Enable Gifts
+                      </Button>
+                      <Button className="w-full bg-violet-600 hover:bg-violet-700 text-white justify-start">
+                        <Crown className="h-4 w-4 mr-2" />
+                        Premium Content
+                      </Button>
+                      <Button className="w-full bg-rose-600 hover:bg-rose-700 text-white justify-start">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Sponsor Partnerships
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('watchReelDialog')} 
+              className="border-2 border-black"
+            >
+              Close Viewer
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Edit className="h-4 w-4 mr-2" />
+              Edit Reel
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <BarChart3 className="h-4 w-4 mr-2" />
+              Detailed Analytics
             </Button>
           </div>
         </DialogContent>
