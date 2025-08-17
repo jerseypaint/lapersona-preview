@@ -98,6 +98,7 @@ const CreatorMonetizationHub = lazy(() => import("@/pages/creator-monetization-h
 const SingleSpaceWatchParty = lazy(() => import("@/pages/single-space-watch-party"));
 const SingleSpacePhilosophy = lazy(() => import("@/pages/single-space-philosophy"));
 const SingleSpaceConfirmation = lazy(() => import("@/pages/single-space-confirmation"));
+const WatchPartyStatus = lazy(() => import("@/pages/watch-party-status"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -167,6 +168,7 @@ function Router() {
           <Route path="/watch-party" component={SingleSpaceWatchParty} />
           <Route path="/single-space-philosophy" component={SingleSpacePhilosophy} />
           <Route path="/single-space-confirmation" component={SingleSpaceConfirmation} />
+          <Route path="/watch-party-status" component={WatchPartyStatus} />
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
           <Route path="/ultimate-fashion-platform" component={UltimateFashionPlatform} />
