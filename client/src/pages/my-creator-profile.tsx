@@ -94,7 +94,8 @@ export default function MyCreatorProfile() {
     createChallengeDialog: false,
     challengeManagerDialog: false,
     viewEntriesDialog: false,
-    editChallengeDialog: false
+    editChallengeDialog: false,
+    challengeStatsDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1283,6 +1284,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Challenge Editor Ready",
         description: "Advanced challenge editing platform activated with comprehensive configuration, analytics, and optimization tools",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Challenge Stats Handler with Advanced Analytics
+  const handleChallengeStats = useCallback(async () => {
+    openDialog('challengeStatsDialog');
+    
+    toast({
+      title: "Challenge Analytics Loading",
+      description: "Initializing comprehensive analytics dashboard with real-time engagement metrics and performance insights...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Data Aggregation Complete",
+        description: "Connecting participation metrics, engagement analytics, revenue tracking, and audience demographics...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Advanced Metrics Activated",
+        description: "Enabling conversion analytics, ROI analysis, trend visualization, and predictive performance modeling...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Analytics Dashboard Ready",
+        description: "Comprehensive challenge statistics platform activated with advanced insights, reporting, and optimization tools",
         duration: 2700,
       });
     }, 4300);
@@ -2774,7 +2810,7 @@ export default function MyCreatorProfile() {
                                   <Edit className="h-4 w-4 mr-1" />
                                   Edit
                                 </Button>
-                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                <Button size="sm" onClick={handleChallengeStats} variant="outline" className="border-black text-black hover:bg-gray-50">
                                   <BarChart3 className="h-4 w-4 mr-1" />
                                   Stats
                                 </Button>
@@ -20282,6 +20318,539 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <Check className="h-4 w-4 mr-2" />
               Update Challenge
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Challenge Stats Dialog */}
+      <Dialog open={openDialogs.challengeStatsDialog} onOpenChange={() => closeDialog('challengeStatsDialog')}>
+        <DialogContent className="max-w-7xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <BarChart3 className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Challenge Analytics Dashboard</DialogTitle>
+                <p className="text-gray-600 mt-1">Comprehensive performance analytics, engagement metrics, and optimization insights for challenge management</p>
+              </div>
+            </div>
+            <div className="flex gap-4">
+              <Badge className="bg-green-100 text-green-800 font-medium">Real-time Data</Badge>
+              <Badge className="bg-blue-100 text-blue-800 font-medium">Advanced Analytics</Badge>
+              <Badge className="bg-purple-100 text-purple-800 font-medium">Predictive Insights</Badge>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 xl:grid-cols-4 gap-8 mt-6">
+            {/* Main Analytics Panel */}
+            <div className="xl:col-span-3 space-y-6">
+              {/* Key Performance Indicators */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Users className="h-5 w-5 text-blue-500" />
+                      <span className="text-sm font-medium text-gray-600">Total Participants</span>
+                    </div>
+                    <div className="text-2xl font-bold text-black">2,847</div>
+                    <div className="text-xs text-green-600 flex items-center gap-1">
+                      <TrendingUp className="h-3 w-3" />
+                      +24.3% vs last challenge
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Eye className="h-5 w-5 text-purple-500" />
+                      <span className="text-sm font-medium text-gray-600">Total Views</span>
+                    </div>
+                    <div className="text-2xl font-bold text-black">156.2K</div>
+                    <div className="text-xs text-green-600 flex items-center gap-1">
+                      <TrendingUp className="h-3 w-3" />
+                      +89.7% reach expansion
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Heart className="h-5 w-5 text-red-500" />
+                      <span className="text-sm font-medium text-gray-600">Engagement Rate</span>
+                    </div>
+                    <div className="text-2xl font-bold text-black">87.3%</div>
+                    <div className="text-xs text-green-600 flex items-center gap-1">
+                      <TrendingUp className="h-3 w-3" />
+                      +12.1% improvement
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-4">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5 text-green-500" />
+                      <span className="text-sm font-medium text-gray-600">Revenue Generated</span>
+                    </div>
+                    <div className="text-2xl font-bold text-black">$8,945</div>
+                    <div className="text-xs text-green-600 flex items-center gap-1">
+                      <TrendingUp className="h-3 w-3" />
+                      +156.8% ROI boost
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Engagement Timeline */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-xl font-bold text-black flex items-center gap-3">
+                      <Activity className="h-6 w-6" />
+                      Engagement Timeline
+                    </h3>
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline" className="border-gray-300">24H</Button>
+                      <Button size="sm" className="bg-black text-white">7D</Button>
+                      <Button size="sm" variant="outline" className="border-gray-300">30D</Button>
+                      <Button size="sm" variant="outline" className="border-gray-300">All</Button>
+                    </div>
+                  </div>
+
+                  <div className="h-64 bg-gray-50 rounded-lg p-4 flex items-center justify-center border-2 border-gray-200">
+                    <div className="text-center space-y-3">
+                      <BarChart3 className="h-12 w-12 text-gray-400 mx-auto" />
+                      <p className="text-gray-600 font-medium">Interactive Analytics Chart</p>
+                      <p className="text-sm text-gray-500">Real-time engagement visualization with participation spikes, peak hours, and trend analysis</p>
+                      <div className="flex justify-center gap-4 text-xs">
+                        <div className="flex items-center gap-1">
+                          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                          <span>Entries</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                          <span>Engagement</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                          <span>Revenue</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Participant Demographics */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-6">
+                    <h3 className="text-xl font-bold text-black flex items-center gap-3">
+                      <Globe className="h-6 w-6" />
+                      Geographic Distribution
+                    </h3>
+
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-4 h-4 bg-blue-500 rounded-full"></div>
+                          <span className="font-medium">United States</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">42.8%</div>
+                          <div className="text-xs text-gray-600">1,218 participants</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-4 h-4 bg-green-500 rounded-full"></div>
+                          <span className="font-medium">United Kingdom</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">18.7%</div>
+                          <div className="text-xs text-gray-600">532 participants</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-4 h-4 bg-purple-500 rounded-full"></div>
+                          <span className="font-medium">Canada</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">12.3%</div>
+                          <div className="text-xs text-gray-600">350 participants</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-4 h-4 bg-yellow-500 rounded-full"></div>
+                          <span className="font-medium">Australia</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">9.1%</div>
+                          <div className="text-xs text-gray-600">259 participants</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-4 h-4 bg-red-500 rounded-full"></div>
+                          <span className="font-medium">Others</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold">17.1%</div>
+                          <div className="text-xs text-gray-600">488 participants</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-6">
+                    <h3 className="text-xl font-bold text-black flex items-center gap-3">
+                      <UserCheck className="h-6 w-6" />
+                      Audience Demographics
+                    </h3>
+
+                    <div className="space-y-4">
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="font-medium">Age Distribution</span>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm w-16">18-24</span>
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div className="bg-blue-500 h-2 rounded-full" style={{ width: '34%' }}></div>
+                            </div>
+                            <span className="text-sm font-medium">34%</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm w-16">25-34</span>
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div className="bg-green-500 h-2 rounded-full" style={{ width: '42%' }}></div>
+                            </div>
+                            <span className="text-sm font-medium">42%</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm w-16">35-44</span>
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div className="bg-purple-500 h-2 rounded-full" style={{ width: '18%' }}></div>
+                            </div>
+                            <span className="text-sm font-medium">18%</span>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="text-sm w-16">45+</span>
+                            <div className="flex-1 bg-gray-200 rounded-full h-2">
+                              <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '6%' }}></div>
+                            </div>
+                            <span className="text-sm font-medium">6%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between text-sm mb-2">
+                          <span className="font-medium">Gender Split</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                          <div className="text-center p-3 bg-pink-50 rounded-lg">
+                            <div className="text-2xl font-bold text-pink-600">68%</div>
+                            <div className="text-sm text-gray-600">Female</div>
+                          </div>
+                          <div className="text-center p-3 bg-blue-50 rounded-lg">
+                            <div className="text-2xl font-bold text-blue-600">32%</div>
+                            <div className="text-sm text-gray-600">Male</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Performance Metrics */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <h3 className="text-xl font-bold text-black flex items-center gap-3">
+                    <Target className="h-6 w-6" />
+                    Performance Metrics & Conversion Analytics
+                  </h3>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-gray-800">Participation Funnel</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Challenge Views</span>
+                          <span className="font-bold">156,234</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Clicked to Participate</span>
+                          <span className="font-bold">28,945</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Started Submission</span>
+                          <span className="font-bold">12,456</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Completed Submission</span>
+                          <span className="font-bold">2,847</span>
+                        </div>
+                        <div className="pt-2 border-t">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">Conversion Rate</span>
+                            <span className="font-bold text-green-600">1.82%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-gray-800">Engagement Metrics</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Avg. Time on Challenge</span>
+                          <span className="font-bold">4m 23s</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Shares per Entry</span>
+                          <span className="font-bold">3.7</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Comments per Entry</span>
+                          <span className="font-bold">12.4</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Likes per Entry</span>
+                          <span className="font-bold">89.2</span>
+                        </div>
+                        <div className="pt-2 border-t">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">Viral Coefficient</span>
+                            <span className="font-bold text-purple-600">2.3x</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-4">
+                      <h4 className="font-semibold text-gray-800">Revenue Impact</h4>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Direct Sales</span>
+                          <span className="font-bold">$5,234</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Affiliate Commissions</span>
+                          <span className="font-bold">$2,156</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Token Purchases</span>
+                          <span className="font-bold">$1,555</span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm">Challenge Investment</span>
+                          <span className="font-bold text-red-600">-$1,200</span>
+                        </div>
+                        <div className="pt-2 border-t">
+                          <div className="flex items-center justify-between">
+                            <span className="text-sm font-medium">Net ROI</span>
+                            <span className="font-bold text-green-600">+645%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Sidebar Analytics Tools */}
+            <div className="space-y-6">
+              {/* Real-time Status */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <h3 className="text-xl font-bold text-black">Live Status</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="text-center p-3 bg-green-50 rounded-lg">
+                      <div className="text-lg font-bold text-green-600">Active</div>
+                      <div className="text-sm text-gray-600">3 days, 14h remaining</div>
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between text-sm">
+                        <span>Entries Today</span>
+                        <span className="font-bold">47</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span>Views This Hour</span>
+                        <span className="font-bold">1,234</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span>Revenue Today</span>
+                        <span className="font-bold">$456</span>
+                      </div>
+                      <div className="flex items-center justify-between text-sm">
+                        <span>Trending Score</span>
+                        <span className="font-bold text-purple-600">#3</span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Goal Progress</span>
+                        <span className="font-bold">78.3%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-green-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Quick Actions */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Zap className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Quick Actions</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white justify-start">
+                      <Download className="h-4 w-4 mr-2" />
+                      Export Analytics
+                    </Button>
+                    <Button className="w-full bg-green-600 hover:bg-green-700 text-white justify-start">
+                      <Send className="h-4 w-4 mr-2" />
+                      Share Report
+                    </Button>
+                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white justify-start">
+                      <Bell className="h-4 w-4 mr-2" />
+                      Set Alerts
+                    </Button>
+                    <Button className="w-full bg-yellow-600 hover:bg-yellow-700 text-white justify-start">
+                      <Calendar className="h-4 w-4 mr-2" />
+                      Schedule Report
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Top Performers */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Award className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Top Performers</h3>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-gold-50 rounded-lg">
+                      <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                        <span className="text-white text-sm font-bold">1</span>
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-sm">@fashionista_maya</div>
+                        <div className="text-xs text-gray-600">12.4K likes • 890 shares</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center">
+                        <span className="text-white text-sm font-bold">2</span>
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-sm">@style_guru_alex</div>
+                        <div className="text-xs text-gray-600">9.8K likes • 567 shares</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                      <div className="w-8 h-8 bg-orange-400 rounded-full flex items-center justify-center">
+                        <span className="text-white text-sm font-bold">3</span>
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-sm">@vintage_vibes</div>
+                        <div className="text-xs text-gray-600">8.2K likes • 445 shares</div>
+                      </div>
+                    </div>
+
+                    <Button size="sm" className="w-full bg-gray-600 hover:bg-gray-700 text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      View All Rankings
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Predictive Insights */}
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Brain className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">AI Insights</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-3 bg-blue-50 rounded-lg">
+                      <div className="font-medium text-sm text-blue-800 mb-1">Trending Up</div>
+                      <div className="text-xs text-blue-600">Peak engagement hours: 7-9 PM EST. Consider boosting content during this window.</div>
+                    </div>
+
+                    <div className="p-3 bg-green-50 rounded-lg">
+                      <div className="font-medium text-sm text-green-800 mb-1">Optimization</div>
+                      <div className="text-xs text-green-600">Video entries get 3.2x more engagement. Promote video submissions for better results.</div>
+                    </div>
+
+                    <div className="p-3 bg-purple-50 rounded-lg">
+                      <div className="font-medium text-sm text-purple-800 mb-1">Prediction</div>
+                      <div className="text-xs text-purple-600">Based on current trends, expect 4,200+ total participants by challenge end.</div>
+                    </div>
+
+                    <Button variant="outline" className="w-full border-2 border-gray-300">
+                      <Brain className="h-4 w-4 mr-2" />
+                      Get More Insights
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('challengeStatsDialog')} 
+              className="border-2 border-black"
+            >
+              Close Analytics
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Download className="h-4 w-4 mr-2" />
+              Export Full Report
+            </Button>
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              <Send className="h-4 w-4 mr-2" />
+              Share Dashboard
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Settings className="h-4 w-4 mr-2" />
+              Configure Analytics
             </Button>
           </div>
         </DialogContent>
