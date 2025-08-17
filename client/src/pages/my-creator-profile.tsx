@@ -709,8 +709,8 @@ export default function MyCreatorProfile() {
             <div className="bg-white rounded-2xl p-4 sm:p-6 lg:p-8 border-2 border-black shadow-xl">
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-8 mb-6 sm:mb-8">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-black text-black">Content Gallery</h3>
-                  <p className="text-gray-600 mt-1 text-sm sm:text-base">Share your latest fashion finds and style inspiration</p>
+                  <h3 className="text-xl sm:text-2xl font-black text-black">Content Creation Studio</h3>
+                  <p className="text-gray-600 mt-1 text-sm sm:text-base">Create and manage your content in your single personal space</p>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   <Button onClick={() => openDialog('uploadPhotoDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
@@ -724,6 +724,10 @@ export default function MyCreatorProfile() {
                   <Button onClick={() => openDialog('createReelDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Play className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Create </span>Reel
+                  </Button>
+                  <Button onClick={() => openDialog('contentStudio')} className="bg-blue-600 text-white hover:bg-blue-700 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                    <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
+                    <span className="hidden sm:inline">AI </span>Studio
                   </Button>
                 </div>
               </div>
