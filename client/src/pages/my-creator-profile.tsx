@@ -208,10 +208,10 @@ export default function MyCreatorProfile() {
         duration: 2600,
       });
     }, 4000);
-  };
+  }, [openDialog, toast]);
 
   // Token Management System
-  const handleTokenManager = async () => {
+  const handleTokenManager = useCallback(async () => {
     openDialog('tokenManager');
     
     toast({
@@ -243,10 +243,10 @@ export default function MyCreatorProfile() {
         duration: 2700,
       });
     }, 4200);
-  };
+  }, [openDialog, toast]);
 
   // Content Creation Studio
-  const handleContentStudio = async () => {
+  const handleContentStudio = useCallback(async () => {
     openDialog('contentStudio');
     
     toast({
@@ -278,12 +278,12 @@ export default function MyCreatorProfile() {
         duration: 2600,
       });
     }, 4300);
-  };
+  }, [openDialog, toast]);
 
 
 
   // Revenue Analytics (Integrated with Analytics Dashboard)
-  const handleRevenueDashboard = async () => {
+  const handleRevenueDashboard = useCallback(async () => {
     toast({
       title: "Revenue Analytics Processing",
       description: "Accessing comprehensive creator monetization and financial analytics data...",
@@ -297,10 +297,10 @@ export default function MyCreatorProfile() {
         duration: 2200,
       });
     }, 1800);
-  };
+  }, [toast]);
 
   // NFT Creation Studio
-  const handleNFTStudio = async () => {
+  const handleNFTStudio = useCallback(async () => {
     openDialog('nftStudio');
     
     toast({
@@ -332,7 +332,7 @@ export default function MyCreatorProfile() {
         duration: 2700,
       });
     }, 4600);
-  };
+  }, [openDialog, toast]);
 
 
 
@@ -713,15 +713,15 @@ export default function MyCreatorProfile() {
                   <p className="text-gray-600 mt-1 text-sm sm:text-base">Share your latest fashion finds and style inspiration</p>
                 </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
-                  <Button onClick={() => setShowUploadPhotoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={() => openDialog('uploadPhotoDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Camera className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Photo
                   </Button>
-                  <Button onClick={() => setShowUploadVideoDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={() => openDialog('uploadVideoDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Video className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Upload </span>Video
                   </Button>
-                  <Button onClick={() => setShowCreateReelDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
+                  <Button onClick={() => openDialog('createReelDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold px-4 sm:px-6 py-2 sm:py-3 border-2 border-black text-sm">
                     <Play className="h-4 w-4 sm:h-5 sm:w-5 mr-1 sm:mr-2" />
                     <span className="hidden sm:inline">Create </span>Reel
                   </Button>
