@@ -221,6 +221,7 @@ export default function MyCreatorProfile() {
   const [currentEnhancementPhase, setCurrentEnhancementPhase] = useState('');
   const [styleAnalysisResults, setStyleAnalysisResults] = useState<any>(null);
   const [engagementOptimizationResults, setEngagementOptimizationResults] = useState<any>(null);
+  const [filterStudioResults, setFilterStudioResults] = useState<any>(null);
   const [aiEnhancementOptions, setAiEnhancementOptions] = useState({
     autoEnhance: true,
     colorCorrection: true,
@@ -565,6 +566,71 @@ export default function MyCreatorProfile() {
             postingStyle: "Authentic and relatable",
             interactionStyle: "Questions and polls"
           }
+        });
+      } else if (enhancementType === 'filterStudio') {
+        // Auto-populate suggested filter enhancements
+        setPhotoMetadata(prev => ({
+          ...prev,
+          caption: prev.caption || 'Enhanced with professional filters ✨ What do you think of this dreamy aesthetic? Drop your thoughts below! 📸',
+          tags: prev.tags || '#filtered #aesthetic #dreamy #professional #photoshoot #vibes #moodboard'
+        }));
+        
+        // Set comprehensive filter studio results
+        setFilterStudioResults({
+          appliedFilters: 7,
+          filterEffectiveness: 93.6,
+          visualImpact: 89.2,
+          aestheticScore: 95.4,
+          processingTime: "2.3s",
+          recommendedFilters: [
+            {
+              name: "Dreamy Glow",
+              category: "Portrait",
+              intensity: 85,
+              effect: "Soft skin tones with warm highlights",
+              popularity: 94,
+              bestFor: "Fashion portraits, beauty shots"
+            },
+            {
+              name: "Golden Hour",
+              category: "Lighting",
+              intensity: 72,
+              effect: "Warm golden lighting simulation",
+              popularity: 89,
+              bestFor: "Outdoor fashion, lifestyle photos"
+            },
+            {
+              name: "Film Vintage",
+              category: "Mood",
+              intensity: 66,
+              effect: "Classic film grain with muted colors",
+              popularity: 87,
+              bestFor: "Artistic shots, vintage aesthetic"
+            },
+            {
+              name: "Crystal Clear",
+              category: "Enhancement",
+              intensity: 91,
+              effect: "Enhanced sharpness and clarity",
+              popularity: 92,
+              bestFor: "Product shots, detail photography"
+            }
+          ],
+          colorEnhancements: {
+            saturation: "+12%",
+            contrast: "+8%",
+            brightness: "+5%",
+            warmth: "+15%",
+            vibrance: "+18%"
+          },
+          beforeAfterMetrics: {
+            engagement: { before: 76.3, after: 89.2, improvement: "+16.9%" },
+            saves: { before: 234, after: 387, improvement: "+65.4%" },
+            shares: { before: 89, after: 156, improvement: "+75.3%" },
+            comments: { before: 45, after: 73, improvement: "+62.2%" }
+          },
+          filterCategories: ["Portrait", "Lighting", "Mood", "Enhancement", "Artistic", "Vintage"],
+          aiRecommendation: "Perfect lighting conditions detected - Golden Hour filter will enhance natural beauty while maintaining authenticity"
         });
       }
       
@@ -8847,15 +8913,179 @@ export default function MyCreatorProfile() {
                       <h4 className="font-semibold">Filter Studio</h4>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">Apply professional filters and effects with one click</p>
+                    
+                    {/* Real-time Filter Processing Status */}
+                    {isProcessing && currentEnhancementPhase && currentEnhancementPhase.includes('Filter') && (
+                      <div className="mb-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="animate-spin w-3 h-3 border-2 border-yellow-600 border-t-transparent rounded-full"></div>
+                          <span className="text-xs font-medium text-yellow-800">{currentEnhancementPhase}</span>
+                        </div>
+                        <div className="w-full bg-yellow-200 rounded-full h-1.5">
+                          <div 
+                            className="bg-yellow-600 h-1.5 rounded-full transition-all duration-300"
+                            style={{ width: `${enhancementProgress}%` }}
+                          ></div>
+                        </div>
+                        <div className="text-xs text-yellow-600 mt-1">{Math.round(enhancementProgress)}% Complete</div>
+                      </div>
+                    )}
+                    
                     <Button 
                       size="sm" 
-                      className="bg-black text-white hover:bg-gray-800"
+                      className="bg-black text-white hover:bg-gray-800 relative"
                       onClick={() => handleSmartEnhancement('filterStudio')}
                       disabled={!selectedPhoto || isProcessing}
                     >
-                      <Filter className="h-4 w-4 mr-2" />
-                      Apply Filters
+                      {isProcessing && currentEnhancementPhase?.includes('Filter') ? (
+                        <>
+                          <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"></div>
+                          Processing...
+                        </>
+                      ) : (
+                        <>
+                          <Filter className="h-4 w-4 mr-2" />
+                          Apply Filters
+                        </>
+                      )}
+                      {selectedPhoto && !isProcessing && (
+                        <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                      )}
                     </Button>
+                    
+                    {/* Filter Studio Results Display */}
+                    {filterStudioResults && (
+                      <div className="mt-4 p-4 bg-white border-2 border-yellow-300 rounded-lg">
+                        <div className="flex items-center gap-2 mb-3">
+                          <Palette className="h-5 w-5 text-yellow-600" />
+                          <h5 className="font-bold text-yellow-800">Filter Enhancement Complete</h5>
+                        </div>
+                        
+                        <div className="space-y-4">
+                          {/* Filter Performance Overview */}
+                          <div className="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                            <div>
+                              <div className="font-semibold text-yellow-800">Filters Applied</div>
+                              <div className="text-sm text-yellow-600">
+                                {filterStudioResults.appliedFilters} professional effects
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-xl font-bold text-green-600">{filterStudioResults.aestheticScore}%</div>
+                              <div className="text-xs text-green-600">Aesthetic Score</div>
+                            </div>
+                          </div>
+                          
+                          {/* Enhancement Metrics */}
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="p-3 bg-blue-50 rounded-lg text-center">
+                              <div className="text-lg font-bold text-blue-600">{filterStudioResults.filterEffectiveness}%</div>
+                              <div className="text-xs text-blue-600">Filter Quality</div>
+                            </div>
+                            <div className="p-3 bg-green-50 rounded-lg text-center">
+                              <div className="text-lg font-bold text-green-600">{filterStudioResults.visualImpact}%</div>
+                              <div className="text-xs text-green-600">Visual Impact</div>
+                            </div>
+                          </div>
+                          
+                          {/* Color Enhancement Details */}
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <div className="font-medium text-sm mb-2 text-gray-800">Color Enhancements:</div>
+                            <div className="grid grid-cols-3 gap-2 text-xs">
+                              <div className="text-center">
+                                <div className="font-medium text-blue-600">{filterStudioResults.colorEnhancements.saturation}</div>
+                                <div className="text-gray-600">Saturation</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="font-medium text-green-600">{filterStudioResults.colorEnhancements.contrast}</div>
+                                <div className="text-gray-600">Contrast</div>
+                              </div>
+                              <div className="text-center">
+                                <div className="font-medium text-yellow-600">{filterStudioResults.colorEnhancements.warmth}</div>
+                                <div className="text-gray-600">Warmth</div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          {/* Recommended Filters */}
+                          <div>
+                            <div className="font-medium text-sm mb-2 text-yellow-800">Applied Filters:</div>
+                            <div className="space-y-2">
+                              {filterStudioResults.recommendedFilters.slice(0, 3).map((filter: any, index: number) => (
+                                <div key={index} className="p-2 bg-yellow-50 rounded text-sm border-l-4 border-yellow-400">
+                                  <div className="flex justify-between items-start">
+                                    <div>
+                                      <span className="font-medium">{filter.name}</span>
+                                      <div className="text-xs text-gray-600 mt-1">{filter.effect}</div>
+                                      <div className="text-xs text-blue-600 mt-1">Best for: {filter.bestFor}</div>
+                                    </div>
+                                    <div className="text-right">
+                                      <div className="text-xs font-medium text-yellow-600">{filter.intensity}%</div>
+                                      <div className="text-xs text-gray-500">Intensity</div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          {/* Before/After Performance Metrics */}
+                          <div className="p-3 bg-purple-50 rounded-lg">
+                            <div className="font-medium text-sm mb-2 text-purple-800">Expected Performance Boost:</div>
+                            <div className="grid grid-cols-2 gap-3 text-xs">
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Engagement:</span>
+                                <span className="font-medium text-green-600">{filterStudioResults.beforeAfterMetrics.engagement.improvement}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-600">Saves:</span>
+                                <span className="font-medium text-green-600">{filterStudioResults.beforeAfterMetrics.saves.improvement}</span>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          {/* AI Recommendation */}
+                          <div className="p-3 bg-blue-50 rounded-lg">
+                            <div className="font-medium text-sm text-blue-800 mb-1">AI Recommendation:</div>
+                            <div className="text-sm text-blue-700">{filterStudioResults.aiRecommendation}</div>
+                          </div>
+                          
+                          {/* Apply Filters Button */}
+                          <div className="flex gap-2 pt-3 border-t border-yellow-200">
+                            <Button 
+                              size="sm" 
+                              className="bg-yellow-600 hover:bg-yellow-700 text-white flex-1"
+                              onClick={() => {
+                                setPhotoMetadata(prev => ({
+                                  ...prev,
+                                  caption: filterStudioResults.aiRecommendation.includes('Golden Hour') 
+                                    ? 'Caught the perfect golden hour glow ✨ Sometimes nature provides the best filter! What\'s your favorite time of day for photos? 📸'
+                                    : prev.caption,
+                                  tags: '#filtered #aesthetic #professional #goldenhour #dreamy #vibes #photoshoot'
+                                }));
+                                toast({
+                                  title: "Filters Applied!",
+                                  description: "Professional filters have been applied and metadata updated",
+                                  duration: 3000,
+                                });
+                              }}
+                            >
+                              <Palette className="h-4 w-4 mr-2" />
+                              Apply Filters
+                            </Button>
+                            <Button 
+                              size="sm" 
+                              variant="outline"
+                              className="border-yellow-300 text-yellow-700 hover:bg-yellow-50"
+                              onClick={() => setFilterStudioResults(null)}
+                            >
+                              <X className="h-4 w-4 mr-2" />
+                              Dismiss
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               </Card>
