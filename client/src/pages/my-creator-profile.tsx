@@ -50,6 +50,7 @@ export default function MyCreatorProfile() {
     tokenManager: false,
     contentStudio: false,
     nftStudio: false,
+    shareProfile: false,
     charityManager: false,
     liveStudio: false,
     giftStore: false,
@@ -352,7 +353,40 @@ export default function MyCreatorProfile() {
     }, 4600);
   }, [openDialog, toast]);
 
+  // Share Profile Handler
+  const handleShareProfile = useCallback(async () => {
+    openDialog('shareProfile');
+    
+    toast({
+      title: "Share Profile Intelligence",
+      description: "Activating advanced social sharing and profile distribution platform...",
+      duration: 2100,
+    });
 
+    setTimeout(() => {
+      toast({
+        title: "Social Network Integration",
+        description: "Connecting to social media platforms and generating optimized sharing content...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Engagement Optimization",
+        description: "Processing viral sharing algorithms and audience targeting with machine learning...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Share Profile Ready",
+        description: "Advanced social sharing intelligence activated with comprehensive distribution features",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
 
   const profile = {
     displayName: "Your Profile",
@@ -562,7 +596,7 @@ export default function MyCreatorProfile() {
                     <Diamond className="h-4 w-4 mr-2" />
                     NFT Studio
                   </Button>
-                  <Button variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
+                  <Button onClick={handleShareProfile} variant="outline" className="border-2 border-black text-black hover:bg-gray-100 shadow-md font-semibold px-4 py-2">
                     <Share className="h-4 w-4 mr-2" />
                     Share Profile
                   </Button>
@@ -5700,6 +5734,360 @@ export default function MyCreatorProfile() {
             <Button className="bg-purple-600 hover:bg-purple-700 text-white">
               <Diamond className="h-4 w-4 mr-2" />
               Create NFT
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Share Profile Dialog */}
+      <Dialog open={dialogStates.shareProfile} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shareProfile: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Share className="h-5 w-5 text-blue-500" />
+              Advanced Social Sharing Intelligence
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Sharing Analytics Overview */}
+            <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-blue-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Share className="h-8 w-8 text-blue-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">2,847</div>
+                    <div className="text-sm text-gray-600">Profile Shares</div>
+                    <div className="text-xs text-blue-600">+23% this week</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-green-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Users className="h-8 w-8 text-green-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">156,342</div>
+                    <div className="text-sm text-gray-600">Social Reach</div>
+                    <div className="text-xs text-green-600">+45.2% growth</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-purple-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <TrendingUp className="h-8 w-8 text-purple-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-purple-600">8.4%</div>
+                    <div className="text-sm text-gray-600">Engagement Rate</div>
+                    <div className="text-xs text-purple-600">+1.8% increase</div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="text-center space-y-3">
+                  <div className="bg-yellow-100 p-4 rounded-full w-16 h-16 mx-auto flex items-center justify-center">
+                    <Eye className="h-8 w-8 text-yellow-600" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">94.3K</div>
+                    <div className="text-sm text-gray-600">Profile Views</div>
+                    <div className="text-xs text-yellow-600">From shares</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Quick Share Options */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-blue-500" />
+                  Quick Share Actions
+                </h3>
+                <div className="space-y-4">
+                  <Button 
+                    className="w-full justify-start bg-blue-600 text-white hover:bg-blue-700 text-left"
+                    onClick={() => {
+                      navigator.clipboard.writeText("https://fashionsense.com/@yourprofile");
+                      toast({
+                        title: "Profile Link Copied!",
+                        description: "Your profile URL has been copied to clipboard",
+                        duration: 3000,
+                      });
+                    }}
+                  >
+                    <Link className="h-5 w-5 mr-3" />
+                    <div>
+                      <div className="font-semibold">Copy Profile Link</div>
+                      <div className="text-sm opacity-80">Quick sharing URL for all platforms</div>
+                    </div>
+                  </Button>
+                  
+                  <Button className="w-full justify-start bg-green-600 text-white hover:bg-green-700 text-left">
+                    <Download className="h-5 w-5 mr-3" />
+                    <div>
+                      <div className="font-semibold">Generate QR Code</div>
+                      <div className="text-sm opacity-80">Perfect for offline sharing and events</div>
+                    </div>
+                  </Button>
+                  
+                  <Button className="w-full justify-start bg-purple-600 text-white hover:bg-purple-700 text-left">
+                    <Camera className="h-5 w-5 mr-3" />
+                    <div>
+                      <div className="font-semibold">Create Share Card</div>
+                      <div className="text-sm opacity-80">Beautiful branded profile cards</div>
+                    </div>
+                  </Button>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5 text-red-500" />
+                  Smart Share Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Best Sharing Time</span>
+                      <span className="text-red-600 font-bold">2:30 PM</span>
+                    </div>
+                    <div className="text-sm text-gray-600">Peak audience activity detected</div>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Top Platform</span>
+                      <span className="text-green-600 font-bold">Instagram</span>
+                    </div>
+                    <div className="text-sm text-gray-600">67% of shares generate engagement</div>
+                  </div>
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Viral Potential</span>
+                      <span className="text-blue-600 font-bold">High</span>
+                    </div>
+                    <div className="text-sm text-gray-600">AI predicts 89% share likelihood</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Social Platform Integration */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Share className="h-5 w-5 text-green-500" />
+                Multi-Platform Sharing Hub
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  { platform: "Instagram", icon: "📸", color: "bg-pink-500", engagement: "94.2%", followers: "45.6K" },
+                  { platform: "TikTok", icon: "🎵", color: "bg-black", engagement: "87.3%", followers: "89.2K" },
+                  { platform: "Twitter", icon: "🐦", color: "bg-blue-500", engagement: "76.8%", followers: "23.4K" },
+                  { platform: "Pinterest", icon: "📌", color: "bg-red-500", engagement: "91.5%", followers: "34.7K" }
+                ].map((platform) => (
+                  <div key={platform.platform} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="text-center space-y-3">
+                      <div className={`${platform.color} text-white text-2xl rounded-full w-12 h-12 flex items-center justify-center mx-auto`}>
+                        {platform.icon}
+                      </div>
+                      <div>
+                        <h4 className="font-semibold">{platform.platform}</h4>
+                        <p className="text-sm text-gray-600">{platform.followers} followers</p>
+                        <p className="text-xs text-green-600 font-medium">{platform.engagement} engagement</p>
+                      </div>
+                      <Button size="sm" className="w-full bg-gray-800 text-white hover:bg-gray-900">
+                        <Share className="h-4 w-4 mr-2" />
+                        Share Now
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Custom Share Templates */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Palette className="h-5 w-5 text-purple-500" />
+                Custom Share Templates
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {[
+                  { 
+                    id: 1, 
+                    name: "Fashion Story", 
+                    description: "Elegant story-style template with outfit details", 
+                    preview: "fashion-story-template.jpg",
+                    uses: 1247,
+                    engagement: "+34%"
+                  },
+                  { 
+                    id: 2, 
+                    name: "Minimalist Card", 
+                    description: "Clean, minimal design perfect for professional sharing", 
+                    preview: "minimal-card-template.jpg",
+                    uses: 856,
+                    engagement: "+28%"
+                  },
+                  { 
+                    id: 3, 
+                    name: "Vibrant Grid", 
+                    description: "Eye-catching grid layout with multiple fashion shots", 
+                    preview: "vibrant-grid-template.jpg",
+                    uses: 2134,
+                    engagement: "+45%"
+                  }
+                ].map((template) => (
+                  <div key={template.id} className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <div className="aspect-video bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg mb-3 flex items-center justify-center">
+                      <Camera className="h-8 w-8 text-purple-600" />
+                    </div>
+                    <h4 className="font-semibold mb-2">{template.name}</h4>
+                    <p className="text-sm text-gray-600 mb-3">{template.description}</p>
+                    <div className="space-y-2 text-xs">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Uses:</span>
+                        <span className="font-medium">{template.uses.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Engagement:</span>
+                        <span className="font-medium text-green-600">{template.engagement}</span>
+                      </div>
+                    </div>
+                    <Button size="sm" className="w-full mt-3 bg-purple-600 text-white hover:bg-purple-700">
+                      Use Template
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Advanced Sharing Features */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-blue-500" />
+                  AI-Powered Optimization
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Sparkles className="h-6 w-6 text-blue-600" />
+                      <h4 className="font-semibold">Smart Caption Generator</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">AI creates engaging captions optimized for each platform</p>
+                    <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700">
+                      <Wand2 className="h-4 w-4 mr-2" />
+                      Generate Caption
+                    </Button>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Target className="h-6 w-6 text-green-600" />
+                      <h4 className="font-semibold">Audience Targeting</h4>
+                    </div>
+                    <p className="text-sm text-gray-600 mb-3">Identify optimal audience segments for maximum reach</p>
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700">
+                      <Users className="h-4 w-4 mr-2" />
+                      Analyze Audience
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-green-500" />
+                  Sharing Performance
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-yellow-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Weekly Shares</span>
+                      <span className="text-yellow-600 font-bold">847</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: '76%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">76% of weekly goal achieved</div>
+                  </div>
+                  <div className="p-4 bg-green-50 rounded-lg">
+                    <div className="flex justify-between items-center mb-2">
+                      <span className="font-medium">Conversion Rate</span>
+                      <span className="text-green-600 font-bold">12.4%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{ width: '89%' }}></div>
+                    </div>
+                    <div className="text-sm text-gray-600">+2.1% improvement this month</div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Recent Sharing Activity */}
+            <Card className="border-2 border-black p-6">
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5 text-red-500" />
+                Recent Sharing Activity
+              </h3>
+              <div className="space-y-3">
+                {[
+                  { platform: "Instagram", content: "OOTD: Parisian Chic Style", shares: 234, engagement: "8.4%", time: "2 hours ago", trending: true },
+                  { platform: "TikTok", content: "Get Ready With Me: Milan Fashion Week", shares: 156, engagement: "12.1%", time: "4 hours ago", trending: false },
+                  { platform: "Pinterest", content: "Sustainable Fashion Collection", shares: 89, engagement: "6.7%", time: "6 hours ago", trending: false },
+                  { platform: "Twitter", content: "Fashion Week Behind the Scenes", shares: 67, engagement: "5.2%", time: "8 hours ago", trending: false },
+                  { platform: "Instagram", content: "Vintage Style Guide Tutorial", shares: 298, engagement: "9.8%", time: "1 day ago", trending: true }
+                ].map((activity, i) => (
+                  <div key={i} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg border">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-2 h-2 rounded-full ${
+                        activity.platform === 'Instagram' ? 'bg-pink-500' :
+                        activity.platform === 'TikTok' ? 'bg-black' :
+                        activity.platform === 'Pinterest' ? 'bg-red-500' : 'bg-blue-500'
+                      }`} />
+                      <div>
+                        <div className="font-medium text-sm">{activity.platform}</div>
+                        <div className="text-xs text-gray-600">{activity.content}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-medium text-sm">{activity.shares} shares</div>
+                      <div className="text-xs text-gray-600">{activity.engagement} engagement</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs text-gray-600">{activity.time}</div>
+                      {activity.trending && (
+                        <Badge className="text-xs bg-red-100 text-red-700 animate-pulse">
+                          🔥 Trending
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('shareProfile')} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Share className="h-4 w-4 mr-2" />
+              Share Profile Now
             </Button>
           </div>
         </DialogContent>
