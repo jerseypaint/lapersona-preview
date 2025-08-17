@@ -2200,7 +2200,7 @@ export default function MyCreatorProfile() {
                   <div className="flex justify-between items-center mb-4">
                     <h4 className="font-semibold text-lg flex items-center gap-2">
                       <Tv className="h-5 w-5 text-red-500" />
-                      Now Watching: Fashion Week Highlights
+                      Your ONE Personal Party: Fashion Week Highlights
                     </h4>
                     <div className="flex gap-2">
                       <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
