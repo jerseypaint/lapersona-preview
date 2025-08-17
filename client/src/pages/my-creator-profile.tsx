@@ -30,7 +30,8 @@ import {
   Archive, Folder, File, FilePlus,
   Cloud, CloudUpload, CloudDownload, HardDrive, ScanLine,
   Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
-  Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper
+  Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
+  MessageSquareText, Users2, Hash, Mic2, VideoIcon, Phone, PhoneCall
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -65,6 +66,8 @@ export default function MyCreatorProfile() {
   const [showTokenDetailsDialog, setShowTokenDetailsDialog] = useState(false);
   const [showCreateChallengeDialog, setShowCreateChallengeDialog] = useState(false);
   const [showChallengeManagerDialog, setShowChallengeManagerDialog] = useState(false);
+  const [showCreateChatRoomDialog, setShowCreateChatRoomDialog] = useState(false);
+  const [showChatRoomManagerDialog, setShowChatRoomManagerDialog] = useState(false);
 
 
   // Enhanced Story Highlights Creation with multi-phase workflow
@@ -674,6 +677,10 @@ export default function MyCreatorProfile() {
             <TabsTrigger value="challenges" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <Trophy className="h-4 w-4 mr-1" />
               <span>Challenges</span>
+            </TabsTrigger>
+            <TabsTrigger value="chatrooms" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
+              <MessageSquare className="h-4 w-4 mr-1" />
+              <span>Chat Rooms</span>
             </TabsTrigger>
             <TabsTrigger value="analytics" className="data-[state=active]:bg-black data-[state=active]:text-white font-medium px-3 py-2 rounded-lg transition-all duration-300 data-[state=active]:shadow-lg text-black text-sm flex items-center justify-center whitespace-nowrap">
               <BarChart3 className="h-4 w-4 mr-1" />
@@ -1896,6 +1903,352 @@ export default function MyCreatorProfile() {
                   </div>
                 </div>
               </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="chatrooms" className="mt-6">
+            <div className="space-y-6">
+              <div className="flex justify-between items-center">
+                <h3 className="text-xl font-bold text-black">Creator Chat Rooms</h3>
+                <div className="flex gap-3">
+                  <Button onClick={() => setShowCreateChatRoomDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Create Room
+                  </Button>
+                  <Button onClick={() => setShowChatRoomManagerDialog(true)} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Manage Rooms
+                  </Button>
+                </div>
+              </div>
+
+              {/* Chat Room Stats */}
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Active Rooms</span>
+                      <MessageSquare className="h-4 w-4 text-blue-500" />
+                    </div>
+                    <div className="text-2xl font-bold">6</div>
+                    <div className="text-sm text-green-600">+2 this week</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Total Members</span>
+                      <Users2 className="h-4 w-4 text-purple-500" />
+                    </div>
+                    <div className="text-2xl font-bold">3,247</div>
+                    <div className="text-sm text-green-600">+234 today</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Messages Today</span>
+                      <MessageSquareText className="h-4 w-4 text-green-500" />
+                    </div>
+                    <div className="text-2xl font-bold">1,847</div>
+                    <div className="text-sm text-blue-600">+156 from yesterday</div>
+                  </div>
+                </Card>
+                <Card className="border-2 border-black p-6">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Engagement Rate</span>
+                      <TrendingUp className="h-4 w-4 text-orange-500" />
+                    </div>
+                    <div className="text-2xl font-bold">87.3%</div>
+                    <div className="text-sm text-green-600">+12% this month</div>
+                  </div>
+                </Card>
+              </div>
+
+              {/* Active Chat Rooms */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Active Chat Rooms</h4>
+                  <Badge className="bg-black text-white">6 Active</Badge>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {[
+                    {
+                      id: 1,
+                      name: "Fashion Talk Daily",
+                      topic: "Daily fashion discussions and tips",
+                      members: 892,
+                      activeUsers: 47,
+                      status: "live",
+                      category: "General",
+                      privacy: "Public",
+                      lastActivity: "2 min ago",
+                      messagesCount: 234,
+                      moderators: 3
+                    },
+                    {
+                      id: 2,
+                      name: "Sustainable Style Circle",
+                      topic: "Eco-friendly fashion and sustainable brands",
+                      members: 456,
+                      activeUsers: 23,
+                      status: "active",
+                      category: "Sustainability",
+                      privacy: "Public",
+                      lastActivity: "5 min ago",
+                      messagesCount: 89,
+                      moderators: 2
+                    },
+                    {
+                      id: 3,
+                      name: "VIP Styling Lounge",
+                      topic: "Exclusive styling advice and premium content",
+                      members: 127,
+                      activeUsers: 18,
+                      status: "private",
+                      category: "VIP",
+                      privacy: "Private",
+                      lastActivity: "1 min ago",
+                      messagesCount: 156,
+                      moderators: 4
+                    },
+                    {
+                      id: 4,
+                      name: "Thrift Finds Central",
+                      topic: "Share your best thrift and vintage discoveries",
+                      members: 634,
+                      activeUsers: 31,
+                      status: "trending",
+                      category: "Vintage",
+                      privacy: "Public",
+                      lastActivity: "just now",
+                      messagesCount: 298,
+                      moderators: 2
+                    },
+                    {
+                      id: 5,
+                      name: "Designer Deals Alert",
+                      topic: "Share and discuss luxury fashion sales and deals",
+                      members: 1203,
+                      activeUsers: 64,
+                      status: "hot",
+                      category: "Luxury",
+                      privacy: "Public",
+                      lastActivity: "30 sec ago",
+                      messagesCount: 567,
+                      moderators: 5
+                    },
+                    {
+                      id: 6,
+                      name: "Q&A with Creator",
+                      topic: "Weekly Q&A session - Ask me anything!",
+                      members: 2184,
+                      activeUsers: 89,
+                      status: "scheduled",
+                      category: "Q&A",
+                      privacy: "Public",
+                      lastActivity: "in 2 hours",
+                      messagesCount: 0,
+                      moderators: 1
+                    }
+                  ].map((room) => (
+                    <Card key={room.id} className="border border-gray-200 hover:shadow-lg transition-all">
+                      <CardContent className="p-6">
+                        <div className="space-y-4">
+                          <div className="flex items-start justify-between">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-2">
+                                <h5 className="font-bold text-lg">{room.name}</h5>
+                                <Badge className={`text-xs ${
+                                  room.status === 'live' ? 'bg-red-500 text-white animate-pulse' :
+                                  room.status === 'hot' ? 'bg-orange-500 text-white' :
+                                  room.status === 'trending' ? 'bg-blue-500 text-white' :
+                                  room.status === 'private' ? 'bg-purple-500 text-white' :
+                                  room.status === 'scheduled' ? 'bg-yellow-500 text-white' :
+                                  'bg-green-500 text-white'
+                                }`}>
+                                  {room.status === 'live' ? '🔴 Live' :
+                                   room.status === 'hot' ? '🔥 Hot' :
+                                   room.status === 'trending' ? '📈 Trending' :
+                                   room.status === 'private' ? '🔒 Private' :
+                                   room.status === 'scheduled' ? '📅 Scheduled' : '✅ Active'}
+                                </Badge>
+                              </div>
+                              <p className="text-sm text-gray-600 mb-3">{room.topic}</p>
+                              <div className="flex flex-wrap gap-2 mb-3">
+                                <Badge className="bg-black text-white text-xs">{room.category}</Badge>
+                                <Badge className={`text-xs ${room.privacy === 'Private' ? 'bg-purple-100 text-purple-800' : 'bg-green-100 text-green-800'}`}>
+                                  {room.privacy}
+                                </Badge>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex items-center gap-1">
+                                <Users2 className="h-4 w-4 text-purple-500" />
+                                <span>{room.members.toLocaleString()} members</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Circle className={`h-2 w-2 ${room.activeUsers > 0 ? 'text-green-500 fill-current' : 'text-gray-400'}`} />
+                                <span className="text-green-600 font-medium">{room.activeUsers} online</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between text-sm">
+                              <div className="flex items-center gap-1">
+                                <MessageSquareText className="h-4 w-4 text-blue-500" />
+                                <span>{room.messagesCount} messages</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Shield className="h-4 w-4 text-gray-500" />
+                                <span>{room.moderators} mods</span>
+                              </div>
+                            </div>
+
+                            <div className="flex items-center justify-between text-xs text-gray-500">
+                              <span>Last activity: {room.lastActivity}</span>
+                            </div>
+
+                            <div className="pt-2 border-t border-gray-100">
+                              <div className="flex gap-2">
+                                <Button size="sm" className="bg-black text-white hover:bg-gray-800 flex-1">
+                                  <MessageSquare className="h-4 w-4 mr-1" />
+                                  Enter Room
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                  <Edit className="h-4 w-4 mr-1" />
+                                  Edit
+                                </Button>
+                                <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-50">
+                                  <BarChart3 className="h-4 w-4 mr-1" />
+                                  Stats
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Recent Activity */}
+              <Card className="border-2 border-black p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h4 className="text-lg font-bold text-black">Recent Room Activity</h4>
+                  <Badge className="bg-black text-white">Last 2 Hours</Badge>
+                </div>
+                <div className="space-y-4">
+                  {[
+                    {
+                      user: "@style_maven_sara",
+                      room: "Fashion Talk Daily",
+                      action: "shared a styling tip",
+                      time: "2 min ago",
+                      content: "Layering different textures can instantly elevate any outfit!"
+                    },
+                    {
+                      user: "@sustainable_sam",
+                      room: "Sustainable Style Circle", 
+                      action: "started a discussion",
+                      time: "8 min ago",
+                      content: "What are your favorite sustainable brands under $100?"
+                    },
+                    {
+                      user: "@thrift_queen_anna",
+                      room: "Thrift Finds Central",
+                      action: "shared a find",
+                      time: "15 min ago",
+                      content: "Found this vintage Chanel blazer for $25! 💎"
+                    },
+                    {
+                      user: "@designer_deals_pro",
+                      room: "Designer Deals Alert",
+                      action: "posted a deal",
+                      time: "23 min ago",
+                      content: "Balenciaga Triple S 40% off at Ssense - limited time!"
+                    },
+                    {
+                      user: "@luxury_lifestyle_lea",
+                      room: "VIP Styling Lounge",
+                      action: "asked for advice",
+                      time: "45 min ago",
+                      content: "Need help styling this Hermès scarf for a business meeting"
+                    }
+                  ].map((activity, index) => (
+                    <div key={index} className="flex items-start gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                      <Avatar className="h-10 w-10 border-2 border-black">
+                        <AvatarFallback className="bg-gray-100">
+                          {activity.user.slice(1, 3).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold">{activity.user}</span>
+                          <span className="text-sm text-gray-500">{activity.action} in</span>
+                          <Badge className="bg-black text-white text-xs">{activity.room}</Badge>
+                          <span className="text-xs text-gray-400">{activity.time}</span>
+                        </div>
+                        <p className="text-sm text-gray-700">{activity.content}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Room Performance */}
+              <Card className="border-2 border-black p-6">
+                <h4 className="text-lg font-bold text-black mb-6">Room Performance Analytics</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-blue-600">847</div>
+                      <div className="text-sm text-gray-600">Avg Messages/Day</div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>Fashion Talk Daily</span>
+                        <span className="font-medium">324 msg</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-blue-600 h-2 rounded-full" style={{width: '85%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">73%</div>
+                      <div className="text-sm text-gray-600">Active Users Rate</div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span>VIP Styling Lounge</span>
+                        <span className="font-medium">89%</span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div className="bg-purple-600 h-2 rounded-full" style={{width: '89%'}}></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">4.9</div>
+                      <div className="text-sm text-gray-600">Community Rating</div>
+                    </div>
+                    <div className="flex justify-center">
+                      <div className="flex gap-1">
+                        {[1,2,3,4,5].map((star) => (
+                          <Star key={star} className={`h-4 w-4 ${star <= 5 ? 'text-yellow-500 fill-current' : 'text-gray-300'}`} />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </TabsContent>
 
@@ -4852,6 +5205,491 @@ export default function MyCreatorProfile() {
             <Button 
               variant="outline" 
               onClick={() => setShowChallengeManagerDialog(false)} 
+              className="border-2 border-black"
+            >
+              Close
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <RefreshCw className="h-4 w-4 mr-2" />
+              Refresh Data
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Chat Room Dialog */}
+      <Dialog open={showCreateChatRoomDialog} onOpenChange={setShowCreateChatRoomDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <MessageSquare className="h-5 w-5 text-blue-500" />
+              Create New Chat Room
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="md:col-span-2">
+                <Label className="font-medium">Room Name</Label>
+                <Input
+                  placeholder="Enter room name (e.g., Fashion Talk Daily)"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <Label className="font-medium">Topic Description</Label>
+                <textarea
+                  placeholder="Describe what this room is about and what topics will be discussed..."
+                  className="w-full h-24 p-3 border-2 border-black rounded-lg focus:border-blue-600 resize-none"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Category</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                  <option value="">Select Category</option>
+                  <option value="general">General Fashion</option>
+                  <option value="styling">Styling Tips</option>
+                  <option value="sustainability">Sustainable Fashion</option>
+                  <option value="luxury">Luxury Brands</option>
+                  <option value="vintage">Vintage & Thrift</option>
+                  <option value="qa">Q&A Sessions</option>
+                  <option value="vip">VIP Members</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Privacy Level</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                  <option value="public">Public (Anyone can join)</option>
+                  <option value="followers">Followers Only</option>
+                  <option value="private">Private (Invite only)</option>
+                  <option value="vip">VIP Members Only</option>
+                </select>
+              </div>
+              <div>
+                <Label className="font-medium">Max Members</Label>
+                <Input
+                  placeholder="1000"
+                  type="number"
+                  className="border-2 border-black focus:border-blue-600"
+                />
+              </div>
+              <div>
+                <Label className="font-medium">Room Type</Label>
+                <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                  <option value="text">Text Chat Only</option>
+                  <option value="voice">Voice Chat Enabled</option>
+                  <option value="video">Video Chat Enabled</option>
+                  <option value="mixed">All Chat Types</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Room Features */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5 text-purple-500" />
+                Room Features & Settings
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Chat Features</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Allow image sharing</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Allow file attachments</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Enable emoji reactions</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Allow GIFs and stickers</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Enable polls and voting</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Moderation Settings</Label>
+                  <div className="space-y-3 mt-3">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Auto-moderate spam</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Require message approval</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Filter inappropriate language</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Slow mode (rate limiting)</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Require email verification</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Moderators */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5 text-green-500" />
+                Assign Moderators
+              </h4>
+              <div className="space-y-4">
+                <div>
+                  <Label className="font-medium">Add Moderators (Optional)</Label>
+                  <Input
+                    placeholder="Enter username or email to add as moderator"
+                    className="border-2 border-black focus:border-blue-600 mt-2"
+                  />
+                </div>
+                <div>
+                  <Label className="font-medium">Auto-Assign Permissions</Label>
+                  <div className="grid grid-cols-2 gap-4 mt-2">
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Delete messages</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Timeout users</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Ban users</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <span className="text-sm">Manage room settings</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Schedule Settings */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Calendar className="h-5 w-5 text-yellow-500" />
+                Launch Schedule
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <Label className="font-medium">Launch Time</Label>
+                  <div className="space-y-2 mt-2">
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="launch" className="w-4 h-4" defaultChecked />
+                      <span className="text-sm">Launch immediately</span>
+                    </label>
+                    <label className="flex items-center gap-2">
+                      <input type="radio" name="launch" className="w-4 h-4" />
+                      <span className="text-sm">Schedule for later</span>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <Label className="font-medium">Room Duration</Label>
+                  <select className="w-full p-3 border-2 border-black rounded-lg focus:border-blue-600">
+                    <option value="permanent">Permanent Room</option>
+                    <option value="1hour">1 Hour Session</option>
+                    <option value="2hours">2 Hours Session</option>
+                    <option value="1day">24 Hours</option>
+                    <option value="1week">1 Week</option>
+                    <option value="custom">Custom Duration</option>
+                  </select>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowCreateChatRoomDialog(false)} 
+              className="border-2 border-black"
+            >
+              Cancel
+            </Button>
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Chat Room Created!",
+                  description: "Your chat room has been created and is now active.",
+                  duration: 4000,
+                });
+                setShowCreateChatRoomDialog(false);
+              }}
+              className="bg-black hover:bg-gray-800 text-white"
+            >
+              <MessageSquare className="h-4 w-4 mr-2" />
+              Create Room
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Chat Room Manager Dialog */}
+      <Dialog open={showChatRoomManagerDialog} onOpenChange={setShowChatRoomManagerDialog}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Settings className="h-5 w-5 text-purple-500" />
+              Chat Room Management Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Quick Overview */}
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              <Card className="border-2 border-black p-4 text-center">
+                <MessageSquare className="h-6 w-6 mx-auto text-blue-500 mb-2" />
+                <div className="text-xl font-bold">15</div>
+                <div className="text-xs text-gray-600">Total Rooms</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Circle className="h-6 w-6 mx-auto text-green-500 mb-2" />
+                <div className="text-xl font-bold">6</div>
+                <div className="text-xs text-gray-600">Active Now</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Users2 className="h-6 w-6 mx-auto text-purple-500 mb-2" />
+                <div className="text-xl font-bold">3,247</div>
+                <div className="text-xs text-gray-600">Total Members</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <MessageSquareText className="h-6 w-6 mx-auto text-orange-500 mb-2" />
+                <div className="text-xl font-bold">12.4K</div>
+                <div className="text-xs text-gray-600">Messages Today</div>
+              </Card>
+              <Card className="border-2 border-black p-4 text-center">
+                <Shield className="h-6 w-6 mx-auto text-red-500 mb-2" />
+                <div className="text-xl font-bold">23</div>
+                <div className="text-xs text-gray-600">Moderators</div>
+              </Card>
+            </div>
+
+            {/* Room Management Table */}
+            <Card className="border-2 border-black p-6">
+              <div className="flex items-center justify-between mb-6">
+                <h4 className="font-bold text-lg">All Chat Rooms</h4>
+                <div className="flex gap-2">
+                  <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+                    <Filter className="h-4 w-4 mr-1" />
+                    Filter
+                  </Button>
+                  <Button size="sm" variant="outline" className="border-black">
+                    <Download className="h-4 w-4 mr-1" />
+                    Export
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  {
+                    id: 1,
+                    name: "Fashion Talk Daily",
+                    status: "Live",
+                    members: 892,
+                    activeUsers: 47,
+                    messages: 234,
+                    category: "General",
+                    privacy: "Public",
+                    moderators: 3
+                  },
+                  {
+                    id: 2,
+                    name: "Sustainable Style Circle",
+                    status: "Active",
+                    members: 456,
+                    activeUsers: 23,
+                    messages: 89,
+                    category: "Sustainability", 
+                    privacy: "Public",
+                    moderators: 2
+                  },
+                  {
+                    id: 3,
+                    name: "VIP Styling Lounge",
+                    status: "Private",
+                    members: 127,
+                    activeUsers: 18,
+                    messages: 156,
+                    category: "VIP",
+                    privacy: "Private",
+                    moderators: 4
+                  },
+                  {
+                    id: 4,
+                    name: "Thrift Finds Central",
+                    status: "Active",
+                    members: 634,
+                    activeUsers: 31,
+                    messages: 298,
+                    category: "Vintage",
+                    privacy: "Public",
+                    moderators: 2
+                  },
+                  {
+                    id: 5,
+                    name: "Designer Deals Alert",
+                    status: "Hot",
+                    members: 1203,
+                    activeUsers: 64,
+                    messages: 567,
+                    category: "Luxury",
+                    privacy: "Public",
+                    moderators: 5
+                  },
+                  {
+                    id: 6,
+                    name: "Q&A with Creator",
+                    status: "Scheduled",
+                    members: 2184,
+                    activeUsers: 0,
+                    messages: 0,
+                    category: "Q&A",
+                    privacy: "Public",
+                    moderators: 1
+                  }
+                ].map((room) => (
+                  <div key={room.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3">
+                        <h5 className="font-semibold">{room.name}</h5>
+                        <Badge className={`text-xs ${
+                          room.status === 'Live' ? 'bg-red-500 text-white animate-pulse' :
+                          room.status === 'Hot' ? 'bg-orange-500 text-white' :
+                          room.status === 'Private' ? 'bg-purple-500 text-white' :
+                          room.status === 'Scheduled' ? 'bg-yellow-500 text-white' :
+                          'bg-green-500 text-white'
+                        }`}>
+                          {room.status}
+                        </Badge>
+                        <Badge className="bg-black text-white text-xs">{room.category}</Badge>
+                      </div>
+                      <div className="flex items-center gap-6 text-sm text-gray-600 mt-2">
+                        <span>{room.members} members</span>
+                        <span className="text-green-600 font-medium">{room.activeUsers} online</span>
+                        <span>{room.messages} messages</span>
+                        <span>{room.moderators} mods</span>
+                        <span className={`${room.privacy === 'Private' ? 'text-purple-600' : 'text-green-600'}`}>
+                          {room.privacy}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex gap-1">
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Enter Room">
+                        <MessageSquare className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Edit Room">
+                        <Edit className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="Room Settings">
+                        <Settings className="h-4 w-4" />
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-gray-300 p-2" title="View Analytics">
+                        <BarChart3 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Bulk Management Actions */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4">Bulk Management & Quick Actions</h4>
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline" className="border-black">
+                  <CheckCircle className="h-4 w-4 mr-2" />
+                  Activate Selected
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <XCircle className="h-4 w-4 mr-2" />
+                  Pause Selected
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <Shield className="h-4 w-4 mr-2" />
+                  Add Moderators
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <MessageSquareText className="h-4 w-4 mr-2" />
+                  Broadcast Message
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <Users2 className="h-4 w-4 mr-2" />
+                  Export Member Lists
+                </Button>
+                <Button variant="outline" className="border-black">
+                  <BarChart3 className="h-4 w-4 mr-2" />
+                  Generate Reports
+                </Button>
+              </div>
+            </Card>
+
+            {/* Recent Moderation Activity */}
+            <Card className="border-2 border-black p-6">
+              <h4 className="font-bold text-lg mb-4">Recent Moderation Activity</h4>
+              <div className="space-y-3">
+                {[
+                  {
+                    action: "Message deleted",
+                    room: "Fashion Talk Daily",
+                    moderator: "@mod_sarah",
+                    reason: "Spam content",
+                    time: "5 min ago"
+                  },
+                  {
+                    action: "User timeout",
+                    room: "Designer Deals Alert", 
+                    moderator: "@mod_alex",
+                    reason: "Inappropriate language",
+                    time: "12 min ago"
+                  },
+                  {
+                    action: "Warning issued",
+                    room: "Sustainable Style Circle",
+                    moderator: "@mod_jordan",
+                    reason: "Off-topic discussion",
+                    time: "23 min ago"
+                  }
+                ].map((activity, index) => (
+                  <div key={index} className="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Badge className="bg-red-100 text-red-800 text-xs">{activity.action}</Badge>
+                      <span className="text-sm">in <strong>{activity.room}</strong></span>
+                      <span className="text-sm text-gray-600">by {activity.moderator}</span>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm text-gray-600">{activity.reason}</div>
+                      <div className="text-xs text-gray-500">{activity.time}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => setShowChatRoomManagerDialog(false)} 
               className="border-2 border-black"
             >
               Close
