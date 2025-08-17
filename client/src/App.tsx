@@ -81,7 +81,7 @@ const FashionPredictionMarket = lazy(() => import("@/pages/fashion-prediction-ma
 const GamingRewardsPlatform = lazy(() => import("@/pages/gaming-rewards-platform"));
 const CreatorProfile = lazy(() => import("@/pages/creator-profile"));
 const CreatorDirectory = lazy(() => import("@/pages/creator-directory"));
-const MyCreatorProfile = lazy(() => import("@/pages/my-creator-profile"));
+const MyCreatorProfile = lazy(() => import("@/pages/my-creator-profile-test"));
 const WatchParties = lazy(() => import("@/pages/watch-parties"));
 const FashionConfessions = lazy(() => import("@/pages/fashion-confessions"));
 const FashionCreatorMarketplace = lazy(() => import("@/pages/fashion-creator-marketplace"));
