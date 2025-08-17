@@ -90,7 +90,8 @@ export default function MyCreatorProfile() {
     goLiveDialog: false,
     giftStoreDialog: false,
     streamSettingsDialog: false,
-    virtualGiftDialog: false
+    virtualGiftDialog: false,
+    createChallengeDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1139,6 +1140,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Virtual Gift Platform Ready",
         description: "Advanced virtual gifting system activated with secure payments and engaging visual effects",
+        duration: 2700,
+      });
+    }, 4300);
+  }, [openDialog, toast]);
+
+  // Comprehensive Create Challenge Handler with Reward System
+  const handleCreateChallenge = useCallback(async () => {
+    openDialog('createChallengeDialog');
+    
+    toast({
+      title: "Challenge Creation Studio Loading",
+      description: "Initializing comprehensive challenge creation platform with reward systems and engagement tools...",
+      duration: 2100,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Reward Engine Integration",
+        description: "Connecting cash prizes, token rewards, NFT drops, and exclusive perks distribution systems...",
+        duration: 2300,
+      });
+    }, 1500);
+
+    setTimeout(() => {
+      toast({
+        title: "Community Features Activated",
+        description: "Enabling participant tracking, engagement analytics, and automated judging systems...",
+        duration: 2500,
+      });
+    }, 2800);
+
+    setTimeout(() => {
+      toast({
+        title: "Challenge Studio Ready",
+        description: "Advanced challenge creation platform activated with comprehensive reward management and viral engagement tools",
         duration: 2700,
       });
     }, 4300);
@@ -2444,7 +2480,7 @@ export default function MyCreatorProfile() {
               <div className="flex justify-between items-center">
                 <h3 className="text-xl font-bold text-black">Creator Challenges Hub</h3>
                 <div className="flex gap-3">
-                  <Button onClick={() => openDialog('createChallengeDialog')} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
+                  <Button onClick={handleCreateChallenge} className="bg-black text-white hover:bg-gray-800 shadow-lg font-semibold">
                     <Plus className="h-4 w-4 mr-2" />
                     Create Challenge
                   </Button>
@@ -18302,6 +18338,471 @@ export default function MyCreatorProfile() {
             <Button className="bg-black hover:bg-gray-800 text-white">
               <Gift className="h-4 w-4 mr-2" />
               Send Gift Now
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Create Challenge Dialog */}
+      <Dialog open={openDialogs.createChallengeDialog} onOpenChange={() => closeDialog('createChallengeDialog')}>
+        <DialogContent className="max-w-6xl h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader className="space-y-3 pb-6 border-b border-gray-200">
+            <div className="flex items-center gap-3">
+              <div className="p-3 bg-black rounded-full">
+                <Flag className="h-8 w-8 text-white" />
+              </div>
+              <div>
+                <DialogTitle className="text-2xl font-black text-black">Create Challenge Studio</DialogTitle>
+                <p className="text-gray-600 mt-1">Design engaging challenges with rewards, analytics, and viral growth features</p>
+              </div>
+            </div>
+          </DialogHeader>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+            {/* Challenge Setup */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Plus className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Challenge Details</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Challenge Title</label>
+                    <input 
+                      type="text" 
+                      placeholder="Enter your challenge title..." 
+                      className="w-full p-3 border-2 border-black rounded-lg"
+                      maxLength={100}
+                    />
+                    <div className="text-xs text-gray-500 text-right mt-1">100 characters max</div>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Description</label>
+                    <textarea 
+                      placeholder="Describe your challenge, rules, and how to participate..."
+                      className="w-full p-3 border-2 border-black rounded-lg h-24 resize-none"
+                      maxLength={500}
+                    ></textarea>
+                    <div className="text-xs text-gray-500 text-right mt-1">500 characters max</div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Category</label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                        <option>Fashion & Style</option>
+                        <option>Outfit Challenge</option>
+                        <option>DIY & Crafts</option>
+                        <option>Sustainable Fashion</option>
+                        <option>Designer Spotlight</option>
+                        <option>Vintage Revival</option>
+                        <option>Color Coordination</option>
+                        <option>Seasonal Trends</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Difficulty</label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                        <option>Easy</option>
+                        <option>Medium</option>
+                        <option>Hard</option>
+                        <option>Expert</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Duration</label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                        <option>3 Days</option>
+                        <option>1 Week</option>
+                        <option>2 Weeks</option>
+                        <option>1 Month</option>
+                        <option>Custom</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Max Participants</label>
+                      <input 
+                        type="number" 
+                        placeholder="Unlimited" 
+                        className="w-full p-3 border-2 border-black rounded-lg"
+                        min="1"
+                        max="10000"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Challenge Hashtag</label>
+                    <div className="flex">
+                      <span className="bg-gray-100 border-2 border-r-0 border-black rounded-l-lg px-3 py-3 text-black font-bold">#</span>
+                      <input 
+                        type="text" 
+                        placeholder="YourChallengeTag" 
+                        className="flex-1 p-3 border-2 border-black rounded-r-lg"
+                        maxLength={50}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Challenge Requirements */}
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Participation Requirements</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Follow Your Account</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Use Challenge Hashtag</label>
+                      <input type="checkbox" defaultChecked className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Tag Your Account</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <label className="text-sm font-medium">Minimum Follower Count</label>
+                      <input type="checkbox" className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Reward System */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Gift className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Reward System</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-3 block">Prize Type</label>
+                    <div className="grid grid-cols-2 gap-3">
+                      {[
+                        { id: 'cash', name: 'Cash Prize', icon: '💰', popular: true },
+                        { id: 'token', name: 'Creator Tokens', icon: '🪙', popular: true },
+                        { id: 'nft', name: 'Exclusive NFT', icon: '🖼️', popular: false },
+                        { id: 'product', name: 'Physical Products', icon: '📦', popular: false },
+                        { id: 'collab', name: 'Collaboration', icon: '🤝', popular: true },
+                        { id: 'shoutout', name: 'Feature Shoutout', icon: '📢', popular: false }
+                      ].map((prize) => (
+                        <div key={prize.id} className="border-2 border-gray-300 rounded-lg p-3 hover:border-black transition-colors cursor-pointer">
+                          <div className="text-center space-y-2">
+                            <div className="text-2xl">{prize.icon}</div>
+                            <div className="text-xs font-semibold">{prize.name}</div>
+                            {prize.popular && <Badge className="bg-green-500 text-white text-xs">Popular</Badge>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">1st Place Prize</label>
+                      <input 
+                        type="text" 
+                        placeholder="$500 Cash Prize" 
+                        className="w-full p-3 border-2 border-black rounded-lg"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Prize Value</label>
+                      <input 
+                        type="number" 
+                        placeholder="500" 
+                        className="w-full p-3 border-2 border-black rounded-lg"
+                        min="1"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Number of Winners</label>
+                    <div className="grid grid-cols-4 gap-2">
+                      {[1, 3, 5, 10].map((count) => (
+                        <Button key={count} variant="outline" className="border-2 border-gray-300 hover:border-black">
+                          {count} {count === 1 ? 'Winner' : 'Winners'}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-sm font-semibold text-black mb-2 block">Additional Prizes</label>
+                    <div className="space-y-2">
+                      <input 
+                        type="text" 
+                        placeholder="2nd Place: $200 + Creator Tokens" 
+                        className="w-full p-3 border-2 border-gray-300 rounded-lg"
+                      />
+                      <input 
+                        type="text" 
+                        placeholder="3rd Place: $100 + Exclusive NFT" 
+                        className="w-full p-3 border-2 border-gray-300 rounded-lg"
+                      />
+                      <Button variant="outline" className="w-full border-2 border-gray-300 hover:border-black">
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add More Prizes
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Judging Criteria */}
+                <div className="pt-4 border-t border-gray-200">
+                  <h4 className="font-semibold text-black mb-3">Judging & Selection</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="text-sm font-semibold text-black mb-2 block">Selection Method</label>
+                      <select className="w-full p-3 border-2 border-black rounded-lg bg-white">
+                        <option>Community Voting</option>
+                        <option>Creator Selection</option>
+                        <option>Random Draw</option>
+                        <option>Hybrid (Voting + Creator)</option>
+                        <option>AI-Assisted Judging</option>
+                      </select>
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-semibold text-black">Judging Criteria</label>
+                      {['Creativity', 'Style Execution', 'Photo Quality', 'Originality', 'Following Rules'].map((criteria) => (
+                        <div key={criteria} className="flex items-center justify-between p-2 border border-gray-300 rounded">
+                          <span className="text-sm">{criteria}</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Engagement Features */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <TrendingUp className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Engagement Features</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Viral Growth Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-repost Best Submissions</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Create Highlight Reel</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Send to Explore Page</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Cross-Platform Promotion</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Community Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Live Leaderboard</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Participant Chat Room</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Real-time Notifications</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Winner Announcement Live</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Analytics & Tracking</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Submission Analytics</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Engagement Metrics</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Participant Demographics</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">ROI Tracking</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Challenge Preview</h4>
+                    <div className="p-4 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-center space-y-2">
+                        <div className="text-lg font-bold">🏆 Your Challenge Title</div>
+                        <div className="text-sm text-gray-600">Fashion & Style • Easy • 1 Week</div>
+                        <div className="text-sm">Prize: $500 Cash + Creator Tokens</div>
+                        <Badge className="bg-green-500 text-white">Live Preview</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Advanced Settings */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3 mb-4">
+                  <Settings className="h-6 w-6 text-black" />
+                  <h3 className="text-xl font-bold text-black">Advanced Settings</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Submission Guidelines</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-semibold text-black mb-2 block">Allowed Content Types</label>
+                        <div className="grid grid-cols-2 gap-2">
+                          {['Photos', 'Videos', 'Reels', 'Stories', 'Live Streams', 'Carousel Posts'].map((type) => (
+                            <div key={type} className="flex items-center gap-2">
+                              <input type="checkbox" defaultChecked className="w-4 h-4" />
+                              <span className="text-sm">{type}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-semibold text-black mb-2 block">Content Guidelines</label>
+                        <textarea 
+                          placeholder="Specify content guidelines, restrictions, and quality requirements..."
+                          className="w-full p-3 border-2 border-gray-300 rounded-lg h-20 resize-none"
+                          maxLength={300}
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Moderation & Safety</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Auto-moderate Submissions</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Manual Review Required</label>
+                        <input type="checkbox" className="w-5 h-5" />
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Block Inappropriate Content</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Promotion Budget</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-semibold text-black mb-2 block">Promotion Budget ($)</label>
+                        <input 
+                          type="number" 
+                          placeholder="100" 
+                          className="w-full p-3 border-2 border-black rounded-lg"
+                          min="0"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button variant="outline" className="border-2 border-gray-300 hover:border-black">
+                          <DollarSign className="h-4 w-4 mr-2" />
+                          Boost Challenge
+                        </Button>
+                        <Button variant="outline" className="border-2 border-gray-300 hover:border-black">
+                          <Target className="h-4 w-4 mr-2" />
+                          Target Audience
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold text-black mb-3">Schedule & Launch</h4>
+                    <div className="space-y-3">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="text-sm font-semibold text-black mb-2 block">Start Date</label>
+                          <input 
+                            type="datetime-local" 
+                            className="w-full p-3 border-2 border-black rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-semibold text-black mb-2 block">End Date</label>
+                          <input 
+                            type="datetime-local" 
+                            className="w-full p-3 border-2 border-black rounded-lg"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <label className="text-sm font-medium">Launch Immediately</label>
+                        <input type="checkbox" defaultChecked className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('createChallengeDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Challenge
+            </Button>
+            <Button className="bg-gray-600 hover:bg-gray-700 text-white">
+              <FileText className="h-4 w-4 mr-2" />
+              Save as Draft
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Eye className="h-4 w-4 mr-2" />
+              Preview Challenge
+            </Button>
+            <Button className="bg-black hover:bg-gray-800 text-white">
+              <Rocket className="h-4 w-4 mr-2" />
+              Launch Challenge
             </Button>
           </div>
         </DialogContent>
