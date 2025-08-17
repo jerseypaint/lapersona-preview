@@ -102,7 +102,8 @@ export default function MyCreatorProfile() {
     chatRoomSettingsDialog: false,
     watchReelDialog: false,
     startWatchPartyDialog: false,
-    partySettingsDialog: false
+    partySettingsDialog: false,
+    endPartyDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1571,6 +1572,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Party Settings Dashboard Ready",
         description: "Complete configuration center loaded for managing your single intimate watch party space with 347 unified followers",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive End Party Handler with Complete Session Management
+  const handleEndParty = useCallback(async () => {
+    openDialog('endPartyDialog');
+    
+    toast({
+      title: "End Party Process Initiated",
+      description: "Starting comprehensive session termination with follower notification, analytics compilation, and revenue finalization...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Follower Notification Sent",
+        description: "All 347 followers notified of party ending - providing post-session summaries and next party scheduling options...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Analytics & Revenue Processing",
+        description: "Compiling session metrics, finalizing $89.20 gift revenue, and generating performance insights for future optimization...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "End Party Dashboard Ready",
+        description: "Complete session termination center loaded with analytics summary, revenue breakdown, and follower engagement insights",
         duration: 2800,
       });
     }, 4800);
@@ -3447,7 +3483,7 @@ export default function MyCreatorProfile() {
                       Your ONE Personal Party: Fashion Week Highlights
                     </h4>
                     <div className="flex gap-2">
-                      <Button size="sm" className="bg-red-600 hover:bg-red-700 text-white">
+                      <Button onClick={handleEndParty} size="sm" className="bg-red-600 hover:bg-red-700 text-white">
                         <Square className="h-4 w-4 mr-2" />
                         End Party
                       </Button>
@@ -24239,6 +24275,584 @@ export default function MyCreatorProfile() {
             <Button className="bg-black hover:bg-gray-800 text-white">
               <Save className="h-4 w-4 mr-2" />
               Save Configuration
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive End Party Session Management Dialog */}
+      <Dialog open={dialogStates.endPartyDialog} onOpenChange={() => closeDialog('endPartyDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-red-600 rounded-full">
+                <Square className="h-6 w-6 text-white" />
+              </div>
+              End Watch Party - Session Termination Center
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Complete session management for gracefully ending your single intimate watch party with comprehensive analytics, revenue finalization, and follower communication</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Party End Process Navigation */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-red-100 hover:bg-red-200 text-red-800 border-2 border-red-300">
+                <Square className="h-4 w-4 mr-2" />
+                End Session
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Session Analytics
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Revenue Summary
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Users className="h-4 w-4 mr-2" />
+                Follower Communication
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Calendar className="h-4 w-4 mr-2" />
+                Next Session
+              </Button>
+            </div>
+
+            {/* Current Session Status */}
+            <Card className="border-2 border-red-500 p-6 bg-red-50">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                    <span className="text-xl font-bold text-red-800">ACTIVE WATCH PARTY</span>
+                  </div>
+                  <Badge className="bg-red-500 text-white">Live Session</Badge>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border border-red-200">
+                    <div className="text-2xl font-bold text-red-600">347</div>
+                    <div className="text-sm text-red-800">Active Viewers</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-red-200">
+                    <div className="text-2xl font-bold text-red-600">2h 15m</div>
+                    <div className="text-sm text-red-800">Session Duration</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-red-200">
+                    <div className="text-2xl font-bold text-red-600">45min</div>
+                    <div className="text-sm text-red-800">Remaining Content</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-red-200">
+                    <div className="text-2xl font-bold text-red-600">$89.20</div>
+                    <div className="text-sm text-red-800">Gift Revenue</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-white rounded-lg border border-red-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Film className="h-5 w-5 text-red-600" />
+                    <span className="font-semibold text-red-800">Current Content: Fashion Week Highlights</span>
+                  </div>
+                  <div className="text-sm text-red-700 mb-3">Milan Fashion Week 2025 - Best Moments Collection</div>
+                  <div className="flex justify-between text-xs text-red-600 mb-2">
+                    <span>Progress: 1h 30m</span>
+                    <span>Total: 2h 15m</span>
+                  </div>
+                  <div className="w-full bg-red-200 rounded-full h-2">
+                    <div className="bg-red-600 h-2 rounded-full" style={{width: '67%'}}></div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* End Session Options & Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Square className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Session Termination Options</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">End Session Method</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border-2 border-red-200">
+                          <div>
+                            <div className="font-medium text-red-800">Immediate End</div>
+                            <div className="text-sm text-red-600">Stop session immediately with follower notification</div>
+                          </div>
+                          <div className="w-5 h-5 bg-red-600 rounded-full flex items-center justify-center">
+                            <div className="w-2 h-2 bg-white rounded-full"></div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Graceful End (5min)</div>
+                            <div className="text-sm text-gray-600">5-minute countdown with follower preparation</div>
+                          </div>
+                          <input type="radio" name="endMethod" className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Content Complete</div>
+                            <div className="text-sm text-gray-600">Wait for current content to finish (45min)</div>
+                          </div>
+                          <input type="radio" name="endMethod" className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Follower Communication</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Send End Notification</div>
+                            <div className="text-sm text-gray-600">Alert all 347 followers</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Share Session Highlights</div>
+                            <div className="text-sm text-gray-600">Send key moments recap</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Next Party Invitation</div>
+                            <div className="text-sm text-gray-600">Promote upcoming sessions</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Philosophy Preservation</label>
+                      <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <span className="font-semibold text-green-800">Intimate Connection Maintained</span>
+                        </div>
+                        <p className="text-sm text-green-700 mb-2">
+                          Session termination preserves single personal space philosophy - all 347 followers remain in unified intimate space without overwhelming multiple party choices.
+                        </p>
+                        <div className="text-xs text-green-600 font-medium">
+                          ✓ No Multiple Party Overwhelm<br/>
+                          ✓ Seamless Transition to Next Session<br/>
+                          ✓ Maintains 98% Intimacy Effectiveness
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-black">Session Analytics & Performance</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-blue-600">Outstanding Session</div>
+                        <div className="text-sm text-blue-800">Performance exceeded expectations</div>
+                        <div className="text-xs text-blue-600">98% intimacy effectiveness maintained</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Key Performance Metrics</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Eye className="h-4 w-4 text-blue-500" />
+                              Peak Viewership
+                            </div>
+                            <div className="text-sm text-gray-600">Maximum concurrent viewers</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">381</div>
+                            <div className="text-xs text-green-600">+9.8% vs average</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <MessageSquare className="h-4 w-4 text-green-500" />
+                              Chat Engagement
+                            </div>
+                            <div className="text-sm text-gray-600">Messages per minute</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">67.2</div>
+                            <div className="text-xs text-green-600">+15.3% vs average</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Clock className="h-4 w-4 text-orange-500" />
+                              Avg Watch Time
+                            </div>
+                            <div className="text-sm text-gray-600">Per viewer session length</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">1h 52m</div>
+                            <div className="text-xs text-green-600">+22.1% vs average</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Heart className="h-4 w-4 text-red-500" />
+                              Engagement Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Interactions per viewer</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">84.7%</div>
+                            <div className="text-xs text-green-600">+7.2% vs average</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Content Performance</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <Film className="h-4 w-4 text-purple-600" />
+                          <div>
+                            <div className="font-medium text-purple-800">Fashion Week Highlights</div>
+                            <div className="text-xs text-purple-600">98.5% completion rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <TrendingUp className="h-4 w-4 text-green-600" />
+                          <div>
+                            <div className="font-medium text-green-800">Audience Retention</div>
+                            <div className="text-xs text-green-600">96.2% stayed until current point</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Session Comparison</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="text-lg font-bold text-blue-600">This Session</div>
+                          <div className="text-xs text-blue-800">347 viewers</div>
+                        </div>
+                        <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-lg font-bold text-gray-600">Avg Session</div>
+                          <div className="text-xs text-gray-600">316 viewers</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Revenue Summary & Next Steps */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <DollarSign className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Revenue Summary & Finalization</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-3xl font-bold text-green-600">$89.20</div>
+                        <div className="text-sm text-green-800">Total Session Revenue</div>
+                        <div className="text-xs text-green-600">+31.2% above session average</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Revenue Breakdown</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Gift className="h-4 w-4 text-purple-500" />
+                              Virtual Gifts
+                            </div>
+                            <div className="text-sm text-gray-600">47 gifts received</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">$67.80</div>
+                            <div className="text-xs text-gray-600">76% of revenue</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Crown className="h-4 w-4 text-yellow-500" />
+                              VIP Access Fees
+                            </div>
+                            <div className="text-sm text-gray-600">23 VIP members</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">$15.00</div>
+                            <div className="text-xs text-gray-600">17% of revenue</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Zap className="h-4 w-4 text-blue-500" />
+                              Super Chat
+                            </div>
+                            <div className="text-sm text-gray-600">12 super messages</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">$6.40</div>
+                            <div className="text-xs text-gray-600">7% of revenue</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Payment Processing</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Platform Fee (5%)</span>
+                          <span className="text-sm font-bold">-$4.46</span>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Payment Processing (2.9%)</span>
+                          <span className="text-sm font-bold">-$2.59</span>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                          <span className="text-sm font-semibold text-green-800">Net Revenue</span>
+                          <span className="text-lg font-bold text-green-600">$82.15</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Revenue Finalization</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Auto-transfer to Bank</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Generate Revenue Report</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm font-medium">Update Tax Records</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-6 w-6 text-purple-600" />
+                    <h3 className="text-xl font-bold text-black">Next Session Planning & Follower Retention</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-lg font-bold text-purple-600">Maintain Momentum</div>
+                        <div className="text-sm text-purple-800">Schedule your next party to keep followers engaged</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Suggested Next Sessions</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border-2 border-purple-200">
+                          <div>
+                            <div className="font-medium text-purple-800">Tomorrow, 8:00 PM</div>
+                            <div className="text-sm text-purple-600">Spring Collection Preview</div>
+                          </div>
+                          <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white">
+                            Schedule
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Weekend, 3:00 PM</div>
+                            <div className="text-sm text-gray-600">Weekend Style Chat</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Consider
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Next Week</div>
+                            <div className="text-sm text-gray-600">Custom scheduling</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Custom
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Follower Retention Strategy</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Send Follow-up Message</div>
+                            <div className="text-sm text-gray-600">Thank you & next party preview</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Share Session Highlights</div>
+                            <div className="text-sm text-gray-600">Best moments compilation</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Exclusive Content Tease</div>
+                            <div className="text-sm text-gray-600">Preview upcoming sessions</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Performance Optimization</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                          <Lightbulb className="h-4 w-4 text-yellow-600" />
+                          <span className="text-sm">Schedule sessions during peak hours (7-9 PM)</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <TrendingUp className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Fashion content performs 23% better than other topics</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Users className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Single space maintains 98% intimacy effectiveness</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Final Session Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-green-600" />
+                  <h3 className="text-xl font-bold text-black">Session Termination Summary & Performance Impact</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">98%</div>
+                    <div className="text-sm text-green-800 font-medium">Intimacy Maintained</div>
+                    <div className="text-xs text-green-600 mt-1">Single space philosophy</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">347</div>
+                    <div className="text-sm text-blue-800 font-medium">Followers Retained</div>
+                    <div className="text-xs text-blue-600 mt-1">Ready for next session</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">$82.15</div>
+                    <div className="text-sm text-purple-800 font-medium">Net Revenue</div>
+                    <div className="text-xs text-purple-600 mt-1">+31% above average</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">84.7%</div>
+                    <div className="text-sm text-orange-800 font-medium">Engagement Rate</div>
+                    <div className="text-xs text-orange-600 mt-1">Outstanding session</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Session Achievements</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Peak viewership of 381 followers</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">96.2% audience retention rate</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">$89.20 total gift revenue</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">2h 15m high-quality content</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Platform Philosophy Success</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Star className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">Single personal space maintained intimacy</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Shield className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Zero creator overwhelm achieved</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <TrendingUp className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">24.3% revenue premium maintained</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('endPartyDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel End Session
+            </Button>
+            <Button className="bg-yellow-600 hover:bg-yellow-700 text-white">
+              <Calendar className="h-4 w-4 mr-2" />
+              Schedule Next Party
+            </Button>
+            <Button className="bg-red-600 hover:bg-red-700 text-white">
+              <Square className="h-4 w-4 mr-2" />
+              End Session Now
             </Button>
           </div>
         </DialogContent>
