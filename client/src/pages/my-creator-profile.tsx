@@ -1011,7 +1011,7 @@ export default function MyCreatorProfile() {
                       </div>
                       <div className="absolute top-2 right-2 z-10 flex gap-1">
                         {product.discount > 0 && (
-                          <Badge className="bg-red-500 text-white shadow-lg">-{product.discount}%</Badge>
+                          <Badge className="bg-black text-white shadow-lg">-{product.discount}%</Badge>
                         )}
                         <Button size="icon" variant="ghost" className="h-8 w-8 bg-white/90 hover:bg-white shadow-lg">
                           <Heart className="h-4 w-4" />
