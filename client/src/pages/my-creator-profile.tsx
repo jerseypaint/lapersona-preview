@@ -1437,7 +1437,7 @@ export default function MyCreatorProfile() {
                               {item.emoji}
                             </div>
                             {item.type === 'gift' && (
-                              <div className="text-xs bg-purple-500 text-white px-1.5 py-0.5 rounded-full animate-pulse font-medium">
+                              <div className="text-xs bg-black text-white px-1.5 py-0.5 rounded-full animate-pulse font-medium">
                                 {item.value}
                               </div>
                             )}
@@ -1472,11 +1472,11 @@ export default function MyCreatorProfile() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1 mb-1">
                               <div className="text-xs font-medium text-gray-900">{msg.user}</div>
-                              {msg.verified && <Badge className="h-3 w-3 p-0 bg-blue-500">✓</Badge>}
+                              {msg.verified && <Badge className="h-3 w-3 p-0 bg-black">✓</Badge>}
                               {msg.gift && (
                                 <div className="flex items-center gap-1 ml-1">
                                   <span className="text-sm">{msg.gift}</span>
-                                  <Badge className="text-xs bg-purple-500 text-white px-1.5 py-0.5">${msg.giftValue}</Badge>
+                                  <Badge className="text-xs bg-black text-white px-1.5 py-0.5">${msg.giftValue}</Badge>
                                 </div>
                               )}
                               <span className="text-xs text-gray-500 ml-auto">{msg.time}</span>
@@ -1543,7 +1543,7 @@ export default function MyCreatorProfile() {
                             </div>
                           </div>
                           <div className="text-right flex-shrink-0">
-                            <Badge className="bg-purple-500 text-white text-xs">${gift.value}</Badge>
+                            <Badge className="bg-black text-white text-xs">${gift.value}</Badge>
                             <div className="text-xs text-gray-500 mt-1">{gift.time}</div>
                           </div>
                         </div>
