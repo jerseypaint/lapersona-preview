@@ -75,6 +75,7 @@ const FashionVideos = lazy(() => import("@/pages/fashion-videos"));
 const FashionPodcasts = lazy(() => import("@/pages/fashion-podcasts"));
 const EnhancedContentStudio = lazy(() => import("@/pages/enhanced-content-studio"));
 const CreatorAnalyticsDashboard = lazy(() => import("@/pages/creator-analytics-dashboard"));
+const EnhancedShopManager = lazy(() => import("@/pages/enhanced-shop-manager"));
 const LivePanels = lazy(() => import("@/pages/live-panels"));
 const FashionPredictionMarket = lazy(() => import("@/pages/fashion-prediction-market"));
 const GamingRewardsPlatform = lazy(() => import("@/pages/gaming-rewards-platform"));
@@ -173,6 +174,7 @@ function Router() {
           <Route path="/watch-party-status" component={WatchPartyStatus} />
         <Route path="/enhanced-content-studio" component={EnhancedContentStudio} />
         <Route path="/creator-analytics-dashboard" component={CreatorAnalyticsDashboard} />
+        <Route path="/enhanced-shop-manager" component={EnhancedShopManager} />
           <Route path="/celebrity-outfit-scanner" component={CelebrityOutfitScanner} />
           <Route path="/ultimate-fashion" component={UltimateFashionPlatform} />
           <Route path="/ultimate-fashion-platform" component={UltimateFashionPlatform} />
