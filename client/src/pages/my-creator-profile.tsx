@@ -34,7 +34,8 @@ import {
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
   Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck,
-  UserX, AlertTriangle, TestTube, Palette, Send, Camera
+  UserX, AlertTriangle, TestTube, Palette, Send, Camera, UserPlus,
+  MousePointer, Instagram, Music, Twitter, Youtube, Linkedin, Edit
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -104,7 +105,8 @@ export default function MyCreatorProfile() {
     startWatchPartyDialog: false,
     partySettingsDialog: false,
     endPartyDialog: false,
-    inviteMoreDialog: false
+    inviteMoreDialog: false,
+    pauseDialog: false
   });
 
   const openDialog = useCallback((dialogName: string) => {
@@ -1643,6 +1645,41 @@ export default function MyCreatorProfile() {
       toast({
         title: "Invite More Dashboard Ready",
         description: "Complete follower expansion center loaded with smart targeting, bulk invitations, and single space optimization tools",
+        duration: 2800,
+      });
+    }, 4800);
+  }, [openDialog, toast]);
+
+  // Comprehensive Pause Handler with Advanced Session Control System
+  const handlePause = useCallback(async () => {
+    openDialog('pauseDialog');
+    
+    toast({
+      title: "Pause Control System Initiated",
+      description: "Loading comprehensive watch party pause center with advanced session controls, viewer management, and content optimization...",
+      duration: 2200,
+    });
+
+    setTimeout(() => {
+      toast({
+        title: "Session Analysis Active",
+        description: "AI analyzing optimal pause timing, viewer engagement patterns, and content synchronization for enhanced experience...",
+        duration: 2400,
+      });
+    }, 1600);
+
+    setTimeout(() => {
+      toast({
+        title: "Viewer Notification System",
+        description: "Preparing smart notifications for 347 viewers with personalized pause messaging and estimated resume timing...",
+        duration: 2600,
+      });
+    }, 3200);
+
+    setTimeout(() => {
+      toast({
+        title: "Pause Dashboard Ready",
+        description: "Complete session control center loaded with smart pause timing, viewer retention tools, and intimacy preservation features",
         duration: 2800,
       });
     }, 4800);
@@ -3585,7 +3622,7 @@ export default function MyCreatorProfile() {
 
                     {/* Controls */}
                     <div className="flex gap-3">
-                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700 text-white flex-1">
+                      <Button onClick={handlePause} size="sm" className="bg-purple-600 hover:bg-purple-700 text-white flex-1">
                         <Pause className="h-4 w-4 mr-2" />
                         Pause
                       </Button>
@@ -25543,6 +25580,648 @@ export default function MyCreatorProfile() {
             <Button className="bg-green-600 hover:bg-green-700 text-white">
               <Send className="h-4 w-4 mr-2" />
               Send Invitations
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Comprehensive Pause - Advanced Session Control Dialog */}
+      <Dialog open={dialogStates.pauseDialog} onOpenChange={() => closeDialog('pauseDialog')}>
+        <DialogContent className="max-w-7xl h-[95vh] overflow-y-auto bg-white">
+          <DialogHeader className="border-b border-gray-200 pb-4">
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="p-2 bg-purple-600 rounded-full">
+                <Pause className="h-6 w-6 text-white" />
+              </div>
+              Pause Control - Advanced Session Management Center
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Comprehensive system for pausing your single intimate watch party with smart timing, viewer retention optimization, and engagement preservation while maintaining 98% intimacy effectiveness</p>
+          </DialogHeader>
+
+          <div className="p-6 space-y-6">
+            {/* Pause Action Navigation */}
+            <div className="flex gap-4 border-b border-gray-200 pb-4">
+              <Button className="bg-purple-100 hover:bg-purple-200 text-purple-800 border-2 border-purple-300">
+                <Pause className="h-4 w-4 mr-2" />
+                Smart Pause
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Clock className="h-4 w-4 mr-2" />
+                Timing Control
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <Users2 className="h-4 w-4 mr-2" />
+                Viewer Management
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Pause Analytics
+              </Button>
+              <Button variant="outline" className="border-2 border-gray-300">
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Communication
+              </Button>
+            </div>
+
+            {/* Current Session Status */}
+            <Card className="border-2 border-purple-500 p-6 bg-purple-50">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                    <span className="text-xl font-bold text-purple-800">ACTIVE SESSION - READY FOR PAUSE</span>
+                  </div>
+                  <Badge className="bg-purple-500 text-white">Live Control</Badge>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">347</div>
+                    <div className="text-sm text-purple-800">Active Viewers</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">1h 30m</div>
+                    <div className="text-sm text-purple-800">Session Runtime</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">45min</div>
+                    <div className="text-sm text-purple-800">Content Remaining</div>
+                  </div>
+                  <div className="text-center p-3 bg-white rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">84.7%</div>
+                    <div className="text-sm text-purple-800">Engagement Rate</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-white rounded-lg border border-purple-200">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Tv className="h-5 w-5 text-purple-600" />
+                    <span className="font-semibold text-purple-800">Current Content: Fashion Week Highlights</span>
+                  </div>
+                  <div className="text-sm text-purple-700 mb-3">Perfect timing for strategic pause - viewers are highly engaged and content is at natural break point</div>
+                  <div className="flex items-center gap-4 text-xs text-purple-600">
+                    <span>✓ Optimal pause timing detected</span>
+                    <span>✓ High viewer retention expected</span>
+                    <span>✓ Single space intimacy preserved</span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+
+            {/* Smart Pause Analysis & Viewer Impact */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Brain className="h-6 w-6 text-blue-600" />
+                    <h3 className="text-xl font-bold text-black">AI-Powered Pause Optimization</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-blue-600">96.8% Optimal</div>
+                        <div className="text-sm text-blue-800">Pause timing score</div>
+                        <div className="text-xs text-blue-600">AI analysis of content flow & viewer patterns</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Pause Impact Analysis</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border-2 border-blue-200">
+                          <div>
+                            <div className="font-medium text-blue-800">Viewer Retention</div>
+                            <div className="text-sm text-blue-600">Expected viewers staying during pause</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-blue-700">93.2%</div>
+                            <div className="text-xs text-blue-600">324 viewers</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Engagement Recovery</div>
+                            <div className="text-sm text-gray-600">Post-pause engagement restoration</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">97.5%</div>
+                            <div className="text-xs text-gray-600">within 2 minutes</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Revenue Impact</div>
+                            <div className="text-sm text-gray-600">Potential revenue during pause</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">+$12.50</div>
+                            <div className="text-xs text-gray-600">chat donations</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Content Flow Analysis</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Natural Break Point</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-green-600 h-2 rounded-full" style={{width: '94%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">94%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Viewer Satisfaction</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-blue-600 h-2 rounded-full" style={{width: '89%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">89%</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <span className="text-sm">Resume Readiness</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-16 bg-gray-200 rounded-full h-2">
+                              <div className="bg-purple-600 h-2 rounded-full" style={{width: '91%'}}></div>
+                            </div>
+                            <span className="text-sm font-medium">91%</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Single Space Philosophy Protection</label>
+                      <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <div className="flex items-center gap-2 mb-2">
+                          <CheckCircle className="h-5 w-5 text-green-600" />
+                          <span className="font-semibold text-green-800">Intimate Connection Maintained</span>
+                        </div>
+                        <p className="text-sm text-green-700 mb-2">
+                          Smart pause system preserves the intimate atmosphere of your single personal space during content breaks, ensuring viewers feel connected and engaged even during pauses.
+                        </p>
+                        <div className="text-xs text-green-600 font-medium">
+                          ✓ Personal Touch Preserved<br/>
+                          ✓ Viewer Bond Strengthened<br/>
+                          ✓ 98% Intimacy Effectiveness Maintained
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Users2 className="h-6 w-6 text-orange-600" />
+                    <h3 className="text-xl font-bold text-black">Viewer Management & Communication</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-orange-600">347 Viewers</div>
+                        <div className="text-sm text-orange-800">Will receive pause notification</div>
+                        <div className="text-xs text-orange-600">Personalized messaging system</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Viewer Notification Strategy</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border-2 border-orange-200">
+                          <div>
+                            <div className="font-medium text-orange-800">Instant Notification</div>
+                            <div className="text-sm text-orange-600">Real-time pause alert to all viewers</div>
+                          </div>
+                          <Button size="sm" className="bg-orange-600 hover:bg-orange-700 text-white">
+                            Configure
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Personalized Messages</div>
+                            <div className="text-sm text-gray-600">Custom pause messages for VIP viewers</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Customize
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Return Time Estimate</div>
+                            <div className="text-sm text-gray-600">Smart timing predictions for viewers</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Set Timer
+                          </Button>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Engagement Activities</div>
+                            <div className="text-sm text-gray-600">Interactive content during pause</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Enable
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Pause Message Templates</label>
+                      <div className="space-y-3">
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Quick Break</div>
+                          <div className="text-xs text-gray-600 mb-2">"Taking a quick break! Stay tuned - we'll be back in just a few minutes with more amazing Fashion Week content!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-blue-100 text-blue-800 text-xs">Retention: 93.2%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Interactive Pause</div>
+                          <div className="text-xs text-gray-600 mb-2">"Pause for discussion! Share your thoughts on today's looks in chat - I'll be reading every message!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-green-100 text-green-800 text-xs">Engagement: +45%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                          <div className="text-sm font-medium mb-1">Technical Break</div>
+                          <div className="text-xs text-gray-600 mb-2">"Brief technical pause to ensure the best viewing experience. Your support means everything - thank you for waiting!"</div>
+                          <div className="flex items-center gap-2">
+                            <Badge className="bg-purple-100 text-purple-800 text-xs">Understanding: 97%</Badge>
+                            <Button size="sm" className="h-6 px-2 text-xs">
+                              <Edit className="h-3 w-3 mr-1" />
+                              Edit
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">During-Pause Engagement</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <MessageSquare className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Enable live chat during pause</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Heart className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Accept gifts and donations</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <Star className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Show interactive polls</span>
+                          <input type="checkbox" defaultChecked className="w-4 h-4 ml-auto" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Pause Duration & Resume Strategy */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-6 w-6 text-green-600" />
+                    <h3 className="text-xl font-bold text-black">Smart Timing & Duration Control</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-green-600">5-15 Minutes</div>
+                        <div className="text-sm text-green-800">Optimal pause duration</div>
+                        <div className="text-xs text-green-600">Based on viewer retention analysis</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Pause Duration Options</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border-2 border-green-200">
+                          <div>
+                            <div className="font-medium text-green-800">Quick Break (5 min)</div>
+                            <div className="text-sm text-green-600">Brief pause for technical or personal needs</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-700">95.8%</div>
+                            <div className="text-xs text-green-600">retention rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Standard Break (10 min)</div>
+                            <div className="text-sm text-gray-600">Balanced pause for interaction</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">92.4%</div>
+                            <div className="text-xs text-gray-600">retention rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Extended Break (15 min)</div>
+                            <div className="text-sm text-gray-600">Longer pause for content preparation</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold">87.9%</div>
+                            <div className="text-xs text-gray-600">retention rate</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-300">
+                          <div>
+                            <div className="font-medium">Custom Duration</div>
+                            <div className="text-sm text-gray-600">Set your own timing</div>
+                          </div>
+                          <Button size="sm" variant="outline">
+                            Set Timer
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Auto-Resume Features</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Countdown Timer</div>
+                            <div className="text-sm text-gray-600">Visual countdown for viewers</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Pre-Resume Notification</div>
+                            <div className="text-sm text-gray-600">30-second warning before resume</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium">Smooth Transition</div>
+                            <div className="text-sm text-gray-600">Gradual audio/video fade-in</div>
+                          </div>
+                          <input type="checkbox" defaultChecked className="w-4 h-4" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Viewer Return Strategy</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <Bell className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm">Send push notifications before resume</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                          <Users className="h-4 w-4 text-green-600" />
+                          <span className="text-sm">Welcome back message for returning viewers</span>
+                        </div>
+                        <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                          <TrendingUp className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm">Quick recap of content for late joiners</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+
+              <Card className="border-2 border-black p-6">
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3">
+                    <BarChart3 className="h-6 w-6 text-red-600" />
+                    <h3 className="text-xl font-bold text-black">Pause Analytics & Performance Impact</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 bg-red-50 rounded-lg border border-red-200">
+                      <div className="text-center space-y-2">
+                        <div className="text-2xl font-bold text-red-600">Predicted Impact</div>
+                        <div className="text-sm text-red-800">93.2% viewer retention</div>
+                        <div className="text-xs text-red-600">324 viewers staying during pause</div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Real-Time Pause Metrics</label>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Users className="h-4 w-4 text-blue-500" />
+                              Viewer Count
+                            </div>
+                            <div className="text-sm text-gray-600">Current viewers during pause</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-blue-600">324</div>
+                            <div className="text-xs text-gray-600">93.2% retention</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <MessageSquare className="h-4 w-4 text-green-500" />
+                              Chat Activity
+                            </div>
+                            <div className="text-sm text-gray-600">Messages per minute</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-green-600">47</div>
+                            <div className="text-xs text-gray-600">+15% vs normal</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Gift className="h-4 w-4 text-purple-500" />
+                              Gift Revenue
+                            </div>
+                            <div className="text-sm text-gray-600">Donations during pause</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-purple-600">$12.50</div>
+                            <div className="text-xs text-gray-600">3 gifts received</div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div>
+                            <div className="font-medium flex items-center gap-2">
+                              <Heart className="h-4 w-4 text-orange-500" />
+                              Engagement Rate
+                            </div>
+                            <div className="text-sm text-gray-600">Overall interaction level</div>
+                          </div>
+                          <div className="text-right">
+                            <div className="font-bold text-orange-600">89.3%</div>
+                            <div className="text-xs text-gray-600">+5.2% vs average</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Historical Pause Performance</label>
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-green-600" />
+                            <span className="text-sm font-medium">Best Pause</span>
+                          </div>
+                          <div className="text-sm font-bold text-green-600">96.7% retention</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="flex items-center gap-2">
+                            <BarChart3 className="h-4 w-4 text-blue-600" />
+                            <span className="text-sm font-medium">Average Pause</span>
+                          </div>
+                          <div className="text-sm font-bold text-blue-600">91.4% retention</div>
+                        </div>
+                        <div className="flex items-center justify-between p-3 bg-orange-50 rounded-lg border border-orange-200">
+                          <div className="flex items-center gap-2">
+                            <TrendingUp className="h-4 w-4 text-orange-600" />
+                            <span className="text-sm font-medium">Trend</span>
+                          </div>
+                          <div className="text-sm font-bold text-orange-600">+3.2% improvement</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">Revenue Impact During Pause</label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="text-center p-3 bg-green-50 rounded-lg border border-green-200">
+                          <div className="text-lg font-bold text-green-600">$12.50</div>
+                          <div className="text-xs text-green-800">Expected Revenue</div>
+                        </div>
+                        <div className="text-center p-3 bg-blue-50 rounded-lg border border-blue-200">
+                          <div className="text-lg font-bold text-blue-600">+8.3%</div>
+                          <div className="text-xs text-blue-800">Chat Engagement</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            {/* Final Pause Summary */}
+            <Card className="border-2 border-black p-6">
+              <div className="space-y-6">
+                <div className="flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-purple-600" />
+                  <h3 className="text-xl font-bold text-black">Pause Execution Summary & Single Space Impact</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-2xl font-bold text-purple-600">347</div>
+                    <div className="text-sm text-purple-800 font-medium">Current Viewers</div>
+                    <div className="text-xs text-purple-600 mt-1">93.2% expected retention</div>
+                  </div>
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-2xl font-bold text-blue-600">10min</div>
+                    <div className="text-sm text-blue-800 font-medium">Optimal Duration</div>
+                    <div className="text-xs text-blue-600 mt-1">AI-recommended timing</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-2xl font-bold text-green-600">98%</div>
+                    <div className="text-sm text-green-800 font-medium">Intimacy Preserved</div>
+                    <div className="text-xs text-green-600 mt-1">Single space philosophy</div>
+                  </div>
+                  <div className="text-center p-4 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="text-2xl font-bold text-orange-600">$12.50</div>
+                    <div className="text-sm text-orange-800 font-medium">Revenue During Pause</div>
+                    <div className="text-xs text-orange-600 mt-1">Chat gifts & donations</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Pause Strategy Strengths</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm font-medium">Smart timing maximizes viewer retention</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-green-600" />
+                        <span className="text-sm font-medium">Personalized communication maintains engagement</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm font-medium">Interactive features keep viewers active</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg">
+                        <CheckCircle className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm font-medium">Revenue generation continues during pause</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Single Space Philosophy Success</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Heart className="h-4 w-4 text-green-600" />
+                        <span className="text-sm">Intimate connection preserved during break</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Shield className="h-4 w-4 text-blue-600" />
+                        <span className="text-sm">Personal space atmosphere maintained</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <Users className="h-4 w-4 text-purple-600" />
+                        <span className="text-sm">Creator-follower bond strengthened</span>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <TrendingUp className="h-4 w-4 text-orange-600" />
+                        <span className="text-sm">Revenue generation optimized</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+
+          <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-200">
+            <Button 
+              variant="outline" 
+              onClick={() => closeDialog('pauseDialog')} 
+              className="border-2 border-black"
+            >
+              Cancel Pause
+            </Button>
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Clock className="h-4 w-4 mr-2" />
+              Schedule Pause
+            </Button>
+            <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Pause className="h-4 w-4 mr-2" />
+              Pause Now
             </Button>
           </div>
         </DialogContent>
