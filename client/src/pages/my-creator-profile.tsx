@@ -33,11 +33,11 @@ import {
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
-  Type, Frame, Copy, ImageIcon, Video, RotateCw, Save, Search, Truck,
-  UserX, AlertTriangle, TestTube, Palette, Send, Camera, UserPlus,
-  MousePointer, Instagram, Music, Twitter, Youtube, Linkedin, Edit,
-  MicIcon, Headphones, Radio, SoundIcon, AudioLines, Waves, Sliders,
-  Globe, Link2, QrCode, Smartphone, Monitor, Share2, MessageSquare
+  Type, Frame, Copy, ImageIcon, RotateCw, Truck,
+  UserX, AlertTriangle, TestTube, UserPlus,
+  MousePointer, Instagram, Twitter, Youtube, Linkedin,
+  MicIcon, AudioLines, Waves, Sliders,
+  QrCode
 } from "lucide-react";
 import { motion } from "framer-motion";
 
