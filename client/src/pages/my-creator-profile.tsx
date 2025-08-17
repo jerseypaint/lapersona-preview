@@ -981,7 +981,7 @@ export default function MyCreatorProfile() {
           <TabsContent value="shop" className="mt-6">
             <div className="space-y-6">
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-semibold">Creator Shop</h3>
+                <h3 className="text-lg font-semibold">Your Personal Creator Shop</h3>
                 <div className="flex gap-2">
                   <Button onClick={() => openDialog('addProductDialog')} className="bg-black text-white hover:bg-gray-800">
                     <Plus className="h-4 w-4 mr-2" />
