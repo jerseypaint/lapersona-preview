@@ -1007,7 +1007,7 @@ export default function MyCreatorProfile() {
                         <Badge className={`${product.stock > 10 ? 'bg-green-500' : product.stock > 5 ? 'bg-yellow-500' : 'bg-red-500'} text-white shadow-lg`}>
                           {product.stock > 10 ? 'In Stock' : product.stock > 5 ? 'Low Stock' : 'Few Left'}
                         </Badge>
-                        {product.featured && <Badge className="bg-purple-500 text-white shadow-lg">✨ Featured</Badge>}
+
                       </div>
                       <div className="absolute top-2 right-2 z-10 flex gap-1">
                         {product.discount > 0 && (
