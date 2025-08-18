@@ -190,20 +190,20 @@ export default function Header({ onSearch }: HeaderProps) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
                       <DropdownMenuItem asChild>
-                        <Link href="/profile" className="flex items-center w-full cursor-pointer">
+                        <Link href="/profile" className="flex items-center w-full cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent">
                           <User className="mr-2 h-4 w-4" />
                           <span>Profile Settings</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
-                        <Link href="/membership" className="flex items-center w-full cursor-pointer">
+                        <Link href="/membership" className="flex items-center w-full cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent">
                           <Crown className="mr-2 h-4 w-4 text-yellow-600" />
                           <span>Exclusive Membership</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem 
-                        className="cursor-pointer text-red-600 focus:text-red-600"
+                        className="cursor-pointer text-red-600 focus:text-red-600 hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                         onClick={() => window.location.href = '/api/logout'}
                       >
                         <LogOut className="mr-2 h-4 w-4" />
@@ -285,7 +285,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   {items.map((item) => (
                     <DropdownMenuItem 
                       key={item.path} 
-                      className="cursor-pointer"
+                      className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                       onClick={() => window.location.href = item.path}
                     >
                       <span className="w-full text-gray-700 font-medium">
@@ -306,7 +306,7 @@ export default function Header({ onSearch }: HeaderProps) {
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 bg-white border border-black/10 shadow-lg">
                 <DropdownMenuItem 
-                  className="cursor-pointer"
+                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                   onClick={() => window.location.href = '/fashion-education'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -315,7 +315,7 @@ export default function Header({ onSearch }: HeaderProps) {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem 
-                  className="cursor-pointer"
+                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                   onClick={() => window.location.href = '/fashion-education?category=brand-creation'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -323,7 +323,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="cursor-pointer"
+                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                   onClick={() => window.location.href = '/fashion-education?category=design-fundamentals'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -331,7 +331,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="cursor-pointer"
+                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
                   onClick={() => window.location.href = '/fashion-education?category=monetization'}
                 >
                   <span className="w-full text-gray-700 font-medium">
