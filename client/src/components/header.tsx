@@ -155,14 +155,14 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100">
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent">
                     <Bell className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       3
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100" asChild>
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent" asChild>
                     <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
                       <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
@@ -171,7 +171,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100">
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent">
                     <ShoppingBag className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       2
@@ -180,7 +180,7 @@ export default function Header({ onSearch }: HeaderProps) {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-gray-100">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-transparent">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
@@ -217,7 +217,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   <Button 
                     variant="outline" 
                     size="sm" 
-                    className="text-black bg-white border-2 border-black font-medium hover:bg-black hover:text-white"
+                    className="text-black bg-white border-2 border-black font-medium hover:bg-transparent"
                     onClick={() => {
                       setAuthActiveTab('signin');
                       setShowAuthModal(true);
@@ -227,7 +227,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="bg-black text-white border border-black hover:bg-white hover:text-black"
+                    className="bg-black text-white border border-black hover:bg-black"
                     onClick={() => {
                       setAuthActiveTab('signup');
                       setShowAuthModal(true);
@@ -241,7 +241,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden text-black hover:bg-gray-100"
+                className="lg:hidden text-black hover:bg-transparent"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <Menu className="h-5 w-5" />
