@@ -809,13 +809,13 @@ export default function MyCreatorProfileEnhanced() {
 
                   {/* Creator Metrics */}
                   <div className="grid grid-cols-2 gap-3 text-center">
-                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
-                      <div className="text-lg font-bold text-green-700">$24.3K</div>
-                      <div className="text-xs text-green-600">Monthly Revenue</div>
+                    <div className="p-3 bg-white rounded-lg border-2 border-black">
+                      <div className="text-lg font-bold text-black">$24.3K</div>
+                      <div className="text-xs text-gray-600">Monthly Revenue</div>
                     </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <div className="text-lg font-bold text-blue-700">94.7%</div>
-                      <div className="text-xs text-blue-600">Engagement Rate</div>
+                    <div className="p-3 bg-white rounded-lg border-2 border-black">
+                      <div className="text-lg font-bold text-black">94.7%</div>
+                      <div className="text-xs text-gray-600">Engagement Rate</div>
                     </div>
                   </div>
                 </div>
@@ -828,15 +828,15 @@ export default function MyCreatorProfileEnhanced() {
                     <Edit className="h-4 w-4 mr-2" />
                     Edit Profile
                   </Button>
-                  <Button variant="outline" className="border-black text-black hover:bg-gray-100">
+                  <Button variant="outline" className="border-black text-black hover:bg-white">
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
-                  <Button variant="outline" className="border-black text-black hover:bg-gray-100">
+                  <Button variant="outline" className="border-black text-black hover:bg-white">
                     <Settings className="h-4 w-4 mr-2" />
                     Settings
                   </Button>
-                  <Button variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50">
+                  <Button variant="outline" className="border-black text-black hover:bg-white">
                     <Crown className="h-4 w-4 mr-2" />
                     Go Premium
                   </Button>
@@ -844,15 +844,15 @@ export default function MyCreatorProfileEnhanced() {
 
                 {/* Quick Actions */}
                 <div className="flex flex-wrap gap-2 justify-center lg:justify-end">
-                  <Button size="sm" variant="outline" className="border-gray-300">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
                     <Video className="h-4 w-4 mr-1" />
                     Go Live
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-300">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
                     <Plus className="h-4 w-4 mr-1" />
                     Create
                   </Button>
-                  <Button size="sm" variant="outline" className="border-gray-300">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
                     <BarChart className="h-4 w-4 mr-1" />
                     Analytics
                   </Button>
@@ -864,24 +864,24 @@ export default function MyCreatorProfileEnhanced() {
 
         {/* Enhanced Navigation Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-5 bg-gray-100 border border-gray-300">
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-white data-[state=active]:text-black">
+          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-5 bg-white border-2 border-black">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
               <Monitor className="h-4 w-4 mr-2" />
               Dashboard
             </TabsTrigger>
-            <TabsTrigger value="video-studio" className="data-[state=active]:bg-white data-[state=active]:text-black">
+            <TabsTrigger value="video-studio" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
               <Video className="h-4 w-4 mr-2" />
               Video Studio
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-white data-[state=active]:text-black">
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
               <ShoppingBag className="h-4 w-4 mr-2" />
               Shop
             </TabsTrigger>
-            <TabsTrigger value="social" className="data-[state=active]:bg-white data-[state=active]:text-black">
+            <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
               <Users className="h-4 w-4 mr-2" />
               Social
             </TabsTrigger>
-            <TabsTrigger value="revenue" className="data-[state=active]:bg-white data-[state=active]:text-black">
+            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
               <DollarSign className="h-4 w-4 mr-2" />
               Revenue
             </TabsTrigger>
@@ -891,36 +891,36 @@ export default function MyCreatorProfileEnhanced() {
           <TabsContent value="dashboard" className="space-y-6">
             {/* Enhanced Stats Overview */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <Card className="border-2 border-green-500 bg-green-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-green-700">+34.7%</div>
-                  <div className="text-sm text-green-600">Monthly Growth</div>
-                  <div className="text-xs text-gray-500 mt-1">vs last month</div>
+                  <TrendingUp className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">+34.7%</div>
+                  <div className="text-sm text-black">Monthly Growth</div>
+                  <div className="text-xs text-gray-600 mt-1">vs last month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-blue-500 bg-blue-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <Eye className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">2.4M</div>
-                  <div className="text-sm text-blue-600">Total Views</div>
-                  <div className="text-xs text-gray-500 mt-1">across platforms</div>
+                  <Eye className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">2.4M</div>
+                  <div className="text-sm text-black">Total Views</div>
+                  <div className="text-xs text-gray-600 mt-1">across platforms</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-purple-500 bg-purple-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <Heart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">94.7%</div>
-                  <div className="text-sm text-purple-600">Engagement</div>
-                  <div className="text-xs text-gray-500 mt-1">industry leading</div>
+                  <Heart className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">94.7%</div>
+                  <div className="text-sm text-black">Engagement</div>
+                  <div className="text-xs text-gray-600 mt-1">industry leading</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-orange-500 bg-orange-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <DollarSign className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-orange-700">$24.3K</div>
-                  <div className="text-sm text-orange-600">Monthly Revenue</div>
-                  <div className="text-xs text-gray-500 mt-1">+67% increase</div>
+                  <DollarSign className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">$24.3K</div>
+                  <div className="text-sm text-black">Monthly Revenue</div>
+                  <div className="text-xs text-gray-600 mt-1">+67% increase</div>
                 </CardContent>
               </Card>
             </div>
@@ -982,54 +982,54 @@ export default function MyCreatorProfileEnhanced() {
 
                   {/* Content Performance */}
                   <div className="space-y-4">
-                    <h4 className="font-semibold text-gray-800">Top Content This Month</h4>
+                    <h4 className="font-semibold text-black">Top Content This Month</h4>
                     <div className="space-y-3">
-                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                        <Video className="h-5 w-5 text-green-600" />
+                      <div className="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-black">
+                        <Video className="h-5 w-5 text-black" />
                         <div className="flex-1">
-                          <div className="font-medium text-green-800">Spring Fashion Haul 2024</div>
-                          <div className="text-sm text-green-600">847K views • 94.7% engagement</div>
+                          <div className="font-medium text-black">Spring Fashion Haul 2024</div>
+                          <div className="text-sm text-gray-600">847K views • 94.7% engagement</div>
                         </div>
-                        <Badge className="bg-green-100 text-green-700">Viral</Badge>
+                        <Badge className="bg-black text-white">Viral</Badge>
                       </div>
-                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                        <Image className="h-5 w-5 text-blue-600" />
+                      <div className="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-black">
+                        <Image className="h-5 w-5 text-black" />
                         <div className="flex-1">
-                          <div className="font-medium text-blue-800">Styling Tips for Work</div>
-                          <div className="text-sm text-blue-600">523K views • 87.3% engagement</div>
+                          <div className="font-medium text-black">Styling Tips for Work</div>
+                          <div className="text-sm text-gray-600">523K views • 87.3% engagement</div>
                         </div>
-                        <Badge className="bg-blue-100 text-blue-700">Trending</Badge>
+                        <Badge className="bg-black text-white">Trending</Badge>
                       </div>
-                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
-                        <Film className="h-5 w-5 text-purple-600" />
+                      <div className="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-black">
+                        <Film className="h-5 w-5 text-black" />
                         <div className="flex-1">
-                          <div className="font-medium text-purple-800">Behind the Scenes</div>
-                          <div className="text-sm text-purple-600">412K views • 91.2% engagement</div>
+                          <div className="font-medium text-black">Behind the Scenes</div>
+                          <div className="text-sm text-gray-600">412K views • 91.2% engagement</div>
                         </div>
-                        <Badge className="bg-purple-100 text-purple-700">Popular</Badge>
+                        <Badge className="bg-black text-white">Popular</Badge>
                       </div>
                     </div>
                   </div>
 
                   {/* Revenue Breakdown */}
                   <div className="space-y-4">
-                    <h4 className="font-semibold text-gray-800">Revenue Streams</h4>
+                    <h4 className="font-semibold text-black">Revenue Streams</h4>
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-center">
-                        <div className="text-lg font-bold text-emerald-700">$12.4K</div>
-                        <div className="text-sm text-emerald-600">Shop Sales</div>
+                      <div className="p-3 bg-white rounded-lg border-2 border-black text-center">
+                        <div className="text-lg font-bold text-black">$12.4K</div>
+                        <div className="text-sm text-gray-600">Shop Sales</div>
                       </div>
-                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 text-center">
-                        <div className="text-lg font-bold text-blue-700">$8.9K</div>
-                        <div className="text-sm text-blue-600">Sponsorships</div>
+                      <div className="p-3 bg-white rounded-lg border-2 border-black text-center">
+                        <div className="text-lg font-bold text-black">$8.9K</div>
+                        <div className="text-sm text-gray-600">Sponsorships</div>
                       </div>
-                      <div className="p-3 bg-orange-50 rounded-lg border border-orange-200 text-center">
-                        <div className="text-lg font-bold text-orange-700">$3.0K</div>
-                        <div className="text-sm text-orange-600">Affiliates</div>
+                      <div className="p-3 bg-white rounded-lg border-2 border-black text-center">
+                        <div className="text-lg font-bold text-black">$3.0K</div>
+                        <div className="text-sm text-gray-600">Affiliates</div>
                       </div>
-                      <div className="p-3 bg-purple-50 rounded-lg border border-purple-200 text-center">
-                        <div className="text-lg font-bold text-purple-700">$2.1K</div>
-                        <div className="text-sm text-purple-600">Creator Tokens</div>
+                      <div className="p-3 bg-white rounded-lg border-2 border-black text-center">
+                        <div className="text-lg font-bold text-black">$2.1K</div>
+                        <div className="text-sm text-gray-600">Creator Tokens</div>
                       </div>
                     </div>
                   </div>
@@ -1047,50 +1047,50 @@ export default function MyCreatorProfileEnhanced() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3 max-h-80 overflow-y-auto">
-                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                      <CheckCircle className="h-5 w-5 text-green-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <CheckCircle className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Video Published</div>
+                        <div className="font-medium text-black">Video Published</div>
                         <div className="text-gray-600">Spring Fashion Haul - 847K views</div>
                         <div className="text-xs text-gray-500">2 hours ago</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
-                      <TrendingUp className="h-5 w-5 text-blue-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <TrendingUp className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Trend Analysis Complete</div>
+                        <div className="font-medium text-black">Trend Analysis Complete</div>
                         <div className="text-gray-600">Y2K Minimal trend identified</div>
                         <div className="text-xs text-gray-500">5 hours ago</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
-                      <DollarSign className="h-5 w-5 text-purple-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <DollarSign className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Revenue Milestone</div>
+                        <div className="font-medium text-black">Revenue Milestone</div>
                         <div className="text-gray-600">Reached $25K monthly target</div>
                         <div className="text-xs text-gray-500">1 day ago</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
-                      <Users className="h-5 w-5 text-orange-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <Users className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Follower Milestone</div>
+                        <div className="font-medium text-black">Follower Milestone</div>
                         <div className="text-gray-600">Reached 350+ followers</div>
                         <div className="text-xs text-gray-500">2 days ago</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 bg-pink-50 rounded-lg">
-                      <Heart className="h-5 w-5 text-pink-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <Heart className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Engagement Record</div>
+                        <div className="font-medium text-black">Engagement Record</div>
                         <div className="text-gray-600">94.7% engagement rate achieved</div>
                         <div className="text-xs text-gray-500">3 days ago</div>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-2 bg-yellow-50 rounded-lg">
-                      <Star className="h-5 w-5 text-yellow-600" />
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-300">
+                      <Star className="h-5 w-5 text-black" />
                       <div className="text-sm">
-                        <div className="font-medium">Feature Spotlight</div>
+                        <div className="font-medium text-black">Feature Spotlight</div>
                         <div className="text-gray-600">Featured in trending creators</div>
                         <div className="text-xs text-gray-500">4 days ago</div>
                       </div>
@@ -1108,46 +1108,46 @@ export default function MyCreatorProfileEnhanced() {
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div className="grid grid-cols-1 gap-3">
-                      <div className="flex items-center gap-3 p-2 bg-yellow-50 rounded-lg border border-yellow-200">
-                        <Star className="h-6 w-6 text-yellow-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Star className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-yellow-800">Trending Creator</div>
-                          <div className="text-xs text-yellow-600">Top 1% engagement rate</div>
+                          <div className="font-medium text-black">Trending Creator</div>
+                          <div className="text-xs text-gray-600">Top 1% engagement rate</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg border border-green-200">
-                        <Target className="h-6 w-6 text-green-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Target className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-green-800">Goal Crusher</div>
-                          <div className="text-xs text-green-600">Exceeded revenue target by 167%</div>
+                          <div className="font-medium text-black">Goal Crusher</div>
+                          <div className="text-xs text-gray-600">Exceeded revenue target by 167%</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg border border-purple-200">
-                        <Crown className="h-6 w-6 text-purple-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Crown className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-purple-800">Premium Creator</div>
-                          <div className="text-xs text-purple-600">Elite status member</div>
+                          <div className="font-medium text-black">Premium Creator</div>
+                          <div className="text-xs text-gray-600">Elite status member</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg border border-blue-200">
-                        <Trophy className="h-6 w-6 text-blue-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Trophy className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-blue-800">Viral Master</div>
-                          <div className="text-xs text-blue-600">5+ viral videos this month</div>
+                          <div className="font-medium text-black">Viral Master</div>
+                          <div className="text-xs text-gray-600">5+ viral videos this month</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-2 bg-red-50 rounded-lg border border-red-200">
-                        <Flame className="h-6 w-6 text-red-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Flame className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-red-800">Trend Setter</div>
-                          <div className="text-xs text-red-600">Started 3 major fashion trends</div>
+                          <div className="font-medium text-black">Trend Setter</div>
+                          <div className="text-xs text-gray-600">Started 3 major fashion trends</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-3 p-2 bg-emerald-50 rounded-lg border border-emerald-200">
-                        <Rocket className="h-6 w-6 text-emerald-600" />
+                      <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
+                        <Rocket className="h-6 w-6 text-black" />
                         <div>
-                          <div className="font-medium text-emerald-800">Growth Champion</div>
-                          <div className="text-xs text-emerald-600">300% growth in 6 months</div>
+                          <div className="font-medium text-black">Growth Champion</div>
+                          <div className="text-xs text-gray-600">300% growth in 6 months</div>
                         </div>
                       </div>
                     </div>
@@ -1166,19 +1166,19 @@ export default function MyCreatorProfileEnhanced() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <Button className="h-20 bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600 flex flex-col items-center justify-center gap-2">
+                  <Button className="h-20 bg-black text-white hover:bg-gray-800 flex flex-col items-center justify-center gap-2">
                     <Video className="h-6 w-6" />
                     <span className="text-sm font-medium">Create Content</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
                     <TrendingUp className="h-6 w-6" />
                     <span className="text-sm font-medium">View Trends</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
                     <DollarSign className="h-6 w-6" />
                     <span className="text-sm font-medium">Revenue Report</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
                     <Users className="h-6 w-6" />
                     <span className="text-sm font-medium">Audience Insights</span>
                   </Button>
@@ -1191,36 +1191,36 @@ export default function MyCreatorProfileEnhanced() {
           <TabsContent value="video-studio" className="space-y-6">
             {/* Studio Overview Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <Card className="border-2 border-purple-500 bg-purple-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <Video className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">89</div>
-                  <div className="text-sm text-purple-600">Videos Created</div>
-                  <div className="text-xs text-gray-500 mt-1">this month</div>
+                  <Video className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">89</div>
+                  <div className="text-sm text-black">Videos Created</div>
+                  <div className="text-xs text-gray-600 mt-1">this month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-blue-500 bg-blue-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <Sparkles className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">347</div>
-                  <div className="text-sm text-blue-600">AI Enhancements</div>
-                  <div className="text-xs text-gray-500 mt-1">total processed</div>
+                  <Sparkles className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">347</div>
+                  <div className="text-sm text-black">AI Enhancements</div>
+                  <div className="text-xs text-gray-600 mt-1">total processed</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-green-500 bg-green-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-green-700">96.4%</div>
-                  <div className="text-sm text-green-600">Success Rate</div>
-                  <div className="text-xs text-gray-500 mt-1">viral predictions</div>
+                  <TrendingUp className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">96.4%</div>
+                  <div className="text-sm text-black">Success Rate</div>
+                  <div className="text-xs text-gray-600 mt-1">viral predictions</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-orange-500 bg-orange-50">
+              <Card className="border-2 border-black bg-white">
                 <CardContent className="p-4 text-center">
-                  <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-orange-700">2.4h</div>
-                  <div className="text-sm text-orange-600">Time Saved</div>
-                  <div className="text-xs text-gray-500 mt-1">per video avg</div>
+                  <Clock className="h-8 w-8 text-black mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-black">2.4h</div>
+                  <div className="text-sm text-black">Time Saved</div>
+                  <div className="text-xs text-gray-600 mt-1">per video avg</div>
                 </CardContent>
               </Card>
             </div>
@@ -1234,8 +1234,8 @@ export default function MyCreatorProfileEnhanced() {
                     AI-Powered Video Processing Studio
                   </div>
                   <div className="flex gap-2">
-                    <Badge className="bg-green-100 text-green-700">12 Tools Available</Badge>
-                    <Button size="sm" variant="outline" onClick={() => openDialog('contentStudioDialog')}>
+                    <Badge className="bg-black text-white">12 Tools Available</Badge>
+                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-white" onClick={() => openDialog('contentStudioDialog')}>
                       <Settings className="h-4 w-4 mr-2" />
                       Studio Settings
                     </Button>
@@ -1245,10 +1245,10 @@ export default function MyCreatorProfileEnhanced() {
               <CardContent>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {/* Choose Video Button */}
-                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="p-4 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3 mb-3">
-                      <Video className="h-6 w-6 text-purple-600" />
-                      <h5 className="font-semibold text-purple-800">Choose Video</h5>
+                      <Video className="h-6 w-6 text-black" />
+                      <h5 className="font-semibold text-black">Choose Video</h5>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">Select optimal video from your library with AI analysis</p>
                     <Button 
@@ -1272,10 +1272,10 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Auto-Enhance Video Button */}
-                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="p-4 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3 mb-3">
-                      <Sparkles className="h-6 w-6 text-purple-600" />
-                      <h5 className="font-semibold text-purple-800">Auto-Enhance</h5>
+                      <Sparkles className="h-6 w-6 text-black" />
+                      <h5 className="font-semibold text-black">Auto-Enhance</h5>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">AI-powered video enhancement and optimization</p>
                     <Button 
@@ -1299,10 +1299,10 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Smart Edit Button */}
-                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="p-4 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3 mb-3">
-                      <Scissors className="h-6 w-6 text-blue-600" />
-                      <h5 className="font-semibold text-blue-800">Smart Edit</h5>
+                      <Scissors className="h-6 w-6 text-black" />
+                      <h5 className="font-semibold text-black">Smart Edit</h5>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">AI-powered intelligent video editing and cutting</p>
                     <Button 
@@ -1316,10 +1316,10 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Generate Captions Button */}
-                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                  <div className="p-4 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3 mb-3">
-                      <Type className="h-6 w-6 text-green-600" />
-                      <h5 className="font-semibold text-green-800">Generate Captions</h5>
+                      <Type className="h-6 w-6 text-black" />
+                      <h5 className="font-semibold text-black">Generate Captions</h5>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">AI-powered caption generation with style matching</p>
                     <Button 
@@ -1343,10 +1343,10 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Generate Thumbnails Button */}
-                  <div className="p-4 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <div className="p-4 bg-white rounded-lg border-2 border-black">
                     <div className="flex items-center gap-3 mb-3">
-                      <ImageIcon className="h-6 w-6 text-yellow-600" />
-                      <h5 className="font-semibold text-yellow-800">Generate Thumbnails</h5>
+                      <ImageIcon className="h-6 w-6 text-black" />
+                      <h5 className="font-semibold text-black">Generate Thumbnails</h5>
                     </div>
                     <p className="text-sm text-gray-600 mb-3">AI-designed thumbnails optimized for clicks</p>
                     <Button 
