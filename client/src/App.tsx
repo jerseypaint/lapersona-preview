@@ -233,6 +233,7 @@ function Router() {
           <Route path="/luxury-collections" component={LuxuryCollections} />
           <Route path="/membership" component={Membership} />
           <Route path="/my-creator-profile" component={MyCreatorProfile} />
+          <Route path="/my-creator-profile-enhanced" component={MyCreatorProfile} />
           <Route path="/creator-directory" component={CreatorDirectory} />
           <Route path="/creator/:username" component={CreatorProfile} />
           <Route component={NotFound} />
