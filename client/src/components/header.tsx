@@ -277,7 +277,7 @@ export default function Header({ onSearch }: HeaderProps) {
             
             {Object.entries(navigationCategories).map(([category, items]) => (
               <DropdownMenu key={category}>
-                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
+                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
                   <span>{category.toUpperCase()}</span>
                   <ChevronDown className="h-3 w-3" />
                 </DropdownMenuTrigger>
@@ -300,7 +300,7 @@ export default function Header({ onSearch }: HeaderProps) {
 
             
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
+              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
                 <span>FASHION EDU</span>
                 <ChevronDown className="h-3 w-3" />
               </DropdownMenuTrigger>
