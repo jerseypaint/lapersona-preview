@@ -450,7 +450,7 @@ export function UnifiedLuxuryDropdown() {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="ghost" className="h-auto px-0 text-sm font-medium text-gray-700 hover:text-black focus:outline-none transition-colors duration-200 tracking-wide">
+        <Button variant="ghost" className="h-auto px-0 text-sm font-medium text-gray-700 hover:text-gray-700 hover:bg-transparent focus:outline-none focus:bg-transparent data-[state=open]:bg-transparent active:bg-transparent tracking-wide">
           <span className="flex items-center space-x-1">
             <span>SHOP</span>
             <ChevronDown className="h-3 w-3" />
