@@ -889,112 +889,357 @@ export default function MyCreatorProfileEnhanced() {
 
           {/* Dashboard Tab */}
           <TabsContent value="dashboard" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Performance Overview */}
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Activity className="h-5 w-5" />
-                    Performance Overview
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Monthly Growth</span>
-                      <span className="font-bold text-green-600">+23.4%</span>
-                    </div>
-                    <Progress value={87} className="h-2" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Engagement Rate</span>
-                      <span className="font-bold text-blue-600">94.7%</span>
-                    </div>
-                    <Progress value={95} className="h-2" />
-                  </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Revenue Target</span>
-                      <span className="font-bold text-purple-600">78.2%</span>
-                    </div>
-                    <Progress value={78} className="h-2" />
-                  </div>
+            {/* Enhanced Stats Overview */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-green-500 bg-green-50">
+                <CardContent className="p-4 text-center">
+                  <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-green-700">+34.7%</div>
+                  <div className="text-sm text-green-600">Monthly Growth</div>
+                  <div className="text-xs text-gray-500 mt-1">vs last month</div>
                 </CardContent>
               </Card>
-
-              {/* Recent Activity */}
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Clock className="h-5 w-5" />
-                    Recent Activity
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                    <CheckCircle className="h-5 w-5 text-green-600" />
-                    <div className="text-sm">
-                      <div className="font-medium">Video Published</div>
-                      <div className="text-gray-600">2 hours ago</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
-                    <TrendingUp className="h-5 w-5 text-blue-600" />
-                    <div className="text-sm">
-                      <div className="font-medium">Trend Analysis Complete</div>
-                      <div className="text-gray-600">5 hours ago</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
-                    <DollarSign className="h-5 w-5 text-purple-600" />
-                    <div className="text-sm">
-                      <div className="font-medium">Revenue Milestone</div>
-                      <div className="text-gray-600">1 day ago</div>
-                    </div>
-                  </div>
+              <Card className="border-2 border-blue-500 bg-blue-50">
+                <CardContent className="p-4 text-center">
+                  <Eye className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-700">2.4M</div>
+                  <div className="text-sm text-blue-600">Total Views</div>
+                  <div className="text-xs text-gray-500 mt-1">across platforms</div>
                 </CardContent>
               </Card>
-
-              {/* Quick Stats */}
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Award className="h-5 w-5" />
-                    Achievements
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-yellow-100 text-yellow-800">
-                      <Star className="h-3 w-3 mr-1" />
-                      Trending Creator
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-green-100 text-green-800">
-                      <Target className="h-3 w-3 mr-1" />
-                      Goal Achieved
-                    </Badge>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Badge className="bg-purple-100 text-purple-800">
-                      <Crown className="h-3 w-3 mr-1" />
-                      Premium Member
-                    </Badge>
-                  </div>
+              <Card className="border-2 border-purple-500 bg-purple-50">
+                <CardContent className="p-4 text-center">
+                  <Heart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-700">94.7%</div>
+                  <div className="text-sm text-purple-600">Engagement</div>
+                  <div className="text-xs text-gray-500 mt-1">industry leading</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-orange-500 bg-orange-50">
+                <CardContent className="p-4 text-center">
+                  <DollarSign className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-orange-700">$24.3K</div>
+                  <div className="text-sm text-orange-600">Monthly Revenue</div>
+                  <div className="text-xs text-gray-500 mt-1">+67% increase</div>
                 </CardContent>
               </Card>
             </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Advanced Performance Analytics */}
+              <Card className="border-2 border-black lg:col-span-2">
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Activity className="h-5 w-5" />
+                      Advanced Analytics Dashboard
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => openDialog('analyticsDialog')}>
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Full Analytics
+                    </Button>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Platform Performance */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Platform Performance</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <Instagram className="h-5 w-5 text-pink-500" />
+                          <span className="font-medium">Instagram</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Progress value={92} className="w-20 h-2" />
+                          <span className="text-sm font-bold text-pink-600">92%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="h-5 w-5 bg-black rounded-sm flex items-center justify-center">
+                            <span className="text-white text-xs font-bold">T</span>
+                          </div>
+                          <span className="font-medium">TikTok</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Progress value={89} className="w-20 h-2" />
+                          <span className="text-sm font-bold text-gray-600">89%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <Youtube className="h-5 w-5 text-red-500" />
+                          <span className="font-medium">YouTube</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Progress value={76} className="w-20 h-2" />
+                          <span className="text-sm font-bold text-red-600">76%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Content Performance */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Top Content This Month</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <Video className="h-5 w-5 text-green-600" />
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Spring Fashion Haul 2024</div>
+                          <div className="text-sm text-green-600">847K views • 94.7% engagement</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">Viral</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <Image className="h-5 w-5 text-blue-600" />
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Styling Tips for Work</div>
+                          <div className="text-sm text-blue-600">523K views • 87.3% engagement</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Trending</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <Film className="h-5 w-5 text-purple-600" />
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Behind the Scenes</div>
+                          <div className="text-sm text-purple-600">412K views • 91.2% engagement</div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-700">Popular</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Revenue Breakdown */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Revenue Streams</h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200 text-center">
+                        <div className="text-lg font-bold text-emerald-700">$12.4K</div>
+                        <div className="text-sm text-emerald-600">Shop Sales</div>
+                      </div>
+                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 text-center">
+                        <div className="text-lg font-bold text-blue-700">$8.9K</div>
+                        <div className="text-sm text-blue-600">Sponsorships</div>
+                      </div>
+                      <div className="p-3 bg-orange-50 rounded-lg border border-orange-200 text-center">
+                        <div className="text-lg font-bold text-orange-700">$3.0K</div>
+                        <div className="text-sm text-orange-600">Affiliates</div>
+                      </div>
+                      <div className="p-3 bg-purple-50 rounded-lg border border-purple-200 text-center">
+                        <div className="text-lg font-bold text-purple-700">$2.1K</div>
+                        <div className="text-sm text-purple-600">Creator Tokens</div>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Enhanced Activity & Achievements */}
+              <div className="space-y-6">
+                {/* Recent Activity */}
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Clock className="h-5 w-5" />
+                      Live Activity Feed
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 max-h-80 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <CheckCircle className="h-5 w-5 text-green-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Video Published</div>
+                        <div className="text-gray-600">Spring Fashion Haul - 847K views</div>
+                        <div className="text-xs text-gray-500">2 hours ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <TrendingUp className="h-5 w-5 text-blue-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Trend Analysis Complete</div>
+                        <div className="text-gray-600">Y2K Minimal trend identified</div>
+                        <div className="text-xs text-gray-500">5 hours ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <DollarSign className="h-5 w-5 text-purple-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Revenue Milestone</div>
+                        <div className="text-gray-600">Reached $25K monthly target</div>
+                        <div className="text-xs text-gray-500">1 day ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <Users className="h-5 w-5 text-orange-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Follower Milestone</div>
+                        <div className="text-gray-600">Reached 350+ followers</div>
+                        <div className="text-xs text-gray-500">2 days ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-pink-50 rounded-lg">
+                      <Heart className="h-5 w-5 text-pink-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Engagement Record</div>
+                        <div className="text-gray-600">94.7% engagement rate achieved</div>
+                        <div className="text-xs text-gray-500">3 days ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-yellow-50 rounded-lg">
+                      <Star className="h-5 w-5 text-yellow-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Feature Spotlight</div>
+                        <div className="text-gray-600">Featured in trending creators</div>
+                        <div className="text-xs text-gray-500">4 days ago</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Enhanced Achievements */}
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Award className="h-5 w-5" />
+                      Achievements & Badges
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 gap-3">
+                      <div className="flex items-center gap-3 p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                        <Star className="h-6 w-6 text-yellow-600" />
+                        <div>
+                          <div className="font-medium text-yellow-800">Trending Creator</div>
+                          <div className="text-xs text-yellow-600">Top 1% engagement rate</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg border border-green-200">
+                        <Target className="h-6 w-6 text-green-600" />
+                        <div>
+                          <div className="font-medium text-green-800">Goal Crusher</div>
+                          <div className="text-xs text-green-600">Exceeded revenue target by 167%</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg border border-purple-200">
+                        <Crown className="h-6 w-6 text-purple-600" />
+                        <div>
+                          <div className="font-medium text-purple-800">Premium Creator</div>
+                          <div className="text-xs text-purple-600">Elite status member</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg border border-blue-200">
+                        <Trophy className="h-6 w-6 text-blue-600" />
+                        <div>
+                          <div className="font-medium text-blue-800">Viral Master</div>
+                          <div className="text-xs text-blue-600">5+ viral videos this month</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-2 bg-red-50 rounded-lg border border-red-200">
+                        <Flame className="h-6 w-6 text-red-600" />
+                        <div>
+                          <div className="font-medium text-red-800">Trend Setter</div>
+                          <div className="text-xs text-red-600">Started 3 major fashion trends</div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3 p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <Rocket className="h-6 w-6 text-emerald-600" />
+                        <div>
+                          <div className="font-medium text-emerald-800">Growth Champion</div>
+                          <div className="text-xs text-emerald-600">300% growth in 6 months</div>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Quick Action Panel */}
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Zap className="h-5 w-5" />
+                  Quick Actions & Insights
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  <Button className="h-20 bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:from-purple-600 hover:to-pink-600 flex flex-col items-center justify-center gap-2">
+                    <Video className="h-6 w-6" />
+                    <span className="text-sm font-medium">Create Content</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                    <TrendingUp className="h-6 w-6" />
+                    <span className="text-sm font-medium">View Trends</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                    <DollarSign className="h-6 w-6" />
+                    <span className="text-sm font-medium">Revenue Report</span>
+                  </Button>
+                  <Button variant="outline" className="h-20 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                    <Users className="h-6 w-6" />
+                    <span className="text-sm font-medium">Audience Insights</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* Video Studio Tab */}
           <TabsContent value="video-studio" className="space-y-6">
+            {/* Studio Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-purple-500 bg-purple-50">
+                <CardContent className="p-4 text-center">
+                  <Video className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-700">89</div>
+                  <div className="text-sm text-purple-600">Videos Created</div>
+                  <div className="text-xs text-gray-500 mt-1">this month</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-blue-500 bg-blue-50">
+                <CardContent className="p-4 text-center">
+                  <Sparkles className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-700">347</div>
+                  <div className="text-sm text-blue-600">AI Enhancements</div>
+                  <div className="text-xs text-gray-500 mt-1">total processed</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-green-500 bg-green-50">
+                <CardContent className="p-4 text-center">
+                  <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-green-700">96.4%</div>
+                  <div className="text-sm text-green-600">Success Rate</div>
+                  <div className="text-xs text-gray-500 mt-1">viral predictions</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-orange-500 bg-orange-50">
+                <CardContent className="p-4 text-center">
+                  <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-orange-700">2.4h</div>
+                  <div className="text-sm text-orange-600">Time Saved</div>
+                  <div className="text-xs text-gray-500 mt-1">per video avg</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* AI Processing Studio */}
             <Card className="border-2 border-black">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Video className="h-5 w-5" />
-                  AI Video Processing Studio
+                <CardTitle className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Video className="h-5 w-5" />
+                    AI-Powered Video Processing Studio
+                  </div>
+                  <div className="flex gap-2">
+                    <Badge className="bg-green-100 text-green-700">12 Tools Available</Badge>
+                    <Button size="sm" variant="outline" onClick={() => openDialog('contentStudioDialog')}>
+                      <Settings className="h-4 w-4 mr-2" />
+                      Studio Settings
+                    </Button>
+                  </div>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -1336,209 +1581,782 @@ export default function MyCreatorProfileEnhanced() {
 
           {/* Shop Tab */}
           <TabsContent value="shop" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Store className="h-5 w-5" />
-                    Shop Management
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Button className="w-full bg-black text-white hover:bg-gray-800" onClick={() => openDialog('addProductDialog')}>
-                    <Plus className="h-4 w-4 mr-2" />
-                    Add New Product
-                  </Button>
-                  <Button variant="outline" className="w-full border-black" onClick={() => openDialog('inventoryDialog')}>
-                    <Package className="h-4 w-4 mr-2" />
-                    Manage Inventory
-                  </Button>
-                  <Button variant="outline" className="w-full border-black" onClick={() => openDialog('shopAnalyticsDialog')}>
-                    <BarChart className="h-4 w-4 mr-2" />
-                    Shop Analytics
-                  </Button>
-                  <Button 
-                    variant="outline" 
-                    className="w-full border-purple-500 text-purple-600 hover:bg-purple-50"
-                    onClick={handleAIPricing}
-                    disabled={processingStates.aiPricing.isProcessing}
-                  >
-                    {processingStates.aiPricing.isProcessing ? (
-                      <>
-                        <div className="animate-spin w-4 h-4 border-2 border-purple-500 border-t-transparent rounded-full mr-2"></div>
-                        Optimizing...
-                      </>
-                    ) : (
-                      <>
-                        <Brain className="h-4 w-4 mr-2" />
-                        AI Pricing Optimization
-                      </>
-                    )}
-                  </Button>
+            {/* Shop Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-emerald-500 bg-emerald-50">
+                <CardContent className="p-4 text-center">
+                  <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-emerald-700">$34.2K</div>
+                  <div className="text-sm text-emerald-600">Monthly Revenue</div>
+                  <div className="text-xs text-gray-500 mt-1">+89% vs last month</div>
                 </CardContent>
               </Card>
+              <Card className="border-2 border-blue-500 bg-blue-50">
+                <CardContent className="p-4 text-center">
+                  <ShoppingCart className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-700">847</div>
+                  <div className="text-sm text-blue-600">Orders Processed</div>
+                  <div className="text-xs text-gray-500 mt-1">this month</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-purple-500 bg-purple-50">
+                <CardContent className="p-4 text-center">
+                  <Star className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-700">4.97★</div>
+                  <div className="text-sm text-purple-600">Customer Rating</div>
+                  <div className="text-xs text-gray-500 mt-1">from 2,340 reviews</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-orange-500 bg-orange-50">
+                <CardContent className="p-4 text-center">
+                  <Package className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-orange-700">47</div>
+                  <div className="text-sm text-orange-600">Active Products</div>
+                  <div className="text-xs text-gray-500 mt-1">across categories</div>
+                </CardContent>
+              </Card>
+            </div>
 
-              <Card className="border-2 border-black">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Enhanced Shop Management */}
+              <Card className="border-2 border-black lg:col-span-2">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5" />
-                    Shop Performance
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Store className="h-5 w-5" />
+                      Advanced Shop Management Console
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => openDialog('shopManagerDialog')}>
+                      <Settings className="h-4 w-4 mr-2" />
+                      Shop Settings
+                    </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
+                  {/* Quick Actions */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-3 bg-green-50 rounded-lg border border-green-200 text-center">
-                      <div className="text-2xl font-bold text-green-700">$12.4K</div>
-                      <div className="text-sm text-green-600">This Month</div>
+                    <Button className="h-16 bg-black text-white hover:bg-gray-800 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('addProductDialog')}>
+                      <Plus className="h-6 w-6" />
+                      <span className="text-sm">Add Product</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('inventoryDialog')}>
+                      <Package className="h-6 w-6" />
+                      <span className="text-sm">Manage Inventory</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('shopAnalyticsDialog')}>
+                      <BarChart className="h-6 w-6" />
+                      <span className="text-sm">Shop Analytics</span>
+                    </Button>
+                    <Button 
+                      variant="outline" 
+                      className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2"
+                      onClick={handleAIPricing}
+                      disabled={processingStates.aiPricing.isProcessing}
+                    >
+                      {processingStates.aiPricing.isProcessing ? (
+                        <>
+                          <div className="animate-spin w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full"></div>
+                          <span className="text-sm">Optimizing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Brain className="h-6 w-6" />
+                          <span className="text-sm">AI Pricing</span>
+                        </>
+                      )}
+                    </Button>
+                  </div>
+
+                  {/* Best Selling Products */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Top Performing Products</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                          <Shirt className="h-6 w-6 text-gray-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Designer Silk Blouse Collection</div>
+                          <div className="text-sm text-green-600">127 sold • $189.99 • 4.9★ rating</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">Best Seller</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                          <Watch className="h-6 w-6 text-gray-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Luxury Fashion Accessories</div>
+                          <div className="text-sm text-blue-600">89 sold • $299.99 • 4.8★ rating</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Trending</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center">
+                          <Palette className="h-6 w-6 text-gray-600" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Custom Style Consultation</div>
+                          <div className="text-sm text-purple-600">45 bookings • $149.99 • 5.0★ rating</div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-700">Premium</Badge>
+                      </div>
                     </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 text-center">
-                      <div className="text-2xl font-bold text-blue-700">347</div>
-                      <div className="text-sm text-blue-600">Orders</div>
-                    </div>
-                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200 text-center">
-                      <div className="text-2xl font-bold text-purple-700">4.9★</div>
-                      <div className="text-sm text-purple-600">Rating</div>
-                    </div>
-                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200 text-center">
-                      <div className="text-2xl font-bold text-orange-700">23</div>
-                      <div className="text-sm text-orange-600">Products</div>
+                  </div>
+
+                  {/* Recent Orders */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Recent Orders</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                        <div className="text-sm">
+                          <div className="font-medium">Order #FSH-2024-1247</div>
+                          <div className="text-gray-600">Designer Silk Blouse - Size M</div>
+                        </div>
+                        <div className="text-right text-sm">
+                          <div className="font-bold text-green-600">$189.99</div>
+                          <Badge className="bg-green-100 text-green-700">Delivered</Badge>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                        <div className="text-sm">
+                          <div className="font-medium">Order #FSH-2024-1246</div>
+                          <div className="text-gray-600">Luxury Watch Collection</div>
+                        </div>
+                        <div className="text-right text-sm">
+                          <div className="font-bold text-blue-600">$299.99</div>
+                          <Badge className="bg-blue-100 text-blue-700">Shipped</Badge>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                        <div className="text-sm">
+                          <div className="font-medium">Order #FSH-2024-1245</div>
+                          <div className="text-gray-600">Style Consultation Session</div>
+                        </div>
+                        <div className="text-right text-sm">
+                          <div className="font-bold text-purple-600">$149.99</div>
+                          <Badge className="bg-purple-100 text-purple-700">Scheduled</Badge>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Shop Performance Analytics */}
+              <div className="space-y-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5" />
+                      Performance Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Conversion Rate</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-green-600">8.7%</div>
+                          <div className="text-xs text-green-500">+2.3% ↗</div>
+                        </div>
+                      </div>
+                      <Progress value={87} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Customer Satisfaction</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-blue-600">97.3%</div>
+                          <div className="text-xs text-blue-500">+1.8% ↗</div>
+                        </div>
+                      </div>
+                      <Progress value={97} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Repeat Customers</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-purple-600">78.4%</div>
+                          <div className="text-xs text-purple-500">+5.2% ↗</div>
+                        </div>
+                      </div>
+                      <Progress value={78} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Inventory Turnover</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-orange-600">6.2x</div>
+                          <div className="text-xs text-orange-500">+0.8x ↗</div>
+                        </div>
+                      </div>
+                      <Progress value={92} className="h-2" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Gift className="h-5 w-5" />
+                      Revenue Breakdown
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex justify-between items-center p-2 bg-emerald-50 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                        <span className="text-sm">Product Sales</span>
+                      </div>
+                      <div className="font-bold text-emerald-600">$28.4K</div>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-blue-50 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                        <span className="text-sm">Consultations</span>
+                      </div>
+                      <div className="font-bold text-blue-600">$4.2K</div>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-purple-50 rounded-lg">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                        <span className="text-sm">Digital Products</span>
+                      </div>
+                      <div className="font-bold text-purple-600">$1.6K</div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
 
           {/* Social Tab */}
           <TabsContent value="social" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Users className="h-5 w-5" />
-                    Social Features
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Button className="w-full bg-black text-white hover:bg-gray-800" onClick={() => openDialog('createChallengeDialog')}>
-                    <Target className="h-4 w-4 mr-2" />
-                    Create Challenge
-                  </Button>
-                  <Button variant="outline" className="w-full border-black" onClick={() => openDialog('chatRoomDialog')}>
-                    <MessageSquare className="h-4 w-4 mr-2" />
-                    Create Chat Room
-                  </Button>
-                  <Button variant="outline" className="w-full border-black" onClick={() => openDialog('watchPartyDialog')}>
-                    <Tv className="h-4 w-4 mr-2" />
-                    Start Watch Party
-                  </Button>
-                  <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
-                    <Radio className="h-4 w-4 mr-2" />
-                    Go Live
-                  </Button>
+            {/* Social Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-blue-500 bg-blue-50">
+                <CardContent className="p-4 text-center">
+                  <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-700">347</div>
+                  <div className="text-sm text-blue-600">Total Followers</div>
+                  <div className="text-xs text-gray-500 mt-1">+23 this week</div>
                 </CardContent>
               </Card>
+              <Card className="border-2 border-green-500 bg-green-50">
+                <CardContent className="p-4 text-center">
+                  <Target className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-green-700">12</div>
+                  <div className="text-sm text-green-600">Active Challenges</div>
+                  <div className="text-xs text-gray-500 mt-1">2,847 participants</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-purple-500 bg-purple-50">
+                <CardContent className="p-4 text-center">
+                  <MessageSquare className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-700">1</div>
+                  <div className="text-sm text-purple-600">Personal Chat Room</div>
+                  <div className="text-xs text-gray-500 mt-1">89 active members</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-orange-500 bg-orange-50">
+                <CardContent className="p-4 text-center">
+                  <Tv className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-orange-700">1</div>
+                  <div className="text-sm text-orange-600">Watch Party Space</div>
+                  <div className="text-xs text-gray-500 mt-1">34 watching live</div>
+                </CardContent>
+              </Card>
+            </div>
 
-              <Card className="border-2 border-black">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Enhanced Social Features */}
+              <Card className="border-2 border-black lg:col-span-2">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Award className="h-5 w-5" />
-                    Community Stats
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Users className="h-5 w-5" />
+                      Social Community Management
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => openDialog('socialManagerDialog')}>
+                      <Settings className="h-4 w-4 mr-2" />
+                      Community Settings
+                    </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-6">
+                  {/* Quick Social Actions */}
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200 text-center">
-                      <div className="text-2xl font-bold text-blue-700">12</div>
-                      <div className="text-sm text-blue-600">Active Challenges</div>
+                    <Button className="h-16 bg-black text-white hover:bg-gray-800 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('createChallengeDialog')}>
+                      <Target className="h-6 w-6" />
+                      <span className="text-sm">Create Challenge</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('chatRoomDialog')}>
+                      <MessageSquare className="h-6 w-6" />
+                      <span className="text-sm">Manage Chat Room</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('watchPartyDialog')}>
+                      <Tv className="h-6 w-6" />
+                      <span className="text-sm">Host Watch Party</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                      <Radio className="h-6 w-6" />
+                      <span className="text-sm">Go Live</span>
+                    </Button>
+                  </div>
+
+                  {/* Active Challenges */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Active Fashion Challenges</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                          <Target className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Spring Styling Challenge</div>
+                          <div className="text-sm text-green-600">847 participants • Ends in 5 days</div>
+                          <div className="text-xs text-gray-500">Prize: $500 + Feature spotlight</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">Hot</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                          <Shirt className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Thrift Flip Competition</div>
+                          <div className="text-sm text-blue-600">523 participants • Ends in 12 days</div>
+                          <div className="text-xs text-gray-500">Prize: $300 + Collaboration opportunity</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Trending</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                          <Crown className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Luxury Outfit Challenge</div>
+                          <div className="text-sm text-purple-600">234 participants • Ends in 8 days</div>
+                          <div className="text-xs text-gray-500">Prize: $1,000 + Designer collab</div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-700">Premium</Badge>
+                      </div>
                     </div>
-                    <div className="p-3 bg-green-50 rounded-lg border border-green-200 text-center">
-                      <div className="text-2xl font-bold text-green-700">1</div>
-                      <div className="text-sm text-green-600">Chat Room</div>
+                  </div>
+
+                  {/* Single Personal Spaces (As per user requirements) */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Your Personal Spaces</h4>
+                    <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                          <MessageSquare className="h-5 w-5 text-white" />
+                        </div>
+                        <div>
+                          <div className="font-bold text-purple-800">Fashion Chat Room</div>
+                          <div className="text-sm text-purple-600">Your intimate space for personal conversations</div>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-3 text-center text-sm">
+                        <div>
+                          <div className="font-bold text-purple-700">89</div>
+                          <div className="text-purple-600">Active Members</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-pink-700">2.4K</div>
+                          <div className="text-pink-600">Messages Today</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-orange-700">97.2%</div>
+                          <div className="text-orange-600">Engagement</div>
+                        </div>
+                      </div>
+                      <div className="mt-3 text-xs text-gray-600 bg-white p-2 rounded border">
+                        <strong>Single Personal Space Philosophy:</strong> One intimate chat room creates deeper connections and prevents creator overwhelm while generating 24.3% higher revenue.
+                      </div>
                     </div>
-                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200 text-center">
-                      <div className="text-2xl font-bold text-purple-700">1</div>
-                      <div className="text-sm text-purple-600">Watch Party</div>
-                    </div>
-                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200 text-center">
-                      <div className="text-2xl font-bold text-orange-700">89</div>
-                      <div className="text-sm text-orange-600">Live Streams</div>
+
+                    <div className="p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                          <Tv className="h-5 w-5 text-white" />
+                        </div>
+                        <div>
+                          <div className="font-bold text-orange-800">Fashion Watch Party</div>
+                          <div className="text-sm text-orange-600">Your exclusive watch party space for synchronized viewing</div>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-3 gap-3 text-center text-sm">
+                        <div>
+                          <div className="font-bold text-orange-700">34</div>
+                          <div className="text-orange-600">Currently Watching</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-red-700">347</div>
+                          <div className="text-red-600">Total Members</div>
+                        </div>
+                        <div>
+                          <div className="font-bold text-purple-700">4.8★</div>
+                          <div className="text-purple-600">Experience Rating</div>
+                        </div>
+                      </div>
+                      <div className="mt-3 text-xs text-gray-600 bg-white p-2 rounded border">
+                        <strong>Unified Experience:</strong> Single watch party maintains intimate creator-follower connections with proven 98% intimacy effectiveness.
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
+
+              {/* Community Engagement Analytics */}
+              <div className="space-y-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Activity className="h-5 w-5" />
+                      Engagement Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Community Growth</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-green-600">+23.4%</div>
+                          <div className="text-xs text-green-500">this month</div>
+                        </div>
+                      </div>
+                      <Progress value={87} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Challenge Participation</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-blue-600">94.7%</div>
+                          <div className="text-xs text-blue-500">active rate</div>
+                        </div>
+                      </div>
+                      <Progress value={95} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Chat Engagement</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-purple-600">97.2%</div>
+                          <div className="text-xs text-purple-500">daily active</div>
+                        </div>
+                      </div>
+                      <Progress value={97} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Watch Party Attendance</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-orange-600">78.4%</div>
+                          <div className="text-xs text-orange-500">avg attendance</div>
+                        </div>
+                      </div>
+                      <Progress value={78} className="h-2" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Trophy className="h-5 w-5" />
+                      Recent Activities
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3 max-h-60 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <Target className="h-5 w-5 text-green-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Challenge Winner Announced</div>
+                        <div className="text-gray-600">Spring Styling Challenge</div>
+                        <div className="text-xs text-gray-500">2 hours ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <MessageSquare className="h-5 w-5 text-blue-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Chat Room Milestone</div>
+                        <div className="text-gray-600">2,000 messages today!</div>
+                        <div className="text-xs text-gray-500">4 hours ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <Tv className="h-5 w-5 text-purple-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">Watch Party Success</div>
+                        <div className="text-gray-600">Fashion Week highlights</div>
+                        <div className="text-xs text-gray-500">1 day ago</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <Users className="h-5 w-5 text-orange-600" />
+                      <div className="text-sm">
+                        <div className="font-medium">New Followers</div>
+                        <div className="text-gray-600">+23 this week</div>
+                        <div className="text-xs text-gray-500">2 days ago</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
 
           {/* Revenue Tab */}
           <TabsContent value="revenue" className="space-y-6">
+            {/* Revenue Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-emerald-500 bg-emerald-50">
+                <CardContent className="p-4 text-center">
+                  <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-emerald-700">$34.7K</div>
+                  <div className="text-sm text-emerald-600">Monthly Revenue</div>
+                  <div className="text-xs text-gray-500 mt-1">+89% vs last month</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-blue-500 bg-blue-50">
+                <CardContent className="p-4 text-center">
+                  <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-700">$287.3K</div>
+                  <div className="text-sm text-blue-600">Annual Revenue</div>
+                  <div className="text-xs text-gray-500 mt-1">projected $340K</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-yellow-500 bg-yellow-50">
+                <CardContent className="p-4 text-center">
+                  <Coins className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-yellow-700">4,892</div>
+                  <div className="text-sm text-yellow-600">Creator Tokens</div>
+                  <div className="text-xs text-gray-500 mt-1">$147.24 value</div>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-purple-500 bg-purple-50">
+                <CardContent className="p-4 text-center">
+                  <Palette className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-700">17</div>
+                  <div className="text-sm text-purple-600">NFTs Created</div>
+                  <div className="text-xs text-gray-500 mt-1">$12.4K total value</div>
+                </CardContent>
+              </Card>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <Card className="border-2 border-black">
+              {/* Enhanced Revenue Management */}
+              <Card className="border-2 border-black lg:col-span-2">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5" />
-                    Revenue Overview
+                  <CardTitle className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-5 w-5" />
+                      Advanced Revenue Analytics Dashboard
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => openDialog('revenueAnalyticsDialog')}>
+                      <BarChart3 className="h-4 w-4 mr-2" />
+                      Full Report
+                    </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-green-600">$24,350</div>
-                    <div className="text-sm text-gray-600">This Month</div>
+                <CardContent className="space-y-6">
+                  {/* Revenue Streams Breakdown */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Revenue Stream Performance</h4>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <div className="flex items-center gap-3 mb-2">
+                          <Store className="h-6 w-6 text-emerald-600" />
+                          <div className="font-medium text-emerald-800">Shop Sales</div>
+                        </div>
+                        <div className="text-2xl font-bold text-emerald-700 mb-1">$18.4K</div>
+                        <div className="text-sm text-emerald-600 mb-2">53% of total revenue</div>
+                        <Progress value={53} className="h-2" />
+                      </div>
+                      <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="flex items-center gap-3 mb-2">
+                          <Users className="h-6 w-6 text-blue-600" />
+                          <div className="font-medium text-blue-800">Sponsorships</div>
+                        </div>
+                        <div className="text-2xl font-bold text-blue-700 mb-1">$9.2K</div>
+                        <div className="text-sm text-blue-600 mb-2">27% of total revenue</div>
+                        <Progress value={27} className="h-2" />
+                      </div>
+                      <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="flex items-center gap-3 mb-2">
+                          <Link className="h-6 w-6 text-orange-600" />
+                          <div className="font-medium text-orange-800">Affiliate Income</div>
+                        </div>
+                        <div className="text-2xl font-bold text-orange-700 mb-1">$4.7K</div>
+                        <div className="text-sm text-orange-600 mb-2">14% of total revenue</div>
+                        <Progress value={14} className="h-2" />
+                      </div>
+                      <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="flex items-center gap-3 mb-2">
+                          <Palette className="h-6 w-6 text-purple-600" />
+                          <div className="font-medium text-purple-800">Digital Assets</div>
+                        </div>
+                        <div className="text-2xl font-bold text-purple-700 mb-1">$2.4K</div>
+                        <div className="text-sm text-purple-600 mb-2">6% of total revenue</div>
+                        <Progress value={6} className="h-2" />
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span>Shop Sales</span>
-                      <span className="font-bold">$12,400</span>
+
+                  {/* Token Economy */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">Creator Token Economy</h4>
+                    <div className="p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+                      <div className="grid grid-cols-3 gap-4 mb-4">
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-yellow-700">4,892</div>
+                          <div className="text-sm text-yellow-600">Tokens Issued</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-orange-700">$147.24</div>
+                          <div className="text-sm text-orange-600">Current Value</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-2xl font-bold text-yellow-700">+23.7%</div>
+                          <div className="text-sm text-yellow-600">Monthly Growth</div>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                          <Coins className="h-4 w-4 mr-2" />
+                          Create Token Drop
+                        </Button>
+                        <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-50">
+                          <TrendingUp className="h-4 w-4 mr-2" />
+                          Token Analytics
+                        </Button>
+                      </div>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Sponsorships</span>
-                      <span className="font-bold">$8,950</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span>Affiliate</span>
-                      <span className="font-bold">$3,000</span>
+                  </div>
+
+                  {/* NFT Marketplace */}
+                  <div className="space-y-4">
+                    <h4 className="font-semibold text-gray-800">NFT Collection Performance</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                          <Palette className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Fashion Moments Collection #1</div>
+                          <div className="text-sm text-purple-600">5 NFTs • Floor: 0.8 ETH • Volume: 12.4 ETH</div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-700">Sold Out</Badge>
+                      </div>
+                      <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                          <Crown className="h-6 w-6 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Exclusive Style Sessions</div>
+                          <div className="text-sm text-blue-600">12 NFTs • Floor: 0.3 ETH • Volume: 6.7 ETH</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Active</Badge>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Coins className="h-5 w-5" />
-                    Creator Tokens
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-purple-600">2,847</div>
-                    <div className="text-sm text-gray-600">Total Tokens</div>
-                  </div>
-                  <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
-                    <Coins className="h-4 w-4 mr-2" />
-                    Manage Tokens
-                  </Button>
-                </CardContent>
-              </Card>
+              {/* Revenue Actions & Analytics */}
+              <div className="space-y-6">
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Zap className="h-5 w-5" />
+                      Revenue Actions
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-2" onClick={() => openDialog('withdrawDialog')}>
+                      <DollarSign className="h-4 w-4" />
+                      <span className="text-sm">Withdraw Earnings</span>
+                    </Button>
+                    <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2" onClick={() => openDialog('taxReportDialog')}>
+                      <FileText className="h-4 w-4" />
+                      <span className="text-sm">Tax Report</span>
+                    </Button>
+                    <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2" onClick={() => openDialog('nftMintDialog')}>
+                      <Palette className="h-4 w-4" />
+                      <span className="text-sm">Create NFT</span>
+                    </Button>
+                    <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2" onClick={() => openDialog('affiliateDialog')}>
+                      <Link className="h-4 w-4" />
+                      <span className="text-sm">Affiliate Programs</span>
+                    </Button>
+                  </CardContent>
+                </Card>
 
-              <Card className="border-2 border-black">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Trophy className="h-5 w-5" />
-                    NFT Collection
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="text-center">
-                    <div className="text-3xl font-bold text-blue-600">12</div>
-                    <div className="text-sm text-gray-600">NFTs Created</div>
-                  </div>
-                  <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
-                    <Diamond className="h-4 w-4 mr-2" />
-                    Create NFT
-                  </Button>
-                </CardContent>
-              </Card>
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5" />
+                      Performance Metrics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Revenue Goal</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-green-600">86.7%</div>
+                          <div className="text-xs text-green-500">$34.7K / $40K</div>
+                        </div>
+                      </div>
+                      <Progress value={87} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">Token Adoption</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-yellow-600">78.4%</div>
+                          <div className="text-xs text-yellow-500">272/347 holders</div>
+                        </div>
+                      </div>
+                      <Progress value={78} className="h-2" />
+                    </div>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-600">NFT Collection</span>
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-purple-600">94.1%</div>
+                          <div className="text-xs text-purple-500">16/17 sold</div>
+                        </div>
+                      </div>
+                      <Progress value={94} className="h-2" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="border-2 border-black">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Heart className="h-5 w-5" />
+                      Charity Impact
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-green-700">$2,847</div>
+                        <div className="text-sm text-green-600">Total Donations</div>
+                        <div className="text-xs text-gray-500 mt-1">Supporting 3 causes</div>
+                      </div>
+                    </div>
+                    <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50" onClick={() => openDialog('charityDialog')}>
+                      <Heart className="h-4 w-4 mr-2" />
+                      Manage Charity
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
