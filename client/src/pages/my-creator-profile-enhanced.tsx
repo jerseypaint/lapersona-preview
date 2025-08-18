@@ -2186,7 +2186,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                       <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
                         <div className="flex items-center gap-3 mb-2">
-                          <Link className="h-6 w-6 text-orange-600" />
+                          <Link2 className="h-6 w-6 text-orange-600" />
                           <div className="font-medium text-orange-800">Affiliate Income</div>
                         </div>
                         <div className="text-2xl font-bold text-orange-700 mb-1">$4.7K</div>
@@ -2288,7 +2288,7 @@ export default function MyCreatorProfileEnhanced() {
                       <span className="text-sm">Create NFT</span>
                     </Button>
                     <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2" onClick={() => openDialog('affiliateDialog')}>
-                      <Link className="h-4 w-4" />
+                      <Link2 className="h-4 w-4" />
                       <span className="text-sm">Affiliate Programs</span>
                     </Button>
                   </CardContent>

@@ -118,15 +118,14 @@ export default function Header({ onSearch }: HeaderProps) {
   return (
     <>
       {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-black text-white border-b border-gray-800">
+      <header className="sticky top-0 z-50 bg-white text-black border-b border-gray-200">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link href="/entry" className="flex items-center group space-x-3">
               <div className="relative">
-                <h1 className="text-3xl font-bold text-white tracking-[0.3em]" style={{ 
-                  fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif',
-                  textShadow: '0 0 10px rgba(255,255,255,0.5)'
+                <h1 className="text-3xl font-bold text-black tracking-[0.3em]" style={{ 
+                  fontFamily: '"Bodoni Moda", "Bodoni MT", "Didot", "Times New Roman", serif'
                 }}>
                   PERSONA
                 </h1>
@@ -156,32 +155,32 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Button variant="ghost" size="sm" className="relative text-white">
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100">
                     <Bell className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
+                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       3
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-white" asChild>
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100" asChild>
                     <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
-                      <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
+                      <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                         12
                       </Badge>
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-white">
+                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-gray-100">
                     <ShoppingBag className="h-5 w-5" />
-                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center border border-white">
+                    <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       2
                     </Badge>
                   </Button>
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-white">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-gray-100">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
@@ -218,7 +217,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   <Button 
                     variant="outline" 
                     size="sm" 
-                    className="text-white bg-black border-2 border-white font-medium"
+                    className="text-black bg-white border-2 border-black font-medium hover:bg-black hover:text-white"
                     onClick={() => {
                       setAuthActiveTab('signin');
                       setShowAuthModal(true);
@@ -228,7 +227,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="bg-white text-black border border-gray-300"
+                    className="bg-black text-white border border-black hover:bg-white hover:text-black"
                     onClick={() => {
                       setAuthActiveTab('signup');
                       setShowAuthModal(true);
@@ -242,7 +241,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden text-white"
+                className="lg:hidden text-black hover:bg-gray-100"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <Menu className="h-5 w-5" />
