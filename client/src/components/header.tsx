@@ -180,7 +180,7 @@ export default function Header({ onSearch }: HeaderProps) {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-transparent">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
