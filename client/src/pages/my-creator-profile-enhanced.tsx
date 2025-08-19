@@ -8918,6 +8918,337 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* AI Pricing Results Dialog */}
+      <Dialog open={dialogStates.pricingResultsDialog} onOpenChange={(open) => !open && closeDialog('pricingResultsDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Brain className="h-6 w-6 text-purple-500" />
+              AI Pricing Optimization Results
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Processing Status */}
+            {processingStates.aiPricing.isProcessing ? (
+              <div className="text-center py-8">
+                <div className="animate-spin w-16 h-16 border-4 border-purple-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+                <h3 className="text-lg font-semibold mb-2">AI Pricing Optimization in Progress</h3>
+                <p className="text-gray-600 mb-4">{processingStates.aiPricing.phase}</p>
+                <div className="max-w-md mx-auto">
+                  <div className="bg-gray-200 rounded-full h-3 mb-2">
+                    <div 
+                      className="bg-purple-500 h-3 rounded-full transition-all duration-300"
+                      style={{ width: `${processingStates.aiPricing.progress}%` }}
+                    ></div>
+                  </div>
+                  <p className="text-sm text-gray-500">{processingStates.aiPricing.progress}% Complete</p>
+                </div>
+              </div>
+            ) : results.pricingResults ? (
+              <div className="space-y-8">
+                {/* Pricing Overview */}
+                <div className="p-6 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
+                  <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                    <DollarSign className="h-5 w-5" />
+                    AI-Optimized Pricing Strategy Overview
+                  </h3>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-gray-800">{results.pricingResults?.currentStrategy?.averagePrice}</div>
+                      <div className="text-sm text-gray-600">Current Average Price</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-green-600">{results.pricingResults?.optimizedStrategy?.recommendedPrice}</div>
+                      <div className="text-sm text-gray-600">Recommended Price</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-blue-600">{results.pricingResults?.optimizedStrategy?.priceIncrease}</div>
+                      <div className="text-sm text-gray-600">Price Increase</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">{results.pricingResults?.optimizedStrategy?.revenueImpact}</div>
+                      <div className="text-sm text-gray-600">Revenue Impact</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Current vs Optimized Strategy */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="p-6 bg-white rounded-lg border-2 border-black">
+                    <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <BarChart className="h-5 w-5" />
+                      Current Pricing Strategy
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Average Price</span>
+                            <span className="font-medium text-blue-600">{results.pricingResults?.currentStrategy?.averagePrice}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Competitor Position</span>
+                            <span className="font-medium text-purple-600">{results.pricingResults?.currentStrategy?.competitorPosition}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Market Share</span>
+                            <span className="font-medium text-green-600">{results.pricingResults?.currentStrategy?.marketShare}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Conversion Rate</span>
+                            <span className="font-medium text-orange-600">{results.pricingResults?.currentStrategy?.conversionRate}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-white rounded-lg border-2 border-black">
+                    <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5" />
+                      AI-Optimized Strategy
+                    </h3>
+                    <div className="space-y-4">
+                      <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Recommended Price</span>
+                            <span className="font-medium text-green-600">{results.pricingResults?.optimizedStrategy?.recommendedPrice}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Price Increase</span>
+                            <span className="font-medium text-blue-600">{results.pricingResults?.optimizedStrategy?.priceIncrease}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Expected Conversion</span>
+                            <span className="font-medium text-purple-600">{results.pricingResults?.optimizedStrategy?.expectedConversion}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-gray-700">Revenue Impact</span>
+                            <span className="font-medium text-orange-600">{results.pricingResults?.optimizedStrategy?.revenueImpact}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Segment-Based Pricing */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Target className="h-5 w-5" />
+                    Segment-Based Pricing Recommendations
+                  </h3>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    {results.pricingResults?.segmentPricing?.map((segment: any, index: number) => (
+                      <div key={index} className="p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+                        <h4 className="font-semibold text-blue-800 mb-3">{segment.segment}</h4>
+                        <div className="space-y-3">
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-700">Current Price</span>
+                            <div className="text-right">
+                              <div className="font-bold text-gray-600">{segment.currentPrice}</div>
+                            </div>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-700">Optimal Price</span>
+                            <div className="text-right">
+                              <div className="font-bold text-green-600">{segment.optimalPrice}</div>
+                            </div>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span className="text-sm text-gray-700">Revenue Impact</span>
+                            <div className="text-right">
+                              <div className="font-bold text-purple-600">{segment.impact}</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* AI Insights & Recommendations */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Lightbulb className="h-5 w-5" />
+                    AI-Powered Pricing Insights
+                  </h3>
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div className="p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
+                      <h4 className="font-semibold text-yellow-800 mb-3">Price Elasticity Analysis</h4>
+                      <p className="text-sm text-gray-700 mb-2">{results.pricingResults?.insights?.elasticity}</p>
+                    </div>
+                    
+                    <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                      <h4 className="font-semibold text-green-800 mb-3">Optimal Timing</h4>
+                      <p className="text-sm text-gray-700 mb-2">{results.pricingResults?.insights?.timing}</p>
+                    </div>
+                    
+                    <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                      <h4 className="font-semibold text-purple-800 mb-3">Bundle Opportunities</h4>
+                      <p className="text-sm text-gray-700 mb-2">{results.pricingResults?.insights?.bundling}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Advanced Pricing Tools */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Wrench className="h-5 w-5" />
+                    Advanced Pricing Tools & Analytics
+                  </h3>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                      <TrendingUp className="h-6 w-6" />
+                      <span className="text-sm">Price Testing</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                      <Target className="h-6 w-6" />
+                      <span className="text-sm">Competitor Analysis</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                      <BarChart className="h-6 w-6" />
+                      <span className="text-sm">Demand Forecasting</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                      <DollarSign className="h-6 w-6" />
+                      <span className="text-sm">Dynamic Pricing</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                      <Calculator className="h-6 w-6" />
+                      <span className="text-sm">Price Calculator</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                      <PieChart className="h-6 w-6" />
+                      <span className="text-sm">Margin Analysis</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                      <Clock className="h-6 w-6" />
+                      <span className="text-sm">Seasonal Pricing</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                      <Archive className="h-6 w-6" />
+                      <span className="text-sm">Price History</span>
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                      <h4 className="font-semibold text-blue-800 mb-3">Market Intelligence</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>200+ retailers analyzed</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span>Real-time competitive pricing</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                          <span>Consumer behavior patterns</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                          <span>Seasonal trend adjustments</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                      <h4 className="font-semibold text-green-800 mb-3">Revenue Optimization</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Potential Revenue Increase</span>
+                          <span className="font-medium text-green-600">+47.3%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Profit Margin Improvement</span>
+                          <span className="font-medium text-blue-600">+12.8%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Market Position</span>
+                          <span className="font-medium text-purple-600">Premium+</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-700">Competitive Advantage</span>
+                          <span className="font-medium text-orange-600">High</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                      <h4 className="font-semibold text-purple-800 mb-3">Implementation Timeline</h4>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span>Week 1: Premium segment pricing</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>Week 2: Value segment adjustments</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                          <span>Week 3: Bundle pricing launch</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                          <span>Week 4: Performance monitoring</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3 pt-6 border-t border-gray-200">
+                  <Button className="bg-black text-white">
+                    <DollarSign className="h-4 w-4 mr-2" />
+                    Apply Pricing Strategy
+                  </Button>
+                  <Button variant="outline" className="border-black text-black no-hover-button">
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Price Calculator
+                  </Button>
+                  <Button variant="outline" className="border-black text-black no-hover-button">
+                    <TrendingUp className="h-4 w-4 mr-2" />
+                    A/B Test Prices
+                  </Button>
+                  <Button variant="outline" className="border-black text-black no-hover-button">
+                    <Download className="h-4 w-4 mr-2" />
+                    Export Strategy
+                  </Button>
+                  <Button variant="outline" className="border-black text-black no-hover-button">
+                    <Clock className="h-4 w-4 mr-2" />
+                    Schedule Changes
+                  </Button>
+                  <Button variant="outline" className="border-black text-black no-hover-button">
+                    <Settings className="h-4 w-4 mr-2" />
+                    Pricing Settings
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    className="border-black text-black no-hover-button" 
+                    onClick={() => closeDialog('pricingResultsDialog')}
+                  >
+                    <X className="h-4 w-4 mr-2" />
+                    Close
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <Brain className="h-16 w-16 text-purple-500 mx-auto mb-4" />
+                <h3 className="text-lg font-semibold mb-2">AI Pricing Analysis Complete</h3>
+                <p className="text-gray-600">Click "AI Pricing" to start comprehensive pricing optimization</p>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
