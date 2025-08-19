@@ -39,7 +39,7 @@ import {
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
   Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
-  Cog, RotateCcw, Archive, PieChart, Wrench
+  Cog, RotateCcw, Archive, PieChart, Wrench, Tag, Percent
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -10112,6 +10112,499 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('chatRoomDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Host Watch Party Dialog */}
+      <Dialog open={dialogStates.watchPartyDialog} onOpenChange={(open) => !open && closeDialog('watchPartyDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Tv className="h-6 w-6 text-orange-500" />
+              Fashion Watch Party Management
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Watch Party Overview */}
+            <div className="p-6 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
+              <h3 className="text-lg font-bold text-orange-800 mb-4 flex items-center gap-2">
+                <Tv className="h-5 w-5" />
+                Single Personal Watch Party Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">34</div>
+                  <div className="text-sm text-orange-600">Currently Watching</div>
+                  <div className="text-xs text-gray-500">Live now</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-red-300">
+                  <div className="text-2xl font-bold text-red-700">347</div>
+                  <div className="text-sm text-red-600">Total Members</div>
+                  <div className="text-xs text-gray-500">+23 this week</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">4.8★</div>
+                  <div className="text-sm text-purple-600">Experience Rating</div>
+                  <div className="text-xs text-gray-500">Based on 241 reviews</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">78.4%</div>
+                  <div className="text-sm text-green-600">Avg Attendance</div>
+                  <div className="text-xs text-gray-500">Weekly average</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Unified Experience:</strong> Single watch party maintains intimate creator-follower connections with proven 98% intimacy effectiveness and prevents creator overwhelm while maximizing engagement.
+              </div>
+            </div>
+
+            {/* Watch Party Controls */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Watch Party Control Center
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <Play className="h-6 w-6" />
+                  <span className="text-sm">Start Party</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Video className="h-6 w-6" />
+                  <span className="text-sm">Content Library</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-6 w-6" />
+                  <span className="text-sm">Invite Members</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <MessageSquare className="h-6 w-6" />
+                  <span className="text-sm">Live Chat</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <Calendar className="h-6 w-6" />
+                  <span className="text-sm">Schedule Party</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart3 className="h-6 w-6" />
+                  <span className="text-sm">Party Analytics</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <Gift className="h-6 w-6" />
+                  <span className="text-sm">Virtual Gifts</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Share className="h-6 w-6" />
+                  <span className="text-sm">Share Party</span>
+                </Button>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
+                  <h4 className="font-semibold text-orange-800 mb-3">Live Statistics</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Current Viewers</span>
+                      <span className="font-medium text-orange-600">34 watching</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Peak Today</span>
+                      <span className="font-medium text-red-600">67 viewers</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Watch Time</span>
+                      <span className="font-medium text-purple-600">2.3 hours avg</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Engagement</span>
+                      <span className="font-medium text-green-600">92.4%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg">
+                  <h4 className="font-semibold text-red-800 mb-3">Content Performance</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Total Watch Time</span>
+                      <span className="font-medium text-red-600">1,247 hours</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Completion Rate</span>
+                      <span className="font-medium text-green-600">84.7%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Replay Requests</span>
+                      <span className="font-medium text-blue-600">156 this month</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Satisfaction</span>
+                      <span className="font-medium text-purple-600">4.8/5 stars</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Revenue Impact</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Party Revenue</span>
+                      <span className="font-medium text-green-600">$3.2K monthly</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Gift Revenue</span>
+                      <span className="font-medium text-purple-600">$1.8K</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Product Sales</span>
+                      <span className="font-medium text-orange-600">$2.1K</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Total Impact</span>
+                      <span className="font-medium text-blue-600">$7.1K</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Content & Scheduling */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Video className="h-5 w-5" />
+                Content Library & Scheduling
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Upcoming Watch Parties</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                        <Calendar className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-blue-800">Paris Fashion Week Highlights</div>
+                        <div className="text-sm text-blue-600">Today at 8:00 PM EST • 2.5 hours</div>
+                        <div className="text-xs text-gray-500">127 members interested</div>
+                      </div>
+                      <Badge className="bg-blue-100 text-blue-700">Tonight</Badge>
+                    </div>
+                    
+                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                        <Tv className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-purple-800">Styling Masterclass Series</div>
+                        <div className="text-sm text-purple-600">Tomorrow at 7:30 PM EST • 1.5 hours</div>
+                        <div className="text-xs text-gray-500">89 members interested</div>
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">Premium</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                        <Crown className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-green-800">Luxury Brand Documentary</div>
+                        <div className="text-sm text-green-600">Friday at 9:00 PM EST • 2 hours</div>
+                        <div className="text-xs text-gray-500">156 members interested</div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">Special</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Content Categories</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
+                      <div className="text-lg font-bold text-red-700">24</div>
+                      <div className="text-sm text-red-600">Fashion Shows</div>
+                    </div>
+                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
+                      <div className="text-lg font-bold text-blue-700">18</div>
+                      <div className="text-sm text-blue-600">Style Tutorials</div>
+                    </div>
+                    <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
+                      <div className="text-lg font-bold text-purple-700">12</div>
+                      <div className="text-sm text-purple-600">Designer Docs</div>
+                    </div>
+                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
+                      <div className="text-lg font-bold text-green-700">31</div>
+                      <div className="text-sm text-green-600">Trend Analysis</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h5 className="font-medium text-yellow-800 mb-2">Quick Schedule</h5>
+                    <div className="space-y-2">
+                      <Button size="sm" variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Schedule for Tonight
+                      </Button>
+                      <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Plan Weekly Series
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive Features */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5" />
+                Interactive Watch Party Features
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
+                  <h4 className="font-semibold text-pink-800 mb-3">Virtual Gifting System</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Gift className="h-4 w-4 text-red-500" />
+                      <span>Real-time gift animations</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-pink-500" />
+                      <span>Love reactions & hearts</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Coins className="h-4 w-4 text-yellow-500" />
+                      <span>Token-based tipping</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-purple-500" />
+                      <span>Premium gift packages</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 text-xs text-gray-600">
+                    <strong>Revenue:</strong> $1.8K monthly from virtual gifts
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Live Interaction Tools</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4 text-blue-500" />
+                      <span>Real-time chat overlay</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Vote className="h-4 w-4 text-green-500" />
+                      <span>Live polls & voting</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Sparkles className="h-4 w-4 text-purple-500" />
+                      <span>Synchronized reactions</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-orange-500" />
+                      <span>Member spotlight features</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 text-xs text-gray-600">
+                    <strong>Engagement:</strong> 92.4% active participation rate
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Shopping Integration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <ShoppingBag className="h-4 w-4 text-green-500" />
+                      <span>Shop-while-watching</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Tag className="h-4 w-4 text-blue-500" />
+                      <span>Product tagging overlay</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Percent className="h-4 w-4 text-red-500" />
+                      <span>Exclusive party discounts</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Link2 className="h-4 w-4 text-purple-500" />
+                      <span>Quick affiliate links</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 text-xs text-gray-600">
+                    <strong>Sales:</strong> $2.1K monthly from watch parties
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Member Management & Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Member Management & Watch Analytics
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Recent Watch Activity</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        M
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">Maya joined the party</div>
+                        <div className="text-xs text-gray-500">2 minutes ago • VIP Member</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Active</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        S
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-purple-800">Sarah sent virtual flowers 💐</div>
+                        <div className="text-xs text-gray-500">5 minutes ago • $12 gift</div>
+                      </div>
+                      <Badge className="text-xs bg-purple-100 text-purple-700">Gift</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        A
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">Alex purchased featured dress</div>
+                        <div className="text-xs text-gray-500">8 minutes ago • $189 sale</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Purchase</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        J
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-orange-800">Jenna reacted with ❤️ to styling tip</div>
+                        <div className="text-xs text-gray-500">12 minutes ago</div>
+                      </div>
+                      <Badge className="text-xs bg-orange-100 text-orange-700">React</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Watch Party Analytics</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-lg font-bold text-orange-700">2.3h</div>
+                      <div className="text-sm text-orange-600">Avg Watch Time</div>
+                    </div>
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-lg font-bold text-green-700">84.7%</div>
+                      <div className="text-sm text-green-600">Completion Rate</div>
+                    </div>
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-lg font-bold text-blue-700">67</div>
+                      <div className="text-sm text-blue-600">Peak Viewers</div>
+                    </div>
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-lg font-bold text-purple-700">$213</div>
+                      <div className="text-sm text-purple-600">Revenue Today</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Member Types</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">VIP Members</span>
+                        <span className="font-medium text-purple-600">89 (26%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Regular Members</span>
+                        <span className="font-medium text-blue-600">189 (54%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">New Members</span>
+                        <span className="font-medium text-green-600">69 (20%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Performance & Revenue Analytics */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Watch Party Performance & Revenue Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">98%</div>
+                  <div className="text-sm text-green-600">Intimacy Score</div>
+                  <div className="text-xs text-gray-500">Single party effectiveness</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">+67%</div>
+                  <div className="text-sm text-blue-600">Revenue Increase</div>
+                  <div className="text-xs text-gray-500">vs no watch parties</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">91.2%</div>
+                  <div className="text-sm text-purple-600">Member Retention</div>
+                  <div className="text-xs text-gray-500">Monthly retention</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$20.50</div>
+                  <div className="text-sm text-orange-600">Revenue Per Viewer</div>
+                  <div className="text-xs text-gray-500">Per party average</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Single Watch Party Success:</strong> Your unified watch party approach generates 98% intimacy effectiveness, 67% revenue increase, and maintains the highest member satisfaction while preventing creator overwhelm through focused, personal viewing experiences.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Play className="h-4 w-4 mr-2" />
+                Start Watch Party
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Party
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Video className="h-4 w-4 mr-2" />
+                Content Library
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Invite Members
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Party Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('watchPartyDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
