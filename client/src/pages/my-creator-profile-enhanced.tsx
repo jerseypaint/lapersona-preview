@@ -97,6 +97,7 @@ export default function MyCreatorProfileEnhanced() {
     editProfileDialog: false,
     shareProfileDialog: false,
     settingsDialog: false,
+    goPremiumDialog: false,
     
     // Results Dialogs
     videoResultsDialog: false,
@@ -837,7 +838,7 @@ export default function MyCreatorProfileEnhanced() {
                     <Settings className="h-4 w-4 mr-2" />
                     Settings
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('goPremiumDialog')}>
                     <Crown className="h-4 w-4 mr-2" />
                     Go Premium
                   </Button>
@@ -2993,6 +2994,376 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('settingsDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Go Premium Dialog */}
+      <Dialog open={dialogStates.goPremiumDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goPremiumDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <Crown className="h-8 w-8 text-black" />
+              Upgrade to Premium Creator
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Unlock advanced features and maximize your creator potential</p>
+          </DialogHeader>
+
+          <div className="space-y-8 mt-6">
+            {/* Current Plan Status */}
+            <div className="p-6 bg-gray-50 rounded-lg border-2 border-black">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-bold text-black">Current Plan: Basic Creator</h3>
+                  <p className="text-sm text-gray-600">You're missing out on advanced creator tools and features</p>
+                </div>
+                <Badge className="bg-gray-800 text-white">FREE PLAN</Badge>
+              </div>
+            </div>
+
+            {/* Subscription Plans */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Pro Plan */}
+              <div className="relative p-6 bg-white rounded-lg border-3 border-black">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 rounded-full mb-3">
+                    <Star className="h-4 w-4 text-blue-600" />
+                    <span className="text-sm font-medium text-blue-600">Most Popular</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2">Creator Pro</h3>
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <span className="text-3xl font-bold text-black">$29</span>
+                    <span className="text-gray-600">/month</span>
+                  </div>
+                  <p className="text-sm text-gray-600">Perfect for growing creators</p>
+                </div>
+
+                <div className="space-y-4 mb-6">
+                  <h4 className="font-semibold text-black">Pro Features:</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Unlimited AI video enhancements</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Advanced analytics dashboard</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Smart content scheduling</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">AI trend predictions</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Priority customer support</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Remove platform watermarks</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Button className="w-full bg-blue-600 text-white hover:bg-blue-700">
+                  <Crown className="h-4 w-4 mr-2" />
+                  Upgrade to Pro
+                </Button>
+                
+                <p className="text-xs text-gray-500 text-center mt-2">7-day free trial included</p>
+              </div>
+
+              {/* Elite Plan */}
+              <div className="relative p-6 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border-3 border-black">
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-yellow-500 text-black">PREMIUM</Badge>
+                </div>
+                
+                <div className="text-center mb-6 pt-2">
+                  <h3 className="text-xl font-bold text-black mb-2">Creator Elite</h3>
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <span className="text-3xl font-bold text-black">$79</span>
+                    <span className="text-gray-600">/month</span>
+                  </div>
+                  <p className="text-sm text-gray-600">For serious creators & influencers</p>
+                </div>
+
+                <div className="space-y-4 mb-6">
+                  <h4 className="font-semibold text-black">Elite Features:</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Diamond className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black font-medium">Everything in Pro, plus:</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">AI-powered content creation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Advanced brand collaboration tools</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">White-label creator platform</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Custom API integrations</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Dedicated account manager</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Button className="w-full bg-yellow-500 text-black hover:bg-yellow-600">
+                  <Diamond className="h-4 w-4 mr-2" />
+                  Upgrade to Elite
+                </Button>
+                
+                <p className="text-xs text-gray-500 text-center mt-2">14-day free trial included</p>
+              </div>
+
+              {/* Enterprise Plan */}
+              <div className="relative p-6 bg-white rounded-lg border-3 border-black">
+                <div className="text-center mb-6">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-100 rounded-full mb-3">
+                    <Briefcase className="h-4 w-4 text-purple-600" />
+                    <span className="text-sm font-medium text-purple-600">For Teams</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-2">Enterprise</h3>
+                  <div className="flex items-center justify-center gap-2 mb-3">
+                    <span className="text-2xl font-bold text-black">Custom</span>
+                  </div>
+                  <p className="text-sm text-gray-600">For agencies & large teams</p>
+                </div>
+
+                <div className="space-y-4 mb-6">
+                  <h4 className="font-semibold text-black">Enterprise Features:</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Briefcase className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black font-medium">Everything in Elite, plus:</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Multi-creator team management</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Advanced team analytics</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Custom workflow automation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">Priority feature development</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-black" />
+                      <span className="text-sm text-black">24/7 dedicated support</span>
+                    </div>
+                  </div>
+                </div>
+
+                <Button className="w-full bg-purple-600 text-white hover:bg-purple-700">
+                  <Briefcase className="h-4 w-4 mr-2" />
+                  Contact Sales
+                </Button>
+                
+                <p className="text-xs text-gray-500 text-center mt-2">Custom pricing & features</p>
+              </div>
+            </div>
+
+            {/* Feature Comparison Table */}
+            <div className="overflow-x-auto">
+              <h3 className="text-lg font-bold text-black mb-4">Feature Comparison</h3>
+              <table className="w-full border-2 border-black">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="text-left p-4 border-b border-black font-semibold text-black">Feature</th>
+                    <th className="text-center p-4 border-b border-black font-semibold text-black">Basic</th>
+                    <th className="text-center p-4 border-b border-black font-semibold text-black">Pro</th>
+                    <th className="text-center p-4 border-b border-black font-semibold text-black">Elite</th>
+                    <th className="text-center p-4 border-b border-black font-semibold text-black">Enterprise</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-200">
+                    <td className="p-4 text-black">AI Video Enhancements</td>
+                    <td className="p-4 text-center text-gray-600">5/month</td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="p-4 text-black">Analytics Dashboard</td>
+                    <td className="p-4 text-center text-gray-600">Basic</td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="p-4 text-black">Content Scheduling</td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="p-4 text-black">AI Content Creation</td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="p-4 text-black">Team Management</td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><X className="h-5 w-5 text-gray-400 mx-auto" /></td>
+                    <td className="p-4 text-center"><CheckCircle className="h-5 w-5 text-black mx-auto" /></td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 text-black">Support Level</td>
+                    <td className="p-4 text-center text-gray-600">Community</td>
+                    <td className="p-4 text-center text-gray-600">Priority</td>
+                    <td className="p-4 text-center text-gray-600">Dedicated</td>
+                    <td className="p-4 text-center text-gray-600">24/7 Dedicated</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Success Stories & Testimonials */}
+            <div className="p-6 bg-gray-50 rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Success Stories from Premium Creators
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">S</span>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-black">Sarah Chen</div>
+                      <div className="text-sm text-gray-600">Fashion Creator</div>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-700">"Pro plan helped me grow from 50K to 2M followers in 8 months. The AI tools are incredible!"</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Badge className="bg-black text-white">+300% Growth</Badge>
+                  </div>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">M</span>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-black">Marcus Rodriguez</div>
+                      <div className="text-sm text-gray-600">Lifestyle Creator</div>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-700">"Elite plan's brand tools landed me 5 major partnerships this month alone. ROI is amazing!"</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Badge className="bg-black text-white">$50K+ Revenue</Badge>
+                  </div>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center">
+                      <span className="text-white font-bold">A</span>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-black">Alex Thompson</div>
+                      <div className="text-sm text-gray-600">Tech Creator</div>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-700">"Enterprise plan manages our team of 15 creators seamlessly. Game-changing for our agency."</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Badge className="bg-black text-white">15-Person Team</Badge>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Frequently Asked Questions */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold text-black flex items-center gap-2">
+                <AlertCircle className="h-5 w-5" />
+                Frequently Asked Questions
+              </h3>
+              <div className="space-y-3">
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <h4 className="font-semibold text-black mb-2">Can I cancel my subscription anytime?</h4>
+                  <p className="text-sm text-gray-700">Yes, you can cancel your subscription at any time. You'll retain access to premium features until the end of your current billing period.</p>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <h4 className="font-semibold text-black mb-2">Is there a money-back guarantee?</h4>
+                  <p className="text-sm text-gray-700">We offer a 30-day money-back guarantee for all plans. If you're not satisfied, contact our support team for a full refund.</p>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <h4 className="font-semibold text-black mb-2">Can I upgrade or downgrade my plan?</h4>
+                  <p className="text-sm text-gray-700">Yes, you can change your plan at any time. Upgrades take effect immediately, while downgrades apply at your next billing cycle.</p>
+                </div>
+                <div className="p-4 bg-white rounded-lg border border-gray-300">
+                  <h4 className="font-semibold text-black mb-2">Do you offer discounts for annual billing?</h4>
+                  <p className="text-sm text-gray-700">Yes! Save 20% with annual billing on all plans. That's 2 months free compared to monthly billing.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Special Offer Banner */}
+            <div className="p-6 bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg border-2 border-black">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-xl font-bold text-black mb-2">Limited Time Offer!</h3>
+                  <p className="text-gray-700">Upgrade now and get your first month 50% off any premium plan</p>
+                  <div className="flex items-center gap-2 mt-2">
+                    <Badge className="bg-red-500 text-white">50% OFF</Badge>
+                    <span className="text-sm text-gray-600">Offer expires in 7 days</span>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-2xl font-bold text-purple-600">CREATOR50</div>
+                  <div className="text-sm text-gray-600">Use code at checkout</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white flex-1">
+                <Crown className="h-4 w-4 mr-2" />
+                Start Free Trial
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Phone className="h-4 w-4 mr-2" />
+                Talk to Sales
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calculator className="h-4 w-4 mr-2" />
+                ROI Calculator
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('goPremiumDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
