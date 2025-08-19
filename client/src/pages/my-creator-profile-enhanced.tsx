@@ -1170,7 +1170,7 @@ export default function MyCreatorProfileEnhanced() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <Button className="h-20 bg-black text-white flex flex-col items-center justify-center gap-2">
+                  <Button className="h-20 bg-black text-white flex flex-col items-center justify-center gap-2" onClick={() => openDialog('createContentDialog')}>
                     <Video className="h-6 w-6" />
                     <span className="text-sm font-medium">Create Content</span>
                   </Button>
