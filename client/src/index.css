@@ -275,6 +275,22 @@ select option {
   color: #ffffff;
 }
 
+/* No Hover Button Styles - Completely Remove All Hover Effects */
+.no-hover-button {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  transition: none !important;
+}
+
+.no-hover-button:hover {
+  background: transparent !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
 /* Floating Animation for Elements */
 .floating {
   animation: floatingElements 6s ease-in-out infinite;
