@@ -39,7 +39,7 @@ import {
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
   Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
-  Cog, RotateCcw
+  Cog, RotateCcw, Archive
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -98,6 +98,7 @@ export default function MyCreatorProfileEnhanced() {
     shareProfileDialog: false,
     settingsDialog: false,
     goPremiumDialog: false,
+    goLiveDialog: false,
     
     // Results Dialogs
     videoResultsDialog: false,
@@ -846,7 +847,7 @@ export default function MyCreatorProfileEnhanced() {
 
                 {/* Quick Actions */}
                 <div className="flex flex-wrap gap-2 justify-center lg:justify-end">
-                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('goLiveDialog')}>
                     <Video className="h-4 w-4 mr-1" />
                     Go Live
                   </Button>
@@ -3367,6 +3368,436 @@ export default function MyCreatorProfileEnhanced() {
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Go Live Dialog */}
+      <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goLiveDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="relative">
+                <Video className="h-8 w-8 text-black" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+              </div>
+              Start Live Stream
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Set up your live streaming session with professional tools and engagement features</p>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Live Stream Setup */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Stream Configuration */}
+              <div className="space-y-6">
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Settings className="h-5 w-5" />
+                    Stream Configuration
+                  </h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black">Stream Title</Label>
+                      <Input 
+                        placeholder="Enter your stream title..." 
+                        className="mt-1 border-black"
+                        defaultValue="Live Fashion Talk & Q&A Session"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Description</Label>
+                      <Textarea 
+                        placeholder="Describe what you'll be streaming..." 
+                        className="mt-1 border-black resize-none"
+                        rows={3}
+                        defaultValue="Join me for an interactive fashion discussion! I'll be sharing my latest styling tips, answering your questions, and showing behind-the-scenes content. Don't forget to follow for more fashion insights!"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Stream Category</Label>
+                      <div className="flex gap-2 mt-2">
+                        <Button size="sm" className="bg-black text-white">
+                          Fashion & Style
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Lifestyle
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Q&A
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Tutorial
+                        </Button>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Privacy Settings</Label>
+                      <div className="flex gap-2 mt-2">
+                        <Button size="sm" className="bg-black text-white">
+                          <Globe className="h-4 w-4 mr-2" />
+                          Public
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          <Users className="h-4 w-4 mr-2" />
+                          Followers Only
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          <Lock className="h-4 w-4 mr-2" />
+                          Private
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Technical Settings */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Monitor className="h-5 w-5" />
+                    Technical Settings
+                  </h3>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Video Quality</Label>
+                        <div className="text-xs text-gray-600">Stream resolution and bitrate</div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">720p</Button>
+                        <Button size="sm" className="bg-black text-white">1080p</Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">4K</Button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Audio Source</Label>
+                        <div className="text-xs text-gray-600">Microphone input selection</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Mic className="h-4 w-4 mr-2" />
+                        Built-in Microphone
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Camera Source</Label>
+                        <div className="text-xs text-gray-600">Video input selection</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Camera className="h-4 w-4 mr-2" />
+                        HD Webcam
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Background</Label>
+                        <div className="text-xs text-gray-600">Virtual background options</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Palette className="h-4 w-4 mr-2" />
+                        Studio Setup
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Live Preview & Analytics */}
+              <div className="space-y-6">
+                {/* Stream Preview */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Eye className="h-5 w-5" />
+                    Live Preview
+                  </h3>
+                  <div className="relative aspect-video bg-gray-100 rounded-lg border-2 border-black flex items-center justify-center">
+                    <div className="text-center">
+                      <Camera className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                      <p className="text-gray-500 text-sm">Camera preview will appear here</p>
+                      <Button size="sm" className="bg-black text-white mt-3">
+                        <Video className="h-4 w-4 mr-2" />
+                        Test Camera
+                      </Button>
+                    </div>
+                    <div className="absolute top-4 left-4">
+                      <div className="flex items-center gap-2 px-2 py-1 bg-red-500 text-white rounded-md text-xs font-medium">
+                        <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                        PREVIEW
+                      </div>
+                    </div>
+                    <div className="absolute top-4 right-4">
+                      <div className="flex items-center gap-2 px-2 py-1 bg-black text-white rounded-md text-xs">
+                        <Clock className="h-3 w-3" />
+                        00:00
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stream Stats */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5" />
+                    Expected Performance
+                  </h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">347</div>
+                      <div className="text-xs text-gray-600">Expected Viewers</div>
+                      <div className="text-xs text-green-600 mt-1">+23% vs last stream</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">$2.4K</div>
+                      <div className="text-xs text-gray-600">Projected Revenue</div>
+                      <div className="text-xs text-green-600 mt-1">From gifts & donations</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">94%</div>
+                      <div className="text-xs text-gray-600">Engagement Rate</div>
+                      <div className="text-xs text-green-600 mt-1">Above average</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">2.1h</div>
+                      <div className="text-xs text-gray-600">Optimal Duration</div>
+                      <div className="text-xs text-gray-600 mt-1">Based on your history</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Engagement & Monetization Features */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Heart className="h-5 w-5" />
+                Engagement & Monetization Features
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Interactive Features</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <MessageCircle className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Live Chat</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Vote className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Live Polls</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <AlertCircle className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Q&A Mode</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Setup</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Monetization Tools</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Gift className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Virtual Gifts</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Active</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <DollarSign className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Super Chat</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Active</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <ShoppingBag className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Shop Integration</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Configure</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Advanced Tools</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Users2 className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Co-host Mode</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Invite</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Share className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Screen Share</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Enable</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Archive className="h-4 w-4 text-black" />
+                        <span className="text-sm text-black">Auto-Record</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Stream Schedule */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Calendar className="h-5 w-5" />
+                Stream Schedule & Notifications
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Schedule Options</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <Button size="sm" className="bg-black text-white">
+                        <Radio className="h-4 w-4 mr-2" />
+                        Go Live Now
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Schedule Later
+                      </Button>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-sm text-black font-medium">Optimal Time Suggestion</div>
+                      <div className="text-xs text-gray-600">Based on your audience activity: 7:00 PM EST (in 2 hours)</div>
+                      <div className="text-xs text-green-600 mt-1">+34% higher engagement expected</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Notifications</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Notify Followers</Label>
+                        <div className="text-xs text-gray-600">347 followers will be notified</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Cross-Platform</Label>
+                        <div className="text-xs text-gray-600">Share to Instagram, TikTok</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Email Alerts</Label>
+                        <div className="text-xs text-gray-600">Send to subscriber list</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Setup</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Live Stream Performance */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Recent Stream Performance
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                    <Video className="h-6 w-6 text-red-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Fashion Week Recap Stream</div>
+                    <div className="text-sm text-gray-600">3 days ago • 2h 15m duration</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">1.2K viewers</div>
+                    <div className="text-sm text-gray-600">Peak concurrent</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-green-600">$847</div>
+                    <div className="text-sm text-gray-600">Revenue</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <Video className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Q&A: Spring Style Tips</div>
+                    <div className="text-sm text-gray-600">1 week ago • 1h 45m duration</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">892 viewers</div>
+                    <div className="text-sm text-gray-600">Peak concurrent</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-green-600">$623</div>
+                    <div className="text-sm text-gray-600">Revenue</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <Video className="h-6 w-6 text-purple-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Behind the Scenes Studio Tour</div>
+                    <div className="text-sm text-gray-600">2 weeks ago • 55m duration</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">1.5K viewers</div>
+                    <div className="text-sm text-gray-600">Peak concurrent</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-green-600">$1.1K</div>
+                    <div className="text-sm text-gray-600">Revenue</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-red-500 text-white hover:bg-red-600 flex-1">
+                <Radio className="h-4 w-4 mr-2" />
+                Start Live Stream
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Stream
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Test Setup
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('goLiveDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Cancel
               </Button>
             </div>
           </div>
