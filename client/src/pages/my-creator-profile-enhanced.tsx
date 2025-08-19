@@ -39,7 +39,7 @@ import {
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
   Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
-  Cog, RotateCcw, Archive, PieChart
+  Cog, RotateCcw, Archive, PieChart, Wrench
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -68,6 +68,7 @@ export default function MyCreatorProfileEnhanced() {
     
     // Content Creation
     contentStudioDialog: false,
+    studioSettingsDialog: false,
     liveStudioDialog: false,
     aiStudioDialog: false,
     
@@ -1193,7 +1194,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                   <div className="flex gap-2">
                     <Badge className="bg-black text-white">12 Tools Available</Badge>
-                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('contentStudioDialog')}>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('studioSettingsDialog')}>
                       <Settings className="h-4 w-4 mr-2" />
                       Studio Settings
                     </Button>
@@ -7224,6 +7225,414 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('chooseVideoDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Studio Settings Dialog */}
+      <Dialog open={dialogStates.studioSettingsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, studioSettingsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Settings className="h-6 w-6 text-black" />
+              AI Video Studio - Advanced Settings & Configuration
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Studio Configuration Overview */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <Cog className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">12</div>
+                <div className="text-sm text-blue-600">AI Tools Active</div>
+                <div className="text-xs text-gray-600 mt-1">processing engines</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <Database className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-green-700">847</div>
+                <div className="text-sm text-green-600">Video Library Size</div>
+                <div className="text-xs text-gray-600 mt-1">total assets</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <Lightning className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">4.2TB</div>
+                <div className="text-sm text-purple-600">Storage Capacity</div>
+                <div className="text-xs text-gray-600 mt-1">available space</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">96.4%</div>
+                <div className="text-sm text-orange-600">Success Rate</div>
+                <div className="text-xs text-gray-600 mt-1">AI processing</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* AI Processing Configuration */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-600" />
+                  AI Processing Configuration
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3">Video Enhancement Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Quality Enhancement Level</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-purple-500 text-white">Ultra High</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Adjust</Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Color Correction Intensity</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-green-500 text-white">Automatic</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Configure</Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Stabilization Algorithm</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-blue-500 text-white">Advanced AI</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Settings</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3">Content Analysis Settings</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Viral Potential Analysis</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-green-500 text-white">Enabled</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Configure</Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Trend Detection Accuracy</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-blue-500 text-white">High (94.7%)</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Optimize</Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Audience Matching</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-purple-500 text-white">Smart Mode</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Adjust</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Performance Optimization</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Processing Speed</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-red-500 text-white">Ultra Fast</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Balance</Button>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Memory Allocation</span>
+                        <div className="flex gap-2">
+                          <Badge className="bg-orange-500 text-white">8GB Active</Badge>
+                          <Button size="sm" variant="outline" className="text-xs px-2 py-1">Manage</Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Studio Tools Management */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Wrench className="h-5 w-5 text-gray-600" />
+                  Studio Tools Management
+                </h3>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Video className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Choose Video</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Sparkles className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Auto-Enhance</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-yellow-50 border-2 border-yellow-200 rounded-lg text-center">
+                      <Scissors className="h-6 w-6 text-yellow-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-yellow-800">Smart Edit</div>
+                      <div className="text-xs text-yellow-600">Beta</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Type className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Captions</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <ImageIcon className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Thumbnails</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Film className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Create Reel</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Music className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Find Audio</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                      <Hash className="h-6 w-6 text-green-600 mx-auto mb-1" />
+                      <div className="text-xs font-medium text-green-800">Hashtags</div>
+                      <div className="text-xs text-green-600">Active</div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-gray-800 mb-3">Tool Performance Metrics</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Average Processing Time</span>
+                        <span className="font-medium text-green-600">2.4 seconds</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Success Rate</span>
+                        <span className="font-medium text-green-600">96.4%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Total Jobs Processed</span>
+                        <span className="font-medium text-blue-600">12,847 this month</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Error Rate</span>
+                        <span className="font-medium text-red-500">0.3%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Platform Integration & Export Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Share className="h-5 w-5" />
+                Platform Integration & Export Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-pink-50 border-2 border-pink-200 rounded-lg">
+                  <h4 className="font-semibold text-pink-800 mb-3">TikTok Integration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Auto Format</span>
+                      <Badge className="bg-green-500 text-white">Enabled</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Aspect Ratio</span>
+                      <span className="font-medium">9:16 (1080x1920)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Quality</span>
+                      <span className="font-medium">Ultra HD</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Trending Audio</span>
+                      <Badge className="bg-blue-500 text-white">Auto-Detect</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Instagram Integration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Stories Format</span>
+                      <Badge className="bg-green-500 text-white">Enabled</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Reels Optimization</span>
+                      <Badge className="bg-blue-500 text-white">Active</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">IGTV Format</span>
+                      <span className="font-medium">16:9 & 9:16</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Hashtag Strategy</span>
+                      <Badge className="bg-purple-500 text-white">AI-Powered</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg">
+                  <h4 className="font-semibold text-red-800 mb-3">YouTube Integration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Shorts Format</span>
+                      <Badge className="bg-green-500 text-white">Enabled</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Long Form</span>
+                      <span className="font-medium">16:9 (4K)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Thumbnails</span>
+                      <Badge className="bg-yellow-500 text-white">Auto-Generate</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">SEO Tags</span>
+                      <Badge className="bg-blue-500 text-white">AI-Optimized</Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                <Button variant="outline" className="h-12 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-1">
+                  <Instagram className="h-4 w-4" />
+                  <span className="text-xs">Connect TikTok</span>
+                </Button>
+                <Button variant="outline" className="h-12 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-1">
+                  <Instagram className="h-4 w-4" />
+                  <span className="text-xs">Connect Instagram</span>
+                </Button>
+                <Button variant="outline" className="h-12 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-1">
+                  <Youtube className="h-4 w-4" />
+                  <span className="text-xs">Connect YouTube</span>
+                </Button>
+                <Button variant="outline" className="h-12 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-1">
+                  <Twitter className="h-4 w-4" />
+                  <span className="text-xs">Connect Twitter</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Advanced Studio Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Studio Performance Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                  <div className="text-2xl font-bold text-green-700">89</div>
+                  <div className="text-sm text-green-600">Videos Processed</div>
+                  <div className="text-xs text-gray-600">this month</div>
+                </div>
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg text-center">
+                  <div className="text-2xl font-bold text-blue-700">2.4h</div>
+                  <div className="text-sm text-blue-600">Time Saved</div>
+                  <div className="text-xs text-gray-600">average per video</div>
+                </div>
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg text-center">
+                  <div className="text-2xl font-bold text-purple-700">347K</div>
+                  <div className="text-sm text-purple-600">Views Generated</div>
+                  <div className="text-xs text-gray-600">from AI content</div>
+                </div>
+                <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg text-center">
+                  <div className="text-2xl font-bold text-orange-700">$12.4K</div>
+                  <div className="text-sm text-orange-600">Revenue Generated</div>
+                  <div className="text-xs text-gray-600">from optimized content</div>
+                </div>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                  <h4 className="font-semibold text-gray-800 mb-3">Processing Queue Status</h4>
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-700">Active Jobs</span>
+                      <Badge className="bg-green-500 text-white">3 Running</Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-700">Queued Jobs</span>
+                      <Badge className="bg-blue-500 text-white">12 Pending</Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-700">Failed Jobs</span>
+                      <Badge className="bg-red-500 text-white">0 Errors</Badge>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-700">System Status</span>
+                      <Badge className="bg-green-500 text-white">Optimal</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                  <h4 className="font-semibold text-gray-800 mb-3">Resource Utilization</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-700">CPU Usage</span>
+                        <span className="font-medium">67%</span>
+                      </div>
+                      <Progress value={67} className="h-2" />
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-700">Memory Usage</span>
+                        <span className="font-medium">45%</span>
+                      </div>
+                      <Progress value={45} className="h-2" />
+                    </div>
+                    <div>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-700">Storage Usage</span>
+                        <span className="font-medium">78%</span>
+                      </div>
+                      <Progress value={78} className="h-2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Save className="h-4 w-4 mr-2" />
+                Save Configuration
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Reset to Defaults
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Archive className="h-4 w-4 mr-2" />
+                Backup Configuration
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <TestTube className="h-4 w-4 mr-2" />
+                Test All Tools
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('studioSettingsDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
