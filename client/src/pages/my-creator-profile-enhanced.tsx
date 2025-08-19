@@ -7642,6 +7642,461 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Add Product Dialog */}
+      <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Plus className="h-6 w-6 text-black" />
+              Advanced Product Management Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Product Management Overview */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
+                <Package className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-emerald-700">267</div>
+                <div className="text-sm text-emerald-600">Total Products</div>
+                <div className="text-xs text-gray-600 mt-1">active inventory</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">$34.7K</div>
+                <div className="text-sm text-blue-600">Monthly Revenue</div>
+                <div className="text-xs text-gray-600 mt-1">from shop sales</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <Star className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">4.9★</div>
+                <div className="text-sm text-purple-600">Avg Rating</div>
+                <div className="text-xs text-gray-600 mt-1">customer satisfaction</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <ShoppingCart className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">89.4%</div>
+                <div className="text-sm text-orange-600">Conversion Rate</div>
+                <div className="text-xs text-gray-600 mt-1">shop performance</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Product Creation Wizard */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Wand2 className="h-5 w-5 text-purple-600" />
+                  AI-Powered Product Creation Wizard
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3">Basic Product Information</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 block mb-1">Product Name</label>
+                        <input 
+                          type="text" 
+                          placeholder="e.g., Designer Silk Blouse Collection"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 block mb-1">Product Category</label>
+                        <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500">
+                          <option>Fashion & Apparel</option>
+                          <option>Luxury Accessories</option>
+                          <option>Beauty & Cosmetics</option>
+                          <option>Jewelry & Watches</option>
+                          <option>Digital Services</option>
+                          <option>Style Consultations</option>
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 block mb-1">Price ($)</label>
+                          <input 
+                            type="number" 
+                            placeholder="189.99"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="text-sm font-medium text-gray-700 block mb-1">Stock Quantity</label>
+                          <input 
+                            type="number" 
+                            placeholder="50"
+                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">AI Enhancement Features</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Brain className="h-4 w-4 text-blue-600" />
+                          <span className="text-sm text-gray-700">AI Product Description</span>
+                        </div>
+                        <Button size="sm" className="bg-blue-500 text-white hover:bg-blue-600">Generate</Button>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <ImageIcon className="h-4 w-4 text-green-600" />
+                          <span className="text-sm text-gray-700">Smart Image Optimization</span>
+                        </div>
+                        <Button size="sm" className="bg-green-500 text-white hover:bg-green-600">Optimize</Button>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Hash className="h-4 w-4 text-purple-600" />
+                          <span className="text-sm text-gray-700">SEO Tags Generation</span>
+                        </div>
+                        <Button size="sm" className="bg-purple-500 text-white hover:bg-purple-600">Create</Button>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <Calculator className="h-4 w-4 text-orange-600" />
+                          <span className="text-sm text-gray-700">Dynamic Pricing Analysis</span>
+                        </div>
+                        <Button size="sm" className="bg-orange-500 text-white hover:bg-orange-600">Analyze</Button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3">Product Variants & Options</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 block mb-1">Available Sizes</label>
+                        <div className="flex gap-2 flex-wrap">
+                          {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map(size => (
+                            <Button key={size} size="sm" variant="outline" className="h-8 px-3 border-gray-300 text-gray-700">
+                              {size}
+                            </Button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 block mb-1">Available Colors</label>
+                        <div className="flex gap-2 flex-wrap">
+                          {[
+                            { color: 'bg-black', name: 'Black' },
+                            { color: 'bg-white border', name: 'White' },
+                            { color: 'bg-red-500', name: 'Red' },
+                            { color: 'bg-blue-500', name: 'Blue' },
+                            { color: 'bg-green-500', name: 'Green' },
+                            { color: 'bg-pink-500', name: 'Pink' }
+                          ].map(item => (
+                            <div key={item.name} className="flex items-center gap-1">
+                              <div className={`w-4 h-4 rounded-full ${item.color}`}></div>
+                              <span className="text-xs text-gray-600">{item.name}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm font-medium text-gray-700 block mb-1">Material/Fabric</label>
+                        <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                          <option>100% Pure Silk</option>
+                          <option>Premium Cotton</option>
+                          <option>Luxury Wool</option>
+                          <option>Eco-Friendly Bamboo</option>
+                          <option>High-Quality Polyester</option>
+                          <option>Mixed Blend</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Product Analytics & Performance */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <BarChart className="h-5 w-5" />
+                  Product Performance Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-3">Top Performing Products</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-lg flex items-center justify-center">
+                          <Crown className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-emerald-800">Designer Silk Blouse Collection</div>
+                          <div className="text-sm text-emerald-600">127 sold • $189.99 • 4.9★</div>
+                        </div>
+                        <Badge className="bg-emerald-500 text-white">#1 Seller</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
+                          <TrendingUp className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Luxury Fashion Accessories</div>
+                          <div className="text-sm text-blue-600">89 sold • $299.99 • 4.8★</div>
+                        </div>
+                        <Badge className="bg-blue-500 text-white">Trending</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-violet-500 rounded-lg flex items-center justify-center">
+                          <Sparkles className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Custom Style Consultation</div>
+                          <div className="text-sm text-purple-600">45 sessions • $149.99 • 5.0★</div>
+                        </div>
+                        <Badge className="bg-purple-500 text-white">Premium</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Product Category Performance</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Fashion & Apparel</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{ width: '78%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">78%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Luxury Accessories</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{ width: '65%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">65%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Digital Services</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{ width: '52%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">52%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Beauty & Cosmetics</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-pink-500 h-2 rounded-full" style={{ width: '41%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">41%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
+                    <h4 className="font-semibold text-orange-800 mb-3">Inventory & Stock Management</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Total Products in Stock</span>
+                        <span className="font-medium text-green-600">2,847 items</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Low Stock Alerts</span>
+                        <span className="font-medium text-orange-600">12 products</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Out of Stock</span>
+                        <span className="font-medium text-red-500">3 products</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Avg. Inventory Turnover</span>
+                        <span className="font-medium text-blue-600">6.2x per month</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-gray-800 mb-3">Customer Reviews & Feedback</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">5 Star Reviews</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-16 bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">87%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">4 Star Reviews</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-16 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{ width: '9%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">9%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">3 Star & Below</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-16 bg-gray-200 rounded-full h-2">
+                            <div className="bg-red-500 h-2 rounded-full" style={{ width: '4%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium">4%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Product Management Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Advanced Product Management Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Brain className="h-6 w-6" />
+                  <span className="text-sm">AI Pricing Optimizer</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <TrendingUp className="h-6 w-6" />
+                  <span className="text-sm">Demand Forecasting</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <ImageIcon className="h-6 w-6" />
+                  <span className="text-sm">Photo Studio</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <Truck className="h-6 w-6" />
+                  <span className="text-sm">Shipping Manager</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Hash className="h-6 w-6" />
+                  <span className="text-sm">SEO Optimizer</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-6 w-6" />
+                  <span className="text-sm">Customer Insights</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <Star className="h-6 w-6" />
+                  <span className="text-sm">Review Manager</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart className="h-6 w-6" />
+                  <span className="text-sm">Sales Analytics</span>
+                </Button>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Quick Actions</h4>
+                  <div className="space-y-2">
+                    <Button size="sm" className="w-full bg-purple-500 text-white hover:bg-purple-600">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add New Product
+                    </Button>
+                    <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600">
+                      <Copy className="h-4 w-4 mr-2" />
+                      Duplicate Existing
+                    </Button>
+                    <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600">
+                      <Upload className="h-4 w-4 mr-2" />
+                      Bulk Import
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                  <h4 className="font-semibold text-green-800 mb-3">AI Recommendations</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span>Optimize "Silk Blouse" pricing</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span>Add seasonal accessories collection</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <span>Update low-stock item photos</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Create bundle offers for jewelry</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3">Recent Activity</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Products Added Today</span>
+                      <span className="font-medium text-blue-600">7 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Sales This Week</span>
+                      <span className="font-medium text-green-600">143 orders</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Reviews Received</span>
+                      <span className="font-medium text-purple-600">28 reviews</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Revenue Generated</span>
+                      <span className="font-medium text-orange-600">$8,247</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Plus className="h-4 w-4 mr-2" />
+                Create New Product
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Save className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Upload className="h-4 w-4 mr-2" />
+                Bulk Import
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Products
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                View Analytics
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('addProductDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
