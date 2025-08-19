@@ -828,7 +828,7 @@ export default function MyCreatorProfileEnhanced() {
                     <Edit className="h-4 w-4 mr-2" />
                     Edit Profile
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('shareProfileDialog')}>
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
@@ -2500,6 +2500,330 @@ export default function MyCreatorProfileEnhanced() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Share Profile Dialog */}
+      <Dialog open={dialogStates.shareProfileDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shareProfileDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Share2 className="h-6 w-6 text-black" />
+              Share Creator Profile
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Quick Share Options */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5" />
+                Quick Share
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button className="h-16 bg-black text-white flex flex-col items-center justify-center gap-2">
+                  <Instagram className="h-5 w-5" />
+                  <span className="text-xs">Instagram Story</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <div className="h-5 w-5 bg-black rounded-sm flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">T</span>
+                  </div>
+                  <span className="text-xs">TikTok Bio</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Youtube className="h-5 w-5 text-red-500" />
+                  <span className="text-xs">YouTube About</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Twitter className="h-5 w-5 text-blue-500" />
+                  <span className="text-xs">Twitter Bio</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Direct Share Links */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Link2 className="h-5 w-5" />
+                Direct Share Links
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <Label className="text-sm font-medium text-black">Profile URL</Label>
+                  <div className="flex gap-2 mt-1">
+                    <Input
+                      readOnly
+                      value="https://fashionsense.com/creator/sarahstyles"
+                      className="flex-1 border-black focus:border-black focus:ring-black"
+                    />
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      <Copy className="h-4 w-4 mr-2" />
+                      Copy
+                    </Button>
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-black">Short Link</Label>
+                  <div className="flex gap-2 mt-1">
+                    <Input
+                      readOnly
+                      value="https://fs.co/sarah"
+                      className="flex-1 border-black focus:border-black focus:ring-black"
+                    />
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      <Copy className="h-4 w-4 mr-2" />
+                      Copy
+                    </Button>
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-black">QR Code Link</Label>
+                  <div className="flex items-center gap-4 mt-2">
+                    <div className="h-20 w-20 bg-gray-100 border-2 border-black rounded-lg flex items-center justify-center">
+                      <QrCode className="h-8 w-8 text-black" />
+                    </div>
+                    <div className="space-y-2">
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Download className="h-4 w-4 mr-2" />
+                        Download QR
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Share className="h-4 w-4 mr-2" />
+                        Share QR
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Custom Share Cards */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Palette className="h-5 w-5" />
+                Custom Share Cards
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="space-y-3">
+                  <div className="h-32 bg-gradient-to-br from-pink-100 to-purple-100 border-2 border-black rounded-lg p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="text-sm font-bold text-black">Sarah Chen</div>
+                      <div className="text-xs text-gray-600">Fashion Creator</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-black">350+</div>
+                      <div className="text-xs text-gray-600">Followers</div>
+                    </div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white w-full">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download Minimal
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  <div className="h-32 bg-gradient-to-br from-blue-100 to-green-100 border-2 border-black rounded-lg p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="text-sm font-bold text-black">Sarah Chen</div>
+                      <div className="text-xs text-gray-600">$24.3K Monthly • 94.7% Engagement</div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-black" />
+                      <div className="text-xs text-gray-600">Trending Creator</div>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button w-full">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download Stats
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  <div className="h-32 bg-gradient-to-br from-yellow-100 to-orange-100 border-2 border-black rounded-lg p-4 flex flex-col justify-between">
+                    <div>
+                      <div className="text-sm font-bold text-black">Join Sarah's Community</div>
+                      <div className="text-xs text-gray-600">Fashion & Style Tips</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xs font-bold text-black">@sarahstyles</div>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button w-full">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download CTA
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Email & Message Templates */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Mail className="h-5 w-5" />
+                Email & Message Templates
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <Label className="text-sm font-medium text-black">Brand Collaboration Template</Label>
+                  <Textarea
+                    readOnly
+                    rows={3}
+                    value="Hi! I'm Sarah Chen (@sarahstyles), a fashion creator with 350+ engaged followers and $24.3K monthly revenue. My content focuses on sustainable fashion and style tips. Check out my profile: https://fs.co/sarah"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                  <div className="flex gap-2 mt-2">
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      <Copy className="h-4 w-4 mr-2" />
+                      Copy Template
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      <Mail className="h-4 w-4 mr-2" />
+                      Send Email
+                    </Button>
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-black">Social Media Bio Template</Label>
+                  <Textarea
+                    readOnly
+                    rows={2}
+                    value="Fashion Creator ✨ 350+ followers • 2.4M views • Sustainable style tips • Check out my full profile 👇 https://fs.co/sarah"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button mt-2">
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy Bio
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Share Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Share Analytics & Performance
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white border-2 border-black rounded-lg">
+                  <div className="text-2xl font-bold text-black">1,247</div>
+                  <div className="text-sm text-gray-600">Total Shares</div>
+                </div>
+                <div className="text-center p-3 bg-white border-2 border-black rounded-lg">
+                  <div className="text-2xl font-bold text-black">892</div>
+                  <div className="text-sm text-gray-600">Profile Visits</div>
+                </div>
+                <div className="text-center p-3 bg-white border-2 border-black rounded-lg">
+                  <div className="text-2xl font-bold text-black">234</div>
+                  <div className="text-sm text-gray-600">New Followers</div>
+                </div>
+                <div className="text-center p-3 bg-white border-2 border-black rounded-lg">
+                  <div className="text-2xl font-bold text-black">67%</div>
+                  <div className="text-sm text-gray-600">Conversion Rate</div>
+                </div>
+              </div>
+              <div className="space-y-3">
+                <h4 className="font-semibold text-black">Top Performing Share Methods</h4>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between p-2 bg-white border border-gray-300 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Instagram className="h-5 w-5 text-pink-500" />
+                      <span className="font-medium">Instagram Stories</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Progress value={89} className="w-20 h-2" />
+                      <span className="text-sm font-bold text-pink-600">445 shares</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-white border border-gray-300 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <Mail className="h-5 w-5 text-blue-500" />
+                      <span className="font-medium">Direct Messages</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Progress value={72} className="w-20 h-2" />
+                      <span className="text-sm font-bold text-blue-600">298 shares</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between p-2 bg-white border border-gray-300 rounded-lg">
+                    <div className="flex items-center gap-3">
+                      <QrCode className="h-5 w-5 text-green-500" />
+                      <span className="font-medium">QR Code Scans</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Progress value={45} className="w-20 h-2" />
+                      <span className="text-sm font-bold text-green-600">156 scans</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Privacy & Share Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Share Privacy & Settings
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Track Share Analytics</Label>
+                    <div className="text-xs text-gray-600">Monitor who shares your profile and how</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    Enabled
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Allow Profile Embedding</Label>
+                    <div className="text-xs text-gray-600">Let others embed your profile on websites</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    Allowed
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Require Attribution</Label>
+                    <div className="text-xs text-gray-600">Require credit when content is shared</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Optional
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Share Revenue Stats</Label>
+                    <div className="text-xs text-gray-600">Include earnings in shared profile cards</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Hidden
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Share2 className="h-4 w-4 mr-2" />
+                Generate Share Package
+              </Button>
+              <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                View Full Analytics
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('shareProfileDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
 
