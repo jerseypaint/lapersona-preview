@@ -106,6 +106,7 @@ const SingleSpaceConfirmation = lazy(() => import("@/pages/single-space-confirma
 const WatchPartyStatus = lazy(() => import("@/pages/watch-party-status"));
 const ModeDemo = lazy(() => import("@/pages/mode-demo"));
 const ModeAwareCreatorProfile = lazy(() => import("@/pages/mode-aware-creator-profile"));
+const SubscriberCreatorProfile = lazy(() => import("@/pages/subscriber-creator-profile"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -243,6 +244,7 @@ function Router() {
           <Route path="/creator/:username" component={CreatorProfile} />
           <Route path="/mode-demo" component={ModeDemo} />
           <Route path="/mode-aware-creator-profile" component={ModeAwareCreatorProfile} />
+          <Route path="/subscriber-creator-profile" component={SubscriberCreatorProfile} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
