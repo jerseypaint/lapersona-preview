@@ -8097,6 +8097,402 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Manage Inventory Dialog */}
+      <Dialog open={dialogStates.inventoryDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, inventoryDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Package className="h-6 w-6 text-black" />
+              Advanced Inventory Management System
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Inventory Overview Dashboard */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <Package className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">2,847</div>
+                <div className="text-sm text-blue-600">Total Items in Stock</div>
+                <div className="text-xs text-gray-600 mt-1">across all products</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-green-700">$347.2K</div>
+                <div className="text-sm text-green-600">Inventory Value</div>
+                <div className="text-xs text-gray-600 mt-1">total stock worth</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <AlertTriangle className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">12</div>
+                <div className="text-sm text-orange-600">Low Stock Alerts</div>
+                <div className="text-xs text-gray-600 mt-1">need reordering</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-red-50 to-pink-100 border-2 border-red-300 rounded-lg text-center">
+                <XCircle className="h-8 w-8 text-red-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-red-700">3</div>
+                <div className="text-sm text-red-600">Out of Stock</div>
+                <div className="text-xs text-gray-600 mt-1">urgent restock needed</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Real-Time Inventory Tracking */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <BarChart className="h-5 w-5 text-blue-600" />
+                  Real-Time Inventory Tracking
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3">High Stock Items</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                          <Shirt className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Designer Silk Blouse Collection</div>
+                          <div className="text-sm text-green-600">847 units • $189.99 each • Size: XS-XL</div>
+                        </div>
+                        <Badge className="bg-green-500 text-white">Excellent Stock</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
+                          <Watch className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Luxury Fashion Accessories</div>
+                          <div className="text-sm text-blue-600">623 units • $299.99 each • Various styles</div>
+                        </div>
+                        <Badge className="bg-blue-500 text-white">Well Stocked</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-violet-500 rounded-lg flex items-center justify-center">
+                          <Palette className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Premium Jewelry Collection</div>
+                          <div className="text-sm text-purple-600">234 units • $499.99 each • Gold/Silver</div>
+                        </div>
+                        <Badge className="bg-purple-500 text-white">Luxury Stock</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
+                    <h4 className="font-semibold text-orange-800 mb-3">Low Stock Alerts</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-amber-500 rounded-lg flex items-center justify-center">
+                          <AlertTriangle className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-orange-800">Vintage Denim Jacket</div>
+                          <div className="text-sm text-orange-600">8 units remaining • $149.99 each</div>
+                        </div>
+                        <Badge className="bg-orange-500 text-white">Reorder Soon</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center">
+                          <Shirt className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-yellow-800">Spring Collection Dress</div>
+                          <div className="text-sm text-yellow-600">5 units remaining • $239.99 each</div>
+                        </div>
+                        <Badge className="bg-yellow-500 text-white">Low Stock</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg">
+                    <h4 className="font-semibold text-red-800 mb-3">Out of Stock - Urgent</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-red-400 to-pink-500 rounded-lg flex items-center justify-center">
+                          <XCircle className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-red-800">Limited Edition Handbag</div>
+                          <div className="text-sm text-red-600">0 units • $899.99 each • High demand</div>
+                        </div>
+                        <Badge className="bg-red-500 text-white">Restock Urgent</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-red-400 to-rose-500 rounded-lg flex items-center justify-center">
+                          <Watch className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-red-800">Designer Watch Collection</div>
+                          <div className="text-sm text-red-600">0 units • $1,299.99 each • Premium</div>
+                        </div>
+                        <Badge className="bg-red-500 text-white">Critical</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Smart Inventory Analytics */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-600" />
+                  AI-Powered Inventory Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3">Turnover Rate Analysis</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Fashion & Apparel</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-green-600">6.2x/month</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Luxury Accessories</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{ width: '74%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-blue-600">4.8x/month</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Digital Services</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{ width: '92%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-purple-600">8.1x/month</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Premium Jewelry</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-orange-500 h-2 rounded-full" style={{ width: '45%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-orange-600">2.3x/month</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Seasonal Demand Forecasting</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Spring Collection Demand</span>
+                        <span className="font-medium text-green-600">+127% (High)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Summer Accessories Trend</span>
+                        <span className="font-medium text-blue-600">+89% (Rising)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Winter Wear Pre-orders</span>
+                        <span className="font-medium text-purple-600">+234% (Excellent)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Holiday Collection Interest</span>
+                        <span className="font-medium text-orange-600">+156% (Strong)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3">AI Restocking Recommendations</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                        <span>Reorder 50+ Vintage Denim Jackets by March 15</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        <span>Increase Spring Dress inventory by 75 units</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                        <span>Limited Edition bags: emergency restock needed</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                        <span>Pre-order Summer accessories for optimal timing</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-gray-800 mb-3">Cost Optimization Insights</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Storage Cost per Month</span>
+                        <span className="font-medium text-blue-600">$2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Potential Savings (AI Optimization)</span>
+                        <span className="font-medium text-green-600">$678 (24%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Dead Stock Value</span>
+                        <span className="font-medium text-red-500">$12,450</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Inventory Efficiency Score</span>
+                        <span className="font-medium text-purple-600">89.2% (Excellent)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Inventory Management Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Cog className="h-5 w-5" />
+                Advanced Inventory Management Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Plus className="h-6 w-6" />
+                  <span className="text-sm">Add Stock</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <RefreshCw className="h-6 w-6" />
+                  <span className="text-sm">Auto-Reorder</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart className="h-6 w-6" />
+                  <span className="text-sm">Analytics Dashboard</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <AlertTriangle className="h-6 w-6" />
+                  <span className="text-sm">Alert Settings</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <Truck className="h-6 w-6" />
+                  <span className="text-sm">Supplier Network</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <Package className="h-6 w-6" />
+                  <span className="text-sm">Batch Management</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <QrCode className="h-6 w-6" />
+                  <span className="text-sm">Barcode Scanner</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Download className="h-6 w-6" />
+                  <span className="text-sm">Export Reports</span>
+                </Button>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3">Quick Actions</h4>
+                  <div className="space-y-2">
+                    <Button size="sm" className="w-full bg-blue-500 text-white hover:bg-blue-600">
+                      <Plus className="h-4 w-4 mr-2" />
+                      Bulk Stock Update
+                    </Button>
+                    <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600">
+                      <RefreshCw className="h-4 w-4 mr-2" />
+                      Sync with Suppliers
+                    </Button>
+                    <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600">
+                      <AlertTriangle className="h-4 w-4 mr-2" />
+                      Generate Alerts
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                  <h4 className="font-semibold text-green-800 mb-3">Warehouse Locations</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Main Warehouse (NYC)</span>
+                      <span className="font-medium text-green-600">1,847 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">West Coast (LA)</span>
+                      <span className="font-medium text-blue-600">743 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Luxury Storage (Miami)</span>
+                      <span className="font-medium text-purple-600">257 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Total Capacity Used</span>
+                      <span className="font-medium text-orange-600">78.4%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Recent Inventory Activity</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Items Added Today</span>
+                      <span className="font-medium text-green-600">89 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Items Sold (24h)</span>
+                      <span className="font-medium text-blue-600">234 items</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Reorders Placed</span>
+                      <span className="font-medium text-purple-600">7 orders</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Inventory Value Change</span>
+                      <span className="font-medium text-green-600">+$12.4K</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Plus className="h-4 w-4 mr-2" />
+                Add New Stock
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <RefreshCw className="h-4 w-4 mr-2" />
+                Sync All Warehouses
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <AlertTriangle className="h-4 w-4 mr-2" />
+                Setup Alerts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Inventory Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                View Full Analytics
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('inventoryDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
