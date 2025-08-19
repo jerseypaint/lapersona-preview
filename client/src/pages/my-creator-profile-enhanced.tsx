@@ -9707,6 +9707,420 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Manage Chat Room Dialog */}
+      <Dialog open={dialogStates.chatRoomDialog} onOpenChange={(open) => !open && closeDialog('chatRoomDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <MessageSquare className="h-6 w-6 text-purple-500" />
+              Fashion Chat Room Management
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Chat Room Overview */}
+            <div className="p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Single Personal Chat Room Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">89</div>
+                  <div className="text-sm text-purple-600">Active Members</div>
+                  <div className="text-xs text-gray-500">+12 this week</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-pink-300">
+                  <div className="text-2xl font-bold text-pink-700">2.4K</div>
+                  <div className="text-sm text-pink-600">Messages Today</div>
+                  <div className="text-xs text-gray-500">+18% vs yesterday</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">97.2%</div>
+                  <div className="text-sm text-orange-600">Engagement Rate</div>
+                  <div className="text-xs text-gray-500">Excellent</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">4.8★</div>
+                  <div className="text-sm text-green-600">Community Rating</div>
+                  <div className="text-xs text-gray-500">347 reviews</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Single Personal Space Philosophy:</strong> Your intimate chat room creates deeper connections and prevents creator overwhelm while generating 24.3% higher revenue compared to multiple chat spaces.
+              </div>
+            </div>
+
+            {/* Chat Room Management Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Chat Room Management Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-6 w-6" />
+                  <span className="text-sm">Member Management</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Shield className="h-6 w-6" />
+                  <span className="text-sm">Moderation Tools</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <MessageSquareText className="h-6 w-6" />
+                  <span className="text-sm">Message Templates</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <Bell className="h-6 w-6" />
+                  <span className="text-sm">Notification Settings</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <AlertCircle className="h-6 w-6" />
+                  <span className="text-sm">Auto Moderation</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart3 className="h-6 w-6" />
+                  <span className="text-sm">Chat Analytics</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <Gift className="h-6 w-6" />
+                  <span className="text-sm">Special Events</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Zap className="h-6 w-6" />
+                  <span className="text-sm">Engagement Boost</span>
+                </Button>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Member Statistics</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">VIP Members</span>
+                      <span className="font-medium text-purple-600">23 (26%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Regular Members</span>
+                      <span className="font-medium text-blue-600">54 (61%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">New Members</span>
+                      <span className="font-medium text-green-600">12 (13%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Average Session</span>
+                      <span className="font-medium text-orange-600">47 minutes</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                  <h4 className="font-semibold text-green-800 mb-3">Activity Insights</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Peak Hours</span>
+                      <span className="font-medium text-green-600">7-9 PM EST</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Most Active Day</span>
+                      <span className="font-medium text-blue-600">Saturday</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Avg Messages/Hour</span>
+                      <span className="font-medium text-purple-600">156 messages</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Response Rate</span>
+                      <span className="font-medium text-orange-600">94.7%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3">Revenue Impact</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Monthly Revenue</span>
+                      <span className="font-medium text-green-600">$8.4K (+24%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Conversion Rate</span>
+                      <span className="font-medium text-blue-600">34.7%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Avg Purchase</span>
+                      <span className="font-medium text-purple-600">$127.50</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Loyalty Score</span>
+                      <span className="font-medium text-orange-600">9.1/10</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Chat Activity */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <MessageSquare className="h-5 w-5" />
+                Recent Chat Activity & Highlights
+              </h3>
+              <div className="space-y-3 max-h-60 overflow-y-auto">
+                <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                  <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white font-bold">
+                    S
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-green-800">Sarah M. (VIP)</div>
+                    <div className="text-xs text-gray-600">"Just bought the silk blouse from your latest post! Love the styling tips you shared 💕"</div>
+                    <div className="text-xs text-gray-500">2 minutes ago • Generated $189 purchase</div>
+                  </div>
+                  <Badge className="bg-green-100 text-green-700">Purchase</Badge>
+                </div>
+
+                <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold">
+                    M
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-blue-800">Maya L. (Regular)</div>
+                    <div className="text-xs text-gray-600">"Can you do more sustainable fashion content? Love your eco-conscious approach!"</div>
+                    <div className="text-xs text-gray-500">15 minutes ago • 12 likes</div>
+                  </div>
+                  <Badge className="bg-blue-100 text-blue-700">Feedback</Badge>
+                </div>
+
+                <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white font-bold">
+                    A
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-purple-800">Alex R. (New Member)</div>
+                    <div className="text-xs text-gray-600">"Thank you for the warm welcome! Excited to be part of this community ✨"</div>
+                    <div className="text-xs text-gray-500">1 hour ago • First message</div>
+                  </div>
+                  <Badge className="bg-purple-100 text-purple-700">Welcome</Badge>
+                </div>
+
+                <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                  <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center text-white font-bold">
+                    J
+                  </div>
+                  <div className="flex-1">
+                    <div className="text-sm font-medium text-orange-800">Jenna K. (VIP)</div>
+                    <div className="text-xs text-gray-600">"The Spring Challenge was amazing! When's the next one? 👗"</div>
+                    <div className="text-xs text-gray-500">2 hours ago • Challenge feedback</div>
+                  </div>
+                  <Badge className="bg-orange-100 text-orange-700">Challenge</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Community Guidelines & Rules */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Community Guidelines & Moderation
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Active Chat Rules</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2 p-2 bg-green-50 rounded">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Be respectful and supportive of all members</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 bg-green-50 rounded">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Share fashion tips and styling advice welcome</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 bg-green-50 rounded">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Ask questions about products and styling</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 bg-red-50 rounded">
+                      <XCircle className="h-4 w-4 text-red-500" />
+                      <span>No spam, self-promotion, or off-topic content</span>
+                    </div>
+                    <div className="flex items-center gap-2 p-2 bg-red-50 rounded">
+                      <XCircle className="h-4 w-4 text-red-500" />
+                      <span>No harassment, bullying, or negative behavior</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Auto-Moderation Stats</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
+                      <span className="text-sm text-gray-700">Messages Filtered (24h)</span>
+                      <span className="font-medium text-blue-600">3 (0.1%)</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-green-50 rounded">
+                      <span className="text-sm text-gray-700">Warning Issued</span>
+                      <span className="font-medium text-green-600">0 this week</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-purple-50 rounded">
+                      <span className="text-sm text-gray-700">Community Score</span>
+                      <span className="font-medium text-purple-600">9.8/10</span>
+                    </div>
+                    <div className="flex justify-between items-center p-2 bg-orange-50 rounded">
+                      <span className="text-sm text-gray-700">Positive Sentiment</span>
+                      <span className="font-medium text-orange-600">94.7%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Engagement Features */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Zap className="h-5 w-5" />
+                Chat Engagement Features
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Premium Features</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-yellow-500" />
+                      <span>VIP member exclusive access</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4 text-purple-500" />
+                      <span>Priority message responses</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Gift className="h-4 w-4 text-pink-500" />
+                      <span>Early access to products</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-orange-500" />
+                      <span>Styling session discounts</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Interactive Tools</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Vote className="h-4 w-4 text-blue-500" />
+                      <span>Style polls and voting</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Image className="h-4 w-4 text-green-500" />
+                      <span>Outfit photo sharing</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Hash className="h-4 w-4 text-purple-500" />
+                      <span>Trending hashtag discussions</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-4 w-4 text-yellow-500" />
+                      <span>Weekly styling challenges</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Revenue Features</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <ShoppingBag className="h-4 w-4 text-green-500" />
+                      <span>Quick product purchases</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Link2 className="h-4 w-4 text-blue-500" />
+                      <span>Affiliate link sharing</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-purple-500" />
+                      <span>Styling session booking</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Coins className="h-4 w-4 text-yellow-500" />
+                      <span>Creator token rewards</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Chat Performance Analytics */}
+            <div className="p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+              <h3 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+                <BarChart3 className="h-5 w-5" />
+                Chat Performance Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">+24.3%</div>
+                  <div className="text-sm text-blue-600">Revenue Increase</div>
+                  <div className="text-xs text-gray-500">vs multiple rooms</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">98%</div>
+                  <div className="text-sm text-green-600">Intimacy Score</div>
+                  <div className="text-xs text-gray-500">connection depth</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">89.3%</div>
+                  <div className="text-sm text-purple-600">Member Retention</div>
+                  <div className="text-xs text-gray-500">monthly average</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$94.60</div>
+                  <div className="text-sm text-orange-600">Revenue Per Member</div>
+                  <div className="text-xs text-gray-500">monthly average</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Single Room Success:</strong> Your unified chat room approach generates 24.3% higher revenue, 98% intimacy effectiveness, and prevents creator overwhelm while maintaining the highest engagement rates in the industry.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <MessageSquare className="h-4 w-4 mr-2" />
+                Enter Chat Room
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Room Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Member Management
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Analytics Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Bell className="h-4 w-4 mr-2" />
+                Notifications
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Shield className="h-4 w-4 mr-2" />
+                Moderation
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('chatRoomDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
