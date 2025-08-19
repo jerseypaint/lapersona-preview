@@ -2503,6 +2503,325 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Edit Profile Dialog */}
+      <Dialog open={dialogStates.editProfileDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, editProfileDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Edit className="h-6 w-6 text-black" />
+              Edit Creator Profile
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Profile Basic Information */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <User className="h-5 w-5" />
+                Basic Information
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="displayName" className="text-sm font-medium text-black">Display Name</Label>
+                  <Input
+                    id="displayName"
+                    defaultValue="Sarah Chen"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="username" className="text-sm font-medium text-black">Username</Label>
+                  <Input
+                    id="username"
+                    defaultValue="@sarahstyles"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="email" className="text-sm font-medium text-black">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    defaultValue="sarah@example.com"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="location" className="text-sm font-medium text-black">Location</Label>
+                  <Input
+                    id="location"
+                    defaultValue="New York, NY"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div className="lg:col-span-2">
+                  <Label htmlFor="bio" className="text-sm font-medium text-black">Bio</Label>
+                  <Textarea
+                    id="bio"
+                    defaultValue="Fashion creator & style consultant helping you discover your unique aesthetic. ✨ 350+ followers • 2.4M views"
+                    rows={3}
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Profile Media */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Image className="h-5 w-5" />
+                Profile Media
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                  <Label className="text-sm font-medium text-black">Profile Picture</Label>
+                  <div className="mt-2 flex items-center gap-4">
+                    <Avatar className="h-16 w-16 border-2 border-black">
+                      <AvatarImage src="/api/placeholder/64/64" alt="Profile" />
+                      <AvatarFallback className="bg-black text-white">SC</AvatarFallback>
+                    </Avatar>
+                    <div className="space-y-2">
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Upload New
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <X className="h-4 w-4 mr-2" />
+                        Remove
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-black">Cover Banner</Label>
+                  <div className="mt-2 space-y-2">
+                    <div className="h-20 bg-gray-100 border-2 border-black rounded-lg flex items-center justify-center">
+                      <span className="text-sm text-gray-500">Current Banner</span>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Upload Banner
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <X className="h-4 w-4 mr-2" />
+                        Remove
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Link2 className="h-5 w-5" />
+                Social Media & Links
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <Instagram className="h-5 w-5 text-pink-500" />
+                  <div className="flex-1">
+                    <Label className="text-sm font-medium text-black">Instagram</Label>
+                    <Input
+                      defaultValue="https://instagram.com/sarahstyles"
+                      className="mt-1 border-black focus:border-black focus:ring-black"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="h-5 w-5 bg-black rounded-sm flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">T</span>
+                  </div>
+                  <div className="flex-1">
+                    <Label className="text-sm font-medium text-black">TikTok</Label>
+                    <Input
+                      defaultValue="https://tiktok.com/@sarahstyles"
+                      className="mt-1 border-black focus:border-black focus:ring-black"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Youtube className="h-5 w-5 text-red-500" />
+                  <div className="flex-1">
+                    <Label className="text-sm font-medium text-black">YouTube</Label>
+                    <Input
+                      defaultValue="https://youtube.com/@sarahstyles"
+                      className="mt-1 border-black focus:border-black focus:ring-black"
+                    />
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Globe className="h-5 w-5 text-blue-500" />
+                  <div className="flex-1">
+                    <Label className="text-sm font-medium text-black">Website</Label>
+                    <Input
+                      defaultValue="https://sarahstyles.com"
+                      className="mt-1 border-black focus:border-black focus:ring-black"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Creator Categories & Tags */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Hash className="h-5 w-5" />
+                Creator Categories & Specialties
+              </h3>
+              <div className="space-y-4">
+                <div>
+                  <Label className="text-sm font-medium text-black">Primary Category</Label>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {['Fashion', 'Beauty', 'Lifestyle', 'Travel', 'Fitness', 'Food'].map((category) => (
+                      <Button
+                        key={category}
+                        size="sm"
+                        variant={category === 'Fashion' ? 'default' : 'outline'}
+                        className={category === 'Fashion' 
+                          ? 'bg-black text-white' 
+                          : 'border-black text-black no-hover-button'
+                        }
+                      >
+                        {category}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <Label className="text-sm font-medium text-black">Specialty Tags</Label>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {['Sustainable Fashion', 'Street Style', 'Vintage', 'Designer', 'Budget Fashion', 'Plus Size'].map((tag) => (
+                      <Badge
+                        key={tag}
+                        variant="outline"
+                        className="border-black text-black cursor-pointer hover:bg-black hover:text-white"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button mt-2">
+                    <Plus className="h-4 w-4 mr-2" />
+                    Add Custom Tag
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Privacy & Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Privacy & Visibility Settings
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Profile Visibility</Label>
+                    <div className="text-xs text-gray-600">Make your profile visible to everyone</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    Public
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Show Analytics</Label>
+                    <div className="text-xs text-gray-600">Display performance metrics publicly</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Private
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Allow Messages</Label>
+                    <div className="text-xs text-gray-600">Let followers send you direct messages</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    Enabled
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Show Revenue</Label>
+                    <div className="text-xs text-gray-600">Display earnings and revenue stats</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Hidden
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Creator Goals & Preferences */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Target className="h-5 w-5" />
+                Creator Goals & Preferences
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="monthlyGoal" className="text-sm font-medium text-black">Monthly Revenue Goal</Label>
+                  <Input
+                    id="monthlyGoal"
+                    defaultValue="$30,000"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="followerGoal" className="text-sm font-medium text-black">Follower Goal</Label>
+                  <Input
+                    id="followerGoal"
+                    defaultValue="10,000"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="contentFreq" className="text-sm font-medium text-black">Posting Frequency</Label>
+                  <Input
+                    id="contentFreq"
+                    defaultValue="Daily"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="collaboration" className="text-sm font-medium text-black">Collaboration Interest</Label>
+                  <Input
+                    id="collaboration"
+                    defaultValue="Fashion Brands, Beauty Companies"
+                    className="mt-1 border-black focus:border-black focus:ring-black"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Save className="h-4 w-4 mr-2" />
+                Save Changes
+              </Button>
+              <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Profile
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('editProfileDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Cancel
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
