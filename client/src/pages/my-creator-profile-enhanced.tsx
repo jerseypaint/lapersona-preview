@@ -39,7 +39,7 @@ import {
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
   Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
-  Cog, RotateCcw, Archive
+  Cog, RotateCcw, Archive, PieChart
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -1182,7 +1182,7 @@ export default function MyCreatorProfileEnhanced() {
                     <DollarSign className="h-6 w-6" />
                     <span className="text-sm font-medium">Revenue Report</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2" onClick={() => openDialog('audienceInsightsDialog')}>
                     <Users className="h-6 w-6" />
                     <span className="text-sm font-medium">Audience Insights</span>
                   </Button>
@@ -6447,6 +6447,519 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('revenueDashboardDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Audience Insights Dialog */}
+      <Dialog open={dialogStates.audienceInsightsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, audienceInsightsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Users className="h-6 w-6 text-black" />
+              Comprehensive Audience Analytics & Insights
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Audience Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">347.2K</div>
+                <div className="text-sm text-blue-600">Total Followers</div>
+                <div className="text-xs text-gray-600 mt-1">+12.4% this month</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <Activity className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-green-700">89.3%</div>
+                <div className="text-sm text-green-600">Engagement Rate</div>
+                <div className="text-xs text-gray-600 mt-1">above industry avg</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <Heart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">2.4M</div>
+                <div className="text-sm text-purple-600">Monthly Interactions</div>
+                <div className="text-xs text-gray-600 mt-1">likes, comments, shares</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <Globe className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">89</div>
+                <div className="text-sm text-orange-600">Countries Reached</div>
+                <div className="text-xs text-gray-600 mt-1">global presence</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Audience Demographics */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5" />
+                  Audience Demographics Breakdown
+                </h3>
+                <div className="space-y-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-black">Age Distribution</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">18-24 years</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-pink-500 h-2 rounded-full" style={{width: '34%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">34.2%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">25-34 years</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{width: '42%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">42.1%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">35-44 years</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{width: '18%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">18.7%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">45+ years</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-green-500 h-2 rounded-full" style={{width: '5%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">5.0%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-black">Gender Distribution</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Female</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-pink-500 h-2 rounded-full" style={{width: '67%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">67.3%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Male</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{width: '31%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">31.4%</span>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-gray-600">Non-binary/Other</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-32 bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{width: '1.3%'}}></div>
+                          </div>
+                          <span className="text-sm font-medium">1.3%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Geographic Distribution */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Globe className="h-5 w-5" />
+                  Geographic Distribution
+                </h3>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Top Countries</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-4 bg-red-500 border border-red-600 rounded-sm"></div>
+                        <div>
+                          <div className="font-medium text-black">United States</div>
+                          <div className="text-sm text-gray-600">North America</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-blue-700">127.4K</div>
+                        <div className="text-xs text-gray-500">36.7%</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-4 bg-blue-500 border border-blue-600 rounded-sm"></div>
+                        <div>
+                          <div className="font-medium text-black">United Kingdom</div>
+                          <div className="text-sm text-gray-600">Europe</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-green-700">52.8K</div>
+                        <div className="text-xs text-gray-500">15.2%</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-4 bg-green-500 border border-green-600 rounded-sm"></div>
+                        <div>
+                          <div className="font-medium text-black">Canada</div>
+                          <div className="text-sm text-gray-600">North America</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-purple-700">34.9K</div>
+                        <div className="text-xs text-gray-500">10.1%</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-4 bg-yellow-500 border border-yellow-600 rounded-sm"></div>
+                        <div>
+                          <div className="font-medium text-black">Australia</div>
+                          <div className="text-sm text-gray-600">Oceania</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-orange-700">28.3K</div>
+                        <div className="text-xs text-gray-500">8.2%</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-pink-50 border border-pink-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <div className="w-6 h-4 bg-orange-500 border border-orange-600 rounded-sm"></div>
+                        <div>
+                          <div className="font-medium text-black">Germany</div>
+                          <div className="text-sm text-gray-600">Europe</div>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm font-bold text-pink-700">21.6K</div>
+                        <div className="text-xs text-gray-500">6.2%</div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg text-center">
+                      <div className="text-sm text-gray-600">82.2K followers from 84 other countries</div>
+                      <div className="text-xs text-gray-500">23.6% of total audience</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Audience Behavior & Interests */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Audience Behavior & Interest Analysis
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Top Interests</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between p-2 bg-pink-50 border border-pink-200 rounded-lg">
+                      <span className="text-sm text-gray-700">Fashion & Style</span>
+                      <Badge className="bg-pink-500 text-white">89.2%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-purple-50 border border-purple-200 rounded-lg">
+                      <span className="text-sm text-gray-700">Beauty & Makeup</span>
+                      <Badge className="bg-purple-500 text-white">76.4%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-blue-50 border border-blue-200 rounded-lg">
+                      <span className="text-sm text-gray-700">Luxury Brands</span>
+                      <Badge className="bg-blue-500 text-white">63.8%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-green-50 border border-green-200 rounded-lg">
+                      <span className="text-sm text-gray-700">Sustainable Fashion</span>
+                      <Badge className="bg-green-500 text-white">54.3%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between p-2 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <span className="text-sm text-gray-700">Shopping & Retail</span>
+                      <Badge className="bg-yellow-500 text-white">47.9%</Badge>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Activity Patterns</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="text-sm font-medium text-blue-700">Peak Activity Times</div>
+                      <div className="text-xs text-blue-600">7-9 PM EST (Weekdays)</div>
+                      <div className="text-xs text-blue-600">2-5 PM EST (Weekends)</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="text-sm font-medium text-green-700">Engagement Preferences</div>
+                      <div className="text-xs text-green-600">Video Content: 92.4%</div>
+                      <div className="text-xs text-green-600">Image Posts: 87.1%</div>
+                      <div className="text-xs text-green-600">Stories: 76.8%</div>
+                    </div>
+                    <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="text-sm font-medium text-purple-700">Platform Usage</div>
+                      <div className="text-xs text-purple-600">Instagram: 94.2%</div>
+                      <div className="text-xs text-purple-600">TikTok: 87.3%</div>
+                      <div className="text-xs text-purple-600">YouTube: 54.6%</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Purchase Behavior</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="text-sm font-medium text-green-700">Purchasing Power</div>
+                      <div className="text-xs text-green-600">High Income: 47.2%</div>
+                      <div className="text-xs text-green-600">Middle Income: 41.8%</div>
+                      <div className="text-xs text-green-600">Budget Conscious: 11.0%</div>
+                    </div>
+                    <div className="p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div className="text-sm font-medium text-orange-700">Shopping Frequency</div>
+                      <div className="text-xs text-orange-600">Weekly: 23.4%</div>
+                      <div className="text-xs text-orange-600">Monthly: 52.1%</div>
+                      <div className="text-xs text-orange-600">Seasonal: 24.5%</div>
+                    </div>
+                    <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="text-sm font-medium text-purple-700">Influence Response</div>
+                      <div className="text-xs text-purple-600">Purchase from recommendations: 78.3%</div>
+                      <div className="text-xs text-purple-600">Click affiliate links: 89.1%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Engagement & Growth Analytics */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Heart className="h-5 w-5" />
+                  Engagement Analytics (Last 30 Days)
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Average Likes per Post</span>
+                    <span className="font-bold text-black">24.7K</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Average Comments per Post</span>
+                    <span className="font-bold text-black">3.2K</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Average Shares per Post</span>
+                    <span className="font-bold text-black">847</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Average Saves per Post</span>
+                    <span className="font-bold text-black">5.8K</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Story Completion Rate</span>
+                    <span className="font-bold text-green-600">84.2%</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm text-gray-600">Video Watch Time</span>
+                    <span className="font-bold text-blue-600">78.9%</span>
+                  </div>
+                  <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <div className="text-sm font-medium text-green-700">Engagement Quality Score</div>
+                    <div className="text-2xl font-bold text-green-800">9.4/10</div>
+                    <div className="text-xs text-green-600">Exceptional engagement quality</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Growth & Retention Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Monthly Growth Rate</span>
+                      <span className="font-medium text-green-600">+12.4%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-green-500 h-2 rounded-full" style={{width: '87%'}}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Follower Retention Rate</span>
+                      <span className="font-medium text-blue-600">94.7%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-blue-500 h-2 rounded-full" style={{width: '94.7%'}}></div>
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-600">Content Discovery Rate</span>
+                      <span className="font-medium text-purple-600">67.3%</span>
+                    </div>
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="bg-purple-500 h-2 rounded-full" style={{width: '67.3%'}}></div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4 mt-4">
+                    <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-center">
+                      <div className="text-lg font-bold text-blue-700">+42.8K</div>
+                      <div className="text-xs text-blue-600">New Followers (30d)</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg text-center">
+                      <div className="text-lg font-bold text-green-700">97.2%</div>
+                      <div className="text-xs text-green-600">Audience Loyalty</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Content Performance by Audience Segment */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Content Performance by Audience Segment
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Age Group Performance</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-pink-50 border border-pink-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">18-24 Age Group</div>
+                        <div className="text-sm text-gray-600">Fashion tutorials & trends</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-pink-500 text-white">95.2% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">Highest performing</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">25-34 Age Group</div>
+                        <div className="text-sm text-gray-600">Professional styling & luxury</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-blue-500 text-white">89.7% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">Premium content focus</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">35-44 Age Group</div>
+                        <div className="text-sm text-gray-600">Timeless fashion & investment pieces</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-purple-500 text-white">76.4% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">Quality over quantity</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Geographic Performance</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">US Audience</div>
+                        <div className="text-sm text-gray-600">Seasonal trends & brand collabs</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-green-500 text-white">91.8% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">High purchase intent</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">European Audience</div>
+                        <div className="text-sm text-gray-600">Sustainable fashion & vintage</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-orange-500 text-white">87.3% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">Eco-conscious focus</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                      <div>
+                        <div className="font-medium text-black">Global Audience</div>
+                        <div className="text-sm text-gray-600">Universal fashion tips & basics</div>
+                      </div>
+                      <div className="text-right">
+                        <Badge className="bg-yellow-500 text-white">82.6% Engagement</Badge>
+                        <div className="text-xs text-gray-500 mt-1">Broad appeal content</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Audience Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Advanced Audience Analysis Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-5 w-5" />
+                  <span className="text-xs">Segment Builder</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  <span className="text-xs">Growth Predictor</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Target className="h-5 w-5" />
+                  <span className="text-xs">Content Optimizer</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart className="h-5 w-5" />
+                  <span className="text-xs">Competitor Analysis</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Download className="h-4 w-4 mr-2" />
+                Export Analytics
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Create Segment
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Target className="h-4 w-4 mr-2" />
+                Set Targets
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Share className="h-4 w-4 mr-2" />
+                Share Report
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('audienceInsightsDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
