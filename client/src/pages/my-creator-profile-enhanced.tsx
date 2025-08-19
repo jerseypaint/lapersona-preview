@@ -1174,7 +1174,7 @@ export default function MyCreatorProfileEnhanced() {
                     <Video className="h-6 w-6" />
                     <span className="text-sm font-medium">Create Content</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2" onClick={() => openDialog('viewTrendsDialog')}>
                     <TrendingUp className="h-6 w-6" />
                     <span className="text-sm font-medium">View Trends</span>
                   </Button>
@@ -5610,6 +5610,403 @@ export default function MyCreatorProfileEnhanced() {
               >
                 <X className="h-4 w-4 mr-2" />
                 Cancel
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* View Trends Dialog */}
+      <Dialog open={dialogStates.viewTrendsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, viewTrendsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <TrendingUp className="h-6 w-6 text-black" />
+              Comprehensive Fashion & Creator Trends Analysis
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Trending Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-pink-300 rounded-lg text-center">
+                <Flame className="h-8 w-8 text-pink-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-pink-700">89%</div>
+                <div className="text-sm text-pink-600">Trend Match Score</div>
+                <div className="text-xs text-gray-600 mt-1">vs your content</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">247%</div>
+                <div className="text-sm text-blue-600">Growth Potential</div>
+                <div className="text-xs text-gray-600 mt-1">opportunity ranking</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <Target className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-green-700">12</div>
+                <div className="text-sm text-green-600">Hot Opportunities</div>
+                <div className="text-xs text-gray-600 mt-1">high relevance</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <Clock className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">4.7d</div>
+                <div className="text-sm text-purple-600">Avg. Trend Lifespan</div>
+                <div className="text-xs text-gray-600 mt-1">act fast window</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Current Hot Trends */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Flame className="h-5 w-5 text-red-500" />
+                  Current Hot Trends
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                    <Badge className="bg-red-500 text-white">HOT</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Coquette Fashion Revival</div>
+                      <div className="text-sm text-gray-600">Bows, ribbons, feminine details • 2.3M posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">+347%</div>
+                      <div className="text-xs text-gray-500">growth</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                    <Badge className="bg-orange-500 text-white">VIRAL</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Quiet Luxury Movement</div>
+                      <div className="text-sm text-gray-600">Minimalist, high-quality pieces • 1.8M posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">+289%</div>
+                      <div className="text-xs text-gray-500">growth</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-pink-50 border border-pink-200 rounded-lg">
+                    <Badge className="bg-pink-500 text-white">RISING</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Vintage Athletic Wear</div>
+                      <div className="text-sm text-gray-600">90s sports brands, retro logos • 956K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">+124%</div>
+                      <div className="text-xs text-gray-500">growth</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <Badge className="bg-blue-500 text-white">TREND</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Dopamine Dressing</div>
+                      <div className="text-sm text-gray-600">Bright colors, mood-boosting outfits • 743K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">+156%</div>
+                      <div className="text-xs text-gray-500">growth</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Emerging Opportunities */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Sparkles className="h-5 w-5 text-blue-500" />
+                  Emerging Opportunities
+                </h3>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <Badge className="bg-green-500 text-white">EARLY</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Sustainable Tech Fashion</div>
+                      <div className="text-sm text-gray-600">Eco-friendly materials, smart textiles • 127K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-blue-600">94%</div>
+                      <div className="text-xs text-gray-500">match</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                    <Badge className="bg-purple-500 text-white">NEW</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">AI-Generated Prints</div>
+                      <div className="text-sm text-gray-600">Digital art fashion, AI collaborations • 89K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-blue-600">87%</div>
+                      <div className="text-xs text-gray-500">match</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <Badge className="bg-yellow-500 text-white">NICHE</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Modular Fashion Systems</div>
+                      <div className="text-sm text-gray-600">Interchangeable pieces, versatile design • 56K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-blue-600">91%</div>
+                      <div className="text-xs text-gray-500">match</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 bg-indigo-50 border border-indigo-200 rounded-lg">
+                    <Badge className="bg-indigo-500 text-white">FUTURE</Badge>
+                    <div className="flex-1">
+                      <div className="font-medium text-black">Virtual Fashion Twins</div>
+                      <div className="text-sm text-gray-600">Digital wardrobe, AR try-ons • 34K posts</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-blue-600">76%</div>
+                      <div className="text-xs text-gray-500">match</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Market Analysis & Predictions */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Market Analysis & Fashion Predictions
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Platform Performance</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Instagram Reels</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 bg-gray-200 rounded-full h-2">
+                          <div className="bg-pink-500 h-2 rounded-full" style={{width: '94%'}}></div>
+                        </div>
+                        <span className="text-sm font-medium">94%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">TikTok</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 bg-gray-200 rounded-full h-2">
+                          <div className="bg-black h-2 rounded-full" style={{width: '87%'}}></div>
+                        </div>
+                        <span className="text-sm font-medium">87%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">YouTube Shorts</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 bg-gray-200 rounded-full h-2">
+                          <div className="bg-red-500 h-2 rounded-full" style={{width: '76%'}}></div>
+                        </div>
+                        <span className="text-sm font-medium">76%</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Pinterest</span>
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 bg-gray-200 rounded-full h-2">
+                          <div className="bg-red-600 h-2 rounded-full" style={{width: '91%'}}></div>
+                        </div>
+                        <span className="text-sm font-medium">91%</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Content Type Trends</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Outfit Transitions</span>
+                      <Badge className="bg-green-100 text-green-700">+342%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Styling Tutorials</span>
+                      <Badge className="bg-blue-100 text-blue-700">+189%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Thrift Finds</span>
+                      <Badge className="bg-purple-100 text-purple-700">+267%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Get Ready With Me</span>
+                      <Badge className="bg-pink-100 text-pink-700">+156%</Badge>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-600">Brand Reviews</span>
+                      <Badge className="bg-yellow-100 text-yellow-700">+203%</Badge>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Seasonal Predictions</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 border border-blue-200 rounded">
+                      <div className="text-sm font-medium text-blue-700">Spring 2024 Forecast</div>
+                      <div className="text-xs text-blue-600">Pastels, floral prints, lightweight layers</div>
+                    </div>
+                    <div className="p-3 bg-green-50 border border-green-200 rounded">
+                      <div className="text-sm font-medium text-green-700">Summer 2024 Forecast</div>
+                      <div className="text-xs text-green-600">Bright colors, breathable fabrics, bold prints</div>
+                    </div>
+                    <div className="p-3 bg-orange-50 border border-orange-200 rounded">
+                      <div className="text-sm font-medium text-orange-700">Fall 2024 Preview</div>
+                      <div className="text-xs text-orange-600">Earth tones, textured fabrics, layering</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Trending Hashtags & Keywords */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Hash className="h-5 w-5" />
+                  Trending Hashtags & Keywords
+                </h3>
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Fashion Tags (This Week)</h4>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge className="bg-pink-100 text-pink-700">#coquetteaesthetic</Badge>
+                      <Badge className="bg-blue-100 text-blue-700">#quietluxury</Badge>
+                      <Badge className="bg-green-100 text-green-700">#sustainablestyle</Badge>
+                      <Badge className="bg-purple-100 text-purple-700">#vintagestyle</Badge>
+                      <Badge className="bg-yellow-100 text-yellow-700">#thriftfinds</Badge>
+                      <Badge className="bg-red-100 text-red-700">#outfitinspo</Badge>
+                      <Badge className="bg-indigo-100 text-indigo-700">#styleaesthetic</Badge>
+                      <Badge className="bg-orange-100 text-orange-700">#fashiontrends</Badge>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Creator Tags (Rising)</h4>
+                    <div className="flex flex-wrap gap-2">
+                      <Badge className="bg-gray-100 text-gray-700">#contentcreator</Badge>
+                      <Badge className="bg-pink-100 text-pink-700">#fashioninfluencer</Badge>
+                      <Badge className="bg-blue-100 text-blue-700">#stylist</Badge>
+                      <Badge className="bg-green-100 text-green-700">#fashioncontent</Badge>
+                      <Badge className="bg-purple-100 text-purple-700">#creatoreconomy</Badge>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-black mb-2">Keywords Performance</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-gray-600">outfit transition</span>
+                        <span className="font-medium text-green-600">+420% searches</span>
+                      </div>
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-gray-600">styling hack</span>
+                        <span className="font-medium text-green-600">+287% searches</span>
+                      </div>
+                      <div className="flex justify-between items-center text-sm">
+                        <span className="text-gray-600">fashion haul</span>
+                        <span className="font-medium text-blue-600">+156% searches</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Trend Insights */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-500" />
+                  AI Trend Insights & Recommendations
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
+                      <div>
+                        <div className="font-medium text-green-700">High Match Opportunity</div>
+                        <div className="text-sm text-green-600 mt-1">Your content style aligns perfectly with the "Quiet Luxury" trend. Consider creating a styling series featuring minimalist, high-quality pieces.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                    <div className="flex items-start gap-3">
+                      <Lightbulb className="h-5 w-5 text-blue-600 mt-0.5" />
+                      <div>
+                        <div className="font-medium text-blue-700">Content Idea</div>
+                        <div className="text-sm text-blue-600 mt-1">Create outfit transition videos showcasing versatile pieces. This content type is seeing 342% growth and matches your audience preferences.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                    <div className="flex items-start gap-3">
+                      <Clock className="h-5 w-5 text-yellow-600 mt-0.5" />
+                      <div>
+                        <div className="font-medium text-yellow-700">Timing Recommendation</div>
+                        <div className="text-sm text-yellow-600 mt-1">Post coquette-style content within the next 2-3 days while the trend is peaking. Optimal posting time: 2-4 PM EST.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 bg-purple-50 border border-purple-200 rounded-lg">
+                    <div className="flex items-start gap-3">
+                      <Target className="h-5 w-5 text-purple-600 mt-0.5" />
+                      <div>
+                        <div className="font-medium text-purple-700">Engagement Strategy</div>
+                        <div className="text-sm text-purple-600 mt-1">Use trending audio with outfit transitions for maximum reach. Consider collaborating with other creators in the minimalist fashion space.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Trend Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Advanced Trend Analysis Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Search className="h-5 w-5" />
+                  <span className="text-xs">Custom Trend Search</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Calendar className="h-5 w-5" />
+                  <span className="text-xs">Trend Calendar</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <Bell className="h-5 w-5" />
+                  <span className="text-xs">Trend Alerts</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Download className="h-5 w-5" />
+                  <span className="text-xs">Export Report</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Plus className="h-4 w-4 mr-2" />
+                Create Trend-Based Content
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Bell className="h-4 w-4 mr-2" />
+                Set Trend Alerts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Analysis
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Share className="h-4 w-4 mr-2" />
+                Share Insights
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('viewTrendsDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
               </Button>
             </div>
           </div>
