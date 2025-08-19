@@ -231,56 +231,10 @@ export default function MyCreatorProfileEnhanced() {
 
   // Button Handlers with Comprehensive Processing
 
-  // 1. Choose Video Handler
-  const handleChooseVideo = useCallback(async () => {
-    const phases = [
-      { name: "📁 Video Library Scanning", description: "Analyzing your video library and cloud storage...", duration: 2500 },
-      { name: "🎯 Content Analysis", description: "Running AI content recognition and quality assessment...", duration: 2700 },
-      { name: "📊 Performance Prediction", description: "Calculating viral potential and engagement metrics...", duration: 2900 },
-      { name: "🎨 Style Matching", description: "Matching videos to your brand aesthetic and audience...", duration: 3100 },
-      { name: "⭐ Quality Scoring", description: "Scoring video quality and optimization potential...", duration: 2800 },
-      { name: "🔍 Trend Alignment", description: "Analyzing alignment with current trends and hashtags...", duration: 3100 },
-      { name: "🎬 Format Optimization", description: "Checking format compatibility across platforms...", duration: 3300 },
-      { name: "💡 Recommendation Engine", description: "Generating personalized video recommendations...", duration: 3500 },
-      { name: "📈 Final Selection", description: "Compiling optimal video choices with success metrics...", duration: 2700 }
-    ];
-
-    const finalResult = {
-      totalVideos: 847,
-      recommendedVideos: [
-        {
-          id: "vid_001",
-          title: "Fashion Haul - Spring Collection 2024",
-          thumbnail: "/api/placeholder/320/180",
-          duration: "2:34",
-          viralScore: 94.7,
-          engagement: "Very High",
-          platforms: ["TikTok", "Instagram", "YouTube"],
-          tags: ["#springfashion", "#haul", "#ootd"],
-          description: "Perfect timing for spring trends with high viral potential"
-        },
-        {
-          id: "vid_002", 
-          title: "Styling Tips for Work Outfits",
-          thumbnail: "/api/placeholder/320/180",
-          duration: "1:48",
-          viralScore: 87.3,
-          engagement: "High",
-          platforms: ["Instagram", "LinkedIn", "TikTok"],
-          tags: ["#workwear", "#professional", "#styling"],
-          description: "Strong engagement potential in professional fashion niche"
-        }
-      ],
-      insights: {
-        bestTime: "3:00 PM - 7:00 PM",
-        bestDay: "Tuesday - Thursday",
-        expectedReach: "125K - 200K views",
-        revenuePotential: "$3,200 - $5,800"
-      }
-    };
-
-    await runProcessing("chooseVideo", "Video Selection", phases, finalResult, "videoResultsDialog");
-  }, [runProcessing]);
+  // 1. Choose Video Handler - Open Dialog
+  const handleChooseVideo = useCallback(() => {
+    openDialog('chooseVideoDialog');
+  }, [openDialog]);
 
   // 2. Auto-Enhance Video Handler
   const handleAutoEnhance = useCallback(async () => {
@@ -6960,6 +6914,316 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('audienceInsightsDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Choose Video Dialog */}
+      <Dialog open={dialogStates.chooseVideoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, chooseVideoDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Video className="h-6 w-6 text-black" />
+              AI-Powered Video Selection & Analysis Studio
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Video Library Overview */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <Video className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">847</div>
+                <div className="text-sm text-purple-600">Total Videos</div>
+                <div className="text-xs text-gray-600 mt-1">in library</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <Star className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-green-700">94.7%</div>
+                <div className="text-sm text-green-600">AI Quality Score</div>
+                <div className="text-xs text-gray-600 mt-1">average rating</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">23</div>
+                <div className="text-sm text-blue-600">High Viral Potential</div>
+                <div className="text-xs text-gray-600 mt-1">videos ready</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">847h</div>
+                <div className="text-sm text-orange-600">Total Duration</div>
+                <div className="text-xs text-gray-600 mt-1">content library</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Top Recommended Videos */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-yellow-600" />
+                  AI-Recommended Top Performers
+                </h3>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg">
+                    <div className="w-20 h-12 bg-purple-200 rounded-lg flex items-center justify-center">
+                      <Video className="h-6 w-6 text-purple-700" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold text-black">Fashion Haul - Spring Collection 2024</div>
+                      <div className="text-sm text-gray-600">Duration: 2:34 • Created: 3 days ago</div>
+                      <div className="flex gap-2 mt-2">
+                        <Badge className="bg-purple-500 text-white">94.7% Viral Score</Badge>
+                        <Badge className="bg-green-500 text-white">Very High Engagement</Badge>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">$3.2K - $5.8K</div>
+                      <div className="text-xs text-gray-500">Revenue Potential</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-lg">
+                    <div className="w-20 h-12 bg-blue-200 rounded-lg flex items-center justify-center">
+                      <Video className="h-6 w-6 text-blue-700" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold text-black">Styling Tips for Work Outfits</div>
+                      <div className="text-sm text-gray-600">Duration: 1:48 • Created: 1 week ago</div>
+                      <div className="flex gap-2 mt-2">
+                        <Badge className="bg-blue-500 text-white">87.3% Viral Score</Badge>
+                        <Badge className="bg-orange-500 text-white">High Engagement</Badge>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">$2.1K - $4.3K</div>
+                      <div className="text-xs text-gray-500">Revenue Potential</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg">
+                    <div className="w-20 h-12 bg-green-200 rounded-lg flex items-center justify-center">
+                      <Video className="h-6 w-6 text-green-700" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold text-black">Sustainable Fashion Trends 2024</div>
+                      <div className="text-sm text-gray-600">Duration: 3:12 • Created: 5 days ago</div>
+                      <div className="flex gap-2 mt-2">
+                        <Badge className="bg-green-500 text-white">91.2% Viral Score</Badge>
+                        <Badge className="bg-purple-500 text-white">Trending Topic</Badge>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">$2.8K - $5.1K</div>
+                      <div className="text-xs text-gray-500">Revenue Potential</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-lg">
+                    <div className="w-20 h-12 bg-yellow-200 rounded-lg flex items-center justify-center">
+                      <Video className="h-6 w-6 text-yellow-700" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold text-black">GRWM: Date Night Luxury Look</div>
+                      <div className="text-sm text-gray-600">Duration: 4:45 • Created: 2 weeks ago</div>
+                      <div className="flex gap-2 mt-2">
+                        <Badge className="bg-yellow-500 text-white">89.6% Viral Score</Badge>
+                        <Badge className="bg-pink-500 text-white">Lifestyle Content</Badge>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-sm font-bold text-green-600">$1.9K - $3.7K</div>
+                      <div className="text-xs text-gray-500">Revenue Potential</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Analysis & Insights */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Brain className="h-5 w-5 text-purple-600" />
+                  AI Performance Analysis & Insights
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-2">Optimal Posting Window</h4>
+                    <div className="text-sm text-gray-700">
+                      <div className="font-medium">Today: 3:15 PM - 7:30 PM</div>
+                      <div className="text-xs text-gray-600 mt-1">Peak engagement: +167% vs average</div>
+                    </div>
+                    <div className="text-sm text-gray-700 mt-2">
+                      <div className="font-medium">This Week: Tue-Thu (Best Days)</div>
+                      <div className="text-xs text-gray-600">Expected reach: 125K - 280K views</div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-2">Platform Performance Predictions</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-700">TikTok (Viral Potential)</span>
+                        <Badge className="bg-red-500 text-white">95.3%</Badge>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-700">Instagram (Engagement)</span>
+                        <Badge className="bg-pink-500 text-white">92.7%</Badge>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-700">YouTube (Watch Time)</span>
+                        <Badge className="bg-red-600 text-white">87.4%</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-2">Trend Alignment Analysis</h4>
+                    <div className="space-y-2 text-sm text-gray-700">
+                      <div className="flex justify-between">
+                        <span>Spring Fashion Trends</span>
+                        <span className="font-medium text-green-600">98.2% Match</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Sustainable Fashion Wave</span>
+                        <span className="font-medium text-green-600">94.7% Match</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Work-from-Home Style</span>
+                        <span className="font-medium text-blue-600">89.3% Match</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Luxury Lifestyle Content</span>
+                        <span className="font-medium text-purple-600">91.8% Match</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg">
+                    <h4 className="font-semibold text-yellow-800 mb-2">Revenue Optimization</h4>
+                    <div className="text-sm text-gray-700">
+                      <div className="font-medium">Combined Campaign Value</div>
+                      <div className="text-lg font-bold text-green-600">$8.2K - $18.9K</div>
+                      <div className="text-xs text-gray-600 mt-1">Cross-platform posting potential</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Video Categories & Filters */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Filter className="h-5 w-5" />
+                Video Categories & Smart Filters
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="p-4 bg-pink-50 border-2 border-pink-200 rounded-lg text-center">
+                  <Shirt className="h-8 w-8 text-pink-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-pink-700">247</div>
+                  <div className="text-sm text-pink-600">Fashion Hauls</div>
+                  <div className="text-xs text-gray-600">+23% engagement</div>
+                </div>
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg text-center">
+                  <Briefcase className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-blue-700">134</div>
+                  <div className="text-sm text-blue-600">Work Style</div>
+                  <div className="text-xs text-gray-600">+18% engagement</div>
+                </div>
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg text-center">
+                  <Leaf className="h-8 w-8 text-green-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-green-700">89</div>
+                  <div className="text-sm text-green-600">Sustainable</div>
+                  <div className="text-xs text-gray-600">+34% engagement</div>
+                </div>
+                <div className="p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg text-center">
+                  <Crown className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-yellow-700">67</div>
+                  <div className="text-sm text-yellow-600">Luxury</div>
+                  <div className="text-xs text-gray-600">+41% engagement</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg text-center">
+                  <Type className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-purple-700">156</div>
+                  <div className="text-sm text-purple-600">Tutorials</div>
+                  <div className="text-xs text-gray-600">+28% engagement</div>
+                </div>
+                <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg text-center">
+                  <Coffee className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-orange-700">98</div>
+                  <div className="text-sm text-orange-600">Lifestyle</div>
+                  <div className="text-xs text-gray-600">+31% engagement</div>
+                </div>
+                <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg text-center">
+                  <TrendingUp className="h-8 w-8 text-red-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-red-700">43</div>
+                  <div className="text-sm text-red-600">Trending</div>
+                  <div className="text-xs text-gray-600">+67% engagement</div>
+                </div>
+                <div className="p-4 bg-indigo-50 border-2 border-indigo-200 rounded-lg text-center">
+                  <Star className="h-8 w-8 text-indigo-600 mx-auto mb-2" />
+                  <div className="text-lg font-bold text-indigo-700">23</div>
+                  <div className="text-sm text-indigo-600">High Viral</div>
+                  <div className="text-xs text-gray-600">+89% potential</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Selection Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Advanced AI Selection Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Brain className="h-5 w-5" />
+                  <span className="text-xs">Smart Recommendations</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  <span className="text-xs">Viral Predictor</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Target className="h-5 w-5" />
+                  <span className="text-xs">Audience Matcher</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <DollarSign className="h-5 w-5" />
+                  <span className="text-xs">Revenue Optimizer</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Video className="h-4 w-4 mr-2" />
+                Select & Use Video
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Analysis
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Sparkles className="h-4 w-4 mr-2" />
+                Auto-Enhance Selected
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Posting
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('chooseVideoDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
