@@ -828,15 +828,15 @@ export default function MyCreatorProfileEnhanced() {
                     <Edit className="h-4 w-4 mr-2" />
                     Edit Profile
                   </Button>
-                  <Button variant="outline" className="border-black text-black hover:bg-white">
+                  <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
-                  <Button variant="outline" className="border-black text-black hover:bg-white">
+                  <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                     <Settings className="h-4 w-4 mr-2" />
                     Settings
                   </Button>
-                  <Button variant="outline" className="border-black text-black hover:bg-white">
+                  <Button variant="outline" className="border-black text-black hover:bg-gray-100">
                     <Crown className="h-4 w-4 mr-2" />
                     Go Premium
                   </Button>
@@ -844,15 +844,15 @@ export default function MyCreatorProfileEnhanced() {
 
                 {/* Quick Actions */}
                 <div className="flex flex-wrap gap-2 justify-center lg:justify-end">
-                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
                     <Video className="h-4 w-4 mr-1" />
                     Go Live
                   </Button>
-                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
                     <Plus className="h-4 w-4 mr-1" />
                     Create
                   </Button>
-                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-white">
+                  <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100">
                     <BarChart className="h-4 w-4 mr-1" />
                     Analytics
                   </Button>
@@ -1170,15 +1170,15 @@ export default function MyCreatorProfileEnhanced() {
                     <Video className="h-6 w-6" />
                     <span className="text-sm font-medium">Create Content</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-gray-100 flex flex-col items-center justify-center gap-2">
                     <TrendingUp className="h-6 w-6" />
                     <span className="text-sm font-medium">View Trends</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-gray-100 flex flex-col items-center justify-center gap-2">
                     <DollarSign className="h-6 w-6" />
                     <span className="text-sm font-medium">Revenue Report</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black hover:bg-white flex flex-col items-center justify-center gap-2">
+                  <Button variant="outline" className="h-20 border-black text-black hover:bg-gray-100 flex flex-col items-center justify-center gap-2">
                     <Users className="h-6 w-6" />
                     <span className="text-sm font-medium">Audience Insights</span>
                   </Button>
@@ -1235,7 +1235,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                   <div className="flex gap-2">
                     <Badge className="bg-black text-white">12 Tools Available</Badge>
-                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-white" onClick={() => openDialog('contentStudioDialog')}>
+                    <Button size="sm" variant="outline" className="border-black text-black hover:bg-gray-100" onClick={() => openDialog('contentStudioDialog')}>
                       <Settings className="h-4 w-4 mr-2" />
                       Studio Settings
                     </Button>
