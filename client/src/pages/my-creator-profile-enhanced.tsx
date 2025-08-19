@@ -38,7 +38,8 @@ import {
   MoreHorizontal, Maximize, Film, MessageSquareX, Gavel,
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
-  Zap as Lightning, PiggyBank, TrendingDown as TrendDown
+  Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
+  Cog, RotateCcw
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -832,7 +833,7 @@ export default function MyCreatorProfileEnhanced() {
                     <Share2 className="h-4 w-4 mr-2" />
                     Share
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('settingsDialog')}>
                     <Settings className="h-4 w-4 mr-2" />
                     Settings
                   </Button>
@@ -2500,6 +2501,504 @@ export default function MyCreatorProfileEnhanced() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Settings Dialog */}
+      <Dialog open={dialogStates.settingsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, settingsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Settings className="h-6 w-6 text-black" />
+              Creator Profile Settings
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Account Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <User className="h-5 w-5" />
+                Account Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Two-Factor Authentication</Label>
+                    <div className="text-xs text-gray-600">Add extra security to your account</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Setup
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Login Sessions</Label>
+                    <div className="text-xs text-gray-600">Manage active sessions</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    View All
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Password</Label>
+                    <div className="text-xs text-gray-600">Change your password</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Change
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Account Verification</Label>
+                    <div className="text-xs text-gray-600">Verify your creator status</div>
+                  </div>
+                  <Badge className="bg-black text-white">Verified</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Privacy & Security */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Privacy & Security
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Profile Visibility</Label>
+                    <div className="text-xs text-gray-600">Control who can see your profile</div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button size="sm" className="bg-black text-white">
+                      Public
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      Private
+                    </Button>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                      Friends Only
+                    </Button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Data Download</Label>
+                    <div className="text-xs text-gray-600">Download your data and analytics</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    <Download className="h-4 w-4 mr-2" />
+                    Request Download
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Block & Report</Label>
+                    <div className="text-xs text-gray-600">Manage blocked users and reports</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Manage
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Content Moderation</Label>
+                    <div className="text-xs text-gray-600">Auto-filter inappropriate content</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    Enabled
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Notification Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Bell className="h-5 w-5" />
+                Notification Preferences
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Content & Engagement</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">New Followers</Label>
+                        <div className="text-xs text-gray-600">When someone follows you</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        On
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Comments & Likes</Label>
+                        <div className="text-xs text-gray-600">Engagement on your content</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        On
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Content Mentions</Label>
+                        <div className="text-xs text-gray-600">When someone mentions you</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Off
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Business & Revenue</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Revenue Milestones</Label>
+                        <div className="text-xs text-gray-600">When you hit revenue goals</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        On
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Brand Collaborations</Label>
+                        <div className="text-xs text-gray-600">New partnership opportunities</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        On
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Analytics Reports</Label>
+                        <div className="text-xs text-gray-600">Weekly performance summaries</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Off
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Content & Display */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Monitor className="h-5 w-5" />
+                Content & Display Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Content Preferences</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Auto-Play Videos</Label>
+                        <div className="text-xs text-gray-600">Automatically play videos in feed</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Enabled
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">High Quality Images</Label>
+                        <div className="text-xs text-gray-600">Load images in full resolution</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Enabled
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Content Filter</Label>
+                        <div className="text-xs text-gray-600">Filter sensitive content</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Moderate
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Display Options</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Theme Preference</Label>
+                        <div className="text-xs text-gray-600">Choose your display theme</div>
+                      </div>
+                      <div className="flex gap-1">
+                        <Button size="sm" className="bg-black text-white">
+                          Light
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Dark
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Language</Label>
+                        <div className="text-xs text-gray-600">Interface language</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        English (US)
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Timezone</Label>
+                        <div className="text-xs text-gray-600">Your local timezone</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        EST (UTC-5)
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* AI & Automation */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5" />
+                AI & Automation Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">AI Assistance</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Smart Suggestions</Label>
+                        <div className="text-xs text-gray-600">AI-powered content suggestions</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Enabled
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Auto Captions</Label>
+                        <div className="text-xs text-gray-600">Generate captions automatically</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Enabled
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Trend Predictions</Label>
+                        <div className="text-xs text-gray-600">AI trend analysis and forecasting</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Premium Only
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Automation Tools</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Auto-Scheduling</Label>
+                        <div className="text-xs text-gray-600">Schedule posts automatically</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Setup
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Smart Responses</Label>
+                        <div className="text-xs text-gray-600">AI-powered comment replies</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Configure
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Performance Optimization</Label>
+                        <div className="text-xs text-gray-600">Auto-optimize posting times</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Active
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Revenue & Monetization */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Revenue & Monetization Settings
+              </h3>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Payment Methods</Label>
+                    <div className="text-xs text-gray-600">Manage payment and payout methods</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    <CreditCard className="h-4 w-4 mr-2" />
+                    Manage
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Tax Information</Label>
+                    <div className="text-xs text-gray-600">Update tax forms and details</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    Update
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Revenue Goals</Label>
+                    <div className="text-xs text-gray-600">Set monthly revenue targets</div>
+                  </div>
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                    <Target className="h-4 w-4 mr-2" />
+                    Set Goals
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label className="text-sm font-medium text-black">Creator Token Settings</Label>
+                    <div className="text-xs text-gray-600">Manage your creator token economy</div>
+                  </div>
+                  <Button size="sm" className="bg-black text-white">
+                    <Coins className="h-4 w-4 mr-2" />
+                    4,892 Tokens
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Settings */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Cog className="h-5 w-5" />
+                Advanced Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Platform Integration</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Instagram className="h-5 w-5 text-pink-500" />
+                        <div>
+                          <Label className="text-sm font-medium text-black">Instagram</Label>
+                          <div className="text-xs text-gray-600">Connected</div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Manage
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <div className="h-5 w-5 bg-black rounded-sm flex items-center justify-center">
+                          <span className="text-white text-xs font-bold">T</span>
+                        </div>
+                        <div>
+                          <Label className="text-sm font-medium text-black">TikTok</Label>
+                          <div className="text-xs text-gray-600">Connected</div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Manage
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-3">
+                        <Youtube className="h-5 w-5 text-red-500" />
+                        <div>
+                          <Label className="text-sm font-medium text-black">YouTube</Label>
+                          <div className="text-xs text-gray-600">Not Connected</div>
+                        </div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Connect
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Developer Options</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">API Access</Label>
+                        <div className="text-xs text-gray-600">Generate API keys</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Generate
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Webhook URLs</Label>
+                        <div className="text-xs text-gray-600">Configure webhook endpoints</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        Setup
+                      </Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Beta Features</Label>
+                        <div className="text-xs text-gray-600">Access experimental features</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">
+                        Enrolled
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Save className="h-4 w-4 mr-2" />
+                Save All Settings
+              </Button>
+              <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                <RotateCcw className="h-4 w-4 mr-2" />
+                Reset to Defaults
+              </Button>
+              <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('settingsDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
 
