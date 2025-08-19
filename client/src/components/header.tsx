@@ -103,6 +103,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Ad Dashboard", path: "/advertising-dashboard" },
       { name: "Revenue Optimization", path: "/revenue-optimization" },
       { name: "Mode Demo", path: "/mode-demo" },
+      { name: "Creator Profile Modes", path: "/mode-aware-creator-profile" },
     ],
     "Media": [
       { name: "Fashion Editorial Hub", path: "/fashion-news-editorial" },
