@@ -8493,6 +8493,431 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Shop Analytics Dialog */}
+      <Dialog open={dialogStates.shopAnalyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shopAnalyticsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <BarChart className="h-6 w-6 text-black" />
+              Advanced Shop Analytics Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Shop Performance Overview */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
+                <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-emerald-700">$34.7K</div>
+                <div className="text-sm text-emerald-600">Monthly Revenue</div>
+                <div className="text-xs text-gray-600 mt-1">+89% vs last month</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-blue-700">8.7%</div>
+                <div className="text-sm text-blue-600">Conversion Rate</div>
+                <div className="text-xs text-gray-600 mt-1">+2.3% improvement</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <ShoppingCart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-purple-700">2,847</div>
+                <div className="text-sm text-purple-600">Total Orders</div>
+                <div className="text-xs text-gray-600 mt-1">this month</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <Users className="h-8 w-8 text-orange-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-orange-700">97.3%</div>
+                <div className="text-sm text-orange-600">Customer Satisfaction</div>
+                <div className="text-xs text-gray-600 mt-1">+1.8% increase</div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Sales Analytics & Revenue Breakdown */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5 text-emerald-600" />
+                  Sales Performance Analytics
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
+                    <h4 className="font-semibold text-emerald-800 mb-3">Revenue Breakdown</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-emerald-500 rounded-full"></div>
+                          <span className="text-sm text-gray-700">Product Sales</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-emerald-600">$28.4K</div>
+                          <div className="text-xs text-emerald-500">82% of revenue</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
+                          <span className="text-sm text-gray-700">Style Consultations</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-blue-600">$4.2K</div>
+                          <div className="text-xs text-blue-500">12% of revenue</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
+                          <span className="text-sm text-gray-700">Digital Products</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-purple-600">$1.6K</div>
+                          <div className="text-xs text-purple-500">5% of revenue</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <div className="flex items-center gap-2">
+                          <div className="w-3 h-3 bg-orange-500 rounded-full"></div>
+                          <span className="text-sm text-gray-700">Affiliate Commissions</span>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-orange-600">$500</div>
+                          <div className="text-xs text-orange-500">1% of revenue</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Top Performing Products</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                          <Shirt className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Designer Silk Blouse Collection</div>
+                          <div className="text-sm text-green-600">127 sold • $189.99 • Revenue: $24.1K</div>
+                        </div>
+                        <Badge className="bg-green-500 text-white">Best Seller</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center">
+                          <Watch className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Luxury Fashion Accessories</div>
+                          <div className="text-sm text-blue-600">89 sold • $299.99 • Revenue: $26.7K</div>
+                        </div>
+                        <Badge className="bg-blue-500 text-white">Trending</Badge>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-violet-500 rounded-lg flex items-center justify-center">
+                          <Palette className="h-5 w-5 text-white" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Custom Style Consultation</div>
+                          <div className="text-sm text-purple-600">45 bookings • $149.99 • Revenue: $6.7K</div>
+                        </div>
+                        <Badge className="bg-purple-500 text-white">Premium</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
+                    <h4 className="font-semibold text-gray-800 mb-3">Sales Trends (Last 30 Days)</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Average Order Value</span>
+                        <span className="font-medium text-green-600">$124.89 (+12.3%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Daily Orders Average</span>
+                        <span className="font-medium text-blue-600">94.9 orders (+23.1%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Cart Abandonment Rate</span>
+                        <span className="font-medium text-orange-600">23.4% (-5.7%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Return Rate</span>
+                        <span className="font-medium text-purple-600">2.8% (-1.2%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Customer Analytics & Insights */}
+              <div className="p-6 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5 text-blue-600" />
+                  Customer Analytics & Insights
+                </h3>
+                <div className="space-y-4">
+                  <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-3">Customer Demographics</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Ages 18-25</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-pink-500 h-2 rounded-full" style={{ width: '34%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-pink-600">34%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Ages 26-35</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-blue-500 h-2 rounded-full" style={{ width: '45%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-blue-600">45%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Ages 36-45</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-purple-500 h-2 rounded-full" style={{ width: '18%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-purple-600">18%</span>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Ages 45+</span>
+                        <div className="flex items-center gap-2">
+                          <div className="w-20 bg-gray-200 rounded-full h-2">
+                            <div className="bg-orange-500 h-2 rounded-full" style={{ width: '3%' }}></div>
+                          </div>
+                          <span className="text-sm font-medium text-orange-600">3%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                    <h4 className="font-semibold text-purple-800 mb-3">Customer Behavior Insights</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Repeat Purchase Rate</span>
+                        <span className="font-medium text-green-600">78.4% (Excellent)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Average Time on Site</span>
+                        <span className="font-medium text-blue-600">8m 34s (+2m 12s)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Pages per Session</span>
+                        <span className="font-medium text-purple-600">4.7 pages (+1.2)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Email Open Rate</span>
+                        <span className="font-medium text-orange-600">45.7% (Above avg)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-3">Customer Lifetime Value</h4>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">VIP Customers (&gt;$1K)</span>
+                        <div className="text-right">
+                          <div className="font-bold text-yellow-600">23 customers</div>
+                          <div className="text-xs text-green-600">$38.4K total value</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">Regular Customers ($200-$1K)</span>
+                        <div className="text-right">
+                          <div className="font-bold text-blue-600">127 customers</div>
+                          <div className="text-xs text-blue-600">$89.2K total value</div>
+                        </div>
+                      </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-gray-700">New Customers (&lt;$200)</span>
+                        <div className="text-right">
+                          <div className="font-bold text-purple-600">234 customers</div>
+                          <div className="text-xs text-purple-600">$28.7K total value</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg">
+                    <h4 className="font-semibold text-orange-800 mb-3">Geographic Distribution</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">United States</span>
+                        <span className="font-medium text-blue-600">47.2% (1,344 customers)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">United Kingdom</span>
+                        <span className="font-medium text-green-600">18.7% (532 customers)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Canada</span>
+                        <span className="font-medium text-purple-600">12.4% (353 customers)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Australia</span>
+                        <span className="font-medium text-orange-600">8.9% (253 customers)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Other Countries</span>
+                        <span className="font-medium text-gray-600">12.8% (365 customers)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Analytics Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Brain className="h-5 w-5" />
+                Advanced Analytics & Insights Tools
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <TrendingUp className="h-6 w-6" />
+                  <span className="text-sm">Revenue Forecasting</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-6 w-6" />
+                  <span className="text-sm">Customer Segmentation</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Target className="h-6 w-6" />
+                  <span className="text-sm">A/B Testing</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart className="h-6 w-6" />
+                  <span className="text-sm">Heat Maps</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <AlertTriangle className="h-6 w-6" />
+                  <span className="text-sm">Fraud Detection</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <ShoppingCart className="h-6 w-6" />
+                  <span className="text-sm">Cart Analysis</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <Clock className="h-6 w-6" />
+                  <span className="text-sm">Real-Time Tracking</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Download className="h-6 w-6" />
+                  <span className="text-sm">Export Reports</span>
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3">AI-Powered Insights</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span>Peak shopping hours: 2-4 PM EST</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span>Best performing category: Designer Wear</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <span>Optimal pricing detected for 89% of products</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Seasonal trend: Spring collection +127%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                  <h4 className="font-semibold text-green-800 mb-3">Performance Metrics</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Revenue Growth Rate</span>
+                      <span className="font-medium text-green-600">+89.3%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Customer Acquisition Cost</span>
+                      <span className="font-medium text-blue-600">$23.47</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Customer Retention Rate</span>
+                      <span className="font-medium text-purple-600">78.4%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Profit Margin</span>
+                      <span className="font-medium text-orange-600">67.2%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Upcoming Opportunities</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span>Summer collection launch: +234% potential</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span>International expansion: 5 new markets</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <span>VIP customer program: +56% revenue</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span>Mobile app launch: +78% engagement</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Generate Full Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Export Analytics Data
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Reports
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Analytics Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Brain className="h-4 w-4 mr-2" />
+                AI Insights
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('shopAnalyticsDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
