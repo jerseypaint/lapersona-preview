@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Header from "@/components/header";
+import { AppModeProvider } from "@/contexts/AppModeContext";
+import { ModeIndicator } from "@/components/ModeIndicator";
 import { lazy, Suspense } from "react";
 
 // Lazy load components for better performance
@@ -102,6 +104,7 @@ const SingleSpaceWatchParty = lazy(() => import("@/pages/single-space-watch-part
 const SingleSpacePhilosophy = lazy(() => import("@/pages/single-space-philosophy"));
 const SingleSpaceConfirmation = lazy(() => import("@/pages/single-space-confirmation"));
 const WatchPartyStatus = lazy(() => import("@/pages/watch-party-status"));
+const ModeDemo = lazy(() => import("@/pages/mode-demo"));
 
 // Loading component for Suspense
 const LoadingSpinner = () => (
@@ -129,6 +132,7 @@ function Router() {
   return (
     <div className="min-h-screen bg-white">
       <Header />
+      <ModeIndicator />
       <main>
         <Suspense fallback={<LoadingSpinner />}>
           <Switch>
@@ -236,6 +240,7 @@ function Router() {
           <Route path="/my-creator-profile-enhanced" component={MyCreatorProfile} />
           <Route path="/creator-directory" component={CreatorDirectory} />
           <Route path="/creator/:username" component={CreatorProfile} />
+          <Route path="/mode-demo" component={ModeDemo} />
           <Route component={NotFound} />
           </Switch>
         </Suspense>
@@ -247,10 +252,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <AppModeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </AppModeProvider>
     </QueryClientProvider>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn, Wallet, Link as LinkIcon, MapPin, Globe, Phone, Calendar, Camera, FileText, Star, Coins } from "lucide-react";
+import { Search, Heart, Bell, ShoppingBag, User, Menu, ChevronDown, Crown, LogOut, Mail, Lock, Eye, EyeOff, Facebook, Twitter, Instagram, Github, Chrome, Apple, Shield, CheckCircle, AlertCircle, Smartphone, Key, Settings, UserPlus, LogIn, Wallet, Link as LinkIcon, MapPin, Globe, Phone, Calendar, Camera, FileText, Star, Coins, Users, UserCheck, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/hooks/useAuth";
+import { useAppMode } from "@/contexts/AppModeContext";
 
 
 interface HeaderProps {
@@ -26,6 +27,7 @@ export default function Header({ onSearch }: HeaderProps) {
   const [authActiveTab, setAuthActiveTab] = useState('signin');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const { mode: appMode, setMode: setAppMode } = useAppMode();
   const [location] = useLocation();
   // Temporarily disable auth to fix infinite loop
   const user = null;
@@ -100,6 +102,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Wholesale Ordering", path: "/wholesale-ordering" },
       { name: "Ad Dashboard", path: "/advertising-dashboard" },
       { name: "Revenue Optimization", path: "/revenue-optimization" },
+      { name: "Mode Demo", path: "/mode-demo" },
     ],
     "Media": [
       { name: "Fashion Editorial Hub", path: "/fashion-news-editorial" },
@@ -113,6 +116,45 @@ export default function Header({ onSearch }: HeaderProps) {
 
   const isActivePath = (path: string) => {
     return location === path;
+  };
+
+  const getModeIcon = (mode: string) => {
+    switch (mode) {
+      case 'creator':
+        return <User className="h-4 w-4" />;
+      case 'subscriber':
+        return <UserCheck className="h-4 w-4" />;
+      case 'admin':
+        return <ShieldCheck className="h-4 w-4" />;
+      default:
+        return <User className="h-4 w-4" />;
+    }
+  };
+
+  const getModeLabel = (mode: string) => {
+    switch (mode) {
+      case 'creator':
+        return 'Creator Mode';
+      case 'subscriber':
+        return 'Subscriber Mode';
+      case 'admin':
+        return 'Admin Mode';
+      default:
+        return 'Creator Mode';
+    }
+  };
+
+  const getModeColor = (mode: string) => {
+    switch (mode) {
+      case 'creator':
+        return 'bg-purple-600 text-white';
+      case 'subscriber':
+        return 'bg-blue-600 text-white';
+      case 'admin':
+        return 'bg-red-600 text-white';
+      default:
+        return 'bg-purple-600 text-white';
+    }
   };
 
   return (
@@ -153,6 +195,54 @@ export default function Header({ onSearch }: HeaderProps) {
 
             {/* User Actions */}
             <div className="flex items-center space-x-2">
+              {/* Mode Switcher */}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className={`${getModeColor(appMode)} border border-transparent hover:bg-opacity-90 font-medium text-xs px-3 py-2 tracking-wide uppercase`}
+                  >
+                    <span className="flex items-center gap-2">
+                      {getModeIcon(appMode)}
+                      <span className="hidden lg:inline">{getModeLabel(appMode)}</span>
+                    </span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56 bg-white border border-black/10 shadow-lg">
+                  <DropdownMenuItem 
+                    className={`cursor-pointer flex items-center w-full hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent ${
+                      appMode === 'creator' ? 'bg-purple-50' : ''
+                    }`}
+                    onClick={() => setAppMode('creator')}
+                  >
+                    <User className="mr-2 h-4 w-4 text-purple-600" />
+                    <span className="font-medium">Creator Mode</span>
+                    {appMode === 'creator' && <CheckCircle className="ml-auto h-4 w-4 text-purple-600" />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem 
+                    className={`cursor-pointer flex items-center w-full hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent ${
+                      appMode === 'subscriber' ? 'bg-blue-50' : ''
+                    }`}
+                    onClick={() => setAppMode('subscriber')}
+                  >
+                    <UserCheck className="mr-2 h-4 w-4 text-blue-600" />
+                    <span className="font-medium">Subscriber Mode</span>
+                    {appMode === 'subscriber' && <CheckCircle className="ml-auto h-4 w-4 text-blue-600" />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem 
+                    className={`cursor-pointer flex items-center w-full hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent ${
+                      appMode === 'admin' ? 'bg-red-50' : ''
+                    }`}
+                    onClick={() => setAppMode('admin')}
+                  >
+                    <ShieldCheck className="mr-2 h-4 w-4 text-red-600" />
+                    <span className="font-medium">Admin Mode</span>
+                    {appMode === 'admin' && <CheckCircle className="ml-auto h-4 w-4 text-red-600" />}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+
               {isAuthenticated ? (
                 <>
                   <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent">
