@@ -9249,6 +9249,464 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Create Challenge Dialog */}
+      <Dialog open={dialogStates.createChallengeDialog} onOpenChange={(open) => !open && closeDialog('createChallengeDialog')}>
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Target className="h-6 w-6 text-green-500" />
+              Create Fashion Challenge
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Challenge Creation Form */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5" />
+                Challenge Setup Studio
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Challenge Details */}
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="challenge-title" className="text-sm font-medium">Challenge Title</Label>
+                    <Input 
+                      id="challenge-title" 
+                      placeholder="e.g., Summer Street Style Challenge"
+                      className="border-green-300"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="challenge-description" className="text-sm font-medium">Description</Label>
+                    <Textarea 
+                      id="challenge-description" 
+                      placeholder="Describe your challenge theme, requirements, and goals..."
+                      rows={4}
+                      className="border-green-300"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="challenge-duration" className="text-sm font-medium">Duration</Label>
+                      <Input 
+                        id="challenge-duration" 
+                        placeholder="7 days"
+                        className="border-green-300"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="challenge-category" className="text-sm font-medium">Category</Label>
+                      <Input 
+                        id="challenge-category" 
+                        placeholder="Street Style"
+                        className="border-green-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Challenge Settings */}
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="challenge-prizes" className="text-sm font-medium">Prize Structure</Label>
+                    <Textarea 
+                      id="challenge-prizes" 
+                      placeholder="1st Place: $500 + Feature spotlight&#10;2nd Place: $200 + Brand collaboration&#10;3rd Place: $100 + Styling session"
+                      rows={4}
+                      className="border-blue-300"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="challenge-hashtag" className="text-sm font-medium">Challenge Hashtag</Label>
+                      <Input 
+                        id="challenge-hashtag" 
+                        placeholder="#SummerStyleChallenge2024"
+                        className="border-blue-300"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="challenge-budget" className="text-sm font-medium">Total Budget</Label>
+                      <Input 
+                        id="challenge-budget" 
+                        placeholder="$1,000"
+                        className="border-blue-300"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Challenge Types & Templates */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Grid className="h-5 w-5" />
+                Challenge Type & Templates
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg cursor-pointer hover:bg-purple-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
+                      <Shirt className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-purple-800">Style Challenge</div>
+                      <div className="text-xs text-purple-600">Outfit styling competition</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Create challenges focused on styling specific items, themes, or occasions
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-purple-100 text-purple-700 text-xs">Outfit</Badge>
+                    <Badge className="bg-purple-100 text-purple-700 text-xs">Styling</Badge>
+                    <Badge className="bg-purple-100 text-purple-700 text-xs">Theme</Badge>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg cursor-pointer hover:bg-blue-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center">
+                      <RotateCw className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-blue-800">Thrift Flip</div>
+                      <div className="text-xs text-blue-600">Upcycling & transformation</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Transform thrifted pieces into amazing new outfits or accessories
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-blue-100 text-blue-700 text-xs">Upcycling</Badge>
+                    <Badge className="bg-blue-100 text-blue-700 text-xs">DIY</Badge>
+                    <Badge className="bg-blue-100 text-blue-700 text-xs">Eco</Badge>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg cursor-pointer hover:bg-green-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-500 rounded-full flex items-center justify-center">
+                      <Crown className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-green-800">Luxury Styling</div>
+                      <div className="text-xs text-green-600">High-end fashion challenge</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Premium challenges featuring luxury brands and high-fashion styling
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-green-100 text-green-700 text-xs">Luxury</Badge>
+                    <Badge className="bg-green-100 text-green-700 text-xs">Designer</Badge>
+                    <Badge className="bg-green-100 text-green-700 text-xs">Premium</Badge>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-orange-50 border-2 border-orange-200 rounded-lg cursor-pointer hover:bg-orange-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center">
+                      <TrendingUp className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-orange-800">Trend Challenge</div>
+                      <div className="text-xs text-orange-600">Latest trend interpretation</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Style challenges based on the latest fashion trends and viral styles
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-orange-100 text-orange-700 text-xs">Trending</Badge>
+                    <Badge className="bg-orange-100 text-orange-700 text-xs">Viral</Badge>
+                    <Badge className="bg-orange-100 text-orange-700 text-xs">Current</Badge>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-pink-50 border-2 border-pink-200 rounded-lg cursor-pointer hover:bg-pink-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-pink-500 to-rose-500 rounded-full flex items-center justify-center">
+                      <Users className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-pink-800">Collab Challenge</div>
+                      <div className="text-xs text-pink-600">Creator collaboration</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Multi-creator challenges featuring collaborations and team styling
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-pink-100 text-pink-700 text-xs">Collab</Badge>
+                    <Badge className="bg-pink-100 text-pink-700 text-xs">Team</Badge>
+                    <Badge className="bg-pink-100 text-pink-700 text-xs">Social</Badge>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-yellow-50 border-2 border-yellow-200 rounded-lg cursor-pointer hover:bg-yellow-100 transition-colors">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-500 to-amber-500 rounded-full flex items-center justify-center">
+                      <Calendar className="h-5 w-5 text-white" />
+                    </div>
+                    <div>
+                      <div className="font-bold text-yellow-800">Seasonal Style</div>
+                      <div className="text-xs text-yellow-600">Season-specific styling</div>
+                    </div>
+                  </div>
+                  <div className="text-sm text-gray-600 mb-3">
+                    Challenges focused on seasonal fashion and weather-appropriate styling
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    <Badge className="bg-yellow-100 text-yellow-700 text-xs">Seasonal</Badge>
+                    <Badge className="bg-yellow-100 text-yellow-700 text-xs">Weather</Badge>
+                    <Badge className="bg-yellow-100 text-yellow-700 text-xs">Occasion</Badge>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Challenge Analytics & Insights */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Challenge Performance Insights
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
+                  <h4 className="font-semibold text-blue-800 mb-3">Optimal Challenge Timing</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                      <span>Best launch day: Tuesday 3 PM EST</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                      <span>Peak engagement: Weekend afternoons</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <span>Duration sweet spot: 7-10 days</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
+                  <h4 className="font-semibold text-green-800 mb-3">Prize Structure Analysis</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">$500+ prizes</span>
+                      <span className="font-medium text-green-600">+234% participation</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Brand collabs</span>
+                      <span className="font-medium text-blue-600">+156% engagement</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Feature spots</span>
+                      <span className="font-medium text-purple-600">+89% completion</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
+                  <h4 className="font-semibold text-purple-800 mb-3">Success Metrics</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Avg Participants</span>
+                      <span className="font-medium text-purple-600">523 per challenge</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Completion Rate</span>
+                      <span className="font-medium text-green-600">78.4%</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-700">Creator Growth</span>
+                      <span className="font-medium text-orange-600">+12.3% followers</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Popular Challenge Themes */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div className="text-center p-3 bg-gray-50 rounded-lg">
+                  <div className="text-lg font-bold text-gray-800">34.7%</div>
+                  <div className="text-sm text-gray-600">Street Style</div>
+                </div>
+                <div className="text-center p-3 bg-gray-50 rounded-lg">
+                  <div className="text-lg font-bold text-gray-800">28.9%</div>
+                  <div className="text-sm text-gray-600">Thrift Flips</div>
+                </div>
+                <div className="text-center p-3 bg-gray-50 rounded-lg">
+                  <div className="text-lg font-bold text-gray-800">18.7%</div>
+                  <div className="text-sm text-gray-600">Luxury Styling</div>
+                </div>
+                <div className="text-center p-3 bg-gray-50 rounded-lg">
+                  <div className="text-lg font-bold text-gray-800">17.7%</div>
+                  <div className="text-sm text-gray-600">Seasonal Trends</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Challenge Features */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Advanced Challenge Features
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                  <Vote className="h-6 w-6" />
+                  <span className="text-sm">Voting System</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                  <Clock className="h-6 w-6" />
+                  <span className="text-sm">Auto Judging</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                  <Share className="h-6 w-6" />
+                  <span className="text-sm">Social Sharing</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                  <Trophy className="h-6 w-6" />
+                  <span className="text-sm">Leaderboard</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                  <Bell className="h-6 w-6" />
+                  <span className="text-sm">Notifications</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                  <Hash className="h-6 w-6" />
+                  <span className="text-sm">Hashtag Tracking</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                  <BarChart3 className="h-6 w-6" />
+                  <span className="text-sm">Real-time Analytics</span>
+                </Button>
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                  <Users className="h-6 w-6" />
+                  <span className="text-sm">Collaboration</span>
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">AI-Powered Features</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Automatic content moderation</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Style similarity detection</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Trend analysis & insights</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>Automated winner selection</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Engagement Boosters</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Daily progress updates</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Participant spotlights</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Interactive voting polls</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Behind-the-scenes content</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Revenue & Monetization */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-yellow-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Challenge Monetization & ROI
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">+234%</div>
+                  <div className="text-sm text-green-600">Follower Growth</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$4.2K</div>
+                  <div className="text-sm text-blue-600">Avg Sponsorship Value</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">89.7%</div>
+                  <div className="text-sm text-purple-600">Brand Partnership Rate</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">+156%</div>
+                  <div className="text-sm text-orange-600">Engagement Boost</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Revenue Streams:</strong> Sponsored challenges, brand partnerships, affiliate product features, 
+                premium challenge tiers, voting incentives, and collaboration opportunities
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-black text-white">
+                <Target className="h-4 w-4 mr-2" />
+                Create Challenge
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Save className="h-4 w-4 mr-2" />
+                Save as Draft
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Challenge
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Launch
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Share className="h-4 w-4 mr-2" />
+                Share Template
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                Analytics Setup
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('createChallengeDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
