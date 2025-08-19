@@ -25,7 +25,7 @@ import {
   Lightbulb, TrendingDown, Bookmark, Download, RefreshCw,
   Upload, X, Save, Diamond, Brain, Database, Lock,
   Gift, Banknote, CreditCard, Receipt, ShoppingCart, Store,
-  Play, Grid, Share, Info, Scissors, Wand2, Music, Flag,
+  Play, Grid, Share, Info, Scissors, Wand2, Music, Flag, Layout,
   Timer, Medal, CheckCircle, XCircle, Filter, PartyPopper, 
   MessageSquareText, Users2, Mic2, Phone, PhoneCall,
   Tv, Clock3, Pause, SkipForward, Volume2, Square, Repeat,
@@ -99,6 +99,7 @@ export default function MyCreatorProfileEnhanced() {
     settingsDialog: false,
     goPremiumDialog: false,
     goLiveDialog: false,
+    createContentDialog: false,
     
     // Results Dialogs
     videoResultsDialog: false,
@@ -851,7 +852,7 @@ export default function MyCreatorProfileEnhanced() {
                     <Video className="h-4 w-4 mr-1" />
                     Go Live
                   </Button>
-                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('createContentDialog')}>
                     <Plus className="h-4 w-4 mr-1" />
                     Create
                   </Button>
@@ -3368,6 +3369,511 @@ export default function MyCreatorProfileEnhanced() {
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Content Dialog */}
+      <Dialog open={dialogStates.createContentDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createContentDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <div className="relative">
+                <Plus className="h-8 w-8 text-black" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+              </div>
+              Create New Content
+            </DialogTitle>
+            <p className="text-gray-600 mt-2">Create engaging content with AI-powered tools, templates, and professional features</p>
+          </DialogHeader>
+
+          <div className="space-y-6 mt-6">
+            {/* Content Type Selection */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Video className="h-5 w-5" />
+                Content Type Selection
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <Button className="h-24 bg-black text-white flex flex-col items-center justify-center gap-2">
+                  <Video className="h-6 w-6" />
+                  <span className="text-sm font-medium">Video Content</span>
+                  <span className="text-xs opacity-80">Reels, TikTok, YouTube</span>
+                </Button>
+                <Button variant="outline" className="h-24 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Image className="h-6 w-6" />
+                  <span className="text-sm font-medium">Photo Posts</span>
+                  <span className="text-xs text-gray-600">Instagram, Stories</span>
+                </Button>
+                <Button variant="outline" className="h-24 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Type className="h-6 w-6" />
+                  <span className="text-sm font-medium">Text Posts</span>
+                  <span className="text-xs text-gray-600">Captions, Blogs</span>
+                </Button>
+                <Button variant="outline" className="h-24 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
+                  <Radio className="h-6 w-6" />
+                  <span className="text-sm font-medium">Live Stream</span>
+                  <span className="text-xs text-gray-600">Real-time content</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Content Creation Studio */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* AI Content Assistant */}
+              <div className="space-y-6">
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Sparkles className="h-5 w-5" />
+                    AI Content Assistant
+                  </h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black">Content Topic</Label>
+                      <Input 
+                        placeholder="What do you want to create about?" 
+                        className="mt-1 border-black"
+                        defaultValue="Spring fashion trends and styling tips"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Target Audience</Label>
+                      <div className="flex gap-2 mt-2">
+                        <Button size="sm" className="bg-black text-white">
+                          Fashion Enthusiasts
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Gen Z
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Professionals
+                        </Button>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Content Style</Label>
+                      <div className="flex gap-2 mt-2">
+                        <Button size="sm" className="bg-black text-white">
+                          Educational
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Entertaining
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                          Inspirational
+                        </Button>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">AI-Generated Ideas</Label>
+                      <div className="space-y-2 mt-2">
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-300">
+                          <div className="text-sm font-medium text-black">Spring Capsule Wardrobe</div>
+                          <div className="text-xs text-gray-600">Create a 10-piece wardrobe guide for spring transitional dressing</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-300">
+                          <div className="text-sm font-medium text-black">Color Theory for Fashion</div>
+                          <div className="text-xs text-gray-600">Explain how to use color psychology in outfit selection</div>
+                        </div>
+                        <div className="p-3 bg-gray-50 rounded-lg border border-gray-300">
+                          <div className="text-sm font-medium text-black">Sustainable Fashion Haul</div>
+                          <div className="text-xs text-gray-600">Showcase eco-friendly fashion finds and styling tips</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Content Templates */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Layout className="h-5 w-5" />
+                    Content Templates
+                  </h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <Video className="h-5 w-5 text-black" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Fashion Haul Template</div>
+                        <div className="text-sm text-gray-600">Perfect for showcasing new purchases and styling</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Use Template</Button>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <Target className="h-5 w-5 text-black" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Tutorial Format</div>
+                        <div className="text-sm text-gray-600">Step-by-step styling or fashion tips guide</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Use Template</Button>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <TrendingUp className="h-5 w-5 text-black" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Trend Analysis</div>
+                        <div className="text-sm text-gray-600">Discuss current fashion trends and predictions</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Use Template</Button>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <Calendar className="h-5 w-5 text-black" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Outfit of the Day</div>
+                        <div className="text-sm text-gray-600">Daily outfit inspiration and breakdown</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Use Template</Button>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <ShoppingBag className="h-5 w-5 text-black" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Product Review</div>
+                        <div className="text-sm text-gray-600">In-depth fashion item reviews and ratings</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Use Template</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content Preview & Creation Tools */}
+              <div className="space-y-6">
+                {/* Content Preview */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Eye className="h-5 w-5" />
+                    Content Preview
+                  </h3>
+                  <div className="relative aspect-video bg-gray-100 rounded-lg border-2 border-black flex items-center justify-center">
+                    <div className="text-center">
+                      <Plus className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                      <p className="text-gray-500 text-sm">Your content preview will appear here</p>
+                      <Button size="sm" className="bg-black text-white mt-3">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Upload Media
+                      </Button>
+                    </div>
+                    <div className="absolute top-4 left-4">
+                      <div className="flex items-center gap-2 px-2 py-1 bg-blue-500 text-white rounded-md text-xs font-medium">
+                        <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                        DRAFT
+                      </div>
+                    </div>
+                    <div className="absolute top-4 right-4">
+                      <div className="flex items-center gap-2 px-2 py-1 bg-black text-white rounded-md text-xs">
+                        <Clock className="h-3 w-3" />
+                        00:00
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Creation Tools */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <Settings className="h-5 w-5" />
+                    Creation Tools
+                  </h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Camera className="h-5 w-5" />
+                      <span className="text-xs">Camera</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Palette className="h-5 w-5" />
+                      <span className="text-xs">Filters</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Type className="h-5 w-5" />
+                      <span className="text-xs">Text</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Music className="h-5 w-5" />
+                      <span className="text-xs">Audio</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Scissors className="h-5 w-5" />
+                      <span className="text-xs">Edit</span>
+                    </Button>
+                    <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-1">
+                      <Sparkles className="h-5 w-5" />
+                      <span className="text-xs">AI Enhance</span>
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Caption & Hashtag Generator */}
+                <div className="p-6 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                    <MessageCircle className="h-5 w-5" />
+                    Caption & Hashtags
+                  </h3>
+                  <div className="space-y-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black">AI-Generated Caption</Label>
+                      <Textarea 
+                        className="mt-1 border-black resize-none"
+                        rows={4}
+                        defaultValue="✨ Spring vibes are in full swing! 🌸 Here's my take on the season's hottest trends - from pastel power pieces to statement accessories that'll elevate any look. Which trend are you most excited to try? Drop a 💕 if you're loving these spring styling tips! #SpringFashion #StyleTips #OOTD"
+                      />
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-black text-white">
+                        <Sparkles className="h-4 w-4 mr-2" />
+                        Generate New Caption
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Hash className="h-4 w-4 mr-2" />
+                        Add Hashtags
+                      </Button>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Trending Hashtags</Label>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        <Badge className="bg-black text-white">#SpringFashion</Badge>
+                        <Badge variant="outline" className="border-black text-black">#StyleTips</Badge>
+                        <Badge variant="outline" className="border-black text-black">#OOTD</Badge>
+                        <Badge variant="outline" className="border-black text-black">#FashionTrends</Badge>
+                        <Badge variant="outline" className="border-black text-black">#StyleInspo</Badge>
+                        <Badge variant="outline" className="border-black text-black">#FashionBlogger</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Publishing & Scheduling */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Globe className="h-5 w-5" />
+                Publishing & Cross-Platform Distribution
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Platform Selection</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Instagram className="h-4 w-4 text-pink-500" />
+                        <span className="text-sm text-black">Instagram</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="h-4 w-4 bg-black rounded-sm flex items-center justify-center">
+                          <span className="text-white text-xs font-bold">T</span>
+                        </div>
+                        <span className="text-sm text-black">TikTok</span>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Youtube className="h-4 w-4 text-red-500" />
+                        <span className="text-sm text-black">YouTube Shorts</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Setup</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Twitter className="h-4 w-4 text-blue-500" />
+                        <span className="text-sm text-black">Twitter/X</span>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Connect</Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Scheduling Options</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3">
+                      <Button size="sm" className="bg-black text-white">
+                        <Send className="h-4 w-4 mr-2" />
+                        Post Now
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Schedule
+                      </Button>
+                    </div>
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-sm text-black font-medium">Optimal Post Time</div>
+                      <div className="text-xs text-gray-600">Today at 6:00 PM EST</div>
+                      <div className="text-xs text-green-600 mt-1">+42% higher engagement expected</div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black">Custom Schedule</Label>
+                      <div className="flex gap-2 mt-2">
+                        <Input type="date" className="border-black" />
+                        <Input type="time" className="border-black" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Performance Prediction</h4>
+                  <div className="space-y-3">
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">87%</div>
+                      <div className="text-xs text-gray-600">Viral Potential Score</div>
+                      <div className="text-xs text-green-600 mt-1">High engagement likely</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">1.2K</div>
+                      <div className="text-xs text-gray-600">Expected Views</div>
+                      <div className="text-xs text-gray-600 mt-1">First 24 hours</div>
+                    </div>
+                    <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <div className="text-2xl font-bold text-black">$347</div>
+                      <div className="text-xs text-gray-600">Revenue Potential</div>
+                      <div className="text-xs text-green-600 mt-1">From shop integration</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Content Analytics & Optimization */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart3 className="h-5 w-5" />
+                Content Analytics & Optimization
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">Content Performance Insights</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Best Posting Times</div>
+                        <div className="text-sm text-gray-600">6-8 PM EST shows 67% higher engagement</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <Target className="h-5 w-5 text-blue-500" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Audience Preferences</div>
+                        <div className="text-sm text-gray-600">Educational content performs 34% better</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                      <Hash className="h-5 w-5 text-purple-500" />
+                      <div className="flex-1">
+                        <div className="font-medium text-black">Trending Topics</div>
+                        <div className="text-sm text-gray-600">Spring fashion, sustainable style, color theory</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-black">AI Content Optimization</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Auto-Optimize</Label>
+                        <div className="text-xs text-gray-600">AI adjusts timing, hashtags, captions</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Enabled</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">Trend Monitoring</Label>
+                        <div className="text-xs text-gray-600">Real-time trend adaptation</div>
+                      </div>
+                      <Button size="sm" className="bg-black text-white">Active</Button>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <Label className="text-sm font-medium text-black">A/B Testing</Label>
+                        <div className="text-xs text-gray-600">Test variations automatically</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-black text-black no-hover-button">Setup</Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Content Performance */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Recent Content Performance
+              </h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                    <Video className="h-6 w-6 text-green-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Spring Fashion Haul 2024</div>
+                    <div className="text-sm text-gray-600">Posted 2 hours ago • Video</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">847K views</div>
+                    <div className="text-sm text-green-600">+234% vs average</div>
+                  </div>
+                  <Badge className="bg-green-100 text-green-800">Viral</Badge>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <Image className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Styling Tips for Professionals</div>
+                    <div className="text-sm text-gray-600">Posted 1 day ago • Carousel</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">523K views</div>
+                    <div className="text-sm text-green-600">+87% vs average</div>
+                  </div>
+                  <Badge className="bg-blue-100 text-blue-800">Trending</Badge>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
+                  <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <Type className="h-6 w-6 text-purple-600" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="font-medium text-black">Color Theory in Fashion</div>
+                    <div className="text-sm text-gray-600">Posted 3 days ago • Educational</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="font-bold text-black">412K views</div>
+                    <div className="text-sm text-green-600">+56% vs average</div>
+                  </div>
+                  <Badge className="bg-purple-100 text-purple-800">Popular</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-blue-500 text-white hover:bg-blue-600 flex-1">
+                <Send className="h-4 w-4 mr-2" />
+                Publish Content
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Save className="h-4 w-4 mr-2" />
+                Save Draft
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule Later
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('createContentDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Cancel
               </Button>
             </div>
           </div>
