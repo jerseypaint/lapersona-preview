@@ -2970,7 +2970,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Premium Dialog */}
       <Dialog open={dialogStates.goPremiumDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goPremiumDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <Crown className="h-8 w-8 text-black" />
@@ -4003,7 +4003,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Content Dialog */}
       <Dialog open={dialogStates.createContentDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createContentDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <div className="relative">
@@ -5581,7 +5581,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* View Trends Dialog */}
       <Dialog open={dialogStates.viewTrendsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, viewTrendsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <TrendingUp className="h-6 w-6 text-black" />
@@ -5978,7 +5978,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Revenue Dashboard Dialog */}
       <Dialog open={dialogStates.revenueDashboardDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, revenueDashboardDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <DollarSign className="h-6 w-6 text-black" />
@@ -6421,7 +6421,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Audience Insights Dialog */}
       <Dialog open={dialogStates.audienceInsightsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, audienceInsightsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Users className="h-6 w-6 text-black" />
@@ -6934,7 +6934,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Choose Video Dialog */}
       <Dialog open={dialogStates.chooseVideoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, chooseVideoDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Video className="h-6 w-6 text-black" />
@@ -7244,7 +7244,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Studio Settings Dialog */}
       <Dialog open={dialogStates.studioSettingsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, studioSettingsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Settings className="h-6 w-6 text-black" />
@@ -7652,7 +7652,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Plus className="h-6 w-6 text-black" />
@@ -8107,7 +8107,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Inventory Dialog */}
       <Dialog open={dialogStates.inventoryDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, inventoryDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Package className="h-6 w-6 text-black" />
@@ -8503,7 +8503,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Shop Analytics Dialog */}
       <Dialog open={dialogStates.shopAnalyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shopAnalyticsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <BarChart className="h-6 w-6 text-black" />
@@ -8928,7 +8928,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* AI Pricing Results Dialog */}
       <Dialog open={dialogStates.pricingResultsDialog} onOpenChange={(open) => !open && closeDialog('pricingResultsDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Brain className="h-6 w-6 text-purple-500" />
@@ -9717,7 +9717,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Chat Room Dialog */}
       <Dialog open={dialogStates.chatRoomDialog} onOpenChange={(open) => !open && closeDialog('chatRoomDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <MessageSquare className="h-6 w-6 text-purple-500" />
@@ -10131,7 +10131,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Host Watch Party Dialog */}
       <Dialog open={dialogStates.watchPartyDialog} onOpenChange={(open) => !open && closeDialog('watchPartyDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Tv className="h-6 w-6 text-orange-500" />
@@ -10624,7 +10624,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Live Dialog */}
       <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => !open && closeDialog('goLiveDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Radio className="h-6 w-6 text-red-500" />
@@ -11230,7 +11230,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Withdraw Earnings Dialog */}
       <Dialog open={dialogStates.withdrawDialog} onOpenChange={(open) => !open && closeDialog('withdrawDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <DollarSign className="h-6 w-6 text-emerald-500" />
@@ -11718,7 +11718,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Tax Report Dialog */}
       <Dialog open={dialogStates.taxReportDialog} onOpenChange={(open) => !open && closeDialog('taxReportDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <FileText className="h-6 w-6 text-blue-500" />
@@ -12239,7 +12239,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create NFT Dialog */}
       <Dialog open={dialogStates.nftMintDialog} onOpenChange={(open) => !open && closeDialog('nftMintDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Palette className="h-6 w-6 text-purple-500" />
@@ -12714,7 +12714,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Affiliate Programs Dialog */}
       <Dialog open={dialogStates.affiliateDialog} onOpenChange={(open) => !open && closeDialog('affiliateDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Link2 className="h-6 w-6 text-orange-500" />
@@ -13182,7 +13182,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Token Drop Dialog */}
       <Dialog open={dialogStates.tokenDropDialog} onOpenChange={(open) => !open && closeDialog('tokenDropDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Coins className="h-6 w-6 text-yellow-500" />
@@ -13665,7 +13665,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Token Analytics Dialog */}
       <Dialog open={dialogStates.tokenAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('tokenAnalyticsDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <TrendingUp className="h-6 w-6 text-yellow-500" />
@@ -14228,7 +14228,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Charity Management Dialog */}
       <Dialog open={dialogStates.charityDialog} onOpenChange={(open) => !open && closeDialog('charityDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Heart className="h-6 w-6 text-green-500" />
@@ -14744,7 +14744,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Revenue Analytics Dialog */}
       <Dialog open={dialogStates.revenueAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('revenueAnalyticsDialog')}>
-        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <BarChart3 className="h-6 w-6 text-green-500" />
