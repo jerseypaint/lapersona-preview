@@ -11713,6 +11713,527 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Tax Report Dialog */}
+      <Dialog open={dialogStates.taxReportDialog} onOpenChange={(open) => !open && closeDialog('taxReportDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <FileText className="h-6 w-6 text-blue-500" />
+              Fashion Creator Tax Reporting Center
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Tax Overview */}
+            <div className="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
+              <h3 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+                <Receipt className="h-5 w-5" />
+                Tax Year 2024 Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">$187,492.34</div>
+                  <div className="text-sm text-blue-600">Total Income</div>
+                  <div className="text-xs text-gray-500">All revenue streams</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">$23,485.67</div>
+                  <div className="text-sm text-green-600">Business Expenses</div>
+                  <div className="text-xs text-gray-500">Deductible items</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">$164,006.67</div>
+                  <div className="text-sm text-purple-600">Taxable Income</div>
+                  <div className="text-xs text-gray-500">After deductions</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">$41,001.67</div>
+                  <div className="text-sm text-orange-600">Est. Tax Liability</div>
+                  <div className="text-xs text-gray-500">25% effective rate</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Tax Status:</strong> All income and expenses have been categorized and are ready for professional tax preparation. Complete documentation available for download.
+              </div>
+            </div>
+
+            {/* Income Breakdown */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Income Sources & Documentation
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Revenue by Source</h4>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center">
+                        <ShoppingBag className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-green-800">E-commerce Sales</div>
+                        <div className="text-sm text-green-600">$98,245.23 • 52.4% of total income</div>
+                        <div className="text-xs text-gray-500">1099-K issued • 847 transactions</div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">Documented</Badge>
+                    </div>
+                    
+                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                        <Megaphone className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-blue-800">Brand Sponsorships</div>
+                        <div className="text-sm text-blue-600">$45,687.89 • 24.4% of total income</div>
+                        <div className="text-xs text-gray-500">1099-NEC issued • 23 campaigns</div>
+                      </div>
+                      <Badge className="bg-blue-100 text-blue-700">Documented</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                        <Link2 className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-purple-800">Affiliate Commissions</div>
+                        <div className="text-sm text-purple-600">$28,934.45 • 15.4% of total income</div>
+                        <div className="text-xs text-gray-500">1099-MISC issued • Multiple partners</div>
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">Documented</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center">
+                        <Palette className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-orange-800">Digital Assets & NFTs</div>
+                        <div className="text-sm text-orange-600">$14,624.77 • 7.8% of total income</div>
+                        <div className="text-xs text-gray-500">Blockchain records • 17 sales</div>
+                      </div>
+                      <Badge className="bg-orange-100 text-orange-700">Documented</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Business Expenses</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="font-medium text-gray-800 mb-2">Deductible Expenses</div>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Equipment & Software</span>
+                          <span className="font-medium text-gray-800">$8,345.23</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Marketing & Advertising</span>
+                          <span className="font-medium text-gray-800">$6,789.44</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Professional Services</span>
+                          <span className="font-medium text-gray-800">$4,235.67</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Office & Supplies</span>
+                          <span className="font-medium text-gray-800">$2,189.33</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Travel & Events</span>
+                          <span className="font-medium text-gray-800">$1,926.00</span>
+                        </div>
+                        <hr className="my-2" />
+                        <div className="flex justify-between font-semibold">
+                          <span className="text-gray-800">Total Deductions</span>
+                          <span className="text-green-600">$23,485.67</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-medium text-blue-800 mb-2">Tax Benefits</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Home Office Deduction</span>
+                          <span className="font-medium text-blue-600">$3,600</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">QBI Deduction (20%)</span>
+                          <span className="font-medium text-blue-600">$32,801.33</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Est. Tax Savings</span>
+                          <span className="font-medium text-green-600">$9,100.33</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tax Documents & Forms */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Tax Documents & Forms Management
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Income Documents</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>1099-K E-commerce ($98,245.23)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>1099-NEC Sponsorships ($45,687.89)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>1099-MISC Affiliates ($28,934.45)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Crypto Transaction Records</span>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="w-full mt-3 border-green-500 text-green-600 hover:bg-green-50">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download All 1099s
+                  </Button>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Expense Receipts</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Equipment Receipts (234 items)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Marketing Invoices (67 items)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Professional Services (23 items)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Travel & Event Records</span>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="w-full mt-3 border-blue-500 text-blue-600 hover:bg-blue-50">
+                    <Download className="h-4 w-4 mr-2" />
+                    Download Receipts
+                  </Button>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Tax Forms</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Schedule C (Business Income)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Schedule SE (Self-Employment)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-yellow-500" />
+                      <span>Form 8829 (Home Office)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-yellow-500" />
+                      <span>Quarterly Estimates (2025)</span>
+                    </div>
+                  </div>
+                  <Button size="sm" variant="outline" className="w-full mt-3 border-purple-500 text-purple-600 hover:bg-purple-50">
+                    <FileText className="h-4 w-4 mr-2" />
+                    Generate Forms
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 flex items-center gap-2">
+                  <Upload className="h-4 w-4" />
+                  <span className="text-sm">Upload Receipt</span>
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2">
+                  <Calculator className="h-4 w-4" />
+                  <span className="text-sm">Tax Calculator</span>
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2">
+                  <Users className="h-4 w-4" />
+                  <span className="text-sm">Find CPA</span>
+                </Button>
+                <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2">
+                  <Calendar className="h-4 w-4" />
+                  <span className="text-sm">Tax Calendar</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Quarterly Estimates & Planning */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Calendar className="h-5 w-5" />
+                Quarterly Estimates & Tax Planning
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">2024 Quarterly Payments</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        Q1
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">$9,500 - Due Jan 15, 2024</div>
+                        <div className="text-xs text-gray-500">Paid on time • No penalties</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Paid</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        Q2
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">$10,200 - Due Jun 17, 2024</div>
+                        <div className="text-xs text-gray-500">Paid on time • No penalties</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Paid</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        Q3
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">$10,750 - Due Sep 16, 2024</div>
+                        <div className="text-xs text-gray-500">Paid on time • No penalties</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Paid</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        Q4
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">$10,551 - Due Jan 15, 2025</div>
+                        <div className="text-xs text-gray-500">Payment scheduled • Auto-pay enabled</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Scheduled</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">2025 Tax Planning</h4>
+                  <div className="grid grid-cols-1 gap-3">
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="font-medium text-blue-800 mb-2">Projected 2025 Income</div>
+                      <div className="text-lg font-bold text-blue-700">$235,000</div>
+                      <div className="text-sm text-blue-600">25% increase from 2024</div>
+                      <div className="text-xs text-gray-500 mt-1">Based on current growth trends</div>
+                    </div>
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="font-medium text-purple-800 mb-2">Est. Quarterly Payments</div>
+                      <div className="text-lg font-bold text-purple-700">$13,125</div>
+                      <div className="text-sm text-purple-600">Per quarter for 2025</div>
+                      <div className="text-xs text-gray-500 mt-1">110% safe harbor rule applied</div>
+                    </div>
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="font-medium text-green-800 mb-2">Tax Savings Opportunities</div>
+                      <div className="text-lg font-bold text-green-700">$8,200</div>
+                      <div className="text-sm text-green-600">Potential additional savings</div>
+                      <div className="text-xs text-gray-500 mt-1">SEP-IRA and equipment deductions</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Tax Deadlines 2025</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Q4 2024 Payment</span>
+                        <span className="font-medium text-red-600">Jan 15, 2025</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">2024 Tax Return</span>
+                        <span className="font-medium text-blue-600">Apr 15, 2025</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Q1 2025 Payment</span>
+                        <span className="font-medium text-purple-600">Apr 15, 2025</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Professional Tax Services */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Professional Tax Services & Support
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Current CPA</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Sarah Johnson, CPA</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Creator tax specialist</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>4.9/5 rating • 127 reviews</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Available for consultation</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 p-2 bg-white rounded border text-xs">
+                    <strong>Next Meeting:</strong> Jan 8, 2025 at 2:00 PM
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Tax Software Integration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>TurboTax Self-Employed</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>QuickBooks Self-Employed</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Auto-categorization enabled</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Real-time expense tracking</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 p-2 bg-white rounded border text-xs">
+                    <strong>Last Sync:</strong> Today at 11:45 AM
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Tax Education</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="h-4 w-4 text-purple-500" />
+                      <span>Creator Tax Guide 2024</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Video className="h-4 w-4 text-blue-500" />
+                      <span>Quarterly webinars</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Bell className="h-4 w-4 text-orange-500" />
+                      <span>Tax law updates</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Calculator className="h-4 w-4 text-green-500" />
+                      <span>Deduction optimizer</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 p-2 bg-white rounded border text-xs">
+                    <strong>Next Webinar:</strong> Jan 12, 2025 - Q4 Planning
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tax Compliance & Audit Protection */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Tax Compliance & Audit Protection
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">100%</div>
+                  <div className="text-sm text-green-600">Compliance Rate</div>
+                  <div className="text-xs text-gray-500">All forms filed on time</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$0</div>
+                  <div className="text-sm text-blue-600">Penalties Paid</div>
+                  <div className="text-xs text-gray-500">Perfect payment record</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">847</div>
+                  <div className="text-sm text-purple-600">Receipts Stored</div>
+                  <div className="text-xs text-gray-500">7-year audit protection</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$50K</div>
+                  <div className="text-sm text-orange-600">Audit Insurance</div>
+                  <div className="text-xs text-gray-500">Professional protection</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Tax Compliance Status:</strong> Your tax records are professionally maintained with comprehensive documentation, timely filings, and full audit protection. All income sources are properly categorized with complete expense documentation.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-blue-600 text-white hover:bg-blue-700">
+                <FileText className="h-4 w-4 mr-2" />
+                Generate Tax Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Download 1099s
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calculator className="h-4 w-4 mr-2" />
+                Tax Calculator
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Calendar className="h-4 w-4 mr-2" />
+                Schedule CPA
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Find Tax Pro
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Shield className="h-4 w-4 mr-2" />
+                Audit Protection
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('taxReportDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
