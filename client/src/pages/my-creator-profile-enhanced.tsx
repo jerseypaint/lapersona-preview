@@ -97,6 +97,7 @@ export default function MyCreatorProfileEnhanced() {
     taxReportDialog: false,
     nftMintDialog: false,
     affiliateDialog: false,
+    tokenDropDialog: false,
     charityDialog: false,
     
     // Profile Management
@@ -2188,7 +2189,7 @@ export default function MyCreatorProfileEnhanced() {
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-3">
-                        <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                        <Button className="bg-yellow-600 text-white hover:bg-yellow-700" onClick={() => openDialog('tokenDropDialog')}>
                           <Coins className="h-4 w-4 mr-2" />
                           Create Token Drop
                         </Button>
@@ -13168,6 +13169,489 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('affiliateDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Token Drop Dialog */}
+      <Dialog open={dialogStates.tokenDropDialog} onOpenChange={(open) => !open && closeDialog('tokenDropDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Coins className="h-6 w-6 text-yellow-500" />
+              Creator Token Drop & Economics Center
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Token Economy Overview */}
+            <div className="p-6 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Token Economy Performance Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-yellow-300">
+                  <div className="text-2xl font-bold text-yellow-700">4,892</div>
+                  <div className="text-sm text-yellow-600">Total Tokens</div>
+                  <div className="text-xs text-gray-500">In circulation</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">272</div>
+                  <div className="text-sm text-green-600">Token Holders</div>
+                  <div className="text-xs text-gray-500">78.4% of followers</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">$147.24</div>
+                  <div className="text-sm text-blue-600">Current Value</div>
+                  <div className="text-xs text-gray-500">Per token</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">+23.7%</div>
+                  <div className="text-sm text-purple-600">Monthly Growth</div>
+                  <div className="text-xs text-gray-500">Value appreciation</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Token Status:</strong> Your creator token economy is thriving with 4,892 tokens in circulation across 272 holders (78.4% of followers), current value of $147.24 per token with +23.7% monthly growth rate.
+              </div>
+            </div>
+
+            {/* Create New Token Drop */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Rocket className="h-5 w-5" />
+                Create New Token Drop Campaign
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Drop Campaign Name</Label>
+                    <Input 
+                      placeholder="Enter campaign name..."
+                      className="border-black focus:border-black"
+                      defaultValue="Winter Fashion Drop 2024"
+                    />
+                    <div className="text-xs text-gray-500 mt-1">Choose a memorable campaign identifier</div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Drop Description</Label>
+                    <Textarea 
+                      placeholder="Describe your token drop campaign and benefits..."
+                      className="border-black focus:border-black"
+                      rows={3}
+                      defaultValue="Exclusive token drop for winter collection launch featuring limited edition access, VIP perks, and special community privileges for token holders."
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Total Supply</Label>
+                      <Input 
+                        type="number" 
+                        placeholder="Number of tokens" 
+                        className="border-black focus:border-black"
+                        defaultValue="500"
+                      />
+                      <div className="text-xs text-gray-500 mt-1">Maximum tokens to mint</div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Price per Token</Label>
+                      <div className="relative">
+                        <Input 
+                          type="number" 
+                          placeholder="0.00" 
+                          className="pr-12 border-black focus:border-black"
+                          defaultValue="25.00"
+                        />
+                        <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">USD</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Drop Type</Label>
+                      <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                        <option value="public">Public Drop</option>
+                        <option value="whitelist">Whitelist Only</option>
+                        <option value="exclusive">Exclusive Access</option>
+                        <option value="raffle">Raffle System</option>
+                        <option value="auction">Auction Style</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Max per Wallet</Label>
+                      <Input 
+                        type="number" 
+                        placeholder="Limit per user" 
+                        className="border-black focus:border-black"
+                        defaultValue="5"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Start Date & Time</Label>
+                      <Input 
+                        type="datetime-local" 
+                        className="border-black focus:border-black"
+                        defaultValue="2024-12-25T10:00"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">End Date & Time</Label>
+                      <Input 
+                        type="datetime-local" 
+                        className="border-black focus:border-black"
+                        defaultValue="2024-12-31T23:59"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold text-gray-800 mb-3">Token Utilities & Benefits</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="vip-access" defaultChecked />
+                        <label htmlFor="vip-access" className="text-sm font-medium">VIP Content Access</label>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-6">Exclusive behind-the-scenes content and early previews</div>
+                      
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="early-access" defaultChecked />
+                        <label htmlFor="early-access" className="text-sm font-medium">Early Product Access</label>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-6">48-hour early access to new collections and drops</div>
+                      
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="discounts" defaultChecked />
+                        <label htmlFor="discounts" className="text-sm font-medium">Exclusive Discounts</label>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-6">15% discount on all merchandise and services</div>
+                      
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="voting" defaultChecked />
+                        <label htmlFor="voting" className="text-sm font-medium">Community Voting Rights</label>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-6">Vote on future content and collection decisions</div>
+                      
+                      <div className="flex items-center gap-2">
+                        <input type="checkbox" id="events" />
+                        <label htmlFor="events" className="text-sm font-medium">Private Events</label>
+                      </div>
+                      <div className="text-xs text-gray-500 ml-6">Invitation to exclusive virtual and physical events</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold text-blue-800 mb-3">Drop Configuration</h4>
+                    <div className="space-y-3">
+                      <div>
+                        <Label className="text-sm font-medium text-blue-800 mb-1 block">Whitelist Requirements</Label>
+                        <Textarea 
+                          placeholder="Define requirements for whitelist access..."
+                          className="border-blue-300 focus:border-blue-500"
+                          rows={2}
+                          defaultValue="Followers for 30+ days, minimum 5 interactions with content, verified email address"
+                        />
+                      </div>
+                      
+                      <div>
+                        <Label className="text-sm font-medium text-blue-800 mb-1 block">Reveal Mechanism</Label>
+                        <select className="w-full p-2 border border-blue-300 rounded-md focus:border-blue-500">
+                          <option value="instant">Instant Reveal</option>
+                          <option value="delayed">Delayed Reveal (24h)</option>
+                          <option value="manual">Manual Reveal</option>
+                          <option value="milestone">Milestone Based</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <h5 className="font-medium text-yellow-800 mb-2">Drop Economics</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Revenue Potential</span>
+                        <span className="font-medium text-yellow-600">$12,500</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Platform Fee (5%)</span>
+                        <span className="font-medium text-gray-800">$625</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Gas Fees (estimated)</span>
+                        <span className="font-medium text-gray-800">$75</span>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="flex justify-between font-semibold">
+                        <span className="text-yellow-800">Net Revenue</span>
+                        <span className="text-yellow-600">$11,800</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Active Token Drops */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Clock className="h-5 w-5" />
+                Active & Scheduled Token Drops
+              </h3>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Current Active Drops</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          LIVE
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Autumn Collection 2024</div>
+                          <div className="text-sm text-green-600">234/500 sold • $45 per token</div>
+                          <div className="text-xs text-gray-500">Ends in 3d 14h 27m</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">Active</Badge>
+                      </div>
+
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          WL
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">Holiday Special Drop</div>
+                          <div className="text-sm text-blue-600">Whitelist phase • $35 per token</div>
+                          <div className="text-xs text-gray-500">Public sale in 2d 6h</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Whitelist</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Scheduled Drops</h4>
+                    <div className="space-y-2 max-h-32 overflow-y-auto">
+                      <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                          12/25
+                        </div>
+                        <div className="flex-1">
+                          <div className="text-sm font-medium text-purple-800">Winter Fashion Drop</div>
+                          <div className="text-xs text-gray-500">500 tokens • $25 each</div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                          01/15
+                        </div>
+                        <div className="flex-1">
+                          <div className="text-sm font-medium text-orange-800">New Year Special</div>
+                          <div className="text-xs text-gray-500">300 tokens • $55 each</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="text-lg font-bold text-yellow-700">$10,530</div>
+                    <div className="text-sm text-yellow-600">Active Revenue</div>
+                    <div className="text-xs text-gray-500">From current drops</div>
+                  </div>
+                  <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div className="text-lg font-bold text-green-700">789</div>
+                    <div className="text-sm text-green-600">Tokens Sold</div>
+                    <div className="text-xs text-gray-500">This month</div>
+                  </div>
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="text-lg font-bold text-blue-700">98.4%</div>
+                    <div className="text-sm text-blue-600">Sell-out Rate</div>
+                    <div className="text-xs text-gray-500">Historical average</div>
+                  </div>
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="text-lg font-bold text-purple-700">47 min</div>
+                    <div className="text-sm text-purple-600">Avg. Sell Time</div>
+                    <div className="text-xs text-gray-500">Per drop completion</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Token Holder Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Token Holder Community Analytics
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Holder Demographics</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm font-medium text-blue-800">Top Token Holders</span>
+                        <span className="text-xs text-blue-600">272 total holders</span>
+                      </div>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">@FashionLover_2024</span>
+                          <span className="font-medium text-blue-600">147 tokens</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">@StyleInvestor</span>
+                          <span className="font-medium text-blue-600">123 tokens</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">@CreatorFan_Sarah</span>
+                          <span className="font-medium text-blue-600">98 tokens</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <h5 className="font-medium text-green-800 mb-2">Holder Retention</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Long-term holders (6mo+)</span>
+                          <span className="font-medium text-green-600">89.2%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Active participants</span>
+                          <span className="font-medium text-green-600">94.7%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Community engagement</span>
+                          <span className="font-medium text-green-600">High</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Token Utility Usage</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Most Used Benefits</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">VIP Content Access</span>
+                          <span className="font-medium text-purple-600">87% usage</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Early Product Access</span>
+                          <span className="font-medium text-purple-600">76% usage</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Exclusive Discounts</span>
+                          <span className="font-medium text-purple-600">91% usage</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Community Voting</span>
+                          <span className="font-medium text-purple-600">68% usage</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <h5 className="font-medium text-orange-800 mb-2">Engagement Metrics</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Average session time</span>
+                          <span className="font-medium text-orange-600">24.7 min</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Monthly active holders</span>
+                          <span className="font-medium text-orange-600">94.1%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Content interaction rate</span>
+                          <span className="font-medium text-orange-600">67.3%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Revenue Distribution & Rewards */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Token Revenue Distribution & Holder Rewards
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">$720,847</div>
+                  <div className="text-sm text-green-600">Total Token Revenue</div>
+                  <div className="text-xs text-gray-500">All-time earnings</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$72,084</div>
+                  <div className="text-sm text-blue-600">Holder Rewards Paid</div>
+                  <div className="text-xs text-gray-500">10% revenue share</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">$264.92</div>
+                  <div className="text-sm text-purple-600">Avg. Holder Reward</div>
+                  <div className="text-xs text-gray-500">Per holder annually</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">18.7%</div>
+                  <div className="text-sm text-orange-600">Annual Yield</div>
+                  <div className="text-xs text-gray-500">For token holders</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Revenue Sharing:</strong> Token holders receive 10% of all creator revenue distributed quarterly, generating an average annual yield of 18.7% with $264.92 average reward per holder.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                <Rocket className="h-4 w-4 mr-2" />
+                Launch Token Drop
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Clock className="h-4 w-4 mr-2" />
+                Schedule Drop
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Manage Whitelist
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                Token Analytics
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Revenue Dashboard
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Drop Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('tokenDropDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
