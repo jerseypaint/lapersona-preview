@@ -12709,6 +12709,474 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Affiliate Programs Dialog */}
+      <Dialog open={dialogStates.affiliateDialog} onOpenChange={(open) => !open && closeDialog('affiliateDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Link2 className="h-6 w-6 text-orange-500" />
+              Fashion Creator Affiliate Marketing Center
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Affiliate Performance Overview */}
+            <div className="p-6 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border-2 border-orange-200">
+              <h3 className="text-lg font-bold text-orange-800 mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Affiliate Performance Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">$28,934.45</div>
+                  <div className="text-sm text-orange-600">Total Earnings</div>
+                  <div className="text-xs text-gray-500">This year</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">847</div>
+                  <div className="text-sm text-green-600">Successful Referrals</div>
+                  <div className="text-xs text-gray-500">12.3% conversion rate</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">23</div>
+                  <div className="text-sm text-blue-600">Active Programs</div>
+                  <div className="text-xs text-gray-500">Top-tier partnerships</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">$34.16</div>
+                  <div className="text-sm text-purple-600">Avg. Commission</div>
+                  <div className="text-xs text-gray-500">Per successful sale</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Performance Status:</strong> Your affiliate marketing program is performing exceptionally well with 12.3% conversion rate and $28,934.45 in total earnings across 23 active partnerships with premium fashion brands.
+              </div>
+            </div>
+
+            {/* Active Affiliate Programs */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Store className="h-5 w-5" />
+                Active Affiliate Programs & Partnerships
+              </h3>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Top Performing Programs</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          #1
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-green-800">Nordstrom Affiliate</div>
+                          <div className="text-sm text-green-600">$8,247.89 earned • 15% commission</div>
+                          <div className="text-xs text-gray-500">234 sales • 18.7% conversion</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">Elite Tier</Badge>
+                      </div>
+
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          #2
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-blue-800">SSENSE Partnership</div>
+                          <div className="text-sm text-blue-600">$6,789.23 earned • 12% commission</div>
+                          <div className="text-xs text-gray-500">156 sales • 14.2% conversion</div>
+                        </div>
+                        <Badge className="bg-blue-100 text-blue-700">Premium</Badge>
+                      </div>
+
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          #3
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-purple-800">Net-A-Porter Affiliate</div>
+                          <div className="text-sm text-purple-600">$4,923.67 earned • 10% commission</div>
+                          <div className="text-xs text-gray-500">89 sales • 16.8% conversion</div>
+                        </div>
+                        <Badge className="bg-purple-100 text-purple-700">Luxury</Badge>
+                      </div>
+
+                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                        <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center text-white font-bold">
+                          #4
+                        </div>
+                        <div className="flex-1">
+                          <div className="font-medium text-orange-800">Revolve Collective</div>
+                          <div className="text-sm text-orange-600">$3,456.78 earned • 8% commission</div>
+                          <div className="text-xs text-gray-500">127 sales • 11.4% conversion</div>
+                        </div>
+                        <Badge className="bg-orange-100 text-orange-700">Trending</Badge>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-800">Program Analytics</h4>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                        <div className="text-lg font-bold text-orange-700">$5,247</div>
+                        <div className="text-sm text-orange-600">This Month</div>
+                        <div className="text-xs text-gray-500">+23% vs last month</div>
+                      </div>
+                      <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                        <div className="text-lg font-bold text-green-700">156</div>
+                        <div className="text-sm text-green-600">Monthly Sales</div>
+                        <div className="text-xs text-gray-500">+18% vs last month</div>
+                      </div>
+                      <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                        <div className="text-lg font-bold text-blue-700">14.7%</div>
+                        <div className="text-sm text-blue-600">Avg. Commission</div>
+                        <div className="text-xs text-gray-500">Across all programs</div>
+                      </div>
+                      <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                        <div className="text-lg font-bold text-purple-700">12.3%</div>
+                        <div className="text-sm text-purple-600">Conversion Rate</div>
+                        <div className="text-xs text-gray-500">Industry average: 3.2%</div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <h5 className="font-medium text-gray-800 mb-2">Commission Tiers</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Elite Tier (15%+)</span>
+                          <span className="font-medium text-green-600">7 programs</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Premium Tier (10-15%)</span>
+                          <span className="font-medium text-blue-600">12 programs</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Standard Tier (5-10%)</span>
+                          <span className="font-medium text-purple-600">4 programs</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Available Programs & Applications */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Plus className="h-5 w-5" />
+                Available Programs & New Applications
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Recommended Programs</h4>
+                  <div className="space-y-3 max-h-64 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-gold-50 to-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-gold-500 rounded-lg flex items-center justify-center">
+                        <Crown className="h-5 w-5 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-yellow-800">Chanel Beauty</div>
+                        <div className="text-sm text-yellow-600">20% commission • Luxury cosmetics</div>
+                        <div className="text-xs text-gray-500">Perfect for your aesthetic</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-yellow-500 text-yellow-600 hover:bg-yellow-50">
+                        Apply
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
+                      <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-rose-500 rounded-lg flex items-center justify-center">
+                        <Sparkles className="h-5 w-5 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-pink-800">Glossier Partnership</div>
+                        <div className="text-sm text-pink-600">18% commission • Gen-Z beauty</div>
+                        <div className="text-xs text-gray-500">High engagement potential</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-pink-500 text-pink-600 hover:bg-pink-50">
+                        Apply
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
+                      <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-lg flex items-center justify-center">
+                        <Leaf className="h-5 w-5 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-emerald-800">Reformation Collective</div>
+                        <div className="text-sm text-emerald-600">12% commission • Sustainable fashion</div>
+                        <div className="text-xs text-gray-500">Trending with your audience</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-emerald-500 text-emerald-600 hover:bg-emerald-50">
+                        Apply
+                      </Button>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-200">
+                      <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-lg flex items-center justify-center">
+                        <Zap className="h-5 w-5 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-indigo-800">Fenty Beauty</div>
+                        <div className="text-sm text-indigo-600">16% commission • Inclusive beauty</div>
+                        <div className="text-xs text-gray-500">High conversion rates</div>
+                      </div>
+                      <Button size="sm" variant="outline" className="border-indigo-500 text-indigo-600 hover:bg-indigo-50">
+                        Apply
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Application Status</h4>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
+                        <Clock className="h-3 w-3 text-white" />
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">Dior Beauty - Under Review</div>
+                        <div className="text-xs text-gray-500">Applied 3 days ago</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+                        <Check className="h-3 w-3 text-white" />
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">YSL Beauty - Approved</div>
+                        <div className="text-xs text-gray-500">Approved yesterday</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <div className="w-6 h-6 bg-orange-500 rounded-full flex items-center justify-center">
+                        <AlertCircle className="h-3 w-3 text-white" />
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-orange-800">Gucci - More Info Needed</div>
+                        <div className="text-xs text-gray-500">Awaiting portfolio update</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <h5 className="font-medium text-purple-800 mb-2">Application Tips</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex items-center gap-2">
+                        <Target className="h-4 w-4 text-purple-500" />
+                        <span>12.3% conversion rate attracts premium brands</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Users className="h-4 w-4 text-blue-500" />
+                        <span>347 followers with high engagement</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Award className="h-4 w-4 text-green-500" />
+                        <span>Fashion authority status verified</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Link Management & Tracking */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Link2 className="h-5 w-5" />
+                Affiliate Link Management & Tracking
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Link Generator</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Product URL</Label>
+                      <Input 
+                        placeholder="Paste product URL here..."
+                        className="border-black focus:border-black"
+                        defaultValue="https://www.nordstrom.com/s/designer-handbag..."
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Campaign Name</Label>
+                      <Input 
+                        placeholder="Campaign identifier..."
+                        className="border-black focus:border-black"
+                        defaultValue="winter_collection_2024"
+                      />
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <Label className="text-sm font-medium text-black mb-2 block">Traffic Source</Label>
+                        <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                          <option value="instagram">Instagram</option>
+                          <option value="tiktok">TikTok</option>
+                          <option value="youtube">YouTube</option>
+                          <option value="blog">Blog</option>
+                          <option value="email">Email</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-sm font-medium text-black mb-2 block">Content Type</Label>
+                        <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                          <option value="post">Social Post</option>
+                          <option value="story">Story</option>
+                          <option value="reel">Reel/Video</option>
+                          <option value="review">Product Review</option>
+                          <option value="haul">Fashion Haul</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <Button className="w-full bg-orange-600 text-white hover:bg-orange-700">
+                      <Wand2 className="h-4 w-4 mr-2" />
+                      Generate Affiliate Link
+                    </Button>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Recent Links</h4>
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="text-sm font-medium text-gray-800">Chanel Handbag</div>
+                        <Badge className="text-xs bg-green-100 text-green-700">$234 earned</Badge>
+                      </div>
+                      <div className="text-xs text-gray-500 mb-2">fashionsense.co/aff/chanel-bag-123</div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div><strong>Clicks:</strong> 234</div>
+                        <div><strong>Sales:</strong> 12</div>
+                        <div><strong>CVR:</strong> 5.1%</div>
+                      </div>
+                    </div>
+
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="text-sm font-medium text-gray-800">YSL Lipstick Set</div>
+                        <Badge className="text-xs bg-green-100 text-green-700">$89 earned</Badge>
+                      </div>
+                      <div className="text-xs text-gray-500 mb-2">fashionsense.co/aff/ysl-lipstick-456</div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div><strong>Clicks:</strong> 156</div>
+                        <div><strong>Sales:</strong> 8</div>
+                        <div><strong>CVR:</strong> 5.4%</div>
+                      </div>
+                    </div>
+
+                    <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <div className="text-sm font-medium text-gray-800">Reformation Dress</div>
+                        <Badge className="text-xs bg-green-100 text-green-700">$67 earned</Badge>
+                      </div>
+                      <div className="text-xs text-gray-500 mb-2">fashionsense.co/aff/ref-dress-789</div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div><strong>Clicks:</strong> 98</div>
+                        <div><strong>Sales:</strong> 5</div>
+                        <div><strong>CVR:</strong> 5.1%</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h5 className="font-medium text-blue-800 mb-2">Link Performance</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Total Clicks This Month</span>
+                        <span className="font-medium text-blue-600">2,847</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Conversion Rate</span>
+                        <span className="font-medium text-green-600">5.2%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Top Performing Platform</span>
+                        <span className="font-medium text-purple-600">Instagram</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Commission Tracking & Payouts */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Commission Tracking & Payout Management
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">$5,247.89</div>
+                  <div className="text-sm text-green-600">Pending Payout</div>
+                  <div className="text-xs text-gray-500">Ready for withdrawal</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$3,456.78</div>
+                  <div className="text-sm text-blue-600">Processing</div>
+                  <div className="text-xs text-gray-500">2-3 days remaining</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">$1,234.56</div>
+                  <div className="text-sm text-purple-600">Monthly Recurring</div>
+                  <div className="text-xs text-gray-500">Subscription commissions</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$28,934.45</div>
+                  <div className="text-sm text-orange-600">YTD Total</div>
+                  <div className="text-xs text-gray-500">All-time this year</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Payout Status:</strong> Your affiliate commissions are being processed efficiently with $5,247.89 ready for immediate payout and comprehensive tracking across all partner programs.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-orange-600 text-white hover:bg-orange-700">
+                <Plus className="h-4 w-4 mr-2" />
+                Join New Program
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Link2 className="h-4 w-4 mr-2" />
+                Generate Link
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                Analytics Dashboard
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <DollarSign className="h-4 w-4 mr-2" />
+                Request Payout
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <FileText className="h-4 w-4 mr-2" />
+                Performance Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Program Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('affiliateDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
