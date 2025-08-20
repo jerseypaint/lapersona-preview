@@ -39,7 +39,8 @@ import {
   History, Newspaper, Monitor, Headset, ChevronRight,
   ShieldCheck, MapPin, Calendar as CalendarIcon, Clock4,
   Zap as Lightning, PiggyBank, TrendingDown as TrendDown,
-  Cog, RotateCcw, Archive, PieChart, Wrench, Tag, Percent
+  Cog, RotateCcw, Archive, PieChart, Wrench, Tag, Percent,
+  LineChart
 } from "lucide-react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
@@ -98,6 +99,7 @@ export default function MyCreatorProfileEnhanced() {
     nftMintDialog: false,
     affiliateDialog: false,
     tokenDropDialog: false,
+    tokenAnalyticsDialog: false,
     charityDialog: false,
     
     // Profile Management
@@ -2193,7 +2195,7 @@ export default function MyCreatorProfileEnhanced() {
                           <Coins className="h-4 w-4 mr-2" />
                           Create Token Drop
                         </Button>
-                        <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-50">
+                        <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-50" onClick={() => openDialog('tokenAnalyticsDialog')}>
                           <TrendingUp className="h-4 w-4 mr-2" />
                           Token Analytics
                         </Button>
@@ -13652,6 +13654,569 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('tokenDropDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Token Analytics Dialog */}
+      <Dialog open={dialogStates.tokenAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('tokenAnalyticsDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <TrendingUp className="h-6 w-6 text-yellow-500" />
+              Advanced Token Analytics & Performance Dashboard
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Token Performance Overview */}
+            <div className="p-6 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-4 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Token Performance & Market Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-yellow-300">
+                  <div className="text-2xl font-bold text-yellow-700">$147.24</div>
+                  <div className="text-sm text-yellow-600">Current Price</div>
+                  <div className="text-xs text-green-500">+23.7% (24h)</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">$720,847</div>
+                  <div className="text-sm text-green-600">Market Cap</div>
+                  <div className="text-xs text-gray-500">Total value</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">$45,892</div>
+                  <div className="text-sm text-blue-600">24h Volume</div>
+                  <div className="text-xs text-green-500">+156% increase</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">4,892</div>
+                  <div className="text-sm text-purple-600">Total Supply</div>
+                  <div className="text-xs text-gray-500">Fixed supply</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Market Performance:</strong> Your creator token is performing exceptionally with $147.24 current price (+23.7% in 24h), $720,847 total market cap, and $45,892 trading volume (+156% increase).
+              </div>
+            </div>
+
+            {/* Price History & Charts */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <LineChart className="h-5 w-5" />
+                Price History & Technical Analysis
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Price Performance (30 Days)</h4>
+                  <div className="space-y-3">
+                    <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-700">$147.24</div>
+                          <div className="text-sm text-green-600">Current</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-blue-700">$159.87</div>
+                          <div className="text-sm text-blue-600">30D High</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-orange-700">$98.45</div>
+                          <div className="text-sm text-orange-600">30D Low</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <h5 className="font-medium text-gray-800">Key Price Movements</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Dec 20: Fashion Week Announcement</span>
+                          <span className="font-medium text-green-600">+45.2%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Dec 15: NFT Collection Launch</span>
+                          <span className="font-medium text-green-600">+23.8%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Dec 10: Charity Partnership</span>
+                          <span className="font-medium text-green-600">+18.3%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Dec 5: Influencer Collaboration</span>
+                          <span className="font-medium text-green-600">+12.7%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Technical Indicators</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-medium text-blue-800 mb-2">Moving Averages</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">MA(7)</span>
+                          <span className="font-medium text-blue-600">$142.89 (Bullish)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">MA(30)</span>
+                          <span className="font-medium text-blue-600">$128.45 (Bullish)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">MA(90)</span>
+                          <span className="font-medium text-blue-600">$115.67 (Bullish)</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Market Sentiment</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">RSI (14)</span>
+                          <span className="font-medium text-green-600">67.3 (Bullish)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">MACD</span>
+                          <span className="font-medium text-green-600">Positive</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Volatility</span>
+                          <span className="font-medium text-orange-600">Moderate</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <h5 className="font-medium text-green-800 mb-2">Support & Resistance</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Resistance</span>
+                          <span className="font-medium text-red-600">$159.87</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Support</span>
+                          <span className="font-medium text-green-600">$135.24</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Next Target</span>
+                          <span className="font-medium text-blue-600">$175.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Holder Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Token Holder Demographics & Behavior Analysis
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Holder Distribution</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Holdings by Size</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Whales (100+ tokens)</span>
+                          <span className="font-medium text-purple-600">12 holders (15.7%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Large (50-99 tokens)</span>
+                          <span className="font-medium text-blue-600">34 holders (28.4%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Medium (10-49 tokens)</span>
+                          <span className="font-medium text-green-600">89 holders (41.2%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Small (1-9 tokens)</span>
+                          <span className="font-medium text-yellow-600">137 holders (14.7%)</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <h5 className="font-medium text-green-800 mb-2">Geographic Distribution</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">North America</span>
+                          <span className="font-medium text-green-600">128 holders (47.1%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Europe</span>
+                          <span className="font-medium text-blue-600">89 holders (32.7%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Asia Pacific</span>
+                          <span className="font-medium text-purple-600">45 holders (16.5%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Other</span>
+                          <span className="font-medium text-orange-600">10 holders (3.7%)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Holder Behavior Metrics</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-medium text-blue-800 mb-2">Trading Activity</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Daily Active Traders</span>
+                          <span className="font-medium text-blue-600">23 (8.5%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Weekly Active</span>
+                          <span className="font-medium text-blue-600">67 (24.6%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Long-term Holders</span>
+                          <span className="font-medium text-green-600">201 (73.9%)</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <h5 className="font-medium text-orange-800 mb-2">Engagement Metrics</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Utility Usage Rate</span>
+                          <span className="font-medium text-orange-600">87.3%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Community Participation</span>
+                          <span className="font-medium text-green-600">92.1%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Voting Participation</span>
+                          <span className="font-medium text-purple-600">68.4%</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <h5 className="font-medium text-yellow-800 mb-2">Retention Rates</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">30-Day Retention</span>
+                          <span className="font-medium text-green-600">94.7%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">90-Day Retention</span>
+                          <span className="font-medium text-green-600">89.2%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">6-Month Retention</span>
+                          <span className="font-medium text-blue-600">81.5%</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Revenue & Yield Analytics */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Token Revenue & Yield Performance Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">18.7%</div>
+                  <div className="text-sm text-green-600">Annual Yield</div>
+                  <div className="text-xs text-gray-500">For token holders</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$72,084</div>
+                  <div className="text-sm text-blue-600">Rewards Distributed</div>
+                  <div className="text-xs text-gray-500">Total to date</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">$8,947</div>
+                  <div className="text-sm text-purple-600">Monthly Rewards</div>
+                  <div className="text-xs text-gray-500">This month</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$264.92</div>
+                  <div className="text-sm text-orange-600">Avg. Holder Reward</div>
+                  <div className="text-xs text-gray-500">Per holder annually</div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="p-3 bg-white rounded border">
+                  <h5 className="font-medium text-green-800 mb-2">Revenue Breakdown (Monthly)</h5>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Content Revenue</span>
+                      <span className="font-medium text-green-600">$24,789 (45.2%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Affiliate Commissions</span>
+                      <span className="font-medium text-blue-600">$16,234 (29.6%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">NFT Sales</span>
+                      <span className="font-medium text-purple-600">$8,923 (16.3%)</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Token Trading Fees</span>
+                      <span className="font-medium text-orange-600">$4,897 (8.9%)</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-3 bg-white rounded border">
+                  <h5 className="font-medium text-green-800 mb-2">Yield Performance vs Market</h5>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Your Token Yield</span>
+                      <span className="font-medium text-green-600">18.7% APY</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Creator Token Average</span>
+                      <span className="font-medium text-gray-600">8.3% APY</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Traditional Savings</span>
+                      <span className="font-medium text-gray-600">2.1% APY</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Performance vs Market</span>
+                      <span className="font-medium text-green-600">+125% outperformance</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Transaction Analytics */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Transaction Analytics & Trading Patterns
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Transaction Volume (7 Days)</h4>
+                  <div className="space-y-2">
+                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <div className="text-lg font-bold text-blue-700">1,247</div>
+                          <div className="text-sm text-blue-600">Total Transactions</div>
+                        </div>
+                        <div>
+                          <div className="text-lg font-bold text-green-700">$45,892</div>
+                          <div className="text-sm text-green-600">Volume</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Buy Transactions</span>
+                        <span className="font-medium text-green-600">789 (63.3%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Sell Transactions</span>
+                        <span className="font-medium text-red-600">234 (18.8%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Utility Usage</span>
+                        <span className="font-medium text-blue-600">224 (17.9%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Trading Patterns</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Peak Trading Hours</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">9:00 AM - 12:00 PM EST</span>
+                          <span className="font-medium text-purple-600">34.7%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">6:00 PM - 9:00 PM EST</span>
+                          <span className="font-medium text-blue-600">28.9%</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Weekend Trading</span>
+                          <span className="font-medium text-green-600">15.2%</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <h5 className="font-medium text-orange-800 mb-2">Average Transaction Size</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Buy Orders</span>
+                          <span className="font-medium text-orange-600">$67.34</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Sell Orders</span>
+                          <span className="font-medium text-red-600">$124.78</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Utility Transactions</span>
+                          <span className="font-medium text-blue-600">$23.45</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Predictive Analytics */}
+            <div className="p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
+              <h3 className="text-lg font-bold text-indigo-800 mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5" />
+                AI-Powered Predictive Analytics & Forecasting
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-indigo-800">Price Predictions (Next 30 Days)</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-green-700">$189.45</div>
+                          <div className="text-sm text-green-600">Bull Case</div>
+                          <div className="text-xs text-gray-500">85% confidence</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-blue-700">$162.30</div>
+                          <div className="text-sm text-blue-600">Base Case</div>
+                          <div className="text-xs text-gray-500">95% confidence</div>
+                        </div>
+                        <div className="text-center">
+                          <div className="text-lg font-bold text-orange-700">$134.78</div>
+                          <div className="text-sm text-orange-600">Bear Case</div>
+                          <div className="text-xs text-gray-500">75% confidence</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-indigo-50 rounded border border-indigo-300">
+                      <h5 className="font-medium text-indigo-800 mb-2">Key Price Catalysts</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span>Q1 Collection Launch (High Impact)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>Brand Partnership Announcement (Medium)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                          <span>New Utility Feature Release (Medium)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-indigo-800">Growth Predictions</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <h5 className="font-medium text-indigo-800 mb-2">Holder Growth Forecast</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Current Holders</span>
+                          <span className="font-medium text-indigo-600">272</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">30-Day Projection</span>
+                          <span className="font-medium text-green-600">347 (+27.6%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">90-Day Projection</span>
+                          <span className="font-medium text-blue-600">465 (+71.0%)</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <h5 className="font-medium text-indigo-800 mb-2">Revenue Projections</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Next Month</span>
+                          <span className="font-medium text-green-600">$62,480</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Next Quarter</span>
+                          <span className="font-medium text-blue-600">$198,750</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Annual Projection</span>
+                          <span className="font-medium text-purple-600">$847,290</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-yellow-600 text-white hover:bg-yellow-700">
+                <Download className="h-4 w-4 mr-2" />
+                Export Analytics
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                Advanced Charts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Zap className="h-4 w-4 mr-2" />
+                Price Alerts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Holder Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Performance Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Analytics Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('tokenAnalyticsDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
