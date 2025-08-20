@@ -739,90 +739,90 @@ export default function MyCreatorProfileEnhanced() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-black">
-      <div className="max-w-7xl mx-auto p-6 space-y-2">
-        {/* Enhanced Creator Profile Header */}
-        <Card className="border-2 border-black">
-          <CardContent className="p-6">
-            <div className="flex flex-col lg:flex-row gap-6">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white text-black">
+      <div className="max-w-7xl mx-auto p-8 space-y-8">
+        {/* Elegant Creator Profile Header */}
+        <Card className="border-2 border-black shadow-xl bg-white">
+          <CardContent className="p-8">
+            <div className="flex flex-col lg:flex-row gap-8">
               <div className="flex flex-col items-center lg:items-start">
-                <Avatar className="w-24 h-24 border-2 border-black">
+                <Avatar className="w-32 h-32 border-4 border-black shadow-lg">
                   <AvatarImage src={(user as any)?.profileImageUrl} />
-                  <AvatarFallback className="bg-black text-white text-2xl font-bold">
+                  <AvatarFallback className="bg-black text-white text-3xl font-bold">
                     {(user as any)?.firstName?.charAt(0)}{(user as any)?.lastName?.charAt(0)}
                   </AvatarFallback>
                 </Avatar>
-                <div className="text-center lg:text-left mt-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <h1 className="text-2xl font-bold">{(user as any)?.firstName} {(user as any)?.lastName}</h1>
-                    <Verified className="h-6 w-6 text-blue-500" />
-                    <Crown className="h-6 w-6 text-yellow-500" />
+                <div className="text-center lg:text-left mt-6">
+                  <div className="flex items-center gap-3 mb-3">
+                    <h1 className="text-3xl font-bold tracking-tight">{(user as any)?.firstName} {(user as any)?.lastName}</h1>
+                    <Verified className="h-7 w-7 text-blue-500" />
+                    <Crown className="h-7 w-7 text-yellow-500" />
                   </div>
-                  <p className="text-gray-600 mb-4">Fashion Creator & Trendsetter</p>
+                  <p className="text-lg text-gray-600 mb-6 font-medium">Fashion Creator & Trendsetter</p>
                   
-                  {/* Enhanced Stats */}
-                  <div className="grid grid-cols-3 gap-4 text-center mb-4">
-                    <div>
-                      <div className="text-2xl font-bold">347</div>
-                      <div className="text-xs text-gray-600">Followers</div>
+                  {/* Enhanced Stats with Better Design */}
+                  <div className="grid grid-cols-3 gap-6 text-center mb-6">
+                    <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                      <div className="text-3xl font-bold text-black">347</div>
+                      <div className="text-sm text-gray-600 font-medium">Followers</div>
                     </div>
-                    <div>
-                      <div className="text-2xl font-bold">128</div>
-                      <div className="text-xs text-gray-600">Following</div>
+                    <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                      <div className="text-3xl font-bold text-black">128</div>
+                      <div className="text-sm text-gray-600 font-medium">Following</div>
                     </div>
-                    <div>
-                      <div className="text-2xl font-bold">89</div>
-                      <div className="text-xs text-gray-600">Posts</div>
+                    <div className="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                      <div className="text-3xl font-bold text-black">89</div>
+                      <div className="text-sm text-gray-600 font-medium">Posts</div>
                     </div>
                   </div>
 
-                  {/* Creator Metrics */}
-                  <div className="grid grid-cols-1 gap-2 text-center">
-                    <div className="p-3 bg-white rounded-lg border-2 border-black">
-                      <div className="text-lg font-bold text-black">$24.3K</div>
-                      <div className="text-xs text-gray-600">Monthly Revenue</div>
+                  {/* Premium Creator Metrics */}
+                  <div className="grid grid-cols-1 gap-4 text-center">
+                    <div className="p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border-2 border-green-200 shadow-sm">
+                      <div className="text-2xl font-bold text-green-700">$24.3K</div>
+                      <div className="text-sm text-green-600 font-medium">Monthly Revenue</div>
                     </div>
-                    <div className="p-3 bg-white rounded-lg border-2 border-black">
-                      <div className="text-lg font-bold text-black">94.7%</div>
-                      <div className="text-xs text-gray-600">Engagement Rate</div>
+                    <div className="p-5 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border-2 border-blue-200 shadow-sm">
+                      <div className="text-2xl font-bold text-blue-700">94.7%</div>
+                      <div className="text-sm text-blue-600 font-medium">Engagement Rate</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Enhanced Action Buttons */}
+              {/* Enhanced Action Buttons with Better Layout */}
               <div className="flex-1 lg:text-right">
-                <div className="flex flex-wrap gap-3 justify-center lg:justify-end mb-4">
-                  <Button onClick={() => openDialog('editProfileDialog')} className="bg-black text-white">
-                    <Edit className="h-4 w-4 mr-2" />
+                <div className="flex flex-wrap gap-4 justify-center lg:justify-end mb-6">
+                  <Button onClick={() => openDialog('editProfileDialog')} className="bg-black text-white px-6 py-3 text-base font-medium shadow-lg">
+                    <Edit className="h-5 w-5 mr-2" />
                     Edit Profile
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('shareProfileDialog')}>
-                    <Share2 className="h-4 w-4 mr-2" />
+                  <Button variant="outline" className="border-2 border-black text-black no-hover-button px-6 py-3 text-base font-medium" onClick={() => openDialog('shareProfileDialog')}>
+                    <Share2 className="h-5 w-5 mr-2" />
                     Share
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('settingsDialog')}>
-                    <Settings className="h-4 w-4 mr-2" />
+                  <Button variant="outline" className="border-2 border-black text-black no-hover-button px-6 py-3 text-base font-medium" onClick={() => openDialog('settingsDialog')}>
+                    <Settings className="h-5 w-5 mr-2" />
                     Settings
                   </Button>
-                  <Button variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('goPremiumDialog')}>
-                    <Crown className="h-4 w-4 mr-2" />
+                  <Button variant="outline" className="border-2 border-yellow-500 text-yellow-600 no-hover-button px-6 py-3 text-base font-medium" onClick={() => openDialog('goPremiumDialog')}>
+                    <Crown className="h-5 w-5 mr-2" />
                     Go Premium
                   </Button>
                 </div>
 
-                {/* Quick Actions */}
-                <div className="flex flex-wrap gap-2 justify-center lg:justify-end">
-                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('goLiveDialog')}>
-                    <Video className="h-4 w-4 mr-1" />
+                {/* Elegant Quick Actions */}
+                <div className="flex flex-wrap gap-3 justify-center lg:justify-end">
+                  <Button size="sm" variant="outline" className="border-2 border-red-500 text-red-600 no-hover-button px-4 py-2 font-medium" onClick={() => openDialog('goLiveDialog')}>
+                    <Video className="h-4 w-4 mr-2" />
                     Go Live
                   </Button>
-                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('createContentDialog')}>
-                    <Plus className="h-4 w-4 mr-1" />
+                  <Button size="sm" variant="outline" className="border-2 border-black text-black no-hover-button px-4 py-2 font-medium" onClick={() => openDialog('createContentDialog')}>
+                    <Plus className="h-4 w-4 mr-2" />
                     Create
                   </Button>
-                  <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('analyticsDialog')}>
-                    <BarChart className="h-4 w-4 mr-1" />
+                  <Button size="sm" variant="outline" className="border-2 border-black text-black no-hover-button px-4 py-2 font-medium" onClick={() => openDialog('analyticsDialog')}>
+                    <BarChart className="h-4 w-4 mr-2" />
                     Analytics
                   </Button>
                 </div>
@@ -831,79 +831,79 @@ export default function MyCreatorProfileEnhanced() {
           </CardContent>
         </Card>
 
-        {/* Enhanced Navigation Tabs */}
+        {/* Elegant Navigation Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-5 bg-white border-2 border-black">
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
-              <Monitor className="h-4 w-4 mr-2" />
-              Dashboard
+          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-5 bg-white border-2 border-black shadow-lg rounded-xl p-2">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
+              <Monitor className="h-5 w-5 mr-2" />
+              <span className="hidden sm:inline">Dashboard</span>
             </TabsTrigger>
-            <TabsTrigger value="video-studio" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
-              <Video className="h-4 w-4 mr-2" />
-              Video Studio
+            <TabsTrigger value="video-studio" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
+              <Video className="h-5 w-5 mr-2" />
+              <span className="hidden sm:inline">Video Studio</span>
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
-              <ShoppingBag className="h-4 w-4 mr-2" />
-              Shop
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
+              <ShoppingBag className="h-5 w-5 mr-2" />
+              <span className="hidden sm:inline">Shop</span>
             </TabsTrigger>
-            <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white text-black border-r border-black">
-              <Users className="h-4 w-4 mr-2" />
-              Social
+            <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
+              <Users className="h-5 w-5 mr-2" />
+              <span className="hidden sm:inline">Social</span>
             </TabsTrigger>
-            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white text-black">
-              <DollarSign className="h-4 w-4 mr-2" />
-              Revenue
+            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
+              <DollarSign className="h-5 w-5 mr-2" />
+              <span className="hidden sm:inline">Revenue</span>
             </TabsTrigger>
           </TabsList>
 
           {/* Dashboard Tab */}
-          <TabsContent value="dashboard" className="space-y-2">
-            {/* Enhanced Stats Overview */}
-            <div className="grid grid-cols-1 gap-3">
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <TrendingUp className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">+34.7%</div>
-                  <div className="text-sm text-black">Monthly Growth</div>
-                  <div className="text-xs text-gray-600 mt-1">vs last month</div>
+          <TabsContent value="dashboard" className="space-y-8">
+            {/* Enhanced Stats Overview with Premium Design */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <TrendingUp className="h-10 w-10 text-green-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-green-700">+34.7%</div>
+                  <div className="text-lg font-semibold text-green-600 mb-1">Monthly Growth</div>
+                  <div className="text-sm text-green-500">vs last month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <Eye className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">2.4M</div>
-                  <div className="text-sm text-black">Total Views</div>
-                  <div className="text-xs text-gray-600 mt-1">across platforms</div>
+              <Card className="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <Eye className="h-10 w-10 text-blue-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-blue-700">2.4M</div>
+                  <div className="text-lg font-semibold text-blue-600 mb-1">Total Views</div>
+                  <div className="text-sm text-blue-500">across platforms</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <Heart className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">94.7%</div>
-                  <div className="text-sm text-black">Engagement</div>
-                  <div className="text-xs text-gray-600 mt-1">industry leading</div>
+              <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <Heart className="h-10 w-10 text-red-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-red-700">94.7%</div>
+                  <div className="text-lg font-semibold text-red-600 mb-1">Engagement</div>
+                  <div className="text-sm text-red-500">industry leading</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <DollarSign className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">$24.3K</div>
-                  <div className="text-sm text-black">Monthly Revenue</div>
-                  <div className="text-xs text-gray-600 mt-1">+67% increase</div>
+              <Card className="border-2 border-yellow-200 bg-gradient-to-br from-yellow-50 to-amber-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <DollarSign className="h-10 w-10 text-yellow-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-yellow-700">$24.3K</div>
+                  <div className="text-lg font-semibold text-yellow-600 mb-1">Monthly Revenue</div>
+                  <div className="text-sm text-yellow-500">+67% increase</div>
                 </CardContent>
               </Card>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {/* Advanced Performance Analytics */}
-              <Card className="border-2 border-black lg:col-span-2">
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <Activity className="h-5 w-5" />
+              <Card className="border-2 border-black lg:col-span-2 shadow-lg bg-white">
+                <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-200">
+                  <CardTitle className="flex items-center justify-between text-xl">
+                    <div className="flex items-center gap-3">
+                      <Activity className="h-6 w-6 text-black" />
                       Advanced Analytics Dashboard
                     </div>
-                    <Button size="sm" variant="outline" onClick={() => openDialog('analyticsDialog')}>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('analyticsDialog')}>
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Full Analytics
                     </Button>
@@ -1006,12 +1006,12 @@ export default function MyCreatorProfileEnhanced() {
               </Card>
 
               {/* Enhanced Activity & Achievements */}
-              <div className="space-y-2">
+              <div className="space-y-6">
                 {/* Recent Activity */}
-                <Card className="border-2 border-black">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Clock className="h-5 w-5" />
+                <Card className="border-2 border-black shadow-lg bg-white">
+                  <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-200">
+                    <CardTitle className="flex items-center gap-3 text-xl">
+                      <Clock className="h-6 w-6 text-black" />
                       Live Activity Feed
                     </CardTitle>
                   </CardHeader>
@@ -1068,10 +1068,10 @@ export default function MyCreatorProfileEnhanced() {
                 </Card>
 
                 {/* Enhanced Achievements */}
-                <Card className="border-2 border-black">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Award className="h-5 w-5" />
+                <Card className="border-2 border-black shadow-lg bg-white">
+                  <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-200">
+                    <CardTitle className="flex items-center gap-3 text-xl">
+                      <Award className="h-6 w-6 text-black" />
                       Achievements & Badges
                     </CardTitle>
                   </CardHeader>
@@ -1126,30 +1126,30 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Quick Action Panel */}
-            <Card className="border-2 border-black">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Zap className="h-5 w-5" />
+            <Card className="border-2 border-black shadow-lg bg-white">
+              <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-200">
+                <CardTitle className="flex items-center gap-3 text-xl">
+                  <Zap className="h-6 w-6 text-black" />
                   Quick Actions & Insights
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 gap-3">
-                  <Button className="h-20 bg-black text-white flex flex-col items-center justify-center gap-2" onClick={() => openDialog('createContentDialog')}>
-                    <Video className="h-6 w-6" />
-                    <span className="text-sm font-medium">Create Content</span>
+              <CardContent className="p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <Button className="h-24 bg-gradient-to-r from-black to-gray-800 text-white flex flex-col items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300" onClick={() => openDialog('createContentDialog')}>
+                    <Video className="h-8 w-8" />
+                    <span className="text-base font-semibold">Create Content</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2" onClick={() => openDialog('viewTrendsDialog')}>
-                    <TrendingUp className="h-6 w-6" />
-                    <span className="text-sm font-medium">View Trends</span>
+                  <Button variant="outline" className="h-24 border-2 border-blue-500 bg-gradient-to-r from-blue-50 to-cyan-50 text-blue-700 no-hover-button flex flex-col items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300" onClick={() => openDialog('viewTrendsDialog')}>
+                    <TrendingUp className="h-8 w-8" />
+                    <span className="text-base font-semibold">View Trends</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2" onClick={() => openDialog('revenueDashboardDialog')}>
-                    <DollarSign className="h-6 w-6" />
-                    <span className="text-sm font-medium">Revenue Report</span>
+                  <Button variant="outline" className="h-24 border-2 border-green-500 bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 no-hover-button flex flex-col items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300" onClick={() => openDialog('revenueDashboardDialog')}>
+                    <DollarSign className="h-8 w-8" />
+                    <span className="text-base font-semibold">Revenue Report</span>
                   </Button>
-                  <Button variant="outline" className="h-20 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2" onClick={() => openDialog('audienceInsightsDialog')}>
-                    <Users className="h-6 w-6" />
-                    <span className="text-sm font-medium">Audience Insights</span>
+                  <Button variant="outline" className="h-24 border-2 border-purple-500 bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 no-hover-button flex flex-col items-center justify-center gap-3 shadow-lg hover:shadow-xl transition-all duration-300" onClick={() => openDialog('audienceInsightsDialog')}>
+                    <Users className="h-8 w-8" />
+                    <span className="text-base font-semibold">Audience Insights</span>
                   </Button>
                 </div>
               </CardContent>
