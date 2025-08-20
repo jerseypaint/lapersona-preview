@@ -12234,6 +12234,481 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Create NFT Dialog */}
+      <Dialog open={dialogStates.nftMintDialog} onOpenChange={(open) => !open && closeDialog('nftMintDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Palette className="h-6 w-6 text-purple-500" />
+              Fashion Creator NFT Creation Studio
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* NFT Collection Overview */}
+            <div className="p-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                <Diamond className="h-5 w-5" />
+                Your NFT Collection Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">17</div>
+                  <div className="text-sm text-purple-600">Total NFTs Created</div>
+                  <div className="text-xs text-gray-500">Lifetime collection</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">16</div>
+                  <div className="text-sm text-green-600">NFTs Sold</div>
+                  <div className="text-xs text-gray-500">94.1% sell-through rate</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">$24,789</div>
+                  <div className="text-sm text-blue-600">Total Revenue</div>
+                  <div className="text-xs text-gray-500">All-time earnings</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">3.2 ETH</div>
+                  <div className="text-sm text-orange-600">Floor Price</div>
+                  <div className="text-xs text-gray-500">Current market value</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Collection Status:</strong> Your fashion NFT collection "StyleVerse by Sarah" has gained significant traction with 94.1% sell-through rate and strong collector demand. Ready to mint new exclusive pieces.
+              </div>
+            </div>
+
+            {/* NFT Creation Form */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Wand2 className="h-5 w-5" />
+                Create New Fashion NFT
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">NFT Title</Label>
+                    <Input 
+                      placeholder="Enter your NFT title..."
+                      className="border-black focus:border-black"
+                      defaultValue="Exclusive Fashion Moment #18"
+                    />
+                    <div className="text-xs text-gray-500 mt-1">Choose a unique, memorable title</div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Description</Label>
+                    <Textarea 
+                      placeholder="Describe your NFT artwork, inspiration, and story..."
+                      className="border-black focus:border-black"
+                      rows={4}
+                      defaultValue="An exclusive behind-the-scenes moment from my latest fashion photoshoot, capturing the essence of modern elegance. This limited edition piece represents the fusion of haute couture and digital artistry."
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">NFT Type</Label>
+                      <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                        <option value="photo">Fashion Photo</option>
+                        <option value="video">Behind-the-Scenes Video</option>
+                        <option value="artwork">Digital Artwork</option>
+                        <option value="outfit">Virtual Outfit</option>
+                        <option value="moment">Fashion Moment</option>
+                        <option value="collection">Collection Piece</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Rarity Level</Label>
+                      <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                        <option value="legendary">Legendary (1/1)</option>
+                        <option value="epic">Epic (1/5)</option>
+                        <option value="rare">Rare (1/10)</option>
+                        <option value="uncommon">Uncommon (1/25)</option>
+                        <option value="common">Common (1/100)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Starting Price</Label>
+                      <div className="relative">
+                        <Input 
+                          type="number" 
+                          placeholder="0.0" 
+                          className="pr-12 border-black focus:border-black"
+                          defaultValue="2.5"
+                        />
+                        <span className="absolute right-3 top-1/2 transform -translate-y-1/2 text-sm text-gray-500">ETH</span>
+                      </div>
+                    </div>
+                    <div>
+                      <Label className="text-sm font-medium text-black mb-2 block">Royalty %</Label>
+                      <Input 
+                        type="number" 
+                        placeholder="0-10" 
+                        className="border-black focus:border-black"
+                        defaultValue="7.5"
+                        max="10"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold text-gray-800 mb-3">Upload Artwork</h4>
+                    <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                      <ImageIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+                      <div className="text-sm text-gray-600 mb-2">Drag & drop your file here</div>
+                      <div className="text-xs text-gray-500 mb-4">JPG, PNG, GIF, MP4 • Max 100MB</div>
+                      <Button size="sm" variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50">
+                        <Upload className="h-4 w-4 mr-2" />
+                        Choose File
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h4 className="font-semibold text-blue-800 mb-3">NFT Attributes</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2">
+                        <Input placeholder="Trait type" className="flex-1" defaultValue="Style" />
+                        <Input placeholder="Value" className="flex-1" defaultValue="Avant-garde" />
+                        <Button size="sm" variant="outline" className="border-blue-500 text-blue-600">
+                          <Plus className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Input placeholder="Trait type" className="flex-1" defaultValue="Color Palette" />
+                        <Input placeholder="Value" className="flex-1" defaultValue="Monochrome" />
+                        <Button size="sm" variant="outline" className="border-red-500 text-red-600">
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Input placeholder="Trait type" className="flex-1" defaultValue="Season" />
+                        <Input placeholder="Value" className="flex-1" defaultValue="Winter 2024" />
+                        <Button size="sm" variant="outline" className="border-red-500 text-red-600">
+                          <X className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <h5 className="font-medium text-purple-800 mb-2">Estimated Minting Cost</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Gas Fee (estimated)</span>
+                        <span className="font-medium text-gray-800">~$45</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Platform Fee (2.5%)</span>
+                        <span className="font-medium text-gray-800">~$125</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Storage Fee</span>
+                        <span className="font-medium text-gray-800">Free</span>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="flex justify-between font-semibold">
+                        <span className="text-purple-800">Total Cost</span>
+                        <span className="text-purple-600">~$170</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Blockchain & Marketplace Options */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Globe className="h-5 w-5" />
+                Blockchain & Marketplace Settings
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Blockchain Network</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="blockchain" id="ethereum" defaultChecked />
+                      <label htmlFor="ethereum" className="font-medium">Ethereum</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">High security • Premium market • Higher gas fees</div>
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="blockchain" id="polygon" />
+                      <label htmlFor="polygon" className="font-medium">Polygon</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Low fees • Fast transactions • Growing market</div>
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="blockchain" id="solana" />
+                      <label htmlFor="solana" className="font-medium">Solana</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Very low fees • Fast • Emerging market</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Marketplace Distribution</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" id="opensea" defaultChecked />
+                      <label htmlFor="opensea" className="font-medium">OpenSea</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Largest NFT marketplace • 2.5% fee</div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" id="foundation" defaultChecked />
+                      <label htmlFor="foundation" className="font-medium">Foundation</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Curated platform • 15% fee • Premium audience</div>
+                    <div className="flex items-center gap-2">
+                      <input type="checkbox" id="superrare" />
+                      <label htmlFor="superrare" className="font-medium">SuperRare</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Digital art focus • 15% fee • High-end market</div>
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Sale Settings</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="sale" id="auction" defaultChecked />
+                      <label htmlFor="auction" className="font-medium">Timed Auction</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">7-day auction • Higher potential earnings</div>
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="sale" id="fixed" />
+                      <label htmlFor="fixed" className="font-medium">Fixed Price</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Immediate purchase • Predictable pricing</div>
+                    <div className="flex items-center gap-2">
+                      <input type="radio" name="sale" id="offer" />
+                      <label htmlFor="offer" className="font-medium">Accept Offers</label>
+                    </div>
+                    <div className="text-xs text-gray-500 ml-6">Negotiable pricing • Flexible selling</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <Button variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2">
+                  <Wallet className="h-4 w-4" />
+                  <span className="text-sm">Connect Wallet</span>
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 flex items-center gap-2">
+                  <Eye className="h-4 w-4" />
+                  <span className="text-sm">Preview NFT</span>
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2">
+                  <Settings className="h-4 w-4" />
+                  <span className="text-sm">Advanced Options</span>
+                </Button>
+                <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2">
+                  <Save className="h-4 w-4" />
+                  <span className="text-sm">Save Draft</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Existing NFT Collection */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Diamond className="h-5 w-5" />
+                Your Current NFT Collection
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Recent NFTs</h4>
+                  <div className="space-y-3 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-pink-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        #17
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-purple-800">Midnight Elegance</div>
+                        <div className="text-sm text-purple-600">Listed for 3.2 ETH</div>
+                        <div className="text-xs text-gray-500">Created 2 days ago</div>
+                      </div>
+                      <Badge className="bg-yellow-100 text-yellow-700">Available</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        #16
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-green-800">Couture Dreams</div>
+                        <div className="text-sm text-green-600">Sold for 4.1 ETH</div>
+                        <div className="text-xs text-gray-500">Sold 5 days ago</div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">Sold</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        #15
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-blue-800">Fashion Forward</div>
+                        <div className="text-sm text-blue-600">Sold for 2.8 ETH</div>
+                        <div className="text-xs text-gray-500">Sold 1 week ago</div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">Sold</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center text-white font-bold">
+                        #14
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-orange-800">Sunset Runway</div>
+                        <div className="text-sm text-orange-600">Sold for 3.5 ETH</div>
+                        <div className="text-xs text-gray-500">Sold 2 weeks ago</div>
+                      </div>
+                      <Badge className="bg-green-100 text-green-700">Sold</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Collection Analytics</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-lg font-bold text-purple-700">$24,789</div>
+                      <div className="text-sm text-purple-600">Total Volume</div>
+                      <div className="text-xs text-gray-500">All-time sales</div>
+                    </div>
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-lg font-bold text-green-700">3.2 ETH</div>
+                      <div className="text-sm text-green-600">Floor Price</div>
+                      <div className="text-xs text-gray-500">Current minimum</div>
+                    </div>
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-lg font-bold text-blue-700">47</div>
+                      <div className="text-sm text-blue-600">Unique Owners</div>
+                      <div className="text-xs text-gray-500">Collection holders</div>
+                    </div>
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-lg font-bold text-orange-700">128%</div>
+                      <div className="text-sm text-orange-600">Price Growth</div>
+                      <div className="text-xs text-gray-500">Last 30 days</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Top Collectors</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">CryptoArt_Collector</span>
+                        <span className="font-medium text-gray-800">3 NFTs</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">FashionVault</span>
+                        <span className="font-medium text-gray-800">2 NFTs</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">DigitalCouture</span>
+                        <span className="font-medium text-gray-800">2 NFTs</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h5 className="font-medium text-blue-800 mb-2">Collection Benefits</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex items-center gap-2">
+                        <Crown className="h-4 w-4 text-blue-500" />
+                        <span>VIP access to fashion shows</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Gift className="h-4 w-4 text-green-500" />
+                        <span>Exclusive merchandise drops</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MessageSquare className="h-4 w-4 text-purple-500" />
+                        <span>Private Discord community</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* NFT Utility & Benefits */}
+            <div className="p-6 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                <Crown className="h-5 w-5" />
+                NFT Utility & Exclusive Benefits
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">VIP Access</div>
+                  <div className="text-sm text-purple-600">Fashion Shows</div>
+                  <div className="text-xs text-gray-500">Exclusive front-row seating</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">Early Drops</div>
+                  <div className="text-sm text-green-600">New Collections</div>
+                  <div className="text-xs text-gray-500">48-hour early access</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">Private Events</div>
+                  <div className="text-sm text-blue-600">Meet & Greets</div>
+                  <div className="text-xs text-gray-500">Exclusive community events</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">Physical Merch</div>
+                  <div className="text-sm text-orange-600">Limited Editions</div>
+                  <div className="text-xs text-gray-500">Signed collector items</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>NFT Holders Benefits:</strong> Each NFT in your collection grants access to exclusive fashion experiences, early product releases, private community access, and limited edition physical merchandise with authentic signatures.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-purple-600 text-white hover:bg-purple-700">
+                <Wand2 className="h-4 w-4 mr-2" />
+                Mint NFT
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Eye className="h-4 w-4 mr-2" />
+                Preview Collection
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Globe className="h-4 w-4 mr-2" />
+                View on OpenSea
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <TrendingUp className="h-4 w-4 mr-2" />
+                Analytics Dashboard
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Collector Community
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Collection Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('nftMintDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
