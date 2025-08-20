@@ -831,28 +831,28 @@ export default function MyCreatorProfileEnhanced() {
           </CardContent>
         </Card>
 
-        {/* Elegant Navigation Tabs */}
+        {/* Elegant Navigation Tabs - Responsive Design */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 lg:grid-cols-5 bg-white border-2 border-black shadow-lg rounded-xl p-2">
-            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
-              <Monitor className="h-5 w-5 mr-2" />
-              <span className="hidden sm:inline">Dashboard</span>
+          <TabsList className="grid w-full grid-cols-5 bg-white border-2 border-black shadow-lg rounded-xl p-1 gap-1">
+            <TabsTrigger value="dashboard" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-2 px-2 rounded-lg transition-all duration-200 text-xs sm:text-sm">
+              <Monitor className="h-4 w-4 sm:h-5 sm:w-5 sm:mr-2" />
+              <span className="hidden md:inline">Dashboard</span>
             </TabsTrigger>
-            <TabsTrigger value="video-studio" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
-              <Video className="h-5 w-5 mr-2" />
-              <span className="hidden sm:inline">Video Studio</span>
+            <TabsTrigger value="video-studio" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-2 px-2 rounded-lg transition-all duration-200 text-xs sm:text-sm">
+              <Video className="h-4 w-4 sm:h-5 sm:w-5 sm:mr-2" />
+              <span className="hidden md:inline">Studio</span>
             </TabsTrigger>
-            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
-              <ShoppingBag className="h-5 w-5 mr-2" />
-              <span className="hidden sm:inline">Shop</span>
+            <TabsTrigger value="shop" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-2 px-2 rounded-lg transition-all duration-200 text-xs sm:text-sm">
+              <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5 sm:mr-2" />
+              <span className="hidden md:inline">Shop</span>
             </TabsTrigger>
-            <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
-              <Users className="h-5 w-5 mr-2" />
-              <span className="hidden sm:inline">Social</span>
+            <TabsTrigger value="social" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-2 px-2 rounded-lg transition-all duration-200 text-xs sm:text-sm">
+              <Users className="h-4 w-4 sm:h-5 sm:w-5 sm:mr-2" />
+              <span className="hidden md:inline">Social</span>
             </TabsTrigger>
-            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-3 px-4 rounded-lg transition-all duration-200">
-              <DollarSign className="h-5 w-5 mr-2" />
-              <span className="hidden sm:inline">Revenue</span>
+            <TabsTrigger value="revenue" className="data-[state=active]:bg-black data-[state=active]:text-white data-[state=active]:shadow-lg text-black font-medium py-2 px-2 rounded-lg transition-all duration-200 text-xs sm:text-sm">
+              <DollarSign className="h-4 w-4 sm:h-5 sm:w-5 sm:mr-2" />
+              <span className="hidden md:inline">Revenue</span>
             </TabsTrigger>
           </TabsList>
 
