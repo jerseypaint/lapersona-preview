@@ -14226,6 +14226,522 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Charity Management Dialog */}
+      <Dialog open={dialogStates.charityDialog} onOpenChange={(open) => !open && closeDialog('charityDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Heart className="h-6 w-6 text-green-500" />
+              Comprehensive Charity Management & Impact Dashboard
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Charity Impact Overview */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <HandHeart className="h-5 w-5" />
+                Charity Impact & Donation Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-2xl font-bold text-green-700">$2,847</div>
+                  <div className="text-sm text-green-600">Total Donations</div>
+                  <div className="text-xs text-gray-500">All-time giving</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">3</div>
+                  <div className="text-sm text-blue-600">Active Causes</div>
+                  <div className="text-xs text-gray-500">Currently supporting</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">892</div>
+                  <div className="text-sm text-purple-600">Lives Impacted</div>
+                  <div className="text-xs text-gray-500">Direct beneficiaries</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">18.2%</div>
+                  <div className="text-sm text-orange-600">Revenue Donated</div>
+                  <div className="text-xs text-gray-500">From total earnings</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Charity Impact Summary:</strong> Your charitable contributions have reached $2,847 total donations across 3 active causes, directly impacting 892 lives. You've donated 18.2% of your total revenue, demonstrating exceptional commitment to social responsibility and making a meaningful difference in your community.
+              </div>
+            </div>
+
+            {/* Active Charitable Causes */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Heart className="h-5 w-5" />
+                Active Charitable Causes & Organizations
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Primary Supported Causes</h4>
+                  <div className="space-y-3">
+                    <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-blue-800">Clean Water Global Initiative</h5>
+                        <Badge className="bg-blue-100 text-blue-700">Active</Badge>
+                      </div>
+                      <p className="text-sm text-blue-700 mb-3">Providing clean water access to underserved communities worldwide through sustainable infrastructure and education programs.</p>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                          <span className="text-gray-600">Your Donation:</span>
+                          <span className="font-medium text-blue-600 ml-1">$1,245</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Impact:</span>
+                          <span className="font-medium text-green-600 ml-1">347 people served</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Progress:</span>
+                          <span className="font-medium text-purple-600 ml-1">73% to goal</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Monthly:</span>
+                          <span className="font-medium text-orange-600 ml-1">$89 ongoing</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-purple-800">Youth Education Foundation</h5>
+                        <Badge className="bg-purple-100 text-purple-700">Active</Badge>
+                      </div>
+                      <p className="text-sm text-purple-700 mb-3">Supporting educational opportunities and digital literacy programs for underprivileged youth in urban communities.</p>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                          <span className="text-gray-600">Your Donation:</span>
+                          <span className="font-medium text-purple-600 ml-1">$892</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Impact:</span>
+                          <span className="font-medium text-green-600 ml-1">234 students helped</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Progress:</span>
+                          <span className="font-medium text-blue-600 ml-1">89% to goal</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Monthly:</span>
+                          <span className="font-medium text-orange-600 ml-1">$67 ongoing</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-green-800">Environmental Conservation Alliance</h5>
+                        <Badge className="bg-green-100 text-green-700">Active</Badge>
+                      </div>
+                      <p className="text-sm text-green-700 mb-3">Protecting natural habitats and promoting sustainable practices through reforestation and wildlife conservation efforts.</p>
+                      <div className="grid grid-cols-2 gap-3 text-sm">
+                        <div>
+                          <span className="text-gray-600">Your Donation:</span>
+                          <span className="font-medium text-green-600 ml-1">$710</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Impact:</span>
+                          <span className="font-medium text-green-600 ml-1">311 trees planted</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Progress:</span>
+                          <span className="font-medium text-blue-600 ml-1">95% to goal</span>
+                        </div>
+                        <div>
+                          <span className="text-gray-600">Monthly:</span>
+                          <span className="font-medium text-orange-600 ml-1">$45 ongoing</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Donation Analytics & Insights</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-medium text-blue-800 mb-2">Giving Patterns</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Monthly Donations</span>
+                          <span className="font-medium text-blue-600">$201 average</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Largest Single Gift</span>
+                          <span className="font-medium text-green-600">$500</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Donation Frequency</span>
+                          <span className="font-medium text-purple-600">Weekly</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Avg Gift Size</span>
+                          <span className="font-medium text-orange-600">$47.30</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                      <h5 className="font-medium text-green-800 mb-2">Impact Metrics</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Total People Helped</span>
+                          <span className="font-medium text-green-600">892 individuals</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Communities Reached</span>
+                          <span className="font-medium text-blue-600">23 locations</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Projects Funded</span>
+                          <span className="font-medium text-purple-600">15 initiatives</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Sustainability Score</span>
+                          <span className="font-medium text-green-600">94% effective</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Recognition & Awards</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Philanthropist Level</span>
+                          <span className="font-medium text-purple-600">Gold Supporter</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Community Standing</span>
+                          <span className="font-medium text-green-600">Top 5% donors</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Impact Rating</span>
+                          <span className="font-medium text-blue-600">Exceptional</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Years Active</span>
+                          <span className="font-medium text-orange-600">2.3 years</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Fundraising & Community Engagement */}
+            <div className="p-6 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Community Fundraising & Engagement Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">$5,234</div>
+                  <div className="text-sm text-purple-600">Community Raised</div>
+                  <div className="text-xs text-gray-500">Through your influence</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">347</div>
+                  <div className="text-sm text-blue-600">Donor Participants</div>
+                  <div className="text-xs text-gray-500">Followers who donated</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">89.2%</div>
+                  <div className="text-sm text-green-600">Engagement Rate</div>
+                  <div className="text-xs text-gray-500">On charity content</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">23</div>
+                  <div className="text-sm text-orange-600">Campaigns Created</div>
+                  <div className="text-xs text-gray-500">Fundraising initiatives</div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div className="p-3 bg-white rounded border">
+                  <h5 className="font-medium text-purple-800 mb-2">Recent Fundraising Campaigns</h5>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Holiday Water Drive</span>
+                      <span className="font-medium text-green-600">$1,847 raised</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Back-to-School Support</span>
+                      <span className="font-medium text-blue-600">$1,234 raised</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Earth Day Conservation</span>
+                      <span className="font-medium text-green-600">$987 raised</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Emergency Relief Fund</span>
+                      <span className="font-medium text-purple-600">$1,166 raised</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="p-3 bg-white rounded border">
+                  <h5 className="font-medium text-purple-800 mb-2">Community Impact Multiplier</h5>
+                  <div className="space-y-1 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Your Direct Donations</span>
+                      <span className="font-medium text-purple-600">$2,847</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Community Inspired</span>
+                      <span className="font-medium text-blue-600">$5,234</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Impact</span>
+                      <span className="font-medium text-green-600">$8,081</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Multiplier Effect</span>
+                      <span className="font-medium text-orange-600">2.84x leverage</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Donation Management Tools */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Settings className="h-5 w-5" />
+                Donation Management & Automation Tools
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Automated Giving Settings</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <h5 className="font-medium text-green-800 mb-2">Revenue-Based Donations</h5>
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Auto-donate percentage</span>
+                          <span className="font-medium text-green-600">18.2% of revenue</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Monthly cap</span>
+                          <span className="font-medium text-blue-600">$500 maximum</span>
+                        </div>
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm text-gray-600">Distribution method</span>
+                          <span className="font-medium text-purple-600">Equal split</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <h5 className="font-medium text-blue-800 mb-2">Milestone Triggers</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">10K followers</span>
+                          <span className="font-medium text-green-600">$100 bonus donation</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Viral content (1M views)</span>
+                          <span className="font-medium text-blue-600">$250 celebration gift</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Monthly revenue goal</span>
+                          <span className="font-medium text-purple-600">$150 achievement bonus</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Impact Tracking & Reporting</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <h5 className="font-medium text-orange-800 mb-2">Transparency Dashboard</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Funds delivered</span>
+                          <span className="font-medium text-green-600">100% verified</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Impact reports</span>
+                          <span className="font-medium text-blue-600">Monthly updates</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Photo/video proof</span>
+                          <span className="font-medium text-purple-600">Available</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Beneficiary stories</span>
+                          <span className="font-medium text-orange-600">Quarterly features</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <h5 className="font-medium text-purple-800 mb-2">Tax & Financial Benefits</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Tax deductible amount</span>
+                          <span className="font-medium text-green-600">$2,847 (100%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Documentation</span>
+                          <span className="font-medium text-blue-600">Auto-generated</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">YTD donation summary</span>
+                          <span className="font-medium text-purple-600">Available</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Receipt management</span>
+                          <span className="font-medium text-orange-600">Digital archive</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Charity Discovery & Recommendations */}
+            <div className="p-6 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
+              <h3 className="text-lg font-bold text-indigo-800 mb-4 flex items-center gap-2">
+                <Sparkles className="h-5 w-5" />
+                AI-Powered Charity Discovery & Recommendations
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-indigo-800">Recommended New Causes</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-indigo-800">Mental Health Awareness Foundation</h5>
+                        <Badge className="bg-indigo-100 text-indigo-700">96% match</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-2">Supporting mental health resources and breaking stigma in communities, especially among young creators and digital professionals.</p>
+                      <div className="text-xs text-gray-500">
+                        <strong>Why recommended:</strong> Aligns with your audience demographics and creator advocacy interests
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-indigo-800">Digital Divide Bridge Initiative</h5>
+                        <Badge className="bg-blue-100 text-blue-700">89% match</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-2">Providing technology access and digital literacy training to underserved communities to bridge the digital divide.</p>
+                      <div className="text-xs text-gray-500">
+                        <strong>Why recommended:</strong> Complements your existing education support and tech-forward approach
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-indigo-800">Creative Arts Therapy Program</h5>
+                        <Badge className="bg-green-100 text-green-700">84% match</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600 mb-2">Using creative arts and digital media therapy to help trauma survivors and at-risk youth express and heal.</p>
+                      <div className="text-xs text-gray-500">
+                        <strong>Why recommended:</strong> Combines creativity with social impact, matching your content creation expertise
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-indigo-800">Optimization Insights</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <h5 className="font-medium text-indigo-800 mb-2">Giving Strategy Analysis</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Optimal donation timing</span>
+                          <span className="font-medium text-indigo-600">End of month</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Tax efficiency score</span>
+                          <span className="font-medium text-green-600">Excellent (94%)</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Impact maximization</span>
+                          <span className="font-medium text-blue-600">High leverage</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-600">Portfolio diversification</span>
+                          <span className="font-medium text-purple-600">Well balanced</span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="p-3 bg-white rounded-lg border border-indigo-200">
+                      <h5 className="font-medium text-indigo-800 mb-2">Community Engagement Opportunities</h5>
+                      <div className="space-y-1 text-sm">
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                          <span>Host charity livestream (High impact)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          <span>Create awareness content series (Medium)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                          <span>Partner with other creators (Medium)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                          <span>Volunteer documentation project (Low)</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-green-600 text-white hover:bg-green-700">
+                <Plus className="h-4 w-4 mr-2" />
+                Add New Cause
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <HandHeart className="h-4 w-4 mr-2" />
+                Create Campaign
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Download className="h-4 w-4 mr-2" />
+                Tax Documents
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <BarChart className="h-4 w-4 mr-2" />
+                Impact Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Donation Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Users className="h-4 w-4 mr-2" />
+                Community Hub
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('charityDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Additional result dialogs would follow the same pattern... */}
     </div>
   );
