@@ -1195,15 +1195,15 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* AI Processing Studio */}
-            <Card className="border-2 border-black">
-              <CardHeader>
-                <CardTitle className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Video className="h-5 w-5" />
+            <Card className="border-2 border-black shadow-lg bg-white">
+              <CardHeader className="bg-gradient-to-r from-gray-50 to-white border-b border-gray-200">
+                <CardTitle className="flex items-center justify-between text-xl">
+                  <div className="flex items-center gap-3">
+                    <Video className="h-6 w-6 text-black" />
                     AI-Powered Video Processing Studio
                   </div>
-                  <div className="flex gap-2">
-                    <Badge className="bg-black text-white">12 Tools Available</Badge>
+                  <div className="flex gap-3">
+                    <Badge className="bg-black text-white px-3 py-1">12 Tools Available</Badge>
                     <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('studioSettingsDialog')}>
                       <Settings className="h-4 w-4 mr-2" />
                       Studio Settings
@@ -1211,18 +1211,18 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 gap-3">
-                  {/* Choose Video Button */}
-                  <div className="p-4 bg-white rounded-lg border-2 border-black">
+              <CardContent className="p-6">
+                {/* Core Video Tools - First Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                  <div className="p-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl border-2 border-purple-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Video className="h-6 w-6 text-black" />
-                      <h5 className="font-semibold text-black">Choose Video</h5>
+                      <Video className="h-8 w-8 text-purple-600" />
+                      <h5 className="font-bold text-purple-800">Choose Video</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Select optimal video from your library with AI analysis</p>
+                    <p className="text-sm text-gray-600 mb-4">Select optimal video from your library with AI analysis</p>
                     <Button 
                       size="sm" 
-                      className="bg-purple-600 text-white hover:bg-purple-700 w-full"
+                      className="bg-purple-600 text-white w-full shadow-md"
                       onClick={handleChooseVideo}
                       disabled={processingStates.chooseVideo.isProcessing}
                     >
@@ -1240,16 +1240,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Auto-Enhance Video Button */}
-                  <div className="p-4 bg-white rounded-lg border-2 border-black">
+                  <div className="p-4 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl border-2 border-yellow-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Sparkles className="h-6 w-6 text-black" />
-                      <h5 className="font-semibold text-black">Auto-Enhance</h5>
+                      <Sparkles className="h-8 w-8 text-yellow-600" />
+                      <h5 className="font-bold text-yellow-800">Auto-Enhance</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-powered video enhancement and optimization</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-powered video enhancement and optimization</p>
                     <Button 
                       size="sm" 
-                      className="bg-purple-600 text-white hover:bg-purple-700 w-full"
+                      className="bg-yellow-600 text-white w-full shadow-md"
                       onClick={handleAutoEnhance}
                       disabled={processingStates.autoEnhance.isProcessing}
                     >
@@ -1267,16 +1266,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Smart Edit Button */}
-                  <div className="p-4 bg-white rounded-lg border-2 border-black">
+                  <div className="p-4 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border-2 border-blue-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Scissors className="h-6 w-6 text-black" />
-                      <h5 className="font-semibold text-black">Smart Edit</h5>
+                      <Scissors className="h-8 w-8 text-blue-600" />
+                      <h5 className="font-bold text-blue-800">Smart Edit</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-powered intelligent video editing and cutting</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-powered intelligent video editing and cutting</p>
                     <Button 
                       size="sm" 
-                      className="bg-blue-600 text-white hover:bg-blue-700 w-full"
+                      className="bg-blue-600 text-white w-full shadow-md"
                       onClick={() => toast({ title: "Smart Edit", description: "Feature coming soon!" })}
                     >
                       <Scissors className="h-4 w-4 mr-2" />
@@ -1284,16 +1282,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Generate Captions Button */}
-                  <div className="p-4 bg-white rounded-lg border-2 border-black">
+                  <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border-2 border-green-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Type className="h-6 w-6 text-black" />
-                      <h5 className="font-semibold text-black">Generate Captions</h5>
+                      <Type className="h-8 w-8 text-green-600" />
+                      <h5 className="font-bold text-green-800">Generate Captions</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-powered caption generation with style matching</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-powered caption generation with style matching</p>
                     <Button 
                       size="sm" 
-                      className="bg-green-600 text-white hover:bg-green-700 w-full"
+                      className="bg-green-600 text-white w-full shadow-md"
                       onClick={handleGenerateCaptions}
                       disabled={processingStates.generateCaptions.isProcessing}
                     >
@@ -1310,17 +1307,19 @@ export default function MyCreatorProfileEnhanced() {
                       )}
                     </Button>
                   </div>
+                </div>
 
-                  {/* Generate Thumbnails Button */}
-                  <div className="p-4 bg-white rounded-lg border-2 border-black">
+                {/* Content Creation Tools - Second Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                  <div className="p-4 bg-gradient-to-br from-red-50 to-pink-50 rounded-xl border-2 border-red-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <ImageIcon className="h-6 w-6 text-black" />
-                      <h5 className="font-semibold text-black">Generate Thumbnails</h5>
+                      <ImageIcon className="h-8 w-8 text-red-600" />
+                      <h5 className="font-bold text-red-800">Thumbnails</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-designed thumbnails optimized for clicks</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-designed thumbnails optimized for clicks</p>
                     <Button 
                       size="sm" 
-                      className="bg-yellow-600 text-white hover:bg-yellow-700 w-full"
+                      className="bg-red-600 text-white w-full shadow-md"
                       onClick={handleGenerateThumbnails}
                       disabled={processingStates.generateThumbnails.isProcessing}
                     >
@@ -1338,16 +1337,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Create Reel Button */}
-                  <div className="p-4 bg-pink-50 rounded-lg border border-pink-200">
+                  <div className="p-4 bg-gradient-to-br from-pink-50 to-rose-50 rounded-xl border-2 border-pink-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Film className="h-6 w-6 text-pink-600" />
-                      <h5 className="font-semibold text-pink-800">Create Reel</h5>
+                      <Film className="h-8 w-8 text-pink-600" />
+                      <h5 className="font-bold text-pink-800">Create Reel</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-powered reel creation with viral optimization</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-powered reel creation with viral optimization</p>
                     <Button 
                       size="sm" 
-                      className="bg-pink-600 text-white hover:bg-pink-700 w-full"
+                      className="bg-pink-600 text-white w-full shadow-md"
                       onClick={handleCreateReel}
                       disabled={processingStates.createReel.isProcessing}
                     >
@@ -1365,16 +1363,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Find Trending Audio Button */}
-                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="p-4 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl border-2 border-indigo-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Music className="h-6 w-6 text-purple-600" />
-                      <h5 className="font-semibold text-purple-800">Find Audio</h5>
+                      <Music className="h-8 w-8 text-indigo-600" />
+                      <h5 className="font-bold text-indigo-800">Find Audio</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Discover trending audio for maximum viral potential</p>
+                    <p className="text-sm text-gray-600 mb-4">Discover trending audio for maximum viral potential</p>
                     <Button 
                       size="sm" 
-                      className="bg-purple-600 text-white hover:bg-purple-700 w-full"
+                      className="bg-indigo-600 text-white w-full shadow-md"
                       onClick={handleFindAudio}
                       disabled={processingStates.findAudio.isProcessing}
                     >
@@ -1392,16 +1389,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Generate Hashtags Button */}
-                  <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
+                  <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl border-2 border-orange-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Hash className="h-6 w-6 text-orange-600" />
-                      <h5 className="font-semibold text-orange-800">Generate Hashtags</h5>
+                      <Hash className="h-8 w-8 text-orange-600" />
+                      <h5 className="font-bold text-orange-800">Hashtags</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">AI-optimized hashtag strategy for maximum reach</p>
+                    <p className="text-sm text-gray-600 mb-4">AI-optimized hashtag strategy for maximum reach</p>
                     <Button 
                       size="sm" 
-                      className="bg-orange-600 text-white hover:bg-orange-700 w-full"
+                      className="bg-orange-600 text-white w-full shadow-md"
                       onClick={handleGenerateHashtags}
                       disabled={processingStates.generateHashtags.isProcessing}
                     >
@@ -1420,18 +1416,17 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                {/* Additional Video Tools Row */}
-                <div className="grid grid-cols-1 gap-3 mt-6">
-                  {/* Schedule Post Button */}
-                  <div className="p-4 bg-green-50 rounded-lg border border-green-200">
+                {/* Publishing & Management Tools - Third Row */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="p-4 bg-gradient-to-br from-emerald-50 to-green-50 rounded-xl border-2 border-emerald-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <CalendarIcon className="h-6 w-6 text-green-600" />
-                      <h5 className="font-semibold text-green-800">Schedule Post</h5>
+                      <CalendarIcon className="h-8 w-8 text-emerald-600" />
+                      <h5 className="font-bold text-emerald-800">Schedule Post</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Find optimal posting times with AI analysis</p>
+                    <p className="text-sm text-gray-600 mb-4">Find optimal posting times with AI analysis</p>
                     <Button 
                       size="sm" 
-                      className="bg-green-600 text-white hover:bg-green-700 w-full"
+                      className="bg-emerald-600 text-white w-full shadow-md"
                       onClick={handleSchedulePost}
                       disabled={processingStates.schedulePost.isProcessing}
                     >
@@ -1449,16 +1444,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Add to Cart Button */}
-                  <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                  <div className="p-4 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-xl border-2 border-cyan-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <ShoppingCart className="h-6 w-6 text-blue-600" />
-                      <h5 className="font-semibold text-blue-800">Add to Cart</h5>
+                      <ShoppingCart className="h-8 w-8 text-cyan-600" />
+                      <h5 className="font-bold text-cyan-800">Add to Cart</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Smart cart creation with featured products</p>
+                    <p className="text-sm text-gray-600 mb-4">Smart cart creation with featured products</p>
                     <Button 
                       size="sm" 
-                      className="bg-blue-600 text-white hover:bg-blue-700 w-full"
+                      className="bg-cyan-600 text-white w-full shadow-md"
                       onClick={handleAddToCart}
                       disabled={processingStates.addToCart.isProcessing}
                     >
@@ -1476,16 +1470,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* View Trends Button */}
-                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="p-4 bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl border-2 border-violet-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <TrendingUp className="h-6 w-6 text-purple-600" />
-                      <h5 className="font-semibold text-purple-800">View Trends</h5>
+                      <TrendingUp className="h-8 w-8 text-violet-600" />
+                      <h5 className="font-bold text-violet-800">View Trends</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Comprehensive market trends and opportunities</p>
+                    <p className="text-sm text-gray-600 mb-4">Comprehensive market trends and opportunities</p>
                     <Button 
                       size="sm" 
-                      className="bg-purple-600 text-white hover:bg-purple-700 w-full"
+                      className="bg-violet-600 text-white w-full shadow-md"
                       onClick={handleViewTrends}
                       disabled={processingStates.viewTrends.isProcessing}
                     >
@@ -1503,16 +1496,15 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </div>
 
-                  {/* Upload & Publish Button */}
-                  <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="p-4 bg-gradient-to-br from-slate-50 to-gray-50 rounded-xl border-2 border-slate-200 shadow-sm">
                     <div className="flex items-center gap-3 mb-3">
-                      <Upload className="h-6 w-6 text-purple-600" />
-                      <h5 className="font-semibold text-purple-800">Upload & Publish</h5>
+                      <Upload className="h-8 w-8 text-slate-600" />
+                      <h5 className="font-bold text-slate-800">Upload & Publish</h5>
                     </div>
-                    <p className="text-sm text-gray-600 mb-3">Upload and publish content across platforms</p>
+                    <p className="text-sm text-gray-600 mb-4">Upload and publish content across platforms</p>
                     <Button 
                       size="sm" 
-                      className="bg-purple-600 text-white hover:bg-purple-700 w-full"
+                      className="bg-slate-600 text-white w-full shadow-md"
                       onClick={() => toast({ title: "Upload & Publish", description: "Feature coming soon!" })}
                     >
                       <Upload className="h-4 w-4 mr-2" />
