@@ -93,6 +93,11 @@ export default function MyCreatorProfileEnhanced() {
     // Analytics & Revenue
     analyticsDialog: false,
     revenueDashboardDialog: false,
+    withdrawDialog: false,
+    taxReportDialog: false,
+    nftMintDialog: false,
+    affiliateDialog: false,
+    charityDialog: false,
     
     // Profile Management
     editProfileDialog: false,
@@ -11211,6 +11216,494 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button" 
                 onClick={() => closeDialog('goLiveDialog')}
+              >
+                <X className="h-4 w-4 mr-2" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Withdraw Earnings Dialog */}
+      <Dialog open={dialogStates.withdrawDialog} onOpenChange={(open) => !open && closeDialog('withdrawDialog')}>
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <DollarSign className="h-6 w-6 text-emerald-500" />
+              Fashion Creator Earnings Withdrawal Center
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-6">
+            {/* Earnings Overview */}
+            <div className="p-6 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border-2 border-emerald-200">
+              <h3 className="text-lg font-bold text-emerald-800 mb-4 flex items-center gap-2">
+                <Wallet className="h-5 w-5" />
+                Available Earnings Overview
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-emerald-300">
+                  <div className="text-2xl font-bold text-emerald-700">$34,726.89</div>
+                  <div className="text-sm text-emerald-600">Total Available</div>
+                  <div className="text-xs text-gray-500">Ready for withdrawal</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-2xl font-bold text-blue-700">$8,234.15</div>
+                  <div className="text-sm text-blue-600">Pending Settlement</div>
+                  <div className="text-xs text-gray-500">Available in 2-3 days</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-2xl font-bold text-purple-700">$147.24</div>
+                  <div className="text-sm text-purple-600">Token Balance</div>
+                  <div className="text-xs text-gray-500">4,892 tokens</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-2xl font-bold text-orange-700">$187,492.34</div>
+                  <div className="text-sm text-orange-600">Lifetime Earnings</div>
+                  <div className="text-xs text-gray-500">All-time total</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Withdrawal Status:</strong> All earnings have been verified and are ready for instant withdrawal to your connected payment methods. No pending holds or restrictions.
+              </div>
+            </div>
+
+            {/* Withdrawal Methods */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Withdrawal Methods & Processing
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Bank Transfer (ACH)</h4>
+                  <div className="space-y-2 text-sm mb-4">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Processing time: 1-2 business days</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Fee: Free for amounts over $25</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Minimum: $10.00</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Maximum: $50,000 per day</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs">
+                    <strong>Connected:</strong> Chase Bank ****3749
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Instant Transfer</h4>
+                  <div className="space-y-2 text-sm mb-4">
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-blue-500" />
+                      <span>Processing time: Within minutes</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-green-500" />
+                      <span>Fee: 1.5% of amount (max $10)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-purple-500" />
+                      <span>Minimum: $10.00</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Shield className="h-4 w-4 text-orange-500" />
+                      <span>Maximum: $25,000 per day</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs">
+                    <strong>Connected:</strong> Debit Card ****4521
+                  </div>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Digital Wallet</h4>
+                  <div className="space-y-2 text-sm mb-4">
+                    <div className="flex items-center gap-2">
+                      <Phone className="h-4 w-4 text-purple-500" />
+                      <span>Processing time: Instant</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-green-500" />
+                      <span>Fee: 2.9% of amount</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-blue-500" />
+                      <span>Minimum: $5.00</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Shield className="h-4 w-4 text-orange-500" />
+                      <span>Maximum: $10,000 per day</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs">
+                    <strong>Connected:</strong> PayPal sarah@email.com
+                  </div>
+                </div>
+              </div>
+              
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 flex items-center gap-2">
+                  <Plus className="h-4 w-4" />
+                  <span className="text-sm">Add Bank Account</span>
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2">
+                  <CreditCard className="h-4 w-4" />
+                  <span className="text-sm">Add Debit Card</span>
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2">
+                  <Wallet className="h-4 w-4" />
+                  <span className="text-sm">Add Digital Wallet</span>
+                </Button>
+                <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2">
+                  <Settings className="h-4 w-4" />
+                  <span className="text-sm">Manage Methods</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Withdrawal Form */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Send className="h-5 w-5" />
+                Create Withdrawal Request
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Withdrawal Amount</Label>
+                    <div className="relative">
+                      <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                      <Input 
+                        type="number" 
+                        placeholder="0.00" 
+                        className="pl-10 border-black focus:border-black"
+                        defaultValue="5000.00"
+                      />
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Available: $34,726.89</div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Withdrawal Method</Label>
+                    <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                      <option value="bank">Bank Transfer (ACH) - Free</option>
+                      <option value="instant">Instant Transfer - 1.5% fee</option>
+                      <option value="paypal">PayPal - 2.9% fee</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Withdrawal Note (Optional)</Label>
+                    <Textarea 
+                      placeholder="Add a note for your records..."
+                      className="border-black focus:border-black"
+                      rows={3}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <h4 className="font-semibold text-gray-800 mb-3">Withdrawal Summary</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Withdrawal Amount</span>
+                        <span className="font-medium text-gray-800">$5,000.00</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Processing Fee</span>
+                        <span className="font-medium text-gray-800">$0.00</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Tax Withholding</span>
+                        <span className="font-medium text-gray-800">$0.00</span>
+                      </div>
+                      <hr className="my-2" />
+                      <div className="flex justify-between">
+                        <span className="text-gray-600 font-semibold">Net Amount</span>
+                        <span className="font-bold text-emerald-600">$5,000.00</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Expected Arrival</span>
+                        <span className="font-medium text-blue-600">1-2 business days</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <h5 className="font-medium text-blue-800 mb-2">Quick Amount Options</h5>
+                    <div className="grid grid-cols-2 gap-2">
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                        $1,000
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                        $5,000
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                        $10,000
+                      </Button>
+                      <Button size="sm" variant="outline" className="border-emerald-500 text-emerald-600 hover:bg-emerald-50">
+                        All Available
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Withdrawals & History */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <History className="h-5 w-5" />
+                Withdrawal History & Transaction Records
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Recent Withdrawals</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ✓
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">$8,500.00 - Bank Transfer</div>
+                        <div className="text-xs text-gray-500">December 15, 2024 • Completed</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Completed</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ⏳
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">$3,200.00 - Instant Transfer</div>
+                        <div className="text-xs text-gray-500">December 18, 2024 • Processing</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Processing</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ✓
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">$12,750.00 - Bank Transfer</div>
+                        <div className="text-xs text-gray-500">December 10, 2024 • Completed</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Completed</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ✓
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-purple-800">$2,100.00 - PayPal</div>
+                        <div className="text-xs text-gray-500">December 8, 2024 • Completed</div>
+                      </div>
+                      <Badge className="text-xs bg-purple-100 text-purple-700">Completed</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Withdrawal Analytics</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
+                      <div className="text-lg font-bold text-emerald-700">$26,550</div>
+                      <div className="text-sm text-emerald-600">This Month</div>
+                      <div className="text-xs text-gray-500">4 withdrawals</div>
+                    </div>
+                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-lg font-bold text-blue-700">$142,350</div>
+                      <div className="text-sm text-blue-600">This Year</div>
+                      <div className="text-xs text-gray-500">47 withdrawals</div>
+                    </div>
+                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-lg font-bold text-purple-700">$6,628</div>
+                      <div className="text-sm text-purple-600">Avg Per Withdrawal</div>
+                      <div className="text-xs text-gray-500">Based on last 12 months</div>
+                    </div>
+                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-lg font-bold text-orange-700">1.8 days</div>
+                      <div className="text-sm text-orange-600">Avg Processing Time</div>
+                      <div className="text-xs text-gray-500">Bank transfers</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Tax Information</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">YTD Withdrawals</span>
+                        <span className="font-medium text-gray-800">$142,350.00</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Tax Documents</span>
+                        <span className="font-medium text-blue-600">Available Jan 31</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">1099 Status</span>
+                        <span className="font-medium text-green-600">Will be issued</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Security & Verification */}
+            <div className="p-6 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Security & Verification Status
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div className="p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Identity Verification</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Government ID verified</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Address confirmed</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Phone number verified</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Email address confirmed</span>
+                    </div>
+                  </div>
+                  <Badge className="mt-3 bg-green-100 text-green-700">Fully Verified</Badge>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Account Security</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Two-factor authentication</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Secure payment methods</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Regular security scans</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-green-500" />
+                      <span>Encrypted data storage</span>
+                    </div>
+                  </div>
+                  <Badge className="mt-3 bg-blue-100 text-blue-700">Secure</Badge>
+                </div>
+
+                <div className="p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Withdrawal Limits</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Daily Limit</span>
+                      <span className="font-medium text-purple-600">$50,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Weekly Limit</span>
+                      <span className="font-medium text-purple-600">$200,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Monthly Limit</span>
+                      <span className="font-medium text-purple-600">$500,000</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Used Today</span>
+                      <span className="font-medium text-green-600">$0</span>
+                    </div>
+                  </div>
+                  <Badge className="mt-3 bg-purple-100 text-purple-700">Premium Tier</Badge>
+                </div>
+              </div>
+            </div>
+
+            {/* Earnings Breakdown */}
+            <div className="p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Earnings Breakdown & Revenue Sources
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
+                  <div className="text-xl font-bold text-green-700">$18,400</div>
+                  <div className="text-sm text-green-600">Shop Sales</div>
+                  <div className="text-xs text-gray-500">53% of total earnings</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
+                  <div className="text-xl font-bold text-blue-700">$9,200</div>
+                  <div className="text-sm text-blue-600">Sponsorships</div>
+                  <div className="text-xs text-gray-500">27% of total earnings</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
+                  <div className="text-xl font-bold text-orange-700">$4,700</div>
+                  <div className="text-sm text-orange-600">Affiliate Income</div>
+                  <div className="text-xs text-gray-500">14% of total earnings</div>
+                </div>
+                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
+                  <div className="text-xl font-bold text-purple-700">$2,400</div>
+                  <div className="text-sm text-purple-600">Digital Assets</div>
+                  <div className="text-xs text-gray-500">6% of total earnings</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Total Monthly Earnings:</strong> $34,726.89 available for withdrawal with comprehensive breakdown across all revenue streams including shop sales, brand sponsorships, affiliate commissions, and digital asset sales.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-6 border-t border-gray-200">
+              <Button className="bg-emerald-600 text-white hover:bg-emerald-700">
+                <Send className="h-4 w-4 mr-2" />
+                Process Withdrawal
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <History className="h-4 w-4 mr-2" />
+                View Full History
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <FileText className="h-4 w-4 mr-2" />
+                Download Statement
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <CreditCard className="h-4 w-4 mr-2" />
+                Manage Methods
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Settings className="h-4 w-4 mr-2" />
+                Withdrawal Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button">
+                <Shield className="h-4 w-4 mr-2" />
+                Security Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button" 
+                onClick={() => closeDialog('withdrawDialog')}
               >
                 <X className="h-4 w-4 mr-2" />
                 Close
