@@ -738,7 +738,7 @@ export default function MyCreatorProfileEnhanced() {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <div className="max-w-7xl mx-auto p-6 space-y-4">
+      <div className="max-w-7xl mx-auto p-6 space-y-2">
         {/* Enhanced Creator Profile Header */}
         <Card className="border-2 border-black">
           <CardContent className="p-6">
@@ -855,7 +855,7 @@ export default function MyCreatorProfileEnhanced() {
           </TabsList>
 
           {/* Dashboard Tab */}
-          <TabsContent value="dashboard" className="space-y-4">
+          <TabsContent value="dashboard" className="space-y-2">
             {/* Enhanced Stats Overview */}
             <div className="grid grid-cols-1 gap-3">
               <Card className="border-2 border-black bg-white">
@@ -907,9 +907,9 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-2">
                   {/* Platform Performance */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Platform Performance</h4>
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
@@ -948,7 +948,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Content Performance */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-black">Top Content This Month</h4>
                     <div className="space-y-3">
                       <div className="flex items-center gap-3 p-3 bg-white rounded-lg border-2 border-black">
@@ -979,7 +979,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Revenue Breakdown */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-black">Revenue Streams</h4>
                     <div className="grid grid-cols-1 gap-2">
                       <div className="p-3 bg-white rounded-lg border-2 border-black text-center">
@@ -1004,7 +1004,7 @@ export default function MyCreatorProfileEnhanced() {
               </Card>
 
               {/* Enhanced Activity & Achievements */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {/* Recent Activity */}
                 <Card className="border-2 border-black">
                   <CardHeader>
@@ -1073,7 +1073,7 @@ export default function MyCreatorProfileEnhanced() {
                       Achievements & Badges
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-2">
                     <div className="grid grid-cols-1 gap-3">
                       <div className="flex items-center gap-3 p-2 bg-white rounded-lg border-2 border-black">
                         <Star className="h-6 w-6 text-black" />
@@ -1155,7 +1155,7 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Video Studio Tab */}
-          <TabsContent value="video-studio" className="space-y-4">
+          <TabsContent value="video-studio" className="space-y-2">
             {/* Studio Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
               <Card className="border-2 border-black bg-white">
@@ -1547,7 +1547,7 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Shop Tab */}
-          <TabsContent value="shop" className="space-y-4">
+          <TabsContent value="shop" className="space-y-2">
             {/* Shop Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
               <Card className="border-2 border-emerald-500 bg-emerald-50">
@@ -1599,7 +1599,7 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-2">
                   {/* Quick Actions */}
                   <div className="grid grid-cols-2 gap-4">
                     <Button className="h-16 bg-black text-white hover:bg-gray-800 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('addProductDialog')}>
@@ -1635,7 +1635,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Best Selling Products */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Top Performing Products</h4>
                     <div className="space-y-3">
                       <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
@@ -1672,7 +1672,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Recent Orders */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Recent Orders</h4>
                     <div className="space-y-2">
                       <div className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
@@ -1711,7 +1711,7 @@ export default function MyCreatorProfileEnhanced() {
               </Card>
 
               {/* Shop Performance Analytics */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <Card className="border-2 border-black">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -1719,7 +1719,7 @@ export default function MyCreatorProfileEnhanced() {
                       Performance Analytics
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-2">
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-gray-600">Conversion Rate</span>
@@ -1799,7 +1799,7 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Social Tab */}
-          <TabsContent value="social" className="space-y-4">
+          <TabsContent value="social" className="space-y-2">
             {/* Social Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
               <Card className="border-2 border-blue-500 bg-blue-50">
@@ -1851,7 +1851,7 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-2">
                   {/* Quick Social Actions */}
                   <div className="grid grid-cols-2 gap-4">
                     <Button className="h-16 bg-black text-white hover:bg-gray-800 flex flex-col items-center justify-center gap-2" onClick={() => openDialog('createChallengeDialog')}>
@@ -1873,7 +1873,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Active Challenges */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Active Fashion Challenges</h4>
                     <div className="space-y-3">
                       <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
@@ -1913,9 +1913,9 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Single Personal Spaces (As per user requirements) */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Your Personal Spaces</h4>
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center">
                           <MessageSquare className="h-5 w-5 text-white" />
@@ -1944,7 +1944,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                     </div>
 
-                    <div className="p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
+                    <div className="p-2 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center">
                           <Tv className="h-5 w-5 text-white" />
@@ -1977,7 +1977,7 @@ export default function MyCreatorProfileEnhanced() {
               </Card>
 
               {/* Community Engagement Analytics */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <Card className="border-2 border-black">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -1985,7 +1985,7 @@ export default function MyCreatorProfileEnhanced() {
                       Engagement Analytics
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-2">
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-gray-600">Community Growth</span>
@@ -2076,7 +2076,7 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Revenue Tab */}
-          <TabsContent value="revenue" className="space-y-4">
+          <TabsContent value="revenue" className="space-y-2">
             {/* Revenue Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
               <Card className="border-2 border-emerald-500 bg-emerald-50">
@@ -2128,9 +2128,9 @@ export default function MyCreatorProfileEnhanced() {
                     </Button>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-2">
                   {/* Revenue Streams Breakdown */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Revenue Stream Performance</h4>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-emerald-50 rounded-lg border border-emerald-200">
@@ -2173,9 +2173,9 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* Token Economy */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">Creator Token Economy</h4>
-                    <div className="p-3 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+                    <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
                       <div className="grid grid-cols-3 gap-4 mb-4">
                         <div className="text-center">
                           <div className="text-2xl font-bold text-yellow-700">4,892</div>
@@ -2204,7 +2204,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
 
                   {/* NFT Marketplace */}
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <h4 className="font-semibold text-gray-800">NFT Collection Performance</h4>
                     <div className="space-y-3">
                       <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
@@ -2233,7 +2233,7 @@ export default function MyCreatorProfileEnhanced() {
               </Card>
 
               {/* Revenue Actions & Analytics */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <Card className="border-2 border-black">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
@@ -2268,7 +2268,7 @@ export default function MyCreatorProfileEnhanced() {
                       Performance Metrics
                     </CardTitle>
                   </CardHeader>
-                  <CardContent className="space-y-4">
+                  <CardContent className="space-y-2">
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-gray-600">Revenue Goal</span>
@@ -2310,7 +2310,7 @@ export default function MyCreatorProfileEnhanced() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <div className="text-center">
                         <div className="text-xl font-bold text-green-700">$2,847</div>
                         <div className="text-sm text-green-600">Total Donations</div>
@@ -2342,7 +2342,7 @@ export default function MyCreatorProfileEnhanced() {
           </DialogHeader>
 
           {results.videoResults && (
-            <div className="space-y-4 mt-6">
+            <div className="space-y-2 mt-6">
               <div className="p-6 bg-purple-50 rounded-lg border-2 border-purple-200">
                 <div className="grid grid-cols-1 gap-3 text-center mb-6">
                   <div>
@@ -2363,7 +2363,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-bold text-purple-800">Recommended Videos</h4>
                   {results.videoResults.recommendedVideos.map((video: any, index: number) => (
                     <div key={index} className="p-4 bg-white rounded-lg border border-gray-200">
@@ -2412,8 +2412,8 @@ export default function MyCreatorProfileEnhanced() {
           </DialogHeader>
 
           {results.trendsResults && (
-            <div className="space-y-4 mt-6">
-              <div className="p-3 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
+            <div className="space-y-2 mt-6">
+              <div className="p-2 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
                 <div className="grid grid-cols-1 gap-3 text-center">
                   <div>
                     <div className="text-3xl font-bold text-purple-600">{results.trendsResults.overview.trendingScore}%</div>
@@ -2436,7 +2436,7 @@ export default function MyCreatorProfileEnhanced() {
 
               <div className="p-6 bg-red-50 rounded-lg border-2 border-red-200">
                 <h4 className="font-bold text-red-800 mb-4">Hot Trending Categories</h4>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   {results.trendsResults.currentTrends.hotTrends.map((trend: any, index: number) => (
                     <div key={index} className="p-4 bg-white rounded-lg border border-gray-200">
                       <div className="flex justify-between items-start mb-2">
@@ -2480,10 +2480,10 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Account Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <User className="h-5 w-5" />
                 Account Settings
               </h3>
@@ -2526,12 +2526,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Privacy & Security */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Privacy & Security
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-sm font-medium text-black">Profile Visibility</Label>
@@ -2581,13 +2581,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Notification Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Bell className="h-5 w-5" />
                 Notification Preferences
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Content & Engagement</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2619,7 +2619,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Business & Revenue</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2655,13 +2655,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Content & Display */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Monitor className="h-5 w-5" />
                 Content & Display Settings
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Content Preferences</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2693,7 +2693,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Display Options</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2734,13 +2734,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* AI & Automation */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Sparkles className="h-5 w-5" />
                 AI & Automation Settings
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">AI Assistance</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2772,7 +2772,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Automation Tools</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2808,12 +2808,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue & Monetization */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Revenue & Monetization Settings
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-sm font-medium text-black">Payment Methods</Label>
@@ -2857,13 +2857,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Cog className="h-5 w-5" />
                 Advanced Settings
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Platform Integration</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2906,7 +2906,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Developer Options</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -2970,7 +2970,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Premium Dialog */}
       <Dialog open={dialogStates.goPremiumDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goPremiumDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <Crown className="h-8 w-8 text-black" />
@@ -2994,7 +2994,7 @@ export default function MyCreatorProfileEnhanced() {
             {/* Subscription Plans */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Pro Plan */}
-              <div className="relative p-6 bg-white rounded-lg border-3 border-black">
+              <div className="relative p-2 bg-white rounded-lg border-3 border-black">
                 <div className="text-center mb-6">
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-100 rounded-full mb-3">
                     <Star className="h-4 w-4 text-blue-600" />
@@ -3008,7 +3008,7 @@ export default function MyCreatorProfileEnhanced() {
                   <p className="text-sm text-gray-600">Perfect for growing creators</p>
                 </div>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-2 mb-6">
                   <h4 className="font-semibold text-black">Pro Features:</h4>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
@@ -3047,7 +3047,7 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Elite Plan */}
-              <div className="relative p-3 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border-3 border-black">
+              <div className="relative p-2 bg-gradient-to-br from-yellow-50 to-orange-50 rounded-lg border-3 border-black">
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
                   <Badge className="bg-yellow-500 text-black">PREMIUM</Badge>
                 </div>
@@ -3061,7 +3061,7 @@ export default function MyCreatorProfileEnhanced() {
                   <p className="text-sm text-gray-600">For serious creators & influencers</p>
                 </div>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-2 mb-6">
                   <h4 className="font-semibold text-black">Elite Features:</h4>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
@@ -3100,7 +3100,7 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Enterprise Plan */}
-              <div className="relative p-6 bg-white rounded-lg border-3 border-black">
+              <div className="relative p-2 bg-white rounded-lg border-3 border-black">
                 <div className="text-center mb-6">
                   <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-100 rounded-full mb-3">
                     <Briefcase className="h-4 w-4 text-purple-600" />
@@ -3113,7 +3113,7 @@ export default function MyCreatorProfileEnhanced() {
                   <p className="text-sm text-gray-600">For agencies & large teams</p>
                 </div>
 
-                <div className="space-y-4 mb-6">
+                <div className="space-y-2 mb-6">
                   <h4 className="font-semibold text-black">Enterprise Features:</h4>
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
@@ -3214,7 +3214,7 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Success Stories & Testimonials */}
             <div className="p-6 bg-gray-50 rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Success Stories from Premium Creators
               </h3>
@@ -3268,7 +3268,7 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Frequently Asked Questions */}
-            <div className="space-y-4">
+            <div className="space-y-2">
               <h3 className="text-lg font-bold text-black flex items-center gap-2">
                 <AlertCircle className="h-5 w-5" />
                 Frequently Asked Questions
@@ -3294,7 +3294,7 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Special Offer Banner */}
-            <div className="p-3 bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg border-2 border-black">
+            <div className="p-2 bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg border-2 border-black">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-xl font-bold text-black mb-2">Limited Time Offer!</h3>
@@ -3352,7 +3352,7 @@ export default function MyCreatorProfileEnhanced() {
             <p className="text-gray-600 mt-2">Comprehensive performance insights, audience analytics, and revenue tracking across all platforms</p>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Analytics Overview Stats */}
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
               <Card className="border-2 border-black bg-white">
@@ -3399,12 +3399,12 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Platform Performance Analysis */}
             <div className="grid grid-cols-1 gap-4">
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Activity className="h-5 w-5" />
                   Platform Performance Analysis
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -3503,12 +3503,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Audience Demographics */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Users className="h-5 w-5" />
                   Audience Demographics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div>
                     <h4 className="font-semibold text-black mb-2">Age Distribution</h4>
                     <div className="space-y-2">
@@ -3583,13 +3583,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Content Performance Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Video className="h-5 w-5" />
                 Content Performance Analytics
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Top Performing Content</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
@@ -3637,7 +3637,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Content Type Performance</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -3686,12 +3686,12 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Revenue Analytics */}
             <div className="grid grid-cols-1 gap-4">
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <DollarSign className="h-5 w-5" />
                   Revenue Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="grid grid-cols-2 gap-4">
                     <div className="text-center p-3 bg-gray-50 rounded-lg">
                       <div className="text-2xl font-bold text-black">$24.3K</div>
@@ -3761,12 +3761,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
 
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Target className="h-5 w-5" />
                   Performance Insights & Recommendations
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-3 bg-green-50 rounded-lg border border-green-200">
                     <div className="flex items-center gap-2 mb-2">
                       <TrendingUp className="h-4 w-4 text-green-600" />
@@ -3803,13 +3803,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Competitor Analysis */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users2 className="h-5 w-5" />
                 Competitive Analysis & Industry Benchmarks
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Your Position</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-green-50 rounded-lg border border-green-200">
@@ -3830,7 +3830,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Industry Averages</h4>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -3852,7 +3852,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Growth Opportunities</h4>
                   <div className="space-y-2">
                     <div className="p-2 bg-blue-50 rounded text-center">
@@ -3876,8 +3876,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Analytics Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Analytics Tools & Export Options
               </h3>
@@ -3926,8 +3926,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Real-time Performance Tracking */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Activity className="h-5 w-5" />
                 Real-Time Performance Tracking
               </h3>
@@ -4003,7 +4003,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Content Dialog */}
       <Dialog open={dialogStates.createContentDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createContentDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <div className="relative">
@@ -4015,10 +4015,10 @@ export default function MyCreatorProfileEnhanced() {
             <p className="text-gray-600 mt-2">Create engaging content with AI-powered tools, templates, and professional features</p>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Content Type Selection */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Video className="h-5 w-5" />
                 Content Type Selection
               </h3>
@@ -4049,13 +4049,13 @@ export default function MyCreatorProfileEnhanced() {
             {/* Content Creation Studio */}
             <div className="grid grid-cols-1 gap-4">
               {/* AI Content Assistant */}
-              <div className="space-y-4">
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="space-y-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Sparkles className="h-5 w-5" />
                     AI Content Assistant
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <div>
                       <Label className="text-sm font-medium text-black">Content Topic</Label>
                       <Input 
@@ -4113,8 +4113,8 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Content Templates */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Layout className="h-5 w-5" />
                     Content Templates
                   </h3>
@@ -4164,10 +4164,10 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Content Preview & Creation Tools */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {/* Content Preview */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Eye className="h-5 w-5" />
                     Content Preview
                   </h3>
@@ -4196,8 +4196,8 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Creation Tools */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Settings className="h-5 w-5" />
                     Creation Tools
                   </h3>
@@ -4230,12 +4230,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Caption & Hashtag Generator */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <MessageCircle className="h-5 w-5" />
                     Caption & Hashtags
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <div>
                       <Label className="text-sm font-medium text-black">AI-Generated Caption</Label>
                       <Textarea 
@@ -4271,13 +4271,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Publishing & Scheduling */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Globe className="h-5 w-5" />
                 Publishing & Cross-Platform Distribution
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Platform Selection</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4313,7 +4313,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Scheduling Options</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
@@ -4341,7 +4341,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Performance Prediction</h4>
                   <div className="space-y-3">
                     <div className="text-center p-3 bg-gray-50 rounded-lg border border-gray-300">
@@ -4365,13 +4365,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Content Analytics & Optimization */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
                 Content Analytics & Optimization
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Content Performance Insights</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-300">
@@ -4398,7 +4398,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">AI Content Optimization</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4428,8 +4428,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Recent Content Performance */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Activity className="h-5 w-5" />
                 Recent Content Performance
               </h3>
@@ -4520,17 +4520,17 @@ export default function MyCreatorProfileEnhanced() {
             <p className="text-gray-600 mt-2">Set up your live streaming session with professional tools and engagement features</p>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Live Stream Setup */}
             <div className="grid grid-cols-1 gap-4">
               {/* Stream Configuration */}
-              <div className="space-y-4">
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="space-y-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Settings className="h-5 w-5" />
                     Stream Configuration
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <div>
                       <Label className="text-sm font-medium text-black">Stream Title</Label>
                       <Input 
@@ -4586,12 +4586,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Technical Settings */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Monitor className="h-5 w-5" />
                     Technical Settings
                   </h3>
-                  <div className="space-y-4">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div>
                         <Label className="text-sm font-medium text-black">Video Quality</Label>
@@ -4638,10 +4638,10 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Live Preview & Analytics */}
-              <div className="space-y-4">
+              <div className="space-y-2">
                 {/* Stream Preview */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Eye className="h-5 w-5" />
                     Live Preview
                   </h3>
@@ -4670,8 +4670,8 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Stream Stats */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
                     Expected Performance
                   </h3>
@@ -4702,13 +4702,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Engagement & Monetization Features */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Heart className="h-5 w-5" />
                 Engagement & Monetization Features
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Interactive Features</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4735,7 +4735,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Monetization Tools</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4762,7 +4762,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Advanced Tools</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4792,13 +4792,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Stream Schedule */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
                 Stream Schedule & Notifications
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Schedule Options</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3">
@@ -4819,7 +4819,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Notifications</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -4849,8 +4849,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Recent Live Stream Performance */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Recent Stream Performance
               </h3>
@@ -4946,10 +4946,10 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Quick Share Options */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Zap className="h-5 w-5" />
                 Quick Share
               </h3>
@@ -4976,12 +4976,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Direct Share Links */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Link2 className="h-5 w-5" />
                 Direct Share Links
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div>
                   <Label className="text-sm font-medium text-black">Profile URL</Label>
                   <div className="flex gap-2 mt-1">
@@ -5032,8 +5032,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Custom Share Cards */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Palette className="h-5 w-5" />
                 Custom Share Cards
               </h3>
@@ -5089,12 +5089,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Email & Message Templates */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Mail className="h-5 w-5" />
                 Email & Message Templates
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div>
                   <Label className="text-sm font-medium text-black">Brand Collaboration Template</Label>
                   <Textarea
@@ -5131,8 +5131,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Share Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Share Analytics & Performance
               </h3>
@@ -5192,12 +5192,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Privacy & Share Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Share Privacy & Settings
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-sm font-medium text-black">Track Share Analytics</Label>
@@ -5270,10 +5270,10 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Profile Basic Information */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <User className="h-5 w-5" />
                 Basic Information
               </h3>
@@ -5324,8 +5324,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Profile Media */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Image className="h-5 w-5" />
                 Profile Media
               </h3>
@@ -5371,12 +5371,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Social Media Links */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Link2 className="h-5 w-5" />
                 Social Media & Links
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center gap-3">
                   <Instagram className="h-5 w-5 text-pink-500" />
                   <div className="flex-1">
@@ -5423,12 +5423,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Creator Categories & Tags */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Hash className="h-5 w-5" />
                 Creator Categories & Specialties
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div>
                   <Label className="text-sm font-medium text-black">Primary Category</Label>
                   <div className="mt-2 flex flex-wrap gap-2">
@@ -5469,12 +5469,12 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Privacy & Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Privacy & Visibility Settings
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <div>
                     <Label className="text-sm font-medium text-black">Profile Visibility</Label>
@@ -5515,8 +5515,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Creator Goals & Preferences */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Target className="h-5 w-5" />
                 Creator Goals & Preferences
               </h3>
@@ -5581,7 +5581,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* View Trends Dialog */}
       <Dialog open={dialogStates.viewTrendsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, viewTrendsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <TrendingUp className="h-6 w-6 text-black" />
@@ -5589,28 +5589,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Trending Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-pink-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-pink-300 rounded-lg text-center">
                 <Flame className="h-8 w-8 text-pink-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-pink-700">89%</div>
                 <div className="text-sm text-pink-600">Trend Match Score</div>
                 <div className="text-xs text-gray-600 mt-1">vs your content</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">247%</div>
                 <div className="text-sm text-blue-600">Growth Potential</div>
                 <div className="text-xs text-gray-600 mt-1">opportunity ranking</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <Target className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">12</div>
                 <div className="text-sm text-green-600">Hot Opportunities</div>
                 <div className="text-xs text-gray-600 mt-1">high relevance</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <Clock className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">4.7d</div>
                 <div className="text-sm text-purple-600">Avg. Trend Lifespan</div>
@@ -5620,8 +5620,8 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Current Hot Trends */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Flame className="h-5 w-5 text-red-500" />
                   Current Hot Trends
                 </h3>
@@ -5674,8 +5674,8 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Emerging Opportunities */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-blue-500" />
                   Emerging Opportunities
                 </h3>
@@ -5729,13 +5729,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Market Analysis & Predictions */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Market Analysis & Fashion Predictions
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Platform Performance</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -5776,7 +5776,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Content Type Trends</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -5801,7 +5801,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Seasonal Predictions</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 border border-blue-200 rounded">
@@ -5823,12 +5823,12 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Trending Hashtags & Keywords */}
             <div className="grid grid-cols-1 gap-4">
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Hash className="h-5 w-5" />
                   Trending Hashtags & Keywords
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div>
                     <h4 className="font-semibold text-black mb-2">Fashion Tags (This Week)</h4>
                     <div className="flex flex-wrap gap-2">
@@ -5873,12 +5873,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* AI Trend Insights */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Brain className="h-5 w-5 text-purple-500" />
                   AI Trend Insights & Recommendations
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
                     <div className="flex items-start gap-3">
                       <CheckCircle className="h-5 w-5 text-green-600 mt-0.5" />
@@ -5920,8 +5920,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Trend Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Trend Analysis Tools
               </h3>
@@ -5978,7 +5978,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Revenue Dashboard Dialog */}
       <Dialog open={dialogStates.revenueDashboardDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, revenueDashboardDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <DollarSign className="h-6 w-6 text-black" />
@@ -5986,28 +5986,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Revenue Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <DollarSign className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">$34.7K</div>
                 <div className="text-sm text-green-600">Monthly Revenue</div>
                 <div className="text-xs text-gray-600 mt-1">+89% vs last month</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">$247.3K</div>
                 <div className="text-sm text-blue-600">Total Lifetime Revenue</div>
                 <div className="text-xs text-gray-600 mt-1">since platform launch</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <PiggyBank className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">$8.4K</div>
                 <div className="text-sm text-purple-600">Average Weekly Revenue</div>
                 <div className="text-xs text-gray-600 mt-1">consistent growth</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <BarChart className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">34.8%</div>
                 <div className="text-sm text-orange-600">Profit Margin</div>
@@ -6017,12 +6017,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Revenue Streams Breakdown */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <PieChart className="h-5 w-5" />
                   Revenue Streams Breakdown
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
                     <div className="flex items-center gap-3">
                       <ShoppingCart className="h-5 w-5 text-green-600" />
@@ -6092,12 +6092,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Monthly Revenue Trend */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <BarChart className="h-5 w-5" />
                   Monthly Revenue Trend (Last 6 Months)
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-600">August 2024</span>
                     <div className="flex items-center gap-2">
@@ -6161,8 +6161,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Top Performing Products */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Crown className="h-5 w-5 text-yellow-600" />
                 Top Revenue-Generating Products & Content
               </h3>
@@ -6260,12 +6260,12 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Financial Insights & Projections */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Target className="h-5 w-5 text-blue-500" />
                   Revenue Goals & Targets
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Monthly Goal</span>
@@ -6299,12 +6299,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
 
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Calculator className="h-5 w-5 text-green-500" />
                   Revenue Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Average Order Value</span>
                     <span className="font-bold text-black">$127.50</span>
@@ -6332,12 +6332,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
 
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-purple-500" />
                   Revenue Predictions
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
                     <div className="text-sm font-medium text-green-700">Next Month Forecast</div>
                     <div className="text-lg font-bold text-green-800">$42.3K</div>
@@ -6363,8 +6363,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Revenue Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Revenue Management Tools
               </h3>
@@ -6421,7 +6421,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Audience Insights Dialog */}
       <Dialog open={dialogStates.audienceInsightsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, audienceInsightsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Users className="h-6 w-6 text-black" />
@@ -6429,28 +6429,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Audience Overview Stats */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">347.2K</div>
                 <div className="text-sm text-blue-600">Total Followers</div>
                 <div className="text-xs text-gray-600 mt-1">+12.4% this month</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <Activity className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">89.3%</div>
                 <div className="text-sm text-green-600">Engagement Rate</div>
                 <div className="text-xs text-gray-600 mt-1">above industry avg</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <Heart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">2.4M</div>
                 <div className="text-sm text-purple-600">Monthly Interactions</div>
                 <div className="text-xs text-gray-600 mt-1">likes, comments, shares</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <Globe className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">89</div>
                 <div className="text-sm text-orange-600">Countries Reached</div>
@@ -6460,12 +6460,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Audience Demographics */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Users className="h-5 w-5" />
                   Audience Demographics Breakdown
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-3">
                     <h4 className="font-semibold text-black">Age Distribution</h4>
                     <div className="space-y-2">
@@ -6544,12 +6544,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Geographic Distribution */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Globe className="h-5 w-5" />
                   Geographic Distribution
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Top Countries</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-blue-50 border border-blue-200 rounded-lg">
@@ -6627,13 +6627,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Audience Behavior & Interests */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Activity className="h-5 w-5" />
                 Audience Behavior & Interest Analysis
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Top Interests</h4>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between p-2 bg-pink-50 border border-pink-200 rounded-lg">
@@ -6659,7 +6659,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Activity Patterns</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
@@ -6682,7 +6682,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Purchase Behavior</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
@@ -6709,12 +6709,12 @@ export default function MyCreatorProfileEnhanced() {
 
             {/* Engagement & Growth Analytics */}
             <div className="grid grid-cols-1 gap-4">
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Heart className="h-5 w-5" />
                   Engagement Analytics (Last 30 Days)
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="flex justify-between items-center">
                     <span className="text-sm text-gray-600">Average Likes per Post</span>
                     <span className="font-bold text-black">24.7K</span>
@@ -6747,12 +6747,12 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
 
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <TrendingUp className="h-5 w-5" />
                   Growth & Retention Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Monthly Growth Rate</span>
@@ -6795,13 +6795,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Content Performance by Audience Segment */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Content Performance by Audience Segment
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Age Group Performance</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-pink-50 border border-pink-200 rounded-lg">
@@ -6837,7 +6837,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-black">Geographic Performance</h4>
                   <div className="space-y-3">
                     <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
@@ -6876,8 +6876,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Audience Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Audience Analysis Tools
               </h3>
@@ -6934,7 +6934,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Choose Video Dialog */}
       <Dialog open={dialogStates.chooseVideoDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, chooseVideoDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Video className="h-6 w-6 text-black" />
@@ -6942,28 +6942,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Video Library Overview */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <Video className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">847</div>
                 <div className="text-sm text-purple-600">Total Videos</div>
                 <div className="text-xs text-gray-600 mt-1">in library</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <Star className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">94.7%</div>
                 <div className="text-sm text-green-600">AI Quality Score</div>
                 <div className="text-xs text-gray-600 mt-1">average rating</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-cyan-100 border-2 border-blue-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">23</div>
                 <div className="text-sm text-blue-600">High Viral Potential</div>
                 <div className="text-xs text-gray-600 mt-1">videos ready</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <Clock className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">847h</div>
                 <div className="text-sm text-orange-600">Total Duration</div>
@@ -6973,13 +6973,13 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Top Recommended Videos */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Crown className="h-5 w-5 text-yellow-600" />
                   AI-Recommended Top Performers
                 </h3>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-3 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-4 p-2 bg-gradient-to-r from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg">
                     <div className="w-20 h-12 bg-purple-200 rounded-lg flex items-center justify-center">
                       <Video className="h-6 w-6 text-purple-700" />
                     </div>
@@ -6997,7 +6997,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-lg">
+                  <div className="flex items-center gap-4 p-2 bg-gradient-to-r from-blue-50 to-cyan-50 border-2 border-blue-200 rounded-lg">
                     <div className="w-20 h-12 bg-blue-200 rounded-lg flex items-center justify-center">
                       <Video className="h-6 w-6 text-blue-700" />
                     </div>
@@ -7015,7 +7015,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-3 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg">
+                  <div className="flex items-center gap-4 p-2 bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-lg">
                     <div className="w-20 h-12 bg-green-200 rounded-lg flex items-center justify-center">
                       <Video className="h-6 w-6 text-green-700" />
                     </div>
@@ -7033,7 +7033,7 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-4 p-3 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-lg">
+                  <div className="flex items-center gap-4 p-2 bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-lg">
                     <div className="w-20 h-12 bg-yellow-200 rounded-lg flex items-center justify-center">
                       <Video className="h-6 w-6 text-yellow-700" />
                     </div>
@@ -7054,12 +7054,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* AI Analysis & Insights */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Brain className="h-5 w-5 text-purple-600" />
                   AI Performance Analysis & Insights
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
                     <h4 className="font-semibold text-purple-800 mb-2">Optimal Posting Window</h4>
                     <div className="text-sm text-gray-700">
@@ -7125,8 +7125,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Video Categories & Filters */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Filter className="h-5 w-5" />
                 Video Categories & Smart Filters
               </h3>
@@ -7186,8 +7186,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Selection Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced AI Selection Tools
               </h3>
@@ -7244,7 +7244,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Studio Settings Dialog */}
       <Dialog open={dialogStates.studioSettingsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, studioSettingsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Settings className="h-6 w-6 text-black" />
@@ -7252,28 +7252,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Studio Configuration Overview */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Cog className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">12</div>
                 <div className="text-sm text-blue-600">AI Tools Active</div>
                 <div className="text-xs text-gray-600 mt-1">processing engines</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <Database className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">847</div>
                 <div className="text-sm text-green-600">Video Library Size</div>
                 <div className="text-xs text-gray-600 mt-1">total assets</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <Lightning className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">4.2TB</div>
                 <div className="text-sm text-purple-600">Storage Capacity</div>
                 <div className="text-xs text-gray-600 mt-1">available space</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">96.4%</div>
                 <div className="text-sm text-orange-600">Success Rate</div>
@@ -7283,12 +7283,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* AI Processing Configuration */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Brain className="h-5 w-5 text-purple-600" />
                   AI Processing Configuration
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
                     <h4 className="font-semibold text-purple-800 mb-3">Video Enhancement Settings</h4>
                     <div className="space-y-3">
@@ -7366,12 +7366,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Studio Tools Management */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Wrench className="h-5 w-5 text-gray-600" />
                   Studio Tools Management
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="grid grid-cols-1 gap-2">
                     <div className="p-3 bg-green-50 border-2 border-green-200 rounded-lg text-center">
                       <Video className="h-6 w-6 text-green-600 mx-auto mb-1" />
@@ -7441,8 +7441,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Platform Integration & Export Settings */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Share className="h-5 w-5" />
                 Platform Integration & Export Settings
               </h3>
@@ -7535,8 +7535,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Studio Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Studio Performance Analytics
               </h3>
@@ -7652,7 +7652,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Plus className="h-6 w-6 text-black" />
@@ -7660,28 +7660,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Product Management Overview */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
                 <Package className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-emerald-700">267</div>
                 <div className="text-sm text-emerald-600">Total Products</div>
                 <div className="text-xs text-gray-600 mt-1">active inventory</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">$34.7K</div>
                 <div className="text-sm text-blue-600">Monthly Revenue</div>
                 <div className="text-xs text-gray-600 mt-1">from shop sales</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <Star className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">4.9★</div>
                 <div className="text-sm text-purple-600">Avg Rating</div>
                 <div className="text-xs text-gray-600 mt-1">customer satisfaction</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <ShoppingCart className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">89.4%</div>
                 <div className="text-sm text-orange-600">Conversion Rate</div>
@@ -7691,12 +7691,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Product Creation Wizard */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Wand2 className="h-5 w-5 text-purple-600" />
                   AI-Powered Product Creation Wizard
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
                     <h4 className="font-semibold text-purple-800 mb-3">Basic Product Information</h4>
                     <div className="space-y-3">
@@ -7822,12 +7822,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Product Analytics & Performance */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <BarChart className="h-5 w-5" />
                   Product Performance Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
                     <h4 className="font-semibold text-emerald-800 mb-3">Top Performing Products</h4>
                     <div className="space-y-3">
@@ -7965,8 +7965,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Product Management Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Product Management Tools
               </h3>
@@ -8107,7 +8107,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Inventory Dialog */}
       <Dialog open={dialogStates.inventoryDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, inventoryDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Package className="h-6 w-6 text-black" />
@@ -8115,28 +8115,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Inventory Overview Dashboard */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Package className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">2,847</div>
                 <div className="text-sm text-blue-600">Total Items in Stock</div>
                 <div className="text-xs text-gray-600 mt-1">across all products</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">$347.2K</div>
                 <div className="text-sm text-green-600">Inventory Value</div>
                 <div className="text-xs text-gray-600 mt-1">total stock worth</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <AlertTriangle className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">12</div>
                 <div className="text-sm text-orange-600">Low Stock Alerts</div>
                 <div className="text-xs text-gray-600 mt-1">need reordering</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-red-50 to-pink-100 border-2 border-red-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-red-50 to-pink-100 border-2 border-red-300 rounded-lg text-center">
                 <XCircle className="h-8 w-8 text-red-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-red-700">3</div>
                 <div className="text-sm text-red-600">Out of Stock</div>
@@ -8146,12 +8146,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Real-Time Inventory Tracking */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <BarChart className="h-5 w-5 text-blue-600" />
                   Real-Time Inventory Tracking
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
                     <h4 className="font-semibold text-green-800 mb-3">High Stock Items</h4>
                     <div className="space-y-3">
@@ -8243,12 +8243,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Smart Inventory Analytics */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Brain className="h-5 w-5 text-purple-600" />
                   AI-Powered Inventory Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
                     <h4 className="font-semibold text-purple-800 mb-3">Turnover Rate Analysis</h4>
                     <div className="space-y-3">
@@ -8361,8 +8361,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Inventory Management Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Cog className="h-5 w-5" />
                 Advanced Inventory Management Tools
               </h3>
@@ -8503,7 +8503,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Shop Analytics Dialog */}
       <Dialog open={dialogStates.shopAnalyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shopAnalyticsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[75vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <BarChart className="h-6 w-6 text-black" />
@@ -8511,28 +8511,28 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-2 mt-6">
             {/* Shop Performance Overview */}
             <div className="grid grid-cols-1 gap-3">
-              <div className="p-3 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
                 <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-emerald-700">$34.7K</div>
                 <div className="text-sm text-emerald-600">Monthly Revenue</div>
                 <div className="text-xs text-gray-600 mt-1">+89% vs last month</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">8.7%</div>
                 <div className="text-sm text-blue-600">Conversion Rate</div>
                 <div className="text-xs text-gray-600 mt-1">+2.3% improvement</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
                 <ShoppingCart className="h-8 w-8 text-purple-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-purple-700">2,847</div>
                 <div className="text-sm text-purple-600">Total Orders</div>
                 <div className="text-xs text-gray-600 mt-1">this month</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
                 <Users className="h-8 w-8 text-orange-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-orange-700">97.3%</div>
                 <div className="text-sm text-orange-600">Customer Satisfaction</div>
@@ -8542,12 +8542,12 @@ export default function MyCreatorProfileEnhanced() {
 
             <div className="grid grid-cols-1 gap-4">
               {/* Sales Analytics & Revenue Breakdown */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <TrendingUp className="h-5 w-5 text-emerald-600" />
                   Sales Performance Analytics
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-emerald-50 border-2 border-emerald-200 rounded-lg">
                     <h4 className="font-semibold text-emerald-800 mb-3">Revenue Breakdown</h4>
                     <div className="space-y-3">
@@ -8655,12 +8655,12 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Customer Analytics & Insights */}
-              <div className="p-6 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                   <Users className="h-5 w-5 text-blue-600" />
                   Customer Analytics & Insights
                 </h3>
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-blue-50 border-2 border-blue-200 rounded-lg">
                     <h4 className="font-semibold text-blue-800 mb-3">Customer Demographics</h4>
                     <div className="space-y-3">
@@ -8782,8 +8782,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Analytics Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Brain className="h-5 w-5" />
                 Advanced Analytics & Insights Tools
               </h3>
@@ -8928,14 +8928,14 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* AI Pricing Results Dialog */}
       <Dialog open={dialogStates.pricingResultsDialog} onOpenChange={(open) => !open && closeDialog('pricingResultsDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Brain className="h-6 w-6 text-purple-500" />
               AI Pricing Optimization Results
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Processing Status */}
             {processingStates.aiPricing.isProcessing ? (
               <div className="text-center py-8">
@@ -8955,8 +8955,8 @@ export default function MyCreatorProfileEnhanced() {
             ) : results.pricingResults ? (
               <div className="space-y-8">
                 {/* Pricing Overview */}
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
-                  <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg border-2 border-purple-200">
+                  <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
                     <DollarSign className="h-5 w-5" />
                     AI-Optimized Pricing Strategy Overview
                   </h3>
@@ -8982,12 +8982,12 @@ export default function MyCreatorProfileEnhanced() {
 
                 {/* Current vs Optimized Strategy */}
                 <div className="grid grid-cols-1 gap-4">
-                  <div className="p-6 bg-white rounded-lg border-2 border-black">
-                    <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <div className="p-2 bg-white rounded-lg border-2 border-black">
+                    <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                       <BarChart className="h-5 w-5" />
                       Current Pricing Strategy
                     </h3>
-                    <div className="space-y-4">
+                    <div className="space-y-2">
                       <div className="p-4 bg-gray-50 border-2 border-gray-200 rounded-lg">
                         <div className="space-y-3">
                           <div className="flex justify-between">
@@ -9011,12 +9011,12 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-white rounded-lg border-2 border-black">
-                    <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <div className="p-2 bg-white rounded-lg border-2 border-black">
+                    <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                       <TrendingUp className="h-5 w-5" />
                       AI-Optimized Strategy
                     </h3>
-                    <div className="space-y-4">
+                    <div className="space-y-2">
                       <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
                         <div className="space-y-3">
                           <div className="flex justify-between">
@@ -9042,14 +9042,14 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Segment-Based Pricing */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Target className="h-5 w-5" />
                     Segment-Based Pricing Recommendations
                   </h3>
                   <div className="grid grid-cols-1 gap-4">
                     {results.pricingResults?.segmentPricing?.map((segment: any, index: number) => (
-                      <div key={index} className="p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+                      <div key={index} className="p-2 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
                         <h4 className="font-semibold text-blue-800 mb-3">{segment.segment}</h4>
                         <div className="space-y-3">
                           <div className="flex justify-between items-center">
@@ -9077,8 +9077,8 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* AI Insights & Recommendations */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Lightbulb className="h-5 w-5" />
                     AI-Powered Pricing Insights
                   </h3>
@@ -9101,8 +9101,8 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Advanced Pricing Tools */}
-                <div className="p-6 bg-white rounded-lg border-2 border-black">
-                  <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                     <Wrench className="h-5 w-5" />
                     Advanced Pricing Tools & Analytics
                   </h3>
@@ -9266,16 +9266,16 @@ export default function MyCreatorProfileEnhanced() {
               Create Fashion Challenge
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Challenge Creation Form */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <Sparkles className="h-5 w-5" />
                 Challenge Setup Studio
               </h3>
               <div className="grid grid-cols-1 gap-4">
                 {/* Challenge Details */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-2">
                     <Label htmlFor="challenge-title" className="text-sm font-medium">Challenge Title</Label>
                     <Input 
@@ -9314,7 +9314,7 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
 
                 {/* Challenge Settings */}
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="space-y-2">
                     <Label htmlFor="challenge-prizes" className="text-sm font-medium">Prize Structure</Label>
                     <Textarea 
@@ -9347,8 +9347,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Challenge Types & Templates */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Grid className="h-5 w-5" />
                 Challenge Type & Templates
               </h3>
@@ -9476,8 +9476,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Challenge Analytics & Insights */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Challenge Performance Insights
               </h3>
@@ -9559,8 +9559,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Advanced Challenge Features */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Advanced Challenge Features
               </h3>
@@ -9600,7 +9600,7 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               <div className="grid grid-cols-1 gap-4">
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">AI-Powered Features</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -9622,7 +9622,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Engagement Boosters</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -9647,8 +9647,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue & Monetization */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-yellow-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-yellow-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Challenge Monetization & ROI
               </h3>
@@ -9717,17 +9717,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Chat Room Dialog */}
       <Dialog open={dialogStates.chatRoomDialog} onOpenChange={(open) => !open && closeDialog('chatRoomDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <MessageSquare className="h-6 w-6 text-purple-500" />
               Fashion Chat Room Management
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Chat Room Overview */}
-            <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
-              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Single Personal Chat Room Overview
               </h3>
@@ -9759,8 +9759,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Chat Room Management Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Chat Room Management Tools
               </h3>
@@ -9869,8 +9869,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Recent Chat Activity */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <MessageSquare className="h-5 w-5" />
                 Recent Chat Activity & Highlights
               </h3>
@@ -9926,13 +9926,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Community Guidelines & Rules */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Community Guidelines & Moderation
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Active Chat Rules</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2 p-2 bg-green-50 rounded">
@@ -9958,7 +9958,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Auto-Moderation Stats</h4>
                   <div className="space-y-3">
                     <div className="flex justify-between items-center p-2 bg-blue-50 rounded">
@@ -9983,13 +9983,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Engagement Features */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Zap className="h-5 w-5" />
                 Chat Engagement Features
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Premium Features</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10011,7 +10011,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Interactive Tools</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10033,7 +10033,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Revenue Features</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10058,8 +10058,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Chat Performance Analytics */}
-            <div className="p-3 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
-              <h3 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border-2 border-blue-200">
+              <h3 className="text-lg font-bold text-blue-800 mb-2 flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
                 Chat Performance Analytics
               </h3>
@@ -10131,17 +10131,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Host Watch Party Dialog */}
       <Dialog open={dialogStates.watchPartyDialog} onOpenChange={(open) => !open && closeDialog('watchPartyDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Tv className="h-6 w-6 text-orange-500" />
               Fashion Watch Party Management
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Watch Party Overview */}
-            <div className="p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
-              <h3 className="text-lg font-bold text-orange-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
+              <h3 className="text-lg font-bold text-orange-800 mb-2 flex items-center gap-2">
                 <Tv className="h-5 w-5" />
                 Single Personal Watch Party Overview
               </h3>
@@ -10173,8 +10173,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Watch Party Controls */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Watch Party Control Center
               </h3>
@@ -10283,13 +10283,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Content & Scheduling */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Video className="h-5 w-5" />
                 Content Library & Scheduling
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Upcoming Watch Parties</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -10330,22 +10330,22 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Content Categories</h4>
                   <div className="grid grid-cols-1 gap-2">
-                    <div className="p-3 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
                       <div className="text-lg font-bold text-red-700">24</div>
                       <div className="text-sm text-red-600">Fashion Shows</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
                       <div className="text-lg font-bold text-blue-700">18</div>
                       <div className="text-sm text-blue-600">Style Tutorials</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
                       <div className="text-lg font-bold text-purple-700">12</div>
                       <div className="text-sm text-purple-600">Designer Docs</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
                       <div className="text-lg font-bold text-green-700">31</div>
                       <div className="text-sm text-green-600">Trend Analysis</div>
                     </div>
@@ -10369,13 +10369,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Interactive Features */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Zap className="h-5 w-5" />
                 Interactive Watch Party Features
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-3 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
+                <div className="p-2 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
                   <h4 className="font-semibold text-pink-800 mb-3">Virtual Gifting System</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10400,7 +10400,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Live Interaction Tools</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10425,7 +10425,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Shopping Integration</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10453,13 +10453,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Member Management & Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Member Management & Watch Analytics
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recent Watch Activity</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
@@ -10508,7 +10508,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Watch Party Analytics</h4>
                   <div className="grid grid-cols-1 gap-2">
                     <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
@@ -10551,8 +10551,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Performance & Revenue Analytics */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Watch Party Performance & Revenue Analytics
               </h3>
@@ -10624,17 +10624,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Live Dialog */}
       <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => !open && closeDialog('goLiveDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Radio className="h-6 w-6 text-red-500" />
               Fashion Live Streaming Studio
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Live Streaming Overview */}
-            <div className="p-3 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border-2 border-red-200">
-              <h3 className="text-lg font-bold text-red-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border-2 border-red-200">
+              <h3 className="text-lg font-bold text-red-800 mb-2 flex items-center gap-2">
                 <Radio className="h-5 w-5" />
                 Live Streaming Dashboard Overview
               </h3>
@@ -10666,8 +10666,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Live Stream Controls */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Live Stream Control Center
               </h3>
@@ -10776,13 +10776,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Stream Setup & Configuration */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Video className="h-5 w-5" />
                 Professional Stream Setup
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Camera Configuration</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -10823,10 +10823,10 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Audio & Lighting</h4>
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                       <h5 className="font-medium text-blue-800 mb-2">Audio Setup</h5>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
@@ -10844,7 +10844,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
+                    <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
                       <h5 className="font-medium text-yellow-800 mb-2">Lighting Control</h5>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
@@ -10881,13 +10881,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Live Interaction Features */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Live Interaction & Monetization
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-3 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
+                <div className="p-2 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
                   <h4 className="font-semibold text-pink-800 mb-3">Real-Time Chat & Gifts</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10912,7 +10912,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Live Shopping Experience</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10937,7 +10937,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Audience Engagement</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -10965,13 +10965,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Stream Analytics & Insights */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <BarChart3 className="h-5 w-5" />
                 Live Stream Analytics & Performance
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Stream Performance History</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
@@ -11020,7 +11020,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Performance Metrics</h4>
                   <div className="grid grid-cols-1 gap-2">
                     <div className="p-3 bg-red-50 rounded-lg border border-red-200">
@@ -11067,13 +11067,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Scheduled Streams & Content Planning */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
                 Scheduled Streams & Content Calendar
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Upcoming Scheduled Streams</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -11114,25 +11114,25 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Stream Content Templates</h4>
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="p-3 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
                       <div className="font-medium text-red-800">Fashion Review Stream</div>
                       <div className="text-sm text-red-600">2-3 hours • High engagement</div>
                       <div className="text-xs text-gray-500">Avg revenue: $245</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
                       <div className="font-medium text-blue-800">Live Shopping Session</div>
                       <div className="text-sm text-blue-600">1-2 hours • High conversion</div>
                       <div className="text-xs text-gray-500">Avg revenue: $312</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
                       <div className="font-medium text-purple-800">Styling Challenge</div>
                       <div className="text-sm text-purple-600">2-4 hours • Very high engagement</div>
                       <div className="text-xs text-gray-500">Avg revenue: $189</div>
                     </div>
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
                       <div className="font-medium text-green-800">Q&A with Followers</div>
                       <div className="text-sm text-green-600">1-1.5 hours • Personal connection</div>
                       <div className="text-xs text-gray-500">Avg revenue: $127</div>
@@ -11157,8 +11157,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Live Stream Success Analytics */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Live Streaming Success Metrics
               </h3>
@@ -11230,17 +11230,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Withdraw Earnings Dialog */}
       <Dialog open={dialogStates.withdrawDialog} onOpenChange={(open) => !open && closeDialog('withdrawDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <DollarSign className="h-6 w-6 text-emerald-500" />
               Fashion Creator Earnings Withdrawal Center
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Earnings Overview */}
-            <div className="p-3 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border-2 border-emerald-200">
-              <h3 className="text-lg font-bold text-emerald-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border-2 border-emerald-200">
+              <h3 className="text-lg font-bold text-emerald-800 mb-2 flex items-center gap-2">
                 <Wallet className="h-5 w-5" />
                 Available Earnings Overview
               </h3>
@@ -11272,13 +11272,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Withdrawal Methods */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <CreditCard className="h-5 w-5" />
                 Withdrawal Methods & Processing
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Bank Transfer (ACH)</h4>
                   <div className="space-y-2 text-sm mb-4">
                     <div className="flex items-center gap-2">
@@ -11303,7 +11303,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Instant Transfer</h4>
                   <div className="space-y-2 text-sm mb-4">
                     <div className="flex items-center gap-2">
@@ -11328,7 +11328,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Digital Wallet</h4>
                   <div className="space-y-2 text-sm mb-4">
                     <div className="flex items-center gap-2">
@@ -11375,13 +11375,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Withdrawal Form */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Send className="h-5 w-5" />
                 Create Withdrawal Request
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div>
                     <Label className="text-sm font-medium text-black mb-2 block">Withdrawal Amount</Label>
                     <div className="relative">
@@ -11415,7 +11415,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <h4 className="font-semibold text-gray-800 mb-3">Withdrawal Summary</h4>
                     <div className="space-y-2 text-sm">
@@ -11465,13 +11465,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Recent Withdrawals & History */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <History className="h-5 w-5" />
                 Withdrawal History & Transaction Records
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recent Withdrawals</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
                     <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
@@ -11520,7 +11520,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Withdrawal Analytics</h4>
                   <div className="grid grid-cols-1 gap-2">
                     <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
@@ -11567,13 +11567,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Security & Verification */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Security & Verification Status
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Identity Verification</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -11596,7 +11596,7 @@ export default function MyCreatorProfileEnhanced() {
                   <Badge className="mt-3 bg-green-100 text-green-700">Fully Verified</Badge>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Account Security</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -11619,7 +11619,7 @@ export default function MyCreatorProfileEnhanced() {
                   <Badge className="mt-3 bg-blue-100 text-blue-700">Secure</Badge>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Withdrawal Limits</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
@@ -11645,8 +11645,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Earnings Breakdown */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Earnings Breakdown & Revenue Sources
               </h3>
@@ -11718,17 +11718,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Tax Report Dialog */}
       <Dialog open={dialogStates.taxReportDialog} onOpenChange={(open) => !open && closeDialog('taxReportDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <FileText className="h-6 w-6 text-blue-500" />
               Fashion Creator Tax Reporting Center
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Tax Overview */}
-            <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
-              <h3 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
+              <h3 className="text-lg font-bold text-blue-800 mb-2 flex items-center gap-2">
                 <Receipt className="h-5 w-5" />
                 Tax Year 2024 Overview
               </h3>
@@ -11760,13 +11760,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Income Breakdown */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Income Sources & Documentation
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Revenue by Source</h4>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
@@ -11819,7 +11819,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Business Expenses</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
@@ -11876,13 +11876,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Tax Documents & Forms */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <FileText className="h-5 w-5" />
                 Tax Documents & Forms Management
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Income Documents</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -11908,7 +11908,7 @@ export default function MyCreatorProfileEnhanced() {
                   </Button>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Expense Receipts</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -11934,7 +11934,7 @@ export default function MyCreatorProfileEnhanced() {
                   </Button>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Tax Forms</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -11982,13 +11982,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Quarterly Estimates & Planning */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Calendar className="h-5 w-5" />
                 Quarterly Estimates & Tax Planning
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">2024 Quarterly Payments</h4>
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
@@ -12037,7 +12037,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">2025 Tax Planning</h4>
                   <div className="grid grid-cols-1 gap-3">
                     <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -12082,13 +12082,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Professional Tax Services */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Professional Tax Services & Support
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Current CPA</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12113,7 +12113,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Tax Software Integration</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12138,7 +12138,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Tax Education</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12166,8 +12166,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Tax Compliance & Audit Protection */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <Shield className="h-5 w-5" />
                 Tax Compliance & Audit Protection
               </h3>
@@ -12239,17 +12239,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create NFT Dialog */}
       <Dialog open={dialogStates.nftMintDialog} onOpenChange={(open) => !open && closeDialog('nftMintDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Palette className="h-6 w-6 text-purple-500" />
               Fashion Creator NFT Creation Studio
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* NFT Collection Overview */}
-            <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
-              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
                 <Diamond className="h-5 w-5" />
                 Your NFT Collection Overview
               </h3>
@@ -12281,13 +12281,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* NFT Creation Form */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Wand2 className="h-5 w-5" />
                 Create New Fashion NFT
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div>
                     <Label className="text-sm font-medium text-black mb-2 block">NFT Title</Label>
                     <Input 
@@ -12358,7 +12358,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <h4 className="font-semibold text-gray-800 mb-3">Upload Artwork</h4>
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
@@ -12426,13 +12426,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Blockchain & Marketplace Options */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Globe className="h-5 w-5" />
                 Blockchain & Marketplace Settings
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
                   <h4 className="font-semibold text-blue-800 mb-3">Blockchain Network</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12453,7 +12453,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Marketplace Distribution</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12474,7 +12474,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
                   <h4 className="font-semibold text-purple-800 mb-3">Sale Settings</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
@@ -12517,13 +12517,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Existing NFT Collection */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Diamond className="h-5 w-5" />
                 Your Current NFT Collection
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recent NFTs</h4>
                   <div className="space-y-3 max-h-48 overflow-y-auto">
                     <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
@@ -12576,7 +12576,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Collection Analytics</h4>
                   <div className="grid grid-cols-1 gap-2">
                     <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
@@ -12641,8 +12641,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* NFT Utility & Benefits */}
-            <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
-              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
                 <Crown className="h-5 w-5" />
                 NFT Utility & Exclusive Benefits
               </h3>
@@ -12714,17 +12714,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Affiliate Programs Dialog */}
       <Dialog open={dialogStates.affiliateDialog} onOpenChange={(open) => !open && closeDialog('affiliateDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Link2 className="h-6 w-6 text-orange-500" />
               Fashion Creator Affiliate Marketing Center
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Affiliate Performance Overview */}
-            <div className="p-3 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border-2 border-orange-200">
-              <h3 className="text-lg font-bold text-orange-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border-2 border-orange-200">
+              <h3 className="text-lg font-bold text-orange-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Affiliate Performance Overview
               </h3>
@@ -12756,17 +12756,17 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Active Affiliate Programs */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Store className="h-5 w-5" />
                 Active Affiliate Programs & Partnerships
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="grid grid-cols-1 gap-4">
                   <div className="space-y-3">
                     <h4 className="font-semibold text-gray-800">Top Performing Programs</h4>
                     <div className="space-y-2">
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
                           #1
                         </div>
@@ -12778,7 +12778,7 @@ export default function MyCreatorProfileEnhanced() {
                         <Badge className="bg-green-100 text-green-700">Elite Tier</Badge>
                       </div>
 
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
                           #2
                         </div>
@@ -12790,7 +12790,7 @@ export default function MyCreatorProfileEnhanced() {
                         <Badge className="bg-blue-100 text-blue-700">Premium</Badge>
                       </div>
 
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
                           #3
                         </div>
@@ -12802,7 +12802,7 @@ export default function MyCreatorProfileEnhanced() {
                         <Badge className="bg-purple-100 text-purple-700">Luxury</Badge>
                       </div>
 
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-orange-50 to-red-50 rounded-lg border border-orange-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center text-white font-bold">
                           #4
                         </div>
@@ -12864,16 +12864,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Available Programs & Applications */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Plus className="h-5 w-5" />
                 Available Programs & New Applications
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recommended Programs</h4>
                   <div className="space-y-3 max-h-64 overflow-y-auto">
-                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-gold-50 to-yellow-50 rounded-lg border border-yellow-200">
+                    <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-gold-50 to-yellow-50 rounded-lg border border-yellow-200">
                       <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-gold-500 rounded-lg flex items-center justify-center">
                         <Crown className="h-5 w-5 text-white" />
                       </div>
@@ -12887,7 +12887,7 @@ export default function MyCreatorProfileEnhanced() {
                       </Button>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
+                    <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border border-pink-200">
                       <div className="w-10 h-10 bg-gradient-to-br from-pink-400 to-rose-500 rounded-lg flex items-center justify-center">
                         <Sparkles className="h-5 w-5 text-white" />
                       </div>
@@ -12901,7 +12901,7 @@ export default function MyCreatorProfileEnhanced() {
                       </Button>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
+                    <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
                       <div className="w-10 h-10 bg-gradient-to-br from-emerald-400 to-green-500 rounded-lg flex items-center justify-center">
                         <Leaf className="h-5 w-5 text-white" />
                       </div>
@@ -12915,7 +12915,7 @@ export default function MyCreatorProfileEnhanced() {
                       </Button>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-200">
+                    <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border border-indigo-200">
                       <div className="w-10 h-10 bg-gradient-to-br from-indigo-400 to-purple-500 rounded-lg flex items-center justify-center">
                         <Zap className="h-5 w-5 text-white" />
                       </div>
@@ -12931,7 +12931,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Application Status</h4>
                   <div className="space-y-2">
                     <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
@@ -12987,13 +12987,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Link Management & Tracking */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Link2 className="h-5 w-5" />
                 Affiliate Link Management & Tracking
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Link Generator</h4>
                   <div className="space-y-3">
                     <div>
@@ -13044,7 +13044,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recent Links</h4>
                   <div className="space-y-2 max-h-64 overflow-y-auto">
                     <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
@@ -13109,8 +13109,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Commission Tracking & Payouts */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Commission Tracking & Payout Management
               </h3>
@@ -13182,17 +13182,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Token Drop Dialog */}
       <Dialog open={dialogStates.tokenDropDialog} onOpenChange={(open) => !open && closeDialog('tokenDropDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Coins className="h-6 w-6 text-yellow-500" />
               Creator Token Drop & Economics Center
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Token Economy Overview */}
-            <div className="p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
-              <h3 className="text-lg font-bold text-yellow-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 Token Economy Performance Overview
               </h3>
@@ -13224,13 +13224,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Create New Token Drop */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Rocket className="h-5 w-5" />
                 Create New Token Drop Campaign
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div>
                     <Label className="text-sm font-medium text-black mb-2 block">Drop Campaign Name</Label>
                     <Input 
@@ -13318,7 +13318,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
                     <h4 className="font-semibold text-gray-800 mb-3">Token Utilities & Benefits</h4>
                     <div className="space-y-2">
@@ -13406,17 +13406,17 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Active Token Drops */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Clock className="h-5 w-5" />
                 Active & Scheduled Token Drops
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-2">
                 <div className="grid grid-cols-1 gap-4">
                   <div className="space-y-3">
                     <h4 className="font-semibold text-gray-800">Current Active Drops</h4>
                     <div className="space-y-2">
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-lg flex items-center justify-center text-white font-bold">
                           LIVE
                         </div>
@@ -13428,7 +13428,7 @@ export default function MyCreatorProfileEnhanced() {
                         <Badge className="bg-green-100 text-green-700">Active</Badge>
                       </div>
 
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3 p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                         <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-lg flex items-center justify-center text-white font-bold">
                           WL
                         </div>
@@ -13494,16 +13494,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Token Holder Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Token Holder Community Analytics
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Holder Demographics</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-sm font-medium text-blue-800">Top Token Holders</span>
                         <span className="text-xs text-blue-600">272 total holders</span>
@@ -13544,7 +13544,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Token Utility Usage</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
@@ -13592,8 +13592,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue Distribution & Rewards */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Token Revenue Distribution & Holder Rewards
               </h3>
@@ -13665,17 +13665,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Token Analytics Dialog */}
       <Dialog open={dialogStates.tokenAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('tokenAnalyticsDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <TrendingUp className="h-6 w-6 text-yellow-500" />
               Advanced Token Analytics & Performance Dashboard
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Token Performance Overview */}
-            <div className="p-3 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
-              <h3 className="text-lg font-bold text-yellow-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-amber-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
                 <BarChart className="h-5 w-5" />
                 Token Performance & Market Analytics
               </h3>
@@ -13707,16 +13707,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Price History & Charts */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <LineChart className="h-5 w-5" />
                 Price History & Technical Analysis
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Price Performance (30 Days)</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <div className="grid grid-cols-3 gap-4">
                         <div className="text-center">
                           <div className="text-lg font-bold text-green-700">$147.24</div>
@@ -13757,7 +13757,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Technical Indicators</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -13819,16 +13819,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Holder Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Token Holder Demographics & Behavior Analysis
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Holder Distribution</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
                       <h5 className="font-medium text-purple-800 mb-2">Holdings by Size</h5>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
@@ -13874,7 +13874,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Holder Behavior Metrics</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -13936,8 +13936,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue & Yield Analytics */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Token Revenue & Yield Performance Analytics
               </h3>
@@ -14012,16 +14012,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Transaction Analytics */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Activity className="h-5 w-5" />
                 Transaction Analytics & Trading Patterns
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Transaction Volume (7 Days)</h4>
                   <div className="space-y-2">
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                       <div className="grid grid-cols-2 gap-4">
                         <div>
                           <div className="text-lg font-bold text-blue-700">1,247</div>
@@ -14051,7 +14051,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Trading Patterns</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
@@ -14095,13 +14095,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Predictive Analytics */}
-            <div className="p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
-              <h3 className="text-lg font-bold text-indigo-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
+              <h3 className="text-lg font-bold text-indigo-800 mb-2 flex items-center gap-2">
                 <Sparkles className="h-5 w-5" />
                 AI-Powered Predictive Analytics & Forecasting
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Price Predictions (Next 30 Days)</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -14144,7 +14144,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Growth Predictions</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -14228,17 +14228,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Charity Management Dialog */}
       <Dialog open={dialogStates.charityDialog} onOpenChange={(open) => !open && closeDialog('charityDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Heart className="h-6 w-6 text-green-500" />
               Comprehensive Charity Management & Impact Dashboard
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Charity Impact Overview */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <HandHeart className="h-5 w-5" />
                 Charity Impact & Donation Analytics
               </h3>
@@ -14270,16 +14270,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Active Charitable Causes */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Heart className="h-5 w-5" />
                 Active Charitable Causes & Organizations
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Primary Supported Causes</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                       <div className="flex justify-between items-start mb-2">
                         <h5 className="font-bold text-blue-800">Clean Water Global Initiative</h5>
                         <Badge className="bg-blue-100 text-blue-700">Active</Badge>
@@ -14305,7 +14305,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
                       <div className="flex justify-between items-start mb-2">
                         <h5 className="font-bold text-purple-800">Youth Education Foundation</h5>
                         <Badge className="bg-purple-100 text-purple-700">Active</Badge>
@@ -14331,7 +14331,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <div className="flex justify-between items-start mb-2">
                         <h5 className="font-bold text-green-800">Environmental Conservation Alliance</h5>
                         <Badge className="bg-green-100 text-green-700">Active</Badge>
@@ -14359,7 +14359,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Donation Analytics & Insights</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -14433,8 +14433,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Fundraising & Community Engagement */}
-            <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
-              <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
                 <Users className="h-5 w-5" />
                 Community Fundraising & Engagement Analytics
               </h3>
@@ -14509,16 +14509,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Donation Management Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Donation Management & Automation Tools
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Automated Giving Settings</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <h5 className="font-medium text-green-800 mb-2">Revenue-Based Donations</h5>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -14556,7 +14556,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Impact Tracking & Reporting</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
@@ -14608,13 +14608,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Charity Discovery & Recommendations */}
-            <div className="p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
-              <h3 className="text-lg font-bold text-indigo-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
+              <h3 className="text-lg font-bold text-indigo-800 mb-2 flex items-center gap-2">
                 <Sparkles className="h-5 w-5" />
                 AI-Powered Charity Discovery & Recommendations
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Recommended New Causes</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -14652,7 +14652,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Optimization Insights</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -14744,17 +14744,17 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Revenue Analytics Dialog */}
       <Dialog open={dialogStates.revenueAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('revenueAnalyticsDialog')}>
-        <DialogContent className="max-w-3xl max-h-[75vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <BarChart3 className="h-6 w-6 text-green-500" />
               Comprehensive Revenue Analytics & Financial Intelligence Dashboard
             </DialogTitle>
           </DialogHeader>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {/* Revenue Performance Overview */}
-            <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-              <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+              <h3 className="text-lg font-bold text-green-800 mb-2 flex items-center gap-2">
                 <DollarSign className="h-5 w-5" />
                 Revenue Performance & Growth Analytics
               </h3>
@@ -14786,16 +14786,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue Stream Breakdown */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Store className="h-5 w-5" />
                 Detailed Revenue Stream Analysis & Performance
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Primary Revenue Sources</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
+                    <div className="p-2 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border border-emerald-200">
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex items-center gap-2">
                           <Store className="h-5 w-5 text-emerald-600" />
@@ -14824,7 +14824,7 @@ export default function MyCreatorProfileEnhanced() {
                       <Progress value={53} className="h-2" />
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
+                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex items-center gap-2">
                           <Users className="h-5 w-5 text-blue-600" />
@@ -14853,7 +14853,7 @@ export default function MyCreatorProfileEnhanced() {
                       <Progress value={27} className="h-2" />
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
+                    <div className="p-2 bg-gradient-to-r from-orange-50 to-yellow-50 rounded-lg border border-orange-200">
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex items-center gap-2">
                           <Link2 className="h-5 w-5 text-orange-600" />
@@ -14882,7 +14882,7 @@ export default function MyCreatorProfileEnhanced() {
                       <Progress value={14} className="h-2" />
                     </div>
                     
-                    <div className="p-3 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
+                    <div className="p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg border border-purple-200">
                       <div className="flex justify-between items-start mb-2">
                         <div className="flex items-center gap-2">
                           <Palette className="h-5 w-5 text-purple-600" />
@@ -14913,7 +14913,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Financial Analytics & Insights</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
@@ -14987,8 +14987,8 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Token Economy Analytics */}
-            <div className="p-3 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
-              <h3 className="text-lg font-bold text-yellow-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
                 <Coins className="h-5 w-5" />
                 Creator Token Economy & Financial Analysis
               </h3>
@@ -15063,13 +15063,13 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Revenue Forecasting & Projections */}
-            <div className="p-3 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
-              <h3 className="text-lg font-bold text-indigo-800 mb-4 flex items-center gap-2">
+            <div className="p-2 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg border-2 border-indigo-200">
+              <h3 className="text-lg font-bold text-indigo-800 mb-2 flex items-center gap-2">
                 <TrendingUp className="h-5 w-5" />
                 AI-Powered Revenue Forecasting & Growth Projections
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Revenue Projections</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -15140,7 +15140,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-indigo-800">Growth Opportunities & Optimization</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-white rounded-lg border border-indigo-200">
@@ -15214,16 +15214,16 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Financial Management Tools */}
-            <div className="p-6 bg-white rounded-lg border-2 border-black">
-              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Settings className="h-5 w-5" />
                 Revenue Management & Financial Control Tools
               </h3>
               <div className="grid grid-cols-1 gap-4">
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Payment & Withdrawal Management</h4>
                   <div className="space-y-3">
-                    <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200">
                       <h5 className="font-medium text-green-800 mb-2">Available Balances</h5>
                       <div className="space-y-2">
                         <div className="flex justify-between items-center">
@@ -15265,7 +15265,7 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Tax Management & Reporting</h4>
                   <div className="space-y-3">
                     <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
