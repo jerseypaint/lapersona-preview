@@ -1157,38 +1157,41 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Video Studio Tab */}
-          <TabsContent value="video-studio" className="space-y-2">
+          <TabsContent value="video-studio" className="space-y-6">
             {/* Studio Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <Video className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">89</div>
-                  <div className="text-sm text-black">Videos Created</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-purple-500 bg-gradient-to-br from-purple-50 to-indigo-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Video className="h-10 w-10 text-purple-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-purple-800">89</div>
+                  <div className="text-sm font-semibold text-purple-700">Videos Created</div>
                   <div className="text-xs text-gray-600 mt-1">this month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <Sparkles className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">347</div>
-                  <div className="text-sm text-black">AI Enhancements</div>
+              
+              <Card className="border-2 border-yellow-500 bg-gradient-to-br from-yellow-50 to-orange-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Sparkles className="h-10 w-10 text-yellow-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-yellow-800">347</div>
+                  <div className="text-sm font-semibold text-yellow-700">AI Enhancements</div>
                   <div className="text-xs text-gray-600 mt-1">total processed</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <TrendingUp className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">96.4%</div>
-                  <div className="text-sm text-black">Success Rate</div>
+              
+              <Card className="border-2 border-green-500 bg-gradient-to-br from-green-50 to-emerald-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <TrendingUp className="h-10 w-10 text-green-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-green-800">96.4%</div>
+                  <div className="text-sm font-semibold text-green-700">Success Rate</div>
                   <div className="text-xs text-gray-600 mt-1">viral predictions</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-black bg-white">
-                <CardContent className="p-4 text-center">
-                  <Clock className="h-8 w-8 text-black mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-black">2.4h</div>
-                  <div className="text-sm text-black">Time Saved</div>
+              
+              <Card className="border-2 border-blue-500 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Clock className="h-10 w-10 text-blue-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-blue-800">2.4h</div>
+                  <div className="text-sm font-semibold text-blue-700">Time Saved</div>
                   <div className="text-xs text-gray-600 mt-1">per video avg</div>
                 </CardContent>
               </Card>
