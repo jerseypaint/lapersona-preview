@@ -11097,25 +11097,25 @@ export default function MyCreatorProfileEnhanced() {
                 <Wallet className="h-5 w-5" />
                 Available Earnings Overview
               </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-4">
-                <div className="text-center p-3 bg-white rounded-lg border border-emerald-300">
-                  <div className="text-2xl font-bold text-emerald-700">$34,726.89</div>
-                  <div className="text-sm text-emerald-600">Total Available</div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-emerald-300">
+                  <div className="text-lg font-bold text-emerald-700">$34,726.89</div>
+                  <div className="text-xs text-emerald-600">Total Available</div>
                   <div className="text-xs text-gray-500">Ready for withdrawal</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
-                  <div className="text-2xl font-bold text-blue-700">$8,234.15</div>
-                  <div className="text-sm text-blue-600">Pending Settlement</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">$8,234.15</div>
+                  <div className="text-xs text-blue-600">Pending Settlement</div>
                   <div className="text-xs text-gray-500">Available in 2-3 days</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
-                  <div className="text-2xl font-bold text-purple-700">$147.24</div>
-                  <div className="text-sm text-purple-600">Token Balance</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">$147.24</div>
+                  <div className="text-xs text-purple-600">Token Balance</div>
                   <div className="text-xs text-gray-500">4,892 tokens</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
-                  <div className="text-2xl font-bold text-orange-700">$187,492.34</div>
-                  <div className="text-sm text-orange-600">Lifetime Earnings</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-orange-300">
+                  <div className="text-lg font-bold text-orange-700">$187,492.34</div>
+                  <div className="text-xs text-orange-600">Lifetime Earnings</div>
                   <div className="text-xs text-gray-500">All-time total</div>
                 </div>
               </div>
@@ -11130,7 +11130,7 @@ export default function MyCreatorProfileEnhanced() {
                 <CreditCard className="h-5 w-5" />
                 Withdrawal Methods & Processing
               </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-4">
                 <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Bank Transfer (ACH)</h4>
                   <div className="space-y-2 text-sm mb-4">
@@ -11207,22 +11207,22 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
               
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                <Button variant="outline" className="border-green-500 text-green-600 hover:bg-green-50 flex items-center gap-2">
-                  <Plus className="h-4 w-4" />
-                  <span className="text-sm">Add Bank Account</span>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                <Button variant="outline" className="border-green-500 text-green-600 no-hover-button flex items-center gap-1 text-xs p-2">
+                  <Plus className="h-3 w-3" />
+                  <span>Add Bank</span>
                 </Button>
-                <Button variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2">
-                  <CreditCard className="h-4 w-4" />
-                  <span className="text-sm">Add Debit Card</span>
+                <Button variant="outline" className="border-blue-500 text-blue-600 no-hover-button flex items-center gap-1 text-xs p-2">
+                  <CreditCard className="h-3 w-3" />
+                  <span>Add Card</span>
                 </Button>
-                <Button variant="outline" className="border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2">
-                  <Wallet className="h-4 w-4" />
-                  <span className="text-sm">Add Digital Wallet</span>
+                <Button variant="outline" className="border-purple-500 text-purple-600 no-hover-button flex items-center gap-1 text-xs p-2">
+                  <Wallet className="h-3 w-3" />
+                  <span>Add Wallet</span>
                 </Button>
-                <Button variant="outline" className="border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2">
-                  <Settings className="h-4 w-4" />
-                  <span className="text-sm">Manage Methods</span>
+                <Button variant="outline" className="border-orange-500 text-orange-600 no-hover-button flex items-center gap-1 text-xs p-2">
+                  <Settings className="h-3 w-3" />
+                  <span>Manage</span>
                 </Button>
               </div>
             </div>
@@ -11233,7 +11233,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Send className="h-5 w-5" />
                 Create Withdrawal Request
               </h3>
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
                 <div className="space-y-2">
                   <div>
                     <Label className="text-sm font-medium text-black mb-2 block">Withdrawal Amount</Label>
@@ -11299,16 +11299,16 @@ export default function MyCreatorProfileEnhanced() {
                   <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
                     <h5 className="font-medium text-blue-800 mb-2">Quick Amount Options</h5>
                     <div className="grid grid-cols-2 gap-2">
-                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 no-hover-button text-xs">
                         $1,000
                       </Button>
-                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 no-hover-button text-xs">
                         $5,000
                       </Button>
-                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 hover:bg-blue-50">
+                      <Button size="sm" variant="outline" className="border-blue-500 text-blue-600 no-hover-button text-xs">
                         $10,000
                       </Button>
-                      <Button size="sm" variant="outline" className="border-emerald-500 text-emerald-600 hover:bg-emerald-50">
+                      <Button size="sm" variant="outline" className="border-emerald-500 text-emerald-600 no-hover-button text-xs">
                         All Available
                       </Button>
                     </div>
@@ -11323,7 +11323,7 @@ export default function MyCreatorProfileEnhanced() {
                 <History className="h-5 w-5" />
                 Withdrawal History & Transaction Records
               </h3>
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Recent Withdrawals</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
@@ -11375,25 +11375,25 @@ export default function MyCreatorProfileEnhanced() {
 
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Withdrawal Analytics</h4>
-                  <div className="grid grid-cols-1 gap-2">
-                    <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-200">
-                      <div className="text-lg font-bold text-emerald-700">$26,550</div>
-                      <div className="text-sm text-emerald-600">This Month</div>
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                    <div className="p-2 bg-emerald-50 rounded-lg border border-emerald-200">
+                      <div className="text-sm font-bold text-emerald-700">$26,550</div>
+                      <div className="text-xs text-emerald-600">This Month</div>
                       <div className="text-xs text-gray-500">4 withdrawals</div>
                     </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <div className="text-lg font-bold text-blue-700">$142,350</div>
-                      <div className="text-sm text-blue-600">This Year</div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">$142,350</div>
+                      <div className="text-xs text-blue-600">This Year</div>
                       <div className="text-xs text-gray-500">47 withdrawals</div>
                     </div>
-                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
-                      <div className="text-lg font-bold text-purple-700">$6,628</div>
-                      <div className="text-sm text-purple-600">Avg Per Withdrawal</div>
+                    <div className="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-sm font-bold text-purple-700">$6,628</div>
+                      <div className="text-xs text-purple-600">Avg Per Withdrawal</div>
                       <div className="text-xs text-gray-500">Based on last 12 months</div>
                     </div>
-                    <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
-                      <div className="text-lg font-bold text-orange-700">1.8 days</div>
-                      <div className="text-sm text-orange-600">Avg Processing Time</div>
+                    <div className="p-2 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-sm font-bold text-orange-700">1.8 days</div>
+                      <div className="text-xs text-orange-600">Avg Processing Time</div>
                       <div className="text-xs text-gray-500">Bank transfers</div>
                     </div>
                   </div>
@@ -11425,7 +11425,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Shield className="h-5 w-5" />
                 Security & Verification Status
               </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
                 <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
                   <h4 className="font-semibold text-green-800 mb-3">Identity Verification</h4>
                   <div className="space-y-2 text-sm">
@@ -11503,26 +11503,26 @@ export default function MyCreatorProfileEnhanced() {
                 <TrendingUp className="h-5 w-5" />
                 Earnings Breakdown & Revenue Sources
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
-                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
-                  <div className="text-xl font-bold text-green-700">$18,400</div>
-                  <div className="text-sm text-green-600">Shop Sales</div>
-                  <div className="text-xs text-gray-500">53% of total earnings</div>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">$18,400</div>
+                  <div className="text-xs text-green-600">Shop Sales</div>
+                  <div className="text-xs text-gray-500">53% of total</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
-                  <div className="text-xl font-bold text-blue-700">$9,200</div>
-                  <div className="text-sm text-blue-600">Sponsorships</div>
-                  <div className="text-xs text-gray-500">27% of total earnings</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">$9,200</div>
+                  <div className="text-xs text-blue-600">Sponsorships</div>
+                  <div className="text-xs text-gray-500">27% of total</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
-                  <div className="text-xl font-bold text-orange-700">$4,700</div>
-                  <div className="text-sm text-orange-600">Affiliate Income</div>
-                  <div className="text-xs text-gray-500">14% of total earnings</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-orange-300">
+                  <div className="text-lg font-bold text-orange-700">$4,700</div>
+                  <div className="text-xs text-orange-600">Affiliate Income</div>
+                  <div className="text-xs text-gray-500">14% of total</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
-                  <div className="text-xl font-bold text-purple-700">$2,400</div>
-                  <div className="text-sm text-purple-600">Digital Assets</div>
-                  <div className="text-xs text-gray-500">6% of total earnings</div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">$2,400</div>
+                  <div className="text-xs text-purple-600">Digital Assets</div>
+                  <div className="text-xs text-gray-500">6% of total</div>
                 </div>
               </div>
               <div className="text-sm text-gray-700">
@@ -11531,37 +11531,37 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3 pt-6 border-t border-gray-200">
-              <Button className="bg-emerald-600 text-white hover:bg-emerald-700">
-                <Send className="h-4 w-4 mr-2" />
-                Process Withdrawal
+            <div className="grid grid-cols-3 lg:grid-cols-7 gap-2 pt-6 border-t border-gray-200">
+              <Button className="bg-emerald-600 text-white no-hover-button text-xs p-2">
+                <Send className="h-3 w-3 mr-1" />
+                Process
               </Button>
-              <Button variant="outline" className="border-black text-black no-hover-button">
-                <History className="h-4 w-4 mr-2" />
-                View Full History
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <History className="h-3 w-3 mr-1" />
+                History
               </Button>
-              <Button variant="outline" className="border-black text-black no-hover-button">
-                <FileText className="h-4 w-4 mr-2" />
-                Download Statement
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <FileText className="h-3 w-3 mr-1" />
+                Statement
               </Button>
-              <Button variant="outline" className="border-black text-black no-hover-button">
-                <CreditCard className="h-4 w-4 mr-2" />
-                Manage Methods
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <CreditCard className="h-3 w-3 mr-1" />
+                Methods
               </Button>
-              <Button variant="outline" className="border-black text-black no-hover-button">
-                <Settings className="h-4 w-4 mr-2" />
-                Withdrawal Settings
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Settings className="h-3 w-3 mr-1" />
+                Settings
               </Button>
-              <Button variant="outline" className="border-black text-black no-hover-button">
-                <Shield className="h-4 w-4 mr-2" />
-                Security Settings
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Shield className="h-3 w-3 mr-1" />
+                Security
               </Button>
               <Button 
                 variant="outline" 
-                className="border-black text-black no-hover-button" 
+                className="border-black text-black no-hover-button text-xs p-2" 
                 onClick={() => closeDialog('withdrawDialog')}
               >
-                <X className="h-4 w-4 mr-2" />
+                <X className="h-3 w-3 mr-1" />
                 Close
               </Button>
             </div>
