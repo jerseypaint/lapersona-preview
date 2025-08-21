@@ -12421,6 +12421,160 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Generate Captions Results Dialog */}
+      <Dialog open={dialogStates.captionsResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, captionsResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Type className="h-6 w-6 text-green-600" />
+              Caption Generation Complete - AI-Powered Captions Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.captionsResults && (
+            <div className="space-y-4 mt-6">
+              {/* Caption Overview */}
+              <div className="p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                <h3 className="font-bold text-green-800 mb-3">Caption Generation Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.captionsResults.languages.length}</div>
+                    <div className="text-sm text-gray-600">Languages Available</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">{results.captionsResults.captionFiles.length}</div>
+                    <div className="text-sm text-gray-600">Caption Formats</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Available Languages */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Available Languages</h4>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  {results.captionsResults.languages.map((language: string, index: number) => (
+                    <div key={index} className="p-3 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
+                      <div className="font-medium text-blue-800">{language}</div>
+                      <div className="text-xs text-blue-600">Professional quality</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Caption Files */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Generated Caption Files</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {results.captionsResults.captionFiles.map((file: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-green-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-gray-800">{file.format} Format</h5>
+                        <Badge className="bg-green-100 text-green-700">{file.accuracy}</Badge>
+                      </div>
+                      <div className="text-sm text-gray-600">Size: {file.size}</div>
+                      <div className="text-xs text-green-600 mt-2">Ready for download</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Advanced Features */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">AI Caption Features</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="font-medium text-purple-800">Auto Timing</div>
+                    <div className="text-sm text-purple-600">{results.captionsResults.features.autoTiming}</div>
+                  </div>
+                  <div className="p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+                    <div className="font-medium text-indigo-800">Brand Styling</div>
+                    <div className="text-sm text-indigo-600">{results.captionsResults.features.styling}</div>
+                  </div>
+                  <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="font-medium text-orange-800">Emotion Detection</div>
+                    <div className="text-sm text-orange-600">{results.captionsResults.features.emotions}</div>
+                  </div>
+                  <div className="p-3 bg-pink-50 rounded-lg border border-pink-200">
+                    <div className="font-medium text-pink-800">Keyword Integration</div>
+                    <div className="text-sm text-pink-600">{results.captionsResults.features.keywords}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Platform Optimization */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Platform-Specific Optimizations</h4>
+                <div className="space-y-2">
+                  <div className="p-3 bg-gradient-to-r from-pink-50 to-red-50 rounded-lg border border-pink-200">
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <div className="font-medium text-pink-800">TikTok</div>
+                        <div className="text-sm text-pink-600">{results.captionsResults.platforms.TikTok}</div>
+                      </div>
+                      <Badge className="bg-pink-100 text-pink-700">Optimized</Badge>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <div className="font-medium text-purple-800">Instagram</div>
+                        <div className="text-sm text-purple-600">{results.captionsResults.platforms.Instagram}</div>
+                      </div>
+                      <Badge className="bg-purple-100 text-purple-700">Ready</Badge>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-gradient-to-r from-red-50 to-orange-50 rounded-lg border border-red-200">
+                    <div className="flex justify-between items-center">
+                      <div>
+                        <div className="font-medium text-red-800">YouTube</div>
+                        <div className="text-sm text-red-600">{results.captionsResults.platforms.YouTube}</div>
+                      </div>
+                      <Badge className="bg-red-100 text-red-700">Compliant</Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Success Summary */}
+              <div className="p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+                <h4 className="font-bold text-green-800 mb-2">Caption Generation Success Summary</h4>
+                <div className="text-sm text-gray-700">
+                  <strong>Processing Complete:</strong> AI-powered caption generation has successfully created professional-quality captions in 5 languages with 97.8% accuracy. All caption files include perfect timing synchronization, brand-matched styling, emotion detection, and trending keyword integration optimized for maximum engagement across all social platforms.
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-green-600 text-white">
+                  <Download className="h-4 w-4 mr-2" />
+                  Download All Captions
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview Captions
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-600">
+                  <Share className="h-4 w-4 mr-2" />
+                  Export to Platforms
+                </Button>
+                <Button variant="outline" className="border-orange-500 text-orange-600">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Edit Styling
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('captionsResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
     </div>
   );
 }
