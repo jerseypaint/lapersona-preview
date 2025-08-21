@@ -1099,28 +1099,7 @@ export default function Header({ onSearch }: HeaderProps) {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Button className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-4 px-4 justify-start shadow-lg border-0">
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
-                                <svg className="w-6 h-6" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
-                                  <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="238.3,206.8 211.8,247.4 268.5,263 284.8,207.7"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="33.9,207.7 50.1,263 106.8,247.4 80.3,206.8"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="103.6,138.2 87.8,162.1 144.1,164.6 142.1,104.1"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="215,138.2 175.9,103.4 174.6,164.6 230.8,162.1"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
-                                  <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
-                                  <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="211.8,247.4 177.9,230.9 180.6,253 180.3,262.3"/>
-                                  <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 138.3,262.3 138.1,253 140.6,230.9"/>
-                                  <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="138.8,193.5 110.6,185.2 130.5,176.1"/>
-                                  <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="179.7,193.5 188,176.1 208,185.2"/>
-                                  <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 111.6,206.8 80.3,207.7"/>
-                                  <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="207,206.8 211.8,247.4 238.3,207.7"/>
-                                  <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="230.8,162.1 174.6,164.6 179.8,193.5 188.1,176.1 208.1,185.2"/>
-                                  <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="110.6,185.2 130.6,176.1 138.8,193.5 144.1,164.6 87.8,162.1"/>
-                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="87.8,162.1 111.4,208.1 110.6,185.2"/>
-                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="208.1,185.2 207.1,208.1 230.8,162.1"/>
-                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="144.1,164.6 138.8,193.5 145.4,227.6 146.9,182.7"/>
-                                  <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="174.6,164.6 171.9,182.6 173.1,227.6 179.8,193.5"/>
-                                </svg>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzUiIGhlaWdodD0iMzMiIHZpZXdCb3g9IjAgMCAzNSAzMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMyLjk1ODIgMUwxOS4wNjE5IDEwLjI5MjNMMjEuNzYwNiA0LjU4MDMzTDMyLjk1ODIgMVoiIGZpbGw9IiNFMjc2MUIiIHN0cm9rZT0iI0UyNzYxQiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yLjY2Mjk2IDFMMTYuNDk3MyAxMC4zNjkzTDEzLjkxODEgNC41ODAzM0wyLjY2Mjk2IDFaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjguMjM1OSAyMy41MjJMMjQuODM0NiAyOC44NDkxTDMyLjM0NDYgMzAuNjQ4M0wzNC4yNTU4IDIzLjY4NjVMMjguMjM1OSAyMy41MjJaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMS4yNzU0MiAyMy42ODY1TDMuMTc4NTUgMzAuNjQ4M0wxMC42NDY5IDI4Ljg0OTFMNS4yNzY5NSAyMy41MjJMMS4yNzU0MiAyMy42ODY1WiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTEwLjM0MTcgMTQuMzM2NUw4LjEwNzQxIDE3LjcwMDVMMTUuNTU3NCAxOEwxNS4yMjcyIDEwLjA0MzNMMTAuMzQxNyAxNC4zMzY1WiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTI1LjI3ODEgMTQuMzM2NUwyMC4zMTY5IDkuOTY2NDZMMTGUMDM5IDE4TDI3LjUxMjQgMTcuNzAwNUwyNS4yNzgxIDE0LjMzNjVaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTAuNjQ2OSAyOC44NDkxTDE0LjkyMzQgMjYuNzI4M0wxMS4yMDQ4IDIzLjc2NTNMMTAuNjQ2OSAyOC44NDkxWiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTIwLjY5NjQgMjYuNzI4M0wyNC44MzQ2IDI4Ljg0OTFMMjQuNDE1IDIzLjc2NTNMMjAuNjk2NCAyNi43MjgzWiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTI0LjgzNDYgMjguODQ5MUwyMC42OTY0IDI2LjcyODNMMjEuMDU1NCAyOS42OTkzTDIxLjAzMTcgMzAuNTcwM0wyNC44MzQ2IDI4Ljg0OTFaIiBmaWxsPSIjRDBDQkI3IiBzdHJva2U9IiNEMENCQjciIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTAuNjQ2OSAyOC44NDkxTDE0LjU0ODkgMzAuNTcwM0wxNC41Mzc0IDI5LjY5OTNMMTQuOTIzNCAyNi43MjgzTDEwLjY0NjkgMjguODQ5MVoiIGZpbGw9IiNEMENCQjciIHN0cm9rZT0iI0QwQ0JCNyIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xNC42NzQgMjEuNjI4M0wxMS4zMzE3IDIwLjQ2NjNMMTMuODAwNyAxOS4yNzkzTDE0LjY3NCAyMS42MjgzWiIgZmlsbD0iIzIzMzQ0NyIgc3Ryb2tlPSIjMjMzNDQ3IiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTIwLjk0NjEgMjEuNjI4M0wyMS44MTk0IDE5LjI3OTNMMjQuMjg4NCAyMC40NjYzTDIwLjk0NjEgMjEuNjI4M1oiIGZpbGw9IiMyMzM0NDciIHN0cm9rZT0iIzIzMzQ0NyIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xMC42NDY5IDI4Ljg0OTFMMS4xMzkzIDIzLjk0M0w1LjI3Njk1IDIzLjUyMkwxMC42NDY5IDI4Ljg0OTFaIiBmaWxsPSIjQ0Q2MTE2IiBzdHJva2U9IiNDRDYxMTYiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjQuODM0NiAyOC44NDkxTDI4LjIzNTkgMjMuNTIyTDMwLjM0MjIgMjMuOTQzTDI0LjgzNDYgMjguODQ5MVoiIGZpbGw9IiNDRDYxMTYiIHN0cm9rZT0iI0NENjExNiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yNy41MTI0IDE3LjcwMDVMMjAuMDM5IDE4TDIwLjk0NjEgMjEuNjI4M0wyMS44MTk0IDE5LjI3OTNMMjQuMjg4NCAyMC40NjYzTDI3LjUxMjQgMTcuNzAwNVoiIGZpbGw9IiNFNDc1MUYiIHN0cm9rZT0iI0U0NzUxRiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xMS4zMzE3IDIwLjQ2NjNMMTMuODAwNyAxOS4yNzkzTDE0LjY3NCAyMS42MjgzTDE1LjU1NzQgMThMOC4xMDc0MSAxNy43MDA1TDExLjMzMTcgMjAuNDY2M1oiIGZpbGw9IiNFNDc1MUYiIHN0cm9rZT0iI0U0NzUxRiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik04LjEwNzQxIDE3LjcwMDVMMTEuMjA0OCAyMy43NjUzTDExLjMzMTcgMjAuNDY2M0w4LjEwNzQxIDE3LjcwMDVaIiBmaWxsPSIjRjY4NTFCIiBzdHJva2U9IiNGNjg1MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjQuMjg4NCAyMC40NjYzTDI0LjQxNSAyMy43NjUzTDI3LjUxMjQgMTcuNzAwNUwyNC4yODg0IDIwLjQ2NjNaIiBmaWxsPSIjRjY4NTFCIiBzdHJva2U9IiNGNjg1MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTUuNTU3NCAxOEwxNC42NzQgMjEuNjI4M0wxNS4yMjcyIDI2LjM0NzNMMTUuMzcyIDIwLjI5OTNMMTUuNTU3NCAxOFoiIGZpbGw9IiNGNjg1MUIiIHN0cm9rZT0iI0Y2ODUxQiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yMC4wMzkgMThMMjAuMjE3MSAyMC4yNjgzTDIwLjMwNzEgMjYuMzQ3M0wyMC45NDYxIDIxLjYyODNMMjAuMDM5IDE4WiIgZmlsbD0iI0Y2ODUxQiIgc3Ryb2tlPSIjRjY4NTFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPC9zdmc+" alt="MetaMask" className="w-6 h-6" />
                               </div>
                               <div className="text-left">
                                 <div className="font-semibold text-lg">MetaMask</div>
@@ -1129,11 +1108,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
                             <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-4 justify-start shadow-lg border-0" style={{backgroundColor: '#0052FF'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
-                                <svg className="w-7 h-7" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-                                  <circle cx="512" cy="512" r="512" fill="#0052FF"/>
-                                  <path d="M512 692c-99.4 0-180-80.6-180-180s80.6-180 180-180 180 80.6 180 180-80.6 180-180 180zm0-300c-66.2 0-120 53.8-120 120s53.8 120 120 120 120-53.8 120-120-53.8-120-120-120z" fill="white"/>
-                                  <path d="M512 612c-55.2 0-100-44.8-100-100s44.8-100 100-100 100 44.8 100 100-44.8 100-100 100z" fill="#0052FF"/>
-                                </svg>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMwMDUyRkYiLz4KPHBhdGggZD0iTTEwLjY2NjcgMTZDMTAuNjY2NyAxMy4wNTQ1IDEzLjA1NDUgMTAuNjY2NyAxNiAxMC42NjY3QzE4Ljk0NTUgMTAuNjY2NyAyMS4zMzMzIDEzLjA1NDUgMjEuMzMzMyAxNkMyMS4zMzMzIDE4Ljk0NTUgMTguOTQ1NSAyMS4zMzMzIDE2IDIxLjMzMzNDMTMuMDU0NSAyMS4zMzMzIDEwLjY2NjcgMTguOTQ1NSAxMC42NjY3IDE2WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="Coinbase Wallet" className="w-6 h-6" />
                               </div>
                               <div className="text-left">
                                 <div className="font-semibold text-lg">Coinbase Wallet</div>
@@ -1142,10 +1117,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
                             <Button className="w-full text-white py-4 px-4 justify-start shadow-lg border-0" style={{backgroundColor: '#3B99FC'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
-                                <svg className="w-7 h-7" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                                  <rect width="400" height="400" fill="#3B99FC" rx="80"/>
-                                  <path d="M102.7 145.7c49.9-48.8 130.8-48.8 180.7 0l6 5.9c2.5 2.4 2.5 6.3 0 8.7l-20.5 20c-1.2 1.2-3.2 1.2-4.4 0l-8.2-8c-34.8-34-91.1-34-125.9 0l-8.8 8.6c-1.2 1.2-3.2 1.2-4.4 0l-20.5-20c-2.5-2.4-2.5-6.3 0-8.7l7.5-7.3zm223.1 41.3l18.3 17.9c2.5 2.4 2.5 6.3 0 8.7L271.2 284c-2.5 2.4-6.4 2.4-8.8 0l-52.7-51.5c-.6-.6-1.6-.6-2.2 0l-52.7 51.5c-2.5 2.4-6.4 2.4-8.8 0L72.9 213.6c-2.5-2.4-2.5-6.3 0-8.7l18.3-17.9c2.5-2.4 6.4-2.4 8.8 0l52.7 51.5c.6.6 1.6.6 2.2 0l52.7-51.5c2.5-2.4 6.4-2.4 8.8 0l52.7 51.5c.6.6 1.6.6 2.2 0l52.7-51.5c2.4-2.4 6.3-2.4 8.8 0z" fill="white"/>
-                                </svg>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzNCOTlGQyIvPgo8cGF0aCBkPSJNOSAxM2MzLjUtMy40IDkuMi0zLjQgMTIuNyAwbC40LjNjLjMuMi4zLjUtLjEuNmwtMS41IDEuNGMtLjIuMi0uNC4yLS42IDBsLS42LS41Yy0yLjQtMi4zLTYuMy0yLjMtOC43IDBsLS42LjVjLS4yLjItLjQuMi0uNiAwTDcuNyAxNGMtLjMtLjMtLjMtLjYgMC0uNmwuOC0uNFpNMjUgMTVsMS4yIDEuMmMuMy4zLjMuNiAwIC45TDIxIDIyLjZjLS4zLjMtLjguMy0xIDAtLjEgMC0uMS0uMS0uMi0uMmwtMy43LTMuNGMtLjEtLjEtLjItLjEtLjItLjFsLTMuNyAzLjRjLS4zLjMtLjguMy0xIDAtLjEgMC0uMS0uMS0uMi0uMkw2LjMgMTcuMWMtLjMtLjMtLjMtLjYgMC0uOUw3LjUgMTVjLjMtLjMuOC0uMyAxIDBsLjEuMWwzLjcgMy40Yy4xLjEuMi4xLjIuMWwzLjctMy40Yy4zLS4zLjgtLjMgMS0wbC4xLjFsMy43IDMuNGMuMS4xLjIuMS4yLjFsMy43LTMuNGMuMy0uMy44LS4zIDEgMGwuMS4xWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="WalletConnect" className="w-6 h-6" />
                               </div>
                               <div className="text-left">
                                 <div className="font-semibold text-lg">WalletConnect</div>
@@ -1154,17 +1126,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
                             <Button className="w-full text-white py-4 px-4 justify-start shadow-lg border-0" style={{background: 'linear-gradient(135deg, #0500FF 0%, #0099FF 100%)'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
-                                <svg className="w-7 h-7" viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg">
-                                  <rect width="336" height="336" fill="url(#trust-gradient)" rx="60"/>
-                                  <defs>
-                                    <linearGradient id="trust-gradient" x1="0" y1="0" x2="1" y2="1">
-                                      <stop offset="0%" stopColor="#0500FF"/>
-                                      <stop offset="100%" stopColor="#0099FF"/>
-                                    </linearGradient>
-                                  </defs>
-                                  <path d="M168 50L68 110v60c0 62.5 43.2 121 100 135 56.8-14 100-72.5 100-135v-60L168 50z" fill="white"/>
-                                  <path d="M168 80l-60 36v45c0 40.5 27 78.5 60 87.5 33-9 60-47 60-87.5v-45l-60-36z" fill="url(#trust-gradient)"/>
-                                </svg>
+                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0idHJ1c3QtZ3JhZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDUwMEZGIi8+CjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwOTlGRiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjYiIGZpbGw9InVybCgjdHJ1c3QtZ3JhZCkiLz4KPHBhdGggZD0iTTE2IDZMOCAxMXY2YzAgNS4yIDMuNiAxMCA4IDExIDQuNC0xIDgtNS44IDgtMTF2LTZMMTYgNloiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiA5bC01IDN2My43YzAgMy40IDIuMyA2LjYgNSA3LjMgMi43LS43IDUtMy45IDUtNy4zVjEybC01LTNaIiBmaWxsPSJ1cmwoI3RydXN0LWdyYWQpIi8+Cjwvc3ZnPg==" alt="Trust Wallet" className="w-6 h-6" />
                               </div>
                               <div className="text-left">
                                 <div className="font-semibold text-lg">Trust Wallet</div>
@@ -1180,38 +1142,8 @@ export default function Header({ onSearch }: HeaderProps) {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-amber-500 rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
-                                  <svg className="w-8 h-8" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                      <linearGradient id="metamask-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stopColor="#F6851B"/>
-                                        <stop offset="100%" stopColor="#E2761B"/>
-                                      </linearGradient>
-                                    </defs>
-                                    <g fill="white">
-                                      {/* MetaMask Fox Head */}
-                                      <path d="M35.5 8.5L22 18l2.5-6.5L35.5 8.5z"/>
-                                      <path d="M4.5 8.5L17.5 18.5L15 11.5L4.5 8.5z"/>
-                                      <path d="M30.5 28L26.5 34.5L34 36.5L36 28.5L30.5 28z"/>
-                                      <path d="M4 28.5L6 36.5L13.5 34.5L9.5 28L4 28.5z"/>
-                                      <path d="M13 19L11 22.5L18.5 23L18 15.5L13 19z"/>
-                                      <path d="M27 19L22 15L22 23L29 22.5L27 19z"/>
-                                      <path d="M13.5 34.5L18.5 32L14 28.5L13.5 34.5z"/>
-                                      <path d="M21.5 32L26.5 34.5L26 28.5L21.5 32z"/>
-                                      <path d="M26.5 34.5L21.5 32L22 35L21.9 36.8L26.5 34.5z"/>
-                                      <path d="M13.5 34.5L18.1 36.8L18 35L18.5 32L13.5 34.5z"/>
-                                      <path d="M18.2 26.5L14.2 25L16.8 23.8L18.2 26.5z"/>
-                                      <path d="M21.8 26.5L23.2 23.8L25.8 25L21.8 26.5z"/>
-                                      <path d="M13.5 34.5L14.1 28L9.5 28.2L13.5 34.5z"/>
-                                      <path d="M25.9 28L26.5 34.5L30.5 28.2L25.9 28z"/>
-                                      <path d="M29 22.5L22 23L22.8 26.5L23.2 23.8L25.8 25L29 22.5z"/>
-                                      <path d="M14.2 25L16.8 23.8L18.2 26.5L18.5 23L11 22.5L14.2 25z"/>
-                                      <path d="M11 22.5L14 28.5L14.2 25L11 22.5z"/>
-                                      <path d="M25.8 25L26 28.5L29 22.5L25.8 25z"/>
-                                      <path d="M18.5 23L18.2 26.5L18.8 31.8L19 25.3L18.5 23z"/>
-                                      <path d="M22 23L21.5 25.2L21.2 31.8L22.8 26.5L22 23z"/>
-                                    </g>
-                                  </svg>
+                                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
+                                  <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzUiIGhlaWdodD0iMzMiIHZpZXdCb3g9IjAgMCAzNSAzMyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMyLjk1ODIgMUwxOS4wNjE5IDEwLjI5MjNMMjEuNzYwNiA0LjU4MDMzTDMyLjk1ODIgMVoiIGZpbGw9IiNFMjc2MUIiIHN0cm9rZT0iI0UyNzYxQiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yLjY2Mjk2IDFMMTYuNDk3MyAxMC4zNjkzTDEzLjkxODEgNC41ODAzM0wyLjY2Mjk2IDFaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjguMjM1OSAyMy41MjJMMjQuODM0NiAyOC44NDkxTDMyLjM0NDYgMzAuNjQ4M0wzNC4yNTU4IDIzLjY4NjVMMjguMjM1OSAyMy41MjJaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMS4yNzU0MiAyMy42ODY1TDMuMTc4NTUgMzAuNjQ4M0wxMC42NDY5IDI4Ljg0OTFMNS4yNzY5NSAyMy41MjJMMS4yNzU0MiAyMy42ODY1WiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTEwLjM0MTcgMTQuMzM2NUw4LjEwNzQxIDE3LjcwMDVMMTUuNTU3NCAxOEwxNS4yMjcyIDEwLjA0MzNMMTAuMzQxNyAxNC4zMzY1WiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTI1LjI3ODEgMTQuMzM2NUwyMC4zMTY5IDkuOTY2NDZMMTGUMDM5IDE4TDI3LjUxMjQgMTcuNzAwNUwyNS4yNzgxIDE0LjMzNjVaIiBmaWxsPSIjRTQzNjFCIiBzdHJva2U9IiNFNDM2MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTAuNjQ2OSAyOC44NDkxTDE0LjkyMzQgMjYuNzI4M0wxMS4yMDQ4IDIzLjc2NTNMMTAuNjQ2OSAyOC44NDkxWiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTIwLjY5NjQgMjYuNzI4M0wyNC44MzQ2IDI4Ljg0OTFMMjQuNDE1IDIzLjc2NTNMMjAuNjk2NCAyNi43MjgzWiIgZmlsbD0iI0U0MzYxQiIgc3Ryb2tlPSIjRTQzNjFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTI0LjgzNDYgMjguODQ5MUwyMC42OTY0IDI2LjcyODNMMjEuMDU1NCAyOS42OTkzTDIxLjAzMTcgMzAuNTcwM0wyNC44MzQ2IDI4Ljg0OTFaIiBmaWxsPSIjRDBDQkI3IiBzdHJva2U9IiNEMENCQjciIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTAuNjQ2OSAyOC44NDkxTDE0LjU0ODkgMzAuNTcwM0wxNC41Mzc0IDI5LjY5OTNMMTQuOTIzNCAyNi43MjgzTDEwLjY0NjkgMjguODQ5MVoiIGZpbGw9IiNEMENCQjciIHN0cm9rZT0iI0QwQ0JCNyIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xNC42NzQgMjEuNjI4M0wxMS4zMzE3IDIwLjQ2NjNMMTMuODAwNyAxOS4yNzkzTDE0LjY3NCAyMS42MjgzWiIgZmlsbD0iIzIzMzQ0NyIgc3Ryb2tlPSIjMjMzNDQ3IiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPHBhdGggZD0iTTIwLjk0NjEgMjEuNjI4M0wyMS44MTk0IDE5LjI3OTNMMjQuMjg4NCAyMC40NjYzTDIwLjk0NjEgMjEuNjI4M1oiIGZpbGw9IiMyMzM0NDciIHN0cm9rZT0iIzIzMzQ0NyIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xMC42NDY5IDI4Ljg0OTFMMS4xMzkzIDIzLjk0M0w1LjI3Njk1IDIzLjUyMkwxMC42NDY5IDI4Ljg0OTFaIiBmaWxsPSIjQ0Q2MTE2IiBzdHJva2U9IiNDRDYxMTYiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjQuODM0NiAyOC44NDkxTDI4LjIzNTkgMjMuNTIyTDMwLjM0MjIgMjMuOTQzTDI0LjgzNDYgMjguODQ5MVoiIGZpbGw9IiNDRDYxMTYiIHN0cm9rZT0iI0NENjExNiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yNy41MTI0IDE3LjcwMDVMMjAuMDM5IDE4TDIwLjk0NjEgMjEuNjI4M0wyMS44MTk0IDE5LjI3OTNMMjQuMjg4NCAyMC40NjYzTDI3LjUxMjQgMTcuNzAwNVoiIGZpbGw9IiNFNDc1MUYiIHN0cm9rZT0iI0U0NzUxRiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0xMS4zMzE3IDIwLjQ2NjNMMTMuODAwNyAxOS4yNzkzTDE0LjY3NCAyMS42MjgzTDE1LjU1NzQgMThMOC4xMDc0MSAxNy43MDA1TDExLjMzMTcgMjAuNDY2M1oiIGZpbGw9IiNFNDc1MUYiIHN0cm9rZT0iI0U0NzUxRiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik04LjEwNzQxIDE3LjcwMDVMMTEuMjA0OCAyMy43NjUzTDExLjMzMTcgMjAuNDY2M0w4LjEwNzQxIDE3LjcwMDVaIiBmaWxsPSIjRjY4NTFCIiBzdHJva2U9IiNGNjg1MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMjQuMjg4NCAyMC40NjYzTDI0LjQxNSAyMy43NjUzTDI3LjUxMjQgMTcuNzAwNUwyNC4yODg0IDIwLjQ2NjNaIiBmaWxsPSIjRjY4NTFCIiBzdHJva2U9IiNGNjg1MUIiIHN0cm9rZS13aWR0aD0iMC4yNSIvPgo8cGF0aCBkPSJNMTUuNTU3NCAxOEwxNC42NzQgMjEuNjI4M0wxNS4yMjcyIDI2LjM0NzNMMTUuMzcyIDIwLjI5OTNMMTUuNTU3NCAxOFoiIGZpbGw9IiNGNjg1MUIiIHN0cm9rZT0iI0Y2ODUxQiIgc3Ryb2tlLXdpZHRoPSIwLjI1Ii8+CjxwYXRoIGQ9Ik0yMC4wMzkgMThMMjAuMjE3MSAyMC4yNjgzTDIwLjMwNzEgMjYuMzQ3M0wyMC45NDYxIDIxLjYyODNMMjAuMDM5IDE4WiIgZmlsbD0iI0Y2ODUxQiIgc3Ryb2tlPSIjRjY4NTFCIiBzdHJva2Utd2lkdGg9IjAuMjUiLz4KPC9zdmc+" alt="MetaMask" className="w-8 h-8" />
                                 </div>
                                 <div>
                                   <h5 className="font-medium text-black">MetaMask Wallet</h5>
