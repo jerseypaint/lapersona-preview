@@ -1097,7 +1097,7 @@ export default function Header({ onSearch }: HeaderProps) {
                         <div className="border border-gray-200 p-6">
                           <h4 className="font-medium text-black mb-4">Connect Your Wallets</h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Button className="w-full bg-orange-600 hover:bg-orange-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                            <Button className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-4 px-4 justify-start shadow-lg border-0">
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
                                 <svg className="w-6 h-6" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
                                   <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
@@ -1127,7 +1127,7 @@ export default function Header({ onSearch }: HeaderProps) {
                                 <div className="text-sm opacity-90">Most popular wallet</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                            <Button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 px-4 justify-start shadow-lg border-0" style={{backgroundColor: '#0052FF'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
                                 <svg className="w-7 h-7" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
                                   <circle cx="512" cy="512" r="512" fill="#0052FF"/>
@@ -1140,7 +1140,7 @@ export default function Header({ onSearch }: HeaderProps) {
                                 <div className="text-sm opacity-90">Easy for beginners</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                            <Button className="w-full text-white py-4 px-4 justify-start shadow-lg border-0" style={{backgroundColor: '#3B99FC'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
                                 <svg className="w-7 h-7" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
                                   <rect width="400" height="400" fill="#3B99FC" rx="80"/>
@@ -1152,18 +1152,18 @@ export default function Header({ onSearch }: HeaderProps) {
                                 <div className="text-sm opacity-90">Mobile wallets</div>
                               </div>
                             </Button>
-                            <Button className="w-full bg-cyan-600 hover:bg-cyan-700 text-white py-4 px-4 justify-start shadow-lg border-0">
+                            <Button className="w-full text-white py-4 px-4 justify-start shadow-lg border-0" style={{background: 'linear-gradient(135deg, #0500FF 0%, #0099FF 100%)'}}>
                               <div className="w-10 h-10 bg-white rounded-lg mr-4 flex items-center justify-center shadow-sm">
                                 <svg className="w-7 h-7" viewBox="0 0 336 336" xmlns="http://www.w3.org/2000/svg">
-                                  <rect width="336" height="336" fill="url(#gradient)" rx="60"/>
+                                  <rect width="336" height="336" fill="url(#trust-gradient)" rx="60"/>
                                   <defs>
-                                    <linearGradient id="gradient" x1="0" y1="0" x2="1" y2="1">
+                                    <linearGradient id="trust-gradient" x1="0" y1="0" x2="1" y2="1">
                                       <stop offset="0%" stopColor="#0500FF"/>
                                       <stop offset="100%" stopColor="#0099FF"/>
                                     </linearGradient>
                                   </defs>
                                   <path d="M168 50L68 110v60c0 62.5 43.2 121 100 135 56.8-14 100-72.5 100-135v-60L168 50z" fill="white"/>
-                                  <path d="M168 80l-60 36v45c0 40.5 27 78.5 60 87.5 33-9 60-47 60-87.5v-45l-60-36z" fill="url(#gradient)"/>
+                                  <path d="M168 80l-60 36v45c0 40.5 27 78.5 60 87.5 33-9 60-47 60-87.5v-45l-60-36z" fill="url(#trust-gradient)"/>
                                 </svg>
                               </div>
                               <div className="text-left">
@@ -1228,7 +1228,7 @@ export default function Header({ onSearch }: HeaderProps) {
                                   <p className="text-sm text-gray-600">Not connected</p>
                                 </div>
                               </div>
-                              <Button className="bg-blue-600 text-white px-4 py-2 text-sm">
+                              <Button className="text-white px-4 py-2 text-sm" style={{backgroundColor: '#0052FF'}}>
                                 Connect
                               </Button>
                             </div>
