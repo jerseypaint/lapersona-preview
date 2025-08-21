@@ -18,7 +18,7 @@ import {
   Sparkles, TrendingUp, Star, Eye, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy, Send,
   Coffee, Shirt, Watch, Headphones, Palette, Package,
-  Check, Circle, HandHeart, BarChart, BarChart3, Activity, Briefcase, Search,
+  Check, Circle, HandHeart, BarChart, BarChart3, Activity, Briefcase,
   Clock, Flame, BookOpen, Link2, ThumbsUp, Bell, MessageSquare, 
   ChevronUp, ChevronDown, PlayCircle, Radio, Megaphone, Mic,
   FileText, Hash, AtSign, AlertCircle, AlertTriangle, ArrowUpRight, ExternalLink,
