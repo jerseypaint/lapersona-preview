@@ -7625,25 +7625,25 @@ export default function MyCreatorProfileEnhanced() {
           <div className="space-y-3 mt-4">
             {/* Product Management Overview */}
             <div className="grid grid-cols-4 gap-2">
-              <div className="p-2 bg-gradient-to-br from-emerald-50 to-green-100 border border-emerald-300 rounded text-center">
-                <Package className="h-5 w-5 text-emerald-600 mx-auto mb-1" />
-                <div className="text-sm font-bold text-emerald-700">267</div>
-                <div className="text-xs text-emerald-600">Products</div>
+              <div className="p-2 bg-white border-2 border-black rounded text-center">
+                <Package className="h-5 w-5 text-black mx-auto mb-1" />
+                <div className="text-sm font-bold text-black">267</div>
+                <div className="text-xs text-black">Products</div>
               </div>
-              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-300 rounded text-center">
-                <TrendingUp className="h-5 w-5 text-blue-600 mx-auto mb-1" />
-                <div className="text-sm font-bold text-blue-700">$34.7K</div>
-                <div className="text-xs text-blue-600">Revenue</div>
+              <div className="p-2 bg-white border-2 border-black rounded text-center">
+                <TrendingUp className="h-5 w-5 text-black mx-auto mb-1" />
+                <div className="text-sm font-bold text-black">$34.7K</div>
+                <div className="text-xs text-black">Revenue</div>
               </div>
-              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border border-purple-300 rounded text-center">
-                <Star className="h-5 w-5 text-purple-600 mx-auto mb-1" />
-                <div className="text-sm font-bold text-purple-700">4.9★</div>
-                <div className="text-xs text-purple-600">Rating</div>
+              <div className="p-2 bg-white border-2 border-black rounded text-center">
+                <Star className="h-5 w-5 text-black mx-auto mb-1" />
+                <div className="text-sm font-bold text-black">4.9★</div>
+                <div className="text-xs text-black">Rating</div>
               </div>
-              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border border-orange-300 rounded text-center">
-                <ShoppingCart className="h-5 w-5 text-orange-600 mx-auto mb-1" />
-                <div className="text-sm font-bold text-orange-700">89.4%</div>
-                <div className="text-xs text-orange-600">Conversion</div>
+              <div className="p-2 bg-white border-2 border-black rounded text-center">
+                <ShoppingCart className="h-5 w-5 text-black mx-auto mb-1" />
+                <div className="text-sm font-bold text-black">89.4%</div>
+                <div className="text-xs text-black">Conversion</div>
               </div>
             </div>
 
@@ -7651,24 +7651,24 @@ export default function MyCreatorProfileEnhanced() {
               {/* Product Creation Wizard */}
               <div className="p-2 bg-white rounded-lg border-2 border-black">
                 <h3 className="text-base font-bold text-black mb-2 flex items-center gap-2">
-                  <Wand2 className="h-4 w-4 text-purple-600" />
+                  <Wand2 className="h-4 w-4 text-black" />
                   Product Creation
                 </h3>
                 <div className="space-y-2">
-                  <div className="p-2 bg-purple-50 border border-purple-200 rounded">
-                    <h4 className="font-semibold text-purple-800 mb-2">Basic Information</h4>
+                  <div className="p-2 bg-white border-2 border-black rounded">
+                    <h4 className="font-semibold text-black mb-2">Basic Information</h4>
                     <div className="space-y-2">
                       <div>
                         <label className="text-xs font-medium text-gray-700 block mb-1">Product Name</label>
                         <input 
                           type="text" 
                           placeholder="Designer Silk Blouse"
-                          className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-purple-500"
+                          className="w-full px-2 py-1.5 text-sm border border-black rounded focus:outline-none focus:ring-1 focus:ring-black"
                         />
                       </div>
                       <div>
                         <label className="text-xs font-medium text-gray-700 block mb-1">Category</label>
-                        <select className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-purple-500">
+                        <select className="w-full px-2 py-1.5 text-sm border border-black rounded focus:outline-none focus:ring-1 focus:ring-black">
                           <option>Fashion & Apparel</option>
                           <option>Luxury Accessories</option>
                           <option>Beauty & Cosmetics</option>
@@ -7681,7 +7681,7 @@ export default function MyCreatorProfileEnhanced() {
                           <input 
                             type="number" 
                             placeholder="189.99"
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-purple-500"
+                            className="w-full px-2 py-1.5 text-sm border border-black rounded focus:outline-none focus:ring-1 focus:ring-black"
                           />
                         </div>
                         <div>
@@ -7689,43 +7689,43 @@ export default function MyCreatorProfileEnhanced() {
                           <input 
                             type="number" 
                             placeholder="50"
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-purple-500"
+                            className="w-full px-2 py-1.5 text-sm border border-black rounded focus:outline-none focus:ring-1 focus:ring-black"
                           />
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h4 className="font-semibold text-blue-800 mb-2">AI Enhancement</h4>
+                  <div className="p-3 bg-white border-2 border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">AI Enhancement</h4>
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-gray-700">AI Description</span>
-                        <Button size="sm" className="bg-blue-500 text-white text-xs px-2 py-1">Generate</Button>
+                        <Button size="sm" className="bg-black text-white text-xs px-2 py-1 no-hover-button">Generate</Button>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-gray-700">Image Optimize</span>
-                        <Button size="sm" className="bg-green-500 text-white text-xs px-2 py-1">Optimize</Button>
+                        <Button size="sm" className="bg-black text-white text-xs px-2 py-1 no-hover-button">Optimize</Button>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-gray-700">SEO Tags</span>
-                        <Button size="sm" className="bg-purple-500 text-white text-xs px-2 py-1">Create</Button>
+                        <Button size="sm" className="bg-black text-white text-xs px-2 py-1 no-hover-button">Create</Button>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs text-gray-700">Pricing</span>
-                        <Button size="sm" className="bg-orange-500 text-white text-xs px-2 py-1">Analyze</Button>
+                        <Button size="sm" className="bg-black text-white text-xs px-2 py-1 no-hover-button">Analyze</Button>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                    <h4 className="font-semibold text-green-800 mb-2">Product Variants</h4>
+                  <div className="p-3 bg-white border-2 border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Product Variants</h4>
                     <div className="space-y-2">
                       <div>
                         <label className="text-xs font-medium text-gray-700 block mb-1">Sizes</label>
                         <div className="flex gap-1 flex-wrap">
                           {['XS', 'S', 'M', 'L', 'XL'].map(size => (
-                            <Button key={size} size="sm" variant="outline" className="h-6 px-2 text-xs border-gray-300 text-gray-700">
+                            <Button key={size} size="sm" variant="outline" className="h-6 px-2 text-xs border-black text-black no-hover-button">
                               {size}
                             </Button>
                           ))}
@@ -7749,7 +7749,7 @@ export default function MyCreatorProfileEnhanced() {
                       </div>
                       <div>
                         <label className="text-xs font-medium text-gray-700 block mb-1">Material</label>
-                        <select className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-green-500">
+                        <select className="w-full px-2 py-1.5 text-sm border border-black rounded focus:outline-none focus:ring-1 focus:ring-black">
                           <option>Pure Silk</option>
                           <option>Premium Cotton</option>
                           <option>Luxury Wool</option>
@@ -7768,34 +7768,34 @@ export default function MyCreatorProfileEnhanced() {
                   Analytics
                 </h3>
                 <div className="space-y-3">
-                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                    <h4 className="font-semibold text-emerald-800 mb-2">Top Products</h4>
+                  <div className="p-3 bg-white border-2 border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Top Products</h4>
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-green-500 rounded flex items-center justify-center">
+                        <div className="w-8 h-8 bg-black rounded flex items-center justify-center">
                           <Crown className="h-4 w-4 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="font-medium text-emerald-800 text-sm truncate">Designer Silk Blouse</div>
-                          <div className="text-xs text-emerald-600">127 sold • $189.99</div>
+                          <div className="font-medium text-black text-sm truncate">Designer Silk Blouse</div>
+                          <div className="text-xs text-gray-600">127 sold • $189.99</div>
                         </div>
-                        <Badge className="bg-emerald-500 text-white text-xs">#1</Badge>
+                        <Badge className="bg-black text-white text-xs">#1</Badge>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-indigo-500 rounded flex items-center justify-center">
+                        <div className="w-8 h-8 bg-black rounded flex items-center justify-center">
                           <TrendingUp className="h-4 w-4 text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <div className="font-medium text-blue-800 text-sm truncate">Luxury Accessories</div>
-                          <div className="text-xs text-blue-600">89 sold • $299.99</div>
+                          <div className="font-medium text-black text-sm truncate">Luxury Accessories</div>
+                          <div className="text-xs text-gray-600">89 sold • $299.99</div>
                         </div>
-                        <Badge className="bg-blue-500 text-white text-xs">Hot</Badge>
+                        <Badge className="bg-black text-white text-xs">Hot</Badge>
                       </div>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                    <h4 className="font-semibold text-blue-800 mb-2">Category Performance</h4>
+                  <div className="p-3 bg-white border-2 border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Category Performance</h4>
                     <div className="space-y-1">
                       <div className="flex justify-between items-center">
                         <span className="text-xs text-gray-700">Fashion</span>
@@ -7812,20 +7812,20 @@ export default function MyCreatorProfileEnhanced() {
                     </div>
                   </div>
 
-                  <div className="p-3 bg-orange-50 border border-orange-200 rounded-lg">
-                    <h4 className="font-semibold text-orange-800 mb-2">Inventory Status</h4>
+                  <div className="p-3 bg-white border-2 border-black rounded-lg">
+                    <h4 className="font-semibold text-black mb-2">Inventory Status</h4>
                     <div className="space-y-1 text-xs">
                       <div className="flex justify-between">
                         <span className="text-gray-700">In Stock</span>
-                        <span className="font-medium text-green-600">2,847</span>
+                        <span className="font-medium text-black">2,847</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-700">Low Stock</span>
-                        <span className="font-medium text-orange-600">12</span>
+                        <span className="font-medium text-black">12</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-700">Out of Stock</span>
-                        <span className="font-medium text-red-500">3</span>
+                        <span className="font-medium text-black">3</span>
                       </div>
                     </div>
                   </div>
@@ -7859,19 +7859,19 @@ export default function MyCreatorProfileEnhanced() {
                   Management Tools
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  <Button variant="outline" className="h-12 border-purple-500 text-purple-600 flex flex-col items-center justify-center">
+                  <Button variant="outline" className="h-12 border-black text-black no-hover-button flex flex-col items-center justify-center">
                     <Brain className="h-4 w-4" />
                     <span className="text-xs">AI Pricing</span>
                   </Button>
-                  <Button variant="outline" className="h-12 border-green-500 text-green-600 flex flex-col items-center justify-center">
+                  <Button variant="outline" className="h-12 border-black text-black no-hover-button flex flex-col items-center justify-center">
                     <TrendingUp className="h-4 w-4" />
                     <span className="text-xs">Forecasting</span>
                   </Button>
-                  <Button variant="outline" className="h-12 border-blue-500 text-blue-600 flex flex-col items-center justify-center">
+                  <Button variant="outline" className="h-12 border-black text-black no-hover-button flex flex-col items-center justify-center">
                     <ImageIcon className="h-4 w-4" />
                     <span className="text-xs">Photo Studio</span>
                   </Button>
-                  <Button variant="outline" className="h-12 border-orange-500 text-orange-600 flex flex-col items-center justify-center">
+                  <Button variant="outline" className="h-12 border-black text-black no-hover-button flex flex-col items-center justify-center">
                     <BarChart className="h-4 w-4" />
                     <span className="text-xs">Analytics</span>
                   </Button>
@@ -7879,44 +7879,44 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
-                  <h4 className="font-semibold text-purple-800 mb-2 text-sm">Quick Actions</h4>
+                <div className="p-3 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-2 text-sm">Quick Actions</h4>
                   <div className="space-y-1">
-                    <Button size="sm" className="w-full bg-purple-500 text-white text-xs py-1">
+                    <Button size="sm" className="w-full bg-black text-white text-xs py-1 no-hover-button">
                       <Plus className="h-3 w-3 mr-1" />
                       Add Product
                     </Button>
-                    <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 text-xs py-1">
+                    <Button size="sm" variant="outline" className="w-full border-black text-black text-xs py-1 no-hover-button">
                       <Copy className="h-3 w-3 mr-1" />
                       Duplicate
                     </Button>
                   </div>
                 </div>
 
-                <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                  <h4 className="font-semibold text-green-800 mb-2 text-sm">AI Suggestions</h4>
+                <div className="p-3 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-2 text-sm">AI Suggestions</h4>
                   <div className="space-y-1 text-xs">
                     <div className="flex items-center gap-1">
-                      <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
+                      <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
                       <span>Optimize pricing</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <div className="w-1.5 h-1.5 bg-blue-500 rounded-full"></div>
+                      <div className="w-1.5 h-1.5 bg-black rounded-full"></div>
                       <span>Add accessories</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                  <h4 className="font-semibold text-blue-800 mb-2 text-sm">Recent Activity</h4>
+                <div className="p-3 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-2 text-sm">Recent Activity</h4>
                   <div className="space-y-1 text-xs">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Added Today</span>
-                      <span className="font-medium text-blue-600">7</span>
+                      <span className="font-medium text-black">7</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">This Week</span>
-                      <span className="font-medium text-green-600">143</span>
+                      <span className="font-medium text-black">143</span>
                     </div>
                   </div>
                 </div>
