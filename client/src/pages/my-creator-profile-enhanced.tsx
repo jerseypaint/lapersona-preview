@@ -6949,47 +6949,129 @@ export default function MyCreatorProfileEnhanced() {
           </DialogHeader>
 
           <div className="space-y-3">
-            {/* Quick Stats */}
-            <div className="text-center p-3 bg-gray-50 rounded">
-              <div className="text-2xl font-bold text-black">847</div>
-              <div className="text-sm text-gray-600">Videos Available</div>
+            {/* Stats & AI Analysis */}
+            <div className="grid grid-cols-2 gap-2">
+              <div className="text-center p-2 bg-purple-50 rounded">
+                <div className="text-lg font-bold text-purple-700">847</div>
+                <div className="text-xs text-gray-600">Total Videos</div>
+              </div>
+              <div className="text-center p-2 bg-green-50 rounded">
+                <div className="text-lg font-bold text-green-700">94.7%</div>
+                <div className="text-xs text-gray-600">AI Quality</div>
+              </div>
             </div>
 
-            {/* Top Videos */}
+            {/* Top Videos with Selection */}
             <div>
-              <h3 className="font-bold text-black mb-2">Top Recommendations</h3>
+              <h3 className="font-bold text-black mb-2">Top AI Recommendations</h3>
               <div className="space-y-2">
-                <div className="p-2 bg-purple-50 border border-purple-200 rounded">
+                <div 
+                  className="p-2 bg-purple-50 border border-purple-200 rounded cursor-pointer hover:bg-purple-100 transition-colors"
+                  onClick={() => {
+                    toast({ title: "Video Selected", description: "Fashion Haul Spring 2024 selected for editing" });
+                    closeDialog('chooseVideoDialog');
+                  }}
+                >
                   <div className="font-medium text-sm">Fashion Haul Spring 2024</div>
-                  <div className="text-xs text-gray-600">94.7% Viral Score • $3.2K potential</div>
+                  <div className="text-xs text-gray-600">94.7% Viral • $3.2K revenue • 2:34 duration</div>
+                  <div className="text-xs text-purple-600 mt-1">Best performing content</div>
                 </div>
-                <div className="p-2 bg-blue-50 border border-blue-200 rounded">
+                <div 
+                  className="p-2 bg-blue-50 border border-blue-200 rounded cursor-pointer hover:bg-blue-100 transition-colors"
+                  onClick={() => {
+                    toast({ title: "Video Selected", description: "Work Style Tips selected for editing" });
+                    closeDialog('chooseVideoDialog');
+                  }}
+                >
                   <div className="font-medium text-sm">Work Style Tips</div>
-                  <div className="text-xs text-gray-600">87.3% Viral Score • $2.1K potential</div>
+                  <div className="text-xs text-gray-600">87.3% Viral • $2.1K revenue • 1:48 duration</div>
+                  <div className="text-xs text-blue-600 mt-1">High engagement potential</div>
                 </div>
-                <div className="p-2 bg-green-50 border border-green-200 rounded">
+                <div 
+                  className="p-2 bg-green-50 border border-green-200 rounded cursor-pointer hover:bg-green-100 transition-colors"
+                  onClick={() => {
+                    toast({ title: "Video Selected", description: "Sustainable Fashion selected for editing" });
+                    closeDialog('chooseVideoDialog');
+                  }}
+                >
                   <div className="font-medium text-sm">Sustainable Fashion</div>
-                  <div className="text-xs text-gray-600">91.2% Viral Score • $2.8K potential</div>
+                  <div className="text-xs text-gray-600">91.2% Viral • $2.8K revenue • 3:12 duration</div>
+                  <div className="text-xs text-green-600 mt-1">Trending topic match</div>
                 </div>
               </div>
             </div>
 
-            {/* Quick Actions */}
+            {/* AI Analysis Tools */}
             <div className="space-y-2">
-              <Button className="w-full bg-black text-white">
-                <Video className="h-4 w-4 mr-2" />
-                Select Video
-              </Button>
+              <div className="text-sm font-medium text-gray-800">AI Analysis Tools</div>
               <div className="grid grid-cols-2 gap-2">
-                <Button variant="outline" className="border-black text-black no-hover-button text-xs">
+                <Button 
+                  variant="outline" 
+                  className="border-purple-500 text-purple-600 no-hover-button text-xs h-10"
+                  onClick={() => {
+                    toast({ title: "Smart AI Analysis", description: "Analyzing viral potential and audience targeting..." });
+                  }}
+                >
                   <Brain className="h-3 w-3 mr-1" />
                   Smart AI
                 </Button>
-                <Button variant="outline" className="border-black text-black no-hover-button text-xs">
+                <Button 
+                  variant="outline" 
+                  className="border-green-500 text-green-600 no-hover-button text-xs h-10"
+                  onClick={() => {
+                    toast({ title: "Viral Predictor", description: "Calculating viral probability and optimization suggestions..." });
+                  }}
+                >
                   <TrendingUp className="h-3 w-3 mr-1" />
-                  Viral
+                  Viral Score
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-blue-500 text-blue-600 no-hover-button text-xs h-10"
+                  onClick={() => {
+                    toast({ title: "Audience Matcher", description: "Finding optimal audience segments for maximum engagement..." });
+                  }}
+                >
+                  <Target className="h-3 w-3 mr-1" />
+                  Audience
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-orange-500 text-orange-600 no-hover-button text-xs h-10"
+                  onClick={() => {
+                    toast({ title: "Revenue Optimizer", description: "Calculating revenue potential and monetization strategies..." });
+                  }}
+                >
+                  <DollarSign className="h-3 w-3 mr-1" />
+                  Revenue
                 </Button>
               </div>
+            </div>
+
+            {/* Quick Stats Display */}
+            <div className="p-2 bg-gray-50 rounded text-xs">
+              <div className="flex justify-between items-center">
+                <span className="text-gray-600">Best Time to Post:</span>
+                <span className="font-medium">3:15 PM - 7:30 PM</span>
+              </div>
+              <div className="flex justify-between items-center mt-1">
+                <span className="text-gray-600">Platform Priority:</span>
+                <span className="font-medium">TikTok (95.3%)</span>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="space-y-2">
+              <Button 
+                className="w-full bg-black text-white"
+                onClick={() => {
+                  toast({ title: "Library Opened", description: "Browse your complete video library with AI filtering" });
+                  closeDialog('chooseVideoDialog');
+                }}
+              >
+                <Video className="h-4 w-4 mr-2" />
+                Browse Full Library
+              </Button>
               <Button 
                 variant="outline" 
                 className="w-full border-black text-black no-hover-button" 
