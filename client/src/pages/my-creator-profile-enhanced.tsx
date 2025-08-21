@@ -10477,7 +10477,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Live Dialog */}
       <Dialog open={dialogStates.goLiveDialog} onOpenChange={(open) => !open && closeDialog('goLiveDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Radio className="h-6 w-6 text-red-500" />
@@ -10491,7 +10491,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Radio className="h-5 w-5" />
                 Live Streaming Dashboard Overview
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                 <div className="text-center p-3 bg-white rounded-lg border border-red-300">
                   <div className="text-2xl font-bold text-red-700">🔴 LIVE</div>
                   <div className="text-sm text-red-600">Stream Status</div>
@@ -10524,36 +10524,36 @@ export default function MyCreatorProfileEnhanced() {
                 <Settings className="h-5 w-5" />
                 Live Stream Control Center
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-6">
-                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Radio className="h-6 w-6" />
                   <span className="text-sm">Start Stream</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Video className="h-6 w-6" />
                   <span className="text-sm">Camera Setup</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Mic className="h-6 w-6" />
                   <span className="text-sm">Audio Config</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Lightbulb className="h-6 w-6" />
                   <span className="text-sm">Lighting Setup</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Users className="h-6 w-6" />
                   <span className="text-sm">Audience Chat</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <ShoppingBag className="h-6 w-6" />
                   <span className="text-sm">Live Shopping</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Gift className="h-6 w-6" />
                   <span className="text-sm">Virtual Gifts</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <BarChart3 className="h-6 w-6" />
                   <span className="text-sm">Live Analytics</span>
                 </Button>
@@ -10718,11 +10718,11 @@ export default function MyCreatorProfileEnhanced() {
                     <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                       <h5 className="font-medium text-gray-800 mb-2">Quick Controls</h5>
                       <div className="space-y-2">
-                        <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                        <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600 no-hover-button">
                           <Settings className="h-4 w-4 mr-2" />
                           Auto-Configure Setup
                         </Button>
-                        <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50">
+                        <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 no-hover-button">
                           <Eye className="h-4 w-4 mr-2" />
                           Preview Stream
                         </Button>
@@ -11083,7 +11083,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Withdraw Earnings Dialog */}
       <Dialog open={dialogStates.withdrawDialog} onOpenChange={(open) => !open && closeDialog('withdrawDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <DollarSign className="h-6 w-6 text-emerald-500" />
@@ -11097,7 +11097,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Wallet className="h-5 w-5" />
                 Available Earnings Overview
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 mb-4">
                 <div className="text-center p-3 bg-white rounded-lg border border-emerald-300">
                   <div className="text-2xl font-bold text-emerald-700">$34,726.89</div>
                   <div className="text-sm text-emerald-600">Total Available</div>
@@ -11571,7 +11571,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Tax Report Dialog */}
       <Dialog open={dialogStates.taxReportDialog} onOpenChange={(open) => !open && closeDialog('taxReportDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <FileText className="h-6 w-6 text-blue-500" />
@@ -11585,7 +11585,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Receipt className="h-5 w-5" />
                 Tax Year 2024 Overview
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
                 <div className="text-center p-3 bg-white rounded-lg border border-blue-300">
                   <div className="text-2xl font-bold text-blue-700">$187,492.34</div>
                   <div className="text-sm text-blue-600">Total Income</div>
@@ -12092,7 +12092,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create NFT Dialog */}
       <Dialog open={dialogStates.nftMintDialog} onOpenChange={(open) => !open && closeDialog('nftMintDialog')}>
-        <DialogContent className="max-w-lg max-h-[60vh] overflow-y-auto bg-white p-3">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black p-3">
           <DialogHeader className="pb-2">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
               <Palette className="h-5 w-5 text-purple-500" />
@@ -12183,7 +12183,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Affiliate Programs Dialog */}
       <Dialog open={dialogStates.affiliateDialog} onOpenChange={(open) => !open && closeDialog('affiliateDialog')}>
-        <DialogContent className="max-w-lg max-h-[60vh] overflow-y-auto bg-white p-3">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black p-3">
           <DialogHeader className="pb-2">
             <DialogTitle className="flex items-center gap-2 text-lg font-bold">
               <Link2 className="h-5 w-5 text-orange-500" />
