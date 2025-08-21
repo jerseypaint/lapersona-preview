@@ -1132,13 +1132,18 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
 
-                            {/* Coinbase Wallet - Minimalistic */}
+                            {/* Coinbase Wallet - Detailed */}
                             <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
                                   <svg className="w-8 h-8" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <circle cx="512" cy="512" r="512" fill="#0052FF"/>
-                                    <path d="M342 512c0-93.9 76.1-170 170-170s170 76.1 170 170-76.1 170-170 170-170-76.1-170-170z" fill="white"/>
+                                    <circle cx="512" cy="512" r="180" fill="white"/>
+                                    <circle cx="512" cy="512" r="32" fill="#0052FF"/>
+                                    <path d="M344 512h-32c0-110.457 89.543-200 200-200v32c-92.636 0-168 75.364-168 168z" fill="#0052FF"/>
+                                    <path d="M512 712c-110.457 0-200-89.543-200-200h32c0 92.636 75.364 168 168 168v32z" fill="#0052FF"/>
+                                    <path d="M680 512h32c0 110.457-89.543 200-200 200v-32c92.636 0 168-75.364 168-168z" fill="#0052FF"/>
+                                    <path d="M512 312c110.457 0 200 89.543 200 200h-32c0-92.636-75.364-168-168-168v-32z" fill="#0052FF"/>
                                   </svg>
                                 </div>
                                 <div>
@@ -1148,12 +1153,13 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
 
-                            {/* WalletConnect - Minimalistic */}
+                            {/* WalletConnect - Detailed */}
                             <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
-                                  <svg className="w-8 h-8" viewBox="0 0 480 332" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M126 109c51.5-50.3 135.2-50.3 186.7 0l6.2 5.9c2.6 2.5 2.6 6.5-0.1 8.8l-21.2 20.2c-1.3 1.2-3.4 1.2-4.7 0l-8.5-8.1c-35.9-34.3-94.1-34.3-130 0l-9.1 8.7c-1.3 1.2-3.4 1.2-4.7 0L119.4 124c-2.7-2.3-2.7-6.3 0-8.8L126 109zM367 157l18.9 18c2.7 2.3 2.7 6.3 0 8.8L307 262c-2.7 2.3-7.1 2.3-9.8 0-.8-.7-.8-1.7-1.6-2.5L235 201c-.4-.4-.7-.4-1.1-.4s-.7 0-1.1.4l-60.6 58.5c-2.7 2.3-7.1 2.3-9.8 0-.8-.7-.8-1.7-1.6-2.5L82 183.8c-2.7-2.3-2.7-6.3 0-8.8L101 157c2.7-2.3 7.1-2.3 9.8 0l.8.7L172 216c.4.4.7.4 1.1.4s.7 0 1.1-.4l60.6-58.5c2.7-2.3 7.1-2.3 9.8 0l.8.7l60.4 58.2c.4.4.7.4 1.1.4s.7 0 1.1-.4l60.6-58.5c2.7-2.3 7.1-2.3 9.8 0z" fill="#3B99FC"/>
+                                  <svg className="w-8 h-8" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="512" height="512" rx="80" fill="#3B99FC"/>
+                                    <path d="M158 199c55-53.8 144.1-53.8 199.1 0l6.6 6.4c2.8 2.7 2.8 7.1-0.1 9.6l-22.6 21.5c-1.4 1.3-3.6 1.3-5 0l-9.1-8.6c-38.3-36.6-100.4-36.6-138.7 0l-9.7 9.3c-1.4 1.3-3.6 1.3-5 0L151 216c-2.9-2.5-2.9-6.9 0-9.6L158 199zM381 247l20.2 19.2c2.9 2.5 2.9 6.9 0 9.6L326 355c-2.9 2.5-7.6 2.5-10.5 0l-0.8-0.8L251 293c-0.4-0.4-0.8-0.4-1.2-0.4s-0.8 0-1.2 0.4l-63.6 61.2-0.8 0.8c-2.9 2.5-7.6 2.5-10.5 0L98 276.8c-2.9-2.5-2.9-6.9 0-9.6L118 247c2.9-2.5 7.6-2.5 10.5 0l0.8 0.8L193 309c0.4 0.4 0.8 0.4 1.2 0.4s0.8 0 1.2-0.4l63.6-61.2c2.9-2.5 7.6-2.5 10.5 0l0.8 0.8l63.7 61.2c0.4 0.4 0.8 0.4 1.2 0.4s0.8 0 1.2-0.4l63.6-61.2l0.8-0.8c2.9-2.5 7.6-2.5 10.5 0z" fill="white"/>
                                   </svg>
                                 </div>
                                 <div>
@@ -1163,20 +1169,26 @@ export default function Header({ onSearch }: HeaderProps) {
                               </div>
                             </Button>
 
-                            {/* Trust Wallet - Minimalistic */}
+                            {/* Trust Wallet - Detailed */}
                             <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
-                                  <svg className="w-8 h-8" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <svg className="w-8 h-8" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <defs>
-                                      <linearGradient id="trust-minimal" x1="0" y1="0" x2="1" y2="1">
+                                      <linearGradient id="trust-detailed" x1="0" y1="0" x2="1" y2="1">
                                         <stop offset="0%" stopColor="#0500FF"/>
+                                        <stop offset="50%" stopColor="#0066FF"/>
                                         <stop offset="100%" stopColor="#0099FF"/>
                                       </linearGradient>
+                                      <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feDropShadow dx="2" dy="2" stdDeviation="3" floodOpacity="0.2"/>
+                                      </filter>
                                     </defs>
-                                    <rect width="1000" height="1000" rx="188" fill="url(#trust-minimal)"/>
-                                    <path d="M500 188L250 344v188c0 162.5 112.5 312.5 250 343.75 137.5-31.25 250-181.25 250-343.75V344L500 188z" fill="white"/>
-                                    <path d="M500 281.25l-156.25 93.75v115.625c0 106.25 71.875 206.25 156.25 228.125 84.375-21.875 156.25-121.875 156.25-228.125V375L500 281.25z" fill="url(#trust-minimal)"/>
+                                    <rect width="512" height="512" rx="96" fill="url(#trust-detailed)" filter="url(#shadow)"/>
+                                    <path d="M256 96L128 176v96c0 83.2 57.6 160 128 176 70.4-16 128-92.8 128-176v-96L256 96z" fill="white"/>
+                                    <path d="M256 144l-80 48v60c0 54.4 37.2 106.4 80 116.8 42.8-10.4 80-62.4 80-116.8v-60L256 144z" fill="url(#trust-detailed)"/>
+                                    <circle cx="256" cy="208" r="16" fill="white"/>
+                                    <path d="M256 232v40" stroke="white" strokeWidth="8" strokeLinecap="round"/>
                                   </svg>
                                 </div>
                                 <div>
@@ -1195,27 +1207,27 @@ export default function Header({ onSearch }: HeaderProps) {
                             <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
                               <div className="flex items-center space-x-3">
                                 <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
-                                  <svg className="w-8 h-8" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M32.9582 1L19.0619 10.2923L21.7606 4.58033L32.9582 1Z" fill="#E2761B" stroke="#E2761B" strokeWidth="0.25"/>
-                                    <path d="M2.66296 1L16.4973 10.3693L13.9181 4.58033L2.66296 1Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M28.2359 23.522L24.8346 28.8491L32.3446 30.6483L34.2558 23.6865L28.2359 23.522Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M1.27542 23.6865L3.17855 30.6483L10.6469 28.8491L5.27695 23.522L1.27542 23.6865Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M10.3417 14.3365L8.10741 17.7005L15.5574 18L15.2272 10.0433L10.3417 14.3365Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M25.2781 14.3365L20.3169 9.96646L20.039 18L27.5124 17.7005L25.2781 14.3365Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L14.9234 26.7283L11.2048 23.7653L10.6469 28.8491Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M20.6964 26.7283L24.8346 28.8491L24.415 23.7653L20.6964 26.7283Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M24.8346 28.8491L20.6964 26.7283L21.0554 29.6993L21.0317 30.5703L24.8346 28.8491Z" fill="#D0CBB7" stroke="#D0CBB7" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L14.5489 30.5703L14.5374 29.6993L14.9234 26.7283L10.6469 28.8491Z" fill="#D0CBB7" stroke="#D0CBB7" strokeWidth="0.25"/>
-                                    <path d="M14.674 21.6283L11.3317 20.4663L13.8007 19.2793L14.674 21.6283Z" fill="#233447" stroke="#233447" strokeWidth="0.25"/>
-                                    <path d="M20.9461 21.6283L21.8194 19.2793L24.2884 20.4663L20.9461 21.6283Z" fill="#233447" stroke="#233447" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L1.1393 23.943L5.27695 23.522L10.6469 28.8491Z" fill="#CD6116" stroke="#CD6116" strokeWidth="0.25"/>
-                                    <path d="M24.8346 28.8491L28.2359 23.522L30.3422 23.943L24.8346 28.8491Z" fill="#CD6116" stroke="#CD6116" strokeWidth="0.25"/>
-                                    <path d="M27.5124 17.7005L20.039 18L20.9461 21.6283L21.8194 19.2793L24.2884 20.4663L27.5124 17.7005Z" fill="#E4751F" stroke="#E4751F" strokeWidth="0.25"/>
-                                    <path d="M11.3317 20.4663L13.8007 19.2793L14.674 21.6283L15.5574 18L8.10741 17.7005L11.3317 20.4663Z" fill="#E4751F" stroke="#E4751F" strokeWidth="0.25"/>
-                                    <path d="M8.10741 17.7005L11.2048 23.7653L11.3317 20.4663L8.10741 17.7005Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M24.2884 20.4663L24.415 23.7653L27.5124 17.7005L24.2884 20.4663Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M15.5574 18L14.674 21.6283L15.2272 26.3473L15.372 20.2993L15.5574 18Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M20.039 18L20.2171 20.2683L20.3071 26.3473L20.9461 21.6283L20.039 18Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
+                                  <svg className="w-8 h-8" viewBox="0 0 256 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M250.066 0L140.219 81.279L160.716 37.532L250.066 0Z" fill="#E2761B"/>
+                                    <path d="M5.934 0L115.781 81.279L95.284 37.532L5.934 0Z" fill="#E4361B"/>
+                                    <path d="M202.863 174.331L177.085 215.825L245.949 233.435L264.074 176.331L202.863 174.331Z" fill="#E4361B"/>
+                                    <path d="M-8.074 176.331L10.051 233.435L78.915 215.825L53.137 174.331L-8.074 176.331Z" fill="#E4361B"/>
+                                    <path d="M76.784 103.365L59.548 128.5L127.506 131.832L124.965 57.497L76.784 103.365Z" fill="#E4361B"/>
+                                    <path d="M179.216 103.365L204.035 57.497L201.494 131.832L196.452 128.5L179.216 103.365Z" fill="#E4361B"/>
+                                    <path d="M78.915 215.825L111.596 200.176L83.306 176.831L78.915 215.825Z" fill="#E4361B"/>
+                                    <path d="M144.404 200.176L177.085 215.825L172.694 176.831L144.404 200.176Z" fill="#E4361B"/>
+                                    <path d="M177.085 215.825L144.404 200.176L146.945 221.176L146.652 232.835L177.085 215.825Z" fill="#D7C1B3"/>
+                                    <path d="M78.915 215.825L109.348 232.835L109.055 221.176L111.596 200.176L78.915 215.825Z" fill="#D7C1B3"/>
+                                    <path d="M109.794 164.497L82.712 157.164L102.209 148.33L109.794 164.497Z" fill="#233447"/>
+                                    <path d="M146.206 164.497L153.791 148.33L173.288 157.164L146.206 164.497Z" fill="#233447"/>
+                                    <path d="M78.915 215.825L83.598 174.331L53.137 175.331L78.915 215.825Z" fill="#CD6116"/>
+                                    <path d="M172.402 174.331L177.085 215.825L202.863 175.331L172.402 174.331Z" fill="#CD6116"/>
+                                    <path d="M196.452 128.5L201.494 131.832L146.206 164.497L153.791 148.33L173.288 157.164L196.452 128.5Z" fill="#E4751F"/>
+                                    <path d="M82.712 157.164L102.209 148.33L109.794 164.497L127.506 131.832L59.548 128.5L82.712 157.164Z" fill="#E4751F"/>
+                                    <path d="M59.548 128.5L83.306 176.831L82.712 157.164L59.548 128.5Z" fill="#F6851B"/>
+                                    <path d="M173.288 157.164L172.694 176.831L196.452 128.5L173.288 157.164Z" fill="#F6851B"/>
+                                    <path d="M127.506 131.832L109.794 164.497L111.888 199.676L112.473 156.664L127.506 131.832Z" fill="#F6851B"/>
+                                    <path d="M201.494 131.832L143.527 156.664L144.112 199.676L146.206 164.497L201.494 131.832Z" fill="#F6851B"/>
                                   </svg>
                                 </div>
                                 <div>
@@ -1231,9 +1243,14 @@ export default function Header({ onSearch }: HeaderProps) {
                             <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
                               <div className="flex items-center space-x-3">
                                 <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
-                                  <svg className="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="16" cy="16" r="16" fill="#0052FF"/>
-                                    <path d="M10.6667 16C10.6667 13.0545 13.0545 10.6667 16 10.6667C18.9455 10.6667 21.3333 13.0545 21.3333 16C21.3333 18.9455 18.9455 21.3333 16 21.3333C13.0545 21.3333 10.6667 18.9455 10.6667 16Z" fill="white"/>
+                                  <svg className="w-8 h-8" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="512" cy="512" r="512" fill="#0052FF"/>
+                                    <circle cx="512" cy="512" r="180" fill="white"/>
+                                    <circle cx="512" cy="512" r="32" fill="#0052FF"/>
+                                    <path d="M344 512h-32c0-110.457 89.543-200 200-200v32c-92.636 0-168 75.364-168 168z" fill="#0052FF"/>
+                                    <path d="M512 712c-110.457 0-200-89.543-200-200h32c0 92.636 75.364 168 168 168v32z" fill="#0052FF"/>
+                                    <path d="M680 512h32c0 110.457-89.543 200-200 200v-32c92.636 0 168-75.364 168-168z" fill="#0052FF"/>
+                                    <path d="M512 312c110.457 0 200 89.543 200 200h-32c0-92.636-75.364-168-168-168v-32z" fill="#0052FF"/>
                                   </svg>
                                 </div>
                                 <div>
