@@ -33,7 +33,7 @@ import {
   UserX, TestTube, UserPlus,
   MousePointer, Instagram, Twitter, Youtube, Linkedin,
   MicIcon, AudioLines, Waves, Sliders,
-  QrCode, Search, Calculator, Vote, Droplets, 
+  QrCode, Calculator, Vote, Droplets, 
   ArrowDownLeft, GraduationCap, Leaf, Mail, UserCheck,
   MoreHorizontal, Maximize, Film, MessageSquareX, Gavel,
   History, Newspaper, Monitor, Headset, ChevronRight,
