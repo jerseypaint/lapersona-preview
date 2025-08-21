@@ -9569,7 +9569,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Chat Room Dialog */}
       <Dialog open={dialogStates.chatRoomDialog} onOpenChange={(open) => !open && closeDialog('chatRoomDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <MessageSquare className="h-6 w-6 text-purple-500" />
@@ -9583,7 +9583,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Users className="h-5 w-5" />
                 Single Personal Chat Room Overview
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
                 <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
                   <div className="text-2xl font-bold text-purple-700">89</div>
                   <div className="text-sm text-purple-600">Active Members</div>
@@ -9616,36 +9616,36 @@ export default function MyCreatorProfileEnhanced() {
                 <Settings className="h-5 w-5" />
                 Chat Room Management Tools
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-6">
-                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Users className="h-6 w-6" />
                   <span className="text-sm">Member Management</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Shield className="h-6 w-6" />
                   <span className="text-sm">Moderation Tools</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <MessageSquareText className="h-6 w-6" />
                   <span className="text-sm">Message Templates</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Bell className="h-6 w-6" />
                   <span className="text-sm">Notification Settings</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <AlertCircle className="h-6 w-6" />
                   <span className="text-sm">Auto Moderation</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <BarChart3 className="h-6 w-6" />
                   <span className="text-sm">Chat Analytics</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Gift className="h-6 w-6" />
                   <span className="text-sm">Special Events</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Zap className="h-6 w-6" />
                   <span className="text-sm">Engagement Boost</span>
                 </Button>
@@ -9943,7 +9943,7 @@ export default function MyCreatorProfileEnhanced() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-3 pt-6 border-t border-gray-200">
+            <div className="grid grid-cols-3 lg:grid-cols-7 gap-2 pt-6 border-t border-gray-200">
               <Button className="bg-black text-white">
                 <MessageSquare className="h-4 w-4 mr-2" />
                 Enter Chat Room
@@ -9983,7 +9983,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Host Watch Party Dialog */}
       <Dialog open={dialogStates.watchPartyDialog} onOpenChange={(open) => !open && closeDialog('watchPartyDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Tv className="h-6 w-6 text-orange-500" />
@@ -9997,7 +9997,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Tv className="h-5 w-5" />
                 Single Personal Watch Party Overview
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-4">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
                 <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
                   <div className="text-2xl font-bold text-orange-700">34</div>
                   <div className="text-sm text-orange-600">Currently Watching</div>
@@ -10030,36 +10030,36 @@ export default function MyCreatorProfileEnhanced() {
                 <Settings className="h-5 w-5" />
                 Watch Party Control Center
               </h3>
-              <div className="grid grid-cols-1 gap-3 mb-6">
-                <Button variant="outline" className="h-16 border-red-500 text-red-600 hover:bg-red-50 flex flex-col items-center justify-center gap-2">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-6">
+                <Button variant="outline" className="h-16 border-red-500 text-red-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Play className="h-6 w-6" />
                   <span className="text-sm">Start Party</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 hover:bg-blue-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Video className="h-6 w-6" />
                   <span className="text-sm">Content Library</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-green-500 text-green-600 hover:bg-green-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Users className="h-6 w-6" />
                   <span className="text-sm">Invite Members</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 hover:bg-purple-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <MessageSquare className="h-6 w-6" />
                   <span className="text-sm">Live Chat</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 hover:bg-orange-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Calendar className="h-6 w-6" />
                   <span className="text-sm">Schedule Party</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 hover:bg-indigo-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <BarChart3 className="h-6 w-6" />
                   <span className="text-sm">Party Analytics</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 hover:bg-yellow-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Gift className="h-6 w-6" />
                   <span className="text-sm">Virtual Gifts</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 hover:bg-pink-50 flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 no-hover-button flex flex-col items-center justify-center gap-2">
                   <Share className="h-6 w-6" />
                   <span className="text-sm">Share Party</span>
                 </Button>
