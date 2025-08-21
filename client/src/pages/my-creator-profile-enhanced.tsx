@@ -10480,36 +10480,36 @@ export default function MyCreatorProfileEnhanced() {
         <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
-              <Radio className="h-6 w-6 text-red-500" />
+              <Radio className="h-6 w-6 text-black" />
               Fashion Live Streaming Studio
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-2">
             {/* Live Streaming Overview */}
-            <div className="p-2 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border-2 border-red-200">
-              <h3 className="text-lg font-bold text-red-800 mb-2 flex items-center gap-2">
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
                 <Radio className="h-5 w-5" />
                 Live Streaming Dashboard Overview
               </h3>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-                <div className="text-center p-3 bg-white rounded-lg border border-red-300">
-                  <div className="text-2xl font-bold text-red-700">🔴 LIVE</div>
-                  <div className="text-sm text-red-600">Stream Status</div>
+                <div className="text-center p-3 bg-white rounded-lg border border-black">
+                  <div className="text-2xl font-bold text-black">🔴 LIVE</div>
+                  <div className="text-sm text-black">Stream Status</div>
                   <div className="text-xs text-gray-500">Ready to broadcast</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-orange-300">
-                  <div className="text-2xl font-bold text-orange-700">127</div>
-                  <div className="text-sm text-orange-600">Viewers Waiting</div>
+                <div className="text-center p-3 bg-white rounded-lg border border-black">
+                  <div className="text-2xl font-bold text-black">127</div>
+                  <div className="text-sm text-black">Viewers Waiting</div>
                   <div className="text-xs text-gray-500">+23 in last 5 min</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-purple-300">
-                  <div className="text-2xl font-bold text-purple-700">4K</div>
-                  <div className="text-sm text-purple-600">Stream Quality</div>
+                <div className="text-center p-3 bg-white rounded-lg border border-black">
+                  <div className="text-2xl font-bold text-black">4K</div>
+                  <div className="text-sm text-black">Stream Quality</div>
                   <div className="text-xs text-gray-500">Ultra HD ready</div>
                 </div>
-                <div className="text-center p-3 bg-white rounded-lg border border-green-300">
-                  <div className="text-2xl font-bold text-green-700">89.3%</div>
-                  <div className="text-sm text-green-600">Stream Health</div>
+                <div className="text-center p-3 bg-white rounded-lg border border-black">
+                  <div className="text-2xl font-bold text-black">89.3%</div>
+                  <div className="text-sm text-black">Stream Health</div>
                   <div className="text-xs text-gray-500">Excellent connection</div>
                 </div>
               </div>
@@ -10525,103 +10525,103 @@ export default function MyCreatorProfileEnhanced() {
                 Live Stream Control Center
               </h3>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-                <Button variant="outline" className="h-16 border-red-500 text-red-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Radio className="h-6 w-6" />
                   <span className="text-sm">Start Stream</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Video className="h-6 w-6" />
                   <span className="text-sm">Camera Setup</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Mic className="h-6 w-6" />
                   <span className="text-sm">Audio Config</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Lightbulb className="h-6 w-6" />
                   <span className="text-sm">Lighting Setup</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-orange-500 text-orange-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Users className="h-6 w-6" />
                   <span className="text-sm">Audience Chat</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-indigo-500 text-indigo-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <ShoppingBag className="h-6 w-6" />
                   <span className="text-sm">Live Shopping</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-yellow-500 text-yellow-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <Gift className="h-6 w-6" />
                   <span className="text-sm">Virtual Gifts</span>
                 </Button>
-                <Button variant="outline" className="h-16 border-pink-500 text-pink-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                <Button variant="outline" className="h-16 border-black text-black no-hover-button flex flex-col items-center justify-center gap-2">
                   <BarChart3 className="h-6 w-6" />
                   <span className="text-sm">Live Analytics</span>
                 </Button>
               </div>
               
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-4 bg-red-50 border-2 border-red-200 rounded-lg">
-                  <h4 className="font-semibold text-red-800 mb-3">Stream Statistics</h4>
+                <div className="p-4 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-3">Stream Statistics</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Live Viewers</span>
-                      <span className="font-medium text-red-600">127 watching</span>
+                      <span className="font-medium text-black">127 watching</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Peak Today</span>
-                      <span className="font-medium text-orange-600">289 viewers</span>
+                      <span className="font-medium text-black">289 viewers</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Stream Duration</span>
-                      <span className="font-medium text-blue-600">0:00:00</span>
+                      <span className="font-medium text-black">0:00:00</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Engagement Rate</span>
-                      <span className="font-medium text-green-600">94.2%</span>
+                      <span className="font-medium text-black">94.2%</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 bg-purple-50 border-2 border-purple-200 rounded-lg">
-                  <h4 className="font-semibold text-purple-800 mb-3">Technical Status</h4>
+                <div className="p-4 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-3">Technical Status</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Video Quality</span>
-                      <span className="font-medium text-purple-600">4K Ultra HD</span>
+                      <span className="font-medium text-black">4K Ultra HD</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Audio Quality</span>
-                      <span className="font-medium text-green-600">Studio Quality</span>
+                      <span className="font-medium text-black">Studio Quality</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Connection</span>
-                      <span className="font-medium text-blue-600">Excellent</span>
+                      <span className="font-medium text-black">Excellent</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Latency</span>
-                      <span className="font-medium text-orange-600">2.1 seconds</span>
+                      <span className="font-medium text-black">2.1 seconds</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 bg-green-50 border-2 border-green-200 rounded-lg">
-                  <h4 className="font-semibold text-green-800 mb-3">Revenue Tracking</h4>
+                <div className="p-4 bg-white border-2 border-black rounded-lg">
+                  <h4 className="font-semibold text-black mb-3">Revenue Tracking</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-700">Virtual Gifts</span>
-                      <span className="font-medium text-green-600">$0.00</span>
+                      <span className="font-medium text-black">$0.00</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Live Sales</span>
-                      <span className="font-medium text-blue-600">$0.00</span>
+                      <span className="font-medium text-black">$0.00</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Super Chats</span>
-                      <span className="font-medium text-purple-600">$0.00</span>
+                      <span className="font-medium text-black">$0.00</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-700">Total Revenue</span>
-                      <span className="font-medium text-orange-600">$0.00</span>
+                      <span className="font-medium text-black">$0.00</span>
                     </div>
                   </div>
                 </div>
@@ -10638,37 +10638,37 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Camera Configuration</h4>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <Video className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-blue-800">Main Camera (Front)</div>
-                        <div className="text-sm text-blue-600">4K Ultra HD • Active • Perfect angle</div>
+                        <div className="font-medium text-black">Main Camera (Front)</div>
+                        <div className="text-sm text-gray-600">4K Ultra HD • Active • Perfect angle</div>
                         <div className="text-xs text-gray-500">Sony FX3 • Auto-focus enabled</div>
                       </div>
-                      <Badge className="bg-green-100 text-green-700">Active</Badge>
+                      <Badge className="bg-black text-white">Active</Badge>
                     </div>
                     
-                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <Camera className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-purple-800">Outfit Camera (Side)</div>
-                        <div className="text-sm text-purple-600">1080p HD • Standby • Wide angle</div>
+                        <div className="font-medium text-black">Outfit Camera (Side)</div>
+                        <div className="text-sm text-gray-600">1080p HD • Standby • Wide angle</div>
                         <div className="text-xs text-gray-500">Canon EOS R6 • Manual control</div>
                       </div>
-                      <Badge className="bg-yellow-100 text-yellow-700">Standby</Badge>
+                      <Badge className="bg-gray-100 text-gray-700">Standby</Badge>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <Monitor className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-green-800">Detail Camera (Close-up)</div>
-                        <div className="text-sm text-green-600">4K Ultra HD • Standby • Macro lens</div>
+                        <div className="font-medium text-black">Detail Camera (Close-up)</div>
+                        <div className="text-sm text-gray-600">4K Ultra HD • Standby • Macro lens</div>
                         <div className="text-xs text-gray-500">RED Komodo • Product focus</div>
                       </div>
                       <Badge className="bg-gray-100 text-gray-700">Standby</Badge>
@@ -10679,38 +10679,38 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Audio & Lighting</h4>
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200">
-                      <h5 className="font-medium text-blue-800 mb-2">Audio Setup</h5>
+                    <div className="p-2 bg-white rounded-lg border border-black">
+                      <h5 className="font-medium text-black mb-2">Audio Setup</h5>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
                           <span className="text-gray-600">Main Microphone</span>
-                          <span className="font-medium text-blue-600">Shure SM7B</span>
+                          <span className="font-medium text-black">Shure SM7B</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Audio Quality</span>
-                          <span className="font-medium text-green-600">Studio Grade</span>
+                          <span className="font-medium text-black">Studio Grade</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Noise Reduction</span>
-                          <span className="font-medium text-purple-600">AI Enhanced</span>
+                          <span className="font-medium text-black">AI Enhanced</span>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-yellow-200">
-                      <h5 className="font-medium text-yellow-800 mb-2">Lighting Control</h5>
+                    <div className="p-2 bg-white rounded-lg border border-black">
+                      <h5 className="font-medium text-black mb-2">Lighting Control</h5>
                       <div className="space-y-1 text-sm">
                         <div className="flex justify-between">
                           <span className="text-gray-600">Key Light</span>
-                          <span className="font-medium text-yellow-600">85% Intensity</span>
+                          <span className="font-medium text-black">85% Intensity</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Fill Light</span>
-                          <span className="font-medium text-orange-600">60% Intensity</span>
+                          <span className="font-medium text-black">60% Intensity</span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Background</span>
-                          <span className="font-medium text-purple-600">Gradient Mode</span>
+                          <span className="font-medium text-black">Gradient Mode</span>
                         </div>
                       </div>
                     </div>
@@ -10718,11 +10718,11 @@ export default function MyCreatorProfileEnhanced() {
                     <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
                       <h5 className="font-medium text-gray-800 mb-2">Quick Controls</h5>
                       <div className="space-y-2">
-                        <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600 no-hover-button">
+                        <Button size="sm" variant="outline" className="w-full border-black text-black no-hover-button">
                           <Settings className="h-4 w-4 mr-2" />
                           Auto-Configure Setup
                         </Button>
-                        <Button size="sm" variant="outline" className="w-full border-purple-500 text-purple-600 no-hover-button">
+                        <Button size="sm" variant="outline" className="w-full border-black text-black no-hover-button">
                           <Eye className="h-4 w-4 mr-2" />
                           Preview Stream
                         </Button>
@@ -10740,23 +10740,23 @@ export default function MyCreatorProfileEnhanced() {
                 Live Interaction & Monetization
               </h3>
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                <div className="p-2 bg-gradient-to-r from-pink-50 to-rose-50 rounded-lg border-2 border-pink-200">
-                  <h4 className="font-semibold text-pink-800 mb-3">Real-Time Chat & Gifts</h4>
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h4 className="font-semibold text-black mb-3">Real-Time Chat & Gifts</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
-                      <MessageSquare className="h-4 w-4 text-blue-500" />
+                      <MessageSquare className="h-4 w-4 text-black" />
                       <span>Live chat moderation</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Gift className="h-4 w-4 text-red-500" />
+                      <Gift className="h-4 w-4 text-black" />
                       <span>Virtual gift receiving</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Heart className="h-4 w-4 text-pink-500" />
+                      <Heart className="h-4 w-4 text-black" />
                       <span>Heart reactions & effects</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <Zap className="h-4 w-4 text-black" />
                       <span>Super chat highlights</span>
                     </div>
                   </div>
@@ -10765,23 +10765,23 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
-                  <h4 className="font-semibold text-blue-800 mb-3">Live Shopping Experience</h4>
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h4 className="font-semibold text-black mb-3">Live Shopping Experience</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
-                      <ShoppingBag className="h-4 w-4 text-green-500" />
+                      <ShoppingBag className="h-4 w-4 text-black" />
                       <span>Product showcase overlay</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Tag className="h-4 w-4 text-blue-500" />
+                      <Tag className="h-4 w-4 text-black" />
                       <span>Real-time product tagging</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <CreditCard className="h-4 w-4 text-purple-500" />
+                      <CreditCard className="h-4 w-4 text-black" />
                       <span>Instant purchase buttons</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Percent className="h-4 w-4 text-red-500" />
+                      <Percent className="h-4 w-4 text-black" />
                       <span>Live-exclusive discounts</span>
                     </div>
                   </div>
@@ -10790,23 +10790,23 @@ export default function MyCreatorProfileEnhanced() {
                   </div>
                 </div>
 
-                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
-                  <h4 className="font-semibold text-green-800 mb-3">Audience Engagement</h4>
+                <div className="p-2 bg-white rounded-lg border-2 border-black">
+                  <h4 className="font-semibold text-black mb-3">Audience Engagement</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
-                      <Vote className="h-4 w-4 text-green-500" />
+                      <Vote className="h-4 w-4 text-black" />
                       <span>Live polls & voting</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Users className="h-4 w-4 text-blue-500" />
+                      <Users className="h-4 w-4 text-black" />
                       <span>Viewer spotlight feature</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Trophy className="h-4 w-4 text-yellow-500" />
+                      <Trophy className="h-4 w-4 text-black" />
                       <span>Live styling challenges</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Star className="h-4 w-4 text-purple-500" />
+                      <Star className="h-4 w-4 text-black" />
                       <span>VIP viewer recognition</span>
                     </div>
                   </div>
@@ -10827,48 +10827,48 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Stream Performance History</h4>
                   <div className="space-y-2 max-h-48 overflow-y-auto">
-                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
-                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-black">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         L
                       </div>
                       <div className="flex-1 text-sm">
-                        <div className="font-medium text-green-800">Fashion Week Live Review</div>
+                        <div className="font-medium text-black">Fashion Week Live Review</div>
                         <div className="text-xs text-gray-500">Yesterday • 289 peak viewers • $347 revenue</div>
                       </div>
-                      <Badge className="text-xs bg-green-100 text-green-700">Top</Badge>
+                      <Badge className="text-xs bg-black text-white">Top</Badge>
                     </div>
 
-                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
-                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-black">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         S
                       </div>
                       <div className="flex-1 text-sm">
-                        <div className="font-medium text-blue-800">Spring Styling Session</div>
+                        <div className="font-medium text-black">Spring Styling Session</div>
                         <div className="text-xs text-gray-500">3 days ago • 156 peak viewers • $189 revenue</div>
                       </div>
-                      <Badge className="text-xs bg-blue-100 text-blue-700">Good</Badge>
+                      <Badge className="text-xs bg-black text-white">Good</Badge>
                     </div>
 
-                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
-                      <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-black">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         T
                       </div>
                       <div className="flex-1 text-sm">
-                        <div className="font-medium text-purple-800">Thrift Try-On Haul</div>
+                        <div className="font-medium text-black">Thrift Try-On Haul</div>
                         <div className="text-xs text-gray-500">1 week ago • 234 peak viewers • $267 revenue</div>
                       </div>
-                      <Badge className="text-xs bg-purple-100 text-purple-700">Great</Badge>
+                      <Badge className="text-xs bg-black text-white">Great</Badge>
                     </div>
 
-                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
-                      <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                    <div className="flex items-center gap-3 p-2 bg-white rounded-lg border border-black">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">
                         Q
                       </div>
                       <div className="flex-1 text-sm">
-                        <div className="font-medium text-orange-800">Q&A with Followers</div>
+                        <div className="font-medium text-black">Q&A with Followers</div>
                         <div className="text-xs text-gray-500">2 weeks ago • 98 peak viewers • $78 revenue</div>
                       </div>
-                      <Badge className="text-xs bg-orange-100 text-orange-700">Normal</Badge>
+                      <Badge className="text-xs bg-black text-white">Normal</Badge>
                     </div>
                   </div>
                 </div>
@@ -10876,24 +10876,24 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Performance Metrics</h4>
                   <div className="grid grid-cols-1 gap-2">
-                    <div className="p-3 bg-red-50 rounded-lg border border-red-200">
-                      <div className="text-lg font-bold text-red-700">289</div>
-                      <div className="text-sm text-red-600">Peak Viewers</div>
+                    <div className="p-3 bg-white rounded-lg border border-black">
+                      <div className="text-lg font-bold text-black">289</div>
+                      <div className="text-sm text-black">Peak Viewers</div>
                       <div className="text-xs text-gray-500">All-time record</div>
                     </div>
-                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
-                      <div className="text-lg font-bold text-green-700">2.4h</div>
-                      <div className="text-sm text-green-600">Avg Duration</div>
+                    <div className="p-3 bg-white rounded-lg border border-black">
+                      <div className="text-lg font-bold text-black">2.4h</div>
+                      <div className="text-sm text-black">Avg Duration</div>
                       <div className="text-xs text-gray-500">Last 10 streams</div>
                     </div>
-                    <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <div className="text-lg font-bold text-blue-700">87.3%</div>
-                      <div className="text-sm text-blue-600">Retention Rate</div>
+                    <div className="p-3 bg-white rounded-lg border border-black">
+                      <div className="text-lg font-bold text-black">87.3%</div>
+                      <div className="text-sm text-black">Retention Rate</div>
                       <div className="text-xs text-gray-500">Above average</div>
                     </div>
-                    <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
-                      <div className="text-lg font-bold text-purple-700">$178</div>
-                      <div className="text-sm text-purple-600">Avg Revenue</div>
+                    <div className="p-3 bg-white rounded-lg border border-black">
+                      <div className="text-lg font-bold text-black">$178</div>
+                      <div className="text-sm text-black">Avg Revenue</div>
                       <div className="text-xs text-gray-500">Per stream</div>
                     </div>
                   </div>
@@ -10903,15 +10903,15 @@ export default function MyCreatorProfileEnhanced() {
                     <div className="space-y-1 text-sm">
                       <div className="flex justify-between">
                         <span className="text-gray-600">Peak Engagement</span>
-                        <span className="font-medium text-blue-600">7-9 PM EST</span>
+                        <span className="font-medium text-black">7-9 PM EST</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Best Revenue</span>
-                        <span className="font-medium text-green-600">8-10 PM EST</span>
+                        <span className="font-medium text-black">8-10 PM EST</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-600">Most Active Day</span>
-                        <span className="font-medium text-purple-600">Saturday</span>
+                        <span className="font-medium text-black">Saturday</span>
                       </div>
                     </div>
                   </div>
@@ -10929,40 +10929,40 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Upcoming Scheduled Streams</h4>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <Radio className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-blue-800">Fashion Week Breakdown</div>
-                        <div className="text-sm text-blue-600">Tonight at 8:00 PM EST • 2 hours planned</div>
+                        <div className="font-medium text-black">Fashion Week Breakdown</div>
+                        <div className="text-sm text-gray-600">Tonight at 8:00 PM EST • 2 hours planned</div>
                         <div className="text-xs text-gray-500">Preview latest collections + Q&A</div>
                       </div>
-                      <Badge className="bg-red-100 text-red-700">Tonight</Badge>
+                      <Badge className="bg-black text-white">Tonight</Badge>
                     </div>
                     
-                    <div className="flex items-center gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <ShoppingBag className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-purple-800">Live Shopping Haul</div>
-                        <div className="text-sm text-purple-600">Tomorrow at 7:30 PM EST • 1.5 hours</div>
+                        <div className="font-medium text-black">Live Shopping Haul</div>
+                        <div className="text-sm text-gray-600">Tomorrow at 7:30 PM EST • 1.5 hours</div>
                         <div className="text-xs text-gray-500">Try-on session with live shopping</div>
                       </div>
-                      <Badge className="bg-purple-100 text-purple-700">Shopping</Badge>
+                      <Badge className="bg-black text-white">Shopping</Badge>
                     </div>
 
-                    <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                      <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 p-3 bg-white rounded-lg border border-black">
+                      <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
                         <Users className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1">
-                        <div className="font-medium text-green-800">Styling Challenge LIVE</div>
-                        <div className="text-sm text-green-600">Friday at 6:00 PM EST • 3 hours</div>
+                        <div className="font-medium text-black">Styling Challenge LIVE</div>
+                        <div className="text-sm text-gray-600">Friday at 6:00 PM EST • 3 hours</div>
                         <div className="text-xs text-gray-500">Real-time styling competition</div>
                       </div>
-                      <Badge className="bg-green-100 text-green-700">Challenge</Badge>
+                      <Badge className="bg-black text-white">Challenge</Badge>
                     </div>
                   </div>
                 </div>
@@ -10970,36 +10970,36 @@ export default function MyCreatorProfileEnhanced() {
                 <div className="space-y-2">
                   <h4 className="font-semibold text-gray-800">Stream Content Templates</h4>
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="p-2 bg-gradient-to-r from-red-50 to-pink-50 rounded-lg border border-red-200 text-center">
-                      <div className="font-medium text-red-800">Fashion Review Stream</div>
-                      <div className="text-sm text-red-600">2-3 hours • High engagement</div>
+                    <div className="p-2 bg-white rounded-lg border border-black text-center">
+                      <div className="font-medium text-black">Fashion Review Stream</div>
+                      <div className="text-sm text-gray-600">2-3 hours • High engagement</div>
                       <div className="text-xs text-gray-500">Avg revenue: $245</div>
                     </div>
-                    <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border border-blue-200 text-center">
-                      <div className="font-medium text-blue-800">Live Shopping Session</div>
-                      <div className="text-sm text-blue-600">1-2 hours • High conversion</div>
+                    <div className="p-2 bg-white rounded-lg border border-black text-center">
+                      <div className="font-medium text-black">Live Shopping Session</div>
+                      <div className="text-sm text-gray-600">1-2 hours • High conversion</div>
                       <div className="text-xs text-gray-500">Avg revenue: $312</div>
                     </div>
-                    <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200 text-center">
-                      <div className="font-medium text-purple-800">Styling Challenge</div>
-                      <div className="text-sm text-purple-600">2-4 hours • Very high engagement</div>
+                    <div className="p-2 bg-white rounded-lg border border-black text-center">
+                      <div className="font-medium text-black">Styling Challenge</div>
+                      <div className="text-sm text-gray-600">2-4 hours • Very high engagement</div>
                       <div className="text-xs text-gray-500">Avg revenue: $189</div>
                     </div>
-                    <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200 text-center">
-                      <div className="font-medium text-green-800">Q&A with Followers</div>
-                      <div className="text-sm text-green-600">1-1.5 hours • Personal connection</div>
+                    <div className="p-2 bg-white rounded-lg border border-black text-center">
+                      <div className="font-medium text-black">Q&A with Followers</div>
+                      <div className="text-sm text-gray-600">1-1.5 hours • Personal connection</div>
                       <div className="text-xs text-gray-500">Avg revenue: $127</div>
                     </div>
                   </div>
                   
-                  <div className="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
-                    <h5 className="font-medium text-yellow-800 mb-2">Quick Stream Setup</h5>
+                  <div className="p-3 bg-white rounded-lg border border-black">
+                    <h5 className="font-medium text-black mb-2">Quick Stream Setup</h5>
                     <div className="space-y-2">
-                      <Button size="sm" variant="outline" className="w-full border-red-500 text-red-600 hover:bg-red-50">
+                      <Button size="sm" variant="outline" className="w-full border-black text-black no-hover-button">
                         <Calendar className="h-4 w-4 mr-2" />
                         Schedule Stream
                       </Button>
-                      <Button size="sm" variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50">
+                      <Button size="sm" variant="outline" className="w-full border-black text-black no-hover-button">
                         <Users className="h-4 w-4 mr-2" />
                         Notify Followers
                       </Button>
