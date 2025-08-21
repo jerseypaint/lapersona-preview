@@ -85,6 +85,7 @@ export default function MyCreatorProfileEnhanced() {
     challengeManagerDialog: false,
     chatRoomDialog: false,
     watchPartyDialog: false,
+    socialManagerDialog: false,
     
     // NFT & Tokens
     nftStudioDialog: false,
@@ -1967,7 +1968,7 @@ export default function MyCreatorProfileEnhanced() {
                       <Users className="h-5 w-5" />
                       Social Community Management
                     </div>
-                    <Button size="sm" variant="outline" onClick={() => openDialog('socialManagerDialog')}>
+                    <Button size="sm" variant="outline" className="border-black text-black no-hover-button" onClick={() => openDialog('socialManagerDialog')}>
                       <Settings className="h-4 w-4 mr-2" />
                       Community Settings
                     </Button>
@@ -13335,6 +13336,343 @@ export default function MyCreatorProfileEnhanced() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Social Manager Dialog - Community Settings */}
+      <Dialog open={dialogStates.socialManagerDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, socialManagerDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-7xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold flex items-center gap-3">
+              <Users className="h-7 w-7 text-blue-600" />
+              Community Settings & Management Dashboard
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4 mt-6">
+            {/* Community Overview Stats */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
+                <Users className="h-8 w-8 text-blue-600 mx-auto mb-3" />
+                <div className="text-2xl font-bold text-blue-700">347</div>
+                <div className="text-sm text-blue-600">Total Members</div>
+                <div className="text-xs text-gray-600 mt-1">+12% this month</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
+                <Activity className="h-8 w-8 text-green-600 mx-auto mb-3" />
+                <div className="text-2xl font-bold text-green-700">89.3%</div>
+                <div className="text-sm text-green-600">Engagement Rate</div>
+                <div className="text-xs text-gray-600 mt-1">above industry avg</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-violet-100 border-2 border-purple-300 rounded-lg text-center">
+                <MessageSquare className="h-8 w-8 text-purple-600 mx-auto mb-3" />
+                <div className="text-2xl font-bold text-purple-700">2.4K</div>
+                <div className="text-sm text-purple-600">Daily Messages</div>
+                <div className="text-xs text-gray-600 mt-1">active discussions</div>
+              </div>
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-amber-100 border-2 border-orange-300 rounded-lg text-center">
+                <Target className="h-8 w-8 text-orange-600 mx-auto mb-3" />
+                <div className="text-2xl font-bold text-orange-700">12</div>
+                <div className="text-sm text-orange-600">Active Challenges</div>
+                <div className="text-xs text-gray-600 mt-1">community events</div>
+              </div>
+            </div>
+
+            {/* Community Management Tools */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Member Management */}
+              <div className="p-4 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Users className="h-5 w-5" />
+                  Member Management & Moderation
+                </h3>
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <UserPlus className="h-6 w-6" />
+                    <span className="text-sm">Invite Members</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <Shield className="h-6 w-6" />
+                    <span className="text-sm">Moderation Tools</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <Crown className="h-6 w-6" />
+                    <span className="text-sm">VIP Management</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-red-500 text-red-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <AlertCircle className="h-6 w-6" />
+                    <span className="text-sm">Banned Users</span>
+                  </Button>
+                </div>
+                
+                <div className="space-y-3">
+                  <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                    <h4 className="font-semibold text-blue-800 mb-2">Member Tiers</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">VIP Members</span>
+                        <span className="font-medium text-purple-600">23 (6.6%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Premium Members</span>
+                        <span className="font-medium text-blue-600">89 (25.6%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Regular Members</span>
+                        <span className="font-medium text-green-600">235 (67.7%)</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content & Challenge Management */}
+              <div className="p-4 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                  <Target className="h-5 w-5" />
+                  Content & Challenge Management
+                </h3>
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <Button variant="outline" className="h-16 border-green-500 text-green-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <Plus className="h-6 w-6" />
+                    <span className="text-sm">Create Challenge</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-orange-500 text-orange-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <Calendar className="h-6 w-6" />
+                    <span className="text-sm">Schedule Events</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-purple-500 text-purple-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <Gift className="h-6 w-6" />
+                    <span className="text-sm">Prize Management</span>
+                  </Button>
+                  <Button variant="outline" className="h-16 border-blue-500 text-blue-600 no-hover-button flex flex-col items-center justify-center gap-2">
+                    <TrendingUp className="h-6 w-6" />
+                    <span className="text-sm">Performance Analytics</span>
+                  </Button>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                    <h4 className="font-semibold text-green-800 mb-2">Active Challenges</h4>
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Spring Styling Challenge</span>
+                        <span className="font-medium text-green-600">847 participants</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Thrift Flip Competition</span>
+                        <span className="font-medium text-blue-600">523 participants</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-700">Luxury Outfit Challenge</span>
+                        <span className="font-medium text-purple-600">234 participants</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Communication & Engagement Settings */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Chat Room Settings */}
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-lg">
+                <h3 className="text-lg font-bold text-purple-800 mb-4 flex items-center gap-2">
+                  <MessageSquare className="h-5 w-5" />
+                  Chat Room Settings
+                </h3>
+                <div className="space-y-3">
+                  <div className="p-3 bg-white border border-purple-300 rounded-lg">
+                    <h4 className="font-semibold text-purple-700 mb-2">Current Status</h4>
+                    <div className="text-sm space-y-1">
+                      <div className="flex justify-between">
+                        <span>Active Members:</span>
+                        <span className="font-medium text-purple-600">89</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Messages Today:</span>
+                        <span className="font-medium text-pink-600">2.4K</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Engagement Rate:</span>
+                        <span className="font-medium text-orange-600">97.2%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <Button className="w-full bg-purple-600 text-white" onClick={() => openDialog('chatRoomDialog')}>
+                    <Settings className="h-4 w-4 mr-2" />
+                    Manage Chat Room
+                  </Button>
+                </div>
+              </div>
+
+              {/* Watch Party Settings */}
+              <div className="p-4 bg-gradient-to-br from-orange-50 to-red-50 border-2 border-orange-200 rounded-lg">
+                <h3 className="text-lg font-bold text-orange-800 mb-4 flex items-center gap-2">
+                  <Tv className="h-5 w-5" />
+                  Watch Party Settings
+                </h3>
+                <div className="space-y-3">
+                  <div className="p-3 bg-white border border-orange-300 rounded-lg">
+                    <h4 className="font-semibold text-orange-700 mb-2">Current Status</h4>
+                    <div className="text-sm space-y-1">
+                      <div className="flex justify-between">
+                        <span>Currently Watching:</span>
+                        <span className="font-medium text-orange-600">34</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Total Members:</span>
+                        <span className="font-medium text-red-600">347</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span>Experience Rating:</span>
+                        <span className="font-medium text-purple-600">4.8★</span>
+                      </div>
+                    </div>
+                  </div>
+                  <Button className="w-full bg-orange-600 text-white" onClick={() => openDialog('watchPartyDialog')}>
+                    <Settings className="h-4 w-4 mr-2" />
+                    Manage Watch Party
+                  </Button>
+                </div>
+              </div>
+
+              {/* Notification & Alert Settings */}
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-lg">
+                <h3 className="text-lg font-bold text-blue-800 mb-4 flex items-center gap-2">
+                  <Bell className="h-5 w-5" />
+                  Notification Settings
+                </h3>
+                <div className="space-y-3">
+                  <div className="space-y-2">
+                    <label className="flex items-center space-x-2">
+                      <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+                      <span className="text-sm text-gray-700">New Member Alerts</span>
+                    </label>
+                    <label className="flex items-center space-x-2">
+                      <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+                      <span className="text-sm text-gray-700">Challenge Completions</span>
+                    </label>
+                    <label className="flex items-center space-x-2">
+                      <input type="checkbox" className="rounded border-gray-300" defaultChecked />
+                      <span className="text-sm text-gray-700">Chat Milestones</span>
+                    </label>
+                    <label className="flex items-center space-x-2">
+                      <input type="checkbox" className="rounded border-gray-300" />
+                      <span className="text-sm text-gray-700">VIP Activity</span>
+                    </label>
+                  </div>
+                  <Button variant="outline" className="w-full border-blue-500 text-blue-600 no-hover-button">
+                    <Bell className="h-4 w-4 mr-2" />
+                    Notification Preferences
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Community Analytics */}
+            <div className="p-4 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-4 flex items-center gap-2">
+                <BarChart3 className="h-5 w-5" />
+                Advanced Community Analytics & Insights
+              </h3>
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                {/* Engagement Metrics */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Engagement Trends</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Daily Active Members</span>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-green-600">94.7%</div>
+                        <div className="text-xs text-green-500">+12.3% vs last week</div>
+                      </div>
+                    </div>
+                    <Progress value={95} className="h-2" />
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Challenge Participation</span>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-blue-600">87.4%</div>
+                        <div className="text-xs text-blue-500">+8.7% vs last month</div>
+                      </div>
+                    </div>
+                    <Progress value={87} className="h-2" />
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-gray-600">Content Interaction</span>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-purple-600">92.1%</div>
+                        <div className="text-xs text-purple-500">+15.2% vs last month</div>
+                      </div>
+                    </div>
+                    <Progress value={92} className="h-2" />
+                  </div>
+                </div>
+
+                {/* Revenue Impact */}
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-gray-800">Community Revenue Impact</h4>
+                  <div className="space-y-3">
+                    <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-green-700">$8,347</div>
+                        <div className="text-sm text-green-600">Community-Driven Revenue</div>
+                        <div className="text-xs text-gray-500">This month</div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-blue-700">24.3%</div>
+                        <div className="text-sm text-blue-600">Revenue Increase</div>
+                        <div className="text-xs text-gray-500">From community features</div>
+                      </div>
+                    </div>
+                    <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                      <div className="text-center">
+                        <div className="text-xl font-bold text-purple-700">$24.07</div>
+                        <div className="text-sm text-purple-600">Revenue Per Member</div>
+                        <div className="text-xs text-gray-500">Monthly average</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 pt-4 border-t border-gray-200">
+                <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export Data
+                </Button>
+                <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Calendar className="h-4 w-4 mr-2" />
+                  Schedule Report
+                </Button>
+                <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Share className="h-4 w-4 mr-2" />
+                  Share Insights
+                </Button>
+                <Button variant="outline" className="border-black text-black no-hover-button">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Community Rules
+                </Button>
+                <Button variant="outline" className="border-black text-black no-hover-button">
+                  <AlertTriangle className="h-4 w-4 mr-2" />
+                  Setup Alerts
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black no-hover-button" 
+                  onClick={() => closeDialog('socialManagerDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
 
