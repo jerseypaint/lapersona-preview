@@ -3095,7 +3095,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Go Premium Dialog */}
       <Dialog open={dialogStates.goPremiumDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, goPremiumDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <Crown className="h-8 w-8 text-black" />
@@ -4128,7 +4128,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Content Dialog */}
       <Dialog open={dialogStates.createContentDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, createContentDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold flex items-center gap-3">
               <div className="relative">
@@ -5706,7 +5706,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* View Trends Dialog */}
       <Dialog open={dialogStates.viewTrendsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, viewTrendsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <TrendingUp className="h-6 w-6 text-black" />
@@ -5716,7 +5716,7 @@ export default function MyCreatorProfileEnhanced() {
 
           <div className="space-y-2 mt-6">
             {/* Trending Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-pink-50 to-rose-100 border-2 border-pink-300 rounded-lg text-center">
                 <Flame className="h-8 w-8 text-pink-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-pink-700">89%</div>
@@ -6103,7 +6103,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Revenue Dashboard Dialog */}
       <Dialog open={dialogStates.revenueDashboardDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, revenueDashboardDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <DollarSign className="h-6 w-6 text-black" />
@@ -6113,7 +6113,7 @@ export default function MyCreatorProfileEnhanced() {
 
           <div className="space-y-2 mt-6">
             {/* Revenue Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-green-50 to-emerald-100 border-2 border-green-300 rounded-lg text-center">
                 <DollarSign className="h-8 w-8 text-green-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-green-700">$34.7K</div>
@@ -6546,7 +6546,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Audience Insights Dialog */}
       <Dialog open={dialogStates.audienceInsightsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, audienceInsightsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Users className="h-6 w-6 text-black" />
@@ -6556,7 +6556,7 @@ export default function MyCreatorProfileEnhanced() {
 
           <div className="space-y-2 mt-6">
             {/* Audience Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">347.2K</div>
@@ -7205,7 +7205,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Studio Settings Dialog */}
       <Dialog open={dialogStates.studioSettingsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, studioSettingsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Settings className="h-6 w-6 text-black" />
@@ -7215,7 +7215,7 @@ export default function MyCreatorProfileEnhanced() {
 
           <div className="space-y-2 mt-6">
             {/* Studio Configuration Overview */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Cog className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">12</div>
@@ -7959,7 +7959,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Manage Inventory Dialog */}
       <Dialog open={dialogStates.inventoryDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, inventoryDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Package className="h-6 w-6 text-black" />
@@ -7967,9 +7967,9 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-2 mt-6">
+          <div className="space-y-3 mt-4">
             {/* Inventory Overview Dashboard */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-300 rounded-lg text-center">
                 <Package className="h-8 w-8 text-blue-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-blue-700">2,847</div>
@@ -7996,7 +7996,7 @@ export default function MyCreatorProfileEnhanced() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
               {/* Real-Time Inventory Tracking */}
               <div className="p-2 bg-white rounded-lg border-2 border-black">
                 <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
@@ -8355,7 +8355,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Shop Analytics Dialog */}
       <Dialog open={dialogStates.shopAnalyticsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, shopAnalyticsDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-2xl max-h-[70vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <BarChart className="h-6 w-6 text-black" />
@@ -8365,7 +8365,7 @@ export default function MyCreatorProfileEnhanced() {
 
           <div className="space-y-2 mt-6">
             {/* Shop Performance Overview */}
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div className="p-2 bg-gradient-to-br from-emerald-50 to-green-100 border-2 border-emerald-300 rounded-lg text-center">
                 <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
                 <div className="text-2xl font-bold text-emerald-700">$34.7K</div>
@@ -8780,7 +8780,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* AI Pricing Results Dialog */}
       <Dialog open={dialogStates.pricingResultsDialog} onOpenChange={(open) => !open && closeDialog('pricingResultsDialog')}>
-        <DialogContent className="max-w-2xl max-h-[70vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Brain className="h-6 w-6 text-purple-500" />
@@ -8812,7 +8812,7 @@ export default function MyCreatorProfileEnhanced() {
                     <DollarSign className="h-5 w-5" />
                     AI-Optimized Pricing Strategy Overview
                   </h3>
-                  <div className="grid grid-cols-1 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     <div className="text-center">
                       <div className="text-2xl font-bold text-gray-800">{results.pricingResults?.currentStrategy?.averagePrice}</div>
                       <div className="text-sm text-gray-600">Current Average Price</div>
@@ -9111,7 +9111,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Create Challenge Dialog */}
       <Dialog open={dialogStates.createChallengeDialog} onOpenChange={(open) => !open && closeDialog('createChallengeDialog')}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-white">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-xl font-bold">
               <Target className="h-6 w-6 text-green-500" />
@@ -9125,7 +9125,7 @@ export default function MyCreatorProfileEnhanced() {
                 <Sparkles className="h-5 w-5" />
                 Challenge Setup Studio
               </h3>
-              <div className="grid grid-cols-1 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
                 {/* Challenge Details */}
                 <div className="space-y-2">
                   <div className="space-y-2">
