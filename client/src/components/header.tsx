@@ -1180,28 +1180,37 @@ export default function Header({ onSearch }: HeaderProps) {
                           <div className="space-y-3">
                             <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200">
                               <div className="flex items-center space-x-3">
-                                <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
-                                  <svg className="w-8 h-8" viewBox="0 0 318.6 318.6" xmlns="http://www.w3.org/2000/svg">
-                                    <polygon fill="#E2761B" stroke="#E2761B" strokeLinecap="round" strokeLinejoin="round" points="274.1,35.5 174.6,109.4 193,65.8"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="44.4,35.5 143.1,110.1 125.6,65.8"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="238.3,206.8 211.8,247.4 268.5,263 284.8,207.7"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="33.9,207.7 50.1,263 106.8,247.4 80.3,206.8"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="103.6,138.2 87.8,162.1 144.1,164.6 142.1,104.1"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="215,138.2 175.9,103.4 174.6,164.6 230.8,162.1"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 140.6,230.9 111.4,208.1"/>
-                                    <polygon fill="#E4761B" stroke="#E4761B" strokeLinecap="round" strokeLinejoin="round" points="177.9,230.9 211.8,247.4 207.1,208.1"/>
-                                    <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="211.8,247.4 177.9,230.9 180.6,253 180.3,262.3"/>
-                                    <polygon fill="#D7C1B3" stroke="#D7C1B3" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 138.3,262.3 138.1,253 140.6,230.9"/>
-                                    <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="138.8,193.5 110.6,185.2 130.5,176.1"/>
-                                    <polygon fill="#233447" stroke="#233447" strokeLinecap="round" strokeLinejoin="round" points="179.7,193.5 188,176.1 208,185.2"/>
-                                    <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="106.8,247.4 111.6,206.8 80.3,207.7"/>
-                                    <polygon fill="#CD6116" stroke="#CD6116" strokeLinecap="round" strokeLinejoin="round" points="207,206.8 211.8,247.4 238.3,207.7"/>
-                                    <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="230.8,162.1 174.6,164.6 179.8,193.5 188.1,176.1 208.1,185.2"/>
-                                    <polygon fill="#E4751F" stroke="#E4751F" strokeLinecap="round" strokeLinejoin="round" points="110.6,185.2 130.6,176.1 138.8,193.5 144.1,164.6 87.8,162.1"/>
-                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="87.8,162.1 111.4,208.1 110.6,185.2"/>
-                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="208.1,185.2 207.1,208.1 230.8,162.1"/>
-                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="144.1,164.6 138.8,193.5 145.4,227.6 146.9,182.7"/>
-                                    <polygon fill="#F6851B" stroke="#F6851B" strokeLinecap="round" strokeLinejoin="round" points="174.6,164.6 171.9,182.6 173.1,227.6 179.8,193.5"/>
+                                <div className="w-12 h-12 bg-gradient-to-br from-orange-400 to-amber-500 rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
+                                  <svg className="w-8 h-8" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                      <linearGradient id="metamask-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stopColor="#F6851B"/>
+                                        <stop offset="100%" stopColor="#E2761B"/>
+                                      </linearGradient>
+                                    </defs>
+                                    <g fill="white">
+                                      {/* MetaMask Fox Head */}
+                                      <path d="M35.5 8.5L22 18l2.5-6.5L35.5 8.5z"/>
+                                      <path d="M4.5 8.5L17.5 18.5L15 11.5L4.5 8.5z"/>
+                                      <path d="M30.5 28L26.5 34.5L34 36.5L36 28.5L30.5 28z"/>
+                                      <path d="M4 28.5L6 36.5L13.5 34.5L9.5 28L4 28.5z"/>
+                                      <path d="M13 19L11 22.5L18.5 23L18 15.5L13 19z"/>
+                                      <path d="M27 19L22 15L22 23L29 22.5L27 19z"/>
+                                      <path d="M13.5 34.5L18.5 32L14 28.5L13.5 34.5z"/>
+                                      <path d="M21.5 32L26.5 34.5L26 28.5L21.5 32z"/>
+                                      <path d="M26.5 34.5L21.5 32L22 35L21.9 36.8L26.5 34.5z"/>
+                                      <path d="M13.5 34.5L18.1 36.8L18 35L18.5 32L13.5 34.5z"/>
+                                      <path d="M18.2 26.5L14.2 25L16.8 23.8L18.2 26.5z"/>
+                                      <path d="M21.8 26.5L23.2 23.8L25.8 25L21.8 26.5z"/>
+                                      <path d="M13.5 34.5L14.1 28L9.5 28.2L13.5 34.5z"/>
+                                      <path d="M25.9 28L26.5 34.5L30.5 28.2L25.9 28z"/>
+                                      <path d="M29 22.5L22 23L22.8 26.5L23.2 23.8L25.8 25L29 22.5z"/>
+                                      <path d="M14.2 25L16.8 23.8L18.2 26.5L18.5 23L11 22.5L14.2 25z"/>
+                                      <path d="M11 22.5L14 28.5L14.2 25L11 22.5z"/>
+                                      <path d="M25.8 25L26 28.5L29 22.5L25.8 25z"/>
+                                      <path d="M18.5 23L18.2 26.5L18.8 31.8L19 25.3L18.5 23z"/>
+                                      <path d="M22 23L21.5 25.2L21.2 31.8L22.8 26.5L22 23z"/>
+                                    </g>
                                   </svg>
                                 </div>
                                 <div>
