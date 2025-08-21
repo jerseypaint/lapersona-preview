@@ -2079,39 +2079,42 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Revenue Tab */}
-          <TabsContent value="revenue" className="space-y-2">
+          <TabsContent value="revenue" className="space-y-6">
             {/* Revenue Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
-              <Card className="border-2 border-emerald-500 bg-emerald-50">
-                <CardContent className="p-4 text-center">
-                  <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-emerald-700">$34.7K</div>
-                  <div className="text-sm text-emerald-600">Monthly Revenue</div>
-                  <div className="text-xs text-gray-500 mt-1">+89% vs last month</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-green-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <DollarSign className="h-10 w-10 text-emerald-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-emerald-800">$34.7K</div>
+                  <div className="text-sm font-semibold text-emerald-700">Monthly Revenue</div>
+                  <div className="text-xs text-gray-600 mt-1">+89% vs last month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-blue-500 bg-blue-50">
-                <CardContent className="p-4 text-center">
-                  <TrendingUp className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">$287.3K</div>
-                  <div className="text-sm text-blue-600">Annual Revenue</div>
-                  <div className="text-xs text-gray-500 mt-1">projected $340K</div>
+              
+              <Card className="border-2 border-blue-500 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <TrendingUp className="h-10 w-10 text-blue-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-blue-800">$287.3K</div>
+                  <div className="text-sm font-semibold text-blue-700">Annual Revenue</div>
+                  <div className="text-xs text-gray-600 mt-1">projected $340K</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-yellow-500 bg-yellow-50">
-                <CardContent className="p-4 text-center">
-                  <Coins className="h-8 w-8 text-yellow-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-yellow-700">4,892</div>
-                  <div className="text-sm text-yellow-600">Creator Tokens</div>
-                  <div className="text-xs text-gray-500 mt-1">$147.24 value</div>
+              
+              <Card className="border-2 border-yellow-500 bg-gradient-to-br from-yellow-50 to-orange-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Coins className="h-10 w-10 text-yellow-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-yellow-800">4,892</div>
+                  <div className="text-sm font-semibold text-yellow-700">Creator Tokens</div>
+                  <div className="text-xs text-gray-600 mt-1">$147.24 value</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-purple-500 bg-purple-50">
-                <CardContent className="p-4 text-center">
-                  <Palette className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">17</div>
-                  <div className="text-sm text-purple-600">NFTs Created</div>
-                  <div className="text-xs text-gray-500 mt-1">$12.4K total value</div>
+              
+              <Card className="border-2 border-purple-500 bg-gradient-to-br from-purple-50 to-violet-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Palette className="h-10 w-10 text-purple-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-purple-800">17</div>
+                  <div className="text-sm font-semibold text-purple-700">NFTs Created</div>
+                  <div className="text-xs text-gray-600 mt-1">$12.4K total value</div>
                 </CardContent>
               </Card>
             </div>
