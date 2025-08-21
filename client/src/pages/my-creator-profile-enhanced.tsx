@@ -7613,7 +7613,7 @@ export default function MyCreatorProfileEnhanced() {
 
       {/* Add Product Dialog */}
       <Dialog open={dialogStates.addProductDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, addProductDialog: open }))}>
-        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[85vh] overflow-y-auto">
+        <DialogContent className="bg-white text-black border-2 border-black max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold flex items-center gap-2">
               <Plus className="h-6 w-6 text-black" />
@@ -7621,40 +7621,40 @@ export default function MyCreatorProfileEnhanced() {
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-4 mt-6">
+          <div className="space-y-3 mt-4">
             {/* Product Management Overview */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="p-3 bg-gradient-to-br from-emerald-50 to-green-100 border border-emerald-300 rounded-lg text-center">
-                <Package className="h-6 w-6 text-emerald-600 mx-auto mb-1" />
-                <div className="text-lg font-bold text-emerald-700">267</div>
+            <div className="grid grid-cols-4 gap-2">
+              <div className="p-2 bg-gradient-to-br from-emerald-50 to-green-100 border border-emerald-300 rounded text-center">
+                <Package className="h-5 w-5 text-emerald-600 mx-auto mb-1" />
+                <div className="text-sm font-bold text-emerald-700">267</div>
                 <div className="text-xs text-emerald-600">Products</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-300 rounded-lg text-center">
-                <TrendingUp className="h-6 w-6 text-blue-600 mx-auto mb-1" />
-                <div className="text-lg font-bold text-blue-700">$34.7K</div>
+              <div className="p-2 bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-300 rounded text-center">
+                <TrendingUp className="h-5 w-5 text-blue-600 mx-auto mb-1" />
+                <div className="text-sm font-bold text-blue-700">$34.7K</div>
                 <div className="text-xs text-blue-600">Revenue</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-purple-50 to-violet-100 border border-purple-300 rounded-lg text-center">
-                <Star className="h-6 w-6 text-purple-600 mx-auto mb-1" />
-                <div className="text-lg font-bold text-purple-700">4.9★</div>
+              <div className="p-2 bg-gradient-to-br from-purple-50 to-violet-100 border border-purple-300 rounded text-center">
+                <Star className="h-5 w-5 text-purple-600 mx-auto mb-1" />
+                <div className="text-sm font-bold text-purple-700">4.9★</div>
                 <div className="text-xs text-purple-600">Rating</div>
               </div>
-              <div className="p-3 bg-gradient-to-br from-orange-50 to-amber-100 border border-orange-300 rounded-lg text-center">
-                <ShoppingCart className="h-6 w-6 text-orange-600 mx-auto mb-1" />
-                <div className="text-lg font-bold text-orange-700">89.4%</div>
+              <div className="p-2 bg-gradient-to-br from-orange-50 to-amber-100 border border-orange-300 rounded text-center">
+                <ShoppingCart className="h-5 w-5 text-orange-600 mx-auto mb-1" />
+                <div className="text-sm font-bold text-orange-700">89.4%</div>
                 <div className="text-xs text-orange-600">Conversion</div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
               {/* Product Creation Wizard */}
-              <div className="p-3 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-3 flex items-center gap-2">
-                  <Wand2 className="h-5 w-5 text-purple-600" />
-                  AI-Powered Product Creation
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-base font-bold text-black mb-2 flex items-center gap-2">
+                  <Wand2 className="h-4 w-4 text-purple-600" />
+                  Product Creation
                 </h3>
-                <div className="space-y-3">
-                  <div className="p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                <div className="space-y-2">
+                  <div className="p-2 bg-purple-50 border border-purple-200 rounded">
                     <h4 className="font-semibold text-purple-800 mb-2">Basic Information</h4>
                     <div className="space-y-2">
                       <div>
@@ -7761,10 +7761,10 @@ export default function MyCreatorProfileEnhanced() {
               </div>
 
               {/* Product Analytics & Performance */}
-              <div className="p-3 bg-white rounded-lg border-2 border-black">
-                <h3 className="text-lg font-bold text-black mb-3 flex items-center gap-2">
-                  <BarChart className="h-5 w-5" />
-                  Performance Analytics
+              <div className="p-2 bg-white rounded-lg border-2 border-black">
+                <h3 className="text-base font-bold text-black mb-2 flex items-center gap-2">
+                  <BarChart className="h-4 w-4" />
+                  Analytics
                 </h3>
                 <div className="space-y-3">
                   <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
