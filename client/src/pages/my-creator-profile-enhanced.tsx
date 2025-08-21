@@ -2248,7 +2248,7 @@ export default function MyCreatorProfileEnhanced() {
                       <DollarSign className="h-5 w-5" />
                       Advanced Revenue Analytics Dashboard
                     </div>
-                    <Button size="sm" variant="outline" onClick={() => openDialog('revenueAnalyticsDialog')}>
+                    <Button size="sm" variant="outline" className="no-hover-button" onClick={() => openDialog('revenueAnalyticsDialog')}>
                       <BarChart3 className="h-4 w-4 mr-2" />
                       Full Report
                     </Button>
@@ -12942,6 +12942,402 @@ export default function MyCreatorProfileEnhanced() {
                 variant="outline" 
                 className="border-black text-black no-hover-button text-xs p-2" 
                 onClick={() => closeDialog('tokenAnalyticsDialog')}
+              >
+                <X className="h-3 w-3 mr-1" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Revenue Analytics Dialog */}
+      <Dialog open={dialogStates.revenueAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('revenueAnalyticsDialog')}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <BarChart3 className="h-6 w-6 text-emerald-500" />
+              Advanced Revenue Analytics Dashboard - Full Financial Report
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            {/* Revenue Performance Overview */}
+            <div className="p-2 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border-2 border-emerald-200">
+              <h3 className="text-lg font-bold text-emerald-800 mb-2 flex items-center gap-2">
+                <DollarSign className="h-5 w-5" />
+                Revenue Performance & Financial Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-emerald-300">
+                  <div className="text-lg font-bold text-emerald-700">$34.7K</div>
+                  <div className="text-xs text-emerald-600">Total Revenue</div>
+                  <div className="text-xs text-green-500">+18.4% this month</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">$18.4K</div>
+                  <div className="text-xs text-blue-600">Shop Sales</div>
+                  <div className="text-xs text-gray-500">53% of total</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-orange-300">
+                  <div className="text-lg font-bold text-orange-700">$9.2K</div>
+                  <div className="text-xs text-orange-600">Sponsorships</div>
+                  <div className="text-xs text-gray-500">27% of total</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">86.7%</div>
+                  <div className="text-xs text-purple-600">Goal Progress</div>
+                  <div className="text-xs text-green-500">$5.3K remaining</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Financial Health:</strong> Revenue streams showing strong diversification with shop sales leading at 53%, followed by sponsorships at 27%. All metrics trending upward with projected goal achievement by month-end.
+              </div>
+            </div>
+
+            {/* Detailed Revenue Streams */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Store className="h-5 w-5" />
+                Detailed Revenue Stream Analysis
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Primary Revenue Sources</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-emerald-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        🛍️
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-emerald-800">Fashion Shop Sales</div>
+                        <div className="text-xs text-gray-500">$18.4K • 347 orders • 53% of total revenue</div>
+                      </div>
+                      <Badge className="text-xs bg-emerald-100 text-emerald-700">Top Performer</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        🤝
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">Brand Sponsorships</div>
+                        <div className="text-xs text-gray-500">$9.2K • 23 campaigns • 27% of total revenue</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Growing</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        🔗
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-orange-800">Affiliate Commissions</div>
+                        <div className="text-xs text-gray-500">$4.7K • 1,247 clicks • 14% of total revenue</div>
+                      </div>
+                      <Badge className="text-xs bg-orange-100 text-orange-700">Steady</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        🎨
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-purple-800">Digital Assets & NFTs</div>
+                        <div className="text-xs text-gray-500">$2.4K • 17 NFTs sold • 6% of total revenue</div>
+                      </div>
+                      <Badge className="text-xs bg-purple-100 text-purple-700">Premium</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Revenue Analytics</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-2 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-sm font-bold text-green-700">$1,247</div>
+                      <div className="text-xs text-green-600">Avg Order Value</div>
+                      <div className="text-xs text-green-500">+$127 from last month</div>
+                    </div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">78.4%</div>
+                      <div className="text-xs text-blue-600">Conversion Rate</div>
+                      <div className="text-xs text-blue-500">+5.2% improvement</div>
+                    </div>
+                    <div className="p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="text-sm font-bold text-yellow-700">47 days</div>
+                      <div className="text-xs text-yellow-600">Customer LTV</div>
+                      <div className="text-xs text-yellow-500">$2,347 average</div>
+                    </div>
+                    <div className="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-sm font-bold text-purple-700">23.7%</div>
+                      <div className="text-xs text-purple-600">Profit Margin</div>
+                      <div className="text-xs text-purple-500">Industry leading</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Monthly Revenue Trends</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">January 2025</span>
+                        <span className="font-medium text-green-600">$29.3K (+12.4%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">December 2024</span>
+                        <span className="font-medium text-blue-600">$26.1K (+8.7%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">November 2024</span>
+                        <span className="font-medium text-purple-600">$24.0K (+15.2%)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Growth Trend</span>
+                        <span className="font-medium text-green-600">Consistently upward</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Financial Projections & Forecasting */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <TrendingUp className="h-5 w-5" />
+                Financial Projections & Revenue Forecasting
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Next 30 Days</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-green-500" />
+                      <span>Projected Revenue: $42.1K</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-green-500" />
+                      <span>Growth Rate: +21.3%</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-blue-500" />
+                      <span>New Customers: 89 expected</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-emerald-500" />
+                      <span>Goal Achievement: 105.3%</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Confidence:</strong> High (94.2% accuracy)
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Q1 2025 Forecast</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <BarChart className="h-4 w-4 text-blue-500" />
+                      <span>Total Revenue: $127.4K</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Shop Sales: $67.8K (53%)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-4 w-4 text-purple-500" />
+                      <span>Sponsorships: $34.4K (27%)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Link2 className="h-4 w-4 text-orange-500" />
+                      <span>Affiliates: $17.8K (14%)</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Trend:</strong> Accelerating growth trajectory
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Annual Projection</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-4 w-4 text-gold-500" />
+                      <span>Annual Revenue: $547K</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-yellow-500" />
+                      <span>Growth Rate: +67.8%</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Rocket className="h-4 w-4 text-purple-500" />
+                      <span>Market Position: Top 5%</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Brain className="h-4 w-4 text-indigo-500" />
+                      <span>AI Confidence: 89.4%</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Outlook:</strong> Exceptional growth potential
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Expenses & Profit Analysis */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <CreditCard className="h-5 w-5" />
+                Expense Analysis & Profit Optimization
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Operating Expenses</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-red-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-red-400 to-red-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        📦
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-red-800">Inventory & Production</div>
+                        <div className="text-xs text-gray-500">$12.7K • 37% of revenue • Down 2.1%</div>
+                      </div>
+                      <Badge className="text-xs bg-red-100 text-red-700">Major</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        📱
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-orange-800">Marketing & Advertising</div>
+                        <div className="text-xs text-gray-500">$4.9K • 14% of revenue • Up 1.8%</div>
+                      </div>
+                      <Badge className="text-xs bg-orange-100 text-orange-700">Growing</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ⚙️
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">Platform & Operations</div>
+                        <div className="text-xs text-gray-500">$2.1K • 6% of revenue • Stable</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Efficient</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Profit Analysis</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-2 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-sm font-bold text-green-700">$15.0K</div>
+                      <div className="text-xs text-green-600">Net Profit</div>
+                      <div className="text-xs text-green-500">43.2% margin</div>
+                    </div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">$19.7K</div>
+                      <div className="text-xs text-blue-600">Gross Profit</div>
+                      <div className="text-xs text-blue-500">56.8% margin</div>
+                    </div>
+                    <div className="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-sm font-bold text-purple-700">$4.7K</div>
+                      <div className="text-xs text-purple-600">Operating Costs</div>
+                      <div className="text-xs text-purple-500">13.5% of revenue</div>
+                    </div>
+                    <div className="p-2 bg-orange-50 rounded-lg border border-orange-200">
+                      <div className="text-sm font-bold text-orange-700">23.7%</div>
+                      <div className="text-xs text-orange-600">Tax Rate</div>
+                      <div className="text-xs text-orange-500">$3.6K estimated</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Optimization Opportunities</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Inventory Efficiency</span>
+                        <span className="font-medium text-green-600">Save $1.2K/month</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Marketing ROI</span>
+                        <span className="font-medium text-blue-600">Increase by 15%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Pricing Strategy</span>
+                        <span className="font-medium text-purple-600">+$890 potential</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tax Reporting & Compliance */}
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                <FileText className="h-5 w-5" />
+                Tax Reporting & Financial Compliance
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-yellow-300">
+                  <div className="text-lg font-bold text-yellow-700">$8.2K</div>
+                  <div className="text-xs text-yellow-600">Tax Liability</div>
+                  <div className="text-xs text-gray-500">Q1 estimated</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">$2.1K</div>
+                  <div className="text-xs text-green-600">Deductions</div>
+                  <div className="text-xs text-gray-500">Business expenses</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">97.4%</div>
+                  <div className="text-xs text-blue-600">Compliance</div>
+                  <div className="text-xs text-gray-500">Documentation rate</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">4 days</div>
+                  <div className="text-xs text-purple-600">Until Filing</div>
+                  <div className="text-xs text-gray-500">Q4 2024 return</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Tax Status:</strong> All quarterly payments up to date with comprehensive expense tracking. Estimated annual tax liability of $32.4K with potential deductions of $8.7K. Professional tax consultation recommended for optimization opportunities.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-3 lg:grid-cols-7 gap-2 pt-6 border-t border-gray-200">
+              <Button className="bg-emerald-600 text-white no-hover-button text-xs p-2">
+                <Download className="h-3 w-3 mr-1" />
+                Export Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <BarChart className="h-3 w-3 mr-1" />
+                Charts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <TrendingUp className="h-3 w-3 mr-1" />
+                Forecasts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <FileText className="h-3 w-3 mr-1" />
+                Tax Report
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Target className="h-3 w-3 mr-1" />
+                Goals
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Settings className="h-3 w-3 mr-1" />
+                Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button text-xs p-2" 
+                onClick={() => closeDialog('revenueAnalyticsDialog')}
               >
                 <X className="h-3 w-3 mr-1" />
                 Close
