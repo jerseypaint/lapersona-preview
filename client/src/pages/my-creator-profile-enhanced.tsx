@@ -2317,11 +2317,11 @@ export default function MyCreatorProfileEnhanced() {
                         </div>
                       </div>
                       <div className="grid grid-cols-1 gap-2">
-                        <Button className="bg-yellow-600 text-white hover:bg-yellow-700" onClick={() => openDialog('tokenDropDialog')}>
+                        <Button className="bg-yellow-600 text-white no-hover-button" onClick={() => openDialog('tokenDropDialog')}>
                           <Coins className="h-4 w-4 mr-2" />
                           Create Token Drop
                         </Button>
-                        <Button variant="outline" className="border-yellow-600 text-yellow-600 hover:bg-yellow-50" onClick={() => openDialog('tokenAnalyticsDialog')}>
+                        <Button variant="outline" className="border-yellow-600 text-yellow-600 no-hover-button" onClick={() => openDialog('tokenAnalyticsDialog')}>
                           <TrendingUp className="h-4 w-4 mr-2" />
                           Token Analytics
                         </Button>
@@ -2368,19 +2368,19 @@ export default function MyCreatorProfileEnhanced() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <Button className="w-full bg-emerald-600 text-white hover:bg-emerald-700 flex items-center gap-2" onClick={() => openDialog('withdrawDialog')}>
+                    <Button className="w-full bg-emerald-600 text-white no-hover-button flex items-center gap-2" onClick={() => openDialog('withdrawDialog')}>
                       <DollarSign className="h-4 w-4" />
                       <span className="text-sm">Withdraw Earnings</span>
                     </Button>
-                    <Button variant="outline" className="w-full border-blue-500 text-blue-600 hover:bg-blue-50 flex items-center gap-2" onClick={() => openDialog('taxReportDialog')}>
+                    <Button variant="outline" className="w-full border-blue-500 text-blue-600 no-hover-button flex items-center gap-2" onClick={() => openDialog('taxReportDialog')}>
                       <FileText className="h-4 w-4" />
                       <span className="text-sm">Tax Report</span>
                     </Button>
-                    <Button variant="outline" className="w-full border-purple-500 text-purple-600 hover:bg-purple-50 flex items-center gap-2" onClick={() => openDialog('nftMintDialog')}>
+                    <Button variant="outline" className="w-full border-purple-500 text-purple-600 no-hover-button flex items-center gap-2" onClick={() => openDialog('nftMintDialog')}>
                       <Palette className="h-4 w-4" />
                       <span className="text-sm">Create NFT</span>
                     </Button>
-                    <Button variant="outline" className="w-full border-orange-500 text-orange-600 hover:bg-orange-50 flex items-center gap-2" onClick={() => openDialog('affiliateDialog')}>
+                    <Button variant="outline" className="w-full border-orange-500 text-orange-600 no-hover-button flex items-center gap-2" onClick={() => openDialog('affiliateDialog')">
                       <Link2 className="h-4 w-4" />
                       <span className="text-sm">Affiliate Programs</span>
                     </Button>
@@ -2443,7 +2443,7 @@ export default function MyCreatorProfileEnhanced() {
                         <div className="text-xs text-gray-500 mt-1">Supporting 3 causes</div>
                       </div>
                     </div>
-                    <Button variant="outline" className="w-full border-green-500 text-green-600 hover:bg-green-50" onClick={() => openDialog('charityDialog')}>
+                    <Button variant="outline" className="w-full border-green-500 text-green-600 no-hover-button" onClick={() => openDialog('charityDialog')}>
                       <Heart className="h-4 w-4 mr-2" />
                       Manage Charity
                     </Button>
@@ -12175,6 +12175,396 @@ export default function MyCreatorProfileEnhanced() {
               </Button>
               <Button variant="outline" className="border-black text-black no-hover-button text-sm" onClick={() => closeDialog('nftMintDialog')}>
                 <X className="h-3 w-3" />
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Token Drop Dialog */}
+      <Dialog open={dialogStates.tokenDropDialog} onOpenChange={(open) => !open && closeDialog('tokenDropDialog')}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <Coins className="h-6 w-6 text-yellow-500" />
+              Fashion Creator Token Drop Studio
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            {/* Token Drop Overview */}
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                <Zap className="h-5 w-5" />
+                Token Drop Management Dashboard
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-yellow-300">
+                  <div className="text-lg font-bold text-yellow-700">4,892</div>
+                  <div className="text-xs text-yellow-600">Total Tokens</div>
+                  <div className="text-xs text-gray-500">Available for drop</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">347</div>
+                  <div className="text-xs text-green-600">Active Holders</div>
+                  <div className="text-xs text-gray-500">Community members</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">$147.24</div>
+                  <div className="text-xs text-blue-600">Token Value</div>
+                  <div className="text-xs text-gray-500">Current market rate</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">23.7%</div>
+                  <div className="text-xs text-purple-600">Monthly Growth</div>
+                  <div className="text-xs text-gray-500">Adoption rate</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Token Drop Status:</strong> Ready to launch new token drops with smart contract deployment, automated distribution, and comprehensive analytics tracking for maximum community engagement.
+              </div>
+            </div>
+
+            {/* Create New Token Drop */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Plus className="h-5 w-5" />
+                Create New Token Drop Campaign
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Drop Name</Label>
+                    <Input 
+                      placeholder="Fashion Forward Exclusive Drop #3" 
+                      className="border-black focus:border-black"
+                      defaultValue="Style Elite Token Drop"
+                    />
+                    <div className="text-xs text-gray-500 mt-1">Choose an engaging name for your token drop</div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Token Amount</Label>
+                    <div className="relative">
+                      <Coins className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                      <Input 
+                        type="number" 
+                        placeholder="1000" 
+                        className="pl-10 border-black focus:border-black"
+                        defaultValue="500"
+                      />
+                    </div>
+                    <div className="text-xs text-gray-500 mt-1">Number of tokens to distribute</div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Drop Type</Label>
+                    <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                      <option value="airdrop">Free Airdrop - Community Reward</option>
+                      <option value="limited">Limited Sale - Premium Access</option>
+                      <option value="exclusive">Exclusive Drop - VIP Members</option>
+                      <option value="reward">Achievement Reward - Milestone</option>
+                    </select>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Distribution Schedule</Label>
+                    <select className="w-full p-2 border border-black rounded-md focus:border-black">
+                      <option value="instant">Instant Distribution</option>
+                      <option value="scheduled">Scheduled Release</option>
+                      <option value="milestone">Milestone-Based</option>
+                      <option value="gradual">Gradual Release</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Target Audience</Label>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" defaultChecked />
+                        <span>Current token holders (347 members)</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" defaultChecked />
+                        <span>Active community members (89 active)</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" />
+                        <span>New followers from this month</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" />
+                        <span>Premium subscribers only</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Eligibility Requirements</Label>
+                    <Textarea 
+                      placeholder="Must be an active community member, engaged with content in last 30 days..."
+                      className="border-black focus:border-black"
+                      rows={3}
+                      defaultValue="Active community participation, minimum 5 interactions, held previous tokens for 30+ days"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-black mb-2 block">Special Features</Label>
+                    <div className="space-y-2">
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" defaultChecked />
+                        <span>Exclusive content access</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" />
+                        <span>Early product access</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" defaultChecked />
+                        <span>VIP chat room access</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-sm">
+                        <input type="checkbox" />
+                        <span>Merchandise discounts</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Token Distribution Strategy */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Target className="h-5 w-5" />
+                Distribution Strategy & Smart Contracts
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">Instant Distribution</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-blue-500" />
+                      <span>Immediate token transfer</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-blue-500" />
+                      <span>Processing time: 5-10 minutes</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <DollarSign className="h-4 w-4 text-green-500" />
+                      <span>Gas fee: $2.50 per transaction</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-purple-500" />
+                      <span>Batch processing: 50 users</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Best for:</strong> Rewards, celebrations, limited drops
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Scheduled Release</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="h-4 w-4 text-green-500" />
+                      <span>Set specific date/time</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-green-500" />
+                      <span>Automated execution</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Bell className="h-4 w-4 text-blue-500" />
+                      <span>Pre-drop notifications</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Shield className="h-4 w-4 text-orange-500" />
+                      <span>Smart contract security</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Best for:</strong> Marketing campaigns, events, launches
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Milestone-Based</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Trophy className="h-4 w-4 text-purple-500" />
+                      <span>Achievement triggered</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-purple-500" />
+                      <span>Performance-based release</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-yellow-500" />
+                      <span>Quality-driven distribution</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Gift className="h-4 w-4 text-pink-500" />
+                      <span>Bonus rewards included</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Best for:</strong> Community growth, engagement, loyalty
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Current Token Drops */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <History className="h-5 w-5" />
+                Active & Recent Token Drops
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Active Drops</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        🚀
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">Holiday Fashion Bonus Drop</div>
+                        <div className="text-xs text-gray-500">750 tokens • 234 distributed • Ends in 3 days</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Active</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ⭐
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">VIP Exclusive Style Tokens</div>
+                        <div className="text-xs text-gray-500">200 tokens • 89 distributed • Ongoing</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">VIP Only</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Token Drop Analytics</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="text-sm font-bold text-yellow-700">2,340</div>
+                      <div className="text-xs text-yellow-600">Total Distributed</div>
+                      <div className="text-xs text-gray-500">This month</div>
+                    </div>
+                    <div className="p-2 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-sm font-bold text-green-700">94.2%</div>
+                      <div className="text-xs text-green-600">Claim Rate</div>
+                      <div className="text-xs text-gray-500">Average success</div>
+                    </div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">47</div>
+                      <div className="text-xs text-blue-600">New Holders</div>
+                      <div className="text-xs text-gray-500">From drops</div>
+                    </div>
+                    <div className="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-sm font-bold text-purple-700">12.8%</div>
+                      <div className="text-xs text-purple-600">Engagement Boost</div>
+                      <div className="text-xs text-gray-500">Post-drop activity</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Drop Performance Insights</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Best Drop Time</span>
+                        <span className="font-medium text-gray-800">Tuesday 2PM EST</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Avg Claim Time</span>
+                        <span className="font-medium text-gray-800">4.2 hours</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Top Drop Size</span>
+                        <span className="font-medium text-blue-600">100-500 tokens</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Smart Contract & Security */}
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
+                <Shield className="h-5 w-5" />
+                Smart Contract Security & Token Economics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">99.9%</div>
+                  <div className="text-xs text-purple-600">Security Score</div>
+                  <div className="text-xs text-gray-500">Audited contracts</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">$0.03</div>
+                  <div className="text-xs text-green-600">Avg Gas Fee</div>
+                  <div className="text-xs text-gray-500">Per distribution</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">2.4s</div>
+                  <div className="text-xs text-blue-600">Processing Time</div>
+                  <div className="text-xs text-gray-500">Average execution</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-orange-300">
+                  <div className="text-lg font-bold text-orange-700">100%</div>
+                  <div className="text-xs text-orange-600">Success Rate</div>
+                  <div className="text-xs text-gray-500">No failed drops</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>Smart Contract Features:</strong> Multi-signature security, automated distribution, anti-bot protection, gas optimization, rollback capability, and comprehensive audit trail for complete transparency and security.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-3 lg:grid-cols-7 gap-2 pt-6 border-t border-gray-200">
+              <Button className="bg-yellow-600 text-white no-hover-button text-xs p-2">
+                <Rocket className="h-3 w-3 mr-1" />
+                Launch Drop
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Eye className="h-3 w-3 mr-1" />
+                Preview
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Calendar className="h-3 w-3 mr-1" />
+                Schedule
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <TrendingUp className="h-3 w-3 mr-1" />
+                Analytics
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Settings className="h-3 w-3 mr-1" />
+                Settings
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Shield className="h-3 w-3 mr-1" />
+                Security
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button text-xs p-2" 
+                onClick={() => closeDialog('tokenDropDialog')}
+              >
+                <X className="h-3 w-3 mr-1" />
+                Close
               </Button>
             </div>
           </div>
