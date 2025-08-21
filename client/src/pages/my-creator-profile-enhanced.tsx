@@ -1799,39 +1799,42 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Social Tab */}
-          <TabsContent value="social" className="space-y-2">
+          <TabsContent value="social" className="space-y-6">
             {/* Social Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
-              <Card className="border-2 border-blue-500 bg-blue-50">
-                <CardContent className="p-4 text-center">
-                  <Users className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">347</div>
-                  <div className="text-sm text-blue-600">Total Followers</div>
-                  <div className="text-xs text-gray-500 mt-1">+23 this week</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-blue-500 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Users className="h-10 w-10 text-blue-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-blue-800">347</div>
+                  <div className="text-sm font-semibold text-blue-700">Total Followers</div>
+                  <div className="text-xs text-gray-600 mt-1">+23 this week</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-green-500 bg-green-50">
-                <CardContent className="p-4 text-center">
-                  <Target className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-green-700">12</div>
-                  <div className="text-sm text-green-600">Active Challenges</div>
-                  <div className="text-xs text-gray-500 mt-1">2,847 participants</div>
+              
+              <Card className="border-2 border-green-500 bg-gradient-to-br from-green-50 to-emerald-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Target className="h-10 w-10 text-green-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-green-800">12</div>
+                  <div className="text-sm font-semibold text-green-700">Active Challenges</div>
+                  <div className="text-xs text-gray-600 mt-1">2,847 participants</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-purple-500 bg-purple-50">
-                <CardContent className="p-4 text-center">
-                  <MessageSquare className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">1</div>
-                  <div className="text-sm text-purple-600">Personal Chat Room</div>
-                  <div className="text-xs text-gray-500 mt-1">89 active members</div>
+              
+              <Card className="border-2 border-purple-500 bg-gradient-to-br from-purple-50 to-violet-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <MessageSquare className="h-10 w-10 text-purple-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-purple-800">1</div>
+                  <div className="text-sm font-semibold text-purple-700">Personal Chat Room</div>
+                  <div className="text-xs text-gray-600 mt-1">89 active members</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-orange-500 bg-orange-50">
-                <CardContent className="p-4 text-center">
-                  <Tv className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-orange-700">1</div>
-                  <div className="text-sm text-orange-600">Watch Party Space</div>
-                  <div className="text-xs text-gray-500 mt-1">34 watching live</div>
+              
+              <Card className="border-2 border-orange-500 bg-gradient-to-br from-orange-50 to-amber-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Tv className="h-10 w-10 text-orange-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-orange-800">1</div>
+                  <div className="text-sm font-semibold text-orange-700">Watch Party Space</div>
+                  <div className="text-xs text-gray-600 mt-1">34 watching live</div>
                 </CardContent>
               </Card>
             </div>
