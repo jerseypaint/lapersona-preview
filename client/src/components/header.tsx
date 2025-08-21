@@ -1093,201 +1093,98 @@ export default function Header({ onSearch }: HeaderProps) {
                       </p>
                       
                       <div className="space-y-6">
-                        {/* Enhanced Wallet Connection Section */}
-                        <div className="border border-gray-200 p-8 bg-gradient-to-br from-gray-50 to-white">
-                          <div className="flex items-center justify-between mb-6">
-                            <div>
-                              <h4 className="font-bold text-black text-xl mb-2">Connect Your Crypto Wallets</h4>
-                              <p className="text-gray-600 text-sm">Secure connection to manage your fashion NFTs, tokens, and payments</p>
-                            </div>
-                            <div className="flex items-center space-x-2 text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200">
-                              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-xs font-medium">SSL Secured</span>
-                            </div>
-                          </div>
+                        {/* Minimalistic Wallet Connection */}
+                        <div className="border border-gray-200 p-6 bg-white">
+                          <h4 className="font-medium text-black mb-4">Connect Wallet</h4>
                           
-                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-                            {/* MetaMask - Enhanced */}
-                            <Button className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white py-5 px-6 justify-between shadow-xl border-0 group transition-all duration-300">
+                          <div className="space-y-3">
+                            {/* MetaMask - Minimalistic */}
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
-                                <div className="w-12 h-12 bg-white rounded-xl mr-4 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                                  <svg className="w-7 h-7" viewBox="0 0 35 33" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M32.9582 1L19.0619 10.2923L21.7606 4.58033L32.9582 1Z" fill="#E2761B" stroke="#E2761B" strokeWidth="0.25"/>
-                                    <path d="M2.66296 1L16.4973 10.3693L13.9181 4.58033L2.66296 1Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M28.2359 23.522L24.8346 28.8491L32.3446 30.6483L34.2558 23.6865L28.2359 23.522Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M1.27542 23.6865L3.17855 30.6483L10.6469 28.8491L5.27695 23.522L1.27542 23.6865Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M10.3417 14.3365L8.10741 17.7005L15.5574 18L15.2272 10.0433L10.3417 14.3365Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M25.2781 14.3365L20.3169 9.96646L20.039 18L27.5124 17.7005L25.2781 14.3365Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L14.9234 26.7283L11.2048 23.7653L10.6469 28.8491Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M20.6964 26.7283L24.8346 28.8491L24.415 23.7653L20.6964 26.7283Z" fill="#E4361B" stroke="#E4361B" strokeWidth="0.25"/>
-                                    <path d="M24.8346 28.8491L20.6964 26.7283L21.0554 29.6993L21.0317 30.5703L24.8346 28.8491Z" fill="#D0CBB7" stroke="#D0CBB7" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L14.5489 30.5703L14.5374 29.6993L14.9234 26.7283L10.6469 28.8491Z" fill="#D0CBB7" stroke="#D0CBB7" strokeWidth="0.25"/>
-                                    <path d="M14.674 21.6283L11.3317 20.4663L13.8007 19.2793L14.674 21.6283Z" fill="#233447" stroke="#233447" strokeWidth="0.25"/>
-                                    <path d="M20.9461 21.6283L21.8194 19.2793L24.2884 20.4663L20.9461 21.6283Z" fill="#233447" stroke="#233447" strokeWidth="0.25"/>
-                                    <path d="M10.6469 28.8491L1.1393 23.943L5.27695 23.522L10.6469 28.8491Z" fill="#CD6116" stroke="#CD6116" strokeWidth="0.25"/>
-                                    <path d="M24.8346 28.8491L28.2359 23.522L30.3422 23.943L24.8346 28.8491Z" fill="#CD6116" stroke="#CD6116" strokeWidth="0.25"/>
-                                    <path d="M27.5124 17.7005L20.039 18L20.9461 21.6283L21.8194 19.2793L24.2884 20.4663L27.5124 17.7005Z" fill="#E4751F" stroke="#E4751F" strokeWidth="0.25"/>
-                                    <path d="M11.3317 20.4663L13.8007 19.2793L14.674 21.6283L15.5574 18L8.10741 17.7005L11.3317 20.4663Z" fill="#E4751F" stroke="#E4751F" strokeWidth="0.25"/>
-                                    <path d="M8.10741 17.7005L11.2048 23.7653L11.3317 20.4663L8.10741 17.7005Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M24.2884 20.4663L24.415 23.7653L27.5124 17.7005L24.2884 20.4663Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M15.5574 18L14.674 21.6283L15.2272 26.3473L15.372 20.2993L15.5574 18Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
-                                    <path d="M20.039 18L20.2171 20.2683L20.3071 26.3473L20.9461 21.6283L20.039 18Z" fill="#F6851B" stroke="#F6851B" strokeWidth="0.25"/>
+                                <div className="w-8 h-8 mr-3 flex items-center justify-center">
+                                  <svg className="w-8 h-8" viewBox="0 0 318 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M278.53 85.8L169.73 21.5L191.33 67.8L278.53 85.8Z" fill="#E2761B"/>
+                                    <path d="M39.37 85.8L147.46 21.1L126.67 67.8L39.37 85.8Z" fill="#E4361B"/>
+                                    <path d="M238.83 229.74L203.73 285.74L271.83 304.24L291.33 231.24L238.83 229.74Z" fill="#E4361B"/>
+                                    <path d="M26.83 231.24L46.13 304.24L114.43 285.74L79.33 229.74L26.83 231.24Z" fill="#E4361B"/>
+                                    <path d="M110.83 138.74L92.73 165.74L160.43 169.24L158.03 95.74L110.83 138.74Z" fill="#E4361B"/>
+                                    <path d="M207.23 138.74L159.43 95.24L157.53 169.24L225.43 165.74L207.23 138.74Z" fill="#E4361B"/>
+                                    <path d="M114.43 285.74L157.93 264.24L119.73 231.74L114.43 285.74Z" fill="#E4361B"/>
+                                    <path d="M160.13 264.24L203.73 285.74L198.43 231.74L160.13 264.24Z" fill="#E4361B"/>
+                                    <path d="M203.73 285.74L160.13 264.24L163.53 293.24L163.13 303.74L203.73 285.74Z" fill="#D7C1B3"/>
+                                    <path d="M114.43 285.74L155.03 303.74L154.63 293.24L157.93 264.24L114.43 285.74Z" fill="#D7C1B3"/>
+                                    <path d="M155.53 210.24L120.23 201.24L145.03 189.74L155.53 210.24Z" fill="#233447"/>
+                                    <path d="M162.63 210.24L173.13 189.74L197.93 201.24L162.63 210.24Z" fill="#233447"/>
+                                    <path d="M114.43 285.74L119.93 229.74L79.33 230.74L114.43 285.74Z" fill="#CD6116"/>
+                                    <path d="M198.23 229.74L203.73 285.74L238.83 230.74L198.23 229.74Z" fill="#CD6116"/>
+                                    <path d="M225.43 165.74L157.53 169.24L162.63 210.24L173.13 189.74L197.93 201.24L225.43 165.74Z" fill="#E4751F"/>
+                                    <path d="M120.23 201.24L145.03 189.74L155.53 210.24L160.43 169.24L92.73 165.74L120.23 201.24Z" fill="#E4751F"/>
+                                    <path d="M92.73 165.74L119.73 231.74L120.23 201.24L92.73 165.74Z" fill="#F6851B"/>
+                                    <path d="M197.93 201.24L198.43 231.74L225.43 165.74L197.93 201.24Z" fill="#F6851B"/>
+                                    <path d="M160.43 169.24L155.53 210.24L161.73 260.74L163.03 199.24L160.43 169.24Z" fill="#F6851B"/>
+                                    <path d="M157.53 169.24L154.83 199.14L156.43 260.74L162.63 210.24L157.53 169.24Z" fill="#F6851B"/>
                                   </svg>
                                 </div>
-                                <div className="text-left">
-                                  <div className="font-bold text-xl">MetaMask</div>
-                                  <div className="text-sm opacity-90 flex items-center">
-                                    <span className="mr-2">Most popular • 100M+ users</span>
-                                    <span className="bg-orange-300 text-orange-800 px-2 py-0.5 rounded-full text-xs font-medium">Recommended</span>
-                                  </div>
+                                <div>
+                                  <div className="font-medium text-black">MetaMask</div>
+                                  <div className="text-sm text-gray-600">Most popular wallet</div>
                                 </div>
                               </div>
-                              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                              </svg>
                             </Button>
 
-                            {/* Coinbase Wallet - Enhanced */}
-                            <Button className="w-full text-white py-5 px-6 justify-between shadow-xl border-0 group transition-all duration-300" style={{background: 'linear-gradient(135deg, #0052FF 0%, #0099FF 100%)'}}>
+                            {/* Coinbase Wallet - Minimalistic */}
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
-                                <div className="w-12 h-12 bg-white rounded-xl mr-4 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                                  <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="16" cy="16" r="16" fill="#0052FF"/>
-                                    <path d="M10.6667 16C10.6667 13.0545 13.0545 10.6667 16 10.6667C18.9455 10.6667 21.3333 13.0545 21.3333 16C21.3333 18.9455 18.9455 21.3333 16 21.3333C13.0545 21.3333 10.6667 18.9455 10.6667 16Z" fill="white"/>
+                                <div className="w-8 h-8 mr-3 flex items-center justify-center">
+                                  <svg className="w-8 h-8" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="512" cy="512" r="512" fill="#0052FF"/>
+                                    <path d="M342 512c0-93.9 76.1-170 170-170s170 76.1 170 170-76.1 170-170 170-170-76.1-170-170z" fill="white"/>
                                   </svg>
                                 </div>
-                                <div className="text-left">
-                                  <div className="font-bold text-xl">Coinbase Wallet</div>
-                                  <div className="text-sm opacity-90 flex items-center">
-                                    <span className="mr-2">Beginner friendly • Web3 made easy</span>
-                                    <span className="bg-blue-300 text-blue-800 px-2 py-0.5 rounded-full text-xs font-medium">Easy</span>
-                                  </div>
+                                <div>
+                                  <div className="font-medium text-black">Coinbase Wallet</div>
+                                  <div className="text-sm text-gray-600">Easy for beginners</div>
                                 </div>
                               </div>
-                              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                              </svg>
                             </Button>
 
-                            {/* WalletConnect - Enhanced */}
-                            <Button className="w-full text-white py-5 px-6 justify-between shadow-xl border-0 group transition-all duration-300" style={{backgroundColor: '#3B99FC'}}>
+                            {/* WalletConnect - Minimalistic */}
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
-                                <div className="w-12 h-12 bg-white rounded-xl mr-4 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                                  <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect width="32" height="32" rx="6" fill="#3B99FC"/>
-                                    <path d="M9 13c3.5-3.4 9.2-3.4 12.7 0l.4.3c.3.2.3.5-.1.6l-1.5 1.4c-.2.2-.4.2-.6 0l-.6-.5c-2.4-2.3-6.3-2.3-8.7 0l-.6.5c-.2.2-.4.2-.6 0L7.7 14c-.3-.3-.3-.6 0-.6l.8-.4ZM25 15l1.2 1.2c.3.3.3.6 0 .9L21 22.6c-.3.3-.8.3-1 0-.1 0-.1-.1-.2-.2l-3.7-3.4c-.1-.1-.2-.1-.2-.1l-3.7 3.4c-.3.3-.8.3-1 0-.1 0-.1-.1-.2-.2L6.3 17.1c-.3-.3-.3-.6 0-.9L7.5 15c.3-.3.8-.3 1 0l.1.1l3.7 3.4c.1.1.2.1.2.1l3.7-3.4c.3-.3.8-.3 1-0l.1.1l3.7 3.4c.1.1.2.1.2.1l3.7-3.4c.3-.3.8-.3 1 0l.1.1Z" fill="white"/>
+                                <div className="w-8 h-8 mr-3 flex items-center justify-center">
+                                  <svg className="w-8 h-8" viewBox="0 0 480 332" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M126 109c51.5-50.3 135.2-50.3 186.7 0l6.2 5.9c2.6 2.5 2.6 6.5-0.1 8.8l-21.2 20.2c-1.3 1.2-3.4 1.2-4.7 0l-8.5-8.1c-35.9-34.3-94.1-34.3-130 0l-9.1 8.7c-1.3 1.2-3.4 1.2-4.7 0L119.4 124c-2.7-2.3-2.7-6.3 0-8.8L126 109zM367 157l18.9 18c2.7 2.3 2.7 6.3 0 8.8L307 262c-2.7 2.3-7.1 2.3-9.8 0-.8-.7-.8-1.7-1.6-2.5L235 201c-.4-.4-.7-.4-1.1-.4s-.7 0-1.1.4l-60.6 58.5c-2.7 2.3-7.1 2.3-9.8 0-.8-.7-.8-1.7-1.6-2.5L82 183.8c-2.7-2.3-2.7-6.3 0-8.8L101 157c2.7-2.3 7.1-2.3 9.8 0l.8.7L172 216c.4.4.7.4 1.1.4s.7 0 1.1-.4l60.6-58.5c2.7-2.3 7.1-2.3 9.8 0l.8.7l60.4 58.2c.4.4.7.4 1.1.4s.7 0 1.1-.4l60.6-58.5c2.7-2.3 7.1-2.3 9.8 0z" fill="#3B99FC"/>
                                   </svg>
                                 </div>
-                                <div className="text-left">
-                                  <div className="font-bold text-xl">WalletConnect</div>
-                                  <div className="text-sm opacity-90 flex items-center">
-                                    <span className="mr-2">Mobile wallets • QR scan</span>
-                                    <span className="bg-blue-300 text-blue-800 px-2 py-0.5 rounded-full text-xs font-medium">Mobile</span>
-                                  </div>
+                                <div>
+                                  <div className="font-medium text-black">WalletConnect</div>
+                                  <div className="text-sm text-gray-600">Mobile wallets</div>
                                 </div>
                               </div>
-                              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                              </svg>
                             </Button>
 
-                            {/* Trust Wallet - Enhanced */}
-                            <Button className="w-full text-white py-5 px-6 justify-between shadow-xl border-0 group transition-all duration-300" style={{background: 'linear-gradient(135deg, #0500FF 0%, #0099FF 100%)'}}>
+                            {/* Trust Wallet - Minimalistic */}
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
                               <div className="flex items-center">
-                                <div className="w-12 h-12 bg-white rounded-xl mr-4 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                                  <svg className="w-7 h-7" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <div className="w-8 h-8 mr-3 flex items-center justify-center">
+                                  <svg className="w-8 h-8" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <defs>
-                                      <linearGradient id="trust-grad-main" x1="0" y1="0" x2="1" y2="1">
+                                      <linearGradient id="trust-minimal" x1="0" y1="0" x2="1" y2="1">
                                         <stop offset="0%" stopColor="#0500FF"/>
                                         <stop offset="100%" stopColor="#0099FF"/>
                                       </linearGradient>
                                     </defs>
-                                    <rect width="32" height="32" rx="6" fill="url(#trust-grad-main)"/>
-                                    <path d="M16 6L8 11v6c0 5.2 3.6 10 8 11 4.4-1 8-5.8 8-11v-6L16 6Z" fill="white"/>
-                                    <path d="M16 9l-5 3v3.7c0 3.4 2.3 6.6 5 7.3 2.7-.7 5-3.9 5-7.3V12l-5-3Z" fill="url(#trust-grad-main)"/>
+                                    <rect width="1000" height="1000" rx="188" fill="url(#trust-minimal)"/>
+                                    <path d="M500 188L250 344v188c0 162.5 112.5 312.5 250 343.75 137.5-31.25 250-181.25 250-343.75V344L500 188z" fill="white"/>
+                                    <path d="M500 281.25l-156.25 93.75v115.625c0 106.25 71.875 206.25 156.25 228.125 84.375-21.875 156.25-121.875 156.25-228.125V375L500 281.25z" fill="url(#trust-minimal)"/>
                                   </svg>
                                 </div>
-                                <div className="text-left">
-                                  <div className="font-bold text-xl">Trust Wallet</div>
-                                  <div className="text-sm opacity-90 flex items-center">
-                                    <span className="mr-2">Binance official • Multi-chain</span>
-                                    <span className="bg-purple-300 text-purple-800 px-2 py-0.5 rounded-full text-xs font-medium">Secure</span>
-                                  </div>
+                                <div>
+                                  <div className="font-medium text-black">Trust Wallet</div>
+                                  <div className="text-sm text-gray-600">Mobile first</div>
                                 </div>
                               </div>
-                              <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                              </svg>
                             </Button>
-                          </div>
-
-                          {/* Additional Wallet Options */}
-                          <div className="border-t border-gray-200 pt-6">
-                            <div className="flex items-center justify-between mb-4">
-                              <h5 className="font-semibold text-black">More Wallet Options</h5>
-                              <Button className="text-blue-600 bg-blue-50 px-4 py-2 text-sm border border-blue-200">
-                                View All Wallets
-                              </Button>
-                            </div>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                              {/* Additional wallet previews */}
-                              <div className="flex items-center space-x-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                                <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">R</span>
-                                </div>
-                                <span className="text-sm font-medium text-black">Rainbow</span>
-                              </div>
-                              <div className="flex items-center space-x-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                                <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">P</span>
-                                </div>
-                                <span className="text-sm font-medium text-black">Phantom</span>
-                              </div>
-                              <div className="flex items-center space-x-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                                <div className="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">L</span>
-                                </div>
-                                <span className="text-sm font-medium text-black">Ledger Live</span>
-                              </div>
-                              <div className="flex items-center space-x-2 p-3 bg-gray-50 border border-gray-200 rounded-lg">
-                                <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-                                  <span className="text-white text-xs font-bold">+</span>
-                                </div>
-                                <span className="text-sm font-medium text-black">50+ More</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Connection Benefits */}
-                          <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                            <h6 className="font-semibold text-black mb-2 flex items-center">
-                              <svg className="w-5 h-5 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
-                              </svg>
-                              Why Connect Your Wallet?
-                            </h6>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                              <div className="flex items-start space-x-2">
-                                <svg className="w-4 h-4 text-green-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                                <span className="text-black">Earn FASHION tokens for content creation</span>
-                              </div>
-                              <div className="flex items-start space-x-2">
-                                <svg className="w-4 h-4 text-green-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                                <span className="text-black">Buy & sell exclusive fashion NFTs</span>
-                              </div>
-                              <div className="flex items-start space-x-2">
-                                <svg className="w-4 h-4 text-green-600 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                </svg>
-                                <span className="text-black">Access premium features & creator tools</span>
-                              </div>
-                            </div>
                           </div>
                         </div>
 
