@@ -562,25 +562,36 @@ export default function MyCreatorProfileEnhanced() {
     ];
 
     const finalResult = {
-      optimalTimes: {
-        today: "3:15 PM (Peak engagement window)",
-        thisWeek: ["Tuesday 3:15 PM", "Thursday 6:30 PM", "Sunday 11:45 AM"],
-        nextWeek: ["Monday 2:45 PM", "Wednesday 5:20 PM", "Friday 4:10 PM"]
-      },
-      platformSpecific: {
-        Instagram: "Tuesday & Thursday 3-7 PM (+156% engagement)",
-        TikTok: "Monday & Wednesday 6-9 PM (+234% engagement)", 
-        YouTube: "Sunday & Wednesday 2-5 PM (+189% engagement)"
-      },
+      optimalTimes: [
+        {
+          platform: "Instagram",
+          bestTime: "Tuesday & Thursday 3-7 PM",
+          peakDays: "Tue, Thu, Sun",
+          audienceActive: "89% of followers online",
+          competition: "Medium",
+          engagementRate: "156"
+        },
+        {
+          platform: "TikTok", 
+          bestTime: "Monday & Wednesday 6-9 PM",
+          peakDays: "Mon, Wed, Fri",
+          audienceActive: "94% of followers online",
+          competition: "High",
+          engagementRate: "234"
+        },
+        {
+          platform: "YouTube",
+          bestTime: "Sunday & Wednesday 2-5 PM", 
+          peakDays: "Sun, Wed, Sat",
+          audienceActive: "76% of followers online",
+          competition: "Low",
+          engagementRate: "189"
+        }
+      ],
+      engagementBoost: "+167%",
       predictions: {
         expectedReach: "125K - 280K views",
-        engagementBoost: "+167% vs random posting",
         revenueImpact: "$2,800 - $5,200 additional revenue"
-      },
-      recommendations: {
-        contentType: "Fashion hauls perform 78% better at suggested times",
-        frequency: "3-4 posts per week for optimal algorithm favor",
-        crossPosting: "Post on Instagram first, then TikTok 2 hours later"
       }
     };
 
@@ -602,40 +613,32 @@ export default function MyCreatorProfileEnhanced() {
     ];
 
     const finalResult = {
-      cartSummary: {
-        totalItems: 7,
-        totalValue: "$1,247.90",
-        savings: "$324.50",
-        freeShipping: true
-      },
-      featuredItems: [
+      productsAdded: 7,
+      totalValue: "$1,247.90",
+      featuredProducts: [
         {
           name: "Designer Silk Blouse",
-          price: "$189.99",
-          originalPrice: "$299.99",
           brand: "Luxury Fashion Co",
-          inStock: true,
-          trending: true
+          price: "$189.99",
+          commission: "15% affiliate"
         },
         {
           name: "Premium Denim Jacket", 
-          price: "$156.90",
-          originalPrice: "$220.00",
           brand: "Denim Masters",
-          inStock: true,
-          recommended: true
+          price: "$156.90",
+          commission: "12% affiliate"
+        },
+        {
+          name: "Luxury Handbag",
+          brand: "Designer House",
+          price: "$345.00",
+          commission: "18% affiliate"
         }
       ],
-      recommendations: {
-        accessories: 5,
-        alternativeItems: 12,
-        bundleDeals: 3,
-        seasonalItems: 8
-      },
+      savings: "$324.50",
       insights: {
         trendAlignment: "94.7% trend-aligned items",
-        priceOptimization: "Best prices found across 47 retailers",
-        styleCoherence: "Perfect style matching score"
+        priceOptimization: "Best prices found across 47 retailers"
       }
     };
 
@@ -657,49 +660,40 @@ export default function MyCreatorProfileEnhanced() {
     ];
 
     const finalResult = {
-      overview: {
-        analysisDate: new Date().toLocaleDateString(),
-        trendingScore: 94.7,
-        marketOpportunity: "Very High",
-        confidenceLevel: "96.2%",
-        totalTrendsAnalyzed: 1247,
-        emergingTrends: 23,
-        majorShifts: 7,
-        revenuePotential: "$2.4M annually"
-      },
-      currentTrends: {
-        hotTrends: [
-          {
-            name: "Sustainable Luxury Fashion",
-            growthRate: "+189%",
-            duration: "12+ months",
-            opportunity: "Very High",
-            audienceSize: "34.2M",
-            revenue: "$890K/month",
-            platforms: ["Instagram", "TikTok", "Pinterest"],
-            hashtags: ["#sustainableluxury", "#ecoconscious", "#greenfashion"],
-            description: "Premium eco-conscious fashion with luxury appeal driving massive engagement"
-          },
-          {
-            name: "Y2K Revival Minimalism",
-            growthRate: "+167%",
-            duration: "8+ months", 
-            opportunity: "High",
-            audienceSize: "28.7M",
-            revenue: "$654K/month",
-            platforms: ["TikTok", "Instagram"],
-            hashtags: ["#y2kminimal", "#2000saesthetic", "#retrominimal"],
-            description: "Clean Y2K aesthetic with minimalist approach trending globally"
-          }
-        ]
-      },
-      recommendations: {
-        priority1: "Invest in sustainable luxury trend - highest ROI potential",
-        priority2: "Launch TikTok-focused Y2K minimal collection", 
-        priority3: "Develop AI-designed pieces for early mover advantage",
-        timeline: "Launch top 3 trends within 6 weeks for maximum impact",
-        budget: "$480K recommended investment for trend portfolio",
-        expectedROI: "312% within 12 months with proper execution"
+      trendsAnalyzed: 1247,
+      opportunities: [
+        {
+          category: "Sustainable Luxury Fashion",
+          description: "Premium eco-conscious fashion with luxury appeal driving massive engagement",
+          growth: "+189%",
+          marketSize: "$2.4B globally",
+          competition: "Medium",
+          revenuePotential: "$890K/month",
+          timeToMarket: "6-8 weeks"
+        },
+        {
+          category: "Y2K Revival Minimalism", 
+          description: "Clean Y2K aesthetic with minimalist approach trending globally",
+          growth: "+167%",
+          marketSize: "$1.8B globally",
+          competition: "High",
+          revenuePotential: "$654K/month",
+          timeToMarket: "4-6 weeks"
+        },
+        {
+          category: "AI-Generated Fashion",
+          description: "Machine learning designed clothing patterns and styles",
+          growth: "+234%", 
+          marketSize: "$980M globally",
+          competition: "Low",
+          revenuePotential: "$1.2M/month",
+          timeToMarket: "8-12 weeks"
+        }
+      ],
+      predictions: {
+        topOpportunity: "AI-Generated Fashion",
+        expectedROI: "312% within 12 months",
+        timeline: "Launch within 6 weeks for maximum impact"
       }
     };
 
@@ -12411,6 +12405,700 @@ export default function MyCreatorProfileEnhanced() {
                   variant="outline" 
                   className="border-black text-black" 
                   onClick={() => closeDialog('smartEditResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Generate Thumbnails Results Dialog */}
+      <Dialog open={dialogStates.thumbnailResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, thumbnailResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <ImageIcon className="h-6 w-6 text-red-600" />
+              AI Thumbnail Generation Complete - Click-Optimized Designs Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.thumbnailResults && (
+            <div className="space-y-4 mt-6">
+              {/* Thumbnail Overview */}
+              <div className="p-4 bg-red-50 rounded-lg border-2 border-red-200">
+                <h3 className="font-bold text-red-800 mb-3">Thumbnail Generation Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-red-600">{results.thumbnailResults.totalGenerated}</div>
+                    <div className="text-sm text-gray-600">Thumbnails Generated</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.thumbnailResults.topPerformers.length}</div>
+                    <div className="text-sm text-gray-600">Top Performers</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Top Performing Thumbnails */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Top Performing Thumbnails</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {results.thumbnailResults.topPerformers.map((thumb: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-red-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-gray-800">{thumb.style}</h5>
+                        <Badge className="bg-green-100 text-green-700">{thumb.ctaPrediction}</Badge>
+                      </div>
+                      <div className="text-sm text-gray-600 mb-2">{thumb.description}</div>
+                      <div className="flex gap-1">
+                        {thumb.platforms.map((platform: string, pidx: number) => (
+                          <Badge key={pidx} variant="outline" className="text-xs">{platform}</Badge>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Analytics Insights */}
+              <div className="p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200">
+                <h4 className="font-bold text-blue-800 mb-3">AI Analytics & Insights</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <span className="font-medium text-blue-800">Performance Boost: </span>
+                    <span className="text-blue-600">{results.thumbnailResults.analytics.averageCTR}</span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-green-800">Best Style: </span>
+                    <span className="text-green-600">{results.thumbnailResults.analytics.bestPerformingStyle}</span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-orange-800">Color Optimization: </span>
+                    <span className="text-orange-600">{results.thumbnailResults.analytics.colorScheme}</span>
+                  </div>
+                  <div>
+                    <span className="font-medium text-purple-800">Text Strategy: </span>
+                    <span className="text-purple-600">{results.thumbnailResults.analytics.textOverlay}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-red-600 text-white">
+                  <Download className="h-4 w-4 mr-2" />
+                  Download All Thumbnails
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview Gallery
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <BarChart className="h-4 w-4 mr-2" />
+                  A/B Test Setup
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('thumbnailResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Reel Results Dialog */}
+      <Dialog open={dialogStates.reelResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, reelResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Film className="h-6 w-6 text-pink-600" />
+              AI Reel Creation Complete - Viral-Optimized Content Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.reelResults && (
+            <div className="space-y-4 mt-6">
+              {/* Reel Overview */}
+              <div className="p-4 bg-pink-50 rounded-lg border-2 border-pink-200">
+                <h3 className="font-bold text-pink-800 mb-3">Reel Creation Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-pink-600">{results.reelResults.reelDuration}</div>
+                    <div className="text-sm text-gray-600">Optimal Duration</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.reelResults.viralPotential}</div>
+                    <div className="text-sm text-gray-600">Viral Potential</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Expected Performance Metrics */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Expected Performance Metrics</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
+                    <div className="font-medium text-blue-800">Projected Views</div>
+                    <div className="text-sm text-blue-600">{results.reelResults.expectedMetrics.views}</div>
+                  </div>
+                  <div className="p-3 bg-green-50 rounded-lg border border-green-200">
+                    <div className="font-medium text-green-800">Engagement Rate</div>
+                    <div className="text-sm text-green-600">{results.reelResults.expectedMetrics.engagement}</div>
+                  </div>
+                  <div className="p-3 bg-purple-50 rounded-lg border border-purple-200">
+                    <div className="font-medium text-purple-800">Expected Shares</div>
+                    <div className="text-sm text-purple-600">{results.reelResults.expectedMetrics.shares}</div>
+                  </div>
+                  <div className="p-3 bg-orange-50 rounded-lg border border-orange-200">
+                    <div className="font-medium text-orange-800">Saves Potential</div>
+                    <div className="text-sm text-orange-600">{results.reelResults.expectedMetrics.saves}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* AI Features */}
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <h4 className="font-bold text-purple-800 mb-3">AI-Powered Features</h4>
+                <div className="space-y-2">
+                  <div><span className="font-medium text-purple-800">Trending Audio: </span><span className="text-purple-600">{results.reelResults.features.trendingAudio}</span></div>
+                  <div><span className="font-medium text-blue-800">Visual Effects: </span><span className="text-blue-600">{results.reelResults.features.effects}</span></div>
+                  <div><span className="font-medium text-green-800">Engagement Hooks: </span><span className="text-green-600">{results.reelResults.features.hooks}</span></div>
+                  <div><span className="font-medium text-orange-800">Call to Action: </span><span className="text-orange-600">{results.reelResults.features.cta}</span></div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-pink-600 text-white">
+                  <Download className="h-4 w-4 mr-2" />
+                  Download Reel
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <Eye className="h-4 w-4 mr-2" />
+                  Preview Reel
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Share className="h-4 w-4 mr-2" />
+                  Share to Platforms
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('reelResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Find Audio Results Dialog */}
+      <Dialog open={dialogStates.audioResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, audioResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Music className="h-6 w-6 text-indigo-600" />
+              Trending Audio Discovery Complete - Viral Tracks Found
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.audioResults && (
+            <div className="space-y-4 mt-6">
+              {/* Audio Overview */}
+              <div className="p-4 bg-indigo-50 rounded-lg border-2 border-indigo-200">
+                <h3 className="font-bold text-indigo-800 mb-3">Audio Discovery Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-indigo-600">{results.audioResults.totalTracksAnalyzed.toLocaleString()}</div>
+                    <div className="text-sm text-gray-600">Tracks Analyzed</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.audioResults.trendingNow.length}</div>
+                    <div className="text-sm text-gray-600">Top Recommendations</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Trending Audio Tracks */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Trending Audio Tracks</h4>
+                <div className="space-y-3">
+                  {results.audioResults.trendingNow.map((track: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-indigo-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <div>
+                          <h5 className="font-bold text-gray-800">{track.title}</h5>
+                          <div className="text-sm text-gray-600">by {track.artist}</div>
+                        </div>
+                        <Badge className="bg-green-100 text-green-700">{track.viralScore}% Viral</Badge>
+                      </div>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                        <div><strong>Growth:</strong> {track.growth}</div>
+                        <div><strong>Uses:</strong> {track.uses}</div>
+                        <div><strong>Mood:</strong> {track.mood}</div>
+                        <div><strong>Platforms:</strong> {track.platforms.join(", ")}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* AI Predictions */}
+              <div className="p-4 bg-gradient-to-br from-green-50 to-blue-50 rounded-lg border-2 border-green-200">
+                <h4 className="font-bold text-green-800 mb-3">AI Trend Predictions</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="text-center">
+                    <div className="text-xl font-bold text-green-600">{results.audioResults.predictions.nextWeekTrends}</div>
+                    <div className="text-sm text-gray-600">Next Week Trends</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-xl font-bold text-blue-600">{results.audioResults.predictions.risingTracks}</div>
+                    <div className="text-sm text-gray-600">Rising Tracks</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-xl font-bold text-orange-600">{results.audioResults.predictions.peakingTracks}</div>
+                    <div className="text-sm text-gray-600">Peaking Soon</div>
+                  </div>
+                </div>
+                <div className="mt-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <div className="font-medium text-yellow-800">Best Time to Use:</div>
+                  <div className="text-sm text-yellow-600">{results.audioResults.predictions.bestTimeToUse}</div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-indigo-600 text-white">
+                  <Download className="h-4 w-4 mr-2" />
+                  Download Audio
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Music className="h-4 w-4 mr-2" />
+                  Preview Tracks
+                </Button>
+                <Button variant="outline" className="border-purple-500 text-purple-600">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Trend Analysis
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('audioResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Generate Hashtags Results Dialog */}
+      <Dialog open={dialogStates.hashtagResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, hashtagResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <Hash className="h-6 w-6 text-orange-600" />
+              Hashtag Strategy Complete - Optimized Sets Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.hashtagResults && (
+            <div className="space-y-4 mt-6">
+              {/* Hashtag Overview */}
+              <div className="p-4 bg-orange-50 rounded-lg border-2 border-orange-200">
+                <h3 className="font-bold text-orange-800 mb-3">Hashtag Analysis Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-orange-600">{results.hashtagResults.totalHashtagsAnalyzed.toLocaleString()}</div>
+                    <div className="text-sm text-gray-600">Hashtags Analyzed</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.hashtagResults.recommendedSets.length}</div>
+                    <div className="text-sm text-gray-600">Strategy Sets</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Recommended Hashtag Sets */}
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Recommended Hashtag Sets</h4>
+                <div className="space-y-3">
+                  {results.hashtagResults.recommendedSets.map((set: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-orange-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-3">
+                        <h5 className="font-bold text-gray-800">{set.category}</h5>
+                        <Badge className="bg-green-100 text-green-700">{set.success} Success Rate</Badge>
+                      </div>
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        {set.hashtags.map((hashtag: string, hidx: number) => (
+                          <span key={hidx} className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-sm">{hashtag}</span>
+                        ))}
+                      </div>
+                      <div className="grid grid-cols-3 gap-4 text-xs">
+                        <div><strong>Reach:</strong> {set.reach}</div>
+                        <div><strong>Competition:</strong> {set.competition}</div>
+                        <div><strong>Success Rate:</strong> {set.success}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Strategy Recommendations */}
+              <div className="p-4 bg-gradient-to-br from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                <h4 className="font-bold text-purple-800 mb-3">AI Strategy Recommendations</h4>
+                <div className="space-y-2">
+                  <div><span className="font-medium text-purple-800">Optimal Mix: </span><span className="text-purple-600">{results.hashtagResults.strategy.optimalMix}</span></div>
+                  <div><span className="font-medium text-blue-800">Best Posting Times: </span><span className="text-blue-600">{results.hashtagResults.strategy.postingTimes}</span></div>
+                  <div><span className="font-medium text-green-800">Update Frequency: </span><span className="text-green-600">{results.hashtagResults.strategy.updateFrequency}</span></div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-orange-600 text-white">
+                  <Download className="h-4 w-4 mr-2" />
+                  Copy All Sets
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <BarChart className="h-4 w-4 mr-2" />
+                  Performance Analysis
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Customize Strategy
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('hashtagResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Schedule Post Results Dialog */}
+      <Dialog open={dialogStates.scheduleResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, scheduleResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <CalendarIcon className="h-6 w-6 text-emerald-600" />
+              Optimal Posting Schedule Complete - AI-Optimized Times Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.scheduleResults && (
+            <div className="space-y-4 mt-6">
+              <div className="p-4 bg-emerald-50 rounded-lg border-2 border-emerald-200">
+                <h3 className="font-bold text-emerald-800 mb-3">Schedule Optimization Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-emerald-600">{results.scheduleResults.optimalTimes.length}</div>
+                    <div className="text-sm text-gray-600">Optimal Time Slots</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-blue-600">{results.scheduleResults.engagementBoost}</div>
+                    <div className="text-sm text-gray-600">Engagement Boost</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Platform-Specific Optimal Times</h4>
+                <div className="space-y-3">
+                  {results.scheduleResults.optimalTimes.map((schedule: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-emerald-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-gray-800">{schedule.platform}</h5>
+                        <Badge className="bg-green-100 text-green-700">{schedule.engagementRate}% Engagement</Badge>
+                      </div>
+                      <div className="grid grid-cols-2 gap-4 text-sm">
+                        <div><strong>Best Time:</strong> {schedule.bestTime}</div>
+                        <div><strong>Peak Days:</strong> {schedule.peakDays}</div>
+                        <div><strong>Audience Active:</strong> {schedule.audienceActive}</div>
+                        <div><strong>Competition:</strong> {schedule.competition}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-emerald-600 text-white">
+                  <CalendarIcon className="h-4 w-4 mr-2" />
+                  Schedule Now
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <Clock className="h-4 w-4 mr-2" />
+                  Set Reminders
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('scheduleResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Add to Cart Results Dialog */}
+      <Dialog open={dialogStates.cartResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, cartResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-3xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <ShoppingCart className="h-6 w-6 text-cyan-600" />
+              Smart Cart Creation Complete - Featured Products Added
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.cartResults && (
+            <div className="space-y-4 mt-6">
+              <div className="p-4 bg-cyan-50 rounded-lg border-2 border-cyan-200">
+                <h3 className="font-bold text-cyan-800 mb-3">Smart Cart Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-cyan-600">{results.cartResults.productsAdded}</div>
+                    <div className="text-sm text-gray-600">Products Added</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.cartResults.totalValue}</div>
+                    <div className="text-sm text-gray-600">Total Cart Value</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Featured Products in Cart</h4>
+                <div className="space-y-2">
+                  {results.cartResults.featuredProducts.map((product: any, index: number) => (
+                    <div key={index} className="p-3 bg-gradient-to-br from-gray-50 to-cyan-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h5 className="font-bold text-gray-800">{product.name}</h5>
+                          <div className="text-sm text-gray-600">{product.brand}</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-bold text-cyan-600">{product.price}</div>
+                          <Badge className="bg-green-100 text-green-700">{product.commission}</Badge>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-cyan-600 text-white">
+                  <ShoppingCart className="h-4 w-4 mr-2" />
+                  View Cart
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Share className="h-4 w-4 mr-2" />
+                  Share Cart
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('cartResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* View Trends Results Dialog */}
+      <Dialog open={dialogStates.trendsResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, trendsResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <TrendingUp className="h-6 w-6 text-violet-600" />
+              Market Trends Analysis Complete - Opportunities Identified
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.trendsResults && (
+            <div className="space-y-4 mt-6">
+              <div className="p-4 bg-violet-50 rounded-lg border-2 border-violet-200">
+                <h3 className="font-bold text-violet-800 mb-3">Trends Analysis Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-violet-600">{results.trendsResults.trendsAnalyzed}</div>
+                    <div className="text-sm text-gray-600">Trends Analyzed</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.trendsResults.opportunities.length}</div>
+                    <div className="text-sm text-gray-600">Key Opportunities</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <h4 className="font-bold text-gray-800">Trending Opportunities</h4>
+                <div className="space-y-3">
+                  {results.trendsResults.opportunities.map((trend: any, index: number) => (
+                    <div key={index} className="p-4 bg-gradient-to-br from-gray-50 to-violet-50 rounded-lg border border-gray-200">
+                      <div className="flex justify-between items-start mb-2">
+                        <h5 className="font-bold text-gray-800">{trend.category}</h5>
+                        <Badge className="bg-green-100 text-green-700">{trend.growth}</Badge>
+                      </div>
+                      <div className="text-sm text-gray-600 mb-2">{trend.description}</div>
+                      <div className="grid grid-cols-2 gap-4 text-xs">
+                        <div><strong>Market Size:</strong> {trend.marketSize}</div>
+                        <div><strong>Competition:</strong> {trend.competition}</div>
+                        <div><strong>Revenue Potential:</strong> {trend.revenuePotential}</div>
+                        <div><strong>Time to Market:</strong> {trend.timeToMarket}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-violet-600 text-white">
+                  <TrendingUp className="h-4 w-4 mr-2" />
+                  Explore Trends
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <BarChart className="h-4 w-4 mr-2" />
+                  Detailed Analysis
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Target className="h-4 w-4 mr-2" />
+                  Create Strategy
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('trendsResultsDialog')}
+                >
+                  <X className="h-4 w-4 mr-2" />
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* AI Pricing Results Dialog */}
+      <Dialog open={dialogStates.pricingResultsDialog} onOpenChange={(open) => setDialogStates(prev => ({ ...prev, pricingResultsDialog: open }))}>
+        <DialogContent className="bg-white text-black border-2 border-black max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold flex items-center gap-2">
+              <DollarSign className="h-6 w-6 text-yellow-600" />
+              AI Pricing Optimization Complete - Revenue Strategy Ready
+            </DialogTitle>
+          </DialogHeader>
+
+          {results.pricingResults && (
+            <div className="space-y-4 mt-6">
+              <div className="p-4 bg-yellow-50 rounded-lg border-2 border-yellow-200">
+                <h3 className="font-bold text-yellow-800 mb-3">Pricing Strategy Summary</h3>
+                <div className="grid grid-cols-2 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-yellow-600">{results.pricingResults.optimizedStrategy?.priceIncrease || "+18.7%"}</div>
+                    <div className="text-sm text-gray-600">Recommended Increase</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-green-600">{results.pricingResults.optimizedStrategy?.revenueImpact || "+47.3%"}</div>
+                    <div className="text-sm text-gray-600">Revenue Impact</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 bg-gradient-to-br from-gray-50 to-blue-50 rounded-lg border border-gray-200">
+                  <h4 className="font-bold text-blue-800 mb-3">Current Strategy</h4>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>Average Price:</strong> {results.pricingResults.currentStrategy?.averagePrice || "$167.50"}</div>
+                    <div><strong>Market Position:</strong> {results.pricingResults.currentStrategy?.competitorPosition || "Premium"}</div>
+                    <div><strong>Conversion Rate:</strong> {results.pricingResults.currentStrategy?.conversionRate || "2.8%"}</div>
+                  </div>
+                </div>
+                <div className="p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg border border-green-200">
+                  <h4 className="font-bold text-green-800 mb-3">Optimized Strategy</h4>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>Recommended Price:</strong> {results.pricingResults.optimizedStrategy?.recommendedPrice || "$198.75"}</div>
+                    <div><strong>Expected Conversion:</strong> {results.pricingResults.optimizedStrategy?.expectedConversion || "3.9%"}</div>
+                    <div><strong>Revenue Boost:</strong> {results.pricingResults.optimizedStrategy?.revenueImpact || "+47.3%"}</div>
+                  </div>
+                </div>
+              </div>
+
+              {results.pricingResults.segmentPricing && (
+                <div className="space-y-3">
+                  <h4 className="font-bold text-gray-800">Segment-Based Pricing</h4>
+                  <div className="space-y-2">
+                    {results.pricingResults.segmentPricing.map((segment: any, index: number) => (
+                      <div key={index} className="p-3 bg-gradient-to-br from-gray-50 to-purple-50 rounded-lg border border-gray-200">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <h5 className="font-bold text-gray-800">{segment.segment}</h5>
+                            <div className="text-sm text-gray-600">{segment.currentPrice} → {segment.optimalPrice}</div>
+                          </div>
+                          <Badge className="bg-green-100 text-green-700">{segment.impact}</Badge>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {results.pricingResults.insights && (
+                <div className="p-4 bg-gradient-to-br from-indigo-50 to-violet-50 rounded-lg border-2 border-indigo-200">
+                  <h4 className="font-bold text-indigo-800 mb-3">AI Insights & Recommendations</h4>
+                  <div className="space-y-2 text-sm">
+                    <div><strong>Price Elasticity:</strong> {results.pricingResults.insights.elasticity}</div>
+                    <div><strong>Timing Strategy:</strong> {results.pricingResults.insights.timing}</div>
+                    <div><strong>Bundle Opportunity:</strong> {results.pricingResults.insights.bundling}</div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex gap-3 pt-6 border-t border-gray-200">
+                <Button className="bg-yellow-600 text-white">
+                  <DollarSign className="h-4 w-4 mr-2" />
+                  Apply Pricing
+                </Button>
+                <Button variant="outline" className="border-blue-500 text-blue-600">
+                  <BarChart className="h-4 w-4 mr-2" />
+                  A/B Test Prices
+                </Button>
+                <Button variant="outline" className="border-green-500 text-green-600">
+                  <Settings className="h-4 w-4 mr-2" />
+                  Custom Strategy
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="border-black text-black" 
+                  onClick={() => closeDialog('pricingResultsDialog')}
                 >
                   <X className="h-4 w-4 mr-2" />
                   Close
