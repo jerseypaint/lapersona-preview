@@ -13679,7 +13679,7 @@ export default function MyCreatorProfileEnhanced() {
                 </div>
               </div>
               <div className="text-sm text-gray-700">
-                <strong>Recognition Status:</strong> You've earned Gold Giving Status for exceptional charitable contributions and community leadership. Your donation efforts have inspired 127 followers to contribute, creating a ripple effect of positive impact. Charity organizations rate your partnership at 4.9/5 for consistency and engagement.
+                <strong>Recognition Status:</strong> You have earned Gold Giving Status for exceptional charitable contributions and community leadership. Your donation efforts have inspired 127 followers to contribute, creating a ripple effect of positive impact. Charity organizations rate your partnership at 4.9/5 for consistency and engagement.
               </div>
             </div>
 
