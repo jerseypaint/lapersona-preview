@@ -1158,11 +1158,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             <div className="flex items-center justify-between p-4 bg-gray-50 border border-gray-200">
                               <div className="flex items-center space-x-3">
                                 <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
-                                  <svg className="w-8 h-8" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="512" cy="512" r="512" fill="#0052FF"/>
-                                    <path d="M512 692c-99.4 0-180-80.6-180-180s80.6-180 180-180 180 80.6 180 180-80.6 180-180 180zm0-300c-66.2 0-120 53.8-120 120s53.8 120 120 120 120-53.8 120-120-53.8-120-120-120z" fill="white"/>
-                                    <path d="M512 612c-55.2 0-100-44.8-100-100s44.8-100 100-100 100 44.8 100 100-44.8 100-100 100z" fill="#0052FF"/>
-                                  </svg>
+                                  <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMwMDUyRkYiLz4KPHBhdGggZD0iTTEwLjY2NjcgMTZDMTAuNjY2NyAxMy4wNTQ1IDEzLjA1NDUgMTAuNjY2NyAxNiAxMC42NjY3QzE4Ljk0NTUgMTAuNjY2NyAyMS4zMzMzIDEzLjA1NDUgMjEuMzMzMyAxNkMyMS4zMzMzIDE4Ljk0NTUgMTguOTQ1NSAyMS4zMzMzIDE2IDIxLjMzMzNDMTMuMDU0NSAyMS4zMzMzIDEwLjY2NjcgMTguOTQ1NSAxMC42NjY3IDE2WiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+" alt="Coinbase Wallet" className="w-8 h-8" />
                                 </div>
                                 <div>
                                   <h5 className="font-medium text-black">Coinbase Wallet</h5>
