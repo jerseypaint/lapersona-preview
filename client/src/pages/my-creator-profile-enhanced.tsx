@@ -12571,6 +12571,386 @@ export default function MyCreatorProfileEnhanced() {
         </DialogContent>
       </Dialog>
 
+      {/* Token Analytics Dialog */}
+      <Dialog open={dialogStates.tokenAnalyticsDialog} onOpenChange={(open) => !open && closeDialog('tokenAnalyticsDialog')}>
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-xl font-bold">
+              <TrendingUp className="h-6 w-6 text-yellow-500" />
+              Comprehensive Token Analytics Dashboard
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-2">
+            {/* Token Performance Overview */}
+            <div className="p-2 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border-2 border-yellow-200">
+              <h3 className="text-lg font-bold text-yellow-800 mb-2 flex items-center gap-2">
+                <BarChart className="h-5 w-5" />
+                Token Performance & Market Analytics
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-yellow-300">
+                  <div className="text-lg font-bold text-yellow-700">$147.24</div>
+                  <div className="text-xs text-yellow-600">Current Value</div>
+                  <div className="text-xs text-green-500">+12.3% (24h)</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">4,892</div>
+                  <div className="text-xs text-green-600">Total Supply</div>
+                  <div className="text-xs text-gray-500">Max: 10,000</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">347</div>
+                  <div className="text-xs text-blue-600">Active Holders</div>
+                  <div className="text-xs text-green-500">+23 this week</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">89.4%</div>
+                  <div className="text-xs text-purple-600">Adoption Rate</div>
+                  <div className="text-xs text-green-500">+5.7% this month</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700 bg-white p-3 rounded border">
+                <strong>Market Status:</strong> Token showing strong upward momentum with consistent growth in holder count and market capitalization. Community engagement at all-time high with 94.2% holder activity rate.
+              </div>
+            </div>
+
+            {/* Token Distribution Analysis */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Users className="h-5 w-5" />
+                Token Distribution & Holder Analytics
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Holder Categories</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        👑
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">VIP Holders (50+ tokens)</div>
+                        <div className="text-xs text-gray-500">47 holders • 2,340 tokens • 47.8% of supply</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Elite</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        ⭐
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">Active Holders (10-49 tokens)</div>
+                        <div className="text-xs text-gray-500">156 holders • 1,847 tokens • 37.7% of supply</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Premium</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-orange-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        💎
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-orange-800">Community Holders (1-9 tokens)</div>
+                        <div className="text-xs text-gray-500">144 holders • 705 tokens • 14.4% of supply</div>
+                      </div>
+                      <Badge className="text-xs bg-orange-100 text-orange-700">Standard</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Token Economics</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="text-sm font-bold text-yellow-700">$719K</div>
+                      <div className="text-xs text-yellow-600">Market Cap</div>
+                      <div className="text-xs text-green-500">+18.5% growth</div>
+                    </div>
+                    <div className="p-2 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-sm font-bold text-green-700">$23.4K</div>
+                      <div className="text-xs text-green-600">Trading Volume</div>
+                      <div className="text-xs text-gray-500">24h average</div>
+                    </div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">47 days</div>
+                      <div className="text-xs text-blue-600">Avg Hold Time</div>
+                      <div className="text-xs text-green-500">+12 days growth</div>
+                    </div>
+                    <div className="p-2 bg-purple-50 rounded-lg border border-purple-200">
+                      <div className="text-sm font-bold text-purple-700">8.7x</div>
+                      <div className="text-xs text-purple-600">ROI Multiple</div>
+                      <div className="text-xs text-green-500">Since launch</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Token Utility & Benefits</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Exclusive Content Access</span>
+                        <span className="font-medium text-blue-600">Active</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">VIP Chat Room Access</span>
+                        <span className="font-medium text-green-600">Premium</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Merchandise Discounts</span>
+                        <span className="font-medium text-purple-600">Up to 25%</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Early Drop Access</span>
+                        <span className="font-medium text-orange-600">Exclusive</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Trading Activity & Liquidity */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Activity className="h-5 w-5" />
+                Trading Activity & Market Liquidity
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-2">
+                <div className="p-2 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg border-2 border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-3">24H Trading Stats</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-blue-500" />
+                      <span>Volume: $23.4K (+15.3%)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ArrowUpRight className="h-4 w-4 text-green-500" />
+                      <span>Transactions: 847 (+12.1%)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-purple-500" />
+                      <span>Active Traders: 156</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Clock className="h-4 w-4 text-orange-500" />
+                      <span>Avg Trade Size: $27.6</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Liquidity:</strong> Deep market with tight spreads
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-3">Price Performance</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-green-500" />
+                      <span>7D: +23.7% ($119.2 → $147.24)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <TrendingUp className="h-4 w-4 text-green-500" />
+                      <span>30D: +47.8% ($99.7 → $147.24)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Target className="h-4 w-4 text-blue-500" />
+                      <span>ATH: $152.89 (2 days ago)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Zap className="h-4 w-4 text-yellow-500" />
+                      <span>Support Level: $128.50</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Trend:</strong> Strong bullish momentum
+                  </div>
+                </div>
+
+                <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+                  <h4 className="font-semibold text-purple-800 mb-3">Market Sentiment</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <ThumbsUp className="h-4 w-4 text-green-500" />
+                      <span>Bullish: 78.4% (↑5.2%)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <MessageSquare className="h-4 w-4 text-blue-500" />
+                      <span>Community Score: 9.2/10</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Star className="h-4 w-4 text-yellow-500" />
+                      <span>Holder Satisfaction: 94.1%</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Heart className="h-4 w-4 text-pink-500" />
+                      <span>Social Mentions: +127%</span>
+                    </div>
+                  </div>
+                  <div className="p-2 bg-white rounded border text-xs mt-3">
+                    <strong>Outlook:</strong> Very positive community sentiment
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Token Governance & Future Plans */}
+            <div className="p-2 bg-white rounded-lg border-2 border-black">
+              <h3 className="text-lg font-bold text-black mb-2 flex items-center gap-2">
+                <Vote className="h-5 w-5" />
+                Token Governance & Development Roadmap
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Active Governance Proposals</h4>
+                  <div className="space-y-2 max-h-48 overflow-y-auto">
+                    <div className="flex items-center gap-3 p-2 bg-green-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        1
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-green-800">Token Burn Mechanism</div>
+                        <div className="text-xs text-gray-500">Vote ends in 5 days • 89.3% support • 234 votes</div>
+                      </div>
+                      <Badge className="text-xs bg-green-100 text-green-700">Passing</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-blue-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        2
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-blue-800">NFT Integration Rewards</div>
+                        <div className="text-xs text-gray-500">Vote ends in 8 days • 76.4% support • 187 votes</div>
+                      </div>
+                      <Badge className="text-xs bg-blue-100 text-blue-700">Active</Badge>
+                    </div>
+
+                    <div className="flex items-center gap-3 p-2 bg-purple-50 rounded-lg">
+                      <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        3
+                      </div>
+                      <div className="flex-1 text-sm">
+                        <div className="font-medium text-purple-800">Staking Rewards Program</div>
+                        <div className="text-xs text-gray-500">Vote ends in 12 days • 82.7% support • 156 votes</div>
+                      </div>
+                      <Badge className="text-xs bg-purple-100 text-purple-700">Popular</Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <h4 className="font-semibold text-gray-800">Development Roadmap</h4>
+                  <div className="grid grid-cols-1 gap-2">
+                    <div className="p-2 bg-yellow-50 rounded-lg border border-yellow-200">
+                      <div className="text-sm font-bold text-yellow-700">Q1 2025: Token Utility Expansion</div>
+                      <div className="text-xs text-yellow-600">Enhanced governance, staking rewards</div>
+                      <div className="text-xs text-green-500">Status: In Progress (67% complete)</div>
+                    </div>
+                    <div className="p-2 bg-green-50 rounded-lg border border-green-200">
+                      <div className="text-sm font-bold text-green-700">Q2 2025: Cross-Platform Integration</div>
+                      <div className="text-xs text-green-600">Multi-marketplace compatibility</div>
+                      <div className="text-xs text-blue-500">Status: Planning Phase</div>
+                    </div>
+                    <div className="p-2 bg-blue-50 rounded-lg border border-blue-200">
+                      <div className="text-sm font-bold text-blue-700">Q3 2025: Advanced Analytics</div>
+                      <div className="text-xs text-blue-600">Real-time insights, prediction tools</div>
+                      <div className="text-xs text-gray-500">Status: Concept Development</div>
+                    </div>
+                  </div>
+                  
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <h5 className="font-medium text-gray-800 mb-2">Community Features</h5>
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Token Holder Chat</span>
+                        <span className="font-medium text-green-600">Live (89 active)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Governance Portal</span>
+                        <span className="font-medium text-blue-600">Active (3 proposals)</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-600">Analytics Dashboard</span>
+                        <span className="font-medium text-purple-600">Real-time updates</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Advanced Analytics & Predictions */}
+            <div className="p-2 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border-2 border-purple-200">
+              <h3 className="text-lg font-bold text-purple-800 mb-2 flex items-center gap-2">
+                <Brain className="h-5 w-5" />
+                AI-Powered Token Analytics & Market Predictions
+              </h3>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4">
+                <div className="text-center p-2 bg-white rounded-lg border border-purple-300">
+                  <div className="text-lg font-bold text-purple-700">92.4%</div>
+                  <div className="text-xs text-purple-600">AI Confidence</div>
+                  <div className="text-xs text-gray-500">Market prediction</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-green-300">
+                  <div className="text-lg font-bold text-green-700">$189</div>
+                  <div className="text-xs text-green-600">30D Target</div>
+                  <div className="text-xs text-gray-500">AI price prediction</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-blue-300">
+                  <div className="text-lg font-bold text-blue-700">8.7/10</div>
+                  <div className="text-xs text-blue-600">Growth Score</div>
+                  <div className="text-xs text-gray-500">Token fundamentals</div>
+                </div>
+                <div className="text-center p-2 bg-white rounded-lg border border-orange-300">
+                  <div className="text-lg font-bold text-orange-700">456</div>
+                  <div className="text-xs text-orange-600">Holder Target</div>
+                  <div className="text-xs text-gray-500">End of month</div>
+                </div>
+              </div>
+              <div className="text-sm text-gray-700">
+                <strong>AI Market Analysis:</strong> Advanced algorithms predict continued strong performance with 92.4% confidence. Token fundamentals remain extremely strong with growing utility and community engagement. Recommended strategy: HODL with potential for strategic accumulation during minor dips.
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-3 lg:grid-cols-7 gap-2 pt-6 border-t border-gray-200">
+              <Button className="bg-yellow-600 text-white no-hover-button text-xs p-2">
+                <Download className="h-3 w-3 mr-1" />
+                Export Data
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <BarChart className="h-3 w-3 mr-1" />
+                Charts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Users className="h-3 w-3 mr-1" />
+                Holders
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Vote className="h-3 w-3 mr-1" />
+                Governance
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Bell className="h-3 w-3 mr-1" />
+                Alerts
+              </Button>
+              <Button variant="outline" className="border-black text-black no-hover-button text-xs p-2">
+                <Settings className="h-3 w-3 mr-1" />
+                Settings
+              </Button>
+              <Button 
+                variant="outline" 
+                className="border-black text-black no-hover-button text-xs p-2" 
+                onClick={() => closeDialog('tokenAnalyticsDialog')}
+              >
+                <X className="h-3 w-3 mr-1" />
+                Close
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Affiliate Programs Dialog */}
       <Dialog open={dialogStates.affiliateDialog} onOpenChange={(open) => !open && closeDialog('affiliateDialog')}>
         <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black p-3">
