@@ -1544,39 +1544,42 @@ export default function MyCreatorProfileEnhanced() {
           </TabsContent>
 
           {/* Shop Tab */}
-          <TabsContent value="shop" className="space-y-2">
+          <TabsContent value="shop" className="space-y-6">
             {/* Shop Overview Stats */}
-            <div className="grid grid-cols-1 gap-3">
-              <Card className="border-2 border-emerald-500 bg-emerald-50">
-                <CardContent className="p-4 text-center">
-                  <DollarSign className="h-8 w-8 text-emerald-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-emerald-700">$34.2K</div>
-                  <div className="text-sm text-emerald-600">Monthly Revenue</div>
-                  <div className="text-xs text-gray-500 mt-1">+89% vs last month</div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <Card className="border-2 border-emerald-500 bg-gradient-to-br from-emerald-50 to-green-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <DollarSign className="h-10 w-10 text-emerald-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-emerald-800">$34.2K</div>
+                  <div className="text-sm font-semibold text-emerald-700">Monthly Revenue</div>
+                  <div className="text-xs text-gray-600 mt-1">+89% vs last month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-blue-500 bg-blue-50">
-                <CardContent className="p-4 text-center">
-                  <ShoppingCart className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-700">847</div>
-                  <div className="text-sm text-blue-600">Orders Processed</div>
-                  <div className="text-xs text-gray-500 mt-1">this month</div>
+              
+              <Card className="border-2 border-blue-500 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <ShoppingCart className="h-10 w-10 text-blue-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-blue-800">847</div>
+                  <div className="text-sm font-semibold text-blue-700">Orders Processed</div>
+                  <div className="text-xs text-gray-600 mt-1">this month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-purple-500 bg-purple-50">
-                <CardContent className="p-4 text-center">
-                  <Star className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-700">4.97★</div>
-                  <div className="text-sm text-purple-600">Customer Rating</div>
-                  <div className="text-xs text-gray-500 mt-1">from 2,340 reviews</div>
+              
+              <Card className="border-2 border-purple-500 bg-gradient-to-br from-purple-50 to-violet-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Star className="h-10 w-10 text-purple-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-purple-800">4.97★</div>
+                  <div className="text-sm font-semibold text-purple-700">Customer Rating</div>
+                  <div className="text-xs text-gray-600 mt-1">from 2,340 reviews</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-orange-500 bg-orange-50">
-                <CardContent className="p-4 text-center">
-                  <Package className="h-8 w-8 text-orange-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-orange-700">47</div>
-                  <div className="text-sm text-orange-600">Active Products</div>
-                  <div className="text-xs text-gray-500 mt-1">across categories</div>
+              
+              <Card className="border-2 border-orange-500 bg-gradient-to-br from-orange-50 to-amber-50 shadow-md">
+                <CardContent className="p-5 text-center">
+                  <Package className="h-10 w-10 text-orange-600 mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-orange-800">47</div>
+                  <div className="text-sm font-semibold text-orange-700">Active Products</div>
+                  <div className="text-xs text-gray-600 mt-1">across categories</div>
                 </CardContent>
               </Card>
             </div>
