@@ -646,11 +646,7 @@ const FashionNews = () => {
               {featuredArticles.slice(0, 2).map((article) => (
                 <Card key={article.id} className="bg-white border-black border-2 overflow-hidden group hover:shadow-lg transition-shadow">
                   <div className="relative">
-                    <img 
-                      src={article.imageUrl} 
-                      alt={article.title}
-                      className="w-full h-64 object-cover"
-                    />
+                    <div className="w-full h-64 bg-black"></div>
                     {article.videoUrl && (
                       <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                         <Play className="h-12 w-12 text-white" />
@@ -741,11 +737,7 @@ const FashionNews = () => {
                 <Card key={article.id} className="bg-white border border-gray-200 overflow-hidden group hover:shadow-md transition-shadow">
                   <div className="flex flex-col sm:flex-row">
                     <div className="relative sm:w-48 h-32 sm:h-auto">
-                      <img 
-                        src={article.imageUrl} 
-                        alt={article.title}
-                        className="w-full h-full object-cover"
-                      />
+                      <div className="w-full h-full bg-black"></div>
                       {article.videoUrl && (
                         <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
                           <Play className="h-6 w-6 text-white" />
