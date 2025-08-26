@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import express from "express";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import shopRoutes from "./routes/shop";
@@ -40,6 +41,9 @@ import {
 import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve attached assets as static files
+  app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets')));
+
   // Serve the crossing over video directly - BEFORE auth setup
   app.get('/video/crossing-over.mp4', (req, res) => {
     try {
