@@ -846,12 +846,7 @@ export default function MyCreatorProfileEnhanced() {
           <CardContent className="p-8">
             <div className="flex flex-col lg:flex-row gap-8">
               <div className="flex flex-col items-center lg:items-start">
-                <Avatar className="w-32 h-32 border-4 border-black shadow-lg">
-                  <AvatarImage src={(user as any)?.profileImageUrl} />
-                  <AvatarFallback className="bg-black text-white text-3xl font-bold">
-                    {(user as any)?.firstName?.charAt(0)}{(user as any)?.lastName?.charAt(0)}
-                  </AvatarFallback>
-                </Avatar>
+                <div className="w-32 h-32 bg-black border-4 border-black shadow-lg rounded-full"></div>
                 <div className="text-center lg:text-left mt-6">
                   <div className="flex items-center gap-3 mb-3">
                     <h1 className="text-3xl font-bold tracking-tight">{(user as any)?.firstName} {(user as any)?.lastName}</h1>
