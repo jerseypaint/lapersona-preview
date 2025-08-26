@@ -156,14 +156,14 @@ export default function Header({ onSearch }: HeaderProps) {
             <div className="flex items-center space-x-2">
               {isAuthenticated ? (
                 <>
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent">
+                  <Button variant="ghost" size="sm" className="relative text-black">
                     <Bell className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       3
                     </Badge>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent" asChild>
+                  <Button variant="ghost" size="sm" className="relative text-black" asChild>
                     <Link href="/wishlist">
                       <Heart className="h-5 w-5" />
                       <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
@@ -172,7 +172,7 @@ export default function Header({ onSearch }: HeaderProps) {
                     </Link>
                   </Button>
 
-                  <Button variant="ghost" size="sm" className="relative text-black hover:bg-transparent">
+                  <Button variant="ghost" size="sm" className="relative text-black">
                     <ShoppingBag className="h-5 w-5" />
                     <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-black text-white text-xs flex items-center justify-center">
                       2
@@ -181,7 +181,7 @@ export default function Header({ onSearch }: HeaderProps) {
 
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
+                      <Button variant="ghost" size="sm" className="flex items-center space-x-2 text-black">
                         <User className="h-5 w-5" />
                         <span className="hidden lg:inline text-sm">
                           Account
@@ -191,20 +191,20 @@ export default function Header({ onSearch }: HeaderProps) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">
                       <DropdownMenuItem asChild>
-                        <Link href="/profile" className="flex items-center w-full cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent">
+                        <Link href="/profile" className="flex items-center w-full cursor-pointer">
                           <User className="mr-2 h-4 w-4" />
                           <span>Profile Settings</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild>
-                        <Link href="/membership" className="flex items-center w-full cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent">
+                        <Link href="/membership" className="flex items-center w-full cursor-pointer">
                           <Crown className="mr-2 h-4 w-4 text-yellow-600" />
                           <span>Exclusive Membership</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem 
-                        className="cursor-pointer text-red-600 focus:text-red-600 hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                        className="cursor-pointer text-red-600"
                         onClick={() => window.location.href = '/api/logout'}
                       >
                         <LogOut className="mr-2 h-4 w-4" />
@@ -218,7 +218,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   <Button 
                     variant="outline" 
                     size="sm" 
-                    className="text-black bg-white border-2 border-black font-medium hover:bg-transparent"
+                    className="text-black bg-white border-2 border-black font-medium"
                     onClick={() => {
                       setAuthActiveTab('signin');
                       setShowAuthModal(true);
@@ -228,7 +228,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="bg-black text-white border border-black hover:bg-black"
+                    className="bg-black text-white border border-black"
                     onClick={() => {
                       setAuthActiveTab('signup');
                       setShowAuthModal(true);
@@ -242,7 +242,7 @@ export default function Header({ onSearch }: HeaderProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="lg:hidden text-black hover:bg-transparent"
+                className="lg:hidden text-black"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
               >
                 <Menu className="h-5 w-5" />
@@ -278,7 +278,7 @@ export default function Header({ onSearch }: HeaderProps) {
             
             {Object.entries(navigationCategories).map(([category, items]) => (
               <DropdownMenu key={category}>
-                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
+                <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
                   <span>{category.toUpperCase()}</span>
                   <ChevronDown className="h-3 w-3" />
                 </DropdownMenuTrigger>
@@ -286,7 +286,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   {items.map((item) => (
                     <DropdownMenuItem 
                       key={item.path} 
-                      className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                      className="cursor-pointer"
                       onClick={() => window.location.href = item.path}
                     >
                       <span className="w-full text-gray-700 font-medium">
@@ -301,13 +301,13 @@ export default function Header({ onSearch }: HeaderProps) {
 
             
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide hover:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent active:bg-transparent">
+              <DropdownMenuTrigger className="flex items-center space-x-1 text-sm font-medium text-gray-700 focus:outline-none tracking-wide">
                 <span>FASHION EDU</span>
                 <ChevronDown className="h-3 w-3" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-64 bg-white border border-black/10 shadow-lg">
                 <DropdownMenuItem 
-                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -316,7 +316,7 @@ export default function Header({ onSearch }: HeaderProps) {
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem 
-                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=brand-creation'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -324,7 +324,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=design-fundamentals'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -332,7 +332,7 @@ export default function Header({ onSearch }: HeaderProps) {
                   </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem 
-                  className="cursor-pointer hover:bg-transparent focus:bg-transparent data-[highlighted]:bg-transparent"
+                  className="cursor-pointer"
                   onClick={() => window.location.href = '/fashion-education?category=monetization'}
                 >
                   <span className="w-full text-gray-700 font-medium">
@@ -1100,7 +1100,7 @@ export default function Header({ onSearch }: HeaderProps) {
                           
                           <div className="space-y-3">
                             {/* MetaMask - Minimalistic */}
-                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
                                   <svg className="w-8 h-8" viewBox="0 0 256 240" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1134,7 +1134,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
 
                             {/* Coinbase Wallet - Detailed */}
-                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
                                   <svg className="w-8 h-8" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1155,7 +1155,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
 
                             {/* WalletConnect - Detailed */}
-                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
                                   <svg className="w-8 h-8" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1171,7 +1171,7 @@ export default function Header({ onSearch }: HeaderProps) {
                             </Button>
 
                             {/* Trust Wallet - Detailed */}
-                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start hover:bg-gray-50 transition-colors">
+                            <Button className="w-full bg-white border border-gray-200 text-black py-4 px-4 justify-start">
                               <div className="flex items-center">
                                 <div className="w-8 h-8 mr-3 flex items-center justify-center">
                                   <svg className="w-8 h-8" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
