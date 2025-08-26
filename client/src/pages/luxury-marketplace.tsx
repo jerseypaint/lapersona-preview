@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -60,6 +60,7 @@ export default function LuxuryMarketplace() {
   const [askSophiaModal, setAskSophiaModal] = useState(false);
   const [filtersModal, setFiltersModal] = useState(false);
   const [showReservationModal, setShowReservationModal] = useState(false);
+  const [showDashboardModal, setShowDashboardModal] = useState(false);
   const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
   const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
   const { toast } = useToast();
@@ -6153,136 +6154,7 @@ export default function LuxuryMarketplace() {
               </Button>
               <Button 
                 className="flex-1 bg-black text-white hover:bg-gray-800"
-                onClick={() => {
-                  // Initial dashboard loading notification
-                  toast({
-                    title: "🏆 VIP Reservations Dashboard Loading",
-                    description: "Accessing your comprehensive luxury reservation management center with exclusive VIP details, upcoming release timeline, and personal concierge services...",
-                  });
-                  
-                  // Detailed VIP status overview
-                  setTimeout(() => {
-                    toast({
-                      title: `📊 Your Complete VIP Status Overview`,
-                      description: (
-                        <div className="space-y-2">
-                          <div className="font-semibold">Exclusive Access & Privileges Summary</div>
-                          <div className="text-sm space-y-1">
-                            <div>🎯 {reservedItems.size} Active Luxury Reservations Secured</div>
-                            <div>💎 {followedBrands.size} Premium Brands VIP Memberships</div>
-                            <div>💳 $1,885 Total VIP Deposits Invested</div>
-                            <div>📅 Next Priority Release: THE ROW - March 15th</div>
-                            <div>⚡ 48hr Early Access Rights Activated</div>
-                            <div>📱 Personal Concierge: 3 Brands Available</div>
-                            <div>🎁 Complimentary Services: Styling + Shipping</div>
-                            <div>🏆 Lifetime VIP Status: Permanent Benefits</div>
-                          </div>
-                          <div className="text-xs text-gray-600 mt-2">
-                            Complete reservation timeline, payment tracking, and exclusive management options
-                          </div>
-                        </div>
-                      ),
-                    });
-                  }, 1200);
-
-                  // Comprehensive reservation details
-                  setTimeout(() => {
-                    const reservationDetails = [
-                      { brand: "THE ROW", item: "Minimalist Cashmere Coat", deposit: 420, release: "March 15th", status: "VIP Priority" },
-                      { brand: "TOTÊME", item: "Signature Leather Jacket", deposit: 280, release: "April 2nd", status: "Early Access" },
-                      { brand: "KHAITE", item: "Essential Silk Dress", deposit: 185, release: "March 28th", status: "Guaranteed" }
-                    ];
-                    
-                    toast({
-                      title: "📋 Detailed Reservation Breakdown",
-                      description: (
-                        <div className="space-y-2">
-                          <div className="font-semibold">Your Active Luxury Reservations</div>
-                          <div className="text-sm space-y-1">
-                            {reservationDetails.slice(0, reservedItems.size).map((res, idx) => (
-                              <div key={idx} className="border-l-2 border-black pl-2">
-                                <div>🏷️ {res.brand} - {res.item}</div>
-                                <div>💰 ${res.deposit} deposit • Release: {res.release}</div>
-                                <div>⭐ Status: {res.status} • 48hr early access</div>
-                              </div>
-                            ))}
-                          </div>
-                          <div className="text-xs text-gray-600 mt-2">
-                            Each reservation includes flexible cancellation and premium customer service
-                          </div>
-                        </div>
-                      ),
-                    });
-                  }, 2800);
-
-                  // VIP benefits and action items
-                  setTimeout(() => {
-                    toast({
-                      title: "⚡ Priority VIP Action Center",
-                      description: (
-                        <div className="space-y-2">
-                          <div className="font-semibold">Immediate Action Items & Benefits</div>
-                          <div className="text-sm space-y-1">
-                            <div>📅 Calendar: THE ROW early access March 13th (2 days notice)</div>
-                            <div>🔔 Alerts: SMS/Email notifications active for all brands</div>
-                            <div>💎 Styling: Complimentary consultations available</div>
-                            <div>📱 Concierge: Direct access to {followedBrands.size} brand specialists</div>
-                            <div>💰 Payments: Auto-debit setup for final purchases</div>
-                            <div>🚚 Shipping: Expedited delivery guaranteed</div>
-                            <div>🎁 Perks: VIP-only pricing + exclusive event invites</div>
-                          </div>
-                          <div className="text-xs text-gray-600 mt-2">
-                            Manage preferences, track releases, and access concierge services
-                          </div>
-                        </div>
-                      ),
-                    });
-                  }, 4500);
-
-                  // Final comprehensive dashboard summary
-                  setTimeout(() => {
-                    const portfolioValue = reservedItems.size > 0 ? Math.round((420 + 280 + 185) * reservedItems.size / 3) : 0;
-                    const totalValue = portfolioValue + (followedBrands.size * 150); // VIP membership value
-                    
-                    toast({
-                      title: "🌟 Complete VIP Portfolio Summary",
-                      description: (
-                        <div className="space-y-2">
-                          <div className="font-semibold">Your Luxury Investment Overview</div>
-                          <div className="text-sm space-y-1">
-                            <div>💰 Portfolio Value: ${portfolioValue} in active deposits</div>
-                            <div>💎 VIP Memberships: ${followedBrands.size * 150} lifetime value</div>
-                            <div>📊 Total Investment: ${totalValue} luxury access</div>
-                            <div>⏰ Next Release: THE ROW in 12 days</div>
-                            <div>🎯 Success Rate: 100% guaranteed allocation</div>
-                            <div>🔔 24/7 Concierge: Always available</div>
-                            <div>🚀 Priority Status: Elite tier activated</div>
-                          </div>
-                          <div className="text-xs text-gray-600 mt-2">
-                            Premium concierge team standing by for immediate assistance
-                          </div>
-                        </div>
-                      ),
-                    });
-                  }, 6000);
-
-                  // Additional expert recommendations
-                  setTimeout(() => {
-                    const recommendations = [
-                      "Consider THE ROW accessories collection - perfect complement to your cashmere coat reservation",
-                      "TOTÊME spring collection drops next week - VIP early access available",
-                      "KHAITE silk scarves now available with your VIP pricing discount",
-                      "Exclusive styling session available - showcase your reserved pieces professionally"
-                    ];
-                    
-                    const randomRec = recommendations[Math.floor(Math.random() * recommendations.length)];
-                    
-                    toast({
-                      title: "👔 Personal Stylist Recommendation",
-                      description: randomRec + " Contact your concierge for immediate assistance.",
-                    });
-                  }, 8000);
-                }}
+                onClick={() => setShowDashboardModal(true)}
               >
                 <div className="flex items-center gap-2">
                   <Badge className="bg-white text-black text-xs font-bold">
@@ -6298,6 +6170,177 @@ export default function LuxuryMarketplace() {
                     </Badge>
                   )}
                 </div>
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* VIP Reservations Dashboard Modal */}
+      <Dialog open={showDashboardModal} onOpenChange={setShowDashboardModal}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <Calendar className="w-6 h-6" />
+                <span>VIP Reservations Dashboard</span>
+              </div>
+              <Badge className="bg-black text-white">ELITE TIER</Badge>
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Portfolio Overview */}
+            <div className="bg-black text-white p-6 rounded-lg">
+              <h3 className="text-xl font-bold mb-4">Portfolio Overview</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center">
+                  <div className="text-2xl font-bold">{reservedItems.size}</div>
+                  <div className="text-sm text-gray-300">Active Reservations</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">{followedBrands.size}</div>
+                  <div className="text-sm text-gray-300">VIP Memberships</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">${reservedItems.size > 0 ? Math.round((420 + 280 + 185) * reservedItems.size / 3) : 0}</div>
+                  <div className="text-sm text-gray-300">Deposits Invested</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold">12</div>
+                  <div className="text-sm text-gray-300">Days to Next Release</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Active Reservations */}
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold text-black">Your Active Reservations</h3>
+              {reservedItems.size > 0 ? (
+                <div className="space-y-4">
+                  {[
+                    { brand: "THE ROW", item: "Minimalist Cashmere Coat", deposit: 420, release: "March 15th", status: "VIP Priority", color: "bg-black" },
+                    { brand: "TOTÊME", item: "Signature Leather Jacket", deposit: 280, release: "April 2nd", status: "Early Access", color: "bg-gray-800" },
+                    { brand: "KHAITE", item: "Essential Silk Dress", deposit: 185, release: "March 28th", status: "Guaranteed", color: "bg-gray-600" }
+                  ].slice(0, reservedItems.size).map((reservation, idx) => (
+                    <div key={idx} className="border border-black/20 rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-12 h-12 ${reservation.color} rounded-lg flex items-center justify-center text-white font-bold`}>
+                            {reservation.brand.split(' ').map(w => w[0]).join('')}
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-black">{reservation.brand}</h4>
+                            <p className="text-sm text-gray-600">{reservation.item}</p>
+                          </div>
+                        </div>
+                        <Badge className="bg-green-500 text-white">{reservation.status}</Badge>
+                      </div>
+                      
+                      <div className="grid grid-cols-3 gap-4 text-sm">
+                        <div>
+                          <span className="font-semibold text-black">Deposit:</span>
+                          <br />
+                          <span className="text-gray-600">${reservation.deposit}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-black">Release Date:</span>
+                          <br />
+                          <span className="text-gray-600">{reservation.release}</span>
+                        </div>
+                        <div>
+                          <span className="font-semibold text-black">Early Access:</span>
+                          <br />
+                          <span className="text-gray-600">48 hours before</span>
+                        </div>
+                      </div>
+                      
+                      <div className="flex gap-2 mt-4">
+                        <Button size="sm" className="bg-black text-white hover:bg-gray-800">
+                          Manage Reservation
+                        </Button>
+                        <Button size="sm" variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                          Contact Concierge
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-8 text-gray-500">
+                  <Calendar className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                  <p>No active reservations</p>
+                  <p className="text-sm">Reserve luxury items to see them here</p>
+                </div>
+              )}
+            </div>
+
+            {/* VIP Benefits */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">VIP Benefits Active</h3>
+                <div className="space-y-3">
+                  {[
+                    { icon: "⚡", title: "48hr Early Access", desc: "Shop before public release" },
+                    { icon: "📱", title: "Personal Concierge", desc: "Direct brand specialist access" },
+                    { icon: "💎", title: "VIP-Only Pricing", desc: "Exclusive member discounts" },
+                    { icon: "🚚", title: "Priority Shipping", desc: "Expedited delivery guaranteed" }
+                  ].map((benefit, idx) => (
+                    <div key={idx} className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm">
+                        {benefit.icon}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-black">{benefit.title}</div>
+                        <div className="text-sm text-gray-600">{benefit.desc}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">Upcoming Releases</h3>
+                <div className="space-y-3">
+                  {[
+                    { brand: "THE ROW", date: "March 15th", days: "12 days" },
+                    { brand: "TOTÊME", date: "March 28th", days: "25 days" },
+                    { brand: "KHAITE", date: "April 2nd", days: "30 days" }
+                  ].slice(0, Math.max(1, reservedItems.size)).map((release, idx) => (
+                    <div key={idx} className="flex items-center justify-between p-3 border border-black/20 rounded-lg">
+                      <div>
+                        <div className="font-semibold text-black">{release.brand}</div>
+                        <div className="text-sm text-gray-600">{release.date}</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="font-semibold text-black">{release.days}</div>
+                        <div className="text-xs text-gray-500">remaining</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3 pt-4 border-t border-black/10">
+              <Button 
+                className="flex-1 bg-black text-white hover:bg-gray-800"
+                onClick={() => {
+                  toast({
+                    title: "📱 Concierge Service",
+                    description: "Connecting you with your personal luxury concierge specialist...",
+                  });
+                }}
+              >
+                Contact Concierge
+              </Button>
+              <Button 
+                variant="outline" 
+                className="flex-1 border-black text-black hover:bg-black hover:text-white"
+                onClick={() => setShowDashboardModal(false)}
+              >
+                Close Dashboard
               </Button>
             </div>
           </div>
