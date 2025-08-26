@@ -292,18 +292,167 @@ const FashionNews = () => {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      {/* Header */}
-      <div className="bg-black text-white py-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center">
-            <h1 className="text-5xl md:text-6xl font-black mb-4 tracking-tight">
-              Fashion News
-            </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Stay ahead with the latest trends, breaking news, and insider insights from the fashion world
-            </p>
+      {/* Magazine Cover Header */}
+      <div className="relative bg-black text-white min-h-[80vh] flex items-center overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-full h-full" 
+               style={{
+                 backgroundImage: `
+                   linear-gradient(45deg, transparent 49%, white 49%, white 51%, transparent 51%),
+                   linear-gradient(-45deg, transparent 49%, white 49%, white 51%, transparent 51%)
+                 `,
+                 backgroundSize: '40px 40px'
+               }}>
           </div>
         </div>
+        
+        {/* Top Magazine Bar */}
+        <div className="absolute top-0 left-0 right-0 bg-white text-black py-2">
+          <div className="max-w-7xl mx-auto px-6 flex justify-between items-center text-xs font-medium">
+            <span className="tracking-wide">VOLUME 2024 • ISSUE 01</span>
+            <span className="tracking-wide">PREMIUM EDITION</span>
+            <span className="tracking-wide">$12.99</span>
+          </div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Magazine Style Content */}
+            <div className="space-y-8">
+              {/* Magazine Title */}
+              <div className="space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-1 bg-white"></div>
+                  <span className="text-sm font-medium tracking-[0.3em] text-gray-300">PERSONA</span>
+                </div>
+                
+                <h1 className="text-6xl md:text-7xl lg:text-8xl font-black leading-none tracking-tight" 
+                    style={{ fontFamily: '"Playfair Display", "Times New Roman", serif' }}>
+                  FASHION
+                  <br />
+                  <span className="text-4xl md:text-5xl lg:text-6xl font-light italic text-gray-300">News</span>
+                </h1>
+              </div>
+
+              {/* Featured Headlines */}
+              <div className="space-y-6 border-l-2 border-white pl-6">
+                <div className="space-y-2">
+                  <span className="text-xs font-medium tracking-wide text-gray-400">EXCLUSIVE</span>
+                  <h2 className="text-xl font-bold leading-tight">
+                    Paris Fashion Week 2024: The Sustainability Revolution
+                  </h2>
+                  <p className="text-sm text-gray-300">
+                    Inside the industry's most ambitious eco-friendly transformation
+                  </p>
+                </div>
+                
+                <div className="space-y-2">
+                  <span className="text-xs font-medium tracking-wide text-gray-400">BREAKING</span>
+                  <h2 className="text-xl font-bold leading-tight">
+                    $2B Investment Reshapes Luxury Market
+                  </h2>
+                  <p className="text-sm text-gray-300">
+                    Major conglomerate commits to carbon neutrality by 2030
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <span className="text-xs font-medium tracking-wide text-gray-400">INSIDER</span>
+                  <h2 className="text-xl font-bold leading-tight">
+                    Gen Z's Digital Fashion Revolution
+                  </h2>
+                  <p className="text-sm text-gray-300">
+                    How young consumers are redefining style consumption
+                  </p>
+                </div>
+              </div>
+
+              {/* Magazine Info */}
+              <div className="space-y-4 pt-8 border-t border-gray-600">
+                <p className="text-lg text-gray-300 font-light italic">
+                  Stay ahead with exclusive trends, breaking news, and insider insights from the fashion world's leading authorities
+                </p>
+                
+                <div className="flex flex-wrap gap-6 text-xs text-gray-400">
+                  <span>• 150+ PAGES OF CONTENT</span>
+                  <span>• GLOBAL FASHION INSIGHTS</span>
+                  <span>• INDUSTRY ANALYSIS</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Magazine Cover Visual */}
+            <div className="relative">
+              {/* Main Cover Image Area */}
+              <div className="relative bg-gray-900 rounded-lg overflow-hidden shadow-2xl transform rotate-2">
+                <div className="aspect-[3/4] bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
+                  <div className="text-center space-y-4 p-8">
+                    {/* Mock Magazine Cover */}
+                    <div className="space-y-6">
+                      <div className="text-white text-center">
+                        <div className="text-xs tracking-[0.2em] text-gray-400 mb-2">FASHION AUTHORITY</div>
+                        <div className="text-4xl font-black" style={{ fontFamily: '"Playfair Display", serif' }}>
+                          VOGUE
+                        </div>
+                        <div className="text-xs tracking-wide text-gray-400 mt-1">JANUARY 2024</div>
+                      </div>
+                      
+                      {/* Mock Cover Story */}
+                      <div className="bg-white text-black p-4 m-4 transform -rotate-1">
+                        <div className="text-xs font-bold tracking-wide">COVER STORY</div>
+                        <div className="text-lg font-black mt-1">SUSTAINABLE LUXURY</div>
+                        <div className="text-xs mt-2">The Future of Fashion</div>
+                      </div>
+                      
+                      {/* Cover Elements */}
+                      <div className="space-y-2 text-white text-xs">
+                        <div className="bg-red-600 text-white px-2 py-1 inline-block font-bold">EXCLUSIVE</div>
+                        <div className="font-medium">CELEBRITY STYLE DECODED</div>
+                        <div className="font-medium">AI FASHION REVOLUTION</div>
+                        <div className="font-medium">VINTAGE MARKET BOOM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Magazine Cover Overlay Effects */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rotate-12">
+                  NEW
+                </div>
+              </div>
+
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -left-4 bg-white text-black p-3 rounded-full shadow-lg transform -rotate-12">
+                <Camera className="h-6 w-6" />
+              </div>
+              
+              <div className="absolute -bottom-6 -right-6 bg-white text-black p-3 rounded-full shadow-lg transform rotate-12">
+                <Sparkles className="h-6 w-6" />
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Magazine Elements */}
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="text-2xl font-black mb-2">150+</div>
+              <div className="text-sm text-gray-400 tracking-wide">ARTICLES MONTHLY</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-black mb-2">24/7</div>
+              <div className="text-sm text-gray-400 tracking-wide">BREAKING NEWS</div>
+            </div>
+            <div className="text-center">
+              <div className="text-2xl font-black mb-2">GLOBAL</div>
+              <div className="text-sm text-gray-400 tracking-wide">FASHION COVERAGE</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Border */}
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white to-transparent"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
