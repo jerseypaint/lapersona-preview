@@ -553,14 +553,6 @@ const FashionNews = () => {
                 </div>
               </div>
 
-              {/* PERSONA Magazine Cover */}
-              <div className="relative flex-1">
-                <img 
-                  src="/api/persona-magazine-cover"
-                  alt="PERSONA Magazine Cover"
-                  className="w-[30rem] h-[30rem] object-cover"
-                />
-              </div>
             </div>
           </div>
 
