@@ -560,13 +560,13 @@ export default function SocialFeed() {
               </div>
               
               <div className="flex items-center space-x-4">
-                <Badge className="bg-red-500 text-white animate-pulse flex items-center">
+                <Badge className="bg-black text-white flex items-center">
                   <Wifi className="h-3 w-3 mr-1" />
                   {liveViewers.toLocaleString()} live
                 </Badge>
                 
                 <Button 
-                  className="text-white bg-violet-600 border-4 border-lime-400 hover:bg-violet-700 font-bold shadow-xl animate-pulse"
+                  className="text-white bg-black border-2 border-black hover:bg-gray-800 font-bold shadow-xl"
                   onClick={() => {
                     console.log("🤖 AI INSIGHTS DETAILS: Opening comprehensive artificial intelligence analytics system...");
                     setIsAiInsightsDetailsModalOpen(true);
@@ -582,7 +582,7 @@ export default function SocialFeed() {
                 </Button>
 
                 <Button 
-                  className="text-white bg-indigo-600 border-4 border-cyan-400 hover:bg-indigo-700 font-bold shadow-xl animate-pulse"
+                  className="text-white bg-black border-2 border-black hover:bg-gray-800 font-bold shadow-xl"
                   onClick={() => {
                     console.log("📸 SHARE STYLE DETAILS: Opening comprehensive content creation intelligence system...");
                     setIsShareStyleDetailsModalOpen(true);
