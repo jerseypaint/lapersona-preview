@@ -541,35 +541,33 @@ const FashionNews = () => {
                     }
                   }}
                 >
-                  {!uploadedCover && (
-                    <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white">
-                      {/* Header */}
-                      <div className="space-y-4">
-                        <div className="text-xs tracking-[0.3em] text-white/60 uppercase">Persona Magazine</div>
-                        <div className="text-5xl font-black tracking-tight" style={{ fontFamily: '"Bebas Neue", cursive' }}>
-                          PERSONA
-                        </div>
-                      </div>
-                      
-                      {/* Middle Content */}
-                      <div className="space-y-6">
-                        <div className="space-y-3">
-                          <div className="bg-white text-black px-4 py-2 inline-block font-bold text-sm">EXCLUSIVE</div>
-                          <div className="text-lg font-bold leading-tight">FASHION AUTHORITY</div>
-                          <div className="text-sm text-white/80">The Future of Style</div>
-                        </div>
-                      </div>
-                      
-                      {/* Footer */}
-                      <div className="flex justify-between items-end">
-                        <div className="text-xs text-white/60">2025 EDITION</div>
-                        <div className="text-right">
-                          <div className="text-xs text-white/60">ISSUE</div>
-                          <div className="text-2xl font-bold">01</div>
-                        </div>
+                  <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white">
+                    {/* Header */}
+                    <div className="space-y-4">
+                      <div className="text-xs tracking-[0.3em] text-white/60 uppercase">Persona Magazine</div>
+                      <div className="text-5xl font-black tracking-tight" style={{ fontFamily: '"Bebas Neue", cursive' }}>
+                        PERSONA
                       </div>
                     </div>
-                  )}
+                    
+                    {/* Middle Content */}
+                    <div className="space-y-6">
+                      <div className="space-y-3">
+                        <div className="bg-white text-black px-4 py-2 inline-block font-bold text-sm">EXCLUSIVE</div>
+                        <div className="text-lg font-bold leading-tight">FASHION AUTHORITY</div>
+                        <div className="text-sm text-white/80">The Future of Style</div>
+                      </div>
+                    </div>
+                    
+                    {/* Footer */}
+                    <div className="flex justify-between items-end">
+                      <div className="text-xs text-white/60">2025 EDITION</div>
+                      <div className="text-right">
+                        <div className="text-xs text-white/60">ISSUE</div>
+                        <div className="text-2xl font-bold">01</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
               </div>
