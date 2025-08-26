@@ -486,115 +486,213 @@ const FashionNews = () => {
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left Column - Magazine Style Content */}
-            <div className="space-y-8">
-              {/* Magazine Title */}
-              <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-1 bg-white"></div>
-                  <span className="text-sm font-medium tracking-[0.3em] text-gray-300">PERSONA</span>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-start">
+            {/* Left Column - Magazine Style Content (3 columns) */}
+            <div className="lg:col-span-3 space-y-12">
+              {/* Premium Magazine Header */}
+              <div className="space-y-8">
+                {/* Brand Line */}
+                <div className="flex items-center gap-6">
+                  <div className="w-20 h-px bg-gradient-to-r from-white to-transparent"></div>
+                  <span className="text-xs font-medium tracking-[0.4em] text-white/80 uppercase">Persona Magazine</span>
+                  <div className="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"></div>
                 </div>
                 
-                <h1 className="text-6xl md:text-7xl lg:text-8xl font-black leading-none tracking-tight" 
-                    style={{ fontFamily: '"Playfair Display", "Times New Roman", serif' }}>
-                  FASHION
-                  <br />
-                  <span className="text-4xl md:text-5xl lg:text-6xl font-light italic text-gray-300">News</span>
-                </h1>
-              </div>
-
-              {/* Featured Headlines */}
-              <div className="space-y-6 border-l-2 border-white pl-6">
-                <div className="space-y-2">
-                  <span className="text-xs font-medium tracking-wide text-gray-400">EXCLUSIVE</span>
-                  <h2 className="text-xl font-bold leading-tight">
-                    Paris Fashion Week 2024: The Sustainability Revolution
-                  </h2>
-                  <p className="text-sm text-gray-300">
-                    Inside the industry's most ambitious eco-friendly transformation
-                  </p>
-                </div>
-                
-                <div className="space-y-2">
-                  <span className="text-xs font-medium tracking-wide text-gray-400">BREAKING</span>
-                  <h2 className="text-xl font-bold leading-tight">
-                    $2B Investment Reshapes Luxury Market
-                  </h2>
-                  <p className="text-sm text-gray-300">
-                    Major conglomerate commits to carbon neutrality by 2030
-                  </p>
+                {/* Main Title */}
+                <div className="relative">
+                  <h1 className="text-7xl md:text-8xl lg:text-9xl font-black leading-[0.85] tracking-tight text-white" 
+                      style={{ fontFamily: '"Playfair Display", "Times New Roman", serif' }}>
+                    FASHION
+                  </h1>
+                  <div className="relative -mt-4">
+                    <span className="text-5xl md:text-6xl lg:text-7xl font-light italic text-white/60 tracking-wide">
+                      News
+                    </span>
+                    <div className="absolute -right-8 top-0 bg-white text-black px-3 py-1 text-xs font-black transform rotate-6">
+                      2025
+                    </div>
+                  </div>
                 </div>
 
-                <div className="space-y-2">
-                  <span className="text-xs font-medium tracking-wide text-gray-400">INSIDER</span>
-                  <h2 className="text-xl font-bold leading-tight">
-                    Gen Z's Digital Fashion Revolution
-                  </h2>
-                  <p className="text-sm text-gray-300">
-                    How young consumers are redefining style consumption
-                  </p>
-                </div>
-              </div>
-
-              {/* Magazine Info */}
-              <div className="space-y-4 pt-8 border-t border-gray-600">
-                <p className="text-lg text-gray-300 font-light italic">
-                  Stay ahead with exclusive trends, breaking news, and insider insights from the fashion world's leading authorities
+                {/* Subtitle */}
+                <p className="text-xl md:text-2xl font-light text-white/80 leading-relaxed max-w-2xl">
+                  The definitive source for luxury fashion intelligence, trend forecasting, and industry insights
                 </p>
-                
-                <div className="flex flex-wrap gap-6 text-xs text-gray-400">
-                  <span>• 150+ PAGES OF CONTENT</span>
-                  <span>• GLOBAL FASHION INSIGHTS</span>
-                  <span>• INDUSTRY ANALYSIS</span>
+              </div>
+
+              {/* Featured Stories Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Story 1 */}
+                <div className="group cursor-pointer">
+                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-red-600 flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">01</span>
+                      </div>
+                      <span className="text-xs font-medium tracking-wider text-red-400 uppercase">Breaking</span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
+                      Sustainable Luxury: Fashion Week's Green Revolution
+                    </h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      How eco-conscious design is reshaping the future of high fashion and luxury retail
+                    </p>
+                    <div className="flex items-center text-xs text-white/50">
+                      <Clock className="w-3 h-3 mr-1" />
+                      <span>5 min read</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Story 2 */}
+                <div className="group cursor-pointer">
+                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">02</span>
+                      </div>
+                      <span className="text-xs font-medium tracking-wider text-blue-400 uppercase">Exclusive</span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
+                      Digital Fashion's $2.8B Market Disruption
+                    </h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      Inside the tech transformation revolutionizing how we create, sell, and experience fashion
+                    </p>
+                    <div className="flex items-center text-xs text-white/50">
+                      <Clock className="w-3 h-3 mr-1" />
+                      <span>8 min read</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Story 3 */}
+                <div className="group cursor-pointer">
+                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">03</span>
+                      </div>
+                      <span className="text-xs font-medium tracking-wider text-purple-400 uppercase">Insider</span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
+                      Gen Z's Fashion Authority Shift
+                    </h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      How young consumers are redefining luxury, authenticity, and influence in fashion
+                    </p>
+                    <div className="flex items-center text-xs text-white/50">
+                      <Clock className="w-3 h-3 mr-1" />
+                      <span>6 min read</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Story 4 */}
+                <div className="group cursor-pointer">
+                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
+                        <span className="text-white text-xs font-bold">04</span>
+                      </div>
+                      <span className="text-xs font-medium tracking-wider text-green-400 uppercase">Analysis</span>
+                    </div>
+                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
+                      AI-Powered Style Prediction
+                    </h3>
+                    <p className="text-sm text-white/70 leading-relaxed">
+                      Machine learning algorithms that forecast trends before they hit the runway
+                    </p>
+                    <div className="flex items-center text-xs text-white/50">
+                      <Clock className="w-3 h-3 mr-1" />
+                      <span>4 min read</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Magazine Stats */}
+              <div className="grid grid-cols-3 gap-8 pt-8 border-t border-white/20">
+                <div className="text-center">
+                  <div className="text-3xl font-black text-white mb-2">500K+</div>
+                  <div className="text-xs text-white/60 tracking-wide uppercase">Global Readers</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-black text-white mb-2">24/7</div>
+                  <div className="text-xs text-white/60 tracking-wide uppercase">Live Coverage</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-3xl font-black text-white mb-2">150+</div>
+                  <div className="text-xs text-white/60 tracking-wide uppercase">Expert Contributors</div>
                 </div>
               </div>
             </div>
 
-            {/* Right Column - Magazine Cover Visual */}
-            <div className="relative">
-              {/* Main Cover Image Area */}
-              <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
-                <div className="aspect-[3/4]">
-                  <img 
-                    src="/persona-cover.png" 
-                    alt="PERSONA Fashion Magazine Cover"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      // Fallback if image fails to load
-                      e.currentTarget.style.display = 'none';
-                      e.currentTarget.nextElementSibling.style.display = 'flex';
-                    }}
-                  />
-                  <div className="w-full h-full bg-gray-900 flex items-center justify-center text-white" style={{ display: 'none' }}>
-                    <div className="text-center space-y-4 p-8">
-                      <div className="text-6xl font-black" style={{ fontFamily: '"Bebas Neue", cursive' }}>
-                        PERSONA
+            {/* Right Column - Magazine Cover Visual (2 columns) */}
+            <div className="lg:col-span-2 relative">
+              {/* Main Cover Display */}
+              <div className="relative">
+                {/* Cover Frame */}
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                  <div className="aspect-[3/4] bg-gradient-to-br from-gray-900 to-black">
+                    <img 
+                      src="/persona-cover.png" 
+                      alt="PERSONA Fashion Magazine Cover"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                        e.currentTarget.nextElementSibling.style.display = 'flex';
+                      }}
+                    />
+                    {/* Elegant Fallback Design */}
+                    <div className="w-full h-full bg-gradient-to-br from-gray-900 to-black flex flex-col justify-between p-8 text-white" style={{ display: 'none' }}>
+                      {/* Header */}
+                      <div className="space-y-4">
+                        <div className="text-xs tracking-[0.3em] text-white/60 uppercase">Persona Magazine</div>
+                        <div className="text-5xl font-black tracking-tight" style={{ fontFamily: '"Bebas Neue", cursive' }}>
+                          PERSONA
+                        </div>
                       </div>
-                      <div className="space-y-2 text-sm">
-                        <div className="bg-white text-black px-3 py-1 inline-block font-bold">EXCLUSIVE</div>
-                        <div className="font-medium">FASHION AUTHORITY</div>
-                        <div className="font-medium">LUXURY SHOWCASE</div>
-                        <div className="font-medium">STYLE REVOLUTION</div>
+                      
+                      {/* Middle Content */}
+                      <div className="space-y-6">
+                        <div className="space-y-3">
+                          <div className="bg-white text-black px-4 py-2 inline-block font-bold text-sm">EXCLUSIVE</div>
+                          <div className="text-lg font-bold leading-tight">FASHION AUTHORITY</div>
+                          <div className="text-sm text-white/80">The Future of Style</div>
+                        </div>
+                      </div>
+                      
+                      {/* Footer */}
+                      <div className="flex justify-between items-end">
+                        <div className="text-xs text-white/60">2025 EDITION</div>
+                        <div className="text-right">
+                          <div className="text-xs text-white/60">ISSUE</div>
+                          <div className="text-2xl font-bold">01</div>
+                        </div>
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Premium Overlay Effects */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
+                  <div className="absolute top-6 right-6 bg-red-600 text-white text-xs font-bold px-3 py-1 transform rotate-12 shadow-lg">
+                    NEW
+                  </div>
+                </div>
+
+                {/* Floating Design Elements */}
+                <div className="absolute -top-6 -left-6 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center shadow-xl transform -rotate-12">
+                  <Camera className="w-6 h-6" />
                 </div>
                 
-                {/* Magazine Cover Overlay Effects */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
-                <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rotate-12">
-                  NEW
+                <div className="absolute -bottom-8 -right-8 w-14 h-14 bg-white text-black rounded-full flex items-center justify-center shadow-xl transform rotate-12">
+                  <Sparkles className="w-7 h-7" />
                 </div>
-              </div>
 
-              {/* Floating Elements */}
-              <div className="absolute -top-4 -left-4 bg-white text-black p-3 rounded-full shadow-lg transform -rotate-12">
-                <Camera className="h-6 w-6" />
-              </div>
-              
-              <div className="absolute -bottom-6 -right-6 bg-white text-black p-3 rounded-full shadow-lg transform rotate-12">
-                <Sparkles className="h-6 w-6" />
+                {/* Decorative Lines */}
+                <div className="absolute top-0 left-1/2 w-px h-8 bg-white/30 transform -translate-x-1/2 -translate-y-full"></div>
+                <div className="absolute bottom-0 left-1/2 w-px h-8 bg-white/30 transform -translate-x-1/2 translate-y-full"></div>
               </div>
             </div>
           </div>
