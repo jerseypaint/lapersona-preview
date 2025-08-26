@@ -51,15 +51,17 @@ const FashionNews = () => {
   const [sortBy, setSortBy] = useState('latest');
   const [loading, setLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
-  const [uploadedCover, setUploadedCover] = useState<string | null>(() => {
-    // Load from localStorage on component mount
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('fashion-news-cover') || null;
-    }
-    return null;
-  });
+  const [uploadedCover, setUploadedCover] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const { toast } = useToast();
+
+  // Load cover from localStorage when component mounts
+  useEffect(() => {
+    const savedCover = localStorage.getItem('fashion-news-cover');
+    if (savedCover) {
+      setUploadedCover(savedCover);
+    }
+  }, []);
 
   // Mock fashion news data
   const mockArticles: NewsArticle[] = [
