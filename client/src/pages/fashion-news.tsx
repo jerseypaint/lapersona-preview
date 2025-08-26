@@ -389,7 +389,7 @@ const FashionNews = () => {
               <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
                 <div className="aspect-[3/4]">
                   <img 
-                    src="/attached_assets/Screenshot 2025-08-24 at 10.24.37 AM_1756223478531.png" 
+                    src="/attached_assets/Screenshot 2025-08-24 at 10.24.37 AM_1756226278376.png" 
                     alt="PERSONA Fashion Magazine Cover"
                     className="w-full h-full object-cover"
                   />
