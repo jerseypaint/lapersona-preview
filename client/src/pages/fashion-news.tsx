@@ -51,6 +51,8 @@ const FashionNews = () => {
   const [sortBy, setSortBy] = useState('latest');
   const [loading, setLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
+  const [uploadedCover, setUploadedCover] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
   const { toast } = useToast();
 
   // Mock fashion news data
@@ -276,6 +278,37 @@ const FashionNews = () => {
     });
   };
 
+  const handleFileUpload = (file: File) => {
+    if (file.size > 10 * 1024 * 1024) { // 10MB limit
+      toast({
+        title: "File Too Large",
+        description: "Please choose an image under 10MB.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+      toast({
+        title: "Invalid File Type",
+        description: "Please upload an image file (JPG, PNG, WEBP).",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const result = e.target?.result as string;
+      setUploadedCover(result);
+      toast({
+        title: "Cover Uploaded!",
+        description: "Your magazine cover looks amazing!",
+      });
+    };
+    reader.readAsDataURL(file);
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen bg-white text-black">
@@ -295,17 +328,152 @@ const FashionNews = () => {
     <div className="min-h-screen bg-white text-black">
       {/* Magazine Cover Header */}
       <div className="relative bg-black text-white min-h-[80vh] flex items-center overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-full h-full" 
-               style={{
-                 backgroundImage: `
-                   linear-gradient(45deg, transparent 49%, white 49%, white 51%, transparent 51%),
-                   linear-gradient(-45deg, transparent 49%, white 49%, white 51%, transparent 51%)
-                 `,
-                 backgroundSize: '40px 40px'
-               }}>
+        {/* Magazine Cover Upload Zone */}
+        <div className="absolute inset-0">
+          <div 
+            className={`absolute top-0 left-0 w-full h-full bg-black transition-all duration-300 cursor-pointer group ${
+              isDragOver 
+                ? 'bg-opacity-30 border-2 border-solid border-white/80' 
+                : uploadedCover 
+                  ? 'bg-opacity-20' 
+                  : 'bg-opacity-50 backdrop-blur-sm border-2 border-dashed border-white/30 hover:border-white/60 hover:bg-opacity-40'
+            }`}
+            onClick={() => document.getElementById('cover-upload')?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragOver(true);
+            }}
+            onDragLeave={(e) => {
+              e.preventDefault();
+              setIsDragOver(false);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              setIsDragOver(false);
+              const files = e.dataTransfer.files;
+              if (files.length > 0) {
+                handleFileUpload(files[0]);
+              }
+            }}
+            style={uploadedCover ? {
+              backgroundImage: `url(${uploadedCover})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
+            } : {}}
+          >
+            {/* Upload Interface */}
+            {!uploadedCover && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="text-center space-y-6 p-8">
+                  {/* Upload Icon */}
+                  <div className="relative">
+                    <div className="w-24 h-24 mx-auto bg-white/10 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors">
+                      <ImageIcon className="w-12 h-12 text-white/60 group-hover:text-white/80" />
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-white text-black rounded-full flex items-center justify-center font-bold text-sm">
+                      +
+                    </div>
+                  </div>
+                  
+                  {/* Upload Text */}
+                  <div className="space-y-3">
+                    <h3 className="text-2xl font-bold text-white group-hover:text-white/90">
+                      {isDragOver ? 'Drop Your Cover Here!' : 'Upload Your Magazine Cover'}
+                    </h3>
+                    <p className="text-white/70 text-sm max-w-md mx-auto leading-relaxed">
+                      {isDragOver 
+                        ? 'Release to upload your stunning cover art'
+                        : <>Drop your stunning cover art here or click to browse. <br />Transform this space into your signature look.</>
+                      }
+                    </p>
+                  </div>
+                  
+                  {/* Upload Button */}
+                  <div className="pt-4">
+                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-gray-100 transition-colors">
+                      <Camera className="w-4 h-4" />
+                      Choose Cover Art
+                    </div>
+                  </div>
+                  
+                  {/* File Info */}
+                  <div className="text-xs text-white/50 space-y-1">
+                    <p>Supports JPG, PNG, WEBP up to 10MB</p>
+                    <p>Recommended: 1200x1600px (3:4 ratio)</p>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {/* Cover Change Overlay */}
+            {uploadedCover && (
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <div className="text-center space-y-4">
+                  <div className="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center">
+                    <Camera className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-bold text-white">Change Cover</h3>
+                    <p className="text-white/80 text-sm">Click to upload a new magazine cover</p>
+                  </div>
+                  <div className="flex gap-3 justify-center">
+                    <div className="px-4 py-2 bg-white text-black font-medium rounded-lg text-sm">
+                      Upload New
+                    </div>
+                    <div 
+                      className="px-4 py-2 bg-red-600 text-white font-medium rounded-lg text-sm hover:bg-red-700 transition-colors"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setUploadedCover(null);
+                        toast({
+                          title: "Cover Removed",
+                          description: "Upload zone is ready for your new cover art.",
+                        });
+                      }}
+                    >
+                      Remove
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {/* Aesthetic Grid Overlay - only show when no cover uploaded */}
+            {!uploadedCover && (
+              <div className="absolute inset-0 opacity-10 pointer-events-none">
+                <div className="w-full h-full" 
+                     style={{
+                       backgroundImage: `
+                         linear-gradient(90deg, white 1px, transparent 1px),
+                         linear-gradient(white 1px, transparent 1px)
+                       `,
+                       backgroundSize: '60px 60px'
+                     }}>
+                </div>
+              </div>
+            )}
+            
+            {/* Corner Decorations - show for empty state or subtle overlay for uploaded covers */}
+            <div className={`absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
+            <div className={`absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
+            <div className={`absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
+            <div className={`absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
           </div>
+          
+          {/* Hidden File Input */}
+          <input 
+            id="cover-upload"
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) {
+                handleFileUpload(file);
+              }
+            }}
+          />
         </div>
         
         {/* Top Magazine Bar */}
