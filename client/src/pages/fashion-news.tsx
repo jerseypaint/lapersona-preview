@@ -15,6 +15,7 @@ import {
   ArrowRight, ExternalLink, Play, Volume2, Image as ImageIcon,
   FileText, User, ChevronDown, MoreHorizontal, Sparkles
 } from 'lucide-react';
+import personaImage from '@assets/Screenshot 2025-08-24 at 10.24.37 AM_1756223478531.png';
 
 interface NewsArticle {
   id: string;
@@ -388,7 +389,7 @@ const FashionNews = () => {
               <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
                 <div className="aspect-[3/4]">
                   <img 
-                    src="/attached_assets/Screenshot 2025-08-24 at 10.24.37 AM_1756223478531.png" 
+                    src={personaImage} 
                     alt="PERSONA Fashion Magazine Cover"
                     className="w-full h-full object-cover"
                   />
