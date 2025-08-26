@@ -482,9 +482,6 @@ const FashionNews = () => {
                     <span className="text-5xl md:text-6xl lg:text-7xl font-light italic text-white/60 tracking-wide">
                       News
                     </span>
-                    <div className="absolute -right-8 top-0 bg-white text-black px-3 py-1 text-xs font-black transform rotate-6">
-                      2025
-                    </div>
                   </div>
                 </div>
 
