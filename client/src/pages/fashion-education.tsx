@@ -20,7 +20,7 @@ import {
   Share, Bookmark, MessageCircle, ThumbsUp, Calendar, Timer, Activity,
   Coffee, Headphones, Monitor, Smartphone, Tablet, Mouse, Keyboard, Mic,
   Volume2, Bell, AlertCircle, Info, HelpCircle, Plus, Minus, Edit, Copy,
-  Trash2, AlertTriangle, Shield, Database, Brain, Sparkles, BookOpen, User, DollarSign, Calculator
+  Trash2, AlertTriangle, Shield, Database, User, Calculator, FileText, BarChart
 } from 'lucide-react';
 import { SiInstagram, SiTiktok, SiYoutube, SiLinkedin, SiFacebook } from "react-icons/si";
 
