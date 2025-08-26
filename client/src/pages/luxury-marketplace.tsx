@@ -6154,40 +6154,98 @@ export default function LuxuryMarketplace() {
               <Button 
                 className="flex-1 bg-black text-white hover:bg-gray-800"
                 onClick={() => {
+                  // Initial dashboard loading notification
                   toast({
-                    title: "🏆 Reservations Dashboard Loading",
-                    description: "Opening your comprehensive luxury reservation management center with exclusive VIP details and upcoming release timeline...",
+                    title: "🏆 VIP Reservations Dashboard Loading",
+                    description: "Accessing your comprehensive luxury reservation management center with exclusive VIP details, upcoming release timeline, and personal concierge services...",
                   });
                   
-                  // Show detailed success notification after initial load
+                  // Detailed VIP status overview
                   setTimeout(() => {
                     toast({
-                      title: `📊 Your VIP Status Overview`,
+                      title: `📊 Your Complete VIP Status Overview`,
                       description: (
                         <div className="space-y-2">
-                          <div className="font-semibold">Exclusive Access Summary</div>
+                          <div className="font-semibold">Exclusive Access & Privileges Summary</div>
                           <div className="text-sm space-y-1">
-                            <div>🎯 {reservedItems.size} Active Reservations Secured</div>
-                            <div>💎 {followedBrands.size} Luxury Brands Following</div>
-                            <div>⚡ $1,885 Total VIP Deposits Paid</div>
-                            <div>📅 Next Release: THE ROW - March 15th</div>
-                            <div>🔔 48hr Early Access Activated</div>
+                            <div>🎯 {reservedItems.size} Active Luxury Reservations Secured</div>
+                            <div>💎 {followedBrands.size} Premium Brands VIP Memberships</div>
+                            <div>💳 $1,885 Total VIP Deposits Invested</div>
+                            <div>📅 Next Priority Release: THE ROW - March 15th</div>
+                            <div>⚡ 48hr Early Access Rights Activated</div>
+                            <div>📱 Personal Concierge: 3 Brands Available</div>
+                            <div>🎁 Complimentary Services: Styling + Shipping</div>
+                            <div>🏆 Lifetime VIP Status: Permanent Benefits</div>
                           </div>
                           <div className="text-xs text-gray-600 mt-2">
-                            Complete reservation timeline and management options available
+                            Complete reservation timeline, payment tracking, and exclusive management options
                           </div>
                         </div>
                       ),
                     });
-                  }, 1500);
+                  }, 1200);
 
-                  // Third notification with actionable insights
+                  // Comprehensive reservation details
+                  setTimeout(() => {
+                    const reservationDetails = [
+                      { brand: "THE ROW", item: "Minimalist Cashmere Coat", deposit: 420, release: "March 15th", status: "VIP Priority" },
+                      { brand: "TOTÊME", item: "Signature Leather Jacket", deposit: 280, release: "April 2nd", status: "Early Access" },
+                      { brand: "KHAITE", item: "Essential Silk Dress", deposit: 185, release: "March 28th", status: "Guaranteed" }
+                    ];
+                    
+                    toast({
+                      title: "📋 Detailed Reservation Breakdown",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Your Active Luxury Reservations</div>
+                          <div className="text-sm space-y-1">
+                            {reservationDetails.slice(0, reservedItems.size).map((res, idx) => (
+                              <div key={idx} className="border-l-2 border-black pl-2">
+                                <div>🏷️ {res.brand} - {res.item}</div>
+                                <div>💰 ${res.deposit} deposit • Release: {res.release}</div>
+                                <div>⭐ Status: {res.status} • 48hr early access</div>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Each reservation includes flexible cancellation and premium customer service
+                          </div>
+                        </div>
+                      ),
+                    });
+                  }, 2800);
+
+                  // VIP benefits and action items
                   setTimeout(() => {
                     toast({
-                      title: "⚡ Priority Action Items",
-                      description: `Calendar reminder set for THE ROW early access (March 13th). TOTÊME and KHAITE reservations confirmed with VIP priority status.`,
+                      title: "⚡ Priority VIP Action Center",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Immediate Action Items & Benefits</div>
+                          <div className="text-sm space-y-1">
+                            <div>📅 Calendar: THE ROW early access March 13th (2 days notice)</div>
+                            <div>🔔 Alerts: SMS/Email notifications active for all brands</div>
+                            <div>💎 Styling: Complimentary consultations available</div>
+                            <div>📱 Concierge: Direct access to {followedBrands.size} brand specialists</div>
+                            <div>💰 Payments: Auto-debit setup for final purchases</div>
+                            <div>🚚 Shipping: Expedited delivery guaranteed</div>
+                            <div>🎁 Perks: VIP-only pricing + exclusive event invites</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Manage preferences, track releases, and access concierge services
+                          </div>
+                        </div>
+                      ),
                     });
-                  }, 3500);
+                  }, 4500);
+
+                  // Final comprehensive dashboard summary
+                  setTimeout(() => {
+                    toast({
+                      title: "🌟 VIP Dashboard Summary",
+                      description: `Your luxury reservation portfolio: ${reservedItems.size} items worth $${reservedItems.size > 0 ? (420 + 280 + 185) * reservedItems.size / 3 : 0} in deposits, ${followedBrands.size} VIP memberships, next release in 12 days. Premium concierge standing by.`,
+                    });
+                  }, 6000);
                 }}
               >
                 <div className="flex items-center gap-2">
