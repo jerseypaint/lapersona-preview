@@ -572,7 +572,7 @@ const FashionNews = () => {
                   {/* Upload overlay - shows uploaded image */}
                   {uploadedCover && (
                     <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-80"
                       style={{ backgroundImage: `url(${uploadedCover})` }}
                     />
                   )}
