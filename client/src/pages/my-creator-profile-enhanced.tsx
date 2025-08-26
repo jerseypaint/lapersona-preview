@@ -878,13 +878,13 @@ export default function MyCreatorProfileEnhanced() {
 
                   {/* Premium Creator Metrics */}
                   <div className="grid grid-cols-1 gap-4 text-center">
-                    <div className="p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border-2 border-green-200 shadow-sm">
-                      <div className="text-2xl font-bold text-green-700">$24.3K</div>
-                      <div className="text-sm text-green-600 font-medium">Monthly Revenue</div>
+                    <div className="p-5 bg-black rounded-xl border-2 border-black shadow-sm">
+                      <div className="text-2xl font-bold text-white">$24.3K</div>
+                      <div className="text-sm text-gray-300 font-medium">Monthly Revenue</div>
                     </div>
-                    <div className="p-5 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border-2 border-blue-200 shadow-sm">
-                      <div className="text-2xl font-bold text-blue-700">94.7%</div>
-                      <div className="text-sm text-blue-600 font-medium">Engagement Rate</div>
+                    <div className="p-5 bg-black rounded-xl border-2 border-black shadow-sm">
+                      <div className="text-2xl font-bold text-white">94.7%</div>
+                      <div className="text-sm text-gray-300 font-medium">Engagement Rate</div>
                     </div>
                   </div>
                 </div>
