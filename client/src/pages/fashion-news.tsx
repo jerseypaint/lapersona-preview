@@ -58,6 +58,9 @@ const FashionNews = () => {
   const [isAuthorProfileModalOpen, setIsAuthorProfileModalOpen] = useState(false);
   const [selectedAuthor, setSelectedAuthor] = useState<any>(null);
   const [followedAuthors, setFollowedAuthors] = useState<Set<string>>(new Set());
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [isNewsletterModalOpen, setIsNewsletterModalOpen] = useState(false);
+  const [isSubscribed, setIsSubscribed] = useState(false);
   const { toast } = useToast();
 
   // Load cover from localStorage when component mounts
@@ -94,6 +97,25 @@ const FashionNews = () => {
     toast({
       title: "Author Profile",
       description: `Viewing ${author.name}'s detailed fashion writing portfolio`,
+    });
+  };
+
+  // Handle newsletter subscription
+  const handleNewsletterSubscribe = () => {
+    if (!newsletterEmail || !newsletterEmail.includes('@')) {
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address to subscribe",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsSubscribed(true);
+    setIsNewsletterModalOpen(true);
+    toast({
+      title: "Newsletter Subscription Activated!",
+      description: `Welcome to Fashion Insider! ${newsletterEmail} has been subscribed to our exclusive daily newsletter.`,
     });
   };
 
@@ -927,12 +949,27 @@ const FashionNews = () => {
                   <Input 
                     placeholder="Enter your email" 
                     className="bg-white text-black border-white"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter') {
+                        handleNewsletterSubscribe();
+                      }
+                    }}
                   />
-                  <Button className="w-full bg-white text-black hover:bg-gray-100">
-                    Subscribe Now
+                  <Button 
+                    className={`w-full ${
+                      isSubscribed 
+                        ? 'bg-gray-300 text-black cursor-not-allowed' 
+                        : 'bg-white text-black hover:bg-gray-100'
+                    }`}
+                    onClick={handleNewsletterSubscribe}
+                    disabled={isSubscribed}
+                  >
+                    {isSubscribed ? 'Subscribed ✓' : 'Subscribe Now'}
                   </Button>
                   <p className="text-xs text-gray-400 text-center">
-                    Join 50,000+ fashion enthusiasts
+                    Join {isSubscribed ? '50,001+' : '50,000+'} fashion enthusiasts
                   </p>
                 </div>
               </CardContent>
@@ -1212,6 +1249,158 @@ const FashionNews = () => {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Newsletter Subscription Details Modal */}
+      <Dialog open={isNewsletterModalOpen} onOpenChange={setIsNewsletterModalOpen}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Sparkles className="h-6 w-6 text-purple-500" />
+              Fashion Insider Newsletter Activated
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Welcome Header */}
+            <div className="text-center p-6 bg-black text-white rounded-lg">
+              <h2 className="text-3xl font-bold mb-2">Welcome to Fashion Insider!</h2>
+              <p className="text-lg text-gray-300">
+                Your exclusive pass to the fashion industry's most important stories
+              </p>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <Badge className="bg-white text-black">
+                  ✓ Subscribed: {newsletterEmail}
+                </Badge>
+              </div>
+            </div>
+
+            {/* Subscription Benefits */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-4">What You'll Receive</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Card className="border-black border-2">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Globe className="h-5 w-5 text-blue-500" />
+                      <h4 className="font-semibold text-black">Daily Fashion Digest</h4>
+                    </div>
+                    <p className="text-sm text-gray-700">Curated daily updates on industry trends, designer collaborations, and market insights</p>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Star className="h-5 w-5 text-yellow-500" />
+                      <h4 className="font-semibold text-black">Exclusive Interviews</h4>
+                    </div>
+                    <p className="text-sm text-gray-700">Behind-the-scenes content with designers, models, and industry executives</p>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <TrendingUp className="h-5 w-5 text-green-500" />
+                      <h4 className="font-semibold text-black">Market Analysis</h4>
+                    </div>
+                    <p className="text-sm text-gray-700">Weekly financial reports on luxury brands, investment opportunities, and market predictions</p>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Crown className="h-5 w-5 text-purple-500" />
+                      <h4 className="font-semibold text-black">VIP Access</h4>
+                    </div>
+                    <p className="text-sm text-gray-700">Early access to fashion week coverage, exclusive sales, and limited collections</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+
+            {/* Delivery Schedule */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-4">Delivery Schedule</h3>
+              <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                  <div>
+                    <div className="font-semibold text-black mb-1">Monday</div>
+                    <div className="text-sm text-gray-600">Market Report</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-black mb-1">Wednesday</div>
+                    <div className="text-sm text-gray-600">Designer Spotlight</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-black mb-1">Friday</div>
+                    <div className="text-sm text-gray-600">Trend Analysis</div>
+                  </div>
+                  <div>
+                    <div className="font-semibold text-black mb-1">Sunday</div>
+                    <div className="text-sm text-gray-600">Weekly Roundup</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Subscriber Stats */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-4">Join Our Fashion Community</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">50,001+</div>
+                  <div className="text-sm text-gray-300">Subscribers</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">145</div>
+                  <div className="text-sm text-gray-300">Countries</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">89%</div>
+                  <div className="text-sm text-gray-300">Open Rate</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">4.8/5</div>
+                  <div className="text-sm text-gray-300">Rating</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Next Steps */}
+            <div className="border-t border-gray-200 pt-6">
+              <h3 className="text-xl font-bold text-black mb-4">What Happens Next?</h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                  <span className="text-gray-700">Confirmation email sent to {newsletterEmail}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                  <span className="text-gray-700">Your first Fashion Insider digest arrives Monday at 7:00 AM</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                  <span className="text-gray-700">Access exclusive subscriber-only content and early previews</span>
+                </div>
+              </div>
+
+              <div className="flex gap-3 mt-6">
+                <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                  <Share2 className="h-4 w-4 mr-2" />
+                  Share with Friends
+                </Button>
+                <Button variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                  <User className="h-4 w-4 mr-2" />
+                  Manage Preferences
+                </Button>
+                <Button className="bg-black text-white hover:bg-gray-800">
+                  <ArrowRight className="h-4 w-4 mr-2" />
+                  Continue Reading
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
