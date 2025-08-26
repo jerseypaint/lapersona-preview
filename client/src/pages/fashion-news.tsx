@@ -519,10 +519,10 @@ const FashionNews = () => {
             {/* Right Column - Magazine Cover Visual (2 columns) */}
             <div className="lg:col-span-2 relative flex gap-8">
               {/* Upload Area */}
-              <div className="relative flex-1">
+              <div className="relative flex-1 flex justify-center">
                 {/* Cover Frame */}
                 <div 
-                  className="relative aspect-[1/1] bg-black cursor-pointer group w-[30rem] h-[30rem]"
+                  className="relative aspect-[1/1] bg-black cursor-pointer group w-[40rem] h-[40rem]"
                   onClick={() => document.getElementById('cover-upload')?.click()}
                   onDragOver={(e) => {
                     e.preventDefault();
