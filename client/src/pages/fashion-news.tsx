@@ -370,26 +370,7 @@ const FashionNews = () => {
                     </div>
                   </div>
                   
-                  {/* Upload Text */}
-                  <div className="space-y-3">
-                    <h3 className="text-2xl font-bold text-white group-hover:text-white/90">
-                      {isDragOver ? 'Drop Your Cover Here!' : 'Upload Your Magazine Cover'}
-                    </h3>
-                    <p className="text-white/70 text-sm max-w-md mx-auto leading-relaxed">
-                      {isDragOver 
-                        ? 'Release to upload your stunning cover art'
-                        : <>Drop your stunning cover art here or click to browse. <br />Transform this space into your signature look.</>
-                      }
-                    </p>
-                  </div>
                   
-                  {/* Upload Button */}
-                  <div className="pt-4">
-                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-medium rounded-lg hover:bg-gray-100 transition-colors">
-                      <Camera className="w-4 h-4" />
-                      Choose Cover Art
-                    </div>
-                  </div>
                   
                   {/* File Info */}
                   <div className="text-xs text-white/50 space-y-1">
