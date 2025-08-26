@@ -319,7 +319,7 @@ const FashionNews = () => {
                   <h3 className="font-bold text-lg">{breakingNews[0].title}</h3>
                   <p className="text-gray-300 text-sm">{breakingNews[0].excerpt}</p>
                 </div>
-                <Button variant="outline" className="text-white border-white hover:bg-white hover:text-black">
+                <Button className="bg-white text-black border-white hover:bg-gray-100 hover:text-black">
                   Read More
                 </Button>
               </div>
