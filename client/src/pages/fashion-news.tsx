@@ -331,13 +331,7 @@ const FashionNews = () => {
         {/* Magazine Cover Upload Zone */}
         <div className="absolute inset-0">
           <div 
-            className={`absolute top-0 left-0 w-full h-full bg-black transition-all duration-300 cursor-pointer group ${
-              isDragOver 
-                ? 'bg-opacity-30 border-2 border-solid border-white/80' 
-                : uploadedCover 
-                  ? 'bg-opacity-20' 
-                  : 'bg-opacity-50 backdrop-blur-sm border-2 border-dashed border-white/30 hover:border-white/60 hover:bg-opacity-40'
-            }`}
+            className="absolute top-0 left-0 w-full h-full bg-black transition-all duration-300 cursor-pointer group"
             onClick={() => document.getElementById('cover-upload')?.click()}
             onDragOver={(e) => {
               e.preventDefault();
@@ -439,26 +433,6 @@ const FashionNews = () => {
               </div>
             )}
             
-            {/* Aesthetic Grid Overlay - only show when no cover uploaded */}
-            {!uploadedCover && (
-              <div className="absolute inset-0 opacity-10 pointer-events-none">
-                <div className="w-full h-full" 
-                     style={{
-                       backgroundImage: `
-                         linear-gradient(90deg, white 1px, transparent 1px),
-                         linear-gradient(white 1px, transparent 1px)
-                       `,
-                       backgroundSize: '60px 60px'
-                     }}>
-                </div>
-              </div>
-            )}
-            
-            {/* Corner Decorations - show for empty state or subtle overlay for uploaded covers */}
-            <div className={`absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
-            <div className={`absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
-            <div className={`absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
-            <div className={`absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2 transition-opacity ${uploadedCover ? 'border-white/20' : 'border-white/40'}`}></div>
           </div>
           
           {/* Hidden File Input */}
