@@ -46,15 +46,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     res.setHeader('Cache-Control', 'public, max-age=3600');
+    console.log('Serving static file:', req.path);
     next();
-  }, express.static(path.join(process.cwd(), 'attached_assets')));
+  }, express.static(path.join(process.cwd(), 'attached_assets'), {
+    // Handle spaces and special characters in filenames
+    setHeaders: (res, filepath) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Content-Type', 'image/png');
+    }
+  }));
 
-  // Custom route for the specific PERSONA image as backup
-  app.get('/attached_assets/Screenshot*', (req, res) => {
+  // Direct route for PERSONA magazine cover
+  app.get('/persona-cover.png', (req, res) => {
     try {
-      const imagePath = path.join(process.cwd(), 'attached_assets', req.path.replace('/attached_assets/', ''));
+      // Try the latest version first
+      const imagePath = path.join(process.cwd(), 'attached_assets', 'Screenshot 2025-08-24 at 10.24.37 AM_1756226670152.png');
+      
+      console.log('Looking for PERSONA image at:', imagePath);
       
       if (!fs.existsSync(imagePath)) {
+        console.log('PERSONA image not found:', imagePath);
         return res.status(404).send('Image not found');
       }
 
@@ -65,7 +76,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const stream = fs.createReadStream(imagePath);
       stream.pipe(res);
     } catch (error) {
-      console.error('Image serving error:', error);
+      console.error('PERSONA image serving error:', error);
       res.status(500).send('Server error');
     }
   });
