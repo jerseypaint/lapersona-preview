@@ -5892,7 +5892,7 @@ export default function LuxuryMarketplace() {
                           ) : (
                             <div className="flex items-center gap-2">
                               <ShoppingBag className="w-4 h-4" />
-                              Reserve Now - $${item.deposit} deposit
+                              <span className="text-sm">Reserve - $${item.deposit}</span>
                             </div>
                           )}
                         </Button>
