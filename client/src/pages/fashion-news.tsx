@@ -541,7 +541,7 @@ const FashionNews = () => {
                     }
                   }}
                 >
-                  <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white">
+                  <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white pointer-events-none">
                     {/* Header */}
                     <div className="space-y-4">
                       <div className="text-xs tracking-[0.3em] text-white/60 uppercase">Persona Magazine</div>
@@ -568,6 +568,14 @@ const FashionNews = () => {
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Upload overlay - shows uploaded image */}
+                  {uploadedCover && (
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+                      style={{ backgroundImage: `url(${uploadedCover})` }}
+                    />
+                  )}
                 </div>
 
               </div>
