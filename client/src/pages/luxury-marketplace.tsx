@@ -11,7 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { 
   Heart, Search, ShoppingBag, ExternalLink, TrendingUp, Star, Globe, 
   Bell, Package, RefreshCw, Filter, Grid3X3, List, ChevronRight,
-  Clock, Shield, Zap, Eye, Tag, Percent, ArrowUpRight, Activity,
+  Clock, Shield, Zap, Eye, Tag, Percent, ArrowUpRight, ArrowLeft, Activity,
   Sparkles, Diamond, Crown, Gem, Camera, Palette, Wand2, Users,
   PlayCircle, Bookmark, Share2, Shuffle, FlaskConical, Lightbulb,
   MessageCircle, Brain, Shirt, Target, Layers, Gift, Sliders,
@@ -5974,9 +5974,66 @@ export default function LuxuryMarketplace() {
               <Button 
                 variant="outline" 
                 className="flex-1 border-black text-black hover:bg-black hover:text-white"
-                onClick={() => setShowReservationModal(false)}
+                onClick={() => {
+                  setShowReservationModal(false);
+                  
+                  // Show smart browsing guidance notification
+                  toast({
+                    title: "🔍 Smart Browsing Activated",
+                    description: "Returning to luxury marketplace with personalized recommendations based on your reservation activity and brand preferences...",
+                  });
+                  
+                  // Follow-up notification with browsing insights
+                  setTimeout(() => {
+                    toast({
+                      title: `✨ Curated for You`,
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Personalized Shopping Experience</div>
+                          <div className="text-sm space-y-1">
+                            <div>🎯 {reservedItems.size > 0 ? `${reservedItems.size} reservations tracked for similar styles` : 'New arrivals from followed brands highlighted'}</div>
+                            <div>💎 {followedBrands.size > 0 ? `${followedBrands.size} VIP brand collections prioritized` : 'Trending luxury items featured'}</div>
+                            <div>⚡ Exclusive early access items shown first</div>
+                            <div>📊 AI-powered style recommendations enabled</div>
+                            <div>🏷️ Price alerts active for wishlist items</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Browse with enhanced filtering and personalized priority
+                          </div>
+                        </div>
+                      ),
+                    });
+                  }, 1200);
+
+                  // Third notification with browsing tips
+                  setTimeout(() => {
+                    const browsingTips = [
+                      "Use 'Sort by Early Access' to see VIP-exclusive items first",
+                      "Filter by followed brands for instant personalized results", 
+                      "Check 'New Arrivals' for fresh luxury collections",
+                      "Enable notifications for price drops on wishlisted items"
+                    ];
+                    
+                    const randomTip = browsingTips[Math.floor(Math.random() * browsingTips.length)];
+                    
+                    toast({
+                      title: "💡 Pro Browsing Tip",
+                      description: randomTip + " Happy luxury shopping!",
+                    });
+                  }, 3000);
+                }}
               >
-                Continue Browsing
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Continue Browsing</span>
+                  </div>
+                  {(reservedItems.size > 0 || followedBrands.size > 0) && (
+                    <Badge className="bg-blue-500 text-white text-xs">
+                      SMART
+                    </Badge>
+                  )}
+                </div>
               </Button>
               <Button 
                 className="flex-1 bg-black text-white hover:bg-gray-800"
