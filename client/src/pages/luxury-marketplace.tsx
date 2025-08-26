@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { 
@@ -63,6 +63,73 @@ export default function LuxuryMarketplace() {
   const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
   const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
   const { toast } = useToast();
+
+  // Reservation mutations
+  const createReservation = useMutation({
+    mutationFn: async (data: { itemId: string; itemName: string; deposit: number; brand: string }) => {
+      const response = await apiRequest('POST', '/api/reservations', data);
+      return response.json();
+    },
+    onSuccess: (data, variables) => {
+      setReservedItems(prev => new Set([...prev, variables.itemId]));
+      queryClient.invalidateQueries({ queryKey: ['/api/reservations'] });
+      
+      // Show detailed success notification
+      toast({
+        title: "🎉 Reservation Secured!",
+        description: (
+          <div className="space-y-2">
+            <div className="font-semibold">{variables.itemName} - ${variables.deposit} deposit charged</div>
+            <div className="text-sm space-y-1">
+              <div>✓ Guaranteed allocation secured</div>
+              <div>✓ 48-hour early access confirmed</div>
+              <div>✓ Priority shipping included</div>
+              <div>✓ Email notifications activated</div>
+            </div>
+            <div className="text-xs text-gray-600 mt-2">
+              Confirmation details sent to your email
+            </div>
+          </div>
+        ),
+      });
+
+      // Trigger confetti or celebration effect
+      setTimeout(() => {
+        toast({
+          title: "🔔 What's Next?",
+          description: `We'll email you 48 hours before ${variables.itemName} releases. You'll have exclusive early access to complete your purchase.`,
+        });
+      }, 3000);
+    },
+    onError: (error) => {
+      toast({
+        title: "Reservation Failed",
+        description: "Unable to process reservation. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const followBrand = useMutation({
+    mutationFn: async (brandName: string) => {
+      const response = await apiRequest('POST', '/api/brands/follow', { brandName });
+      return response.json();
+    },
+    onSuccess: (data, brandName) => {
+      setFollowedBrands(prev => new Set([...prev, brandName]));
+      toast({
+        title: "Following Brand! 👤",
+        description: `You'll be notified of all new releases from ${brandName}. Exclusive previews and early access await!`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Follow Failed",
+        description: "Unable to follow brand. Please try again.",
+        variant: "destructive"
+      });
+    }
+  });
 
   // Fetch products
   const { data: products = [], isLoading } = useQuery<Product[]>({
@@ -5650,6 +5717,8 @@ export default function LuxuryMarketplace() {
       {/* Reservation Modal */}
       <Dialog open={showReservationModal} onOpenChange={setShowReservationModal}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border border-black/10">
+          <DialogTitle className="sr-only">Reserve Exclusive Items</DialogTitle>
+          <DialogDescription className="sr-only">Secure your spot for luxury fashion releases</DialogDescription>
           <div className="space-y-8 p-6">
             {/* Header */}
             <div className="text-center p-6 bg-black text-white rounded-lg">
@@ -5730,28 +5799,56 @@ export default function LuxuryMarketplace() {
                         <Button 
                           className="w-full bg-black text-white hover:bg-gray-800"
                           onClick={() => {
-                            setReservedItems(prev => new Set([...prev, item.id]));
-                            toast({
-                              title: "Reservation Confirmed",
-                              description: `Reserved ${item.name} - deposit of $${item.deposit} charged`,
+                            createReservation.mutate({
+                              itemId: item.id,
+                              itemName: item.name,
+                              deposit: item.deposit,
+                              brand: item.brand
                             });
                           }}
-                          disabled={reservedItems.has(item.id)}
+                          disabled={reservedItems.has(item.id) || createReservation.isPending}
                         >
-                          {reservedItems.has(item.id) ? "✓ Reserved" : `Reserve Now - $${item.deposit} deposit`}
+                          {createReservation.isPending ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 border-2 border-white/30 border-t-white animate-spin rounded-full" />
+                              Processing...
+                            </div>
+                          ) : reservedItems.has(item.id) ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                                <div className="w-2 h-2 bg-white rounded-full" />
+                              </div>
+                              ✓ Reserved - Early Access Secured
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2">
+                              <ShoppingBag className="w-4 h-4" />
+                              Reserve Now - $${item.deposit} deposit
+                            </div>
+                          )}
                         </Button>
                         <Button 
                           variant="outline" 
                           className="w-full border-black text-black hover:bg-black hover:text-white"
-                          onClick={() => {
-                            setFollowedBrands(prev => new Set([...prev, item.brand]));
-                            toast({
-                              title: "Following Brand",
-                              description: `You'll be notified of new releases from ${item.brand}`,
-                            });
-                          }}
+                          onClick={() => followBrand.mutate(item.brand)}
+                          disabled={followedBrands.has(item.brand) || followBrand.isPending}
                         >
-                          {followedBrands.has(item.brand) ? "✓ Following" : "Follow Brand"}
+                          {followBrand.isPending ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 border-2 border-black/30 border-t-black animate-spin rounded-full" />
+                              Following...
+                            </div>
+                          ) : followedBrands.has(item.brand) ? (
+                            <div className="flex items-center gap-2">
+                              <Bell className="w-4 h-4" />
+                              ✓ Following - Notifications On
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2">
+                              <Heart className="w-4 h-4" />
+                              Follow {item.brand}
+                            </div>
+                          )}
                         </Button>
                       </div>
                     </div>
@@ -5806,8 +5903,23 @@ export default function LuxuryMarketplace() {
               >
                 Continue Browsing
               </Button>
-              <Button className="flex-1 bg-black text-white hover:bg-gray-800">
-                View My Reservations
+              <Button 
+                className="flex-1 bg-black text-white hover:bg-gray-800"
+                onClick={() => {
+                  toast({
+                    title: "Reservations Dashboard",
+                    description: "Opening your personal reservation management center...",
+                  });
+                  // Navigate to reservations page
+                  window.location.href = '/reservations';
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  <Badge className="bg-white text-black text-xs">
+                    {reservedItems.size}
+                  </Badge>
+                  View My Reservations
+                </div>
               </Button>
             </div>
           </div>
