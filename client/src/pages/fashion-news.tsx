@@ -517,12 +517,12 @@ const FashionNews = () => {
             </div>
 
             {/* Right Column - Magazine Cover Visual (2 columns) */}
-            <div className="lg:col-span-2 relative">
-              {/* Main Cover Display */}
-              <div className="relative">
+            <div className="lg:col-span-2 relative flex gap-8">
+              {/* Upload Area */}
+              <div className="relative flex-1">
                 {/* Cover Frame */}
                 <div 
-                  className="relative aspect-[1/1] bg-black cursor-pointer group ml-auto mr-16 w-[40rem] h-[40rem]"
+                  className="relative aspect-[1/1] bg-black cursor-pointer group w-[30rem] h-[30rem]"
                   onClick={() => document.getElementById('cover-upload')?.click()}
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -551,7 +551,15 @@ const FashionNews = () => {
                     />
                   )}
                 </div>
+              </div>
 
+              {/* PERSONA Magazine Cover */}
+              <div className="relative flex-1">
+                <img 
+                  src="@assets/Screenshot 2025-08-24 at 10.24.37 AM_1756230522032.png"
+                  alt="PERSONA Magazine Cover"
+                  className="w-[30rem] h-[30rem] object-cover"
+                />
               </div>
             </div>
           </div>
