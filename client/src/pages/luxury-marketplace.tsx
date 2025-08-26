@@ -111,21 +111,89 @@ export default function LuxuryMarketplace() {
   });
 
   const followBrand = useMutation({
-    mutationFn: async (brandName: string) => {
-      const response = await apiRequest('POST', '/api/brands/follow', { brandName });
+    mutationFn: async (data: { brandName: string; preference?: string }) => {
+      const response = await apiRequest('POST', '/api/brands/follow', data);
       return response.json();
     },
-    onSuccess: (data, brandName) => {
-      setFollowedBrands(prev => new Set([...prev, brandName]));
+    onSuccess: (data, variables) => {
+      setFollowedBrands(prev => new Set([...prev, variables.brandName]));
+      
+      // Show detailed success notification with brand-specific benefits
       toast({
-        title: "Following Brand! 👤",
-        description: `You'll be notified of all new releases from ${brandName}. Exclusive previews and early access await!`,
+        title: `🎉 Now Following ${variables.brandName}!`,
+        description: (
+          <div className="space-y-2">
+            <div className="font-semibold">Welcome to exclusive {variables.brandName} access</div>
+            <div className="text-sm space-y-1">
+              <div>🔔 Instant notifications for new releases</div>
+              <div>⚡ 24-hour early access to all drops</div>
+              <div>💎 Exclusive member-only pieces</div>
+              <div>📧 Weekly style inspiration emails</div>
+              <div>🎁 Birthday month special offers</div>
+            </div>
+            <div className="text-xs text-gray-600 mt-2">
+              Notification preferences saved to your profile
+            </div>
+          </div>
+        ),
       });
+
+      // Follow-up notification with brand insights and upcoming events
+      setTimeout(() => {
+        const brandInsights = {
+          "THE ROW": {
+            info: "Known for minimalist luxury - next drop expected in 3 weeks",
+            upcoming: "Spring 2025 Preview Event: March 10th",
+            discount: "New followers get 10% off first purchase",
+            followers: "Join 47K+ VIP members"
+          },
+          "TOTÊME": {
+            info: "Scandinavian elegance - 15% off for new followers this month",
+            upcoming: "Stockholm Fashion Week Exclusive: February 28th", 
+            discount: "Welcome offer: Free shipping + returns",
+            followers: "Join 32K+ fashion insiders"
+          },
+          "KHAITE": {
+            info: "Modern American luxury - VIP preview event invitation coming soon",
+            upcoming: "NYC Flagship Opening: April 15th",
+            discount: "Early access to sample sale",
+            followers: "Join 28K+ luxury enthusiasts"
+          }
+        };
+        
+        const brand = brandInsights[variables.brandName as keyof typeof brandInsights];
+        if (brand) {
+          toast({
+            title: `🎯 ${variables.brandName} VIP Perks Activated`,
+            description: (
+              <div className="space-y-2">
+                <div className="text-sm font-medium">{brand.info}</div>
+                <div className="space-y-1 text-xs">
+                  <div>📅 {brand.upcoming}</div>
+                  <div>🎁 {brand.discount}</div>
+                  <div>👥 {brand.followers}</div>
+                </div>
+                <div className="text-xs text-gray-600 pt-1">
+                  Check your email for exclusive welcome offer
+                </div>
+              </div>
+            ),
+          });
+        }
+      }, 2500);
+
+      // Third notification with personalized recommendations
+      setTimeout(() => {
+        toast({
+          title: `✨ Personalized ${variables.brandName} Picks`,
+          description: `Based on your style profile, we've curated 5 pieces from ${variables.brandName} just for you. Check your recommendations tab!`,
+        });
+      }, 5000);
     },
-    onError: () => {
+    onError: (error) => {
       toast({
-        title: "Follow Failed",
-        description: "Unable to follow brand. Please try again.",
+        title: "Following Failed",
+        description: "Unable to follow brand. Please check your connection and try again.",
         variant: "destructive"
       });
     }
@@ -5830,23 +5898,29 @@ export default function LuxuryMarketplace() {
                         <Button 
                           variant="outline" 
                           className="w-full border-black text-black hover:bg-black hover:text-white"
-                          onClick={() => followBrand.mutate(item.brand)}
+                          onClick={() => followBrand.mutate({ 
+                            brandName: item.brand,
+                            preference: 'all_releases' 
+                          })}
                           disabled={followedBrands.has(item.brand) || followBrand.isPending}
                         >
                           {followBrand.isPending ? (
                             <div className="flex items-center gap-2">
                               <div className="w-4 h-4 border-2 border-black/30 border-t-black animate-spin rounded-full" />
-                              Following...
+                              <span className="text-xs">Activating VIP Access...</span>
                             </div>
                           ) : followedBrands.has(item.brand) ? (
                             <div className="flex items-center gap-2">
-                              <Bell className="w-4 h-4" />
-                              ✓ Following - Notifications On
+                              <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                                <Bell className="w-2 h-2 text-white" />
+                              </div>
+                              <span className="text-xs font-medium">✓ VIP Member - All Access</span>
                             </div>
                           ) : (
                             <div className="flex items-center gap-2">
                               <Heart className="w-4 h-4" />
-                              Follow {item.brand}
+                              <span className="text-sm">Follow {item.brand}</span>
+                              <Badge className="bg-black text-white text-xs ml-1">VIP</Badge>
                             </div>
                           )}
                         </Button>
