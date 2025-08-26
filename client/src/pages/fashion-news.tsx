@@ -522,7 +522,7 @@ const FashionNews = () => {
               <div className="relative flex-1 flex justify-center">
                 {/* Cover Frame */}
                 <div 
-                  className="relative aspect-[1/1] bg-black cursor-pointer group w-[40rem] h-[40rem]"
+                  className="relative bg-black cursor-pointer group w-[50rem] h-[30rem]"
                   onClick={() => document.getElementById('cover-upload')?.click()}
                   onDragOver={(e) => {
                     e.preventDefault();
