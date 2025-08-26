@@ -41,8 +41,34 @@ import {
 import { eq, ilike, and, or, gte, lte, inArray, sql, desc, asc } from "drizzle-orm";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Serve attached assets as static files
-  app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets')));
+  // Serve attached assets as static files with proper CORS headers
+  app.use('/attached_assets', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    next();
+  }, express.static(path.join(process.cwd(), 'attached_assets')));
+
+  // Custom route for the specific PERSONA image as backup
+  app.get('/attached_assets/Screenshot*', (req, res) => {
+    try {
+      const imagePath = path.join(process.cwd(), 'attached_assets', req.path.replace('/attached_assets/', ''));
+      
+      if (!fs.existsSync(imagePath)) {
+        return res.status(404).send('Image not found');
+      }
+
+      res.setHeader('Access-Control-Allow-Origin', '*');
+      res.setHeader('Content-Type', 'image/png');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+      
+      const stream = fs.createReadStream(imagePath);
+      stream.pipe(res);
+    } catch (error) {
+      console.error('Image serving error:', error);
+      res.status(500).send('Server error');
+    }
+  });
 
   // Serve the crossing over video directly - BEFORE auth setup
   app.get('/video/crossing-over.mp4', (req, res) => {
