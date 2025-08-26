@@ -15,7 +15,7 @@ import {
   ArrowRight, ExternalLink, Play, Volume2, Image as ImageIcon,
   FileText, User, ChevronDown, MoreHorizontal, Sparkles
 } from 'lucide-react';
-// import personaImage from '@assets/Screenshot%202025-08-24%20at%2010.24.37%20AM_1756223478531.png';
+// import personaImage from '../assets/persona-cover.png';
 
 interface NewsArticle {
   id: string;
@@ -388,11 +388,19 @@ const FashionNews = () => {
               {/* Main Cover Image Area */}
               <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
                 <div className="aspect-[3/4]">
-                  <img 
-                    src="/attached_assets/Screenshot 2025-08-24 at 10.24.37 AM_1756226278376.png" 
-                    alt="PERSONA Fashion Magazine Cover"
-                    className="w-full h-full object-cover"
-                  />
+                  <div className="w-full h-full bg-gray-900 flex items-center justify-center text-white">
+                    <div className="text-center space-y-4 p-8">
+                      <div className="text-6xl font-black" style={{ fontFamily: '"Bebas Neue", cursive' }}>
+                        PERSONA
+                      </div>
+                      <div className="space-y-2 text-sm">
+                        <div className="bg-white text-black px-3 py-1 inline-block font-bold">EXCLUSIVE</div>
+                        <div className="font-medium">FASHION AUTHORITY</div>
+                        <div className="font-medium">LUXURY SHOWCASE</div>
+                        <div className="font-medium">STYLE REVOLUTION</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 
                 {/* Magazine Cover Overlay Effects */}
