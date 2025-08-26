@@ -55,6 +55,9 @@ const FashionNews = () => {
   const [uploadedCover, setUploadedCover] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [isBreakingNewsModalOpen, setIsBreakingNewsModalOpen] = useState(false);
+  const [isAuthorProfileModalOpen, setIsAuthorProfileModalOpen] = useState(false);
+  const [selectedAuthor, setSelectedAuthor] = useState<any>(null);
+  const [followedAuthors, setFollowedAuthors] = useState<Set<string>>(new Set());
   const { toast } = useToast();
 
   // Load cover from localStorage when component mounts
@@ -64,6 +67,35 @@ const FashionNews = () => {
       setUploadedCover(savedCover);
     }
   }, []);
+
+  // Handle follow/unfollow functionality
+  const handleFollowAuthor = (author: any) => {
+    const newFollowedAuthors = new Set(followedAuthors);
+    if (followedAuthors.has(author.name)) {
+      newFollowedAuthors.delete(author.name);
+      toast({
+        title: "Unfollowed Author",
+        description: `You are no longer following ${author.name}`,
+      });
+    } else {
+      newFollowedAuthors.add(author.name);
+      toast({
+        title: "Following Author",
+        description: `You are now following ${author.name} for exclusive fashion insights`,
+      });
+    }
+    setFollowedAuthors(newFollowedAuthors);
+  };
+
+  // Handle author profile modal
+  const handleAuthorProfile = (author: any) => {
+    setSelectedAuthor(author);
+    setIsAuthorProfileModalOpen(true);
+    toast({
+      title: "Author Profile",
+      description: `Viewing ${author.name}'s detailed fashion writing portfolio`,
+    });
+  };
 
   // Mock fashion news data
   const mockArticles: NewsArticle[] = [
@@ -844,19 +876,34 @@ const FashionNews = () => {
                 <div className="space-y-4">
                   {mockArticles.slice(0, 3).map((article) => (
                     <div key={article.author.name} className="flex items-center gap-3">
-                      <Avatar className="h-10 w-10">
+                      <Avatar 
+                        className="h-10 w-10 cursor-pointer hover:ring-2 hover:ring-black transition-all"
+                        onClick={() => handleAuthorProfile(article.author)}
+                      >
                         <AvatarImage src={article.author.avatar} />
                         <AvatarFallback>{article.author.name.charAt(0)}</AvatarFallback>
                       </Avatar>
                       <div className="flex-1">
-                        <p className="font-medium text-sm flex items-center gap-1">
+                        <p 
+                          className="font-medium text-sm flex items-center gap-1 cursor-pointer hover:text-gray-700 transition-colors"
+                          onClick={() => handleAuthorProfile(article.author)}
+                        >
                           {article.author.name}
                           {article.author.verified && <Award className="h-3 w-3 text-blue-500" />}
                         </p>
                         <p className="text-xs text-gray-500">{article.author.title}</p>
                       </div>
-                      <Button variant="outline" size="sm" className="text-xs border-black text-black hover:bg-black hover:text-white">
-                        Follow
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className={`text-xs border-black ${
+                          followedAuthors.has(article.author.name) 
+                            ? 'bg-black text-white hover:bg-gray-800' 
+                            : 'text-black hover:bg-black hover:text-white'
+                        }`}
+                        onClick={() => handleFollowAuthor(article.author)}
+                      >
+                        {followedAuthors.has(article.author.name) ? 'Following' : 'Follow'}
                       </Button>
                     </div>
                   ))}
@@ -1015,6 +1062,152 @@ const FashionNews = () => {
                       Save
                     </Button>
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Author Profile Details Modal */}
+      <Dialog open={isAuthorProfileModalOpen} onOpenChange={setIsAuthorProfileModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Crown className="h-6 w-6 text-yellow-500" />
+              Fashion Writer Profile
+            </DialogTitle>
+          </DialogHeader>
+          
+          {selectedAuthor && (
+            <div className="space-y-6">
+              {/* Author Header */}
+              <div className="flex items-start gap-6 p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
+                <Avatar className="h-24 w-24">
+                  <AvatarImage src={selectedAuthor.avatar} />
+                  <AvatarFallback className="bg-black text-white text-2xl">{selectedAuthor.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <h2 className="text-2xl font-bold text-black flex items-center gap-2">
+                        {selectedAuthor.name}
+                        {selectedAuthor.verified && <Award className="h-6 w-6 text-blue-500" />}
+                      </h2>
+                      <p className="text-lg text-gray-600 mb-2">{selectedAuthor.title}</p>
+                      <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <span>12.5K followers</span>
+                        <span>•</span>
+                        <span>156 articles published</span>
+                        <span>•</span>
+                        <span>Fashion Expert since 2018</span>
+                      </div>
+                    </div>
+                    <Button 
+                      className={`${
+                        followedAuthors.has(selectedAuthor.name) 
+                          ? 'bg-black text-white hover:bg-gray-800' 
+                          : 'bg-white text-black border-black hover:bg-black hover:text-white'
+                      }`}
+                      onClick={() => handleFollowAuthor(selectedAuthor)}
+                    >
+                      {followedAuthors.has(selectedAuthor.name) ? 'Following' : 'Follow Author'}
+                    </Button>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed">
+                    Award-winning fashion journalist specializing in sustainable luxury and emerging designer analysis. 
+                    Contributing to major fashion publications with deep industry insights and trend forecasting expertise.
+                  </p>
+                </div>
+              </div>
+
+              {/* Author Stats */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <Card className="border-black border-2 text-center">
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-black mb-1">156</div>
+                    <div className="text-sm text-gray-600">Articles Published</div>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2 text-center">
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-black mb-1">2.4M</div>
+                    <div className="text-sm text-gray-600">Total Reads</div>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2 text-center">
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-black mb-1">89%</div>
+                    <div className="text-sm text-gray-600">Reader Engagement</div>
+                  </CardContent>
+                </Card>
+                <Card className="border-black border-2 text-center">
+                  <CardContent className="p-4">
+                    <div className="text-2xl font-bold text-black mb-1">12.5K</div>
+                    <div className="text-sm text-gray-600">Followers</div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Expertise Areas */}
+              <div>
+                <h3 className="text-xl font-bold text-black mb-4">Areas of Expertise</h3>
+                <div className="flex flex-wrap gap-2">
+                  {['Sustainable Fashion', 'Luxury Brands', 'Fashion Week Coverage', 'Emerging Designers', 'Trend Analysis', 'Industry Economics'].map((expertise) => (
+                    <Badge key={expertise} variant="outline" className="border-black text-black hover:bg-black hover:text-white">
+                      {expertise}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Recent Articles */}
+              <div>
+                <h3 className="text-xl font-bold text-black mb-4">Recent Articles by {selectedAuthor.name}</h3>
+                <div className="space-y-4">
+                  {mockArticles.filter(article => article.author.name === selectedAuthor.name).slice(0, 3).map((article) => (
+                    <Card key={article.id} className="border-2 border-gray-200 hover:border-black transition-colors">
+                      <CardContent className="p-4">
+                        <div className="flex gap-4">
+                          <div className="w-20 h-16 bg-black rounded"></div>
+                          <div className="flex-1">
+                            <h4 className="font-semibold text-black mb-2">{article.title}</h4>
+                            <p className="text-sm text-gray-600 mb-2">{article.excerpt}</p>
+                            <div className="flex items-center gap-4 text-xs text-gray-500">
+                              <span>{new Date(article.publishedAt).toLocaleDateString()}</span>
+                              <span className="flex items-center gap-1">
+                                <Eye className="h-3 w-3" />
+                                {article.views.toLocaleString()}
+                              </span>
+                              <span className="flex items-center gap-1">
+                                <Heart className="h-3 w-3" />
+                                {article.likes}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+
+              {/* Contact & Social */}
+              <div className="border-t border-gray-200 pt-6">
+                <h3 className="text-xl font-bold text-black mb-4">Connect with {selectedAuthor.name}</h3>
+                <div className="flex items-center gap-4">
+                  <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                  <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+                    <Share2 className="h-4 w-4 mr-2" />
+                    Share Profile
+                  </Button>
+                  <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+                    <ExternalLink className="h-4 w-4 mr-2" />
+                    View All Articles
+                  </Button>
                 </div>
               </div>
             </div>
