@@ -960,36 +960,36 @@ export default function MyCreatorProfileEnhanced() {
           <TabsContent value="dashboard" className="space-y-8">
             {/* Enhanced Stats Overview with Premium Design */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="border-2 border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card className="border-2 border-black bg-black shadow-lg hover:shadow-xl transition-shadow duration-300">
                 <CardContent className="p-6 text-center">
-                  <TrendingUp className="h-10 w-10 text-green-600 mx-auto mb-3" />
-                  <div className="text-3xl font-bold text-green-700">+34.7%</div>
-                  <div className="text-lg font-semibold text-green-600 mb-1">Monthly Growth</div>
-                  <div className="text-sm text-green-500">vs last month</div>
+                  <TrendingUp className="h-10 w-10 text-white mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-white">+34.7%</div>
+                  <div className="text-lg font-semibold text-white mb-1">Monthly Growth</div>
+                  <div className="text-sm text-gray-300">vs last month</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-blue-200 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card className="border-2 border-black bg-black shadow-lg hover:shadow-xl transition-shadow duration-300">
                 <CardContent className="p-6 text-center">
-                  <Eye className="h-10 w-10 text-blue-600 mx-auto mb-3" />
-                  <div className="text-3xl font-bold text-blue-700">2.4M</div>
-                  <div className="text-lg font-semibold text-blue-600 mb-1">Total Views</div>
-                  <div className="text-sm text-blue-500">across platforms</div>
+                  <Eye className="h-10 w-10 text-white mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-white">2.4M</div>
+                  <div className="text-lg font-semibold text-white mb-1">Total Views</div>
+                  <div className="text-sm text-gray-300">across platforms</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-pink-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card className="border-2 border-black bg-black shadow-lg hover:shadow-xl transition-shadow duration-300">
                 <CardContent className="p-6 text-center">
-                  <Heart className="h-10 w-10 text-red-600 mx-auto mb-3" />
-                  <div className="text-3xl font-bold text-red-700">94.7%</div>
-                  <div className="text-lg font-semibold text-red-600 mb-1">Engagement</div>
-                  <div className="text-sm text-red-500">industry leading</div>
+                  <Heart className="h-10 w-10 text-white mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-white">94.7%</div>
+                  <div className="text-lg font-semibold text-white mb-1">Engagement</div>
+                  <div className="text-sm text-gray-300">industry leading</div>
                 </CardContent>
               </Card>
-              <Card className="border-2 border-yellow-200 bg-gradient-to-br from-yellow-50 to-amber-50 shadow-lg hover:shadow-xl transition-shadow duration-300">
+              <Card className="border-2 border-black bg-black shadow-lg hover:shadow-xl transition-shadow duration-300">
                 <CardContent className="p-6 text-center">
-                  <DollarSign className="h-10 w-10 text-yellow-600 mx-auto mb-3" />
-                  <div className="text-3xl font-bold text-yellow-700">$24.3K</div>
-                  <div className="text-lg font-semibold text-yellow-600 mb-1">Monthly Revenue</div>
-                  <div className="text-sm text-yellow-500">+67% increase</div>
+                  <DollarSign className="h-10 w-10 text-white mx-auto mb-3" />
+                  <div className="text-3xl font-bold text-white">$24.3K</div>
+                  <div className="text-lg font-semibold text-white mb-1">Monthly Revenue</div>
+                  <div className="text-sm text-gray-300">+67% increase</div>
                 </CardContent>
               </Card>
             </div>
