@@ -527,19 +527,34 @@ const FashionNews = () => {
               {/* Main Cover Display */}
               <div className="relative">
                 {/* Cover Frame */}
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
-                  <div className="aspect-[3/4] bg-gradient-to-br from-gray-900 to-black">
-                    <img 
-                      src="/persona-cover.png" 
-                      alt="PERSONA Fashion Magazine Cover"
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.nextElementSibling.style.display = 'flex';
-                      }}
-                    />
-                    {/* Elegant Fallback Design */}
-                    <div className="w-full h-full bg-gradient-to-br from-gray-900 to-black flex flex-col justify-between p-8 text-white" style={{ display: 'none' }}>
+                <div 
+                  className="relative aspect-[3/4] bg-black cursor-pointer group"
+                  onClick={() => document.getElementById('cover-upload')?.click()}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(true);
+                  }}
+                  onDragLeave={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(false);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(false);
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                      handleFileUpload(files[0]);
+                    }
+                  }}
+                  style={uploadedCover ? {
+                    backgroundImage: `url(${uploadedCover})`,
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    backgroundRepeat: 'no-repeat'
+                  } : {}}
+                >
+                  {!uploadedCover && (
+                    <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white">
                       {/* Header */}
                       <div className="space-y-4">
                         <div className="text-xs tracking-[0.3em] text-white/60 uppercase">Persona Magazine</div>
@@ -566,8 +581,7 @@ const FashionNews = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
-                  
+                  )}
                 </div>
 
               </div>
