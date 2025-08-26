@@ -49,10 +49,10 @@ interface Product {
 
 export default function Shop() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [selectedBrand, setSelectedBrand] = useState<string>("");
-  const [selectedSize, setSelectedSize] = useState<string>("");
-  const [selectedColor, setSelectedColor] = useState<string>("");
-  const [priceRange, setPriceRange] = useState<string>("");
+  const [selectedBrand, setSelectedBrand] = useState<string>("all");
+  const [selectedSize, setSelectedSize] = useState<string>("all");
+  const [selectedColor, setSelectedColor] = useState<string>("all");
+  const [priceRange, setPriceRange] = useState<string>("all");
   const [sortBy, setSortBy] = useState("recommended");
   const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -76,13 +76,13 @@ export default function Shop() {
     queryFn: async () => {
       const params = new URLSearchParams({ sortBy });
       
-      if (selectedCategory !== "all") {
+      if (selectedCategory !== "all" && selectedCategory) {
         params.append('categoryNames', selectedCategory);
       }
-      if (selectedBrand) {
+      if (selectedBrand && selectedBrand !== "all") {
         params.append('brandNames', selectedBrand);
       }
-      if (priceRange) {
+      if (priceRange && priceRange !== "all") {
         const [min, max] = priceRange.split('-').map(v => v.replace('+', ''));
         params.append('minPrice', min);
         if (max) params.append('maxPrice', max);
@@ -162,13 +162,13 @@ export default function Shop() {
 
   const clearFilters = () => {
     setSelectedCategory("all");
-    setSelectedBrand("");
-    setSelectedSize("");
-    setSelectedColor("");
-    setPriceRange("");
+    setSelectedBrand("all");
+    setSelectedSize("all");
+    setSelectedColor("all");
+    setPriceRange("all");
   };
 
-  const hasActiveFilters = selectedCategory !== "all" || selectedBrand || selectedSize || selectedColor || priceRange;
+  const hasActiveFilters = selectedCategory !== "all" || (selectedBrand && selectedBrand !== "all") || (selectedSize && selectedSize !== "all") || (selectedColor && selectedColor !== "all") || (priceRange && priceRange !== "all");
 
   // Mock pre-order products
   const preOrderProducts = [
@@ -245,7 +245,7 @@ export default function Shop() {
                   <SelectValue placeholder="Brands" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Brands</SelectItem>
+                  <SelectItem value="all">All Brands</SelectItem>
                   <SelectItem value="gucci">Gucci</SelectItem>
                   <SelectItem value="balenciaga">Balenciaga</SelectItem>
                   <SelectItem value="saint-laurent">Saint Laurent</SelectItem>
@@ -265,7 +265,7 @@ export default function Shop() {
                   <SelectValue placeholder="Category" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Categories</SelectItem>
+                  <SelectItem value="all">All Categories</SelectItem>
                   <SelectItem value="clothing">Clothing</SelectItem>
                   <SelectItem value="bags">Bags</SelectItem>
                   <SelectItem value="shoes">Shoes</SelectItem>
@@ -280,7 +280,7 @@ export default function Shop() {
                   <SelectValue placeholder="Size" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Sizes</SelectItem>
+                  <SelectItem value="all">All Sizes</SelectItem>
                   <SelectItem value="xs">XS</SelectItem>
                   <SelectItem value="s">S</SelectItem>
                   <SelectItem value="m">M</SelectItem>
@@ -295,7 +295,7 @@ export default function Shop() {
                   <SelectValue placeholder="Price" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Prices</SelectItem>
+                  <SelectItem value="all">All Prices</SelectItem>
                   <SelectItem value="0-250">Under $250</SelectItem>
                   <SelectItem value="250-500">$250-$500</SelectItem>
                   <SelectItem value="500-1000">$500-$1000</SelectItem>
@@ -309,7 +309,7 @@ export default function Shop() {
                   <SelectValue placeholder="Color" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">All Colors</SelectItem>
+                  <SelectItem value="all">All Colors</SelectItem>
                   <SelectItem value="black">Black</SelectItem>
                   <SelectItem value="white">White</SelectItem>
                   <SelectItem value="red">Red</SelectItem>
