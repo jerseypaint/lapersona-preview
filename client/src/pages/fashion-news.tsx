@@ -356,63 +356,7 @@ const FashionNews = () => {
               backgroundRepeat: 'no-repeat'
             } : {}}
           >
-            {/* Upload Interface */}
-            {!uploadedCover && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center space-y-6 p-8">
-                  {/* Upload Icon */}
-                  <div className="relative">
-                    <div className="w-24 h-24 mx-auto bg-white/10 rounded-full flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                      <ImageIcon className="w-12 h-12 text-white/60 group-hover:text-white/80" />
-                    </div>
-                    <div className="absolute -top-2 -right-2 w-8 h-8 bg-white text-black rounded-full flex items-center justify-center font-bold text-sm">
-                      +
-                    </div>
-                  </div>
-                  
-                  
-                  
-                  {/* File Info */}
-                  <div className="text-xs text-white/50 space-y-1">
-                    <p>Supports JPG, PNG, WEBP up to 10MB</p>
-                    <p>Recommended: 1200x1600px (3:4 ratio)</p>
-                  </div>
-                </div>
-              </div>
-            )}
             
-            {/* Cover Change Overlay */}
-            {uploadedCover && (
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <div className="text-center space-y-4">
-                  <div className="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center">
-                    <Camera className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="text-xl font-bold text-white">Change Cover</h3>
-                    <p className="text-white/80 text-sm">Click to upload a new magazine cover</p>
-                  </div>
-                  <div className="flex gap-3 justify-center">
-                    <div className="px-4 py-2 bg-white text-black font-medium rounded-lg text-sm">
-                      Upload New
-                    </div>
-                    <div 
-                      className="px-4 py-2 bg-red-600 text-white font-medium rounded-lg text-sm hover:bg-red-700 transition-colors"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setUploadedCover(null);
-                        toast({
-                          title: "Cover Removed",
-                          description: "Upload zone is ready for your new cover art.",
-                        });
-                      }}
-                    >
-                      Remove
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
             
           </div>
           
