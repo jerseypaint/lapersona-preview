@@ -56,11 +56,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   }));
 
-  // Direct route for PERSONA magazine cover
-  app.get('/persona-cover.png', (req, res) => {
+  // PERSONA magazine cover route
+  app.get('/api/persona-magazine-cover', (req, res) => {
     try {
-      // Use an existing version that works
-      const imagePath = path.join(process.cwd(), 'attached_assets', 'Screenshot 2025-08-24 at 10.24.37 AM_1756226670152.png');
+      // Try the new attached image first
+      const newImagePath = path.join(process.cwd(), 'attached_assets', 'Screenshot 2025-08-24 at 10.24.37 AM_1756230758182.png');
+      const fallbackImagePath = path.join(process.cwd(), 'attached_assets', 'Screenshot 2025-08-24 at 10.24.37 AM_1756226670152.png');
+      
+      let imagePath = newImagePath;
+      if (!fs.existsSync(newImagePath)) {
+        console.log('New PERSONA image not found, trying fallback:', newImagePath);
+        imagePath = fallbackImagePath;
+      }
       
       console.log('Looking for PERSONA image at:', imagePath);
       
