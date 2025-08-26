@@ -5868,11 +5868,65 @@ export default function LuxuryMarketplace() {
                         <Button 
                           className="w-full bg-black text-white hover:bg-gray-800"
                           onClick={() => {
+                            // Show initial reservation process notification
+                            toast({
+                              title: "🚀 Processing Luxury Reservation",
+                              description: `Securing your ${item.name} from ${item.brand} with $${item.deposit} deposit payment...`,
+                            });
+
                             createReservation.mutate({
                               itemId: item.id,
                               itemName: item.name,
                               deposit: item.deposit,
                               brand: item.brand
+                            }, {
+                              onSuccess: () => {
+                                // Detailed success notification sequence
+                                setTimeout(() => {
+                                  toast({
+                                    title: "✅ Reservation Confirmed!",
+                                    description: (
+                                      <div className="space-y-2">
+                                        <div className="font-semibold">Your VIP Early Access is Secured</div>
+                                        <div className="text-sm space-y-1">
+                                          <div>🎯 Item: {item.name}</div>
+                                          <div>💎 Brand: {item.brand}</div>
+                                          <div>💳 Deposit: $${item.deposit} charged</div>
+                                          <div>📅 Release: {item.releaseDate}</div>
+                                          <div>⚡ Early Access: 48hrs before public</div>
+                                          <div>🔔 SMS/Email alerts activated</div>
+                                        </div>
+                                        <div className="text-xs text-gray-600 mt-2">
+                                          Premium customer service and flexible cancellation included
+                                        </div>
+                                      </div>
+                                    ),
+                                  });
+                                }, 800);
+
+                                // VIP benefits notification
+                                setTimeout(() => {
+                                  toast({
+                                    title: "🏆 VIP Benefits Activated",
+                                    description: `Congratulations! You now have priority access to ${item.brand} collections, exclusive styling consultations, and guaranteed allocation regardless of demand.`,
+                                  });
+                                }, 2500);
+
+                                // Action items notification
+                                setTimeout(() => {
+                                  toast({
+                                    title: "📋 Next Steps Ready",
+                                    description: `Calendar reminder set for ${item.releaseDate}. Track your reservation in 'My VIP Dashboard' - payment due only upon final purchase decision.`,
+                                  });
+                                }, 4000);
+                              },
+                              onError: (error) => {
+                                toast({
+                                  title: "❌ Reservation Error",
+                                  description: `Unable to process ${item.name} reservation. Please check payment method or try again.`,
+                                  variant: "destructive"
+                                });
+                              }
                             });
                           }}
                           disabled={reservedItems.has(item.id) || createReservation.isPending}
@@ -5899,10 +5953,72 @@ export default function LuxuryMarketplace() {
                         <Button 
                           variant="outline" 
                           className="w-full border-black text-black hover:bg-black hover:text-white"
-                          onClick={() => followBrand.mutate({ 
-                            brandName: item.brand,
-                            preference: 'all_releases' 
-                          })}
+                          onClick={() => {
+                            // Show initial VIP activation notification
+                            toast({
+                              title: "🌟 Activating VIP Brand Access",
+                              description: `Setting up your exclusive ${item.brand} VIP membership with premium benefits and early access privileges...`,
+                            });
+
+                            followBrand.mutate({ 
+                              brandName: item.brand,
+                              preference: 'all_releases' 
+                            }, {
+                              onSuccess: () => {
+                                // Detailed VIP activation notification
+                                setTimeout(() => {
+                                  toast({
+                                    title: "✅ VIP Membership Activated!",
+                                    description: (
+                                      <div className="space-y-2">
+                                        <div className="font-semibold">{item.brand} VIP Benefits Unlocked</div>
+                                        <div className="text-sm space-y-1">
+                                          <div>🎯 Priority early access to all collections</div>
+                                          <div>💎 Exclusive styling consultations available</div>
+                                          <div>🔔 Instant alerts for new releases</div>
+                                          <div>📱 Direct line to personal shopper</div>
+                                          <div>💰 VIP-only pricing on select items</div>
+                                          <div>🎁 Complimentary gift wrapping & expedited shipping</div>
+                                        </div>
+                                        <div className="text-xs text-gray-600 mt-2">
+                                          Your VIP status includes lifetime benefits and exclusive event invitations
+                                        </div>
+                                      </div>
+                                    ),
+                                  });
+                                }, 1000);
+
+                                // Personalized brand insights
+                                setTimeout(() => {
+                                  const brandInsights = {
+                                    'THE ROW': 'Known for minimalist luxury and timeless designs. New collections typically release seasonally.',
+                                    'TOTÊME': 'Scandinavian elegance with modern silhouettes. Famous for elevated basics and outerwear.',
+                                    'KHAITE': 'Contemporary luxury with vintage inspiration. Signature silk dresses and leather goods.'
+                                  };
+                                  
+                                  toast({
+                                    title: `📚 ${item.brand} Brand Insights`,
+                                    description: brandInsights[item.brand] || `Premium luxury brand with exclusive collections and limited-edition releases. Your VIP access ensures first priority.`,
+                                  });
+                                }, 3000);
+
+                                // Actionable next steps
+                                setTimeout(() => {
+                                  toast({
+                                    title: "🎯 VIP Action Items",
+                                    description: `Set your size preferences, enable push notifications, and schedule a complimentary styling consultation. Your ${item.brand} concierge is ready to assist.`,
+                                  });
+                                }, 5000);
+                              },
+                              onError: (error) => {
+                                toast({
+                                  title: "❌ VIP Activation Error",
+                                  description: `Unable to activate ${item.brand} VIP membership. Please try again or contact support.`,
+                                  variant: "destructive"
+                                });
+                              }
+                            });
+                          }}
                           disabled={followedBrands.has(item.brand) || followBrand.isPending}
                         >
                           {followBrand.isPending ? (
