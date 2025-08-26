@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { 
   Search, Filter, Clock, Calendar, TrendingUp, Eye, Heart, Share2, 
@@ -53,6 +54,7 @@ const FashionNews = () => {
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
   const [uploadedCover, setUploadedCover] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
+  const [isBreakingNewsModalOpen, setIsBreakingNewsModalOpen] = useState(false);
   const { toast } = useToast();
 
   // Load cover from localStorage when component mounts
@@ -598,7 +600,16 @@ const FashionNews = () => {
                   <h3 className="font-bold text-lg">{breakingNews[0].title}</h3>
                   <p className="text-gray-300 text-sm">{breakingNews[0].excerpt}</p>
                 </div>
-                <Button className="bg-white text-black border-white hover:bg-gray-100 hover:text-black">
+                <Button 
+                  className="bg-white text-black border-white hover:bg-gray-100 hover:text-black"
+                  onClick={() => {
+                    setIsBreakingNewsModalOpen(true);
+                    toast({
+                      title: "Breaking News Details",
+                      description: "Opening comprehensive breaking news analysis and insights.",
+                    });
+                  }}
+                >
                   Read More
                 </Button>
               </div>
@@ -882,6 +893,134 @@ const FashionNews = () => {
           </div>
         </div>
       </div>
+
+      {/* Breaking News Details Modal */}
+      <Dialog open={isBreakingNewsModalOpen} onOpenChange={setIsBreakingNewsModalOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <Badge className="bg-red-500 text-white font-bold px-3 py-1">
+                BREAKING NEWS
+              </Badge>
+              Fashion Industry Analysis
+            </DialogTitle>
+          </DialogHeader>
+          
+          {breakingNews.length > 0 && (
+            <div className="space-y-6">
+              {/* Article Header */}
+              <div>
+                <h1 className="text-3xl font-bold text-black mb-4">{breakingNews[0].title}</h1>
+                <p className="text-lg text-gray-700 mb-6">{breakingNews[0].excerpt}</p>
+                
+                <div className="flex items-center gap-4 mb-6">
+                  <Avatar className="h-12 w-12">
+                    <AvatarImage src={breakingNews[0].author.avatar} />
+                    <AvatarFallback className="bg-black text-white">{breakingNews[0].author.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold text-black flex items-center gap-2">
+                      {breakingNews[0].author.name}
+                      {breakingNews[0].author.verified && <Award className="h-4 w-4 text-blue-500" />}
+                    </p>
+                    <p className="text-sm text-gray-600">{breakingNews[0].author.title}</p>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <p className="text-sm text-gray-600">Published: {new Date(breakingNews[0].publishedAt).toLocaleDateString()}</p>
+                    <p className="text-sm text-gray-600">{breakingNews[0].readTime} min read</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Article Image */}
+              <div className="w-full h-64 bg-black rounded-lg mb-6"></div>
+
+              {/* Article Content */}
+              <div className="prose max-w-none">
+                <h3 className="text-xl font-bold text-black mb-4">Full Story Details</h3>
+                <p className="text-gray-700 mb-4">
+                  This groundbreaking development in the luxury fashion industry represents a seismic shift towards sustainable practices. 
+                  The announcement comes at a critical time when consumers are increasingly demanding transparency and environmental 
+                  responsibility from fashion brands.
+                </p>
+                
+                <h4 className="text-lg font-semibold text-black mb-3">Key Impact Areas</h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                  <Card className="border-black border-2">
+                    <CardContent className="p-4">
+                      <h5 className="font-semibold text-black mb-2">Environmental Impact</h5>
+                      <p className="text-sm text-gray-700">Projected 40% reduction in carbon emissions across supply chains</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="border-black border-2">
+                    <CardContent className="p-4">
+                      <h5 className="font-semibold text-black mb-2">Market Response</h5>
+                      <p className="text-sm text-gray-700">Stock prices up 15% following the announcement</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="border-black border-2">
+                    <CardContent className="p-4">
+                      <h5 className="font-semibold text-black mb-2">Industry Standards</h5>
+                      <p className="text-sm text-gray-700">New benchmark for luxury brand sustainability commitments</p>
+                    </CardContent>
+                  </Card>
+                  <Card className="border-black border-2">
+                    <CardContent className="p-4">
+                      <h5 className="font-semibold text-black mb-2">Consumer Benefits</h5>
+                      <p className="text-sm text-gray-700">Access to verified sustainable luxury products</p>
+                    </CardContent>
+                  </Card>
+                </div>
+
+                <h4 className="text-lg font-semibold text-black mb-3">Expert Analysis</h4>
+                <div className="bg-gray-50 p-4 rounded-lg border-2 border-gray-200 mb-6">
+                  <p className="text-gray-700 italic mb-2">
+                    "This investment represents the most significant commitment to sustainability we've seen from a luxury conglomerate. 
+                    It's not just about meeting consumer demand—it's about reshaping the entire industry ecosystem."
+                  </p>
+                  <p className="text-sm text-gray-600">— Fashion Industry Analyst, Global Fashion Institute</p>
+                </div>
+
+                <h4 className="text-lg font-semibold text-black mb-3">What This Means for Fashion</h4>
+                <ul className="list-disc pl-6 space-y-2 text-gray-700 mb-6">
+                  <li>Accelerated adoption of sustainable materials across luxury brands</li>
+                  <li>New partnerships with innovative eco-tech companies</li>
+                  <li>Enhanced supply chain transparency and traceability</li>
+                  <li>Potential pricing adjustments as sustainable practices scale</li>
+                  <li>Increased competition in the sustainable luxury space</li>
+                </ul>
+
+                <div className="flex items-center justify-between pt-6 border-t border-gray-200">
+                  <div className="flex items-center gap-4 text-sm text-gray-600">
+                    <span className="flex items-center gap-1">
+                      <Eye className="h-4 w-4" />
+                      {breakingNews[0].views.toLocaleString()} views
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Heart className="h-4 w-4" />
+                      {breakingNews[0].likes} likes
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <MessageCircle className="h-4 w-4" />
+                      {breakingNews[0].comments} comments
+                    </span>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+                      <Share2 className="h-4 w-4 mr-1" />
+                      Share
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-black text-black hover:bg-black hover:text-white">
+                      <Bookmark className="h-4 w-4 mr-1" />
+                      Save
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
