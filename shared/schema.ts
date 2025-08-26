@@ -875,3 +875,123 @@ export type PostInteraction = typeof postInteractions.$inferSelect;
 export type InsertPostInteraction = z.infer<typeof insertPostInteractionSchema>;
 export type CharityDonation = typeof charityDonations.$inferSelect;
 export type InsertCharityDonation = z.infer<typeof insertCharityDonationSchema>;
+
+// Product reservation tables for pre-order functionality
+export const productReservations = pgTable("product_reservations", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  productId: integer("product_id").notNull(),
+  brandId: integer("brand_id").notNull(),
+  reservationType: text("reservation_type").notNull(), // pre_order, early_access, limited_release
+  status: text("status").notNull().default("active"), // active, confirmed, cancelled, fulfilled
+  reservationDate: timestamp("reservation_date").defaultNow(),
+  releaseDate: timestamp("release_date").notNull(),
+  notifyDate: timestamp("notify_date"), // when to notify user about release
+  quantity: integer("quantity").notNull().default(1),
+  reservationFee: decimal("reservation_fee", { precision: 10, scale: 2 }).default("0"),
+  estimatedPrice: decimal("estimated_price", { precision: 10, scale: 2 }),
+  actualPrice: decimal("actual_price", { precision: 10, scale: 2 }),
+  size: text("size"),
+  color: text("color"),
+  preferredRetailer: integer("preferred_retailer_id"),
+  paymentMethod: text("payment_method"), // hold, partial, full
+  depositAmount: decimal("deposit_amount", { precision: 10, scale: 2 }).default("0"),
+  priorityLevel: integer("priority_level").default(1), // 1=highest, 5=lowest
+  notificationPreferences: json("notification_preferences").$type<{
+    email?: boolean;
+    sms?: boolean;
+    push?: boolean;
+    channels?: string[];
+  }>().default({}),
+  specialRequests: text("special_requests"),
+  metadata: json("metadata").$type<{
+    brandTier?: string;
+    loyaltyStatus?: string;
+    waitlistPosition?: number;
+    referralCode?: string;
+  }>().default({}),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const preOrderProducts = pgTable("pre_order_products", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id").notNull(),
+  brandId: integer("brand_id").notNull(),
+  preOrderType: text("pre_order_type").notNull(), // upcoming_release, limited_edition, seasonal_collection
+  status: text("status").notNull().default("announced"), // announced, accepting_orders, sold_out, released
+  title: text("title").notNull(),
+  description: text("description"),
+  teaserImages: json("teaser_images").$type<string[]>().default([]),
+  releaseDate: timestamp("release_date").notNull(),
+  preOrderStartDate: timestamp("pre_order_start_date").notNull(),
+  preOrderEndDate: timestamp("pre_order_end_date"),
+  estimatedPrice: decimal("estimated_price", { precision: 10, scale: 2 }),
+  reservationFee: decimal("reservation_fee", { precision: 10, scale: 2 }).default("0"),
+  maxReservations: integer("max_reservations"),
+  currentReservations: integer("current_reservations").default(0),
+  availableSizes: json("available_sizes").$type<string[]>().default([]),
+  availableColors: json("available_colors").$type<string[]>().default([]),
+  exclusiveFeatures: json("exclusive_features").$type<string[]>().default([]),
+  collaborationDetails: json("collaboration_details").$type<{
+    collaborator?: string;
+    collectionName?: string;
+    specialEdition?: boolean;
+  }>(),
+  marketingAssets: json("marketing_assets").$type<{
+    videoUrl?: string;
+    lookbookImages?: string[];
+    campaignImages?: string[];
+  }>().default({}),
+  celebrityEndorsements: json("celebrity_endorsements").$type<string[]>().default([]),
+  fashionWeekFeature: boolean("fashion_week_feature").default(false),
+  influencerPreviews: json("influencer_previews").$type<Array<{
+    influencerId: string;
+    previewDate: string;
+    platform: string;
+  }>>().default([]),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const brandFollowers = pgTable("brand_followers", {
+  id: serial("id").primaryKey(),
+  userId: varchar("user_id").notNull(),
+  brandId: integer("brand_id").notNull(),
+  followDate: timestamp("follow_date").defaultNow(),
+  notificationLevel: text("notification_level").default("all"), // all, releases_only, major_events, off
+  vipStatus: boolean("vip_status").default(false),
+  loyaltyTier: text("loyalty_tier").default("standard"), // standard, silver, gold, platinum, elite
+  totalSpent: decimal("total_spent", { precision: 12, scale: 2 }).default("0"),
+  preOrderPriority: integer("pre_order_priority").default(3), // 1=highest, 5=lowest
+});
+
+export const reservationNotifications = pgTable("reservation_notifications", {
+  id: serial("id").primaryKey(),
+  reservationId: integer("reservation_id").notNull(),
+  userId: varchar("user_id").notNull(),
+  notificationType: text("notification_type").notNull(), // release_reminder, price_update, availability_alert
+  scheduledDate: timestamp("scheduled_date").notNull(),
+  sentDate: timestamp("sent_date"),
+  status: text("status").default("pending"), // pending, sent, failed
+  message: text("message"),
+  channels: json("channels").$type<string[]>().default([]),
+  metadata: json("metadata").default({}),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Insert schemas for reservation tables
+export const insertProductReservationSchema = createInsertSchema(productReservations).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertPreOrderProductSchema = createInsertSchema(preOrderProducts).omit({ id: true, createdAt: true, updatedAt: true });
+export const insertBrandFollowerSchema = createInsertSchema(brandFollowers).omit({ id: true, followDate: true });
+export const insertReservationNotificationSchema = createInsertSchema(reservationNotifications).omit({ id: true, createdAt: true });
+
+// Types for reservation tables
+export type ProductReservation = typeof productReservations.$inferSelect;
+export type InsertProductReservation = z.infer<typeof insertProductReservationSchema>;
+export type PreOrderProduct = typeof preOrderProducts.$inferSelect;
+export type InsertPreOrderProduct = z.infer<typeof insertPreOrderProductSchema>;
+export type BrandFollower = typeof brandFollowers.$inferSelect;
+export type InsertBrandFollower = z.infer<typeof insertBrandFollowerSchema>;
+export type ReservationNotification = typeof reservationNotifications.$inferSelect;
+export type InsertReservationNotification = z.infer<typeof insertReservationNotificationSchema>;

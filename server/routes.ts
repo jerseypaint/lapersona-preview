@@ -3393,6 +3393,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Product reservation routes
+  app.post("/api/shop/reservations", async (req, res) => {
+    try {
+      const { productId, type, size, color } = req.body;
+      
+      // Mock reservation creation
+      const reservation = {
+        id: Math.floor(Math.random() * 10000),
+        productId,
+        type,
+        size,
+        color,
+        reservationDate: new Date().toISOString(),
+        status: "confirmed",
+        estimatedReleaseDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+      };
+      
+      res.json(reservation);
+    } catch (error) {
+      console.error("Error creating reservation:", error);
+      res.status(500).json({ error: "Failed to create reservation" });
+    }
+  });
+
+  app.get("/api/shop/reservations", async (req, res) => {
+    try {
+      // Mock user reservations
+      const reservations = [
+        {
+          id: 1,
+          productId: "pre-1",
+          productName: "PERSONA Signature Luxury Tote - Winter 2025",
+          brand: "PERSONA",
+          status: "confirmed",
+          reservationDate: "2024-12-20",
+          releaseDate: "2025-02-15",
+          estimatedPrice: 2850,
+          reservationFee: 50
+        }
+      ];
+      
+      res.json(reservations);
+    } catch (error) {
+      console.error("Error fetching reservations:", error);
+      res.status(500).json({ error: "Failed to fetch reservations" });
+    }
+  });
+
+  // Brand following routes
+  app.post("/api/brands/follow", async (req, res) => {
+    try {
+      const { brandName } = req.body;
+      
+      // Mock brand following
+      const follow = {
+        id: Math.floor(Math.random() * 10000),
+        brandName,
+        followDate: new Date().toISOString(),
+        notificationLevel: "all"
+      };
+      
+      res.json(follow);
+    } catch (error) {
+      console.error("Error following brand:", error);
+      res.status(500).json({ error: "Failed to follow brand" });
+    }
+  });
+
+  app.get("/api/brands/followed", async (req, res) => {
+    try {
+      // Mock followed brands
+      const followedBrands = [
+        { id: 1, brandName: "PERSONA", followDate: "2024-12-20", notificationLevel: "all" },
+        { id: 2, brandName: "Bottega Veneta", followDate: "2024-12-19", notificationLevel: "releases_only" }
+      ];
+      
+      res.json(followedBrands);
+    } catch (error) {
+      console.error("Error fetching followed brands:", error);
+      res.status(500).json({ error: "Failed to fetch followed brands" });
+    }
+  });
+
   // Register luxury management routes
   registerLuxuryRoutes(app);
   

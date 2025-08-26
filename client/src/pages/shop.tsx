@@ -3,7 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { 
   Heart, ExternalLink, ShoppingBag, X
 } from "lucide-react";
@@ -57,6 +57,10 @@ export default function Shop() {
   const [wishlistItems, setWishlistItems] = useState<Set<string>>(new Set());
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [showProductModal, setShowProductModal] = useState(false);
+  const [showReservationModal, setShowReservationModal] = useState(false);
+  const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
+  const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
+  const [showPreOrderSection, setShowPreOrderSection] = useState(true);
   const { toast } = useToast();
 
   // Fetch products from API
@@ -112,6 +116,50 @@ export default function Shop() {
     }
   });
 
+  // Handle product reservation
+  const reserveProduct = useMutation({
+    mutationFn: async (data: { productId: string; type: string; size?: string; color?: string }) => {
+      await apiRequest("POST", "/api/shop/reservations", data);
+    },
+    onSuccess: (_, variables) => {
+      setReservedItems(prev => new Set(prev).add(variables.productId));
+      queryClient.invalidateQueries({ queryKey: ['/api/shop/reservations'] });
+      setShowReservationModal(true);
+      toast({
+        title: "Reservation Confirmed!",
+        description: "You'll be notified when this item becomes available",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Reservation Failed",
+        description: "Unable to reserve this item. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  // Handle brand following
+  const followBrand = useMutation({
+    mutationFn: async (brandName: string) => {
+      await apiRequest("POST", "/api/brands/follow", { brandName });
+    },
+    onSuccess: (_, brandName) => {
+      setFollowedBrands(prev => new Set(prev).add(brandName));
+      toast({
+        title: "Following Brand",
+        description: `You'll receive notifications about ${brandName} pre-orders and releases`,
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Unable to follow brand",
+        variant: "destructive",
+      });
+    }
+  });
+
   const clearFilters = () => {
     setSelectedCategory("all");
     setSelectedBrand("");
@@ -121,6 +169,52 @@ export default function Shop() {
   };
 
   const hasActiveFilters = selectedCategory !== "all" || selectedBrand || selectedSize || selectedColor || priceRange;
+
+  // Mock pre-order products
+  const preOrderProducts = [
+    {
+      id: "pre-1",
+      brand: "PERSONA",
+      name: "Signature Luxury Tote - Winter 2025",
+      type: "limited_edition",
+      releaseDate: "2025-02-15",
+      estimatedPrice: 2850,
+      reservationFee: 50,
+      availableColors: ["Black", "Cream", "Burgundy"],
+      currentReservations: 89,
+      maxReservations: 100,
+      image: null,
+      description: "Exclusive PERSONA collection featuring premium Italian leather and distinctive minimalist design"
+    },
+    {
+      id: "pre-2", 
+      brand: "Bottega Veneta",
+      name: "Spring 2025 Intrecciato Mini Bag",
+      type: "upcoming_release",
+      releaseDate: "2025-03-01",
+      estimatedPrice: 3200,
+      reservationFee: 100,
+      availableColors: ["Sage Green", "Butter Yellow", "Deep Brown"],
+      currentReservations: 156,
+      maxReservations: 200,
+      image: null,
+      description: "Next season's most anticipated handbag featuring innovative weaving techniques"
+    },
+    {
+      id: "pre-3",
+      brand: "The Row",
+      name: "Resort 2025 Cashmere Coat Collection",
+      type: "seasonal_collection", 
+      releaseDate: "2025-01-20",
+      estimatedPrice: 4500,
+      reservationFee: 200,
+      availableColors: ["Camel", "Charcoal", "Ivory"],
+      currentReservations: 23,
+      maxReservations: 50,
+      image: null,
+      description: "Ultra-luxe cashmere coats from The Row's highly anticipated Resort collection"
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -272,6 +366,168 @@ export default function Shop() {
           </div>
         </div>
       </div>
+
+      {/* Pre-Order & Reservations Section */}
+      {showPreOrderSection && (
+        <div className="bg-black text-white border-b-2">
+          <div className="container mx-auto px-4 py-8">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-2xl font-bold mb-2 flex items-center gap-2">
+                  <ShoppingBag className="h-6 w-6" />
+                  Reserve Upcoming Releases
+                </h2>
+                <p className="text-gray-300">Secure your spot for highly anticipated drops from your favorite brands</p>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm"
+                className="border-white text-white hover:bg-white hover:text-black"
+                onClick={() => setShowPreOrderSection(false)}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {preOrderProducts.map(item => {
+                const isReserved = reservedItems.has(item.id);
+                const isBrandFollowed = followedBrands.has(item.brand);
+                const reservationProgress = (item.currentReservations / item.maxReservations) * 100;
+                const daysUntilRelease = Math.ceil((new Date(item.releaseDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+
+                return (
+                  <div key={item.id} className="bg-white text-black p-6 rounded-lg border-2 border-gray-200">
+                    {/* Product Image Placeholder */}
+                    <div className="w-full h-48 bg-black rounded-lg mb-4 flex items-center justify-center">
+                      <div className="text-white text-center">
+                        <ShoppingBag className="h-12 w-12 mx-auto mb-2" />
+                        <div className="text-sm">{item.brand}</div>
+                      </div>
+                    </div>
+
+                    {/* Product Info */}
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between">
+                        <div className="flex-1">
+                          <h3 className="font-bold text-lg">{item.brand}</h3>
+                          <p className="text-sm text-gray-700 line-clamp-2">{item.name}</p>
+                        </div>
+                        <Badge 
+                          variant="outline" 
+                          className={`ml-2 text-xs ${
+                            item.type === 'limited_edition' ? 'border-red-500 text-red-600' :
+                            item.type === 'upcoming_release' ? 'border-blue-500 text-blue-600' :
+                            'border-purple-500 text-purple-600'
+                          }`}
+                        >
+                          {item.type === 'limited_edition' ? 'Limited' :
+                           item.type === 'upcoming_release' ? 'Upcoming' : 'Collection'}
+                        </Badge>
+                      </div>
+
+                      <p className="text-xs text-gray-600 line-clamp-2">{item.description}</p>
+
+                      {/* Release Date & Pricing */}
+                      <div className="flex items-center justify-between text-sm">
+                        <div>
+                          <div className="font-semibold">${item.estimatedPrice.toLocaleString()}</div>
+                          <div className="text-gray-500">Est. Price</div>
+                        </div>
+                        <div className="text-right">
+                          <div className="font-semibold">{daysUntilRelease} days</div>
+                          <div className="text-gray-500">Until Release</div>
+                        </div>
+                      </div>
+
+                      {/* Reservation Progress */}
+                      <div>
+                        <div className="flex justify-between text-xs text-gray-600 mb-1">
+                          <span>{item.currentReservations} reserved</span>
+                          <span>{item.maxReservations} max</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className="bg-black h-2 rounded-full transition-all duration-300"
+                            style={{ width: `${reservationProgress}%` }}
+                          ></div>
+                        </div>
+                      </div>
+
+                      {/* Available Colors */}
+                      <div>
+                        <div className="text-xs text-gray-600 mb-2">Available Colors:</div>
+                        <div className="flex gap-1">
+                          {item.availableColors.map(color => (
+                            <div 
+                              key={color}
+                              className="w-6 h-6 rounded-full border-2 border-gray-300 bg-black"
+                              title={color}
+                            ></div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="space-y-2 pt-2">
+                        <Button 
+                          className={`w-full text-sm ${
+                            isReserved 
+                              ? 'bg-gray-300 text-black cursor-not-allowed' 
+                              : 'bg-black text-white hover:bg-gray-800'
+                          }`}
+                          onClick={() => {
+                            if (!isReserved) {
+                              reserveProduct.mutate({
+                                productId: item.id,
+                                type: item.type
+                              });
+                            }
+                          }}
+                          disabled={isReserved || reserveProduct.isPending}
+                        >
+                          {isReserved ? '✓ Reserved' : `Reserve Now ($${item.reservationFee} fee)`}
+                        </Button>
+                        
+                        <Button 
+                          variant="outline"
+                          size="sm"
+                          className={`w-full text-xs ${
+                            isBrandFollowed ? 'border-black bg-black text-white' : 'border-black text-black hover:bg-black hover:text-white'
+                          }`}
+                          onClick={() => {
+                            if (!isBrandFollowed) {
+                              followBrand.mutate(item.brand);
+                            }
+                          }}
+                        >
+                          {isBrandFollowed ? '✓ Following Brand' : `Follow ${item.brand}`}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Additional Info */}
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+              <div className="bg-gray-800 p-4 rounded-lg">
+                <div className="text-2xl font-bold mb-1">48hr</div>
+                <div className="text-sm text-gray-300">Early Access for Followers</div>
+              </div>
+              <div className="bg-gray-800 p-4 rounded-lg">
+                <div className="text-2xl font-bold mb-1">$0</div>
+                <div className="text-sm text-gray-300">Cancel Anytime</div>
+              </div>
+              <div className="bg-gray-800 p-4 rounded-lg">
+                <div className="text-2xl font-bold mb-1">100%</div>
+                <div className="text-sm text-gray-300">Guaranteed Allocation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Products Grid */}
       <div className="container mx-auto px-4 py-6">
@@ -471,6 +727,146 @@ export default function Shop() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Reservation Confirmation Modal */}
+      <Dialog open={showReservationModal} onOpenChange={setShowReservationModal}>
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-white border-2 border-black">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold text-black flex items-center gap-2">
+              <ShoppingBag className="h-6 w-6 text-green-600" />
+              Reservation Confirmed
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Confirmation Header */}
+            <div className="text-center p-6 bg-black text-white rounded-lg">
+              <h2 className="text-3xl font-bold mb-2">You're All Set!</h2>
+              <p className="text-lg text-gray-300">
+                Your reservation has been secured for this exclusive release
+              </p>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <Badge className="bg-green-600 text-white">
+                  ✓ Confirmed Reservation
+                </Badge>
+              </div>
+            </div>
+
+            {/* Reservation Benefits */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-4">Your Reservation Includes</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="border-2 border-black p-4 rounded-lg">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                    <h4 className="font-semibold text-black">Guaranteed Allocation</h4>
+                  </div>
+                  <p className="text-sm text-gray-700">Your item is secured regardless of demand - no more sold out disappointments</p>
+                </div>
+                <div className="border-2 border-black p-4 rounded-lg">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                    <h4 className="font-semibold text-black">48-Hour Early Access</h4>
+                  </div>
+                  <p className="text-sm text-gray-700">Shop the full collection 48 hours before public release</p>
+                </div>
+                <div className="border-2 border-black p-4 rounded-lg">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">3</div>
+                    <h4 className="font-semibold text-black">Priority Customer Service</h4>
+                  </div>
+                  <p className="text-sm text-gray-700">Dedicated support team for all reservation-related inquiries</p>
+                </div>
+                <div className="border-2 border-black p-4 rounded-lg">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 bg-black text-white rounded-full flex items-center justify-center text-sm font-bold">4</div>
+                    <h4 className="font-semibold text-black">Flexible Cancellation</h4>
+                  </div>
+                  <p className="text-sm text-gray-700">Cancel anytime up to 24 hours before release with full refund</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Timeline */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-4">What Happens Next</h3>
+              <div className="space-y-4">
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold">✓</div>
+                  <div>
+                    <div className="font-semibold text-black">Reservation Confirmed</div>
+                    <div className="text-sm text-gray-600">Payment method secured, spot reserved</div>
+                  </div>
+                  <div className="ml-auto text-sm text-gray-500">Now</div>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">2</div>
+                  <div>
+                    <div className="font-semibold text-black">Release Reminder</div>
+                    <div className="text-sm text-gray-600">Email notification 48 hours before release</div>
+                  </div>
+                  <div className="ml-auto text-sm text-gray-500">48hrs prior</div>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">3</div>
+                  <div>
+                    <div className="font-semibold text-black">Early Access Begins</div>
+                    <div className="text-sm text-gray-600">Exclusive 48-hour shopping window opens</div>
+                  </div>
+                  <div className="ml-auto text-sm text-gray-500">Release day</div>
+                </div>
+                <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="w-12 h-12 bg-black text-white rounded-full flex items-center justify-center font-bold">4</div>
+                  <div>
+                    <div className="font-semibold text-black">Purchase & Delivery</div>
+                    <div className="text-sm text-gray-600">Complete purchase and receive expedited shipping</div>
+                  </div>
+                  <div className="ml-auto text-sm text-gray-500">Your choice</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Exclusive Perks */}
+            <div className="border-t border-gray-200 pt-6">
+              <h3 className="text-xl font-bold text-black mb-4">Exclusive Reservation Perks</h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">48hr</div>
+                  <div className="text-sm text-gray-300">Early Access</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">100%</div>
+                  <div className="text-sm text-gray-300">Guaranteed</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">Free</div>
+                  <div className="text-sm text-gray-300">Priority Ship</div>
+                </div>
+                <div className="p-4 bg-black text-white rounded-lg">
+                  <div className="text-2xl font-bold mb-1">24/7</div>
+                  <div className="text-sm text-gray-300">VIP Support</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="border-t border-gray-200 pt-6">
+              <div className="flex gap-3">
+                <Button variant="outline" className="flex-1 border-black text-black hover:bg-black hover:text-white">
+                  <Heart className="h-4 w-4 mr-2" />
+                  View My Reservations
+                </Button>
+                <Button variant="outline" className="flex-1 border-black text-black hover:bg-black hover:text-white">
+                  Share with Friends
+                </Button>
+                <Button className="flex-1 bg-black text-white hover:bg-gray-800">
+                  Continue Shopping
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
