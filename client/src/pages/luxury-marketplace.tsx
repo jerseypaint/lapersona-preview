@@ -59,6 +59,9 @@ export default function LuxuryMarketplace() {
   const [styleQuizModal, setStyleQuizModal] = useState(false);
   const [askSophiaModal, setAskSophiaModal] = useState(false);
   const [filtersModal, setFiltersModal] = useState(false);
+  const [showReservationModal, setShowReservationModal] = useState(false);
+  const [reservedItems, setReservedItems] = useState<Set<string>>(new Set());
+  const [followedBrands, setFollowedBrands] = useState<Set<string>>(new Set());
   const { toast } = useToast();
 
   // Fetch products
@@ -500,25 +503,35 @@ export default function LuxuryMarketplace() {
                 ))}
               </div>
               
-              <div className="flex items-center gap-1">
-                <button
-                  onClick={() => setViewMode("grid")}
-                  className={cn(
-                    "p-2 transition-colors",
-                    viewMode === "grid" ? "text-black" : "text-black/30 hover:text-black/60"
-                  )}
+              <div className="flex items-center gap-3">
+                <button 
+                  onClick={() => setShowReservationModal(true)}
+                  className="px-4 py-2 bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors flex items-center gap-2"
                 >
-                  <Grid3X3 className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4" />
+                  Reserve Now
                 </button>
-                <button
-                  onClick={() => setViewMode("list")}
-                  className={cn(
-                    "p-2 transition-colors",
-                    viewMode === "list" ? "text-black" : "text-black/30 hover:text-black/60"
-                  )}
-                >
-                  <List className="w-4 h-4" />
-                </button>
+                
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setViewMode("grid")}
+                    className={cn(
+                      "p-2 transition-colors",
+                      viewMode === "grid" ? "text-black" : "text-black/30 hover:text-black/60"
+                    )}
+                  >
+                    <Grid3X3 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => setViewMode("list")}
+                    className={cn(
+                      "p-2 transition-colors",
+                      viewMode === "list" ? "text-black" : "text-black/30 hover:text-black/60"
+                    )}
+                  >
+                    <List className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </motion.div>
 
@@ -5633,6 +5646,173 @@ export default function LuxuryMarketplace() {
           </div>
         </div>
       )}
+
+      {/* Reservation Modal */}
+      <Dialog open={showReservationModal} onOpenChange={setShowReservationModal}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white border border-black/10">
+          <div className="space-y-8 p-6">
+            {/* Header */}
+            <div className="text-center p-6 bg-black text-white rounded-lg">
+              <h2 className="text-3xl font-bold mb-2">Reserve Exclusive Items</h2>
+              <p className="text-lg text-gray-300">
+                Secure your spot for the season's most coveted luxury releases
+              </p>
+            </div>
+
+            {/* Featured Pre-orders */}
+            <div>
+              <h3 className="text-xl font-bold text-black mb-6">Available for Reservation</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  {
+                    id: "luxury-1",
+                    brand: "THE ROW",
+                    name: "Minimalist Cashmere Coat",
+                    price: 4200,
+                    deposit: 420,
+                    releaseDate: "March 15, 2025",
+                    image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400",
+                    reserved: 89,
+                    total: 150
+                  },
+                  {
+                    id: "luxury-2", 
+                    brand: "TOTÊME",
+                    name: "Signature Leather Jacket",
+                    price: 2800,
+                    deposit: 280,
+                    releaseDate: "April 2, 2025",
+                    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+                    reserved: 127,
+                    total: 200
+                  },
+                  {
+                    id: "luxury-3",
+                    brand: "KHAITE",
+                    name: "Essential Silk Dress",
+                    price: 1850,
+                    deposit: 185,
+                    releaseDate: "March 28, 2025", 
+                    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400",
+                    reserved: 156,
+                    total: 250
+                  }
+                ].map(item => (
+                  <div key={item.id} className="border-2 border-black/10 rounded-lg overflow-hidden">
+                    <div className="aspect-[3/4] bg-gray-100">
+                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                    </div>
+                    <div className="p-4 space-y-3">
+                      <div>
+                        <p className="text-xs text-black/60 uppercase tracking-widest font-medium">{item.brand}</p>
+                        <h4 className="font-semibold text-black">{item.name}</h4>
+                        <p className="text-lg font-light text-black">${item.price}</p>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-black/60">Release</span>
+                          <span className="text-black font-medium">{item.releaseDate}</span>
+                        </div>
+                        <div className="w-full bg-gray-200 rounded-full h-2">
+                          <div 
+                            className="bg-black h-2 rounded-full" 
+                            style={{ width: `${(item.reserved / item.total) * 100}%` }}
+                          />
+                        </div>
+                        <div className="flex justify-between text-xs text-black/60">
+                          <span>{item.reserved} reserved</span>
+                          <span>{item.total - item.reserved} remaining</span>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2 pt-2 border-t border-black/10">
+                        <Button 
+                          className="w-full bg-black text-white hover:bg-gray-800"
+                          onClick={() => {
+                            setReservedItems(prev => new Set([...prev, item.id]));
+                            toast({
+                              title: "Reservation Confirmed",
+                              description: `Reserved ${item.name} - deposit of $${item.deposit} charged`,
+                            });
+                          }}
+                          disabled={reservedItems.has(item.id)}
+                        >
+                          {reservedItems.has(item.id) ? "✓ Reserved" : `Reserve Now - $${item.deposit} deposit`}
+                        </Button>
+                        <Button 
+                          variant="outline" 
+                          className="w-full border-black text-black hover:bg-black hover:text-white"
+                          onClick={() => {
+                            setFollowedBrands(prev => new Set([...prev, item.brand]));
+                            toast({
+                              title: "Following Brand",
+                              description: `You'll be notified of new releases from ${item.brand}`,
+                            });
+                          }}
+                        >
+                          {followedBrands.has(item.brand) ? "✓ Following" : "Follow Brand"}
+                        </Button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Benefits */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-black/10">
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">Reservation Benefits</h3>
+                <div className="space-y-3">
+                  {[
+                    "Guaranteed allocation regardless of demand",
+                    "48-hour exclusive early access",
+                    "Priority customer service support", 
+                    "Flexible cancellation up to release"
+                  ].map((benefit, idx) => (
+                    <div key={idx} className="flex items-center gap-3">
+                      <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs font-bold">✓</div>
+                      <span className="text-sm text-black">{benefit}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-black">How It Works</h3>
+                <div className="space-y-3">
+                  {[
+                    { step: "1", text: "Reserve with small deposit" },
+                    { step: "2", text: "Get notified 48hrs before release" },
+                    { step: "3", text: "Shop exclusive early access" },
+                    { step: "4", text: "Complete purchase or cancel" }
+                  ].map(item => (
+                    <div key={item.step} className="flex items-center gap-3">
+                      <div className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs font-bold">{item.step}</div>
+                      <span className="text-sm text-black">{item.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3 pt-6 border-t border-black/10">
+              <Button 
+                variant="outline" 
+                className="flex-1 border-black text-black hover:bg-black hover:text-white"
+                onClick={() => setShowReservationModal(false)}
+              >
+                Continue Browsing
+              </Button>
+              <Button className="flex-1 bg-black text-white hover:bg-gray-800">
+                View My Reservations
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
