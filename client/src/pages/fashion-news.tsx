@@ -653,9 +653,6 @@ const FashionNews = () => {
                 </div>
 
                 {/* Floating Design Elements */}
-                <div className="absolute -top-6 -left-6 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center shadow-xl transform -rotate-12">
-                  <Camera className="w-6 h-6" />
-                </div>
                 
 
                 {/* Decorative Lines */}
