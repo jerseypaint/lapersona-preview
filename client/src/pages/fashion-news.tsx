@@ -51,7 +51,13 @@ const FashionNews = () => {
   const [sortBy, setSortBy] = useState('latest');
   const [loading, setLoading] = useState(true);
   const [selectedArticle, setSelectedArticle] = useState<NewsArticle | null>(null);
-  const [uploadedCover, setUploadedCover] = useState<string | null>(null);
+  const [uploadedCover, setUploadedCover] = useState<string | null>(() => {
+    // Load from localStorage on component mount
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('fashion-news-cover') || null;
+    }
+    return null;
+  });
   const [isDragOver, setIsDragOver] = useState(false);
   const { toast } = useToast();
 
@@ -301,6 +307,8 @@ const FashionNews = () => {
     reader.onload = (e) => {
       const result = e.target?.result as string;
       setUploadedCover(result);
+      // Save to localStorage to persist across refreshes
+      localStorage.setItem('fashion-news-cover', result);
       toast({
         title: "Cover Uploaded!",
         description: "Your magazine cover looks amazing!",
