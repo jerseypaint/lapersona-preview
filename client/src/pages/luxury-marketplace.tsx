@@ -6241,11 +6241,47 @@ export default function LuxuryMarketplace() {
 
                   // Final comprehensive dashboard summary
                   setTimeout(() => {
+                    const portfolioValue = reservedItems.size > 0 ? Math.round((420 + 280 + 185) * reservedItems.size / 3) : 0;
+                    const totalValue = portfolioValue + (followedBrands.size * 150); // VIP membership value
+                    
                     toast({
-                      title: "🌟 VIP Dashboard Summary",
-                      description: `Your luxury reservation portfolio: ${reservedItems.size} items worth $${reservedItems.size > 0 ? (420 + 280 + 185) * reservedItems.size / 3 : 0} in deposits, ${followedBrands.size} VIP memberships, next release in 12 days. Premium concierge standing by.`,
+                      title: "🌟 Complete VIP Portfolio Summary",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Your Luxury Investment Overview</div>
+                          <div className="text-sm space-y-1">
+                            <div>💰 Portfolio Value: ${portfolioValue} in active deposits</div>
+                            <div>💎 VIP Memberships: ${followedBrands.size * 150} lifetime value</div>
+                            <div>📊 Total Investment: ${totalValue} luxury access</div>
+                            <div>⏰ Next Release: THE ROW in 12 days</div>
+                            <div>🎯 Success Rate: 100% guaranteed allocation</div>
+                            <div>🔔 24/7 Concierge: Always available</div>
+                            <div>🚀 Priority Status: Elite tier activated</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Premium concierge team standing by for immediate assistance
+                          </div>
+                        </div>
+                      ),
                     });
                   }, 6000);
+
+                  // Additional expert recommendations
+                  setTimeout(() => {
+                    const recommendations = [
+                      "Consider THE ROW accessories collection - perfect complement to your cashmere coat reservation",
+                      "TOTÊME spring collection drops next week - VIP early access available",
+                      "KHAITE silk scarves now available with your VIP pricing discount",
+                      "Exclusive styling session available - showcase your reserved pieces professionally"
+                    ];
+                    
+                    const randomRec = recommendations[Math.floor(Math.random() * recommendations.length)];
+                    
+                    toast({
+                      title: "👔 Personal Stylist Recommendation",
+                      description: randomRec + " Contact your concierge for immediate assistance.",
+                    });
+                  }, 8000);
                 }}
               >
                 <div className="flex items-center gap-2">
