@@ -6327,10 +6327,98 @@ export default function LuxuryMarketplace() {
               <Button 
                 className="flex-1 bg-black text-white hover:bg-gray-800"
                 onClick={() => {
+                  // Initial concierge connection
                   toast({
-                    title: "📱 Concierge Service",
-                    description: "Connecting you with your personal luxury concierge specialist...",
+                    title: "📱 VIP Concierge Connection Initiated",
+                    description: "Connecting you with your dedicated luxury concierge specialist team. Priority access granted for all VIP reservation and brand management services...",
                   });
+                  
+                  // Concierge team details
+                  setTimeout(() => {
+                    toast({
+                      title: "👔 Your Personal Concierge Team",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Elite Luxury Specialists Available</div>
+                          <div className="text-sm space-y-1">
+                            <div>🏆 Sarah Chen - THE ROW & TOTÊME Expert (5+ years)</div>
+                            <div>💎 Marcus Rivera - KHAITE & Premium Brands Specialist</div>
+                            <div>⚡ Isabella Thompson - VIP Services & Early Access Coordinator</div>
+                            <div>📱 Direct Line: Available 24/7 for VIP members</div>
+                            <div>🎯 Average Response Time: Under 2 minutes</div>
+                            <div>✨ Services: Styling, Reservations, Brand Liaison, Event Access</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Your VIP status grants unlimited access to all premium concierge services
+                          </div>
+                        </div>
+                      ),
+                    });
+                  }, 1500);
+
+                  // Concierge services available
+                  setTimeout(() => {
+                    toast({
+                      title: "🎯 Available Concierge Services",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Comprehensive VIP Support Services</div>
+                          <div className="text-sm space-y-1">
+                            <div>📅 Reservation Management - Modify, cancel, or upgrade any reservation</div>
+                            <div>👗 Personal Styling - Expert recommendations based on your reserved pieces</div>
+                            <div>🏷️ Price Monitoring - Real-time alerts for all your wishlisted items</div>
+                            <div>🎪 Event Access - Exclusive fashion shows, brand events, trunk shows</div>
+                            <div>🚚 Logistics Coordination - White-glove delivery and fitting services</div>
+                            <div>💰 Payment Solutions - Flexible payment plans and VIP financing</div>
+                            <div>🌟 Brand Liaison - Direct communication with brand representatives</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            All services included with your Elite VIP membership at no additional cost
+                          </div>
+                        </div>
+                      ),
+                    });
+                  }, 3500);
+
+                  // Current portfolio consultation
+                  setTimeout(() => {
+                    const portfolioAdvice = [
+                      `Your THE ROW reservation pairs perfectly with minimalist accessories - our team can source matching pieces from their private collection`,
+                      `TOTÊME leather jacket releases March 13th - early styling consultation available to plan complete outfit coordination`,
+                      `KHAITE silk dress requires specific undergarments for optimal fit - personal shopper can arrange premium intimate wear selection`,
+                      `Your ${followedBrands.size} VIP brand memberships qualify for exclusive trunk show invitations - priority booking available`
+                    ];
+                    
+                    const advice = portfolioAdvice[Math.floor(Math.random() * portfolioAdvice.length)];
+                    
+                    toast({
+                      title: "💡 Personalized Portfolio Consultation",
+                      description: (
+                        <div className="space-y-2">
+                          <div className="font-semibold">Expert Recommendation for Your Collection</div>
+                          <div className="text-sm space-y-1">
+                            <div className="border-l-2 border-black pl-2">
+                              <div>{advice}</div>
+                            </div>
+                            <div>📞 Schedule 15-minute consultation: Available today</div>
+                            <div>💼 Styling session: Complimentary with VIP status</div>
+                            <div>🎁 Special offer: 20% off complementary pieces this week</div>
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2">
+                            Recommendation based on your active reservations and style profile
+                          </div>
+                        </div>
+                      ),
+                    });
+                  }, 5500);
+
+                  // Final concierge confirmation
+                  setTimeout(() => {
+                    toast({
+                      title: "🌟 Concierge Team Ready",
+                      description: `Your luxury concierge team is standing by. ${reservedItems.size} active reservations monitored, ${followedBrands.size} VIP relationships managed. Direct access granted via SMS, email, or phone. Elite service guaranteed.`,
+                    });
+                  }, 7500);
                 }}
               >
                 Contact Concierge
