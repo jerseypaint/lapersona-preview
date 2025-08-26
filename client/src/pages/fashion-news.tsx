@@ -349,12 +349,6 @@ const FashionNews = () => {
                 handleFileUpload(files[0]);
               }
             }}
-            style={uploadedCover ? {
-              backgroundImage: `url(${uploadedCover})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            } : {}}
           >
             
             
@@ -546,12 +540,6 @@ const FashionNews = () => {
                       handleFileUpload(files[0]);
                     }
                   }}
-                  style={uploadedCover ? {
-                    backgroundImage: `url(${uploadedCover})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat'
-                  } : {}}
                 >
                   {!uploadedCover && (
                     <div className="w-full h-full bg-black flex flex-col justify-between p-8 text-white">
