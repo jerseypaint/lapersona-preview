@@ -385,39 +385,17 @@ const FashionNews = () => {
             {/* Right Column - Magazine Cover Visual */}
             <div className="relative">
               {/* Main Cover Image Area */}
-              <div className="relative bg-gray-900 rounded-lg overflow-hidden shadow-2xl transform rotate-2">
-                <div className="aspect-[3/4] bg-gradient-to-br from-gray-800 to-black flex items-center justify-center">
-                  <div className="text-center space-y-4 p-8">
-                    {/* Mock Magazine Cover */}
-                    <div className="space-y-6">
-                      <div className="text-white text-center">
-                        <div className="text-xs tracking-[0.2em] text-gray-400 mb-2">FASHION AUTHORITY</div>
-                        <div className="text-4xl font-black" style={{ fontFamily: '"Playfair Display", serif' }}>
-                          VOGUE
-                        </div>
-                        <div className="text-xs tracking-wide text-gray-400 mt-1">JANUARY 2024</div>
-                      </div>
-                      
-                      {/* Mock Cover Story */}
-                      <div className="bg-white text-black p-4 m-4 transform -rotate-1">
-                        <div className="text-xs font-bold tracking-wide">COVER STORY</div>
-                        <div className="text-lg font-black mt-1">SUSTAINABLE LUXURY</div>
-                        <div className="text-xs mt-2">The Future of Fashion</div>
-                      </div>
-                      
-                      {/* Cover Elements */}
-                      <div className="space-y-2 text-white text-xs">
-                        <div className="bg-red-600 text-white px-2 py-1 inline-block font-bold">EXCLUSIVE</div>
-                        <div className="font-medium">CELEBRITY STYLE DECODED</div>
-                        <div className="font-medium">AI FASHION REVOLUTION</div>
-                        <div className="font-medium">VINTAGE MARKET BOOM</div>
-                      </div>
-                    </div>
-                  </div>
+              <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
+                <div className="aspect-[3/4]">
+                  <img 
+                    src="/attached_assets/Screenshot 2025-08-24 at 10.24.37 AM_1756223478531.png" 
+                    alt="PERSONA Fashion Magazine Cover"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 
                 {/* Magazine Cover Overlay Effects */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                 <div className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold px-2 py-1 rotate-12">
                   NEW
                 </div>
