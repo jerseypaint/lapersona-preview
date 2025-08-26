@@ -660,9 +660,6 @@ const FashionNews = () => {
                   <Camera className="w-6 h-6" />
                 </div>
                 
-                <div className="absolute -bottom-8 -right-8 w-14 h-14 bg-white text-black rounded-full flex items-center justify-center shadow-xl transform rotate-12">
-                  <Sparkles className="w-7 h-7" />
-                </div>
 
                 {/* Decorative Lines */}
                 <div className="absolute top-0 left-1/2 w-px h-8 bg-white/30 transform -translate-x-1/2 -translate-y-full"></div>
