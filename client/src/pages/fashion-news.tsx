@@ -15,7 +15,7 @@ import {
   ArrowRight, ExternalLink, Play, Volume2, Image as ImageIcon,
   FileText, User, ChevronDown, MoreHorizontal, Sparkles
 } from 'lucide-react';
-// import personaImage from '../assets/persona-cover.png';
+// Using direct image path served by Express
 
 interface NewsArticle {
   id: string;
@@ -388,7 +388,17 @@ const FashionNews = () => {
               {/* Main Cover Image Area */}
               <div className="relative rounded-lg overflow-hidden shadow-2xl transform rotate-2">
                 <div className="aspect-[3/4]">
-                  <div className="w-full h-full bg-gray-900 flex items-center justify-center text-white">
+                  <img 
+                    src="/attached_assets/Screenshot%202025-08-24%20at%2010.24.37%20AM_1756226670152.png" 
+                    alt="PERSONA Fashion Magazine Cover"
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      // Fallback if image fails to load
+                      e.currentTarget.style.display = 'none';
+                      e.currentTarget.nextElementSibling.style.display = 'flex';
+                    }}
+                  />
+                  <div className="w-full h-full bg-gray-900 flex items-center justify-center text-white" style={{ display: 'none' }}>
                     <div className="text-center space-y-4 p-8">
                       <div className="text-6xl font-black" style={{ fontFamily: '"Bebas Neue", cursive' }}>
                         PERSONA
