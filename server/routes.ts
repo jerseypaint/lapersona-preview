@@ -59,7 +59,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Direct route for PERSONA magazine cover
   app.get('/persona-cover.png', (req, res) => {
     try {
-      // Try the latest version first
+      // Use an existing version that works
       const imagePath = path.join(process.cwd(), 'attached_assets', 'Screenshot 2025-08-24 at 10.24.37 AM_1756226670152.png');
       
       console.log('Looking for PERSONA image at:', imagePath);
