@@ -467,9 +467,7 @@ const FashionNews = () => {
               <div className="space-y-8">
                 {/* Brand Line */}
                 <div className="flex items-center gap-6">
-                  <div className="w-20 h-px bg-gradient-to-r from-white to-transparent"></div>
                   <span className="text-xs font-medium tracking-[0.4em] text-white/80 uppercase">Persona Magazine</span>
-                  <div className="flex-1 h-px bg-gradient-to-r from-white/20 to-transparent"></div>
                 </div>
                 
                 {/* Main Title */}
@@ -495,7 +493,7 @@ const FashionNews = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Story 1 */}
                 <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                  <div className="space-y-4 p-6">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-red-600 flex items-center justify-center">
                         <span className="text-white text-xs font-bold">01</span>
@@ -517,7 +515,7 @@ const FashionNews = () => {
 
                 {/* Story 2 */}
                 <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                  <div className="space-y-4 p-6">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
                         <span className="text-white text-xs font-bold">02</span>
@@ -539,7 +537,7 @@ const FashionNews = () => {
 
                 {/* Story 3 */}
                 <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                  <div className="space-y-4 p-6">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
                         <span className="text-white text-xs font-bold">03</span>
@@ -561,7 +559,7 @@ const FashionNews = () => {
 
                 {/* Story 4 */}
                 <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6 border border-white/20 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:bg-white/10 hover:border-white/40">
+                  <div className="space-y-4 p-6">
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
                         <span className="text-white text-xs font-bold">04</span>
@@ -583,7 +581,7 @@ const FashionNews = () => {
               </div>
 
               {/* Magazine Stats */}
-              <div className="grid grid-cols-3 gap-8 pt-8 border-t border-white/20">
+              <div className="grid grid-cols-3 gap-8 pt-8">
                 <div className="text-center">
                   <div className="text-3xl font-black text-white mb-2">500K+</div>
                   <div className="text-xs text-white/60 tracking-wide uppercase">Global Readers</div>
@@ -645,19 +643,8 @@ const FashionNews = () => {
                     </div>
                   </div>
                   
-                  {/* Premium Overlay Effects */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-                  <div className="absolute top-6 right-6 bg-red-600 text-white text-xs font-bold px-3 py-1 transform rotate-12 shadow-lg">
-                    NEW
-                  </div>
                 </div>
 
-                {/* Floating Design Elements */}
-                
-
-                {/* Decorative Lines */}
-                <div className="absolute top-0 left-1/2 w-px h-8 bg-white/30 transform -translate-x-1/2 -translate-y-full"></div>
-                <div className="absolute bottom-0 left-1/2 w-px h-8 bg-white/30 transform -translate-x-1/2 translate-y-full"></div>
               </div>
             </div>
           </div>
@@ -679,8 +666,6 @@ const FashionNews = () => {
           </div>
         </div>
 
-        {/* Bottom Border */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white to-transparent"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
