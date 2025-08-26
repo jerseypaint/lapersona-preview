@@ -522,7 +522,7 @@ const FashionNews = () => {
               <div className="relative">
                 {/* Cover Frame */}
                 <div 
-                  className="relative aspect-[1/1] bg-black cursor-pointer group mx-auto mr-8 w-[32rem]"
+                  className="relative aspect-[1/1] bg-black cursor-pointer group ml-auto mr-16 w-[40rem] h-[40rem]"
                   onClick={() => document.getElementById('cover-upload')?.click()}
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -544,9 +544,10 @@ const FashionNews = () => {
                   
                   {/* Uploaded image fills entire area */}
                   {uploadedCover && (
-                    <div 
-                      className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                      style={{ backgroundImage: `url(${uploadedCover})` }}
+                    <img 
+                      src={uploadedCover}
+                      alt="Uploaded cover"
+                      className="absolute inset-0 w-full h-full object-cover"
                     />
                   )}
                 </div>
