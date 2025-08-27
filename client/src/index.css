@@ -854,6 +854,18 @@ select option {
   .animate-pulse-slow {
     animation: pulse 2s infinite;
   }
+
+  /* Remove all dropdown menu hover/focus effects for minimal design */
+  [data-radix-collection-item] {
+    transition: none !important;
+  }
+
+  [data-radix-collection-item]:hover,
+  [data-radix-collection-item]:focus,
+  [data-radix-collection-item][data-highlighted] {
+    background-color: transparent !important;
+    color: inherit !important;
+  }
 }
 
 @layer utilities {
