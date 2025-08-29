@@ -2257,10 +2257,12 @@ export default function CreatorProfilePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* NFT 1 - Featured */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Crown className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -2281,10 +2283,12 @@ export default function CreatorProfilePage() {
                 
                 {/* NFT 2 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-blue-100 to-indigo-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Sparkles className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -2305,10 +2309,12 @@ export default function CreatorProfilePage() {
                 
                 {/* NFT 3 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-green-100 to-emerald-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Star className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -2329,10 +2335,12 @@ export default function CreatorProfilePage() {
                 
                 {/* NFT 4 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-orange-100 to-red-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Zap className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -2353,10 +2361,12 @@ export default function CreatorProfilePage() {
                 
                 {/* NFT 5 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-pink-100 to-rose-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Heart className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-pink-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -2377,10 +2387,12 @@ export default function CreatorProfilePage() {
                 
                 {/* NFT 6 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gradient-to-br from-yellow-100 to-amber-100 relative">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Rocket className="h-12 w-12 text-white" />
+                  <div className="aspect-square bg-white relative">
+                    <div className="absolute inset-0 flex items-center justify-center p-4">
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">PYER MOSS</div>
+                        <div className="text-lg font-bold text-black">PFW 2026</div>
+                        <div className="text-lg font-bold text-black">NFT PASS</div>
                       </div>
                     </div>
                     <div className="absolute top-2 right-2 bg-yellow-600 text-white px-2 py-1 rounded text-xs font-medium">
