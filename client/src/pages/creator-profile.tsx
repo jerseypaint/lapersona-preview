@@ -445,11 +445,15 @@ export default function CreatorProfilePage() {
                   </>
                 )}
                 <Button 
-                  variant="ghost"
-                  size="icon"
-                  className="text-black hover:bg-black/10"
+                  variant="outline"
+                  className="border-black text-black hover:bg-black hover:text-white px-6 py-2 h-auto"
+                  onClick={() => setShowShareModal(true)}
                 >
-                  <Share2 className="h-5 w-5" />
+                  <Share2 className="h-4 w-4 mr-2" />
+                  <div className="flex flex-col items-start">
+                    <span className="font-medium">Share</span>
+                    <span className="text-xs text-gray-500">Share profile</span>
+                  </div>
                 </Button>
               </div>
             </div>
