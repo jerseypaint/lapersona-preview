@@ -19,7 +19,8 @@ import {
   Coins, Wallet, ShoppingBag, Calendar, Users, Award,
   Target, ChevronRight, Plus, Edit, Camera, Video, Image,
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
-  DollarSign, Zap, Crown, Shield, Rocket, Trophy
+  DollarSign, Zap, Crown, Shield, Rocket, Trophy,
+  Radio, Mic, MicOff, Monitor, MonitorSpeaker
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -81,6 +82,12 @@ export default function CreatorProfilePage() {
   const [selectedTab, setSelectedTab] = useState("posts");
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [newPost, setNewPost] = useState({ type: "text", content: "", media: [] });
+  const [showGoLive, setShowGoLive] = useState(false);
+  const [isLive, setIsLive] = useState(false);
+  const [liveViewers, setLiveViewers] = useState(0);
+  const [streamTitle, setStreamTitle] = useState("");
+  const [streamDescription, setStreamDescription] = useState("");
+  const [isMuted, setIsMuted] = useState(false);
   
   // Mock creator profile data for demonstration
   const mockProfile: CreatorProfile = {
@@ -204,6 +211,38 @@ export default function CreatorProfilePage() {
       queryClient.invalidateQueries({ queryKey: ["/api/creators/posts", username] });
     }
   });
+
+  // Live streaming mutations
+  const startLiveMutation = useMutation({
+    mutationFn: async (streamData: { title: string; description: string }) => {
+      const response = await apiRequest("POST", `/api/creators/live/start`, streamData);
+      return response;
+    },
+    onSuccess: () => {
+      setIsLive(true);
+      setLiveViewers(Math.floor(Math.random() * 50) + 1);
+      setShowGoLive(false);
+      toast({ title: "Live stream started!" });
+    },
+    onError: () => {
+      toast({ title: "Failed to start live stream", variant: "destructive" });
+    }
+  });
+
+  const endLiveMutation = useMutation({
+    mutationFn: async () => {
+      const response = await apiRequest("POST", `/api/creators/live/end`);
+      return response;
+    },
+    onSuccess: () => {
+      setIsLive(false);
+      setLiveViewers(0);
+      toast({ title: "Live stream ended" });
+    },
+    onError: () => {
+      toast({ title: "Failed to end live stream", variant: "destructive" });
+    }
+  });
   
   const isOwnProfile = (user as any)?.id === profile?.userId;
   
@@ -309,11 +348,27 @@ export default function CreatorProfilePage() {
                     </Button>
                     <Button 
                       onClick={() => setShowCreatePost(true)}
-                      className="bg-purple-600 text-white hover:bg-purple-700"
+                      className="bg-black text-white"
                     >
                       <Plus className="h-4 w-4 mr-2" />
                       Create Post
                     </Button>
+                    <Button 
+                      onClick={() => isLive ? endLiveMutation.mutate() : setShowGoLive(true)}
+                      className={isLive ? "bg-red-600 text-white" : "bg-black text-white"}
+                      disabled={startLiveMutation.isPending || endLiveMutation.isPending}
+                    >
+                      <Radio className="h-4 w-4 mr-2" />
+                      {isLive ? "End Live" : "Go Live"}
+                    </Button>
+                    {isLive && (
+                      <div className="flex items-center gap-2 px-3 py-1 bg-red-600 text-white rounded-full text-sm">
+                        <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                        <span>LIVE</span>
+                        <Eye className="h-4 w-4" />
+                        <span>{liveViewers.toLocaleString()}</span>
+                      </div>
+                    )}
                   </>
                 ) : (
                   <>
@@ -569,6 +624,71 @@ export default function CreatorProfilePage() {
                 className="bg-black text-white"
               >
                 {createPostMutation.isPending ? "Creating..." : "Create Post"}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Go Live Dialog */}
+      <Dialog open={showGoLive} onOpenChange={setShowGoLive}>
+        <DialogContent className="bg-white text-black border-black">
+          <DialogHeader>
+            <DialogTitle>Start Live Stream</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 mt-4">
+            <div>
+              <Label>Stream Title</Label>
+              <Input
+                value={streamTitle}
+                onChange={(e) => setStreamTitle(e.target.value)}
+                placeholder="What's your stream about?"
+                className="bg-white border-black text-black mt-2"
+              />
+            </div>
+            
+            <div>
+              <Label>Description (Optional)</Label>
+              <Textarea
+                value={streamDescription}
+                onChange={(e) => setStreamDescription(e.target.value)}
+                placeholder="Tell your audience what to expect..."
+                className="bg-white border-black text-black mt-2"
+                rows={3}
+              />
+            </div>
+
+            {/* Stream Settings */}
+            <div className="flex items-center justify-between p-4 border border-black rounded-lg">
+              <div className="flex items-center gap-3">
+                <Monitor className="h-5 w-5 text-black" />
+                <span className="text-black">Camera & Audio</span>
+              </div>
+              <Button
+                onClick={() => setIsMuted(!isMuted)}
+                variant="outline"
+                size="sm"
+                className={`border-black ${isMuted ? 'bg-red-100' : 'bg-green-100'}`}
+              >
+                {isMuted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                {isMuted ? 'Muted' : 'Unmuted'}
+              </Button>
+            </div>
+
+            <div className="flex justify-end gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowGoLive(false)}
+                className="border-black text-black"
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => startLiveMutation.mutate({ title: streamTitle, description: streamDescription })}
+                disabled={!streamTitle || startLiveMutation.isPending}
+                className="bg-red-600 text-white"
+              >
+                {startLiveMutation.isPending ? "Starting..." : "Go Live"}
               </Button>
             </div>
           </div>
