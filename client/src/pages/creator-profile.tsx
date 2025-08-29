@@ -413,10 +413,13 @@ export default function CreatorProfilePage() {
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-black text-black hover:bg-black hover:text-white"
+                      className="border-black text-black hover:bg-black hover:text-white px-6 py-2 h-auto"
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
-                      Message
+                      <div className="flex flex-col items-start">
+                        <span className="font-medium">Message</span>
+                        <span className="text-xs text-gray-500">Send direct message</span>
+                      </div>
                     </Button>
                     <Button 
                       variant="outline"
