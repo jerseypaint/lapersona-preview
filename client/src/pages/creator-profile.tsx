@@ -323,7 +323,7 @@ export default function CreatorProfilePage() {
             {/* Avatar */}
             <div className="relative">
               <Avatar className="h-32 w-32 border-4 border-black">
-                <AvatarImage src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" />
+                <AvatarImage src="https://images.unsplash.com/photo-1566492031773-4f4e44671d66?w=400&h=400&fit=crop&crop=face" />
                 <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
               </Avatar>
               {profile.isVerified && (
