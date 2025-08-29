@@ -98,6 +98,9 @@ export default function CreatorProfilePage() {
   const [tokenAmount, setTokenAmount] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [purchaseStep, setPurchaseStep] = useState("amount"); // amount, payment, confirm, success
+  const [showGiftModal, setShowGiftModal] = useState(false);
+  const [selectedGift, setSelectedGift] = useState(null);
+  const [giftAmount, setGiftAmount] = useState(1);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [fundraiserStep, setFundraiserStep] = useState("basic"); // basic, details, media, preview, success
   const [fundraiserData, setFundraiserData] = useState({
@@ -2070,6 +2073,13 @@ export default function CreatorProfilePage() {
                       <Heart className="h-4 w-4 mr-2" />
                       Like
                     </Button>
+                    <Button 
+                      className="bg-green-600 text-white"
+                      onClick={() => setShowGiftModal(true)}
+                    >
+                      <Gift className="h-4 w-4 mr-2" />
+                      Send Gift
+                    </Button>
                     <Button variant="outline" className="border-black text-black">
                       <Share2 className="h-4 w-4 mr-2" />
                       Share
@@ -3547,6 +3557,156 @@ export default function CreatorProfilePage() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Gift Modal */}
+      <Dialog open={showGiftModal} onOpenChange={setShowGiftModal}>
+        <DialogContent className="max-w-md bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black">Send Gift to {profile.displayName}</DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Show your appreciation during the live stream
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Gift Options */}
+            <div className="grid grid-cols-3 gap-3">
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'rose' ? 'border-pink-500 bg-pink-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('rose')}
+              >
+                <div className="text-2xl mb-2">🌹</div>
+                <div className="font-semibold text-black">Rose</div>
+                <div className="text-sm text-gray-600">$5</div>
+              </div>
+              
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'heart' ? 'border-red-500 bg-red-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('heart')}
+              >
+                <div className="text-2xl mb-2">💝</div>
+                <div className="font-semibold text-black">Heart</div>
+                <div className="text-sm text-gray-600">$10</div>
+              </div>
+              
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'crown' ? 'border-yellow-500 bg-yellow-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('crown')}
+              >
+                <div className="text-2xl mb-2">👑</div>
+                <div className="font-semibold text-black">Crown</div>
+                <div className="text-sm text-gray-600">$25</div>
+              </div>
+              
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'diamond' ? 'border-blue-500 bg-blue-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('diamond')}
+              >
+                <div className="text-2xl mb-2">💎</div>
+                <div className="font-semibold text-black">Diamond</div>
+                <div className="text-sm text-gray-600">$50</div>
+              </div>
+              
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'rocket' ? 'border-purple-500 bg-purple-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('rocket')}
+              >
+                <div className="text-2xl mb-2">🚀</div>
+                <div className="font-semibold text-black">Rocket</div>
+                <div className="text-sm text-gray-600">$100</div>
+              </div>
+              
+              <div 
+                className={`p-4 border-2 rounded-lg cursor-pointer text-center transition-colors ${
+                  selectedGift === 'star' ? 'border-orange-500 bg-orange-50' : 'border-gray-200'
+                }`}
+                onClick={() => setSelectedGift('star')}
+              >
+                <div className="text-2xl mb-2">⭐</div>
+                <div className="font-semibold text-black">Star</div>
+                <div className="text-sm text-gray-600">$250</div>
+              </div>
+            </div>
+            
+            {/* Gift Amount */}
+            {selectedGift && (
+              <div className="space-y-3">
+                <label className="block text-sm font-medium text-black">
+                  Quantity
+                </label>
+                <div className="flex items-center gap-3">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="border-black"
+                    onClick={() => setGiftAmount(Math.max(1, giftAmount - 1))}
+                  >
+                    -
+                  </Button>
+                  <span className="px-4 py-2 border border-black rounded text-center min-w-[60px]">
+                    {giftAmount}
+                  </span>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="border-black"
+                    onClick={() => setGiftAmount(giftAmount + 1)}
+                  >
+                    +
+                  </Button>
+                </div>
+                
+                <div className="text-center p-3 bg-gray-50 rounded-lg">
+                  <span className="text-lg font-bold text-black">
+                    Total: ${(() => {
+                      const prices = { rose: 5, heart: 10, crown: 25, diamond: 50, rocket: 100, star: 250 };
+                      return (prices[selectedGift] || 0) * giftAmount;
+                    })()}
+                  </span>
+                </div>
+              </div>
+            )}
+            
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <Button 
+                variant="outline" 
+                className="flex-1 border-black text-black"
+                onClick={() => {
+                  setShowGiftModal(false);
+                  setSelectedGift(null);
+                  setGiftAmount(1);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button 
+                className="flex-1 bg-green-600 text-white"
+                disabled={!selectedGift}
+                onClick={() => {
+                  // Handle gift sending logic here
+                  console.log(`Sending ${giftAmount} ${selectedGift} gift(s)`);
+                  setShowGiftModal(false);
+                  setSelectedGift(null);
+                  setGiftAmount(1);
+                }}
+              >
+                Send Gift
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
