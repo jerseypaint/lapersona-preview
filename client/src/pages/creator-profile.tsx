@@ -352,22 +352,22 @@ export default function CreatorProfilePage() {
             
             {/* Token Info (if exists) */}
             {token && (
-              <Card className="bg-black border-purple-500 text-white w-full md:w-64">
+              <Card className="bg-white border-black text-black w-full md:w-64">
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg flex items-center gap-2">
-                    <Coins className="h-5 w-5 text-purple-400" />
+                    <Coins className="h-5 w-5 text-black" />
                     Creator Token
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-gray-400">${token.symbol}</span>
+                      <span className="text-gray-600">${token.symbol}</span>
                       <span className="font-bold">${token.priceUsd.toFixed(4)}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400">24h</span>
-                      <span className={token.priceChange24h >= 0 ? "text-green-400" : "text-red-400"}>
+                      <span className="text-gray-600">24h</span>
+                      <span className={token.priceChange24h >= 0 ? "text-green-600" : "text-red-600"}>
                         {token.priceChange24h >= 0 ? "+" : ""}{token.priceChange24h.toFixed(2)}%
                       </span>
                     </div>
