@@ -813,7 +813,7 @@ export default function CreatorProfilePage() {
               
               {/* Featured Challenge */}
               <div className="bg-white border border-black">
-                <div className="p-6 border-b border-black bg-gradient-to-r from-purple-50 to-pink-50">
+                <div className="p-6 border-b border-black bg-white">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
