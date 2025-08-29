@@ -28,6 +28,7 @@ import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
 import kerbyMagazineCover from "@assets/Surface_155_Cover_KJR_Craig-Mcdean_00-2000x2719_1756497735282.jpg";
 import drop2CampaignNew from "@assets/Screenshot 2025-08-29 at 4.00.48 PM_1756498106671.png";
+import usomadFilm from "@assets/Screenshot 2025-08-29 at 4.08.58 PM_1756498158366.png";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
@@ -182,15 +183,15 @@ export default function CreatorProfilePage() {
       id: "post-3",
       creatorId: "creator-123",
       type: "photo",
-      content: "Sustainable fashion is the future! Here's a sneak peek at my new eco-friendly fabric collection. Made from 100% recycled materials 🌱",
-      media: [fashionRunwayImage3],
-      likeCount: 3892,
-      commentCount: 445,
-      shareCount: 278,
-      saveCount: 891,
+      content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond and his groundbreaking brand, PYER MOSS. Told in four acts, each symbolizing a stage of healing from personal trauma, the film blends raw documentary footage, scripted satire, surreal shorts, live musical performance, and immersive theater to explore themes of fame, authenticity, mental health, and identity. The film will highlight all objects available, including those in drops 1-4. 🎬 #USOMAD #PyerMoss #DocumentaryFilm #Innovation",
+      media: [usomadFilm],
+      likeCount: 7234,
+      commentCount: 856,
+      shareCount: 445,
+      saveCount: 1245,
       isLiked: false,
       isSaved: true,
-      createdAt: "2024-08-26T16:45:00Z"
+      createdAt: "2024-08-29T16:08:00Z"
     }
   ];
   
