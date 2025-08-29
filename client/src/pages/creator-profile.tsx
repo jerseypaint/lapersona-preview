@@ -499,7 +499,7 @@ export default function CreatorProfilePage() {
                       <img 
                         src={post.media[0]} 
                         alt="Post" 
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-contain bg-gray-50"
                       />
                       {post.type === "video" && (
                         <div className="absolute inset-0 flex items-center justify-center bg-black/30">
