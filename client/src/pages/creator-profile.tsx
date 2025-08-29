@@ -29,6 +29,7 @@ import personaMagazineImage from "@assets/persona-magazine.png";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
+import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 
 interface CreatorProfile {
   id: string;
@@ -298,8 +299,8 @@ export default function CreatorProfilePage() {
       {/* Cover Image */}
       <div className="relative h-64 md:h-80 bg-black border-b border-black">
         <img 
-          src={pyerMossImage} 
-          alt="PYER MOSS" 
+          src={pyerMossCouture2} 
+          alt="PYER MOSS COUTURE 2" 
           className="w-full h-full object-cover"
         />
         {/* Overlay for text visibility */}
