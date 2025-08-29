@@ -31,6 +31,7 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
+import drop2Campaign from "@assets/Screenshot 2025-08-29 at 3.38.22 PM_1756497652145.png";
 
 interface CreatorProfile {
   id: string;
@@ -164,16 +165,16 @@ export default function CreatorProfilePage() {
     {
       id: "post-2",
       creatorId: "creator-123",
-      type: "video",
-      content: "Behind the scenes of today's photoshoot! The energy was incredible and I'm so excited to share the final results soon 📸✨",
-      media: [fashionRunwayImage2],
-      likeCount: 4521,
-      commentCount: 189,
-      shareCount: 156,
-      saveCount: 234,
+      type: "photo",
+      content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
+      media: [drop2Campaign],
+      likeCount: 5847,
+      commentCount: 392,
+      shareCount: 234,
+      saveCount: 789,
       isLiked: true,
-      isSaved: true,
-      createdAt: "2024-08-27T10:15:00Z"
+      isSaved: false,
+      createdAt: "2024-08-29T12:00:00Z"
     },
     {
       id: "post-3",
