@@ -485,7 +485,7 @@ export default function CreatorProfilePage() {
           <TabsList className="bg-white border-black mb-6 text-black">
             <TabsTrigger value="posts">Posts</TabsTrigger>
             <TabsTrigger value="shop">Shop</TabsTrigger>
-            <TabsTrigger value="fundraisers">Fundraisers</TabsTrigger>
+            <TabsTrigger value="fundraisers">Charity</TabsTrigger>
             <TabsTrigger value="challenges">Challenges & Rewards</TabsTrigger>
             <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
             <TabsTrigger value="watch-party">Watch Party</TabsTrigger>
