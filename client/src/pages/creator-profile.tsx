@@ -4277,8 +4277,8 @@ export default function CreatorProfilePage() {
                   window.open(`https://twitter.com/intent/tweet?text=Check out ${profile.displayName} on FashionSense&url=${encodeURIComponent(window.location.href)}`, '_blank');
                 }}
               >
-                <div className="text-2xl">🐦</div>
-                <span className="text-sm">Twitter</span>
+                <div className="text-2xl">𝕏</div>
+                <span className="text-sm">X</span>
               </Button>
               
               <Button
