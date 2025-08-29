@@ -21,7 +21,7 @@ import {
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy,
   Radio, Mic, MicOff, Monitor, MonitorSpeaker, Play, Send,
-  HelpCircle, Tag, Paperclip, Smile
+  HelpCircle, Tag, Paperclip, Smile, GraduationCap, Leaf
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -769,10 +769,399 @@ export default function CreatorProfilePage() {
           </TabsContent>
           
           <TabsContent value="fundraisers">
-            <div className="text-center py-12">
-              <Target className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Fundraisers Coming Soon</h3>
-              <p className="text-gray-600">Creator fundraisers will be available soon</p>
+            <div className="space-y-6">
+              {/* Fundraisers Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <Target className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Fashion for Good</h3>
+                    <Badge className="bg-green-600 text-white">5 Active</Badge>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Raised: <span className="font-semibold text-black">$47,328</span>
+                  </div>
+                </div>
+                
+                <p className="text-gray-600 mb-4">
+                  Supporting meaningful causes through fashion. Join Sophia's community in making a positive impact worldwide.
+                </p>
+                
+                <div className="flex items-center gap-6">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">5</div>
+                    <div className="text-sm text-gray-600">Active Campaigns</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">1,893</div>
+                    <div className="text-sm text-gray-600">Contributors</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">$47.3K</div>
+                    <div className="text-sm text-gray-600">Total Raised</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Featured Fundraiser */}
+              <div className="bg-white border border-black">
+                <div className="p-6 border-b border-black bg-white">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                        <Heart className="h-8 w-8 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold text-black">Fashion Emergency Relief Fund</h4>
+                        <p className="text-sm text-gray-600">Supporting fashion workers affected by natural disasters</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-medium mb-2">
+                        URGENT
+                      </div>
+                      <div className="text-lg font-bold text-black">$25,000 Goal</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-red-600">$18,450</div>
+                      <div className="text-sm text-gray-600">Raised</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-red-600">567</div>
+                      <div className="text-sm text-gray-600">Donors</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-red-600">12</div>
+                      <div className="text-sm text-gray-600">Days Left</div>
+                    </div>
+                  </div>
+                  
+                  <div className="w-full bg-gray-200 rounded-full h-3 mb-4">
+                    <div className="bg-red-600 h-3 rounded-full" style={{width: '74%'}}></div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <Button className="bg-red-600 text-white">
+                        <Heart className="h-4 w-4 mr-2" />
+                        Donate Now
+                      </Button>
+                      <Button variant="outline" className="border-black text-black">
+                        <Share2 className="h-4 w-4 mr-2" />
+                        Share Campaign
+                      </Button>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      74% of goal reached
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Campaign Details */}
+                <div className="p-6">
+                  <h5 className="font-semibold text-black mb-3">How Your Donation Helps:</h5>
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>$50 provides emergency clothing supplies for one worker</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>$100 covers temporary housing assistance for displaced families</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>$250 funds job training and placement programs</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>$500 supports small fashion business recovery grants</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              {/* Active Fundraisers Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Fundraiser 1 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <GraduationCap className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Fashion Education Fund</h4>
+                        <p className="text-sm text-gray-600">Scholarships for aspiring designers</p>
+                      </div>
+                      <Badge className="bg-blue-600 text-white">EDUCATION</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$8,750</div>
+                      <div className="text-sm text-gray-600">of $15,000</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '58%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600 mb-3">
+                      <span>287 donors</span>
+                      <span>25 days left</span>
+                    </div>
+                    
+                    <div className="text-xs text-gray-600 mb-3">
+                      Supporting 12 students with fashion school tuition and supplies
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-blue-600 text-white">
+                      <GraduationCap className="h-4 w-4 mr-2" />
+                      Support Education
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Fundraiser 2 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Leaf className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Sustainable Fashion Initiative</h4>
+                        <p className="text-sm text-gray-600">Supporting eco-friendly practices</p>
+                      </div>
+                      <Badge className="bg-green-600 text-white">ECO</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$12,340</div>
+                      <div className="text-sm text-gray-600">of $20,000</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '62%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600 mb-3">
+                      <span>456 donors</span>
+                      <span>18 days left</span>
+                    </div>
+                    
+                    <div className="text-xs text-gray-600 mb-3">
+                      Funding recycling programs and sustainable material research
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-green-600 text-white">
+                      <Leaf className="h-4 w-4 mr-2" />
+                      Go Green
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Fundraiser 3 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-purple-600 rounded-lg flex items-center justify-center">
+                        <Users className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Women in Fashion</h4>
+                        <p className="text-sm text-gray-600">Empowering female entrepreneurs</p>
+                      </div>
+                      <Badge className="bg-purple-600 text-white">EMPOWERMENT</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$6,890</div>
+                      <div className="text-sm text-gray-600">of $10,000</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-purple-600 h-2 rounded-full" style={{width: '69%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600 mb-3">
+                      <span>203 donors</span>
+                      <span>30 days left</span>
+                    </div>
+                    
+                    <div className="text-xs text-gray-600 mb-3">
+                      Providing microloans and mentorship for women-owned fashion businesses
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-purple-600 text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Empower Women
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Fundraiser 4 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
+                        <Globe className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Global Fashion Relief</h4>
+                        <p className="text-sm text-gray-600">Supporting communities worldwide</p>
+                      </div>
+                      <Badge className="bg-orange-600 text-white">GLOBAL</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$3,450</div>
+                      <div className="text-sm text-gray-600">of $8,000</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-orange-600 h-2 rounded-full" style={{width: '43%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600 mb-3">
+                      <span>128 donors</span>
+                      <span>22 days left</span>
+                    </div>
+                    
+                    <div className="text-xs text-gray-600 mb-3">
+                      Providing clothing and resources to underserved communities globally
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-orange-600 text-white">
+                      <Globe className="h-4 w-4 mr-2" />
+                      Help Globally
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Top Donors */}
+              <div className="bg-white border border-black p-6">
+                <h4 className="text-lg font-semibold text-black mb-4">Top Contributors This Month</h4>
+                
+                <div className="space-y-4">
+                  {/* Donor 1 */}
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-gold-50 to-yellow-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      1
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      A
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">Anonymous Supporter</span>
+                        <Badge className="bg-yellow-600 text-white text-xs">PLATINUM</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Donated to 4 campaigns • $5,000 total</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-yellow-600">$5,000</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                  
+                  {/* Donor 2 */}
+                  <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      2
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      F
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">Fashion_Lover_NYC</span>
+                        <Badge className="bg-gray-400 text-white text-xs">GOLD</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Donated to 3 campaigns • $2,500 total</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-gray-600">$2,500</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                  
+                  {/* Donor 3 */}
+                  <div className="flex items-center gap-4 p-4 bg-orange-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      3
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      S
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">StyleSupporter</span>
+                        <Badge className="bg-orange-600 text-white text-xs">SILVER</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Donated to 2 campaigns • $1,200 total</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-orange-600">$1,200</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-6 text-center">
+                  <Button variant="outline" className="border-black text-black">
+                    View All Donors
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Impact Report */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center gap-3 mb-6">
+                  <Award className="h-6 w-6 text-black" />
+                  <h4 className="text-lg font-semibold text-black">Impact Report</h4>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="text-center p-4 bg-blue-50 rounded-lg border border-black">
+                    <div className="text-2xl font-bold text-blue-600 mb-2">47</div>
+                    <div className="text-sm text-gray-600">Students Supported</div>
+                  </div>
+                  <div className="text-center p-4 bg-green-50 rounded-lg border border-black">
+                    <div className="text-2xl font-bold text-green-600 mb-2">1,250</div>
+                    <div className="text-sm text-gray-600">Trees Planted</div>
+                  </div>
+                  <div className="text-center p-4 bg-purple-50 rounded-lg border border-black">
+                    <div className="text-2xl font-bold text-purple-600 mb-2">89</div>
+                    <div className="text-sm text-gray-600">Women Empowered</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Start Fundraiser */}
+              <div className="bg-white border border-black p-6">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Plus className="h-8 w-8 text-white" />
+                  </div>
+                  <h4 className="text-lg font-semibold text-black mb-2">Start Your Own Fundraiser</h4>
+                  <p className="text-gray-600 mb-4">
+                    Create a campaign to support causes you care about
+                  </p>
+                  <Button className="bg-black text-white">
+                    <Target className="h-4 w-4 mr-2" />
+                    Create Fundraiser
+                  </Button>
+                </div>
+              </div>
             </div>
           </TabsContent>
           
