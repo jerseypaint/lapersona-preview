@@ -4288,7 +4288,7 @@ export default function CreatorProfilePage() {
                   window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank');
                 }}
               >
-                <div className="text-2xl">📘</div>
+                <div className="text-2xl">f</div>
                 <span className="text-sm">Facebook</span>
               </Button>
             </div>
