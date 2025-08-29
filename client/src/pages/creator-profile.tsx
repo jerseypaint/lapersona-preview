@@ -33,8 +33,8 @@ import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 // Using the server static route for the uploaded images
-const drop2ImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756500392269.png";
-const usomadFilmImageUrl = "/attached_assets/Surface_155_Cover_KJR_Craig-Mcdean_00-2000x2719_1756497735282.jpg";
+const drop2ImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756502066699.png";
+const usomadFilmImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756502070877.png";
 
 interface CreatorProfile {
   id: string;
