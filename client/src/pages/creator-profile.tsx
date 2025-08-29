@@ -511,10 +511,250 @@ export default function CreatorProfilePage() {
           
           {/* Shop Tab */}
           <TabsContent value="shop">
-            <div className="text-center py-12">
-              <ShoppingBag className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Shop Coming Soon</h3>
-              <p className="text-gray-600">Creator shops will be available soon</p>
+            <div className="space-y-6">
+              {/* Shop Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <ShoppingBag className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Sophia's Shop</h3>
+                    <Badge className="bg-black text-white">24 Items</Badge>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Revenue: <span className="font-semibold text-black">$12,847</span>
+                  </div>
+                </div>
+                
+                <p className="text-gray-600 mb-4">
+                  Curated fashion pieces personally selected by Sophia Chen. From luxury accessories to vintage finds.
+                </p>
+                
+                <div className="flex items-center gap-6">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">24</div>
+                    <div className="text-sm text-gray-600">Products</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">1,247</div>
+                    <div className="text-sm text-gray-600">Sales</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">4.8★</div>
+                    <div className="text-sm text-gray-600">Rating</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Shop Categories */}
+              <div className="bg-white border border-black p-6">
+                <h4 className="text-lg font-semibold text-black mb-4">Shop by Category</h4>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <Button variant="outline" className="border-black text-black p-4 h-auto flex flex-col gap-2">
+                    <Crown className="h-6 w-6" />
+                    <span className="text-sm">Luxury</span>
+                  </Button>
+                  <Button variant="outline" className="border-black text-black p-4 h-auto flex flex-col gap-2">
+                    <Sparkles className="h-6 w-6" />
+                    <span className="text-sm">Vintage</span>
+                  </Button>
+                  <Button variant="outline" className="border-black text-black p-4 h-auto flex flex-col gap-2">
+                    <Star className="h-6 w-6" />
+                    <span className="text-sm">Accessories</span>
+                  </Button>
+                  <Button variant="outline" className="border-black text-black p-4 h-auto flex flex-col gap-2">
+                    <Heart className="h-6 w-6" />
+                    <span className="text-sm">Featured</span>
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Product Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Product 1 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Crown className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 left-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      BESTSELLER
+                    </div>
+                    <div className="absolute top-2 right-2 bg-black text-white px-2 py-1 rounded text-xs font-medium">
+                      -20%
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Vintage Chanel Bag</h4>
+                    <p className="text-sm text-gray-600 mb-3">Authentic 1990s quilted leather handbag</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$1,280</span>
+                        <span className="text-sm text-gray-500 line-through">$1,600</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.9</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Product 2 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Sparkles className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 left-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      NEW
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Designer Silk Scarf</h4>
+                    <p className="text-sm text-gray-600 mb-3">Limited edition print by emerging artist</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$285</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.7</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Product 3 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Star className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Gold Statement Earrings</h4>
+                    <p className="text-sm text-gray-600 mb-3">Hand-crafted 18k gold plated jewelry</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$145</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.6</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Product 4 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Heart className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 left-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      LIMITED
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Vintage Denim Jacket</h4>
+                    <p className="text-sm text-gray-600 mb-3">1980s authentic Levi's oversized fit</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$198</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.8</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Product 5 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Zap className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Designer Sunglasses</h4>
+                    <p className="text-sm text-gray-600 mb-3">Italian crafted with UV protection</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$320</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.5</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Product 6 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gray-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Rocket className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 left-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      HOT
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Luxury Watch</h4>
+                    <p className="text-sm text-gray-600 mb-3">Swiss made automatic movement</p>
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-lg font-bold text-black">$2,450</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 fill-current text-yellow-500" />
+                        <span className="text-sm text-gray-600">4.9</span>
+                      </div>
+                    </div>
+                    <Button className="w-full bg-black text-white">
+                      Add to Cart
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Load More */}
+              <div className="text-center">
+                <Button variant="outline" className="border-black text-black">
+                  Load More Products
+                </Button>
+              </div>
             </div>
           </TabsContent>
           
