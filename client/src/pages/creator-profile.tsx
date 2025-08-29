@@ -26,6 +26,7 @@ import {
 import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
+import kerbyMagazineCover from "@assets/Surface_155_Cover_KJR_Craig-Mcdean_00-2000x2719_1756497735282.jpg";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
@@ -325,7 +326,7 @@ export default function CreatorProfilePage() {
             {/* Avatar */}
             <div className="relative">
               <Avatar className="h-32 w-32 border-4 border-black">
-                <AvatarImage src={personaMagazineImage} />
+                <AvatarImage src={kerbyMagazineCover} />
                 <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
               </Avatar>
               {profile.isVerified && (
