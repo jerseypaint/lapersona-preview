@@ -1288,9 +1288,6 @@ export default function CreatorProfilePage() {
                 <div className="p-6 border-b border-black bg-white">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
-                        <Crown className="h-8 w-8 text-white" />
-                      </div>
                       <div>
                         <h4 className="text-xl font-bold text-black">Winter Style Challenge</h4>
                         <p className="text-sm text-gray-600">Create the perfect winter outfit under $500</p>
