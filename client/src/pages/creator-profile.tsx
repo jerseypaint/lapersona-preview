@@ -27,6 +27,7 @@ import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
+import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 
 interface CreatorProfile {
   id: string;
@@ -159,7 +160,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "video",
       content: "Behind the scenes of today's photoshoot! The energy was incredible and I'm so excited to share the final results soon 📸✨",
-      media: ["https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=600&fit=crop"],
+      media: [fashionRunwayImage2],
       likeCount: 4521,
       commentCount: 189,
       shareCount: 156,
