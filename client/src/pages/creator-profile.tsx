@@ -28,6 +28,7 @@ import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
+import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 
 interface CreatorProfile {
   id: string;
@@ -174,7 +175,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "Sustainable fashion is the future! Here's a sneak peek at my new eco-friendly fabric collection. Made from 100% recycled materials 🌱",
-      media: ["https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&h=600&fit=crop"],
+      media: [fashionRunwayImage3],
       likeCount: 3892,
       commentCount: 445,
       shareCount: 278,
