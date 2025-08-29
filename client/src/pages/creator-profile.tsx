@@ -411,7 +411,7 @@ export default function CreatorProfilePage() {
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-white text-white hover:bg-white hover:text-black"
+                      className="border-black text-black hover:bg-black hover:text-white"
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
                       Message
