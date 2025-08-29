@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -99,7 +99,7 @@ export default function CreatorProfilePage() {
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [purchaseStep, setPurchaseStep] = useState("amount"); // amount, payment, confirm, success
   const [showGiftModal, setShowGiftModal] = useState(false);
-  const [selectedGift, setSelectedGift] = useState(null);
+  const [selectedGift, setSelectedGift] = useState<string | null>(null);
   const [giftAmount, setGiftAmount] = useState(1);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [fundraiserStep, setFundraiserStep] = useState("basic"); // basic, details, media, preview, success
@@ -3671,8 +3671,8 @@ export default function CreatorProfilePage() {
                 <div className="text-center p-3 bg-gray-50 rounded-lg">
                   <span className="text-lg font-bold text-black">
                     Total: ${(() => {
-                      const prices = { rose: 5, heart: 10, crown: 25, diamond: 50, rocket: 100, star: 250 };
-                      return (prices[selectedGift] || 0) * giftAmount;
+                      const prices: Record<string, number> = { rose: 5, heart: 10, crown: 25, diamond: 50, rocket: 100, star: 250 };
+                      return (prices[selectedGift as string] || 0) * giftAmount;
                     })()}
                   </span>
                 </div>
