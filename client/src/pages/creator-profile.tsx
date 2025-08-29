@@ -325,7 +325,7 @@ export default function CreatorProfilePage() {
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
             {/* Avatar */}
             <div className="relative">
-              <Avatar className="h-32 w-32 border-4 border-black">
+              <Avatar className="h-32 w-32 border-4 border-black rounded-lg">
                 <AvatarImage src={kerbyMagazineCover} />
                 <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
               </Avatar>
