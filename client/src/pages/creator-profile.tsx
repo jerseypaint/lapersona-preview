@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
+import personaMagazineImage from "@assets/persona-magazine.png";
 
 interface CreatorProfile {
   id: string;
@@ -323,7 +324,7 @@ export default function CreatorProfilePage() {
             {/* Avatar */}
             <div className="relative">
               <Avatar className="h-32 w-32 border-4 border-black">
-                <AvatarImage src="https://images.unsplash.com/photo-1581701391346-4e5b0da49af3?w=400&h=400&fit=crop&crop=face" />
+                <AvatarImage src={personaMagazineImage} />
                 <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
               </Avatar>
               {profile.isVerified && (
