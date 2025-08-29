@@ -112,6 +112,9 @@ export default function CreatorProfilePage() {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [fundraiserStep, setFundraiserStep] = useState("basic"); // basic, details, media, preview, success
+  const [messageText, setMessageText] = useState("");
+  const [messageType, setMessageType] = useState("direct"); // direct, public
+  const [messageSent, setMessageSent] = useState(false);
   const [fundraiserData, setFundraiserData] = useState({
     title: "",
     category: "",
@@ -3946,6 +3949,370 @@ export default function CreatorProfilePage() {
                 Send Gift
               </Button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Message Modal */}
+      <Dialog open={showMessageModal} onOpenChange={setShowMessageModal}>
+        <DialogContent className="max-w-md bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black">Message {profile.displayName}</DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Send a direct message to connect with this creator
+            </DialogDescription>
+          </DialogHeader>
+          
+          {!messageSent ? (
+            <div className="space-y-6">
+              {/* Message Type Selection */}
+              <div className="space-y-3">
+                <label className="block text-sm font-medium text-black">
+                  Message Type
+                </label>
+                <div className="flex gap-2">
+                  <Button
+                    variant={messageType === "direct" ? "default" : "outline"}
+                    size="sm"
+                    className={messageType === "direct" ? "bg-black text-white" : "border-black text-black"}
+                    onClick={() => setMessageType("direct")}
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    Direct Message
+                  </Button>
+                  <Button
+                    variant={messageType === "public" ? "default" : "outline"}
+                    size="sm"
+                    className={messageType === "public" ? "bg-black text-white" : "border-black text-black"}
+                    onClick={() => setMessageType("public")}
+                  >
+                    <Globe className="h-4 w-4 mr-2" />
+                    Public Comment
+                  </Button>
+                </div>
+              </div>
+
+              {/* Quick Message Templates */}
+              <div className="space-y-3">
+                <label className="block text-sm font-medium text-black">
+                  Quick Templates
+                </label>
+                <div className="grid grid-cols-1 gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-gray-300 text-gray-700 text-left justify-start h-auto py-2"
+                    onClick={() => setMessageText("Hi! I love your work and would love to collaborate on a project. Let's connect!")}
+                  >
+                    💼 Collaboration Inquiry
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-gray-300 text-gray-700 text-left justify-start h-auto py-2"
+                    onClick={() => setMessageText("Your latest collection is absolutely stunning! Can you tell me more about your design process?")}
+                  >
+                    ✨ Design Compliment
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-gray-300 text-gray-700 text-left justify-start h-auto py-2"
+                    onClick={() => setMessageText("I'm interested in purchasing some pieces from your collection. Do you have any upcoming drops planned?")}
+                  >
+                    🛍️ Purchase Inquiry
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-gray-300 text-gray-700 text-left justify-start h-auto py-2"
+                    onClick={() => setMessageText("I'd love to feature your work in our publication. Would you be interested in an interview?")}
+                  >
+                    📰 Media Request
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Message Input */}
+              <div className="space-y-3">
+                <label className="block text-sm font-medium text-black">
+                  Your Message
+                </label>
+                <Textarea
+                  value={messageText}
+                  onChange={(e) => setMessageText(e.target.value)}
+                  placeholder={messageType === "direct" 
+                    ? "Write your direct message here..." 
+                    : "Write your public comment here..."
+                  }
+                  className="min-h-[100px] border-black focus:border-black"
+                  maxLength={500}
+                />
+                <div className="text-xs text-gray-500 text-right">
+                  {messageText.length}/500 characters
+                </div>
+              </div>
+
+              {/* Privacy Notice */}
+              <div className="bg-blue-50 border border-blue-300 p-3 rounded-lg">
+                <div className="flex items-start gap-2">
+                  <Shield className="h-4 w-4 text-blue-600 mt-0.5" />
+                  <div className="text-xs text-blue-800">
+                    {messageType === "direct" ? (
+                      <p><strong>Private Message:</strong> Only you and {profile.displayName} will see this message. Messages are encrypted for privacy.</p>
+                    ) : (
+                      <p><strong>Public Comment:</strong> This message will be visible to other followers and may appear on {profile.displayName}'s public feed.</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => {
+                    setShowMessageModal(false);
+                    setMessageText("");
+                    setMessageType("direct");
+                    setMessageSent(false);
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  disabled={!messageText.trim()}
+                  onClick={() => {
+                    // Handle message sending logic here
+                    console.log(`Sending ${messageType} message: ${messageText}`);
+                    setMessageSent(true);
+                  }}
+                >
+                  <Send className="h-4 w-4 mr-2" />
+                  Send Message
+                </Button>
+              </div>
+            </div>
+          ) : (
+            /* Success State */
+            <div className="space-y-6 text-center py-6">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <MessageCircle className="h-8 w-8 text-green-600" />
+              </div>
+              
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold text-black">Message Sent!</h3>
+                <p className="text-gray-600">
+                  {messageType === "direct" 
+                    ? `Your private message has been sent to ${profile.displayName}. They'll be notified and can respond directly.`
+                    : `Your public comment has been posted to ${profile.displayName}'s feed. Other followers can now see and interact with it.`
+                  }
+                </p>
+              </div>
+
+              {/* Additional Actions */}
+              <div className="space-y-3">
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => {
+                    setShowMessageModal(false);
+                    setMessageText("");
+                    setMessageType("direct");
+                    setMessageSent(false);
+                  }}
+                >
+                  Done
+                </Button>
+                <Button 
+                  variant="outline"
+                  className="w-full border-black text-black"
+                  onClick={() => {
+                    setMessageText("");
+                    setMessageSent(false);
+                  }}
+                >
+                  Send Another Message
+                </Button>
+              </div>
+
+              {/* Follow-up Suggestions */}
+              <div className="bg-gray-50 border border-gray-300 p-3 rounded-lg text-left">
+                <h4 className="font-medium text-black mb-2">What's Next?</h4>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li>• Turn on notifications to get updates from {profile.displayName}</li>
+                  <li>• Follow their other social media accounts</li>
+                  <li>• Check out their shop for exclusive pieces</li>
+                  <li>• Join their live streams and watch parties</li>
+                </ul>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Subscription Modal */}
+      <Dialog open={showSubscriptionModal} onOpenChange={setShowSubscriptionModal}>
+        <DialogContent className="max-w-md bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black">Subscribe to {profile.displayName}</DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Get exclusive access to premium content and perks
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Subscription Tiers */}
+            <div className="space-y-4">
+              <div className="border-2 border-black bg-white p-4 rounded-lg">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <Star className="h-5 w-5 text-black" />
+                    <h4 className="font-bold text-black">Premium Access</h4>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-black">$9.99</div>
+                    <div className="text-sm text-gray-600">/month</div>
+                  </div>
+                </div>
+                
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li className="flex items-start gap-2">
+                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                    <span>Exclusive behind-the-scenes content</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                    <span>Early access to new collections</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                    <span>Direct messaging with creator</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                    <span>Subscriber-only live streams</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                    <span>20% discount on all shop items</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <Button 
+                variant="outline" 
+                className="flex-1 border-black text-black"
+                onClick={() => setShowSubscriptionModal(false)}
+              >
+                Cancel
+              </Button>
+              <Button 
+                className="flex-1 bg-black text-white"
+                onClick={() => {
+                  // Handle subscription logic here
+                  console.log("Starting subscription process");
+                  setShowSubscriptionModal(false);
+                }}
+              >
+                <Crown className="h-4 w-4 mr-2" />
+                Subscribe Now
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Share Modal */}
+      <Dialog open={showShareModal} onOpenChange={setShowShareModal}>
+        <DialogContent className="max-w-md bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black">Share {profile.displayName}'s Profile</DialogTitle>
+            <DialogDescription className="text-gray-600">
+              Help others discover this amazing creator
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Share Options */}
+            <div className="grid grid-cols-2 gap-3">
+              <Button
+                variant="outline"
+                className="border-black text-black p-4 h-auto flex flex-col gap-2"
+                onClick={() => {
+                  navigator.clipboard.writeText(window.location.href);
+                  toast({ title: "Link copied!", description: "Profile link copied to clipboard" });
+                }}
+              >
+                <div className="text-2xl">🔗</div>
+                <span className="text-sm">Copy Link</span>
+              </Button>
+              
+              <Button
+                variant="outline"
+                className="border-black text-black p-4 h-auto flex flex-col gap-2"
+                onClick={() => {
+                  const shareData = {
+                    title: `Check out ${profile.displayName} on FashionSense`,
+                    text: `${profile.displayName} - ${profile.bio}`,
+                    url: window.location.href
+                  };
+                  if (navigator.share) {
+                    navigator.share(shareData);
+                  }
+                }}
+              >
+                <div className="text-2xl">📱</div>
+                <span className="text-sm">Share</span>
+              </Button>
+              
+              <Button
+                variant="outline"
+                className="border-black text-black p-4 h-auto flex flex-col gap-2"
+                onClick={() => {
+                  window.open(`https://twitter.com/intent/tweet?text=Check out ${profile.displayName} on FashionSense&url=${encodeURIComponent(window.location.href)}`, '_blank');
+                }}
+              >
+                <div className="text-2xl">🐦</div>
+                <span className="text-sm">Twitter</span>
+              </Button>
+              
+              <Button
+                variant="outline"
+                className="border-black text-black p-4 h-auto flex flex-col gap-2"
+                onClick={() => {
+                  window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`, '_blank');
+                }}
+              >
+                <div className="text-2xl">📘</div>
+                <span className="text-sm">Facebook</span>
+              </Button>
+            </div>
+            
+            {/* Quick Actions */}
+            <div className="space-y-3">
+              <Button 
+                variant="outline"
+                className="w-full border-black text-black"
+                onClick={() => {
+                  // Generate QR code or similar
+                  console.log("Generating QR code");
+                }}
+              >
+                Generate QR Code
+              </Button>
+            </div>
+            
+            <Button 
+              className="w-full bg-black text-white"
+              onClick={() => setShowShareModal(false)}
+            >
+              Done
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
