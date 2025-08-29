@@ -24,6 +24,7 @@ import {
   HelpCircle, Tag, Paperclip, Smile, GraduationCap, Leaf
 } from "lucide-react";
 import { motion } from "framer-motion";
+import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 
 interface CreatorProfile {
   id: string;
@@ -288,18 +289,26 @@ export default function CreatorProfilePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Cover Image */}
-      <div className="relative h-64 md:h-80 bg-gradient-to-br from-gray-200 via-gray-100 to-white border-b border-black">
-        {profile.coverImage && (
-          <img 
-            src={profile.coverImage} 
-            alt="Cover" 
-            className="w-full h-full object-cover opacity-80"
-          />
-        )}
+      <div className="relative h-64 md:h-80 bg-black border-b border-black">
+        <img 
+          src={pyerMossImage} 
+          alt="PYER MOSS" 
+          className="w-full h-full object-cover"
+        />
+        {/* Overlay for text visibility */}
+        <div className="absolute inset-0 bg-black/20"></div>
+        
+        {/* PYER MOSS Text Overlay */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <h1 className="text-6xl md:text-8xl font-bold text-white tracking-widest drop-shadow-2xl">
+            PYER MOSS
+          </h1>
+        </div>
+        
         {isOwnProfile && (
           <Button 
             size="sm"
-            className="absolute top-4 right-4 bg-black/50 text-white hover:bg-black/70"
+            className="absolute top-4 right-4 bg-black/70 text-white hover:bg-black/90 border border-white"
           >
             <Camera className="h-4 w-4 mr-2" />
             Edit Cover
