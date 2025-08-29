@@ -32,8 +32,9 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
-import drop2Image from "@assets/Screenshot 2025-08-29 at 4.00.48 PM_1756499339637.png";
-import usomadFilmImage from "@assets/Screenshot 2025-08-29 at 4.08.58 PM_1756499344313.png";
+// Using the correct filenames for the uploaded images
+const drop2ImageUrl = "/@fs/home/runner/workspace/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756499339637.png";
+const usomadFilmImageUrl = "/@fs/home/runner/workspace/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756499344313.png";
 
 interface CreatorProfile {
   id: string;
@@ -169,7 +170,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
-      media: [drop2Image],
+      media: [drop2ImageUrl],
       likeCount: 5847,
       commentCount: 392,
       shareCount: 234,
@@ -183,7 +184,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond and his groundbreaking brand, PYER MOSS. Told in four acts, each symbolizing a stage of healing from personal trauma, the film blends raw documentary footage, scripted satire, surreal shorts, live musical performance, and immersive theater to explore themes of fame, authenticity, mental health, and identity. The film will highlight all objects available, including those in drops 1-4. 🎬 #USOMAD #PyerMoss #DocumentaryFilm #Innovation",
-      media: [usomadFilmImage],
+      media: [usomadFilmImageUrl],
       likeCount: 7234,
       commentCount: 856,
       shareCount: 445,
