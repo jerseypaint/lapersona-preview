@@ -33,8 +33,8 @@ import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 // Using the server static route for the uploaded images
-const drop2ImageUrl = "/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756500392269.png";
-const usomadFilmImageUrl = "/attached_assets/Screenshot%202025-08-29%20at%204.08.58%20PM_1756499344313.png";
+const drop2ImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756500392269.png";
+const usomadFilmImageUrl = "/attached_assets/Surface_155_Cover_KJR_Craig-Mcdean_00-2000x2719_1756497735282.jpg";
 
 interface CreatorProfile {
   id: string;
@@ -186,7 +186,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
-      media: ["/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756501052866.png"],
+      media: [drop2ImageUrl],
       likeCount: 5847,
       commentCount: 392,
       shareCount: 234,
