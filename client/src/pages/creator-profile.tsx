@@ -33,8 +33,8 @@ import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 // Using the server static route for the uploaded images
-const drop2ImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756500392269.png";
-const usomadFilmImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756499344313.png";
+const drop2ImageUrl = "/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756500392269.png";
+const usomadFilmImageUrl = "/attached_assets/Screenshot%202025-08-29%20at%204.08.58%20PM_1756499344313.png";
 
 interface CreatorProfile {
   id: string;
