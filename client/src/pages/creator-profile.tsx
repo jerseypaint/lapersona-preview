@@ -1267,32 +1267,32 @@ export default function CreatorProfilePage() {
                   </div>
                   
                   {/* Featured Challenge Reward Breakdown */}
-                  <div className="bg-purple-50 border border-purple-200 rounded-lg p-4 mb-4">
+                  <div className="bg-white border border-black rounded-lg p-4 mb-4">
                     <h5 className="font-semibold text-black mb-3 text-center">💰 FEATURED CHALLENGE REWARDS 💰</h5>
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-                      <div className="text-center bg-purple-100 rounded-lg p-3">
-                        <div className="text-lg font-bold text-purple-600">$2,500</div>
-                        <div className="text-xs text-purple-700 font-medium">🥇 1st Place</div>
+                      <div className="text-center bg-white border border-black rounded-lg p-3">
+                        <div className="text-lg font-bold text-black">$2,500</div>
+                        <div className="text-xs text-black font-medium">🥇 1st Place</div>
                         <div className="text-xs text-gray-600">+ Featured Story</div>
                       </div>
-                      <div className="text-center bg-purple-100 rounded-lg p-3">
-                        <div className="text-lg font-bold text-purple-600">$1,500</div>
-                        <div className="text-xs text-purple-700 font-medium">🥈 2nd Place</div>
+                      <div className="text-center bg-white border border-black rounded-lg p-3">
+                        <div className="text-lg font-bold text-black">$1,500</div>
+                        <div className="text-xs text-black font-medium">🥈 2nd Place</div>
                         <div className="text-xs text-gray-600">+ Spotlight</div>
                       </div>
-                      <div className="text-center bg-purple-100 rounded-lg p-3">
-                        <div className="text-lg font-bold text-purple-600">$800</div>
-                        <div className="text-xs text-purple-700 font-medium">🥉 3rd Place</div>
+                      <div className="text-center bg-white border border-black rounded-lg p-3">
+                        <div className="text-lg font-bold text-black">$800</div>
+                        <div className="text-xs text-black font-medium">🥉 3rd Place</div>
                         <div className="text-xs text-gray-600">+ Profile Badge</div>
                       </div>
-                      <div className="text-center bg-purple-100 rounded-lg p-3">
-                        <div className="text-lg font-bold text-purple-600">$150</div>
-                        <div className="text-xs text-purple-700 font-medium">🏆 Top 10</div>
+                      <div className="text-center bg-white border border-black rounded-lg p-3">
+                        <div className="text-lg font-bold text-black">$150</div>
+                        <div className="text-xs text-black font-medium">🏆 Top 10</div>
                         <div className="text-xs text-gray-600">Each (7 winners)</div>
                       </div>
-                      <div className="text-center bg-purple-100 rounded-lg p-3">
-                        <div className="text-lg font-bold text-purple-600">$50</div>
-                        <div className="text-xs text-purple-700 font-medium">⭐ Participation</div>
+                      <div className="text-center bg-white border border-black rounded-lg p-3">
+                        <div className="text-lg font-bold text-black">$50</div>
+                        <div className="text-xs text-black font-medium">⭐ Participation</div>
                         <div className="text-xs text-gray-600">All entrants</div>
                       </div>
                     </div>
