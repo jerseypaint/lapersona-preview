@@ -52,7 +52,7 @@ export default function Header({ onSearch }: HeaderProps) {
       { name: "Visual Search", path: "/visual-search" },
     ],
     "Personal": [
-      { name: "My Creator Profile", path: "/my-creator-profile" },
+      { name: "My Creator Profile", path: "/creator/kerby-jean-raymond" },
       { name: "Creator Profiles", path: "/creator-directory" },
       { name: "PERSONA Membership", path: "/membership" },
 
