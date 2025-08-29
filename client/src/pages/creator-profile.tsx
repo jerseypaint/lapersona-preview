@@ -366,26 +366,26 @@ export default function CreatorProfilePage() {
               </div>
               
               {/* Action Buttons */}
-              <div className="flex items-center gap-3 bg-black p-4 rounded-lg">
+              <div className="flex items-center gap-3 bg-white p-4 rounded-lg border border-black">
                 {isOwnProfile ? (
                   <>
                     <Button 
                       onClick={() => setLocation("/creator/dashboard")}
-                      className="bg-white text-black hover:bg-gray-100"
+                      className="bg-black text-white hover:bg-gray-800"
                     >
                       <Settings className="h-4 w-4 mr-2" />
                       Edit Profile
                     </Button>
                     <Button 
                       onClick={() => setShowCreatePost(true)}
-                      className="bg-white text-black hover:bg-gray-100"
+                      className="bg-black text-white hover:bg-gray-800"
                     >
                       <Plus className="h-4 w-4 mr-2" />
                       Create Post
                     </Button>
                     <Button 
                       onClick={() => isLive ? endLiveMutation.mutate() : setShowGoLive(true)}
-                      className={isLive ? "bg-red-600 text-white" : "bg-white text-black hover:bg-gray-100"}
+                      className={isLive ? "bg-red-600 text-white" : "bg-black text-white hover:bg-gray-800"}
                       disabled={startLiveMutation.isPending || endLiveMutation.isPending}
                     >
                       <Radio className="h-4 w-4 mr-2" />
@@ -404,21 +404,21 @@ export default function CreatorProfilePage() {
                   <>
                     <Button 
                       onClick={() => followMutation.mutate(profile.id)}
-                      className="bg-white text-black hover:bg-gray-100"
+                      className="bg-black text-white hover:bg-gray-800"
                       disabled={followMutation.isPending}
                     >
                       {followMutation.isPending ? "Loading..." : "Follow"}
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-white text-white hover:bg-white hover:text-black"
+                      className="border-black text-black hover:bg-black hover:text-white"
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
                       Message
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-white text-white hover:bg-white hover:text-black"
+                      className="border-black text-black hover:bg-black hover:text-white"
                     >
                       <Gift className="h-4 w-4 mr-2" />
                       Send Gift
@@ -428,7 +428,7 @@ export default function CreatorProfilePage() {
                 <Button 
                   variant="ghost"
                   size="icon"
-                  className="text-white hover:bg-white/10"
+                  className="text-black hover:bg-black/10"
                 >
                   <Share2 className="h-5 w-5" />
                 </Button>
