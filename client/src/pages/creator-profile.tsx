@@ -301,7 +301,7 @@ export default function CreatorProfilePage() {
         <img 
           src={pyerMossCouture2} 
           alt="PYER MOSS COUTURE 2" 
-          className="w-full h-full object-contain bg-gray-50"
+          className="w-full h-full object-cover"
         />
         {/* Overlay for text visibility */}
         <div className="absolute inset-0 bg-black/20"></div>
