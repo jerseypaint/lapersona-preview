@@ -20,7 +20,7 @@ import {
   Target, ChevronRight, Plus, Edit, Camera, Video, Image,
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy,
-  Radio, Mic, MicOff, Monitor, MonitorSpeaker
+  Radio, Mic, MicOff, Monitor, MonitorSpeaker, Play, Send
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -450,6 +450,7 @@ export default function CreatorProfilePage() {
             <TabsTrigger value="fundraisers">Fundraisers</TabsTrigger>
             <TabsTrigger value="challenges">Challenges</TabsTrigger>
             <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
+            <TabsTrigger value="watch-party">Watch Party</TabsTrigger>
           </TabsList>
           
           {/* Posts Tab */}
@@ -545,6 +546,113 @@ export default function CreatorProfilePage() {
               <MessageCircle className="h-16 w-16 text-gray-600 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-black mb-2">Chat Rooms Coming Soon</h3>
               <p className="text-gray-600">Creator chat rooms will be available soon</p>
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="watch-party">
+            <div className="space-y-6">
+              {/* Watch Party Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <Play className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Watch Party</h3>
+                    <div className="bg-red-600 text-white px-2 py-1 rounded-full text-sm font-medium">
+                      LIVE
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 text-gray-600">
+                    <Eye className="h-5 w-5" />
+                    <span>347 watching</span>
+                  </div>
+                </div>
+                
+                <div className="bg-black aspect-video rounded-lg flex items-center justify-center mb-4">
+                  <div className="text-center text-white">
+                    <Play className="h-16 w-16 mx-auto mb-4 opacity-80" />
+                    <h4 className="text-lg font-semibold mb-2">Fashion Week Runway Show</h4>
+                    <p className="text-gray-300">Live from Paris Fashion Week</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <Button className="bg-black text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Join Party
+                    </Button>
+                    <Button variant="outline" className="border-black text-black">
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share
+                    </Button>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" className="border-black">
+                      <Heart className="h-4 w-4" />
+                    </Button>
+                    <Button variant="outline" size="sm" className="border-black">
+                      <MessageCircle className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Live Chat */}
+              <div className="bg-white border border-black p-6">
+                <h4 className="text-lg font-semibold text-black mb-4">Live Chat</h4>
+                <div className="bg-gray-50 border border-black rounded-lg p-4 h-64 overflow-y-auto mb-4">
+                  <div className="space-y-3">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-bold">
+                        M
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-black">Maya_Style</span>
+                          <span className="text-xs text-gray-500">2m ago</span>
+                        </div>
+                        <p className="text-black">This collection is absolutely stunning! 🔥</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-bold">
+                        A
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-black">Alex_Fashion</span>
+                          <span className="text-xs text-gray-500">1m ago</span>
+                        </div>
+                        <p className="text-black">Where can I buy that dress?!</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-sm font-bold">
+                        R
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <span className="font-semibold text-black">Rachel_NYC</span>
+                          <span className="text-xs text-gray-500">30s ago</span>
+                        </div>
+                        <p className="text-black">The model in the red gown is perfection ✨</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="Join the conversation..."
+                    className="flex-1 bg-white border-black text-black"
+                  />
+                  <Button className="bg-black text-white">
+                    <Send className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
