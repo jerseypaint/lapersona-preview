@@ -244,7 +244,7 @@ export default function CreatorProfilePage() {
     }
   });
   
-  const isOwnProfile = true; // Set to true to view as profile owner
+  const isOwnProfile = false; // Viewing as subscriber/follower
   
   if (profileLoading) {
     return (
