@@ -443,7 +443,7 @@ export default function CreatorProfilePage() {
         
         {/* Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-          <TabsList className="bg-white border-black mb-6">
+          <TabsList className="bg-white border-black mb-6 text-black">
             <TabsTrigger value="posts">Posts</TabsTrigger>
             <TabsTrigger value="shop">Shop</TabsTrigger>
             <TabsTrigger value="rewards">Rewards</TabsTrigger>
