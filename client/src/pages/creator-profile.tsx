@@ -849,7 +849,7 @@ export default function CreatorProfilePage() {
                   
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <Button className="bg-purple-600 text-white">
+                      <Button className="bg-black text-white">
                         <Trophy className="h-4 w-4 mr-2" />
                         Join Challenge
                       </Button>
