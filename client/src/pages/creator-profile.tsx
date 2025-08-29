@@ -651,10 +651,11 @@ export default function CreatorProfilePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* Product 1 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Crown className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                     <div className="absolute top-2 left-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -685,10 +686,11 @@ export default function CreatorProfilePage() {
                 
                 {/* Product 2 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Sparkles className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                     <div className="absolute top-2 left-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -715,10 +717,11 @@ export default function CreatorProfilePage() {
                 
                 {/* Product 3 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Star className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                   </div>
@@ -742,10 +745,11 @@ export default function CreatorProfilePage() {
                 
                 {/* Product 4 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Heart className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                     <div className="absolute top-2 left-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-medium">
@@ -772,10 +776,11 @@ export default function CreatorProfilePage() {
                 
                 {/* Product 5 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Zap className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                   </div>
@@ -799,10 +804,11 @@ export default function CreatorProfilePage() {
                 
                 {/* Product 6 */}
                 <div className="bg-white border border-black rounded-lg overflow-hidden">
-                  <div className="aspect-square bg-gray-100 relative">
+                  <div className="aspect-square bg-white relative">
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
-                        <Rocket className="h-12 w-12 text-white" />
+                      <div className="text-center">
+                        <div className="text-lg font-bold text-black">Pyer Moss</div>
+                        <div className="text-sm text-black">Collection</div>
                       </div>
                     </div>
                     <div className="absolute top-2 left-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-medium">
