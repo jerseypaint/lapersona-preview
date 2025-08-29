@@ -82,35 +82,97 @@ export default function CreatorProfilePage() {
   const [showCreatePost, setShowCreatePost] = useState(false);
   const [newPost, setNewPost] = useState({ type: "text", content: "", media: [] });
   
-  // Fetch creator profile
-  const { data: profile, isLoading: profileLoading } = useQuery<CreatorProfile | null>({
-    queryKey: ["/api/creators/profile", username],
-    queryFn: async () => {
-      const response = await apiRequest("GET", `/api/creators/profile/${username}`);
-      return response as CreatorProfile;
+  // Mock creator profile data for demonstration
+  const mockProfile: CreatorProfile = {
+    id: "creator-123",
+    userId: "user-123",
+    username: username || "fashioncreator",
+    displayName: "Sophia Chen",
+    bio: "Fashion Designer & Style Influencer. Creating timeless pieces with modern edge. NYC based, worldwide inspired. ✨",
+    profileImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
+    coverImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=400&fit=crop",
+    category: "Fashion Designer",
+    isVerified: true,
+    followerCount: 89234,
+    followingCount: 892,
+    postCount: 1247,
+    tokenSymbol: "SOPHIA",
+    walletAddress: "0x1234...5678",
+    website: "https://sophiachen.design",
+    socialLinks: {
+      instagram: "https://instagram.com/sophiachen",
+      twitter: "https://twitter.com/sophiachen"
     },
-    enabled: !!username
-  });
+    joinedAt: "2023-01-15T00:00:00Z"
+  };
+
+  // Use mock data instead of API call
+  const profile = mockProfile;
+  const profileLoading = false;
   
-  // Fetch creator posts
-  const { data: posts = [] } = useQuery<CreatorPost[]>({
-    queryKey: ["/api/creators/posts", username],
-    queryFn: async () => {
-      const response = await apiRequest("GET", `/api/creators/profile/${username}/posts`);
-      return response as CreatorPost[];
+  // Mock creator posts data
+  const mockPosts: CreatorPost[] = [
+    {
+      id: "post-1",
+      creatorId: "creator-123",
+      type: "photo",
+      content: "Just finished designing this stunning evening gown for my upcoming collection! What do you think? ✨ #FashionDesign #EveningWear",
+      media: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=600&fit=crop"],
+      likeCount: 2847,
+      commentCount: 234,
+      shareCount: 89,
+      saveCount: 567,
+      isLiked: false,
+      isSaved: false,
+      createdAt: "2024-08-28T14:30:00Z"
     },
-    enabled: !!username
-  });
+    {
+      id: "post-2",
+      creatorId: "creator-123",
+      type: "video",
+      content: "Behind the scenes of today's photoshoot! The energy was incredible and I'm so excited to share the final results soon 📸✨",
+      media: ["https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&h=600&fit=crop"],
+      likeCount: 4521,
+      commentCount: 189,
+      shareCount: 156,
+      saveCount: 234,
+      isLiked: true,
+      isSaved: true,
+      createdAt: "2024-08-27T10:15:00Z"
+    },
+    {
+      id: "post-3",
+      creatorId: "creator-123",
+      type: "photo",
+      content: "Sustainable fashion is the future! Here's a sneak peek at my new eco-friendly fabric collection. Made from 100% recycled materials 🌱",
+      media: ["https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&h=600&fit=crop"],
+      likeCount: 3892,
+      commentCount: 445,
+      shareCount: 278,
+      saveCount: 891,
+      isLiked: false,
+      isSaved: true,
+      createdAt: "2024-08-26T16:45:00Z"
+    }
+  ];
   
-  // Fetch creator token
-  const { data: token } = useQuery<CreatorToken | null>({
-    queryKey: ["/api/creators/token", username],
-    queryFn: async () => {
-      const response = await apiRequest("GET", `/api/creators/profile/${username}/token`);
-      return response as CreatorToken;
-    },
-    enabled: !!username
-  });
+  const posts = mockPosts;
+  
+  // Mock creator token data
+  const mockToken: CreatorToken = {
+    id: "token-123",
+    creatorId: "creator-123",
+    name: "Sophia Chen Token",
+    symbol: "SOPHIA",
+    totalSupply: 1000000,
+    priceUsd: 2.45,
+    marketCap: 2450000,
+    holdersCount: 8934,
+    tradingVolume24h: 125000,
+    priceChange24h: 12.7
+  };
+  
+  const token = mockToken;
   
   // Follow/unfollow mutation
   const followMutation = useMutation({
@@ -155,10 +217,10 @@ export default function CreatorProfilePage() {
   
   if (!profile) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-white mb-2">Creator not found</h2>
-          <Button onClick={() => setLocation("/")} className="bg-white text-black hover:bg-gray-100">
+          <h2 className="text-2xl font-bold text-black mb-2">Creator not found</h2>
+          <Button onClick={() => setLocation("/")} className="bg-black text-white">
             Go Home
           </Button>
         </div>
@@ -167,9 +229,9 @@ export default function CreatorProfilePage() {
   }
   
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white">
       {/* Cover Image */}
-      <div className="relative h-64 md:h-80 bg-gradient-to-br from-purple-900 via-purple-600 to-pink-600">
+      <div className="relative h-64 md:h-80 bg-gradient-to-br from-gray-200 via-gray-100 to-white border-b border-black">
         {profile.coverImage && (
           <img 
             src={profile.coverImage} 
@@ -190,7 +252,7 @@ export default function CreatorProfilePage() {
       
       {/* Profile Header */}
       <div className="container mx-auto px-4 -mt-20 relative z-10">
-        <div className="bg-gray-900 rounded-lg p-6 mb-6">
+        <div className="bg-white border border-black p-6 mb-6">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
             {/* Avatar */}
             <div className="relative">
@@ -208,29 +270,29 @@ export default function CreatorProfilePage() {
             {/* Profile Info */}
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-2">
-                <h1 className="text-3xl font-bold text-white">{profile.displayName}</h1>
+                <h1 className="text-3xl font-bold text-black">{profile.displayName}</h1>
                 {profile.isVerified && (
-                  <Badge className="bg-blue-500 text-white">Verified</Badge>
+                  <Badge className="bg-black text-white">Verified</Badge>
                 )}
-                <Badge className="bg-purple-500 text-white">{profile.category}</Badge>
+                <Badge className="bg-black text-white">{profile.category}</Badge>
               </div>
               
-              <p className="text-gray-400 mb-4">@{profile.username}</p>
-              <p className="text-white mb-4">{profile.bio}</p>
+              <p className="text-gray-600 mb-4">@{profile.username}</p>
+              <p className="text-black mb-4">{profile.bio}</p>
               
               {/* Stats */}
               <div className="flex items-center gap-6 mb-4">
                 <div>
-                  <div className="text-2xl font-bold text-white">{profile.followerCount.toLocaleString()}</div>
-                  <div className="text-sm text-gray-400">Followers</div>
+                  <div className="text-2xl font-bold text-black">{profile.followerCount.toLocaleString()}</div>
+                  <div className="text-sm text-gray-600">Followers</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">{profile.followingCount.toLocaleString()}</div>
-                  <div className="text-sm text-gray-400">Following</div>
+                  <div className="text-2xl font-bold text-black">{profile.followingCount.toLocaleString()}</div>
+                  <div className="text-sm text-gray-600">Following</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">{profile.postCount.toLocaleString()}</div>
-                  <div className="text-sm text-gray-400">Posts</div>
+                  <div className="text-2xl font-bold text-black">{profile.postCount.toLocaleString()}</div>
+                  <div className="text-sm text-gray-600">Posts</div>
                 </div>
               </div>
               
@@ -310,10 +372,10 @@ export default function CreatorProfilePage() {
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-gray-400">Holders</span>
+                      <span className="text-gray-600">Holders</span>
                       <span>{token.holdersCount.toLocaleString()}</span>
                     </div>
-                    <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white mt-3">
+                    <Button className="w-full bg-black text-white mt-3">
                       <Wallet className="h-4 w-4 mr-2" />
                       Buy Token
                     </Button>
@@ -326,7 +388,7 @@ export default function CreatorProfilePage() {
         
         {/* Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-          <TabsList className="bg-gray-900 text-white border-gray-800 mb-6">
+          <TabsList className="bg-white border-black mb-6">
             <TabsTrigger value="posts">Posts</TabsTrigger>
             <TabsTrigger value="shop">Shop</TabsTrigger>
             <TabsTrigger value="rewards">Rewards</TabsTrigger>
@@ -339,7 +401,7 @@ export default function CreatorProfilePage() {
           <TabsContent value="posts">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {posts.map((post: CreatorPost) => (
-                <Card key={post.id} className="bg-gray-900 border-gray-800 overflow-hidden">
+                <Card key={post.id} className="bg-white border-black overflow-hidden">
                   {post.media && post.media.length > 0 && (
                     <div className="aspect-square relative">
                       <img 
@@ -355,20 +417,20 @@ export default function CreatorProfilePage() {
                     </div>
                   )}
                   <CardContent className="p-4">
-                    <p className="text-white mb-3 line-clamp-3">{post.content}</p>
-                    <div className="flex items-center justify-between text-gray-400">
+                    <p className="text-black mb-3 line-clamp-3">{post.content}</p>
+                    <div className="flex items-center justify-between text-gray-600">
                       <div className="flex items-center gap-4">
                         <button 
                           onClick={() => interactionMutation.mutate({ postId: post.id, type: "like" })}
-                          className={`flex items-center gap-1 hover:text-red-400 transition-colors ${
-                            post.isLiked ? "text-red-400" : ""
+                          className={`flex items-center gap-1 ${
+                            post.isLiked ? "text-red-600" : "text-gray-600"
                           }`}
                         >
                           <Heart className={`h-5 w-5 ${post.isLiked ? "fill-current" : ""}`} />
                           <span>{post.likeCount}</span>
                         </button>
                         <button 
-                          className="flex items-center gap-1 hover:text-blue-400 transition-colors"
+                          className="flex items-center gap-1 text-gray-600"
                         >
                           <MessageCircle className="h-5 w-5" />
                           <span>{post.commentCount}</span>
@@ -376,8 +438,8 @@ export default function CreatorProfilePage() {
                       </div>
                       <button 
                         onClick={() => interactionMutation.mutate({ postId: post.id, type: "save" })}
-                        className={`hover:text-purple-400 transition-colors ${
-                          post.isSaved ? "text-purple-400" : ""
+                        className={`${
+                          post.isSaved ? "text-black" : "text-gray-600"
                         }`}
                       >
                         <Gift className={`h-5 w-5 ${post.isSaved ? "fill-current" : ""}`} />
@@ -393,8 +455,8 @@ export default function CreatorProfilePage() {
           <TabsContent value="shop">
             <div className="text-center py-12">
               <ShoppingBag className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-white mb-2">Shop Coming Soon</h3>
-              <p className="text-gray-400">Creator shops will be available soon</p>
+              <h3 className="text-xl font-semibold text-black mb-2">Shop Coming Soon</h3>
+              <p className="text-gray-600">Creator shops will be available soon</p>
             </div>
           </TabsContent>
           
@@ -402,32 +464,32 @@ export default function CreatorProfilePage() {
           <TabsContent value="rewards">
             <div className="text-center py-12">
               <Award className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-white mb-2">Rewards Coming Soon</h3>
-              <p className="text-gray-400">Creator rewards will be available soon</p>
+              <h3 className="text-xl font-semibold text-black mb-2">Rewards Coming Soon</h3>
+              <p className="text-gray-600">Creator rewards will be available soon</p>
             </div>
           </TabsContent>
           
           <TabsContent value="fundraisers">
             <div className="text-center py-12">
               <Target className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-white mb-2">Fundraisers Coming Soon</h3>
-              <p className="text-gray-400">Creator fundraisers will be available soon</p>
+              <h3 className="text-xl font-semibold text-black mb-2">Fundraisers Coming Soon</h3>
+              <p className="text-gray-600">Creator fundraisers will be available soon</p>
             </div>
           </TabsContent>
           
           <TabsContent value="challenges">
             <div className="text-center py-12">
               <Trophy className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-white mb-2">Challenges Coming Soon</h3>
-              <p className="text-gray-400">Creator challenges will be available soon</p>
+              <h3 className="text-xl font-semibold text-black mb-2">Challenges Coming Soon</h3>
+              <p className="text-gray-600">Creator challenges will be available soon</p>
             </div>
           </TabsContent>
           
           <TabsContent value="chat">
             <div className="text-center py-12">
               <MessageCircle className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-white mb-2">Chat Rooms Coming Soon</h3>
-              <p className="text-gray-400">Creator chat rooms will be available soon</p>
+              <h3 className="text-xl font-semibold text-black mb-2">Chat Rooms Coming Soon</h3>
+              <p className="text-gray-600">Creator chat rooms will be available soon</p>
             </div>
           </TabsContent>
         </Tabs>
@@ -435,7 +497,7 @@ export default function CreatorProfilePage() {
       
       {/* Create Post Dialog */}
       <Dialog open={showCreatePost} onOpenChange={setShowCreatePost}>
-        <DialogContent className="bg-gray-900 text-white border-gray-800">
+        <DialogContent className="bg-white text-black border-black">
           <DialogHeader>
             <DialogTitle>Create New Post</DialogTitle>
           </DialogHeader>
@@ -447,7 +509,7 @@ export default function CreatorProfilePage() {
                   variant={newPost.type === "text" ? "default" : "outline"}
                   size="sm"
                   onClick={() => setNewPost({ ...newPost, type: "text" })}
-                  className={newPost.type === "text" ? "bg-purple-600" : ""}
+                  className={newPost.type === "text" ? "bg-black text-white" : "border-black"}
                 >
                   Text
                 </Button>
@@ -455,7 +517,7 @@ export default function CreatorProfilePage() {
                   variant={newPost.type === "photo" ? "default" : "outline"}
                   size="sm"
                   onClick={() => setNewPost({ ...newPost, type: "photo" })}
-                  className={newPost.type === "photo" ? "bg-purple-600" : ""}
+                  className={newPost.type === "photo" ? "bg-black text-white" : "border-black"}
                 >
                   <Image className="h-4 w-4 mr-1" />
                   Photo
@@ -464,7 +526,7 @@ export default function CreatorProfilePage() {
                   variant={newPost.type === "video" ? "default" : "outline"}
                   size="sm"
                   onClick={() => setNewPost({ ...newPost, type: "video" })}
-                  className={newPost.type === "video" ? "bg-purple-600" : ""}
+                  className={newPost.type === "video" ? "bg-black text-white" : "border-black"}
                 >
                   <Video className="h-4 w-4 mr-1" />
                   Video
@@ -478,7 +540,7 @@ export default function CreatorProfilePage() {
                 value={newPost.content}
                 onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
                 placeholder="What's on your mind?"
-                className="bg-black border-gray-700 text-white mt-2"
+                className="bg-white border-black text-black mt-2"
                 rows={4}
               />
             </div>
@@ -486,9 +548,9 @@ export default function CreatorProfilePage() {
             {(newPost.type === "photo" || newPost.type === "video") && (
               <div>
                 <Label>Upload Media</Label>
-                <div className="border-2 border-dashed border-gray-700 rounded-lg p-8 text-center mt-2">
+                <div className="border-2 border-dashed border-black rounded-lg p-8 text-center mt-2">
                   <Camera className="h-12 w-12 text-gray-600 mx-auto mb-2" />
-                  <p className="text-gray-400">Click to upload or drag and drop</p>
+                  <p className="text-gray-600">Click to upload or drag and drop</p>
                 </div>
               </div>
             )}
@@ -497,14 +559,14 @@ export default function CreatorProfilePage() {
               <Button
                 variant="outline"
                 onClick={() => setShowCreatePost(false)}
-                className="border-gray-700 text-white"
+                className="border-black text-black"
               >
                 Cancel
               </Button>
               <Button
                 onClick={() => createPostMutation.mutate(newPost)}
                 disabled={!newPost.content || createPostMutation.isPending}
-                className="bg-purple-600 hover:bg-purple-700"
+                className="bg-black text-white"
               >
                 {createPostMutation.isPending ? "Creating..." : "Create Post"}
               </Button>
