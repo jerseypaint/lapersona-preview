@@ -192,8 +192,8 @@ export default function CreatorProfilePage() {
   const mockToken: CreatorToken = {
     id: "token-123",
     creatorId: "creator-123",
-    name: "Sophia Chen Token",
-    symbol: "SOPHIA",
+    name: "Kerby Jean-Raymond Token",
+    symbol: "KERBY",
     totalSupply: 1000000,
     priceUsd: 2.45,
     marketCap: 2450000,
