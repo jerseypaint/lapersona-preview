@@ -20,7 +20,8 @@ import {
   Target, ChevronRight, Plus, Edit, Camera, Video, Image,
   Gift, Sparkles, TrendingUp, Star, Eye, Lock, Globe,
   DollarSign, Zap, Crown, Shield, Rocket, Trophy,
-  Radio, Mic, MicOff, Monitor, MonitorSpeaker, Play, Send
+  Radio, Mic, MicOff, Monitor, MonitorSpeaker, Play, Send,
+  HelpCircle, Tag, Paperclip, Smile
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -784,10 +785,371 @@ export default function CreatorProfilePage() {
           </TabsContent>
           
           <TabsContent value="chat">
-            <div className="text-center py-12">
-              <MessageCircle className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Chat Rooms Coming Soon</h3>
-              <p className="text-gray-600">Creator chat rooms will be available soon</p>
+            <div className="space-y-6">
+              {/* Chat Rooms Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <MessageCircle className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Chat Rooms</h3>
+                    <Badge className="bg-green-600 text-white">89 Online</Badge>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Members: <span className="font-semibold text-black">2,847</span>
+                  </div>
+                </div>
+                
+                <p className="text-gray-600 mb-4">
+                  Connect with fellow fashion enthusiasts in Sophia's exclusive community spaces.
+                </p>
+                
+                <div className="flex items-center gap-6">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">89</div>
+                    <div className="text-sm text-gray-600">Active Now</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">2,847</div>
+                    <div className="text-sm text-gray-600">Total Members</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">15.2K</div>
+                    <div className="text-sm text-gray-600">Messages Today</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Main Chat Room */}
+              <div className="bg-white border border-black">
+                <div className="p-6 border-b border-black">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-black rounded-lg flex items-center justify-center">
+                        <Users className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-lg font-bold text-black">General Fashion Chat</h4>
+                        <p className="text-sm text-gray-600">89 members active • Last message 2m ago</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                      <span className="text-sm font-medium text-black">Live</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Chat Messages */}
+                <div className="p-6 h-80 overflow-y-auto bg-gray-50">
+                  <div className="space-y-4">
+                    {/* Message 1 */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                        S
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold text-black">Sophia Chen</span>
+                          <Badge className="bg-purple-600 text-white text-xs">CREATOR</Badge>
+                          <span className="text-xs text-gray-500">5m ago</span>
+                        </div>
+                        <div className="bg-white border border-black rounded-lg p-3">
+                          <p className="text-black">Just dropped some styling tips in my latest post! What's everyone's go-to accessory for winter? 💫</p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Message 2 */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                        E
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold text-black">Emma_Style</span>
+                          <Badge className="bg-blue-600 text-white text-xs">VIP</Badge>
+                          <span className="text-xs text-gray-500">4m ago</span>
+                        </div>
+                        <div className="bg-white border border-black rounded-lg p-3">
+                          <p className="text-black">@Sophia Chen Definitely scarves! They're so versatile and add instant sophistication ✨</p>
+                        </div>
+                        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <Heart className="h-3 w-3" />
+                            <span>12</span>
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <MessageCircle className="h-3 w-3" />
+                            <span>Reply</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Message 3 */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                        J
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold text-black">Jake_NYC</span>
+                          <span className="text-xs text-gray-500">3m ago</span>
+                        </div>
+                        <div className="bg-white border border-black rounded-lg p-3">
+                          <p className="text-black">Statement watches for me! They complete any outfit 🕐</p>
+                        </div>
+                        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <Heart className="h-3 w-3" />
+                            <span>8</span>
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <MessageCircle className="h-3 w-3" />
+                            <span>Reply</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Message 4 */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                        L
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold text-black">Luna_Fashion</span>
+                          <Badge className="bg-gold text-black text-xs">GOLD</Badge>
+                          <span className="text-xs text-gray-500">2m ago</span>
+                        </div>
+                        <div className="bg-white border border-black rounded-lg p-3">
+                          <p className="text-black">Has anyone tried the vintage pieces from Sophia's shop? The quality looks amazing! 👌</p>
+                        </div>
+                        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <Heart className="h-3 w-3" />
+                            <span>15</span>
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <MessageCircle className="h-3 w-3" />
+                            <span>Reply</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Message 5 */}
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                        M
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-semibold text-black">Maya_Vintage</span>
+                          <span className="text-xs text-gray-500">1m ago</span>
+                        </div>
+                        <div className="bg-white border border-black rounded-lg p-3">
+                          <p className="text-black">@Luna_Fashion Yes! I got the Chanel bag - it's authentic and in perfect condition. Worth every penny! 💎</p>
+                        </div>
+                        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <Heart className="h-3 w-3" />
+                            <span>9</span>
+                          </button>
+                          <button className="flex items-center gap-1 hover:text-black">
+                            <MessageCircle className="h-3 w-3" />
+                            <span>Reply</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Chat Input */}
+                <div className="p-6 border-t border-black">
+                  <div className="flex gap-3">
+                    <div className="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      Y
+                    </div>
+                    <div className="flex-1 flex gap-2">
+                      <Input
+                        placeholder="Share your thoughts with the community..."
+                        className="flex-1 bg-white border-black text-black"
+                      />
+                      <Button className="bg-black text-white px-6">
+                        <Send className="h-4 w-4 mr-2" />
+                        Send
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-4 mt-3 text-sm text-gray-500">
+                    <Button variant="ghost" size="sm" className="text-gray-500 p-1">
+                      <Paperclip className="h-4 w-4 mr-1" />
+                      Attach
+                    </Button>
+                    <Button variant="ghost" size="sm" className="text-gray-500 p-1">
+                      <Image className="h-4 w-4 mr-1" />
+                      Photo
+                    </Button>
+                    <Button variant="ghost" size="sm" className="text-gray-500 p-1">
+                      <Smile className="h-4 w-4 mr-1" />
+                      Emoji
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Other Chat Rooms */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* VIP Chat */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black bg-gradient-to-r from-purple-50 to-pink-50">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
+                        <Crown className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">VIP Members Only</h4>
+                        <p className="text-xs text-gray-600">23 members • Private</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+                      <span className="text-sm text-purple-700 font-medium">Exclusive Access</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="text-sm text-gray-600 mb-3">
+                      Last message: "Early access to new collections! 🎉"
+                    </div>
+                    <Button className="w-full bg-purple-600 text-white">
+                      <Lock className="h-4 w-4 mr-2" />
+                      Join VIP Chat
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Style Questions */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <HelpCircle className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Style Q&A</h4>
+                        <p className="text-xs text-gray-600">156 members • 34 active</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                      <span className="text-sm text-green-700 font-medium">Very Active</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="text-sm text-gray-600 mb-3">
+                      Last message: "How do I style oversized blazers?"
+                    </div>
+                    <Button className="w-full bg-blue-600 text-white">
+                      <MessageCircle className="h-4 w-4 mr-2" />
+                      Join Discussion
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Outfit Sharing */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Camera className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Daily Outfits</h4>
+                        <p className="text-xs text-gray-600">298 members • 67 active</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                      <span className="text-sm text-green-700 font-medium">Active</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="text-sm text-gray-600 mb-3">
+                      Last message: "Today's OOTD - thoughts? 📸"
+                    </div>
+                    <Button className="w-full bg-green-600 text-white">
+                      <Share2 className="h-4 w-4 mr-2" />
+                      Share Outfit
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Shopping Deals */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-orange-600 rounded-lg flex items-center justify-center">
+                        <ShoppingBag className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Shopping & Deals</h4>
+                        <p className="text-xs text-gray-600">412 members • 45 active</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 bg-orange-500 rounded-full"></div>
+                      <span className="text-sm text-orange-700 font-medium">Hot Deals</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="text-sm text-gray-600 mb-3">
+                      Last message: "50% off designer bags at..."
+                    </div>
+                    <Button className="w-full bg-orange-600 text-white">
+                      <Tag className="h-4 w-4 mr-2" />
+                      Find Deals
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Chat Guidelines */}
+              <div className="bg-white border border-black p-6">
+                <h4 className="text-lg font-semibold text-black mb-4">Community Guidelines</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                      <Heart className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-black mb-1">Be Respectful</h5>
+                      <p className="text-gray-600">Treat all community members with kindness and respect.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                      <Shield className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-black mb-1">Stay On Topic</h5>
+                      <p className="text-gray-600">Keep discussions related to fashion and style.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+                      <Star className="h-4 w-4 text-white" />
+                    </div>
+                    <div>
+                      <h5 className="font-semibold text-black mb-1">Share Quality Content</h5>
+                      <p className="text-gray-600">Post meaningful contributions to inspire others.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </TabsContent>
           
