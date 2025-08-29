@@ -423,10 +423,14 @@ export default function CreatorProfilePage() {
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-black text-black hover:bg-black hover:text-white"
+                      className="border-black text-black hover:bg-black hover:text-white px-6 py-2 h-auto"
+                      onClick={() => setShowGiftModal(true)}
                     >
                       <Gift className="h-4 w-4 mr-2" />
-                      Send Gift
+                      <div className="flex flex-col items-start">
+                        <span className="font-medium">Send Gift</span>
+                        <span className="text-xs text-gray-500">Support with tokens</span>
+                      </div>
                     </Button>
                     <Button 
                       className="bg-black text-white hover:bg-gray-800"
