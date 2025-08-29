@@ -117,7 +117,7 @@ export default function CreatorProfilePage() {
     id: "creator-123",
     userId: "user-123",
     username: username || "fashioncreator",
-    displayName: "Sophia Chen",
+    displayName: "Kerby Jean-Raymond",
     bio: "Fashion Designer & Style Influencer. Creating timeless pieces with modern edge. NYC based, worldwide inspired. ✨",
     profileImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
     coverImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=400&fit=crop",
@@ -551,7 +551,7 @@ export default function CreatorProfilePage() {
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <ShoppingBag className="h-6 w-6 text-black" />
-                    <h3 className="text-xl font-bold text-black">Sophia's Shop</h3>
+                    <h3 className="text-xl font-bold text-black">Kerby's Shop</h3>
                     <Badge className="bg-black text-white">24 Items</Badge>
                   </div>
                   <div className="text-sm text-gray-600">
@@ -560,7 +560,7 @@ export default function CreatorProfilePage() {
                 </div>
                 
                 <p className="text-gray-600 mb-4">
-                  Curated fashion pieces personally selected by Sophia Chen. From luxury accessories to vintage finds.
+                  Curated fashion pieces personally selected by Kerby Jean-Raymond. From luxury accessories to vintage finds.
                 </p>
                 
                 <div className="flex items-center gap-6">
@@ -817,7 +817,7 @@ export default function CreatorProfilePage() {
                 </div>
                 
                 <p className="text-gray-600 mb-4">
-                  Supporting meaningful causes through fashion. Join Sophia's community in making a positive impact worldwide.
+                  Supporting meaningful causes through fashion. Join Kerby's community in making a positive impact worldwide.
                 </p>
                 
                 <div className="flex items-center gap-6">
