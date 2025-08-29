@@ -168,7 +168,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
-      media: ["/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756498106671.png"],
+      media: ["/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756498805161.png"],
       likeCount: 5847,
       commentCount: 392,
       shareCount: 234,
