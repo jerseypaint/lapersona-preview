@@ -29,6 +29,7 @@ import personaMagazineImage from "@assets/persona-magazine.png";
 import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
+import pyerMossCouture2 from "@assets/Screenshot 2025-08-29 at 3.39.15 PM_1756496373950.png";
 
 interface CreatorProfile {
   id: string;
@@ -150,7 +151,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "Just finished designing this stunning evening gown for my upcoming collection! What do you think? ✨ #FashionDesign #EveningWear",
-      media: [fashionRunwayImage],
+      media: [pyerMossCouture2],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
