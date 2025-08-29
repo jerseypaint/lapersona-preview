@@ -32,9 +32,9 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
-// Use existing images that work
-const drop2Image = bubble01Sneaker;
-const usomadFilmImage = kerbyMagazineCover;
+// Import the specific images you provided
+import drop2Image from "@assets/drop2-pyer-moss.png";
+import usomadFilmImage from "@assets/usomad-film.png";
 
 interface CreatorProfile {
   id: string;
