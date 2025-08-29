@@ -452,6 +452,7 @@ export default function CreatorProfilePage() {
             <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
             <TabsTrigger value="watch-party">Watch Party</TabsTrigger>
             <TabsTrigger value="live">Live</TabsTrigger>
+            <TabsTrigger value="nft">NFTs</TabsTrigger>
           </TabsList>
           
           {/* Posts Tab */}
@@ -834,6 +835,199 @@ export default function CreatorProfilePage() {
                     Load More Sessions
                   </Button>
                 </div>
+              </div>
+            </div>
+          </TabsContent>
+          
+          <TabsContent value="nft">
+            <div className="space-y-6">
+              {/* NFT Collection Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
+                      <Sparkles className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="text-xl font-bold text-black">NFT Collection</h3>
+                    <Badge className="bg-black text-white">17 Items</Badge>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Value: <span className="font-semibold text-black">2.4 ETH</span>
+                  </div>
+                </div>
+                
+                <p className="text-gray-600 mb-4">
+                  Exclusive fashion NFTs created by Sophia Chen. Each piece represents a unique moment in fashion history.
+                </p>
+                
+                <div className="flex items-center gap-4">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">17</div>
+                    <div className="text-sm text-gray-600">Created</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">892</div>
+                    <div className="text-sm text-gray-600">Owners</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">12.7K</div>
+                    <div className="text-sm text-gray-600">Volume</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* NFT Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* NFT 1 - Featured */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-purple-100 to-pink-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Crown className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-purple-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      RARE
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Haute Couture #001</h4>
+                    <p className="text-sm text-gray-600 mb-3">First piece in the exclusive collection</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.25 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* NFT 2 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-blue-100 to-indigo-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Sparkles className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      LIMITED
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Vintage Vision #007</h4>
+                    <p className="text-sm text-gray-600 mb-3">Celebrating 1960s fashion era</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.18 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* NFT 3 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-green-100 to-emerald-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Star className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-green-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      COMMON
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Street Style #012</h4>
+                    <p className="text-sm text-gray-600 mb-3">Urban fashion inspiration</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.08 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* NFT 4 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-orange-100 to-red-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Zap className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-orange-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      EPIC
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Future Fashion #003</h4>
+                    <p className="text-sm text-gray-600 mb-3">Sci-fi inspired couture</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.42 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* NFT 5 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-pink-100 to-rose-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Heart className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-pink-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      RARE
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Romance Collection #005</h4>
+                    <p className="text-sm text-gray-600 mb-3">Elegant evening wear concept</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.33 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* NFT 6 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-square bg-gradient-to-br from-yellow-100 to-amber-100 relative">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-20 h-20 bg-black rounded-lg flex items-center justify-center">
+                        <Rocket className="h-12 w-12 text-white" />
+                      </div>
+                    </div>
+                    <div className="absolute top-2 right-2 bg-yellow-600 text-white px-2 py-1 rounded text-xs font-medium">
+                      LIMITED
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h4 className="font-bold text-black mb-1">Avant-Garde #009</h4>
+                    <p className="text-sm text-gray-600 mb-3">Experimental fashion art</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-black">0.15 ETH</span>
+                      <Button size="sm" className="bg-black text-white">
+                        View Details
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Load More */}
+              <div className="text-center">
+                <Button variant="outline" className="border-black text-black">
+                  Load More NFTs
+                </Button>
               </div>
             </div>
           </TabsContent>
