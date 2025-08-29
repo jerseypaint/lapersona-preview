@@ -52,7 +52,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     // Handle spaces and special characters in filenames
     setHeaders: (res, filepath) => {
       res.setHeader('Access-Control-Allow-Origin', '*');
-      res.setHeader('Content-Type', 'image/png');
+      // Set proper content type based on file extension
+      const ext = path.extname(filepath).toLowerCase();
+      if (ext === '.png') {
+        res.setHeader('Content-Type', 'image/png');
+      } else if (ext === '.jpg' || ext === '.jpeg') {
+        res.setHeader('Content-Type', 'image/jpeg');
+      } else if (ext === '.webp') {
+        res.setHeader('Content-Type', 'image/webp');
+      } else {
+        res.setHeader('Content-Type', 'image/png');
+      }
     }
   }));
 
