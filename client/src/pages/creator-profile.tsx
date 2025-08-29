@@ -865,7 +865,7 @@ export default function CreatorProfilePage() {
                   
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
-                      <Button className="bg-red-600 text-white">
+                      <Button className="bg-black text-white">
                         <Heart className="h-4 w-4 mr-2" />
                         Donate Now
                       </Button>
