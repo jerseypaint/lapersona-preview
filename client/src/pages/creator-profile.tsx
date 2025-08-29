@@ -666,7 +666,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Vintage Chanel Bag</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">Authentic 1990s quilted leather handbag</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -698,7 +698,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Designer Silk Scarf</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">Limited edition print by emerging artist</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -726,7 +726,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Gold Statement Earrings</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">Hand-crafted 18k gold plated jewelry</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -757,7 +757,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Vintage Denim Jacket</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">1980s authentic Levi's oversized fit</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -785,7 +785,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Designer Sunglasses</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">Italian crafted with UV protection</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
@@ -816,7 +816,7 @@ export default function CreatorProfilePage() {
                     </div>
                   </div>
                   <div className="p-4">
-                    <h4 className="font-bold text-black mb-1">Luxury Watch</h4>
+                    <h4 className="font-bold text-black mb-1">Pyer Moss</h4>
                     <p className="text-sm text-gray-600 mb-3">Swiss made automatic movement</p>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
