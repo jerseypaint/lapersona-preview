@@ -433,10 +433,14 @@ export default function CreatorProfilePage() {
                       </div>
                     </Button>
                     <Button 
-                      className="bg-black text-white hover:bg-gray-800"
+                      className="bg-black text-white hover:bg-gray-800 px-6 py-2 h-auto"
+                      onClick={() => setShowSubscriptionModal(true)}
                     >
                       <Star className="h-4 w-4 mr-2" />
-                      Subscribe
+                      <div className="flex flex-col items-start">
+                        <span className="font-medium">Subscribe</span>
+                        <span className="text-xs text-gray-300">Premium access</span>
+                      </div>
                     </Button>
                   </>
                 )}
