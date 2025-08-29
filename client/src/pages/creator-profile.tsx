@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
+import personaAvatarImage from "@assets/Screenshot 2025-08-26 at 2.09.54 PM_1756482134592.png";
 
 interface CreatorProfile {
   id: string;
@@ -323,7 +324,7 @@ export default function CreatorProfilePage() {
             {/* Avatar */}
             <div className="relative">
               <Avatar className="h-32 w-32 border-4 border-black">
-                <AvatarImage src={profile.profileImage} />
+                <AvatarImage src={personaAvatarImage} />
                 <AvatarFallback>{profile.displayName[0]}</AvatarFallback>
               </Avatar>
               {profile.isVerified && (
