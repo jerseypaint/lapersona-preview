@@ -115,6 +115,16 @@ export default function CreatorProfilePage() {
   const [messageText, setMessageText] = useState("");
   const [messageType, setMessageType] = useState("direct"); // direct, public
   const [messageSent, setMessageSent] = useState(false);
+  const [subscriptionStep, setSubscriptionStep] = useState("plan"); // plan, payment, confirm, success
+  const [selectedPlan, setSelectedPlan] = useState("premium");
+  const [paymentData, setPaymentData] = useState({
+    cardNumber: "",
+    expiryDate: "",
+    cvv: "",
+    name: "",
+    email: "",
+    billingAddress: ""
+  });
   const [fundraiserData, setFundraiserData] = useState({
     title: "",
     category: "",
@@ -4154,76 +4164,406 @@ export default function CreatorProfilePage() {
 
       {/* Subscription Modal */}
       <Dialog open={showSubscriptionModal} onOpenChange={setShowSubscriptionModal}>
-        <DialogContent className="max-w-md bg-white border-black">
+        <DialogContent className="max-w-lg bg-white border-black max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-black">Subscribe to {profile.displayName}</DialogTitle>
             <DialogDescription className="text-gray-600">
-              Get exclusive access to premium content and perks
+              {subscriptionStep === "plan" && "Choose your subscription plan"}
+              {subscriptionStep === "payment" && "Enter your payment information"}
+              {subscriptionStep === "confirm" && "Confirm your subscription"}
+              {subscriptionStep === "success" && "Welcome to premium access!"}
             </DialogDescription>
           </DialogHeader>
           
-          <div className="space-y-6">
-            {/* Subscription Tiers */}
-            <div className="space-y-4">
-              <div className="border-2 border-black bg-white p-4 rounded-lg">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Star className="h-5 w-5 text-black" />
-                    <h4 className="font-bold text-black">Premium Access</h4>
+          {subscriptionStep === "plan" && (
+            <div className="space-y-6">
+              {/* Plan Selection */}
+              <div className="space-y-4">
+                {/* Premium Plan */}
+                <div 
+                  className={`border-2 ${selectedPlan === "premium" ? "border-black bg-gray-50" : "border-gray-300"} bg-white p-4 rounded-lg cursor-pointer transition-colors`}
+                  onClick={() => setSelectedPlan("premium")}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Star className="h-5 w-5 text-black" />
+                      <h4 className="font-bold text-black">Premium Access</h4>
+                      {selectedPlan === "premium" && (
+                        <div className="w-4 h-4 bg-black rounded-full flex items-center justify-center">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-black">$9.99</div>
+                      <div className="text-sm text-gray-600">/month</div>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <div className="text-2xl font-bold text-black">$9.99</div>
-                    <div className="text-sm text-gray-600">/month</div>
+                  
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Exclusive behind-the-scenes content</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Early access to new collections</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Direct messaging with creator</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Subscriber-only live streams</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>20% discount on all shop items</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* VIP Plan */}
+                <div 
+                  className={`border-2 ${selectedPlan === "vip" ? "border-black bg-gray-50" : "border-gray-300"} bg-white p-4 rounded-lg cursor-pointer transition-colors`}
+                  onClick={() => setSelectedPlan("vip")}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Crown className="h-5 w-5 text-yellow-600" />
+                      <h4 className="font-bold text-black">VIP Access</h4>
+                      <Badge className="bg-yellow-600 text-white text-xs">POPULAR</Badge>
+                      {selectedPlan === "vip" && (
+                        <div className="w-4 h-4 bg-black rounded-full flex items-center justify-center">
+                          <div className="w-2 h-2 bg-white rounded-full"></div>
+                        </div>
+                      )}
+                    </div>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-black">$19.99</div>
+                      <div className="text-sm text-gray-600">/month</div>
+                    </div>
+                  </div>
+                  
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-600 rounded-full mt-2"></div>
+                      <span>Everything in Premium Access</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-600 rounded-full mt-2"></div>
+                      <span>1-on-1 monthly video calls</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-600 rounded-full mt-2"></div>
+                      <span>Personalized styling advice</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-600 rounded-full mt-2"></div>
+                      <span>Exclusive VIP events access</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-yellow-600 rounded-full mt-2"></div>
+                      <span>40% discount on all shop items</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              {/* Benefits Summary */}
+              <div className="bg-blue-50 border border-blue-300 p-4 rounded-lg">
+                <h5 className="font-medium text-blue-900 mb-2">Why Subscribe?</h5>
+                <ul className="text-sm text-blue-800 space-y-1">
+                  <li>• Get closer to your favorite creator</li>
+                  <li>• Support independent fashion designers</li>
+                  <li>• Access exclusive content not available anywhere else</li>
+                  <li>• Cancel anytime - no long-term commitment</li>
+                </ul>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => {
+                    setShowSubscriptionModal(false);
+                    setSubscriptionStep("plan");
+                  }}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => setSubscriptionStep("payment")}
+                >
+                  <ChevronRight className="h-4 w-4 mr-2" />
+                  Continue to Payment
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {subscriptionStep === "payment" && (
+            <div className="space-y-6">
+              {/* Selected Plan Summary */}
+              <div className="bg-gray-50 border border-black p-4 rounded-lg">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    {selectedPlan === "premium" ? (
+                      <Star className="h-5 w-5 text-black" />
+                    ) : (
+                      <Crown className="h-5 w-5 text-yellow-600" />
+                    )}
+                    <span className="font-medium text-black">
+                      {selectedPlan === "premium" ? "Premium Access" : "VIP Access"}
+                    </span>
+                  </div>
+                  <span className="font-bold text-black">
+                    ${selectedPlan === "premium" ? "9.99" : "19.99"}/month
+                  </span>
+                </div>
+              </div>
+
+              {/* Payment Form */}
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4">
+                  <div>
+                    <Label className="text-black">Full Name</Label>
+                    <Input
+                      value={paymentData.name}
+                      onChange={(e) => setPaymentData({ ...paymentData, name: e.target.value })}
+                      placeholder="John Doe"
+                      className="border-black focus:border-black"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="text-black">Email Address</Label>
+                    <Input
+                      type="email"
+                      value={paymentData.email}
+                      onChange={(e) => setPaymentData({ ...paymentData, email: e.target.value })}
+                      placeholder="john@example.com"
+                      className="border-black focus:border-black"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="text-black">Card Number</Label>
+                    <Input
+                      value={paymentData.cardNumber}
+                      onChange={(e) => setPaymentData({ ...paymentData, cardNumber: e.target.value })}
+                      placeholder="1234 5678 9012 3456"
+                      className="border-black focus:border-black"
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-black">Expiry Date</Label>
+                      <Input
+                        value={paymentData.expiryDate}
+                        onChange={(e) => setPaymentData({ ...paymentData, expiryDate: e.target.value })}
+                        placeholder="MM/YY"
+                        className="border-black focus:border-black"
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-black">CVV</Label>
+                      <Input
+                        value={paymentData.cvv}
+                        onChange={(e) => setPaymentData({ ...paymentData, cvv: e.target.value })}
+                        placeholder="123"
+                        className="border-black focus:border-black"
+                      />
+                    </div>
                   </div>
                 </div>
-                
-                <ul className="space-y-2 text-sm text-gray-600">
+              </div>
+
+              {/* Security Notice */}
+              <div className="bg-green-50 border border-green-300 p-3 rounded-lg">
+                <div className="flex items-start gap-2">
+                  <Shield className="h-4 w-4 text-green-600 mt-0.5" />
+                  <div className="text-xs text-green-800">
+                    <p><strong>Secure Payment:</strong> Your payment information is encrypted and secure. We use industry-standard SSL encryption.</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setSubscriptionStep("plan")}
+                >
+                  <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                  Back to Plans
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  disabled={!paymentData.name || !paymentData.email || !paymentData.cardNumber}
+                  onClick={() => setSubscriptionStep("confirm")}
+                >
+                  <ChevronRight className="h-4 w-4 mr-2" />
+                  Review Order
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {subscriptionStep === "confirm" && (
+            <div className="space-y-6">
+              {/* Order Summary */}
+              <div className="bg-gray-50 border border-black p-4 rounded-lg">
+                <h4 className="font-medium text-black mb-3">Order Summary</h4>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Plan</span>
+                    <span className="text-black font-medium">
+                      {selectedPlan === "premium" ? "Premium Access" : "VIP Access"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Billing</span>
+                    <span className="text-black font-medium">Monthly</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-600">Price</span>
+                    <span className="text-black font-medium">
+                      ${selectedPlan === "premium" ? "9.99" : "19.99"}/month
+                    </span>
+                  </div>
+                  <div className="border-t border-gray-300 pt-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-medium text-black">Total</span>
+                      <span className="font-bold text-black text-lg">
+                        ${selectedPlan === "premium" ? "9.99" : "19.99"}/month
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Customer Details */}
+              <div className="bg-gray-50 border border-black p-4 rounded-lg">
+                <h4 className="font-medium text-black mb-3">Billing Information</h4>
+                <div className="space-y-1 text-sm">
+                  <p className="text-gray-600">Name: <span className="text-black">{paymentData.name}</span></p>
+                  <p className="text-gray-600">Email: <span className="text-black">{paymentData.email}</span></p>
+                  <p className="text-gray-600">Card: <span className="text-black">****{paymentData.cardNumber.slice(-4)}</span></p>
+                </div>
+              </div>
+
+              {/* Terms and Conditions */}
+              <div className="bg-yellow-50 border border-yellow-300 p-3 rounded-lg">
+                <div className="text-xs text-yellow-800">
+                  <p className="mb-2"><strong>Subscription Terms:</strong></p>
+                  <ul className="space-y-1">
+                    <li>• Your subscription will automatically renew monthly</li>
+                    <li>• You can cancel anytime from your account settings</li>
+                    <li>• No refunds for partial months</li>
+                    <li>• Access expires immediately upon cancellation</li>
+                  </ul>
+                </div>
+              </div>
+              
+              {/* Action Buttons */}
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setSubscriptionStep("payment")}
+                >
+                  <ChevronRight className="h-4 w-4 mr-2 rotate-180" />
+                  Edit Payment
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => {
+                    // Process payment here
+                    console.log("Processing subscription payment");
+                    setSubscriptionStep("success");
+                  }}
+                >
+                  <Crown className="h-4 w-4 mr-2" />
+                  Subscribe Now
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {subscriptionStep === "success" && (
+            <div className="space-y-6 text-center py-6">
+              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                <Crown className="h-8 w-8 text-green-600" />
+              </div>
+              
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold text-black">Welcome to {selectedPlan === "premium" ? "Premium" : "VIP"}!</h3>
+                <p className="text-gray-600">
+                  Your subscription to {profile.displayName} is now active. You now have access to exclusive content and perks.
+                </p>
+              </div>
+
+              {/* Next Steps */}
+              <div className="bg-gray-50 border border-gray-300 p-4 rounded-lg text-left">
+                <h4 className="font-medium text-black mb-3">What's Next?</h4>
+                <ul className="text-sm text-gray-600 space-y-2">
                   <li className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
-                    <span>Exclusive behind-the-scenes content</span>
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2"></div>
+                    <span>Check your email for subscription confirmation</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
-                    <span>Early access to new collections</span>
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2"></div>
+                    <span>Explore exclusive subscriber-only content</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
-                    <span>Direct messaging with creator</span>
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2"></div>
+                    <span>Join upcoming subscriber-only live streams</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
-                    <span>Subscriber-only live streams</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
-                    <span>20% discount on all shop items</span>
+                    <div className="w-1.5 h-1.5 bg-green-600 rounded-full mt-2"></div>
+                    <span>Enjoy your subscriber discount in the shop</span>
                   </li>
                 </ul>
               </div>
+
+              {/* Action Buttons */}
+              <div className="space-y-3">
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => {
+                    setShowSubscriptionModal(false);
+                    setSubscriptionStep("plan");
+                    setPaymentData({
+                      cardNumber: "",
+                      expiryDate: "",
+                      cvv: "",
+                      name: "",
+                      email: "",
+                      billingAddress: ""
+                    });
+                  }}
+                >
+                  Explore Premium Content
+                </Button>
+                <Button 
+                  variant="outline"
+                  className="w-full border-black text-black"
+                  onClick={() => {
+                    setShowSubscriptionModal(false);
+                    setSelectedTab("posts");
+                  }}
+                >
+                  View Subscriber Feed
+                </Button>
+              </div>
             </div>
-            
-            {/* Action Buttons */}
-            <div className="flex gap-3">
-              <Button 
-                variant="outline" 
-                className="flex-1 border-black text-black"
-                onClick={() => setShowSubscriptionModal(false)}
-              >
-                Cancel
-              </Button>
-              <Button 
-                className="flex-1 bg-black text-white"
-                onClick={() => {
-                  // Handle subscription logic here
-                  console.log("Starting subscription process");
-                  setShowSubscriptionModal(false);
-                }}
-              >
-                <Crown className="h-4 w-4 mr-2" />
-                Subscribe Now
-              </Button>
-            </div>
-          </div>
+          )}
         </DialogContent>
       </Dialog>
 
