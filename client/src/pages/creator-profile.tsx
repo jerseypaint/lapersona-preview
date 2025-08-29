@@ -26,6 +26,7 @@ import {
 import { motion } from "framer-motion";
 import pyerMossImage from "@assets/PYER+MOSS_1756481615707.webp";
 import personaMagazineImage from "@assets/persona-magazine.png";
+import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 
 interface CreatorProfile {
   id: string;
@@ -144,7 +145,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "Just finished designing this stunning evening gown for my upcoming collection! What do you think? ✨ #FashionDesign #EveningWear",
-      media: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=600&fit=crop"],
+      media: [fashionRunwayImage],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
