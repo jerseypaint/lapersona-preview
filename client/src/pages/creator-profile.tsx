@@ -125,7 +125,7 @@ export default function CreatorProfilePage() {
     userId: "user-123",
     username: username || "fashioncreator",
     displayName: "Kerby Jean-Raymond",
-    bio: "Fashion Designer & Style Influencer. Creating timeless pieces with modern edge. NYC based, worldwide inspired. ✨",
+    bio: "PEACE BUREAU",
     profileImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=face",
     coverImage: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&h=400&fit=crop",
     category: "Fashion Designer",
