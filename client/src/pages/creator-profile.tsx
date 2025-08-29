@@ -366,7 +366,7 @@ export default function CreatorProfilePage() {
               </div>
               
               {/* Action Buttons */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 bg-black p-4 rounded-lg">
                 {isOwnProfile ? (
                   <>
                     <Button 
@@ -378,14 +378,14 @@ export default function CreatorProfilePage() {
                     </Button>
                     <Button 
                       onClick={() => setShowCreatePost(true)}
-                      className="bg-black text-white"
+                      className="bg-white text-black hover:bg-gray-100"
                     >
                       <Plus className="h-4 w-4 mr-2" />
                       Create Post
                     </Button>
                     <Button 
                       onClick={() => isLive ? endLiveMutation.mutate() : setShowGoLive(true)}
-                      className={isLive ? "bg-red-600 text-white" : "bg-black text-white"}
+                      className={isLive ? "bg-red-600 text-white" : "bg-white text-black hover:bg-gray-100"}
                       disabled={startLiveMutation.isPending || endLiveMutation.isPending}
                     >
                       <Radio className="h-4 w-4 mr-2" />
@@ -404,14 +404,14 @@ export default function CreatorProfilePage() {
                   <>
                     <Button 
                       onClick={() => followMutation.mutate(profile.id)}
-                      className="bg-black text-white"
+                      className="bg-white text-black hover:bg-gray-100"
                       disabled={followMutation.isPending}
                     >
                       {followMutation.isPending ? "Loading..." : "Follow"}
                     </Button>
                     <Button 
                       variant="outline"
-                      className="border-black text-black hover:bg-black hover:text-white"
+                      className="border-white text-white hover:bg-white hover:text-black"
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
                       Message
