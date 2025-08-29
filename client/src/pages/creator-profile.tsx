@@ -477,9 +477,8 @@ export default function CreatorProfilePage() {
           <TabsList className="bg-white border-black mb-6 text-black">
             <TabsTrigger value="posts">Posts</TabsTrigger>
             <TabsTrigger value="shop">Shop</TabsTrigger>
-            <TabsTrigger value="rewards">Rewards</TabsTrigger>
             <TabsTrigger value="fundraisers">Fundraisers</TabsTrigger>
-            <TabsTrigger value="challenges">Challenges</TabsTrigger>
+            <TabsTrigger value="challenges">Challenges & Rewards</TabsTrigger>
             <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
             <TabsTrigger value="watch-party">Watch Party</TabsTrigger>
             <TabsTrigger value="live">Live</TabsTrigger>
@@ -789,14 +788,6 @@ export default function CreatorProfilePage() {
             </div>
           </TabsContent>
           
-          {/* Other tabs similar placeholder content */}
-          <TabsContent value="rewards">
-            <div className="text-center py-12">
-              <Award className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Rewards Coming Soon</h3>
-              <p className="text-gray-600">Creator rewards will be available soon</p>
-            </div>
-          </TabsContent>
           
           <TabsContent value="fundraisers">
             <div className="space-y-6">
@@ -1200,12 +1191,12 @@ export default function CreatorProfilePage() {
           
           <TabsContent value="challenges">
             <div className="space-y-6">
-              {/* Challenges Header */}
+              {/* Challenges & Rewards Header */}
               <div className="bg-white border border-black p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <Trophy className="h-6 w-6 text-black" />
-                    <h3 className="text-xl font-bold text-black">Fashion Challenges</h3>
+                    <h3 className="text-xl font-bold text-black">Challenges & Rewards</h3>
                     <Badge className="bg-orange-600 text-white">7 Active</Badge>
                   </div>
                   <div className="text-sm text-gray-600">
@@ -1214,7 +1205,7 @@ export default function CreatorProfilePage() {
                 </div>
                 
                 <p className="text-gray-600 mb-4">
-                  Join exclusive fashion challenges created by Sophia Chen. Test your style skills and win amazing prizes!
+                  Join exclusive fashion challenges created by Kerby Jean-Raymond. Test your style skills, earn rewards, and win amazing prizes!
                 </p>
                 
                 <div className="flex items-center gap-6">
@@ -1229,6 +1220,10 @@ export default function CreatorProfilePage() {
                   <div className="text-center">
                     <div className="text-lg font-bold text-black">$18.5K</div>
                     <div className="text-sm text-gray-600">Prize Pool</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">2,847</div>
+                    <div className="text-sm text-gray-600">Rewards Earned</div>
                   </div>
                 </div>
               </div>
@@ -1307,6 +1302,89 @@ export default function CreatorProfilePage() {
                       <span>Judging based on creativity, style, and budget management</span>
                     </li>
                   </ul>
+                </div>
+              </div>
+
+              {/* Rewards & Achievements Section */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <Award className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Your Rewards & Achievements</h3>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Earned: <span className="font-semibold text-black">$2,847</span>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Reward 1 */}
+                  <div className="bg-gray-50 border border-black rounded-lg p-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-yellow-600 rounded-lg flex items-center justify-center">
+                        <Crown className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Challenge Winner</h4>
+                        <p className="text-sm text-gray-600">Winter Style Challenge</p>
+                      </div>
+                    </div>
+                    <div className="text-lg font-bold text-yellow-600">$1,500</div>
+                    <div className="text-xs text-gray-600">Earned 3 days ago</div>
+                  </div>
+                  
+                  {/* Reward 2 */}
+                  <div className="bg-gray-50 border border-black rounded-lg p-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <Star className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Top Participant</h4>
+                        <p className="text-sm text-gray-600">Vintage Revival</p>
+                      </div>
+                    </div>
+                    <div className="text-lg font-bold text-blue-600">$750</div>
+                    <div className="text-xs text-gray-600">Earned 1 week ago</div>
+                  </div>
+                  
+                  {/* Reward 3 */}
+                  <div className="bg-gray-50 border border-black rounded-lg p-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Sparkles className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-black">Eco Champion</h4>
+                        <p className="text-sm text-gray-600">Sustainable Fashion</p>
+                      </div>
+                    </div>
+                    <div className="text-lg font-bold text-green-600">$597</div>
+                    <div className="text-xs text-gray-600">Earned 2 weeks ago</div>
+                  </div>
+                </div>
+                
+                {/* Achievement Badges */}
+                <div className="mt-6">
+                  <h4 className="font-semibold text-black mb-3">Achievement Badges</h4>
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <div className="flex items-center gap-2 bg-yellow-100 border border-yellow-300 rounded-full px-3 py-1">
+                      <Trophy className="h-4 w-4 text-yellow-600" />
+                      <span className="text-sm font-medium text-yellow-700">Champion</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-blue-100 border border-blue-300 rounded-full px-3 py-1">
+                      <Users className="h-4 w-4 text-blue-600" />
+                      <span className="text-sm font-medium text-blue-700">Community Favorite</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-green-100 border border-green-300 rounded-full px-3 py-1">
+                      <Leaf className="h-4 w-4 text-green-600" />
+                      <span className="text-sm font-medium text-green-700">Eco Warrior</span>
+                    </div>
+                    <div className="flex items-center gap-2 bg-purple-100 border border-purple-300 rounded-full px-3 py-1">
+                      <Sparkles className="h-4 w-4 text-purple-600" />
+                      <span className="text-sm font-medium text-purple-700">Style Innovator</span>
+                    </div>
+                  </div>
                 </div>
               </div>
               
