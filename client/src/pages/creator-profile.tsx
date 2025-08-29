@@ -30,6 +30,7 @@ import fashionRunwayImage from "@assets/fashion-runway-post.webp";
 import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
+import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 
 interface CreatorProfile {
   id: string;
@@ -150,8 +151,8 @@ export default function CreatorProfilePage() {
       id: "post-1",
       creatorId: "creator-123",
       type: "photo",
-      content: "Just finished designing this stunning evening gown for my upcoming collection! What do you think? ✨ #FashionDesign #EveningWear",
-      media: [pyerMossImage],
+      content: "Introducing the \"BUBBLE 01\" sneaker - my latest footwear design that pushes the boundaries of fashion and function. The unique bubble texture represents innovation in every step. What do you think? 👟✨ #BubbleSneaker #Innovation #FootwearDesign",
+      media: [bubble01Sneaker],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
