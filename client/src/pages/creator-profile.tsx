@@ -32,9 +32,9 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
-// Using the correct filenames for the uploaded images
-const drop2ImageUrl = "/@fs/home/runner/workspace/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756499339637.png";
-const usomadFilmImageUrl = "/@fs/home/runner/workspace/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756499344313.png";
+// Using the server static route for the uploaded images
+const drop2ImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756499339637.png";
+const usomadFilmImageUrl = "/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756499344313.png";
 
 interface CreatorProfile {
   id: string;
@@ -507,11 +507,11 @@ export default function CreatorProfilePage() {
                         alt="Post" 
                         className="w-full h-full object-contain bg-gray-50"
                         onError={(e) => {
-                          console.error('Image failed to load:', post.media[0]);
+                          console.error('Image failed to load:', post.media?.[0]);
                           e.currentTarget.style.display = 'none';
                         }}
                         onLoad={() => {
-                          console.log('Image loaded successfully:', post.media[0]);
+                          console.log('Image loaded successfully:', post.media?.[0]);
                         }}
                       />
                       {post.type === "video" && (
