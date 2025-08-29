@@ -1294,7 +1294,7 @@ export default function CreatorProfilePage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-medium mb-2">
+                      <div className="bg-black text-white px-3 py-1 rounded-full text-sm font-medium mb-2">
                         FEATURED
                       </div>
                       <div className="text-lg font-bold text-black">$5,000 Prize</div>
