@@ -89,6 +89,10 @@ export default function CreatorProfilePage() {
   const [streamTitle, setStreamTitle] = useState("");
   const [streamDescription, setStreamDescription] = useState("");
   const [isMuted, setIsMuted] = useState(false);
+  const [showTokenPurchase, setShowTokenPurchase] = useState(false);
+  const [tokenAmount, setTokenAmount] = useState(1);
+  const [paymentMethod, setPaymentMethod] = useState("card");
+  const [purchaseStep, setPurchaseStep] = useState("amount"); // amount, payment, confirm, success
   
   // Mock creator profile data for demonstration
   const mockProfile: CreatorProfile = {
@@ -431,7 +435,10 @@ export default function CreatorProfilePage() {
                       <span className="text-gray-600">Holders</span>
                       <span>{token.holdersCount.toLocaleString()}</span>
                     </div>
-                    <Button className="w-full bg-black text-white mt-3">
+                    <Button 
+                      className="w-full bg-black text-white mt-3"
+                      onClick={() => setShowTokenPurchase(true)}
+                    >
                       <Wallet className="h-4 w-4 mr-2" />
                       Buy Token
                     </Button>
@@ -2586,6 +2593,392 @@ export default function CreatorProfilePage() {
           </div>
         </div>
       </footer>
+
+      {/* Token Purchase Modal */}
+      <Dialog open={showTokenPurchase} onOpenChange={setShowTokenPurchase}>
+        <DialogContent className="max-w-lg bg-white border-black">
+          <DialogHeader>
+            <DialogTitle className="text-black">
+              Buy {token?.symbol} Tokens
+            </DialogTitle>
+          </DialogHeader>
+          
+          {purchaseStep === "amount" && (
+            <div className="space-y-6">
+              {/* Token Info */}
+              <div className="bg-gray-50 border border-black p-4">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
+                    <Coins className="h-8 w-8 text-white" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-black">{token?.name}</h4>
+                    <p className="text-sm text-gray-600">{token?.symbol}</p>
+                  </div>
+                  <div className="ml-auto text-right">
+                    <div className="text-lg font-bold text-black">${token?.priceUsd.toFixed(4)}</div>
+                    <div className={`text-sm ${token?.priceChange24h >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                      {token?.priceChange24h >= 0 ? '+' : ''}{token?.priceChange24h.toFixed(2)}%
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-sm font-medium text-black">${(token?.marketCap / 1000).toFixed(1)}K</div>
+                    <div className="text-xs text-gray-600">Market Cap</div>
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium text-black">{token?.holdersCount.toLocaleString()}</div>
+                    <div className="text-xs text-gray-600">Holders</div>
+                  </div>
+                  <div>
+                    <div className="text-sm font-medium text-black">${(token?.tradingVolume24h / 1000).toFixed(1)}K</div>
+                    <div className="text-xs text-gray-600">24h Volume</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Amount Selection */}
+              <div className="space-y-4">
+                <div>
+                  <Label className="text-black font-medium">Amount to Purchase</Label>
+                  <div className="flex items-center gap-3 mt-2">
+                    <Input
+                      type="number"
+                      value={tokenAmount}
+                      onChange={(e) => setTokenAmount(Number(e.target.value))}
+                      min="1"
+                      className="flex-1 border-black"
+                      placeholder="Enter amount"
+                    />
+                    <span className="text-gray-600 font-medium">{token?.symbol}</span>
+                  </div>
+                </div>
+                
+                {/* Quick Amount Buttons */}
+                <div className="grid grid-cols-4 gap-2">
+                  {[10, 50, 100, 500].map((amount) => (
+                    <Button
+                      key={amount}
+                      variant="outline"
+                      className="border-black text-black"
+                      onClick={() => setTokenAmount(amount)}
+                    >
+                      {amount}
+                    </Button>
+                  ))}
+                </div>
+                
+                {/* Purchase Summary */}
+                <div className="bg-gray-50 border border-black p-4">
+                  <h5 className="font-medium text-black mb-3">Purchase Summary</h5>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">{tokenAmount} {token?.symbol} tokens</span>
+                      <span className="text-black font-medium">${(tokenAmount * token?.priceUsd).toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Transaction fee (2%)</span>
+                      <span className="text-black font-medium">${(tokenAmount * token?.priceUsd * 0.02).toFixed(2)}</span>
+                    </div>
+                    <div className="border-t border-gray-300 pt-2 flex justify-between font-bold">
+                      <span className="text-black">Total</span>
+                      <span className="text-black">${(tokenAmount * token?.priceUsd * 1.02).toFixed(2)}</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => setPurchaseStep("payment")}
+                  disabled={tokenAmount < 1}
+                >
+                  Continue to Payment
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {purchaseStep === "payment" && (
+            <div className="space-y-6">
+              {/* Payment Methods */}
+              <div>
+                <Label className="text-black font-medium mb-3 block">Payment Method</Label>
+                <div className="grid grid-cols-1 gap-3">
+                  <div 
+                    className={`border-2 p-4 rounded-lg cursor-pointer ${
+                      paymentMethod === "card" ? "border-black bg-gray-50" : "border-gray-300"
+                    }`}
+                    onClick={() => setPaymentMethod("card")}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <DollarSign className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-black">Credit/Debit Card</div>
+                        <div className="text-sm text-gray-600">Visa, Mastercard, American Express</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div 
+                    className={`border-2 p-4 rounded-lg cursor-pointer ${
+                      paymentMethod === "crypto" ? "border-black bg-gray-50" : "border-gray-300"
+                    }`}
+                    onClick={() => setPaymentMethod("crypto")}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center">
+                        <Coins className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-black">Cryptocurrency</div>
+                        <div className="text-sm text-gray-600">BTC, ETH, USDC</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div 
+                    className={`border-2 p-4 rounded-lg cursor-pointer ${
+                      paymentMethod === "wallet" ? "border-black bg-gray-50" : "border-gray-300"
+                    }`}
+                    onClick={() => setPaymentMethod("wallet")}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Wallet className="h-6 w-6 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-medium text-black">Platform Wallet</div>
+                        <div className="text-sm text-gray-600">Current balance: $247.83</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Payment Form */}
+              {paymentMethod === "card" && (
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-black">Card Number</Label>
+                    <Input className="border-black" placeholder="1234 5678 9012 3456" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label className="text-black">Expiry Date</Label>
+                      <Input className="border-black" placeholder="MM/YY" />
+                    </div>
+                    <div>
+                      <Label className="text-black">CVV</Label>
+                      <Input className="border-black" placeholder="123" />
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-black">Cardholder Name</Label>
+                    <Input className="border-black" placeholder="John Doe" />
+                  </div>
+                </div>
+              )}
+              
+              {paymentMethod === "crypto" && (
+                <div className="space-y-4">
+                  <div className="bg-gray-50 border border-black p-4">
+                    <h5 className="font-medium text-black mb-2">Crypto Payment Instructions</h5>
+                    <p className="text-sm text-gray-600 mb-3">
+                      Send the exact amount to the wallet address below. Your tokens will be credited after 3 confirmations.
+                    </p>
+                    <div className="bg-white border border-gray-300 p-3 rounded">
+                      <div className="text-xs text-gray-600 mb-1">Wallet Address (USDC)</div>
+                      <div className="font-mono text-sm text-black">0x742d35Cc6634C0532925a3b8D404fD6c4798bC9e</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setPurchaseStep("amount")}
+                >
+                  Back
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => setPurchaseStep("confirm")}
+                >
+                  Continue
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {purchaseStep === "confirm" && (
+            <div className="space-y-6">
+              {/* Order Confirmation */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-4">Order Confirmation</h5>
+                
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Token</span>
+                    <span className="text-black font-medium">{token?.name} ({token?.symbol})</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Amount</span>
+                    <span className="text-black font-medium">{tokenAmount} tokens</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Price per token</span>
+                    <span className="text-black font-medium">${token?.priceUsd.toFixed(4)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Subtotal</span>
+                    <span className="text-black font-medium">${(tokenAmount * token?.priceUsd).toFixed(2)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Transaction fee</span>
+                    <span className="text-black font-medium">${(tokenAmount * token?.priceUsd * 0.02).toFixed(2)}</span>
+                  </div>
+                  <div className="border-t border-gray-300 pt-3 flex justify-between font-bold">
+                    <span className="text-black">Total</span>
+                    <span className="text-black">${(tokenAmount * token?.priceUsd * 1.02).toFixed(2)}</span>
+                  </div>
+                </div>
+                
+                <div className="mt-4 pt-4 border-t border-gray-300">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-gray-600">Payment method</span>
+                    <span className="text-black font-medium capitalize">{paymentMethod}</span>
+                  </div>
+                  {paymentMethod === "card" && (
+                    <div className="flex justify-between text-sm mt-1">
+                      <span className="text-gray-600">Card ending in</span>
+                      <span className="text-black font-medium">3456</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              {/* Terms and Conditions */}
+              <div className="bg-yellow-50 border border-yellow-300 p-4">
+                <div className="flex items-start gap-3">
+                  <HelpCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
+                  <div className="text-sm">
+                    <p className="text-yellow-800 font-medium mb-1">Important Notice</p>
+                    <p className="text-yellow-700">
+                      Token purchases are final and non-refundable. Token values may fluctuate. 
+                      Please review our Terms of Service before purchasing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setPurchaseStep("payment")}
+                >
+                  Back
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => {
+                    setPurchaseStep("success");
+                    // Here you would integrate with actual payment processing
+                    toast({
+                      title: "Purchase Successful!",
+                      description: `Successfully purchased ${tokenAmount} ${token?.symbol} tokens`,
+                    });
+                  }}
+                >
+                  Confirm Purchase
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {purchaseStep === "success" && (
+            <div className="space-y-6 text-center">
+              {/* Success Animation */}
+              <div className="flex items-center justify-center">
+                <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center">
+                  <Trophy className="h-12 w-12 text-white" />
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="text-xl font-bold text-black mb-2">Purchase Successful!</h3>
+                <p className="text-gray-600">
+                  You've successfully purchased {tokenAmount} {token?.symbol} tokens
+                </p>
+              </div>
+              
+              {/* Transaction Details */}
+              <div className="bg-gray-50 border border-black p-4 text-left">
+                <h5 className="font-medium text-black mb-3">Transaction Details</h5>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Transaction ID</span>
+                    <span className="text-black font-mono">TX-{Date.now().toString().slice(-8)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Date</span>
+                    <span className="text-black">{new Date().toLocaleDateString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Status</span>
+                    <span className="text-green-600 font-medium">Completed</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Your new balance</span>
+                    <span className="text-black font-medium">{tokenAmount} {token?.symbol}</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Next Steps */}
+              <div className="bg-blue-50 border border-blue-300 p-4">
+                <h5 className="font-medium text-blue-900 mb-2">What's Next?</h5>
+                <ul className="text-sm text-blue-800 space-y-1 text-left">
+                  <li>• View your tokens in your wallet</li>
+                  <li>• Participate in creator governance</li>
+                  <li>• Access exclusive creator content</li>
+                  <li>• Trade or sell your tokens anytime</li>
+                </ul>
+              </div>
+              
+              <div className="space-y-3">
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => {
+                    setShowTokenPurchase(false);
+                    setPurchaseStep("amount");
+                    setTokenAmount(1);
+                  }}
+                >
+                  View My Tokens
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-full border-black text-black"
+                  onClick={() => {
+                    setShowTokenPurchase(false);
+                    setPurchaseStep("amount");
+                    setTokenAmount(1);
+                  }}
+                >
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
