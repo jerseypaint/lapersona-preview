@@ -107,6 +107,9 @@ export default function CreatorProfilePage() {
   const [showGiftModal, setShowGiftModal] = useState(false);
   const [selectedGift, setSelectedGift] = useState<string | null>(null);
   const [giftAmount, setGiftAmount] = useState(1);
+  const [showMessageModal, setShowMessageModal] = useState(false);
+  const [showSubscriptionModal, setShowSubscriptionModal] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
   const [fundraiserStep, setFundraiserStep] = useState("basic"); // basic, details, media, preview, success
   const [fundraiserData, setFundraiserData] = useState({
@@ -414,6 +417,7 @@ export default function CreatorProfilePage() {
                     <Button 
                       variant="outline"
                       className="border-black text-black hover:bg-black hover:text-white px-6 py-2 h-auto"
+                      onClick={() => setShowMessageModal(true)}
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
                       <div className="flex flex-col items-start">
