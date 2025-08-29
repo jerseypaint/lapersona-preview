@@ -424,7 +424,7 @@ export default function CreatorProfilePage() {
                       Send Gift
                     </Button>
                     <Button 
-                      className="bg-purple-600 text-white hover:bg-purple-700"
+                      className="bg-black text-white hover:bg-gray-800"
                     >
                       <Star className="h-4 w-4 mr-2" />
                       Subscribe
