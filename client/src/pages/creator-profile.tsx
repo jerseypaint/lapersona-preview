@@ -93,6 +93,19 @@ export default function CreatorProfilePage() {
   const [tokenAmount, setTokenAmount] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState("card");
   const [purchaseStep, setPurchaseStep] = useState("amount"); // amount, payment, confirm, success
+  const [showCreateFundraiser, setShowCreateFundraiser] = useState(false);
+  const [fundraiserStep, setFundraiserStep] = useState("basic"); // basic, details, media, preview, success
+  const [fundraiserData, setFundraiserData] = useState({
+    title: "",
+    category: "",
+    description: "",
+    goal: "",
+    duration: "",
+    story: "",
+    benefits: [""],
+    media: [],
+    visibility: "public"
+  });
   
   // Mock creator profile data for demonstration
   const mockProfile: CreatorProfile = {
@@ -1163,7 +1176,10 @@ export default function CreatorProfilePage() {
                   <p className="text-gray-600 mb-4">
                     Create a campaign to support causes you care about
                   </p>
-                  <Button className="bg-black text-white">
+                  <Button 
+                    className="bg-black text-white"
+                    onClick={() => setShowCreateFundraiser(true)}
+                  >
                     <Target className="h-4 w-4 mr-2" />
                     Create Fundraiser
                   </Button>
@@ -2973,6 +2989,547 @@ export default function CreatorProfilePage() {
                   }}
                 >
                   Close
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Fundraiser Modal */}
+      <Dialog open={showCreateFundraiser} onOpenChange={setShowCreateFundraiser}>
+        <DialogContent className="max-w-2xl bg-white border-black max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-black">
+              Create New Fundraiser
+            </DialogTitle>
+          </DialogHeader>
+          
+          {fundraiserStep === "basic" && (
+            <div className="space-y-6">
+              {/* Basic Information */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Basic Information</h5>
+                
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-black font-medium">Campaign Title *</Label>
+                    <Input
+                      value={fundraiserData.title}
+                      onChange={(e) => setFundraiserData({...fundraiserData, title: e.target.value})}
+                      className="border-black mt-1"
+                      placeholder="Enter a compelling title for your fundraiser"
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label className="text-black font-medium">Category *</Label>
+                    <div className="grid grid-cols-2 gap-3 mt-2">
+                      {[
+                        { id: "education", label: "Education", icon: "🎓" },
+                        { id: "environment", label: "Environment", icon: "🌱" },
+                        { id: "humanitarian", label: "Humanitarian", icon: "❤️" },
+                        { id: "social", label: "Social Impact", icon: "🤝" },
+                        { id: "health", label: "Health & Wellness", icon: "🏥" },
+                        { id: "arts", label: "Arts & Culture", icon: "🎨" }
+                      ].map((category) => (
+                        <div
+                          key={category.id}
+                          className={`border-2 p-3 rounded-lg cursor-pointer ${
+                            fundraiserData.category === category.id 
+                              ? "border-black bg-gray-100" 
+                              : "border-gray-300"
+                          }`}
+                          onClick={() => setFundraiserData({...fundraiserData, category: category.id})}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="text-lg">{category.icon}</span>
+                            <span className="text-sm font-medium text-black">{category.label}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-black font-medium">Short Description *</Label>
+                    <Textarea
+                      value={fundraiserData.description}
+                      onChange={(e) => setFundraiserData({...fundraiserData, description: e.target.value})}
+                      className="border-black mt-1"
+                      placeholder="Briefly describe your cause and what you're raising funds for"
+                      rows={3}
+                    />
+                  </div>
+                </div>
+              </div>
+              
+              {/* Financial Goals */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Financial Goals</h5>
+                
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-black font-medium">Funding Goal *</Label>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-black">$</span>
+                      <Input
+                        type="number"
+                        value={fundraiserData.goal}
+                        onChange={(e) => setFundraiserData({...fundraiserData, goal: e.target.value})}
+                        className="border-black"
+                        placeholder="25000"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label className="text-black font-medium">Campaign Duration *</Label>
+                    <div className="flex items-center gap-2 mt-1">
+                      <Input
+                        type="number"
+                        value={fundraiserData.duration}
+                        onChange={(e) => setFundraiserData({...fundraiserData, duration: e.target.value})}
+                        className="border-black"
+                        placeholder="30"
+                      />
+                      <span className="text-black text-sm">days</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-4 p-3 bg-blue-50 border border-blue-300 rounded">
+                  <div className="flex items-center gap-2 mb-2">
+                    <HelpCircle className="h-4 w-4 text-blue-600" />
+                    <span className="text-sm font-medium text-blue-900">Suggested Goals</span>
+                  </div>
+                  <div className="text-xs text-blue-800 space-y-1">
+                    <p>• Education: $5,000 - $25,000 per scholarship</p>
+                    <p>• Environment: $10,000 - $50,000 for projects</p>
+                    <p>• Emergency Relief: $15,000 - $100,000</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setShowCreateFundraiser(false)}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => setFundraiserStep("details")}
+                  disabled={!fundraiserData.title || !fundraiserData.category || !fundraiserData.description || !fundraiserData.goal}
+                >
+                  Continue
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {fundraiserStep === "details" && (
+            <div className="space-y-6">
+              {/* Campaign Story */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Campaign Story</h5>
+                
+                <div>
+                  <Label className="text-black font-medium">Full Story *</Label>
+                  <Textarea
+                    value={fundraiserData.story}
+                    onChange={(e) => setFundraiserData({...fundraiserData, story: e.target.value})}
+                    className="border-black mt-1"
+                    placeholder="Tell your story in detail. Explain the cause, why it matters, and how the funds will be used. Be personal and compelling."
+                    rows={6}
+                  />
+                  <div className="text-xs text-gray-600 mt-1">
+                    {fundraiserData.story.length}/1000 characters recommended
+                  </div>
+                </div>
+              </div>
+              
+              {/* Impact & Benefits */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Impact & Benefits</h5>
+                
+                <div>
+                  <Label className="text-black font-medium">How will donations help? *</Label>
+                  <div className="space-y-3 mt-2">
+                    {fundraiserData.benefits.map((benefit, index) => (
+                      <div key={index} className="flex gap-2">
+                        <Input
+                          value={benefit}
+                          onChange={(e) => {
+                            const newBenefits = [...fundraiserData.benefits];
+                            newBenefits[index] = e.target.value;
+                            setFundraiserData({...fundraiserData, benefits: newBenefits});
+                          }}
+                          className="border-black"
+                          placeholder={`Impact point ${index + 1} (e.g., $100 provides school supplies for one student)`}
+                        />
+                        {fundraiserData.benefits.length > 1 && (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="border-red-300 text-red-600"
+                            onClick={() => {
+                              const newBenefits = fundraiserData.benefits.filter((_, i) => i !== index);
+                              setFundraiserData({...fundraiserData, benefits: newBenefits});
+                            }}
+                          >
+                            Remove
+                          </Button>
+                        )}
+                      </div>
+                    ))}
+                    
+                    {fundraiserData.benefits.length < 5 && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="border-black text-black"
+                        onClick={() => {
+                          setFundraiserData({
+                            ...fundraiserData, 
+                            benefits: [...fundraiserData.benefits, ""]
+                          });
+                        }}
+                      >
+                        <Plus className="h-4 w-4 mr-2" />
+                        Add Impact Point
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
+              
+              {/* Visibility Settings */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Campaign Settings</h5>
+                
+                <div>
+                  <Label className="text-black font-medium">Visibility</Label>
+                  <div className="grid grid-cols-2 gap-3 mt-2">
+                    <div
+                      className={`border-2 p-3 rounded-lg cursor-pointer ${
+                        fundraiserData.visibility === "public" 
+                          ? "border-black bg-gray-100" 
+                          : "border-gray-300"
+                      }`}
+                      onClick={() => setFundraiserData({...fundraiserData, visibility: "public"})}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Globe className="h-5 w-5 text-green-600" />
+                        <div>
+                          <div className="font-medium text-black">Public</div>
+                          <div className="text-xs text-gray-600">Anyone can find and donate</div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div
+                      className={`border-2 p-3 rounded-lg cursor-pointer ${
+                        fundraiserData.visibility === "followers" 
+                          ? "border-black bg-gray-100" 
+                          : "border-gray-300"
+                      }`}
+                      onClick={() => setFundraiserData({...fundraiserData, visibility: "followers"})}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Users className="h-5 w-5 text-blue-600" />
+                        <div>
+                          <div className="font-medium text-black">Followers Only</div>
+                          <div className="text-xs text-gray-600">Only your followers can see</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setFundraiserStep("basic")}
+                >
+                  Back
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => setFundraiserStep("media")}
+                  disabled={!fundraiserData.story || fundraiserData.benefits.every(b => !b.trim())}
+                >
+                  Continue
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {fundraiserStep === "media" && (
+            <div className="space-y-6">
+              {/* Media Upload */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Campaign Media</h5>
+                
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <Image className="h-8 w-8 text-gray-500" />
+                  </div>
+                  <h6 className="font-medium text-black mb-2">Upload Campaign Images</h6>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Add compelling photos that tell your story. High-quality images increase donations by 30%.
+                  </p>
+                  <Button variant="outline" className="border-black text-black">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Upload Images
+                  </Button>
+                </div>
+                
+                <div className="mt-4 p-3 bg-yellow-50 border border-yellow-300 rounded">
+                  <div className="flex items-center gap-2 mb-2">
+                    <HelpCircle className="h-4 w-4 text-yellow-600" />
+                    <span className="text-sm font-medium text-yellow-900">Image Tips</span>
+                  </div>
+                  <div className="text-xs text-yellow-800 space-y-1">
+                    <p>• Use high-resolution images (at least 1200x800px)</p>
+                    <p>• Show people or impact when possible</p>
+                    <p>• Keep images relevant to your cause</p>
+                    <p>• Include 3-5 images for best results</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Video Upload */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Campaign Video (Optional)</h5>
+                
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <div className="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center mx-auto mb-4">
+                    <Video className="h-8 w-8 text-gray-500" />
+                  </div>
+                  <h6 className="font-medium text-black mb-2">Add a Personal Video</h6>
+                  <p className="text-sm text-gray-600 mb-4">
+                    Videos receive 2x more donations. Share your passion and connect with supporters.
+                  </p>
+                  <Button variant="outline" className="border-black text-black">
+                    <Video className="h-4 w-4 mr-2" />
+                    Upload Video
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setFundraiserStep("details")}
+                >
+                  Back
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => setFundraiserStep("preview")}
+                >
+                  Preview Campaign
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {fundraiserStep === "preview" && (
+            <div className="space-y-6">
+              {/* Campaign Preview */}
+              <div className="bg-gray-50 border border-black p-4">
+                <h5 className="font-medium text-black mb-3">Campaign Preview</h5>
+                
+                {/* Preview Card */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="aspect-video bg-gray-100 flex items-center justify-center">
+                    <div className="text-center">
+                      <Image className="h-12 w-12 text-gray-400 mx-auto mb-2" />
+                      <p className="text-sm text-gray-500">Campaign Image</p>
+                    </div>
+                  </div>
+                  
+                  <div className="p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge className={`${
+                        fundraiserData.category === "education" ? "bg-blue-600" :
+                        fundraiserData.category === "environment" ? "bg-green-600" :
+                        fundraiserData.category === "humanitarian" ? "bg-red-600" :
+                        fundraiserData.category === "social" ? "bg-purple-600" :
+                        fundraiserData.category === "health" ? "bg-orange-600" :
+                        "bg-pink-600"
+                      } text-white`}>
+                        {fundraiserData.category.toUpperCase()}
+                      </Badge>
+                      <Badge className={`${
+                        fundraiserData.visibility === "public" ? "bg-green-100 text-green-800" : "bg-blue-100 text-blue-800"
+                      }`}>
+                        {fundraiserData.visibility === "public" ? "PUBLIC" : "FOLLOWERS ONLY"}
+                      </Badge>
+                    </div>
+                    
+                    <h4 className="font-bold text-black mb-2">{fundraiserData.title}</h4>
+                    <p className="text-sm text-gray-600 mb-3">{fundraiserData.description}</p>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">${Number(fundraiserData.goal).toLocaleString()}</div>
+                      <div className="text-sm text-gray-600">{fundraiserData.duration} days</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-black h-2 rounded-full" style={{width: '0%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>0 donors</span>
+                      <span>$0 raised</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Terms and Guidelines */}
+              <div className="bg-yellow-50 border border-yellow-300 p-4">
+                <div className="flex items-start gap-3">
+                  <HelpCircle className="h-5 w-5 text-yellow-600 mt-0.5" />
+                  <div className="text-sm">
+                    <p className="text-yellow-800 font-medium mb-2">Campaign Guidelines</p>
+                    <ul className="text-yellow-700 space-y-1 text-xs">
+                      <li>• All fundraisers are reviewed within 24 hours</li>
+                      <li>• Platform fee is 2.5% + payment processing</li>
+                      <li>• Funds are released after campaign completion</li>
+                      <li>• You can edit your campaign anytime before launch</li>
+                      <li>• Campaigns must comply with community guidelines</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-black text-black"
+                  onClick={() => setFundraiserStep("media")}
+                >
+                  Back
+                </Button>
+                <Button 
+                  className="flex-1 bg-black text-white"
+                  onClick={() => {
+                    setFundraiserStep("success");
+                    toast({
+                      title: "Fundraiser Created!",
+                      description: "Your campaign has been submitted for review and will be live within 24 hours.",
+                    });
+                  }}
+                >
+                  Launch Campaign
+                </Button>
+              </div>
+            </div>
+          )}
+          
+          {fundraiserStep === "success" && (
+            <div className="space-y-6 text-center">
+              {/* Success Animation */}
+              <div className="flex items-center justify-center">
+                <div className="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center">
+                  <Target className="h-12 w-12 text-white" />
+                </div>
+              </div>
+              
+              <div>
+                <h3 className="text-xl font-bold text-black mb-2">Campaign Created Successfully!</h3>
+                <p className="text-gray-600">
+                  Your fundraiser "{fundraiserData.title}" has been submitted for review
+                </p>
+              </div>
+              
+              {/* Campaign Summary */}
+              <div className="bg-gray-50 border border-black p-4 text-left">
+                <h5 className="font-medium text-black mb-3">Campaign Summary</h5>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Title</span>
+                    <span className="text-black font-medium">{fundraiserData.title}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Goal</span>
+                    <span className="text-black font-medium">${Number(fundraiserData.goal).toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Duration</span>
+                    <span className="text-black font-medium">{fundraiserData.duration} days</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Category</span>
+                    <span className="text-black font-medium capitalize">{fundraiserData.category}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">Visibility</span>
+                    <span className="text-black font-medium capitalize">{fundraiserData.visibility}</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Next Steps */}
+              <div className="bg-blue-50 border border-blue-300 p-4">
+                <h5 className="font-medium text-blue-900 mb-2">What Happens Next?</h5>
+                <ul className="text-sm text-blue-800 space-y-1 text-left">
+                  <li>• Our team will review your campaign within 24 hours</li>
+                  <li>• You'll receive an email confirmation once approved</li>
+                  <li>• Start sharing with your followers to build momentum</li>
+                  <li>• Track progress through your creator dashboard</li>
+                </ul>
+              </div>
+              
+              <div className="space-y-3">
+                <Button 
+                  className="w-full bg-black text-white"
+                  onClick={() => {
+                    setShowCreateFundraiser(false);
+                    setFundraiserStep("basic");
+                    setFundraiserData({
+                      title: "",
+                      category: "",
+                      description: "",
+                      goal: "",
+                      duration: "",
+                      story: "",
+                      benefits: [""],
+                      media: [],
+                      visibility: "public"
+                    });
+                  }}
+                >
+                  View My Campaigns
+                </Button>
+                <Button 
+                  variant="outline" 
+                  className="w-full border-black text-black"
+                  onClick={() => {
+                    setShowCreateFundraiser(false);
+                    setFundraiserStep("basic");
+                    setFundraiserData({
+                      title: "",
+                      category: "",
+                      description: "",
+                      goal: "",
+                      duration: "",
+                      story: "",
+                      benefits: [""],
+                      media: [],
+                      visibility: "public"
+                    });
+                  }}
+                >
+                  Create Another Campaign
                 </Button>
               </div>
             </div>
