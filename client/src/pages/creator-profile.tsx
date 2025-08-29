@@ -777,10 +777,356 @@ export default function CreatorProfilePage() {
           </TabsContent>
           
           <TabsContent value="challenges">
-            <div className="text-center py-12">
-              <Trophy className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-black mb-2">Challenges Coming Soon</h3>
-              <p className="text-gray-600">Creator challenges will be available soon</p>
+            <div className="space-y-6">
+              {/* Challenges Header */}
+              <div className="bg-white border border-black p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <Trophy className="h-6 w-6 text-black" />
+                    <h3 className="text-xl font-bold text-black">Fashion Challenges</h3>
+                    <Badge className="bg-orange-600 text-white">7 Active</Badge>
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Total Prize Pool: <span className="font-semibold text-black">$18,500</span>
+                  </div>
+                </div>
+                
+                <p className="text-gray-600 mb-4">
+                  Join exclusive fashion challenges created by Sophia Chen. Test your style skills and win amazing prizes!
+                </p>
+                
+                <div className="flex items-center gap-6">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">7</div>
+                    <div className="text-sm text-gray-600">Active Challenges</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">1,247</div>
+                    <div className="text-sm text-gray-600">Participants</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-black">$18.5K</div>
+                    <div className="text-sm text-gray-600">Prize Pool</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Featured Challenge */}
+              <div className="bg-white border border-black">
+                <div className="p-6 border-b border-black bg-gradient-to-r from-purple-50 to-pink-50">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center">
+                        <Crown className="h-8 w-8 text-white" />
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold text-black">Winter Style Challenge</h4>
+                        <p className="text-sm text-gray-600">Create the perfect winter outfit under $500</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-medium mb-2">
+                        FEATURED
+                      </div>
+                      <div className="text-lg font-bold text-black">$5,000 Prize</div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">347</div>
+                      <div className="text-sm text-gray-600">Participants</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">6</div>
+                      <div className="text-sm text-gray-600">Days Left</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-2xl font-bold text-purple-600">4.8★</div>
+                      <div className="text-sm text-gray-600">Avg Rating</div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                      <Button className="bg-purple-600 text-white">
+                        <Trophy className="h-4 w-4 mr-2" />
+                        Join Challenge
+                      </Button>
+                      <Button variant="outline" className="border-black text-black">
+                        <Eye className="h-4 w-4 mr-2" />
+                        View Entries
+                      </Button>
+                    </div>
+                    <div className="text-sm text-gray-600">
+                      Entry fee: <span className="font-semibold text-black">$25</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Challenge Rules */}
+                <div className="p-6">
+                  <h5 className="font-semibold text-black mb-3">Challenge Rules:</h5>
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Create a complete winter outfit with total cost under $500</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Include at least 5 pieces: outerwear, top, bottom, shoes, and accessory</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Submit high-quality photos showing the complete look</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <div className="w-1.5 h-1.5 bg-black rounded-full mt-2"></div>
+                      <span>Judging based on creativity, style, and budget management</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              {/* Active Challenges Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Challenge 1 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <Sparkles className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Vintage Revival</h4>
+                        <p className="text-sm text-gray-600">Style modern looks with vintage pieces</p>
+                      </div>
+                      <Badge className="bg-blue-600 text-white">NEW</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$2,500</div>
+                      <div className="text-sm text-gray-600">156 entries</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-blue-600 h-2 rounded-full" style={{width: '65%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>9 days left</span>
+                      <span>Entry: $15</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-blue-600 text-white">
+                      <Users className="h-4 w-4 mr-2" />
+                      Join Challenge
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Challenge 2 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                        <Rocket className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Sustainable Fashion</h4>
+                        <p className="text-sm text-gray-600">Eco-friendly outfit challenge</p>
+                      </div>
+                      <Badge className="bg-green-600 text-white">ECO</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$3,000</div>
+                      <div className="text-sm text-gray-600">89 entries</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-green-600 h-2 rounded-full" style={{width: '45%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>12 days left</span>
+                      <span>Entry: $20</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-green-600 text-white">
+                      <Heart className="h-4 w-4 mr-2" />
+                      Join Challenge
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Challenge 3 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+                        <Zap className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Color Pop Challenge</h4>
+                        <p className="text-sm text-gray-600">Bold colors, maximum impact</p>
+                      </div>
+                      <Badge className="bg-red-600 text-white">HOT</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$1,800</div>
+                      <div className="text-sm text-gray-600">234 entries</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-red-600 h-2 rounded-full" style={{width: '80%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>4 days left</span>
+                      <span>Entry: $10</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-red-600 text-white">
+                      <Star className="h-4 w-4 mr-2" />
+                      Join Challenge
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Challenge 4 */}
+                <div className="bg-white border border-black rounded-lg overflow-hidden">
+                  <div className="p-4 border-b border-black">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-10 h-10 bg-yellow-600 rounded-lg flex items-center justify-center">
+                        <Crown className="h-6 w-6 text-white" />
+                      </div>
+                      <div className="flex-1">
+                        <h4 className="font-bold text-black">Luxury on a Budget</h4>
+                        <p className="text-sm text-gray-600">High-end looks for less</p>
+                      </div>
+                      <Badge className="bg-yellow-600 text-black">LUXURY</Badge>
+                    </div>
+                    
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="text-lg font-bold text-black">$4,200</div>
+                      <div className="text-sm text-gray-600">67 entries</div>
+                    </div>
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-3">
+                      <div className="bg-yellow-600 h-2 rounded-full" style={{width: '35%'}}></div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between text-sm text-gray-600">
+                      <span>15 days left</span>
+                      <span>Entry: $30</span>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <Button className="w-full bg-yellow-600 text-white">
+                      <DollarSign className="h-4 w-4 mr-2" />
+                      Join Challenge
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Leaderboard */}
+              <div className="bg-white border border-black p-6">
+                <h4 className="text-lg font-semibold text-black mb-4">Top Challengers This Month</h4>
+                
+                <div className="space-y-4">
+                  {/* Winner 1 */}
+                  <div className="flex items-center gap-4 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      1
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      A
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">Alex_Fashionista</span>
+                        <Badge className="bg-yellow-600 text-white text-xs">CHAMPION</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Won 3 challenges • $7,500 earned</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-yellow-600">2,450 pts</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                  
+                  {/* Winner 2 */}
+                  <div className="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-gray-400 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      2
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      M
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">Maya_Style</span>
+                        <Badge className="bg-gray-400 text-white text-xs">RUNNER-UP</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Won 2 challenges • $4,300 earned</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-gray-600">1,890 pts</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                  
+                  {/* Winner 3 */}
+                  <div className="flex items-center gap-4 p-4 bg-orange-50 rounded-lg border border-black">
+                    <div className="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                      3
+                    </div>
+                    <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center text-white font-bold">
+                      R
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-black">Ryan_Vintage</span>
+                        <Badge className="bg-orange-600 text-white text-xs">BRONZE</Badge>
+                      </div>
+                      <p className="text-sm text-gray-600">Won 1 challenge • $2,500 earned</p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-lg font-bold text-orange-600">1,234 pts</div>
+                      <div className="text-sm text-gray-600">This month</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="mt-6 text-center">
+                  <Button variant="outline" className="border-black text-black">
+                    View Full Leaderboard
+                  </Button>
+                </div>
+              </div>
+              
+              {/* Create Challenge */}
+              <div className="bg-white border border-black p-6">
+                <div className="text-center">
+                  <div className="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
+                    <Plus className="h-8 w-8 text-white" />
+                  </div>
+                  <h4 className="text-lg font-semibold text-black mb-2">Create Your Own Challenge</h4>
+                  <p className="text-gray-600 mb-4">
+                    VIP members can create custom challenges for the community
+                  </p>
+                  <Button className="bg-black text-white">
+                    <Crown className="h-4 w-4 mr-2" />
+                    Create Challenge
+                  </Button>
+                </div>
+              </div>
             </div>
           </TabsContent>
           
