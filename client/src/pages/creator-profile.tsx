@@ -168,7 +168,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "DROP 2 deepens the PYER MOSS universe with refined runway-inspired silhouettes and couture-level craftsmanship. This release introduces sculptural handbags, women's heels, men's shoes, and precision tailoring, alongside elevated core essentials and statement accessories — all designed to blur the line between everyday luxury and high art. 🔥 #PyerMoss #Drop2 #LuxuryFashion #Couture",
-      media: ["/attached_assets/Screenshot 2025-08-29 at 4.00.48 PM_1756498872317.png"],
+      media: ["/attached_assets/Screenshot%202025-08-29%20at%204.00.48%20PM_1756498872317.png"],
       likeCount: 5847,
       commentCount: 392,
       shareCount: 234,
@@ -182,7 +182,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "USOMAD is an experimental, multi-format film chronicling the life, unraveling, and rebirth of designer Kerby Jean-Raymond and his groundbreaking brand, PYER MOSS. Told in four acts, each symbolizing a stage of healing from personal trauma, the film blends raw documentary footage, scripted satire, surreal shorts, live musical performance, and immersive theater to explore themes of fame, authenticity, mental health, and identity. The film will highlight all objects available, including those in drops 1-4. 🎬 #USOMAD #PyerMoss #DocumentaryFilm #Innovation",
-      media: ["/attached_assets/Screenshot 2025-08-29 at 4.08.58 PM_1756498158366.png"],
+      media: ["/attached_assets/Screenshot%202025-08-29%20at%204.08.58%20PM_1756498158366.png"],
       likeCount: 7234,
       commentCount: 856,
       shareCount: 445,
@@ -504,6 +504,13 @@ export default function CreatorProfilePage() {
                         src={post.media[0]} 
                         alt="Post" 
                         className="w-full h-full object-contain bg-gray-50"
+                        onError={(e) => {
+                          console.error('Image failed to load:', post.media[0]);
+                          e.currentTarget.style.display = 'none';
+                        }}
+                        onLoad={() => {
+                          console.log('Image loaded successfully:', post.media[0]);
+                        }}
                       />
                       {post.type === "video" && (
                         <div className="absolute inset-0 flex items-center justify-center bg-black/30">
