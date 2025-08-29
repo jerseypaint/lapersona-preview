@@ -319,7 +319,7 @@ export default function CreatorProfilePage() {
                   <>
                     <Button 
                       onClick={() => followMutation.mutate(profile.id)}
-                      className="bg-purple-600 text-white hover:bg-purple-700"
+                      className="bg-black text-white"
                       disabled={followMutation.isPending}
                     >
                       {followMutation.isPending ? "Loading..." : "Follow"}
