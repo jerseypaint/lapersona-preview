@@ -304,15 +304,6 @@ export default function CreatorProfilePage() {
           className="w-full h-full object-contain object-center"
           style={{ backgroundColor: '#000' }}
         />
-        {/* Overlay for text visibility */}
-        <div className="absolute inset-0 bg-black/20"></div>
-        
-        {/* PYER MOSS Text Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-6xl md:text-8xl font-bold text-white tracking-widest drop-shadow-2xl">
-            PYER MOSS
-          </h1>
-        </div>
         
         {isOwnProfile && (
           <Button 
