@@ -517,14 +517,14 @@ export default function CreatorProfilePage() {
         {/* Content Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
           <TabsList className="bg-white border-black mb-6 text-black">
-            <TabsTrigger value="posts">Posts</TabsTrigger>
-            <TabsTrigger value="shop">Shop</TabsTrigger>
-            <TabsTrigger value="fundraisers">Charity</TabsTrigger>
-            <TabsTrigger value="challenges">Challenges & Rewards</TabsTrigger>
-            <TabsTrigger value="chat">Chat Rooms</TabsTrigger>
-            <TabsTrigger value="watch-party">Watch Party</TabsTrigger>
-            <TabsTrigger value="live">Live</TabsTrigger>
-            <TabsTrigger value="nft">NFTs</TabsTrigger>
+            <TabsTrigger value="posts" className="font-bold">POSTS</TabsTrigger>
+            <TabsTrigger value="shop" className="font-bold">SHOP</TabsTrigger>
+            <TabsTrigger value="fundraisers" className="font-bold">CHARITY</TabsTrigger>
+            <TabsTrigger value="challenges" className="font-bold">CHALLENGES & REWARDS</TabsTrigger>
+            <TabsTrigger value="chat" className="font-bold">CHAT ROOMS</TabsTrigger>
+            <TabsTrigger value="watch-party" className="font-bold">WATCH PARTY</TabsTrigger>
+            <TabsTrigger value="live" className="font-bold">LIVE</TabsTrigger>
+            <TabsTrigger value="nft" className="font-bold">NFTS</TabsTrigger>
           </TabsList>
           
           {/* Posts Tab */}
