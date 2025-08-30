@@ -487,7 +487,7 @@ export default function CreatorProfilePage() {
                 <CardContent>
                   <div className="space-y-2">
                     <div className="flex justify-between">
-                      <span className="text-gray-600">${token.symbol}</span>
+                      <span className="text-gray-600">PEACE</span>
                       <span className="font-bold">${token.priceUsd.toFixed(4)}</span>
                     </div>
                     <div className="flex justify-between">
