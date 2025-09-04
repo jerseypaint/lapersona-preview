@@ -114,7 +114,13 @@ router.get("/products", async (req, res) => {
         sortedProducts.sort((a, b) => (b.id - a.id)); // Using ID as proxy for newest
         break;
       case "trending":
-        sortedProducts.sort((a, b) => (b.trending ? 1 : 0) - (a.trending ? 1 : 0));
+        sortedProducts.sort((a, b) => {
+          // First sort by trending status
+          const trendingDiff = (b.trending ? 1 : 0) - (a.trending ? 1 : 0);
+          if (trendingDiff !== 0) return trendingDiff;
+          // Then sort by ID (newer products first)
+          return b.id - a.id;
+        });
         break;
       case "discount":
         sortedProducts.sort((a, b) => (b.priceDropPercentage || 0) - (a.priceDropPercentage || 0));
