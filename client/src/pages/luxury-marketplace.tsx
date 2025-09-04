@@ -204,17 +204,19 @@ export default function LuxuryMarketplace() {
 
   // Fetch products
   const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery }],
+    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy }],
     queryFn: async () => {
       const params = new URLSearchParams();
-      if (searchQuery) params.append('search', searchQuery);
+      if (searchQuery) params.append('searchQuery', searchQuery);
       if (activeTab === 'sale') params.append('onSale', 'true');
-      if (activeTab === 'trending') params.append('trending', 'true');
+      if (activeTab === 'trending') params.append('sortBy', 'trending');
+      else params.append('sortBy', sortBy);
       
       const response = await fetch(`/api/shop/products?${params}`);
       if (!response.ok) throw new Error('Failed to fetch products');
       return response.json();
-    }
+    },
+    staleTime: 0, // Force refresh to see new products
   });
 
   // Add to wishlist
