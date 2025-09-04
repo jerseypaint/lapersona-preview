@@ -989,11 +989,11 @@ export default function LuxuryMarketplace() {
                       className="bg-white border border-black/5 hover:border-black/20 transition-all duration-300 cursor-pointer group"
                       onClick={() => setSelectedProduct(product)}
                     >
-                      <div className="relative aspect-[3/4] bg-gray-50 overflow-hidden">
+                      <div className="relative aspect-[3/4] bg-white overflow-hidden">
                         <img 
                           src={product.images[0] || `https://via.placeholder.com/400x600?text=${product.name}`} 
                           alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                          className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
                         />
                         
                         {/* Fashion Intelligence Overlay */}
