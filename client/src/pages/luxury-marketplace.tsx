@@ -217,6 +217,7 @@ export default function LuxuryMarketplace() {
       return response.json();
     },
     staleTime: 0, // Force refresh to see new products
+    cacheTime: 0, // Clear cache immediately
   });
 
   // Add to wishlist
