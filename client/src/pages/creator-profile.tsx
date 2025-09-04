@@ -35,6 +35,7 @@ import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 // Import the specific images you provided
 import drop2Image from "@assets/drop2-pyer-moss.png";
 import usomadFilmImage from "@assets/usomad-film.png";
+import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023125458.JPG";
 
 interface CreatorProfile {
   id: string;
@@ -171,8 +172,8 @@ export default function CreatorProfilePage() {
       id: "post-1",
       creatorId: "creator-123",
       type: "photo",
-      content: "Introducing the \"BUBBLE 01\" sneaker - my latest footwear design that pushes the boundaries of fashion and function. The unique bubble texture represents innovation in every step. What do you think? 👟✨ #BubbleSneaker #Innovation #FootwearDesign",
-      media: [bubble01Sneaker],
+      content: "Introducing the PERSONA varsity jacket - where classic American sportswear meets luxury craftsmanship. This piece embodies the future of fashion identity, bridging streetwear heritage with high-end design philosophy. The clean lines and premium materials represent our commitment to timeless elegance. #PERSONA #VarsityJacket #FashionIdentity #PyerMoss",
+      media: [personaVarsityJacket],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
