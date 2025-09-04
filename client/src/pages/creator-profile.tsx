@@ -35,7 +35,7 @@ import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
 // Import the specific images you provided
 import drop2Image from "@assets/drop2-pyer-moss.png";
 import usomadFilmImage from "@assets/usomad-film.png";
-import personaVarsityJacket from "@assets/persona-varsity-jacket.jpg";
+import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023125458.JPG";
 
 interface CreatorProfile {
   id: string;
