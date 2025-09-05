@@ -218,12 +218,9 @@ export default function LuxuryMarketplace() {
       if (!response.ok) throw new Error('Failed to fetch products');
       const allProducts = await response.json();
       
-      // Filter to only show PERSONA and PYER MOSS products
+      // Filter to only show PERSONA products
       return allProducts.filter((product: Product) => 
-        product.brand && (
-          product.brand.toLowerCase().includes('persona') ||
-          product.brand.toLowerCase().includes('pyer moss')
-        )
+        product.brand && product.brand.toLowerCase().includes('persona')
       );
     },
     refetchOnMount: true,
