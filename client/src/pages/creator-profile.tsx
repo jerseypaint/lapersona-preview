@@ -173,7 +173,7 @@ export default function CreatorProfilePage() {
       creatorId: "creator-123",
       type: "photo",
       content: "Introducing the PERSONA varsity jacket - where classic American sportswear meets luxury craftsmanship. This piece embodies the future of fashion identity, bridging streetwear heritage with high-end design philosophy. The clean lines and premium materials represent our commitment to timeless elegance. #PERSONA #VarsityJacket #FashionIdentity #PyerMoss",
-      media: [personaVarsityJacket],
+      media: [pyerMossImage],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
