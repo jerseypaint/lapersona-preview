@@ -28,7 +28,7 @@ router.get("/products", async (req, res) => {
       .from(products)
       .leftJoin(brands, eq(products.brandId, brands.id))
       .leftJoin(categories, eq(products.categoryId, categories.id))
-      .limit(50);
+      .limit(100);
 
     // Filter products based on query params
     let filteredProducts = productList.filter(({ product, brand, category }) => {
