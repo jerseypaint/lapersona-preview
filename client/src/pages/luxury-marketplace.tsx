@@ -682,45 +682,156 @@ export default function LuxuryMarketplace() {
               </div>
             </motion.div>
 
-            {/* Featured Section */}
+            {/* Enhanced Editorial Selection */}
             <motion.div 
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 1.6, duration: 0.6 }}
-              className="mb-16"
+              className="mb-20"
             >
-              <div className="border border-black/10 p-16 bg-white relative overflow-hidden">
-                {/* Subtle background pattern */}
-                <div className="absolute inset-0 opacity-5">
-                  <div className="absolute top-8 left-8 w-32 h-px bg-black transform rotate-45" />
-                  <div className="absolute bottom-8 right-8 w-32 h-px bg-black transform -rotate-45" />
+              <div className="bg-black text-white relative overflow-hidden">
+                {/* Geometric background pattern */}
+                <div className="absolute inset-0 opacity-10">
+                  <div className="absolute top-0 left-0 w-full h-full">
+                    <div className="grid grid-cols-12 h-full">
+                      {Array.from({ length: 12 }).map((_, i) => (
+                        <div key={i} className="border-r border-white/20 h-full" />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="absolute top-12 right-12 w-64 h-px bg-white transform rotate-45" />
+                  <div className="absolute bottom-12 left-12 w-64 h-px bg-white transform -rotate-45" />
+                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 border border-white/20 rotate-45" />
                 </div>
                 
-                <div className="relative text-center">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 1.8, duration: 0.5 }}
-                  >
-                    <h2 className="text-3xl font-extralight text-black mb-6 tracking-[0.1em]">
-                      EDITORIAL SELECTION
-                    </h2>
-                    <div className="w-24 h-px bg-black mx-auto mb-8" />
-                    <p className="text-sm text-black/60 font-light max-w-lg mx-auto leading-relaxed mb-8">
-                      Curated by our fashion editors: exceptional pieces that represent the pinnacle of contemporary design and craftsmanship
-                    </p>
-                    
-                    {/* Featured brands showcase */}
-                    <div className="flex items-center justify-center gap-8 text-xs text-black/40 uppercase tracking-widest">
-                      <span>THE ROW</span>
-                      <span>•</span>
-                      <span>TOTÊME</span>
-                      <span>•</span>
-                      <span>LEMAIRE</span>
-                      <span>•</span>
-                      <span>KHAITE</span>
-                    </div>
-                  </motion.div>
+                <div className="relative px-8 py-20 md:px-16 md:py-24">
+                  <div className="max-w-4xl mx-auto">
+                    {/* Header Section */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 30 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 1.8, duration: 0.6 }}
+                      className="text-center mb-16"
+                    >
+                      <div className="flex items-center justify-center gap-4 mb-6">
+                        <div className="w-12 h-px bg-white" />
+                        <div className="w-2 h-2 bg-white rounded-full" />
+                        <div className="w-12 h-px bg-white" />
+                      </div>
+                      
+                      <h2 className="text-4xl md:text-5xl font-extralight mb-6 tracking-[0.15em]">
+                        EDITORIAL SELECTION
+                      </h2>
+                      
+                      <p className="text-lg text-white/80 font-light max-w-2xl mx-auto leading-relaxed mb-8">
+                        Hand-picked by our fashion experts: exceptional pieces that define contemporary luxury and represent the future of fashion
+                      </p>
+                      
+                      {/* Editor's Note */}
+                      <div className="bg-white/5 border border-white/20 p-6 max-w-xl mx-auto mb-12">
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                            <Sparkles className="w-4 h-4 text-black" />
+                          </div>
+                          <span className="text-sm font-medium tracking-wider">EDITOR'S NOTE</span>
+                        </div>
+                        <p className="text-sm text-white/70 italic leading-relaxed">
+                          "This season's selection celebrates the marriage of innovative design and timeless elegance. Each piece tells a story of craftsmanship reimagined."
+                        </p>
+                        <p className="text-xs text-white/50 mt-2 text-right">— Fashion Director, PERSONA</p>
+                      </div>
+                    </motion.div>
+
+                    {/* Featured Categories Grid */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 2.0, duration: 0.6 }}
+                      className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16"
+                    >
+                      {/* Ready-to-Wear */}
+                      <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-6 group cursor-pointer">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                          </div>
+                          <span className="text-white font-medium">Ready-to-Wear</span>
+                        </div>
+                        <p className="text-white/70 text-sm mb-3">Sophisticated pieces that transcend seasons</p>
+                        <div className="text-xs text-white/50">347 pieces curated</div>
+                      </div>
+
+                      {/* Accessories */}
+                      <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-6 group cursor-pointer">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9" />
+                            </svg>
+                          </div>
+                          <span className="text-white font-medium">Accessories</span>
+                        </div>
+                        <p className="text-white/70 text-sm mb-3">Statement pieces that complete the look</p>
+                        <div className="text-xs text-white/50">189 pieces curated</div>
+                      </div>
+
+                      {/* Emerging Designers */}
+                      <div className="bg-white/10 backdrop-blur-sm border border-white/20 p-6 group cursor-pointer">
+                        <div className="flex items-center gap-3 mb-4">
+                          <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <Star className="w-5 h-5 text-white" />
+                          </div>
+                          <span className="text-white font-medium">Emerging Talents</span>
+                        </div>
+                        <p className="text-white/70 text-sm mb-3">The future of fashion, discovered today</p>
+                        <div className="text-xs text-white/50">73 pieces curated</div>
+                      </div>
+                    </motion.div>
+
+                    {/* Featured Brands Showcase */}
+                    <motion.div
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 2.2, duration: 0.6 }}
+                      className="text-center"
+                    >
+                      <div className="mb-8">
+                        <h3 className="text-lg font-light text-white/90 mb-4 tracking-wider">FEATURED BRANDS</h3>
+                        <div className="w-16 h-px bg-white/60 mx-auto" />
+                      </div>
+                      
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center mb-8">
+                        {['PERSONA', 'PYER MOSS', 'THE ROW', 'TOTÊME'].map((brand, idx) => (
+                          <motion.div
+                            key={brand}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ delay: 2.4 + idx * 0.1, duration: 0.4 }}
+                            className="text-xl font-extralight text-white/80 tracking-[0.2em] cursor-pointer transition-all duration-300"
+                          >
+                            {brand}
+                          </motion.div>
+                        ))}
+                      </div>
+
+                      {/* Call to Action */}
+                      <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 2.6, duration: 0.6 }}
+                        className="flex items-center justify-center gap-6"
+                      >
+                        <button className="bg-white text-black px-8 py-3 text-sm font-medium tracking-wider transition-all duration-300 border border-transparent">
+                          EXPLORE COLLECTION
+                        </button>
+                        <button className="border border-white text-white px-8 py-3 text-sm font-medium tracking-wider transition-all duration-300">
+                          VIEW EDITORIAL
+                        </button>
+                      </motion.div>
+                    </motion.div>
+                  </div>
                 </div>
               </div>
             </motion.div>
