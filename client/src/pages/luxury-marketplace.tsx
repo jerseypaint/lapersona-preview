@@ -20,7 +20,7 @@ import {
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023560895.JPG";
+// import personaVarsityJacket from "@assets/e80efec5-4294-4d5a-9988-5a84cf8b4bbe_1757023560895.JPG";
 
 interface Product {
   id: string;
