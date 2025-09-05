@@ -216,7 +216,12 @@ export default function LuxuryMarketplace() {
       
       const response = await fetch(`/api/shop/products?${params}`);
       if (!response.ok) throw new Error('Failed to fetch products');
-      return response.json();
+      const allProducts = await response.json();
+      
+      // Filter to only show PERSONA products
+      return allProducts.filter((product: Product) => 
+        product.brand && product.brand.toLowerCase().includes('persona')
+      );
     },
     refetchOnMount: true,
   });
