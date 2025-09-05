@@ -204,7 +204,9 @@ export default function LuxuryMarketplace() {
 
   // Fetch products
   const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy }],
+    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy, refresh: Date.now() }],
+    staleTime: 0,
+    cacheTime: 0,
     queryFn: async () => {
       const params = new URLSearchParams();
       if (searchQuery) params.append('searchQuery', searchQuery);
