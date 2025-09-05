@@ -32,6 +32,7 @@ import fashionRunwayImage2 from "@assets/fashion-runway-post-2.webp";
 import fashionRunwayImage3 from "@assets/fashion-runway-post-3.webp";
 import pyerMossCouture2 from "@assets/pyer-moss-couture-2.png";
 import bubble01Sneaker from "@assets/bubble-01-sneaker.png";
+import bubbleSneakerImage from "@assets/Screenshot 2025-08-29 at 3.37.48 PM_1757107310186.png";
 // Import the specific images you provided
 import drop2Image from "@assets/drop2-pyer-moss.png";
 import usomadFilmImage from "@assets/usomad-film.png";
@@ -172,8 +173,8 @@ export default function CreatorProfilePage() {
       id: "post-1",
       creatorId: "creator-123",
       type: "photo",
-      content: "Introducing the PERSONA varsity jacket - where classic American sportswear meets luxury craftsmanship. This piece embodies the future of fashion identity, bridging streetwear heritage with high-end design philosophy. The clean lines and premium materials represent our commitment to timeless elegance. #PERSONA #VarsityJacket #FashionIdentity #PyerMoss",
-      media: [pyerMossImage],
+      content: "Introducing the BUBBLE 01 sneaker - a revolutionary fusion of organic form and cutting-edge design. This innovative silhouette challenges conventional footwear aesthetics with its distinctive bubble texture and futuristic silhouette. Each pair represents the evolution of sneaker culture, where art meets performance. The BUBBLE 01 isn't just a shoe; it's a statement of identity and innovation. #BUBBLE01 #PyerMoss #Innovation #FutureFootwear #PERSONA",
+      media: [bubbleSneakerImage],
       likeCount: 2847,
       commentCount: 234,
       shareCount: 89,
