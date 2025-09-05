@@ -204,9 +204,9 @@ export default function LuxuryMarketplace() {
 
   // Fetch products
   const { data: products = [], isLoading } = useQuery<Product[]>({
-    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy, refresh: Date.now() }],
-    staleTime: 0,
-    cacheTime: 0,
+    queryKey: ['/api/shop/products', { tab: activeTab, search: searchQuery, sort: sortBy }],
+    staleTime: 1000 * 30, // 30 seconds
+    gcTime: 1000 * 60 * 5, // 5 minutes
     queryFn: async () => {
       const params = new URLSearchParams();
       if (searchQuery) params.append('searchQuery', searchQuery);
@@ -218,7 +218,6 @@ export default function LuxuryMarketplace() {
       if (!response.ok) throw new Error('Failed to fetch products');
       return response.json();
     },
-    staleTime: 0,
     refetchOnMount: true,
   });
 
