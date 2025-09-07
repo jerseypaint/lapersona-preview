@@ -24,8 +24,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
   Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
   Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3,
-  Tablet, Activity, HardDrive, Folder, ShoppingBag, Shield, Settings,
-  Crown, Sparkles as SparklesIcon
+  Tablet, Activity, HardDrive, Folder, ShoppingBag, Shield
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated video platform
