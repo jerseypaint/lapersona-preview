@@ -284,8 +284,6 @@ export default function LuxuryMarketplace() {
         transition={{ duration: 0.8 }}
         className="relative bg-white text-black overflow-hidden border-b border-black/5"
       >
-        {/* Minimal geometric accent */}
-        <div className="absolute top-20 right-20 w-1 h-32 bg-black transform rotate-12 opacity-10" />
         <div className="absolute bottom-20 left-20 w-24 h-1 bg-black opacity-10" />
         
         <div className="relative container mx-auto px-4 py-20">
