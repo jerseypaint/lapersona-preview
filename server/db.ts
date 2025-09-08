@@ -18,7 +18,7 @@ export const pool = new Pool({
   idleTimeoutMillis: 60000, // Increased idle timeout to 60s
   connectionTimeoutMillis: 10000, // Increased connection timeout to 10s
   keepAlive: true, // Keep connections alive
-  ssl: false // Disable SSL for local development
+  ssl: process.env.NODE_ENV === 'production' ? true : false // Enable SSL in production
 });
 // Add connection error handling
 pool.on('error', (err) => {

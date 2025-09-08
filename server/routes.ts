@@ -108,7 +108,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.setHeader('Cache-Control', 'public, max-age=3600');
       
       if (!fs.existsSync(videoPath)) {
-        return res.status(404).send('Video not found');
+        return res.status(404).send('Video content temporarily unavailable. Please try again later.');
       }
 
       const stat = fs.statSync(videoPath);
@@ -3206,7 +3206,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const videoPath = path.join(process.cwd(), 'attached_assets', 'asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4');
       
       if (!fs.existsSync(videoPath)) {
-        return res.status(404).send('Video not found');
+        return res.status(404).send('Video content temporarily unavailable. Please try again later.');
       }
 
       res.setHeader('Content-Type', 'video/mp4');
