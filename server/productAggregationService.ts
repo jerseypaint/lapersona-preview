@@ -13,7 +13,6 @@ export class ProductAggregationService {
 
   // Mass product aggregation from multiple sources
   async aggregateDesignerProducts() {
-    console.log("🔄 Starting mass designer product aggregation...");
     
     const aggregationTasks = [
       this.aggregateFromShopify(),
@@ -40,7 +39,6 @@ export class ProductAggregationService {
     const results = await Promise.allSettled(aggregationTasks);
     const successfulAggregations = results.filter(r => r.status === 'fulfilled').length;
     
-    console.log(`✅ Product aggregation completed: ${successfulAggregations}/${aggregationTasks.length} sources successful`);
     return successfulAggregations;
   }
 

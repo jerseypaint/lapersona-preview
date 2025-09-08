@@ -46,7 +46,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
     res.setHeader('Cache-Control', 'public, max-age=3600');
-    console.log('Serving static file:', req.path);
     next();
   }, express.static(path.join(process.cwd(), 'attached_assets'), {
     // Handle spaces and special characters in filenames
@@ -75,14 +74,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       let imagePath = newImagePath;
       if (!fs.existsSync(newImagePath)) {
-        console.log('New PERSONA image not found, trying fallback:', newImagePath);
         imagePath = fallbackImagePath;
       }
       
-      console.log('Looking for PERSONA image at:', imagePath);
       
       if (!fs.existsSync(imagePath)) {
-        console.log('PERSONA image not found:', imagePath);
         return res.status(404).send('Image not found');
       }
 
@@ -191,7 +187,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         });
       } catch (error) {
-        console.log('Failed to track interaction:', error);
       }
       
       // Redirect to retailer with tracking
@@ -1113,7 +1108,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const retailer = retailers.find(r => r.id === retailerId);
       
       if (product && retailer && retailer.apiIntegration?.commission) {
-        console.log(`Affiliate click tracked: ${product.name} via ${retailer.name} - ${retailer.apiIntegration.commission}% commission`);
       }
       
       res.json({ 
@@ -1137,7 +1131,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const commissionRate = retailer?.apiIntegration?.commission || 8.0;
       const commissionAmount = (purchaseAmount * commissionRate) / 100;
       
-      console.log(`Affiliate purchase confirmed: $${purchaseAmount}, Commission: $${commissionAmount.toFixed(2)} (${commissionRate}%)`);
       
       res.json({ 
         success: true,
@@ -1235,7 +1228,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/marketplace/expand-catalog", async (req, res) => {
     try {
-      console.log("Starting marketplace catalog expansion...");
       
       // Trigger product aggregation from multiple sources
       const aggregationResults = await productAggregator.aggregateDesignerProducts();
@@ -3105,7 +3097,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Find the original click interaction
       // In a real implementation, you'd query affiliate_transactions table
       // For now, we'll log the conversion
-      console.log("Conversion tracked:", { clickId, saleAmount, orderId });
       
       res.json({ success: true, conversionId: `conv_${Date.now()}` });
     } catch (error) {
@@ -3164,7 +3155,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       trackingUrl.searchParams.set('fs_retailer', retailerId.toString());
       
       // Log for revenue tracking
-      console.log(`Affiliate redirect: Product ${productId} → ${retailer.name} (${retailer.apiIntegration?.commission || 20}% commission)`);
       
       // Redirect to retailer website with tracking
       res.redirect(302, trackingUrl.toString());
@@ -3216,11 +3206,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const videoPath = path.join(process.cwd(), 'attached_assets', 'asset%2Fe65e1bb40aab843c85f321d399f01b5be7da2ea5d1e727f9775eb192dace9328_1750011009663.mp4');
       
       if (!fs.existsSync(videoPath)) {
-        console.log('Video file not found at:', videoPath);
         return res.status(404).send('Video not found');
       }
 
-      console.log('Serving video file from:', videoPath);
       res.setHeader('Content-Type', 'video/mp4');
       res.setHeader('Accept-Ranges', 'bytes');
       res.setHeader('Cache-Control', 'public, max-age=31536000');

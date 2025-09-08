@@ -2,7 +2,6 @@ import { db } from "./db";
 import { brands, categories, retailers, products, productRetailers } from "@shared/schema";
 
 export async function seedFashionData() {
-  console.log("🌱 Seeding fashion data...");
 
   // Seed luxury brands
   const brandData = await db.insert(brands).values([

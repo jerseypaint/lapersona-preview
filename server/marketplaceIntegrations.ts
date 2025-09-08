@@ -14,7 +14,6 @@ export class MarketplaceIntegrationService {
 
   // Primary revenue-generating marketplace integrations
   async integrateDesignerMarketplaces() {
-    console.log("🏪 Integrating with designer marketplaces for revenue generation...");
     
     const integrations = [
       this.integrateFarfetch(),
@@ -40,7 +39,6 @@ export class MarketplaceIntegrationService {
     ];
 
     await Promise.all(integrations);
-    console.log("✅ All designer marketplaces integrated successfully");
   }
 
   // Farfetch Integration - Luxury designer marketplace

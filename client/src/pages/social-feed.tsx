@@ -510,8 +510,6 @@ export default function SocialFeed() {
   };
 
   const handleShopLookDetails = (outfit: any) => {
-    console.log("🛍️🛍️🛍️ SHOP LOOK DETAILS BUTTON CLICKED! 🛍️🛍️🛍️");
-    console.log("Outfit data:", outfit);
     console.log("Previous modal state:", shopLookDetailsOpen);
     
     // Set all states
@@ -519,7 +517,6 @@ export default function SocialFeed() {
     setShopLookDetailsOpen(true);
     setShopLookDetailsStep(1);
     
-    console.log("✅ All states updated - Modal opening now!");
     console.log("New modal state should be: TRUE");
     
     // Show confirmation toast
@@ -568,7 +565,6 @@ export default function SocialFeed() {
                 <Button 
                   className="text-white bg-black border-2 border-black hover:bg-gray-800 font-bold shadow-xl"
                   onClick={() => {
-                    console.log("🤖 AI INSIGHTS DETAILS: Opening comprehensive artificial intelligence analytics system...");
                     setIsAiInsightsDetailsModalOpen(true);
                     setAiInsightsDetailsStep(1);
                     toast({
@@ -584,7 +580,6 @@ export default function SocialFeed() {
                 <Button 
                   className="text-white bg-black border-2 border-black hover:bg-gray-800 font-bold shadow-xl"
                   onClick={() => {
-                    console.log("📸 SHARE STYLE DETAILS: Opening comprehensive content creation intelligence system...");
                     setIsShareStyleDetailsModalOpen(true);
                     setShareStyleDetailsStep(1);
                     toast({
@@ -819,7 +814,6 @@ export default function SocialFeed() {
                                   variant="secondary" 
                                   className="text-white bg-blue-600 border-4 border-green-400 hover:bg-blue-700 font-bold shadow-xl animate-pulse"
                                   onClick={() => {
-                                    console.log("👗 TRY ON DETAILS: Opening virtual try-on intelligence system...");
                                     setIsTryOnDetailsModalOpen(true);
                                     setTryOnDetailsStep(1);
                                     toast({
@@ -913,7 +907,6 @@ export default function SocialFeed() {
                               size="sm" 
                               className="text-white bg-pink-600 border-4 border-yellow-400 hover:bg-pink-700 font-bold shadow-xl animate-pulse"
                               onClick={() => {
-                                console.log("🎁 SEND GIFT DETAILS: Opening fashion gift intelligence system...");
                                 setIsSendGiftDetailsModalOpen(true);
                                 setSendGiftDetailsStep(1);
                                 toast({

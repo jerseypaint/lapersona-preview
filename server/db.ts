@@ -26,7 +26,6 @@ pool.on('error', (err) => {
 });
 
 pool.on('connect', () => {
-  console.log('Database pool connected successfully');
 });
 
 export const db = drizzle({ client: pool, schema });

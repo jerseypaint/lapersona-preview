@@ -545,7 +545,6 @@ export default function CreatorProfilePage() {
                           e.currentTarget.style.display = 'none';
                         }}
                         onLoad={() => {
-                          console.log('Image loaded successfully:', post.media?.[0]);
                         }}
                       />
                       {post.type === "video" && (
@@ -3955,7 +3954,6 @@ export default function CreatorProfilePage() {
                 disabled={!selectedGift}
                 onClick={() => {
                   // Handle gift sending logic here
-                  console.log(`Sending ${giftAmount} ${selectedGift} gift(s)`);
                   setShowGiftModal(false);
                   setSelectedGift(null);
                   setGiftAmount(1);
@@ -4101,7 +4099,6 @@ export default function CreatorProfilePage() {
                   disabled={!messageText.trim()}
                   onClick={() => {
                     // Handle message sending logic here
-                    console.log(`Sending ${messageType} message: ${messageText}`);
                     setMessageSent(true);
                   }}
                 >
@@ -4490,7 +4487,6 @@ export default function CreatorProfilePage() {
                   className="flex-1 bg-black text-white"
                   onClick={() => {
                     // Process payment here
-                    console.log("Processing subscription payment");
                     setSubscriptionStep("success");
                   }}
                 >
@@ -4645,7 +4641,6 @@ export default function CreatorProfilePage() {
                 className="w-full border-black text-black"
                 onClick={() => {
                   // Generate QR code or similar
-                  console.log("Generating QR code");
                 }}
               >
                 Generate QR Code
