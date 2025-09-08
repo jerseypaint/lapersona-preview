@@ -66,7 +66,6 @@ export class RevenueTrackingService {
         transactionDate: new Date()
       };
 
-      console.log(`💰 Affiliate purchase recorded: $${data.purchaseAmount}, Commission: $${commissionAmount}`);
       
       // Update revenue analytics
       await this.updateRevenueMetrics('purchase', commissionAmount);
@@ -95,7 +94,6 @@ export class RevenueTrackingService {
         revenueByCategory: JSON.stringify({})
       };
 
-      console.log(`📈 Revenue metrics updated: ${type}, Amount: $${amount}`);
     } catch (error) {
       console.error('Error updating revenue metrics:', error);
     }

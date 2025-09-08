@@ -184,7 +184,6 @@ export class PremiumAffiliateSystem {
   ];
 
   async initializePremiumPrograms() {
-    console.log('🎯 Initializing premium affiliate programs...');
     
     for (const affiliate of this.premiumAffiliates) {
       try {
@@ -213,11 +212,9 @@ export class PremiumAffiliateSystem {
           });
         }
       } catch (error) {
-        console.log(`Program exists or error: ${affiliate.name}`);
       }
     }
     
-    console.log('✅ Premium affiliate programs initialized');
   }
 
   async optimizeCommissionRates() {
