@@ -16,8 +16,27 @@ import { timeoutManager } from "./resilience";
 import path from "path";
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+
+// Security middleware
+app.use(helmet({
+  contentSecurityPolicy: false, // Disable for development
+  crossOriginEmbedderPolicy: false
+}));
+
+// Compression middleware
+app.use(compression());
+
+// Performance monitoring
+app.use(performanceMonitor.middleware());
+
+// Global rate limiting
+app.use(generalRateLimit);
+
+// Request timeout handling
+app.use(timeoutManager.timeoutMiddleware(30000));
+
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: false, limit: '10mb' }));
 
 // Serve attached assets with proper MIME types
 app.use('/attached_assets', express.static(path.join(process.cwd(), 'attached_assets'), {

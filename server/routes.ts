@@ -3474,6 +3474,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Health check endpoints
+  const { healthCheckService } = await import("./healthCheck");
+  app.get("/health", healthCheckService.basicHealth);
+  app.get("/health/detailed", healthCheckService.detailedHealth);
+  app.get("/health/ready", healthCheckService.readiness);
+  app.get("/health/live", healthCheckService.liveness);
+  app.get("/metrics", healthCheckService.metrics);
+
   // Register luxury management routes
   registerLuxuryRoutes(app);
   
