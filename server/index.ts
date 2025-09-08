@@ -80,6 +80,33 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  // Initialize database optimizations
+  const { databaseOptimizer } = await import("./databaseOptimizer");
+  const { enterpriseCache } = await import("./enterpriseCaching");
+  
+  // Create database indexes for maximum performance
+  if (process.env.NODE_ENV === 'production') {
+    try {
+      const indexResults = await databaseOptimizer.createIndexes();
+      log("Database indexes created:", indexResults.filter(r => r.status === 'created').length);
+      
+      // Update statistics for query optimizer
+      await databaseOptimizer.updateStatistics();
+      log("Database statistics updated");
+      
+      // Create materialized views
+      await databaseOptimizer.createMaterializedViews();
+      log("Materialized views created");
+    } catch (error) {
+      log("Database optimization error:", error);
+    }
+  }
+
+  // Warm up cache with critical data
+  enterpriseCache.on('cacheWarmed', () => {
+    log("Enterprise cache warmed up successfully");
+  });
+
   const server = await registerRoutes(app);
 
   // Seed fashion data on startup

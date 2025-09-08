@@ -3482,6 +3482,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/health/live", healthCheckService.liveness);
   app.get("/metrics", healthCheckService.metrics);
 
+  // Performance testing endpoints (only in development)
+  if (process.env.NODE_ENV !== 'production') {
+    const { performanceTestingService } = await import("./performanceTesting");
+    app.post("/api/test/stress", (req, res) => performanceTestingService.runStressTest(req, res));
+    app.post("/api/test/load", (req, res) => performanceTestingService.runLoadTest(req, res));
+    app.get("/api/test/benchmark", (req, res) => performanceTestingService.runBenchmark(req, res));
+  }
+
   // Register luxury management routes
   registerLuxuryRoutes(app);
   
