@@ -79,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       
       if (!fs.existsSync(imagePath)) {
-        return res.status(404).send('Image not found');
+        return res.status(404).send('Content temporarily unavailable. Please try again later.');
       }
 
       res.setHeader('Access-Control-Allow-Origin', '*');
@@ -90,7 +90,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       stream.pipe(res);
     } catch (error) {
       console.error('PERSONA image serving error:', error);
-      res.status(500).send('Server error');
+      res.status(500).send('Something went wrong. Please try again later.');
     }
   });
 
@@ -165,12 +165,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Get product and retailer info
       const product = await storage.getProduct(productId);
       if (!product) {
-        return res.status(404).send('Product not found');
+        return res.status(404).send('Product is currently unavailable. Please browse other items.');
       }
       
       const retailer = product.retailers.find(r => r.retailerId === retailerId);
       if (!retailer) {
-        return res.status(404).send('Retailer not found for this product');
+        return res.status(404).send('Shopping link temporarily unavailable. Please try again later.');
       }
       
       // Track the affiliate click
@@ -196,7 +196,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.redirect(302, trackingUrl);
     } catch (error) {
       console.error('Redirect error:', error);
-      res.status(500).send('Redirect failed');
+      res.status(500).send('Unable to redirect to store. Please try again later.');
     }
   });
 

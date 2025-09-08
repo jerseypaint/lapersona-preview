@@ -3,7 +3,18 @@ import { QueryClient, QueryFunction } from "@tanstack/react-query";
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
     const text = (await res.text()) || res.statusText;
-    throw new Error(`${res.status}: ${text}`);
+    // Show user-friendly error messages instead of technical details
+    if (res.status >= 500) {
+      throw new Error('Something went wrong on our end. Please try again later.');
+    } else if (res.status === 404) {
+      throw new Error('The requested content is not available.');
+    } else if (res.status === 401) {
+      throw new Error('You need to log in to access this feature.');
+    } else if (res.status === 403) {
+      throw new Error('You don\'t have permission to access this content.');
+    } else {
+      throw new Error('Unable to complete your request. Please try again.');
+    }
   }
 }
 

@@ -1067,7 +1067,6 @@ export function LiveStream() {
                       gift.rarity === 'rare' ? 'border-2 border-blue-400' : 'border border-gray-200'
                     }`}
                     onClick={() => {
-                      console.log('Gift selected:', gift);
                       setSelectedGift(gift);
                     }}
                     disabled={gift.price * giftQuantity > userBalance}
