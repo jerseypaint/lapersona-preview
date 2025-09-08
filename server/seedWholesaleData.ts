@@ -10,7 +10,6 @@ import {
 
 export async function seedWholesaleData() {
   try {
-    console.log("🏢 Seeding wholesale bulk purchasing data...");
 
     // Create comprehensive wholesale agreements for major brands
     const wholesaleAgreementData = [
@@ -127,7 +126,6 @@ export async function seedWholesaleData() {
       .onConflictDoNothing()
       .returning();
 
-    console.log(`✅ Created ${insertedAgreements.length} wholesale agreements`);
 
     // Create comprehensive wholesale pricing tiers for products
     const wholesalePricingData = [
@@ -384,7 +382,6 @@ export async function seedWholesaleData() {
       .onConflictDoNothing()
       .returning();
 
-    console.log(`✅ Created ${insertedPricing.length} wholesale pricing tiers`);
 
     // Create sample wholesale orders to demonstrate functionality
     const sampleOrderData = [
@@ -476,7 +473,6 @@ export async function seedWholesaleData() {
       .onConflictDoNothing()
       .returning();
 
-    console.log(`✅ Created ${insertedOrders.length} sample wholesale orders`);
 
     // Create order items for the sample orders
     if (insertedOrders.length > 0) {
@@ -514,10 +510,8 @@ export async function seedWholesaleData() {
         .onConflictDoNothing()
         .returning();
 
-      console.log(`✅ Created ${insertedItems.length} wholesale order items`);
     }
 
-    console.log("✅ Wholesale bulk purchasing data seeded successfully");
     return true;
 
   } catch (error) {

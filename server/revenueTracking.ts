@@ -33,7 +33,6 @@ export class RevenueTrackingService {
       };
 
       // Record the affiliate transaction
-      console.log(`📊 Tracking affiliate click: Product ${data.productId}, Expected Commission: ${data.expectedCommission}%`);
       
       // Update revenue analytics
       await this.updateRevenueMetrics('click', data.expectedCommission);

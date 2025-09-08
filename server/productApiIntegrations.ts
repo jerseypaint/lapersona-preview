@@ -14,7 +14,6 @@ export class ProductApiService {
 
   // Massive product expansion through multiple sources
   async expandProductCatalog() {
-    console.log("🚀 Expanding product catalog with real-time data...");
     
     // Simulate real product data expansion (in production, these would be real API calls)
     const expansionSources = [
@@ -29,7 +28,6 @@ export class ProductApiService {
     ];
 
     await Promise.all(expansionSources);
-    console.log("✅ Product catalog expanded successfully");
   }
 
   private async addLuxuryBrands() {

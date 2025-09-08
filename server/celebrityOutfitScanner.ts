@@ -145,7 +145,6 @@ export class CelebrityOutfitScanner {
   ];
 
   async scanCelebrityOutfits(celebrityId?: string): Promise<IdentifiedOutfit[]> {
-    console.log('🔍 Scanning celebrity outfits across social media platforms...');
     
     const celebrities = celebrityId 
       ? this.highProfileCelebrities.filter(c => c.id === celebrityId)
