@@ -12,13 +12,19 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
+// Advanced connection pooling with optimized settings
 export const pool = new Pool({ 
   connectionString: process.env.DATABASE_URL,
-  max: 10, // Reduced max connections
-  idleTimeoutMillis: 60000, // Increased idle timeout to 60s
-  connectionTimeoutMillis: 10000, // Increased connection timeout to 10s
+  max: process.env.NODE_ENV === 'production' ? 20 : 10, // More connections in production
+  min: 2, // Maintain minimum connections
+  idleTimeoutMillis: 30000, // Close idle connections after 30s
+  connectionTimeoutMillis: 5000, // Faster connection timeout
   keepAlive: true, // Keep connections alive
-  ssl: process.env.NODE_ENV === 'production' ? true : false // Enable SSL in production
+  keepAliveInitialDelayMillis: 10000,
+  ssl: process.env.NODE_ENV === 'production' ? true : false, // Enable SSL in production
+  statement_timeout: 30000, // 30s statement timeout
+  query_timeout: 30000, // 30s query timeout
+  application_name: 'persona-platform'
 });
 // Add connection error handling
 pool.on('error', (err) => {

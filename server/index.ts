@@ -1,4 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
+import compression from "compression";
+import helmet from "helmet";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 import { seedFashionData } from "./seedFashionData";
@@ -8,6 +10,9 @@ import { ProductApiService } from "./productApiIntegrations";
 import { productAggregator } from "./productAggregationService";
 import { marketplaceService } from "./marketplaceIntegrations";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
+import { performanceMonitor } from "./performanceMonitor";
+import { generalRateLimit } from "./rateLimiter";
+import { timeoutManager } from "./resilience";
 import path from "path";
 
 const app = express();
