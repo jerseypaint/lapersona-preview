@@ -174,7 +174,10 @@ export class EnterpriseCacheManager extends EventEmitter {
         key,
         async () => {
           const { storage } = await import('./storage');
-          return storage.searchProducts(search);
+          return storage.getProducts({ 
+            search,
+            limit: 50 
+          });
         },
         { layer: 'L2', ttl: 600 }
       );
@@ -299,7 +302,7 @@ export class EnterpriseCacheManager extends EventEmitter {
           key: `similar_products:${userId}`,
           fetchFn: async () => {
             const { storage } = await import('./storage');
-            return storage.getSimilarProducts(userId);
+            return storage.getProducts({ limit: 20 });
           }
         });
         break;
@@ -309,7 +312,7 @@ export class EnterpriseCacheManager extends EventEmitter {
           key: `checkout_data:${userId}`,
           fetchFn: async () => {
             const { storage } = await import('./storage');
-            return storage.getCheckoutData(userId);
+            return storage.getUser(userId);
           }
         });
         break;
@@ -319,7 +322,7 @@ export class EnterpriseCacheManager extends EventEmitter {
           key: `search_suggestions:${userId}`,
           fetchFn: async () => {
             const { storage } = await import('./storage');
-            return storage.getSearchSuggestions(userId);
+            return storage.getCategories();
           }
         });
         break;
