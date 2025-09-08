@@ -12,7 +12,8 @@ export class EnterpriseCacheManager extends EventEmitter {
   private constructor() {
     super();
     this.initializeCacheLayers();
-    this.startPreloading();
+    // Start preloading in background (non-blocking)
+    setTimeout(() => this.startPreloading(), 1000);
     this.startCacheRefresh();
   }
 
@@ -111,17 +112,23 @@ export class EnterpriseCacheManager extends EventEmitter {
 
   // Preload critical data at startup
   private async startPreloading() {
-    const preloadTasks = [
-      this.preloadProducts(),
-      this.preloadCategories(),
-      this.preloadBrands(),
-      this.preloadPopularSearches(),
-      this.preloadTrendingItems()
-    ];
+    try {
+      const preloadTasks = [
+        this.preloadProducts(),
+        this.preloadCategories(),
+        this.preloadBrands(),
+        this.preloadPopularSearches(),
+        this.preloadTrendingItems()
+      ];
 
-    await Promise.all(preloadTasks);
-    this.cacheWarmupComplete = true;
-    this.emit('cacheWarmed');
+      await Promise.all(preloadTasks);
+      this.cacheWarmupComplete = true;
+      this.emit('cacheWarmed');
+    } catch (error) {
+      console.error('Cache preloading error (non-critical):', error);
+      // Continue running even if preloading fails
+      this.cacheWarmupComplete = true;
+    }
   }
 
   private async preloadProducts() {
