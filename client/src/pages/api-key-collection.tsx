@@ -81,14 +81,14 @@ export default function ApiKeyCollection() {
     {
       title: "2. CJ Affiliate (Commission Junction)",
       description: "Luxury brand partnerships - Nordstrom, Saks, Net-a-Porter",
-      link: "https://signup.cj.com/",
+      link: "https://signup.cj.com/member/signup/publisher/",
       guidelines: [
-        "1. Create CJ Affiliate account at signup.cj.com",
-        "2. Complete publisher application with website details",
-        "3. Wait for account approval (2-5 business days)",
-        "4. Go to Account > Web Services > API Keys",
-        "5. Generate your Developer Key (API Key)",
-        "6. Copy the key and paste it below"
+        "1. Go to CJ Affiliate publisher signup page",
+        "2. Complete 7-step activation (email, tax info, payment setup)",
+        "3. Get your Company ID (CID) from dashboard top-right",
+        "4. Visit developers.cj.com for API access",
+        "5. Create Personal Access Token under Authentication",
+        "6. Copy token immediately (won't be shown again)"
       ],
       requirements: "Valid website, tax information, traffic details",
       cost: "Free to join, commission-based revenue sharing",
@@ -117,14 +117,14 @@ export default function ApiKeyCollection() {
     {
       title: "4. SSENSE API",
       description: "High-end designer fashion inventory",
-      link: "mailto:partnerships@ssense.com?subject=API Partnership Inquiry",
+      link: "mailto:affiliates@ssense.com?subject=API Partnership Inquiry",
       guidelines: [
-        "1. Contact SSENSE business development team",
-        "2. Email: partnerships@ssense.com with your proposal",
-        "3. Include: website, traffic stats, integration plans",
-        "4. Discuss partnership terms and API access",
-        "5. Sign partnership agreement if approved",
-        "6. Receive API credentials via secure channel"
+        "1. Email affiliates@ssense.com with your website info",
+        "2. Include your name, email, and website URL",
+        "3. Focus on fashion/design/lifestyle content alignment",
+        "4. Wait for review response (up to 7 days)",
+        "5. Receive affiliate program details upon approval",
+        "6. Get tracking links and commission structure"
       ],
       requirements: "High-traffic fashion site, business partnership agreement",
       cost: "Partnership required, revenue sharing terms vary",
@@ -135,14 +135,14 @@ export default function ApiKeyCollection() {
     {
       title: "5. MR PORTER API",
       description: "Men's luxury fashion catalog from Net-a-Porter Group",
-      link: "mailto:business@net-a-porter.com?subject=MR PORTER API Partnership Inquiry",
+      link: "https://www.mrporter.com/en-us/content/affiliates/",
       guidelines: [
-        "1. Contact Net-a-Porter Group business team",
-        "2. Email: business@net-a-porter.com for partnership inquiry",
-        "3. Submit detailed business proposal and credentials",
-        "4. Include traffic data, target audience, integration scope",
-        "5. Negotiate partnership terms and API access",
-        "6. Complete onboarding process to receive API key"
+        "1. Apply through MR PORTER affiliate page",
+        "2. Or join via Partnerize network (primary partner)",
+        "3. Submit website/platform for quality review",
+        "4. Get up to 9.2% commission on sales",
+        "5. Access product feeds and creative assets",
+        "6. Copy affiliate ID/tracking code below"
       ],
       requirements: "Established luxury fashion platform, high-end audience",
       cost: "Enterprise partnership required, custom terms",
@@ -153,14 +153,14 @@ export default function ApiKeyCollection() {
     {
       title: "6. NET-A-PORTER API", 
       description: "Women's luxury fashion inventory",
-      link: "mailto:partnerships@net-a-porter.com?subject=NET-A-PORTER API Partnership Inquiry",
+      link: "https://www.net-a-porter.com/en-us/content/affiliates/",
       guidelines: [
-        "1. Contact Net-a-Porter partnership team",
-        "2. Email: partnerships@net-a-porter.com with proposal",
-        "3. Provide business credentials and platform details",
-        "4. Demonstrate luxury market focus and audience",
-        "5. Discuss revenue sharing and integration terms",
-        "6. Complete partnership onboarding for API access"
+        "1. Apply through NET-A-PORTER affiliate page",
+        "2. Or join via Partnerize (invitation-only, 5-day review)",
+        "3. Submit high-quality fashion/lifestyle website",
+        "4. Get up to 6% commission on net sales",
+        "5. Access product feeds, banners, and tracking",
+        "6. Copy affiliate ID/tracking code below"
       ],
       requirements: "Luxury fashion focus, premium audience, established platform",
       cost: "Partnership required, commission-based revenue model",
@@ -241,16 +241,16 @@ export default function ApiKeyCollection() {
       ]
     },
     {
-      title: "11. Instagram Basic Display API",
+      title: "11. Instagram Shopping API",
       description: "Free - Social proof and user-generated content",
-      link: "https://developers.facebook.com/docs/instagram-basic-display-api/getting-started",
+      link: "https://developers.facebook.com/docs/commerce-platform/setup/getting-started/",
       guidelines: [
-        "1. Go to developers.facebook.com and create developer account",
-        "2. Create new app and select 'Consumer' app type",
-        "3. Add Instagram Basic Display product to your app",
-        "4. Configure Instagram Basic Display settings",
-        "5. Add Instagram Test User (your own account)",
-        "6. Generate User Access Token and copy it below"
+        "1. Create Meta Business Account and Commerce Manager",
+        "2. Connect Instagram Business Account to Facebook Page",
+        "3. Upload product catalog via Commerce Manager",
+        "4. Configure checkout method (website redirect)",
+        "5. Set up Meta Pixel and Conversions API for tracking",
+        "6. Access API via developers.facebook.com"
       ],
       requirements: "Facebook developer account, Instagram personal/business account",
       cost: "Free - Facebook/Meta service",
