@@ -249,22 +249,8 @@ export default function FashionPodcasts() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time stats simulation
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveStats(prev => ({
-        totalPodcasts: prev.totalPodcasts + Math.floor(Math.random() * 5),
-        totalEpisodes: prev.totalEpisodes + Math.floor(Math.random() * 20),
-        totalCreators: prev.totalCreators + Math.floor(Math.random() * 3),
-        liveShows: prev.liveShows + Math.floor(Math.random() * 2) - 1,
-        premiumContent: prev.premiumContent + Math.floor(Math.random() * 8),
-        totalListens: prev.totalListens + Math.floor(Math.random() * 5000),
-        dailyUploads: prev.dailyUploads + Math.floor(Math.random() * 3)
-      }));
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
+  // Static stats (removed auto-updating to prevent flickering)
+  // Stats are now static and don't auto-update every 5 seconds
 
   // Enhanced sample data
   const enhancedPodcasts: Podcast[] = [
