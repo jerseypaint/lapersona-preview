@@ -1156,7 +1156,7 @@ export default function FashionVideos() {
 
   // Fetch real fashion videos from YouTube API
   const { data: videosData, isLoading: videosLoading } = useQuery({
-    queryKey: ['/api/media/videos', searchQuery, selectedFilter],
+    queryKey: ['/api/media/videos', searchQuery],
     queryFn: async () => {
       const params = new URLSearchParams();
       params.append('q', searchQuery || 'fashion show 2024 runway');
