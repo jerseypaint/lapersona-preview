@@ -73,7 +73,7 @@ export default function LuxuryMarketplace() {
       return response.json();
     },
     onSuccess: (data, variables) => {
-      setReservedItems(prev => new Set([...prev, variables.itemId]));
+      setReservedItems(prev => new Set(Array.from(prev).concat(variables.itemId)));
       queryClient.invalidateQueries({ queryKey: ['/api/reservations'] });
       
       // Show detailed success notification
@@ -118,7 +118,7 @@ export default function LuxuryMarketplace() {
       return response.json();
     },
     onSuccess: (data, variables) => {
-      setFollowedBrands(prev => new Set([...prev, variables.brandName]));
+      setFollowedBrands(prev => new Set(Array.from(prev).concat(variables.brandName)));
       
       // Show detailed success notification with brand-specific benefits
       toast({
@@ -6027,7 +6027,7 @@ export default function LuxuryMarketplace() {
                                   
                                   toast({
                                     title: `📚 ${item.brand} Brand Insights`,
-                                    description: brandInsights[item.brand] || `Premium luxury brand with exclusive collections and limited-edition releases. Your VIP access ensures first priority.`,
+                                    description: brandInsights[item.brand as keyof typeof brandInsights] || `Premium luxury brand with exclusive collections and limited-edition releases. Your VIP access ensures first priority.`,
                                   });
                                 }, 3000);
 

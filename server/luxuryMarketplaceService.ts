@@ -458,9 +458,35 @@ class LuxuryMarketplaceService {
         inStock: true,
         sizes: ['S', 'M', 'L'],
         colors: ['Black']
+      },
+      {
+        id: 'ssense_002',
+        name: 'Designer Sneakers',
+        brand: 'Maison Margiela',
+        price: 890,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400',
+        url: '#',
+        description: 'High-end designer sneakers with signature styling',
+        category: 'Footwear',
+        retailer: 'SSENSE',
+        inStock: true,
+        sizes: ['8', '9', '10', '11'],
+        colors: ['White', 'Black']
       }
     ];
-    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+    
+    // Return all if no specific query or common terms
+    if (!query || query.toLowerCase() === 'designer' || query.toLowerCase() === 'fashion' || query.toLowerCase() === 'luxury') {
+      return demoProducts.slice(0, limit);
+    }
+    
+    return demoProducts.filter(p => 
+      p.name.toLowerCase().includes(query.toLowerCase()) ||
+      p.brand.toLowerCase().includes(query.toLowerCase()) ||
+      p.category.toLowerCase().includes(query.toLowerCase()) ||
+      p.description.toLowerCase().includes(query.toLowerCase())
+    ).slice(0, limit);
   }
 
   private getDemoMRPorterProducts(query: string, limit: number): LuxuryProduct[] {
@@ -479,9 +505,35 @@ class LuxuryMarketplaceService {
         inStock: true,
         sizes: ['46', '48', '50', '52'],
         colors: ['Navy', 'Charcoal']
+      },
+      {
+        id: 'mrporter_002',
+        name: 'Luxury Menswear',
+        brand: 'Brunello Cucinelli',
+        price: 2200,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400',
+        url: '#',
+        description: 'Premium menswear with Italian craftsmanship',
+        category: 'Menswear',
+        retailer: 'MR PORTER',
+        inStock: true,
+        sizes: ['S', 'M', 'L', 'XL'],
+        colors: ['Grey', 'Navy']
       }
     ];
-    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+    
+    // Return all if no specific query or common terms
+    if (!query || query.toLowerCase() === 'menswear' || query.toLowerCase() === 'men' || query.toLowerCase() === 'suit' || query.toLowerCase() === 'luxury') {
+      return demoProducts.slice(0, limit);
+    }
+    
+    return demoProducts.filter(p => 
+      p.name.toLowerCase().includes(query.toLowerCase()) ||
+      p.brand.toLowerCase().includes(query.toLowerCase()) ||
+      p.category.toLowerCase().includes(query.toLowerCase()) ||
+      p.description.toLowerCase().includes(query.toLowerCase())
+    ).slice(0, limit);
   }
 
   private getDemoNETAPORTERProducts(query: string, limit: number): LuxuryProduct[] {
@@ -545,9 +597,36 @@ class LuxuryMarketplaceService {
         authenticated: true,
         sizes: [],
         colors: ['Togo Brown']
+      },
+      {
+        id: 'realreal_002',
+        name: 'Luxury Watch',
+        brand: 'Rolex',
+        price: 8500,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+        url: '#',
+        description: 'Authenticated luxury watch in excellent condition',
+        category: 'Luxury Watches',
+        retailer: 'The RealReal',
+        inStock: true,
+        authenticated: true,
+        sizes: [],
+        colors: ['Gold', 'Silver']
       }
     ];
-    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+    
+    // Return all if no specific query or common terms
+    if (!query || query.toLowerCase() === 'consignment' || query.toLowerCase() === 'luxury' || query.toLowerCase() === 'authenticated') {
+      return demoProducts.slice(0, limit);
+    }
+    
+    return demoProducts.filter(p => 
+      p.name.toLowerCase().includes(query.toLowerCase()) ||
+      p.brand.toLowerCase().includes(query.toLowerCase()) ||
+      p.category.toLowerCase().includes(query.toLowerCase()) ||
+      p.description.toLowerCase().includes(query.toLowerCase())
+    ).slice(0, limit);
   }
 
   private getDemoRebagProducts(query: string, limit: number): LuxuryProduct[] {
@@ -567,9 +646,35 @@ class LuxuryMarketplaceService {
         authenticated: true,
         sizes: ['30', '35'],
         colors: ['Monogram']
+      },
+      {
+        id: 'rebag_002',
+        name: 'Chanel Boy Bag',
+        brand: 'Chanel',
+        price: 3800,
+        currency: 'USD',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400',
+        url: '#',
+        description: 'Authentic Chanel Boy bag in quilted leather',
+        category: 'Luxury Handbags',
+        retailer: 'Rebag',
+        inStock: true,
+        authenticated: true,
+        sizes: ['Medium'],
+        colors: ['Black', 'Beige']
       }
     ];
-    return demoProducts.filter(p => p.name.toLowerCase().includes(query.toLowerCase())).slice(0, limit);
+    
+    // Return all if no specific query, or filter by query
+    if (!query || query.toLowerCase() === 'handbag' || query.toLowerCase() === 'bag') {
+      return demoProducts.slice(0, limit);
+    }
+    
+    return demoProducts.filter(p => 
+      p.name.toLowerCase().includes(query.toLowerCase()) ||
+      p.brand.toLowerCase().includes(query.toLowerCase()) ||
+      p.category.toLowerCase().includes(query.toLowerCase())
+    ).slice(0, limit);
   }
 
   private getDemoAuthentication(productId: string): AuthenticationResult {
