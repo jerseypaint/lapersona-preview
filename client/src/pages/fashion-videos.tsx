@@ -25,7 +25,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRight, Hash, AtSign, DollarSign,
   Home, Compass, Library, History, Clock as WatchLater, Users as Subscriptions,
   Radio as LiveTv, Video as VideoLibrary, Podcast, Cast, MessageSquare as ClosedCaption, BarChart3,
-  Tablet, Activity, HardDrive, Folder, ShoppingBag, Shield
+  Tablet, Activity, HardDrive, Folder, ShoppingBag, Shield, CreditCard, Brain
 } from "lucide-react";
 
 // Enhanced interfaces for sophisticated video platform
@@ -624,21 +624,8 @@ export default function FashionVideos() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
 
-  // Real-time stats simulation
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLiveStats(prev => ({
-        totalVideos: prev.totalVideos + Math.floor(Math.random() * 10),
-        totalCreators: prev.totalCreators + Math.floor(Math.random() * 5),
-        liveStreams: prev.liveStreams + Math.floor(Math.random() * 3) - 1,
-        premiumContent: prev.premiumContent + Math.floor(Math.random() * 8),
-        totalViews: prev.totalViews + Math.floor(Math.random() * 1000),
-        dailyUploads: prev.dailyUploads + Math.floor(Math.random() * 5)
-      }));
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, []);
+  // Initialize stats once - removed auto-updating to prevent flickering
+  // Stats are now static and don't update every 5 seconds
 
   // Enhanced sample data
   const enhancedVideos: VideoContent[] = [
