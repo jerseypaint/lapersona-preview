@@ -99,7 +99,7 @@ export default function ApiKeyCollection() {
     {
       title: "3. FARFETCH API",
       description: "3,500+ luxury brands and boutiques worldwide",
-      link: "https://www.farfetch.com/uk/affiliate-programme",
+      link: "https://www.farfetch.com/affiliate-programme",
       guidelines: [
         "1. Apply for FARFETCH Affiliate Programme",
         "2. Submit business application with website details",
@@ -117,7 +117,7 @@ export default function ApiKeyCollection() {
     {
       title: "4. SSENSE API",
       description: "High-end designer fashion inventory",
-      link: "https://www.ssense.com/en-us/men",
+      link: "mailto:partnerships@ssense.com?subject=API Partnership Inquiry",
       guidelines: [
         "1. Contact SSENSE business development team",
         "2. Email: partnerships@ssense.com with your proposal",
@@ -135,7 +135,7 @@ export default function ApiKeyCollection() {
     {
       title: "5. MR PORTER API",
       description: "Men's luxury fashion catalog from Net-a-Porter Group",
-      link: "https://www.mrporter.com/en-us/",
+      link: "mailto:business@net-a-porter.com?subject=MR PORTER API Partnership Inquiry",
       guidelines: [
         "1. Contact Net-a-Porter Group business team",
         "2. Email: business@net-a-porter.com for partnership inquiry",
@@ -153,7 +153,7 @@ export default function ApiKeyCollection() {
     {
       title: "6. NET-A-PORTER API", 
       description: "Women's luxury fashion inventory",
-      link: "https://www.net-a-porter.com/en-us/",
+      link: "mailto:partnerships@net-a-porter.com?subject=NET-A-PORTER API Partnership Inquiry",
       guidelines: [
         "1. Contact Net-a-Porter partnership team",
         "2. Email: partnerships@net-a-porter.com with proposal",
@@ -171,7 +171,7 @@ export default function ApiKeyCollection() {
     {
       title: "7. Vestiaire Collective API",
       description: "Pre-owned luxury authentication and marketplace",
-      link: "https://www.vestiairecollective.com/",
+      link: "mailto:business@vestiairecollective.com?subject=API Partnership Inquiry",
       guidelines: [
         "1. Email Vestiaire Collective business team",
         "2. Contact: business@vestiairecollective.com",
@@ -189,7 +189,7 @@ export default function ApiKeyCollection() {
     {
       title: "8. The RealReal API",
       description: "Authenticated luxury consignment marketplace",
-      link: "https://www.therealreal.com/",
+      link: "mailto:partnerships@therealreal.com?subject=API Partnership Inquiry",
       guidelines: [
         "1. Contact The RealReal partnerships team",
         "2. Email: partnerships@therealreal.com",
@@ -207,7 +207,7 @@ export default function ApiKeyCollection() {
     {
       title: "9. Rebag API",
       description: "Luxury handbag pricing and authentication",
-      link: "https://rebag.com/",
+      link: "mailto:business@rebag.com?subject=API Partnership Inquiry",
       guidelines: [
         "1. Contact Rebag business development",
         "2. Email: business@rebag.com with partnership inquiry",
