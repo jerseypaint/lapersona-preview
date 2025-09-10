@@ -545,108 +545,53 @@ const FashionNews = () => {
 
               {/* Featured Stories Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Story 1 */}
-                <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-red-600 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">01</span>
+                {articles.slice(0, 4).map((article, index) => {
+                  const colorSchemes = [
+                    { bg: 'bg-red-600', text: 'text-red-400', label: 'Breaking' },
+                    { bg: 'bg-blue-600', text: 'text-blue-400', label: 'Exclusive' },
+                    { bg: 'bg-purple-600', text: 'text-purple-400', label: 'Insider' },
+                    { bg: 'bg-green-600', text: 'text-green-400', label: 'Analysis' }
+                  ];
+                  const scheme = colorSchemes[index % colorSchemes.length];
+                  
+                  return (
+                    <div key={article.id} className="group cursor-pointer">
+                      <div className="space-y-4 p-6">
+                        <div className="flex items-center gap-3">
+                          <div className={`w-8 h-8 ${scheme.bg} flex items-center justify-center`}>
+                            <span className="text-white text-xs font-bold">{String(index + 1).padStart(2, '0')}</span>
+                          </div>
+                          <span className={`text-xs font-medium tracking-wider ${scheme.text} uppercase`}>{scheme.label}</span>
+                        </div>
+                        <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors line-clamp-2">
+                          {article.title}
+                        </h3>
+                        <p className="text-sm text-white/70 leading-relaxed line-clamp-2">
+                          {article.excerpt}
+                        </p>
+                        <div className="flex items-center text-xs text-white/50">
+                          <Clock className="w-3 h-3 mr-1" />
+                          <span>{article.readTime} min read</span>
+                        </div>
                       </div>
-                      <span className="text-xs font-medium tracking-wider text-red-400 uppercase">Breaking</span>
                     </div>
-                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
-                      Sustainable Luxury: Fashion Week's Green Revolution
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      How eco-conscious design is reshaping the future of high fashion and luxury retail
-                    </p>
-                    <div className="flex items-center text-xs text-white/50">
-                      <Clock className="w-3 h-3 mr-1" />
-                      <span>5 min read</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Story 2 */}
-                <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-blue-600 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">02</span>
-                      </div>
-                      <span className="text-xs font-medium tracking-wider text-blue-400 uppercase">Exclusive</span>
-                    </div>
-                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
-                      Digital Fashion's $2.8B Market Disruption
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      Inside the tech transformation revolutionizing how we create, sell, and experience fashion
-                    </p>
-                    <div className="flex items-center text-xs text-white/50">
-                      <Clock className="w-3 h-3 mr-1" />
-                      <span>8 min read</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Story 3 */}
-                <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-purple-600 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">03</span>
-                      </div>
-                      <span className="text-xs font-medium tracking-wider text-purple-400 uppercase">Insider</span>
-                    </div>
-                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
-                      Gen Z's Fashion Authority Shift
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      How young consumers are redefining luxury, authenticity, and influence in fashion
-                    </p>
-                    <div className="flex items-center text-xs text-white/50">
-                      <Clock className="w-3 h-3 mr-1" />
-                      <span>6 min read</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Story 4 */}
-                <div className="group cursor-pointer">
-                  <div className="space-y-4 p-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-green-600 flex items-center justify-center">
-                        <span className="text-white text-xs font-bold">04</span>
-                      </div>
-                      <span className="text-xs font-medium tracking-wider text-green-400 uppercase">Analysis</span>
-                    </div>
-                    <h3 className="text-xl font-bold leading-tight text-white group-hover:text-white/90 transition-colors">
-                      AI-Powered Style Prediction
-                    </h3>
-                    <p className="text-sm text-white/70 leading-relaxed">
-                      Machine learning algorithms that forecast trends before they hit the runway
-                    </p>
-                    <div className="flex items-center text-xs text-white/50">
-                      <Clock className="w-3 h-3 mr-1" />
-                      <span>4 min read</span>
-                    </div>
-                  </div>
-                </div>
+                  );
+                })}
               </div>
 
               {/* Magazine Stats */}
               <div className="grid grid-cols-3 gap-8 pt-8">
                 <div className="text-center">
-                  <div className="text-3xl font-black text-white mb-2">500K+</div>
-                  <div className="text-xs text-white/60 tracking-wide uppercase">Global Readers</div>
+                  <div className="text-3xl font-black text-white mb-2">{articles.length || '20'}+</div>
+                  <div className="text-xs text-white/60 tracking-wide uppercase">Live Articles</div>
                 </div>
                 <div className="text-center">
                   <div className="text-3xl font-black text-white mb-2">24/7</div>
                   <div className="text-xs text-white/60 tracking-wide uppercase">Live Coverage</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-black text-white mb-2">150+</div>
-                  <div className="text-xs text-white/60 tracking-wide uppercase">Expert Contributors</div>
+                  <div className="text-3xl font-black text-white mb-2">{trendingNewsArticles.length || '9'}+</div>
+                  <div className="text-xs text-white/60 tracking-wide uppercase">Trending Now</div>
                 </div>
               </div>
             </div>
@@ -694,12 +639,12 @@ const FashionNews = () => {
           {/* Bottom Magazine Elements */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
-              <div className="text-2xl font-black mb-2">150+</div>
-              <div className="text-sm text-gray-400 tracking-wide">ARTICLES MONTHLY</div>
+              <div className="text-2xl font-black mb-2">{realArticles.length + trendingNewsArticles.length + fashionWeekArticles.length}+</div>
+              <div className="text-sm text-gray-400 tracking-wide">LIVE ARTICLES</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-black mb-2">24/7</div>
-              <div className="text-sm text-gray-400 tracking-wide">BREAKING NEWS</div>
+              <div className="text-2xl font-black mb-2">REAL-TIME</div>
+              <div className="text-sm text-gray-400 tracking-wide">NEWS UPDATES</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-black mb-2">GLOBAL</div>
