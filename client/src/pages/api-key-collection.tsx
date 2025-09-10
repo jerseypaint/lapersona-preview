@@ -11,11 +11,11 @@ export default function ApiKeyCollection() {
   const { toast } = useToast();
   const [copiedStates, setCopiedStates] = useState<{[key: string]: boolean}>({});
   const [apiKeys, setApiKeys] = useState({
-    instagram: "",
-    tiktok_key: "",
-    tiktok_secret: "",
-    twitter: "",
-    brand24: ""
+    shopstyle: "",
+    cj_api: "",
+    farfetch: "",
+    entrupy: "",
+    instagram: ""
   });
 
   const handleInputChange = (key: string, value: string) => {
@@ -55,36 +55,43 @@ export default function ApiKeyCollection() {
 
   const apiConfigs = [
     {
-      title: "1. Instagram Basic Display API",
-      description: "Free - Access Instagram posts and user data",
+      title: "1. ShopStyle Collective API",
+      description: "Access to 14M+ products from 1,400+ luxury retailers",
+      link: "https://www.shopstyle.com/action/apiSignupPage",
+      fields: [
+        { key: "shopstyle", label: "SHOPSTYLE_API_KEY", placeholder: "Enter your ShopStyle API Key here..." }
+      ]
+    },
+    {
+      title: "2. CJ Affiliate (Commission Junction)",
+      description: "Luxury brand partnerships - Nordstrom, Saks, Net-a-Porter",
+      link: "https://signup.cj.com/",
+      fields: [
+        { key: "cj_api", label: "CJ_API_KEY", placeholder: "Enter your CJ Affiliate API Key here..." }
+      ]
+    },
+    {
+      title: "3. FARFETCH API",
+      description: "3,500+ luxury brands and boutiques worldwide",
+      link: "https://www.farfetch.com/uk/affiliate-programme",
+      fields: [
+        { key: "farfetch", label: "FARFETCH_API_KEY", placeholder: "Enter your FARFETCH API Key here..." }
+      ]
+    },
+    {
+      title: "4. Entrupy Authentication API",
+      description: "AI-powered luxury goods authentication service",
+      link: "https://www.entrupy.com/business",
+      fields: [
+        { key: "entrupy", label: "ENTRUPY_API_KEY", placeholder: "Enter your Entrupy API Key here..." }
+      ]
+    },
+    {
+      title: "5. Instagram Basic Display API",
+      description: "Free - Social proof and user-generated content",
       link: "https://developers.facebook.com/docs/instagram-basic-display-api/getting-started",
       fields: [
         { key: "instagram", label: "INSTAGRAM_ACCESS_TOKEN", placeholder: "Enter your Instagram Access Token here..." }
-      ]
-    },
-    {
-      title: "2. TikTok for Developers",
-      description: "Free tier available - TikTok content and creator data",
-      link: "https://developers.tiktok.com/",
-      fields: [
-        { key: "tiktok_key", label: "TIKTOK_CLIENT_KEY", placeholder: "Enter your TikTok Client Key here..." },
-        { key: "tiktok_secret", label: "TIKTOK_CLIENT_SECRET", placeholder: "Enter your TikTok Client Secret here..." }
-      ]
-    },
-    {
-      title: "3. Twitter API v2 (X API)",
-      description: "Free tier: 500K tweets/month - Twitter posts and trends",
-      link: "https://developer.twitter.com/en/portal/dashboard",
-      fields: [
-        { key: "twitter", label: "TWITTER_BEARER_TOKEN", placeholder: "Enter your Twitter Bearer Token here..." }
-      ]
-    },
-    {
-      title: "4. Brand24 API",
-      description: "$99/month starter plan - Social listening and brand monitoring",
-      link: "https://brand24.com/api/",
-      fields: [
-        { key: "brand24", label: "BRAND24_API_KEY", placeholder: "Enter your Brand24 API Key here..." }
       ]
     }
   ];
@@ -94,8 +101,8 @@ export default function ApiKeyCollection() {
       <Header />
       <div className="max-w-4xl mx-auto p-6">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-4">🔗 Social Media API Key Collection</h1>
-          <p className="text-gray-300">Get your API keys to enable real live social media data in your platform</p>
+          <h1 className="text-3xl font-bold text-white mb-4">🏆 Luxury Marketplace API Collection</h1>
+          <p className="text-gray-300">Phase 2: Get API keys for luxury brand partnerships and 14M+ premium products</p>
         </div>
 
         <div className="space-y-6">
@@ -157,16 +164,19 @@ export default function ApiKeyCollection() {
         <div className="mt-8 p-6 bg-gray-900 rounded-lg border border-gray-700">
           <h2 className="text-xl font-semibold text-white mb-4">📋 Next Steps</h2>
           <ol className="list-decimal list-inside space-y-2 text-gray-300">
-            <li>Click "Get API Key" buttons to register for each service</li>
+            <li>Click "Get API Key" buttons to register for each luxury marketplace</li>
             <li>Copy your API keys into the input fields above</li>
             <li>Use the copy buttons to add them to your Replit Secrets</li>
-            <li>Let me know when you're ready to integrate the real APIs!</li>
+            <li>Let me know when you're ready to integrate luxury product catalogs!</li>
           </ol>
           
           <div className="mt-4 p-4 bg-gray-800 rounded border border-gray-600">
             <p className="text-sm text-gray-400">
-              <strong>Cost Summary:</strong> Instagram (Free), TikTok (Free), Twitter (Free), Brand24 ($99/month) = 
-              <span className="text-white font-semibold"> Total: $99/month</span>
+              <strong>Access to:</strong> 14M+ products • 1,400+ luxury retailers • Authentication services • Commission tracking
+            </p>
+            <p className="text-sm text-gray-400 mt-2">
+              <strong>Phase 2 Status:</strong> ShopStyle + CJ Affiliate + FARFETCH + Entrupy + Instagram = 
+              <span className="text-white font-semibold"> Ready for luxury integration</span>
             </p>
           </div>
         </div>

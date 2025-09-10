@@ -13,6 +13,7 @@ import { asosProductService } from "./asosProductService";
 import { luxuryAffiliateService } from "./luxuryAffiliateService";
 import { fashionMediaService } from "./fashionMediaService";
 import { socialMediaService } from "./socialMediaService";
+import { luxuryMarketplaceService } from "./luxuryMarketplaceService";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
@@ -660,6 +661,134 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Luxury brands error:', error);
       res.status(500).json({ message: "Failed to fetch luxury brands" });
+    }
+  });
+
+  // Luxury Marketplace API Endpoints - Phase 2 Integration
+  
+  // Search ShopStyle Collective - 14M+ products from 1,400+ luxury retailers
+  app.get("/api/luxury-marketplace/shopstyle/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'luxury fashion';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.searchShopStyleProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'ShopStyle Collective',
+        api_configured: !!process.env.SHOPSTYLE_API_KEY
+      });
+    } catch (error) {
+      console.error('ShopStyle API error:', error);
+      res.status(500).json({ message: "Failed to fetch ShopStyle products" });
+    }
+  });
+
+  // CJ Affiliate products - Luxury brand partnerships
+  app.get("/api/luxury-marketplace/cj-affiliate/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'designer';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getCJAffiliateProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'CJ Affiliate',
+        brands: ['Nordstrom', 'Saks', 'Net-a-Porter'],
+        api_configured: !!process.env.CJ_API_KEY
+      });
+    } catch (error) {
+      console.error('CJ Affiliate API error:', error);
+      res.status(500).json({ message: "Failed to fetch CJ Affiliate products" });
+    }
+  });
+
+  // FARFETCH products - 3,500+ luxury brands and boutiques
+  app.get("/api/luxury-marketplace/farfetch/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'luxury';
+      const limit = parseInt(req.query.limit as string || '20');
+      
+      const products = await luxuryMarketplaceService.getFarfetchProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        source: 'FARFETCH',
+        brands_count: '3,500+',
+        api_configured: !!process.env.FARFETCH_API_KEY
+      });
+    } catch (error) {
+      console.error('FARFETCH API error:', error);
+      res.status(500).json({ message: "Failed to fetch FARFETCH products" });
+    }
+  });
+
+  // Combined luxury search across all marketplaces
+  app.get("/api/luxury-marketplace/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || 'luxury fashion';
+      const limit = parseInt(req.query.limit as string || '60');
+      
+      const products = await luxuryMarketplaceService.searchLuxuryProducts(query, limit);
+      
+      res.json({
+        products,
+        count: products.length,
+        sources: ['ShopStyle', 'CJ Affiliate', 'FARFETCH'],
+        total_retailers: '1,400+',
+        total_brands: '3,500+',
+        apis_configured: luxuryMarketplaceService.getApiStatus()
+      });
+    } catch (error) {
+      console.error('Luxury marketplace search error:', error);
+      res.status(500).json({ message: "Failed to search luxury marketplaces" });
+    }
+  });
+
+  // Product authentication via Entrupy
+  app.post("/api/luxury-marketplace/authenticate", async (req, res) => {
+    try {
+      const { productId, images } = req.body;
+      
+      if (!productId || !images || !Array.isArray(images)) {
+        return res.status(400).json({ 
+          message: "Product ID and images array required" 
+        });
+      }
+      
+      const authentication = await luxuryMarketplaceService.authenticateProduct(productId, images);
+      
+      res.json({
+        authentication,
+        api_configured: !!process.env.ENTRUPY_API_KEY
+      });
+    } catch (error) {
+      console.error('Product authentication error:', error);
+      res.status(500).json({ message: "Failed to authenticate product" });
+    }
+  });
+
+  // Get luxury marketplace API status
+  app.get("/api/luxury-marketplace/status", async (req, res) => {
+    try {
+      const apiStatus = luxuryMarketplaceService.getApiStatus();
+      
+      res.json({
+        apis: apiStatus,
+        phase: 'Phase 2 - Luxury Integration',
+        total_products_available: '14M+',
+        luxury_retailers: '1,400+',
+        luxury_brands: '3,500+',
+        authentication: 'AI-powered via Entrupy'
+      });
+    } catch (error) {
+      console.error('API status error:', error);
+      res.status(500).json({ message: "Failed to get API status" });
     }
   });
 
