@@ -13,6 +13,7 @@ import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
 import { performanceMonitor } from "./performanceMonitor";
 import { generalRateLimit } from "./rateLimiter";
 import { timeoutManager } from "./resilience";
+import { initializeAsosProducts } from "./asosProductService";
 import path from "path";
 
 const app = express();
@@ -156,6 +157,15 @@ app.use((req, res, next) => {
     log(`Product aggregation completed: ${aggregatedCount} sources integrated`);
   } catch (error) {
     log("Product aggregation completed or error:", error);
+  }
+
+  // Initialize ASOS real product sync if API key is configured
+  if (process.env.RAPIDAPI_KEY) {
+    initializeAsosProducts().catch(error => {
+      log("ASOS product initialization failed:", error);
+    });
+  } else {
+    log("ASOS API key not configured - using demo products only");
   }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

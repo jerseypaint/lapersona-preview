@@ -9,6 +9,7 @@ import { marketplaceService } from "./marketplaceIntegrations";
 import { advancedMonetization } from "./advancedMonetization";
 import { aiRevenueOptimizer } from "./aiRevenueOptimization";
 import { seedFashionData } from "./seedFashionData";
+import { asosProductService } from "./asosProductService";
 import { db } from "./db";
 import { userInteractions } from "@shared/schema";
 import { premiumAffiliateSystem } from "./premiumAffiliateSystem";
@@ -507,6 +508,97 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(products);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch trending products" });
+    }
+  });
+
+  // ASOS real-time product search
+  app.get("/api/products/asos/search", async (req, res) => {
+    try {
+      const query = req.query.q as string || '';
+      const categoryId = req.query.categoryId as string;
+      const sort = req.query.sort as string;
+      const offset = parseInt(req.query.offset as string || '0');
+      const limit = parseInt(req.query.limit as string || '24');
+      
+      if (!process.env.RAPIDAPI_KEY) {
+        return res.status(503).json({ 
+          message: "ASOS integration not configured",
+          products: []
+        });
+      }
+
+      const searchResult = await asosProductService.searchProducts(query, {
+        categoryId,
+        sort,
+        offset,
+        limit
+      });
+
+      if (searchResult) {
+        // Sync to database for caching
+        if (searchResult.products.length > 0) {
+          await asosProductService.syncProductsToDatabase(searchResult.products.slice(0, 12));
+        }
+        
+        res.json({
+          searchTerm: searchResult.searchTerm,
+          itemCount: searchResult.itemCount,
+          products: searchResult.products
+        });
+      } else {
+        res.json({
+          searchTerm: query,
+          itemCount: 0,
+          products: []
+        });
+      }
+    } catch (error) {
+      console.error('ASOS search error:', error);
+      res.status(500).json({ message: "Failed to search ASOS products" });
+    }
+  });
+
+  // ASOS product details
+  app.get("/api/products/asos/:id", async (req, res) => {
+    try {
+      const productId = req.params.id;
+      
+      if (!process.env.RAPIDAPI_KEY) {
+        return res.status(503).json({ 
+          message: "ASOS integration not configured"
+        });
+      }
+
+      const productDetails = await asosProductService.getProductDetails(productId);
+      
+      if (productDetails) {
+        res.json(productDetails);
+      } else {
+        res.status(404).json({ message: "Product not found" });
+      }
+    } catch (error) {
+      console.error('ASOS product details error:', error);
+      res.status(500).json({ message: "Failed to fetch ASOS product details" });
+    }
+  });
+
+  // Refresh ASOS trending products
+  app.post("/api/products/asos/refresh-trending", async (req, res) => {
+    try {
+      if (!process.env.RAPIDAPI_KEY) {
+        return res.status(503).json({ 
+          message: "ASOS integration not configured"
+        });
+      }
+
+      const products = await asosProductService.refreshTrendingProducts();
+      res.json({
+        message: "Trending products refreshed",
+        count: products.length
+      });
+    } catch (error) {
+      console.error('ASOS refresh error:', error);
+      res.status(500).json({ message: "Failed to refresh ASOS products" });
     }
   });
 
