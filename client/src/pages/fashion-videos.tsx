@@ -669,7 +669,7 @@ export default function FashionVideos() {
       resolution: '4K',
       creator: {
         name: 'Fashion Documentary Studios',
-        avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=F',
         verified: true,
         subscribers: 2340000,
         level: 'expert',
@@ -747,7 +747,7 @@ export default function FashionVideos() {
       resolution: '1080p',
       creator: {
         name: 'Fashion Forward Interviews',
-        avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=F',
         verified: true,
         subscribers: 890000,
         level: 'pro',
@@ -812,7 +812,7 @@ export default function FashionVideos() {
       resolution: '4K',
       creator: {
         name: 'Luxury Craft Studios',
-        avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=L',
         verified: true,
         subscribers: 1560000,
         level: 'expert',
@@ -878,7 +878,7 @@ export default function FashionVideos() {
       resolution: '1080p',
       creator: {
         name: 'Sustainable Fashion Academy',
-        avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=S',
         verified: true,
         subscribers: 720000,
         level: 'expert',
@@ -943,7 +943,7 @@ export default function FashionVideos() {
       resolution: '4K',
       creator: {
         name: 'Avant-Garde Fashion Institute',
-        avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=A',
         verified: true,
         subscribers: 450000,
         level: 'expert',
@@ -1008,7 +1008,7 @@ export default function FashionVideos() {
       resolution: '4K',
       creator: {
         name: 'Global Fashion Network',
-        avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face',
+        avatar: '/api/placeholder/40/40?text=G',
         verified: true,
         subscribers: 3450000,
         level: 'celebrity',
@@ -1089,7 +1089,7 @@ export default function FashionVideos() {
       id: 'fashion-doc-studios',
       name: 'Fashion Documentary Studios',
       username: '@fashiondocstudios',
-      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=80&h=80&fit=crop&crop=face',
+      avatar: '/api/placeholder/80/80?text=F',
       banner: 'https://images.unsplash.com/photo-1594736797933-d0403ba9fded?w=800&h=200&fit=crop',
       verified: true,
       subscribers: 2340000,
@@ -1182,7 +1182,7 @@ export default function FashionVideos() {
       shares: Math.floor(Math.random() * 1000),
       comments: Math.floor(Math.random() * 500),
       saves: Math.floor(Math.random() * 2000),
-      thumbnail: video.thumbnail || `https://source.unsplash.com/random/400x300/?fashion,runway&sig=${index}`,
+      thumbnail: video.thumbnail || `/api/placeholder/400/300?text=${encodeURIComponent(video.title?.slice(0, 20) || 'Fashion')}`,
       videoUrl: video.videoUrl || video.embedUrl || '#',
       description: video.description || 'Fashion video content',
       releaseDate: video.publishedAt || new Date().toISOString(),
@@ -1197,7 +1197,7 @@ export default function FashionVideos() {
       resolution: '1080p' as const,
       creator: {
         name: video.channel || 'Fashion Creator',
-        avatar: `https://source.unsplash.com/random/40x40/?face&sig=${index}`,
+        avatar: video.channelThumbnail || `/api/placeholder/40/40?text=${encodeURIComponent((video.channel || 'F')[0])}`,
         verified: true,
         subscribers: Math.floor(Math.random() * 1000000),
         level: 'pro' as const,
@@ -3209,7 +3209,7 @@ export default function FashionVideos() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
                           <img 
-                            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                            src="/api/placeholder/40/40?text=U" 
                             alt="Creator" 
                             className="w-10 h-10 rounded-full"
                           />
@@ -3615,7 +3615,7 @@ export default function FashionVideos() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <img 
-                              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                              src="/api/placeholder/40/40?text=U" 
                               alt="Creator" 
                               className="w-10 h-10 rounded-full"
                             />
@@ -4122,7 +4122,7 @@ export default function FashionVideos() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
                             <img 
-                              src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                              src="/api/placeholder/40/40?text=U" 
                               alt="Creator" 
                               className="w-10 h-10 rounded-full"
                             />
