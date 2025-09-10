@@ -33,7 +33,8 @@ export default function FashionVideosDisplay() {
   const tutorials = allVideos.filter((v: any) => v.category === 'tutorial');
   const behindScenes = allVideos.filter((v: any) => v.category === 'behind-scenes');
 
-  const formatViews = (views: number) => {
+  const formatViews = (views: number | undefined) => {
+    if (!views || views === 0) return '0';
     if (views >= 1000000) return `${(views / 1000000).toFixed(1)}M`;
     if (views >= 1000) return `${(views / 1000).toFixed(0)}K`;
     return views.toString();
@@ -145,9 +146,9 @@ export default function FashionVideosDisplay() {
                         </span>
                         <span className="flex items-center">
                           <ThumbsUp className="w-4 h-4 mr-1" />
-                          {formatViews(video.likes || 0)}
+                          {formatViews(video.likes)}
                         </span>
-                        <span>{video.channel}</span>
+                        <span>{video.channel || 'Fashion Channel'}</span>
                       </div>
                     </CardContent>
                   </Card>

@@ -109,16 +109,19 @@ class FashionMediaService {
     
     try {
       const searchQuery = options.category ? `${query} ${options.category}` : query;
-      const params = new URLSearchParams({
+      const searchParams: Record<string, string> = {
         part: 'snippet',
         q: searchQuery,
         type: 'video',
         maxResults: (options.maxResults || 20).toString(),
         order: 'relevance',
-        videoDuration: options.category === 'documentary' ? 'long' : 'medium',
-        key: apiKey,
-        ...(options.channelId && { channelId: options.channelId })
-      });
+        videoDuration: options.category === 'documentary' ? 'long' : 'medium'
+      };
+
+      if (apiKey) searchParams.key = apiKey;
+      if (options.channelId) searchParams.channelId = options.channelId;
+
+      const params = new URLSearchParams(searchParams);
 
       const response = await fetch(`${MEDIA_APIS.YOUTUBE.baseUrl}/search?${params}`);
       
