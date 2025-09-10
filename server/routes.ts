@@ -1235,7 +1235,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/prediction-market/bet', async (req, res) => {
     try {
       const { userId, predictionId, position, amount } = req.body;
-      const result = await predictionMarketService.placeBet(userId, predictionId, position, amount);
+      
+      // Validate input
+      if (!userId || !predictionId || !position || !amount) {
+        return res.status(400).json({ error: 'Missing required fields' });
+      }
+      
+      if (position !== 'yes' && position !== 'no') {
+        return res.status(400).json({ error: 'Position must be "yes" or "no"' });
+      }
+      
+      const betAmount = parseFloat(amount);
+      if (isNaN(betAmount) || betAmount <= 0) {
+        return res.status(400).json({ error: 'Amount must be a positive number' });
+      }
+      
+      if (betAmount > 100000) {
+        return res.status(400).json({ error: 'Maximum bet amount is $100,000' });
+      }
+      
+      const result = await predictionMarketService.placeBet(userId, predictionId, position, betAmount);
       res.json(result);
     } catch (error: any) {
       console.error('Error placing bet:', error);

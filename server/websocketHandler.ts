@@ -103,8 +103,11 @@ class WebSocketHandler {
               ...p,
               // Add random volume changes to simulate activity
               volume24h: p.volume24h + Math.floor(Math.random() * 1000 - 500),
-              yesPrice: Math.max(0.01, Math.min(0.99, p.yesPrice + (Math.random() - 0.5) * 0.02)),
-              noPrice: Math.max(0.01, Math.min(0.99, p.noPrice + (Math.random() - 0.5) * 0.02))
+              // Update odds with small variations
+              currentOdds: {
+                yes: Math.max(1.01, Math.min(9.99, p.currentOdds.yes + (Math.random() - 0.5) * 0.1)),
+                no: Math.max(1.01, Math.min(9.99, p.currentOdds.no + (Math.random() - 0.5) * 0.1))
+              }
             })),
             timestamp: new Date().toISOString()
           }
