@@ -218,14 +218,8 @@ export default function LuxuryMarketplace() {
       if (!response.ok) throw new Error('Failed to fetch products');
       const allProducts = await response.json();
       
-      // Return all products that contain PERSONA in the brand name
-      const personaProducts = allProducts.filter((product: Product) => {
-        const brand = product.brand || '';
-        return brand.toUpperCase().includes('PERSONA');
-      });
-      
-      // If no PERSONA products, return first 10 products to ensure something displays
-      return personaProducts.length > 0 ? personaProducts : allProducts.slice(0, 10);
+      // Just return all products - let's not filter for now to ensure display
+      return allProducts;
     },
     refetchOnMount: true,
   });
