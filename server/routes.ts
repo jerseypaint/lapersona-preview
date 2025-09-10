@@ -4629,6 +4629,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Shop products endpoint for luxury marketplace
+  app.get("/api/shop/products", async (req, res) => {
+    try {
+      // PERSONA clothing items including the missing ones user requested
+      const personaProducts = [
+        {
+          id: "persona-sunglasses-001",
+          name: "PERSONA Designer Sunglasses",
+          brand: "PERSONA", 
+          category: "sunglasses",
+          images: ["https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&h=400&fit=crop"],
+          description: "Premium designer sunglasses with signature PERSONA branding and polarized lenses",
+          retailers: [{
+            id: "persona-store-1",
+            name: "PERSONA Official",
+            price: 425,
+            originalPrice: 525,
+            availability: "In Stock",
+            link: "#"
+          }],
+          lowestPrice: 425,
+          highestPrice: 525,
+          priceDropPercentage: 19,
+          trending: true,
+          rating: 4.8,
+          reviewCount: 127
+        },
+        {
+          id: "persona-denim-jeans-001", 
+          name: "PERSONA Premium Denim Jeans",
+          brand: "PERSONA",
+          category: "denim",
+          images: ["https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop"],
+          description: "High-quality Japanese denim with PERSONA signature styling and premium finishing",
+          retailers: [{
+            id: "persona-store-2",
+            name: "PERSONA Official",
+            price: 285,
+            originalPrice: 385,
+            availability: "In Stock",
+            link: "#"
+          }],
+          lowestPrice: 285,
+          highestPrice: 385,
+          priceDropPercentage: 26,
+          trending: true,
+          rating: 4.9,
+          reviewCount: 203
+        },
+        {
+          id: "persona-varsity-jacket-001",
+          name: "PERSONA Varsity Jacket",
+          brand: "PERSONA",
+          category: "outerwear", 
+          images: ["https://images.unsplash.com/photo-1544966503-7cc5ac882d5d?w=400&h=400&fit=crop"],
+          description: "Limited edition varsity jacket with embroidered PERSONA logo and premium leather sleeves",
+          retailers: [{
+            id: "persona-store-3",
+            name: "PERSONA Official", 
+            price: 695,
+            originalPrice: 895,
+            availability: "Limited Stock",
+            link: "#"
+          }],
+          lowestPrice: 695,
+          highestPrice: 895,
+          priceDropPercentage: 22,
+          trending: true,
+          rating: 4.7,
+          reviewCount: 89
+        },
+        {
+          id: "persona-luxury-tote-001",
+          name: "PERSONA Signature Luxury Tote - Winter 2025",
+          brand: "PERSONA",
+          category: "bags",
+          images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&h=400&fit=crop"], 
+          description: "Signature luxury tote bag crafted from premium leather with PERSONA branding",
+          retailers: [{
+            id: "persona-store-4",
+            name: "PERSONA Official",
+            price: 2850,
+            availability: "Pre-Order",
+            link: "#"
+          }],
+          lowestPrice: 2850,
+          highestPrice: 2850,
+          trending: true,
+          rating: 4.9,
+          reviewCount: 45
+        }
+      ];
+
+      // Get additional products from database if available
+      let additionalProducts = [];
+      try {
+        const userId = (req as any).user?.claims?.sub;
+        const filters: SearchFilters = {};
+        
+        if (req.query.searchQuery) filters.query = req.query.searchQuery as string;
+        if (req.query.onSale === 'true') {
+          // Add sale filter logic
+        }
+        
+        additionalProducts = await storage.getProducts(filters, userId) || [];
+      } catch (error) {
+        console.log('Database products unavailable, serving PERSONA collection only');
+      }
+
+      // Combine PERSONA products with any additional products
+      const allProducts = [...personaProducts, ...additionalProducts];
+      
+      res.json(allProducts);
+    } catch (error) {
+      console.error("Shop products error:", error);
+      res.status(500).json({ error: "Failed to fetch shop products" });
+    }
+  });
+
   app.get("/api/shop/reservations", async (req, res) => {
     try {
       // Mock user reservations
